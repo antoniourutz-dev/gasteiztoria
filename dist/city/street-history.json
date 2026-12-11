@@ -1,0 +1,246 @@
+[
+  {
+    "id": "dato",
+    "anchor": [
+      0.47747,
+      0.610944
+    ],
+    "now": {
+      "es": "Eduardo Dato",
+      "eu": "Eduardo Dato kalea"
+    },
+    "names": [
+      [
+        1865,
+        1915,
+        "Calle de la Estación"
+      ],
+      [
+        1918,
+        1918,
+        "Calle de la Estación",
+        "sheet"
+      ],
+      [
+        1919,
+        2025,
+        "Eduardo Dato"
+      ]
+    ],
+    "caption": {
+      "es": "La vía unió el centro con la estación. La guía municipal sitúa el cambio de nombre en 1916; el plano de 1918 todavía imprime «Calle de la Estación».",
+      "eu": "Kaleak erdigunea eta geltokia lotu zituen. Udal gidaren arabera, izena 1916an aldatu zen; 1918ko planoak oraindik «Calle de la Estación» dakar."
+    },
+    "refs": [
+      [
+        "Ayuntamiento · El Ensanche",
+        "https://www.vitoria-gasteiz.org/docs/wb021/contenidosEstaticos/adjuntos/es/04/63/80463.pdf#page=11"
+      ],
+      [
+        "IGN · Plano de 1918",
+        "https://www.ign.es/web/catalogo-cartoteca/resources/html/016716.html"
+      ]
+    ],
+    "kind": "street",
+    "angle": -87.9
+  },
+  {
+    "id": "plaza-nueva",
+    "anchor": [
+      0.478243,
+      0.562703
+    ],
+    "now": {
+      "es": "Plaza de España (Plaza Nueva)",
+      "eu": "Espainia plaza (Plaza Berria)"
+    },
+    "names": [
+      [
+        1848,
+        1848,
+        "Plaza Nueva"
+      ],
+      [
+        1886,
+        1886,
+        "Plaza Nueva"
+      ],
+      [
+        1888,
+        1888,
+        "Plaza de la Constitución",
+        "sheet"
+      ],
+      [
+        1918,
+        1918,
+        "Plaza de la Constitución",
+        "sheet"
+      ],
+      [
+        1928,
+        1930,
+        "Plaza de Alfonso XIII"
+      ],
+      [
+        1932,
+        1935,
+        "Plaza de la República"
+      ],
+      [
+        1937,
+        2025,
+        "Plaza de España"
+      ]
+    ],
+    "caption": {
+      "es": "«Plaza Nueva» y «Plaza de la Constitución» convivieron. Después aparecen Alfonso XIII y la República (también «Los Arcos»); el Archivo Municipal fecha el acuerdo de «Plaza de España» el 26 de agosto de 1936.",
+      "eu": "«Plaza Nueva» eta «Plaza de la Constitución» aldi berean erabili ziren. Gero Alfontso XIII.a eta Errepublika ageri dira («Los Arcos» ere bai); Udal Artxiboaren arabera, «Plaza de España» izena 1936ko abuztuaren 26an onartu zen."
+    },
+    "refs": [
+      [
+        "Archivo Municipal · Callejero histórico",
+        "https://www.vitoria-gasteiz.org/wb021/was/comentarioAction.do?accion=verAdjunto&archivoExtension=pdf&claveComentario=454926&idBuzon=1&idioma=eu"
+      ],
+      [
+        "IGN · Plano de 1918",
+        "https://www.ign.es/web/catalogo-cartoteca/resources/html/016716.html"
+      ]
+    ],
+    "kind": "point"
+  },
+  {
+    "id": "becerro",
+    "anchor": [
+      0.455611,
+      0.57511
+    ],
+    "now": {
+      "es": "Becerro de Bengoa",
+      "eu": "Becerro de Bengoa kalea"
+    },
+    "names": [
+      [
+        1860,
+        1901,
+        "Calle del Instituto"
+      ],
+      [
+        1918,
+        1918,
+        "Calle del Instituto",
+        "sheet"
+      ],
+      [
+        1919,
+        2025,
+        "Becerro de Bengoa"
+      ]
+    ],
+    "caption": {
+      "es": "La calle daba acceso al instituto hoy ocupado por el Parlamento. El nombre cambió en 1902, pero «Calle del Instituto» todavía aparece en cartografía posterior.",
+      "eu": "Kaleak gaur egun Legebiltzarra dagoen institutura ematen zuen. Izena 1902an aldatu zen, baina «Calle del Instituto» geroko planoetan ere ageri da."
+    },
+    "refs": [
+      [
+        "Euskaltzaindia · Gasteizko Toponimia",
+        "https://www.euskaltzaindia.eus/dok/iker_jagon_tegiak/72671-01.pdf#page=343"
+      ],
+      [
+        "IGN · Plano de 1918",
+        "https://www.ign.es/web/catalogo-cartoteca/resources/html/016716.html"
+      ]
+    ],
+    "kind": "street",
+    "angle": 20.6
+  },
+  {
+    "id": "francia",
+    "anchor": [
+      0.506906,
+      0.511453
+    ],
+    "now": {
+      "es": "Francia",
+      "eu": "Frantzia kalea"
+    },
+    "names": [
+      [
+        1888,
+        1936,
+        "Calle de Francia"
+      ],
+      [
+        1938,
+        1978,
+        "Calle de José Calvo Sotelo"
+      ],
+      [
+        1980,
+        2025,
+        "Calle de Francia"
+      ]
+    ],
+    "caption": {
+      "es": "Recibió el nombre de Francia en 1887. En julio de 1937 pasó a llamarse José Calvo Sotelo y el 31 de julio de 1979 recuperó el nombre anterior.",
+      "eu": "Frantzia izena 1887an jarri zioten. 1937ko uztailean José Calvo Sotelo izena hartu zuen, eta 1979ko uztailaren 31n aurrekoa berreskuratu zuen."
+    },
+    "refs": [
+      [
+        "Euskaltzaindia · Gasteizko Toponimia",
+        "https://www.euskaltzaindia.eus/dok/iker_jagon_tegiak/72671-01.pdf#page=407"
+      ]
+    ],
+    "kind": "street",
+    "angle": 73.2
+  },
+  {
+    "id": "cercas-altas",
+    "anchor": [
+      0.4626,
+      0.5192
+    ],
+    "now": {
+      "es": "Fundadora de las Siervas de Jesús",
+      "eu": "Jesusen Zerbitzarien Fundatzailearen kalea"
+    },
+    "names": [
+      [
+        1886,
+        1918,
+        "Cercas Altas"
+      ],
+      [
+        1922,
+        1930,
+        "Fundadora de las Siervas de Jesús"
+      ],
+      [
+        1932,
+        1935,
+        "Calle de la Constitución"
+      ],
+      [
+        1937,
+        2025,
+        "Fundadora de las Siervas de Jesús"
+      ]
+    ],
+    "caption": {
+      "es": "La equivalencia se refiere al tramo central de las antiguas Cercas Altas, rebautizado en 1921. Pasó a la calle de la Constitución en 1931 y recuperó su nombre en 1936; los límites de la vía antigua no eran los actuales.",
+      "eu": "Baliokidetasunak antzinako Cercas Altas kaleko erdiko zatia hartzen du, 1921ean izena aldatu ziotena. 1931n Konstituzioaren kalearen barruan sartu zuten, eta 1936an aurreko izena berreskuratu zuen. Antzinako kalearen mugak ez ziren gaur egungoak."
+    },
+    "refs": [
+      [
+        "Euskaltzaindia · Gasteizko Toponimia",
+        "https://www.euskaltzaindia.eus/dok/iker_jagon_tegiak/72671-01.pdf#page=413"
+      ],
+      [
+        "Euskaltzaindia · Cambios de 1931 y 1936",
+        "https://www.euskaltzaindia.eus/dok/iker_jagon_tegiak/72671-01.pdf#page=414"
+      ]
+    ],
+    "kind": "street",
+    "angle": -72.6
+  }
+]

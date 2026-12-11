@@ -1,0 +1,9 @@
+.env
+.env.*
+.openai/
+.vercel/
+node_modules/
+.DS_Store
+*.pem
+*.tar
+*.zip

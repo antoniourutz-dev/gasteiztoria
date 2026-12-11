@@ -1,0 +1,104 @@
+{
+  "catedral-nueva": {
+    "anchor": [
+      0.4391228070175348,
+      0.5765259927712346
+    ],
+    "years": [
+      "1888",
+      "2025"
+    ],
+    "assets": [
+      "nueva-1888.webp",
+      "nueva-2025.webp"
+    ],
+    "links": [
+      "https://www.euskadi.eus/gobierno-vasco/-/es/patrimonio-cultural/catedral-de-maria-inmaculada-catedral-nueva/",
+      "https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=10899618",
+      "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=deb2cd4_125de09ab32__7fb2"
+    ],
+    "es": {
+      "storyPin": "Catedral Nueva",
+      "storyTag": "¿QUÉ HABÍA AQUÍ? · CATEDRAL NUEVA",
+      "storyHeading": "La catedral que aún no estaba en el plano",
+      "oldCaption": "El entorno de La Florida antes de levantarse la Catedral Nueva.",
+      "newCaption": "La planta de la Catedral Nueva, junto a La Florida.",
+      "storyIntro": "La Catedral de María Inmaculada es neogótica. Las obras comenzaron en 1907, se interrumpieron entre 1914 y 1946 y el templo se consagró en 1969. En el plano de Casañal, de 1888, el edificio todavía no existía.",
+      "storyClue": "Busca La Florida para orientarte. Desliza la línea para ver cómo la gran planta de la catedral ocupa un terreno donde el plano de 1888 dibujaba otra trama.",
+      "storyCompare": "Comparar en el mapa: 1888 / 2025",
+      "storyArchive": "Ficha patrimonial del Gobierno Vasco",
+      "storyGeo": "IGN: plano de Casañal",
+      "storyCity": "Ayuntamiento: historia de la Catedral Nueva",
+      "storyCredit": "1888: obra derivada de Biblioteca del Instituto Geográfico Nacional CC-BY 4.0 ign.es. 2025: Eusko Jaurlaritza / Gobierno Vasco · geoEuskadi.",
+      "fotoOld": "Plano de Casañal de 1888 en el entorno de La Florida",
+      "fotoNew": "Ortofoto de 2025, Catedral Nueva y La Florida"
+    },
+    "eu": {
+      "storyPin": "Katedral Berria",
+      "storyTag": "ZER ZEGOEN HEMEN? · KATEDRAL BERRIA",
+      "storyHeading": "Planoan oraindik ageri ez zen katedrala",
+      "oldCaption": "Floridako ingurua, Katedral Berria eraiki aurretik.",
+      "newCaption": "Katedral Berriaren oinplanoa, Florida parkearen ondoan.",
+      "storyIntro": "Maria Sortzez Garbiaren katedrala neogotikoa da. Lanak 1907an hasi ziren, 1914tik 1946ra eten zituzten, eta tenplua 1969an sagaratu zuten. Casañalen 1888ko planoan eraikina ez zegoen oraindik.",
+      "storyClue": "Bilatu Florida parkea kokatzeko. Mugitu banalerroa eta begiratu gaurko katedralaren oinplano handia non dagoen, 1888ko planoarekin alderatuta.",
+      "storyCompare": "Alderatu mapan: 1888 / 2025",
+      "storyArchive": "Eusko Jaurlaritzaren ondare-fitxa",
+      "storyGeo": "IGN: Casañalen planoa",
+      "storyCity": "Udala: Katedral Berriaren historia",
+      "storyCredit": "1888: obra derivada de Biblioteca del Instituto Geográfico Nacional CC-BY 4.0 ign.es. 2025: Eusko Jaurlaritza / Gobierno Vasco · geoEuskadi.",
+      "fotoOld": "Casañalen 1888ko planoa, Florida ingurua",
+      "fotoNew": "2025eko ortoargazkia, Katedral Berria eta Florida"
+    }
+  },
+  "santa-maria": {
+    "anchor": [
+      0.47911754385964245,
+      0.5086142988792647
+    ],
+    "years": [
+      "1932",
+      "2025"
+    ],
+    "assets": [
+      "vieja-1932.webp",
+      "vieja-2025.webp"
+    ],
+    "links": [
+      "https://www.catedralvitoria.eus/es/restauracion-patrimonio/14/excavacion-arqueologica-1997-2007/",
+      "https://www.catedralvitoria.eus/es/muralla/",
+      "https://www.catedralvitoria.eus/es/edificio/"
+    ],
+    "es": {
+      "storyPin": "Santa María · Catedral Vieja",
+      "storyTag": "¿QUÉ HABÍA AQUÍ? · SANTA MARÍA",
+      "storyHeading": "La catedral que formó parte de la muralla",
+      "oldCaption": "Santa María y el extremo norte del casco en el vuelo de 1932.",
+      "newCaption": "El mismo extremo del casco en 2025: el templo sigue siendo reconocible.",
+      "storyIntro": "Santa María se levantó junto a la muralla medieval. Las excavaciones documentaron restos de la muralla y de una iglesia anterior. Esa historia está bajo el edificio: las imágenes aéreas ayudan a entender su posición, pero no muestran lo que se excavó.",
+      "storyClue": "En las dos vistas, busca el edificio en el extremo norte del Casco Medieval. Mira lo que permanece: la posición del templo y las calles que lo rodean.",
+      "storyCompare": "Comparar en el mapa: 1932 / 2025",
+      "storyArchive": "Fundación Santa María: excavaciones",
+      "storyGeo": "Fundación Santa María: la muralla",
+      "storyCity": "Fundación Santa María: el edificio",
+      "storyCredit": "1932: Arabako Foru Aldundia / Diputación Foral de Álava. 2025: Eusko Jaurlaritza / Gobierno Vasco · geoEuskadi.",
+      "fotoOld": "Vista aérea del entorno de Santa María en 1932",
+      "fotoNew": "Vista aérea del entorno de Santa María en 2025"
+    },
+    "eu": {
+      "storyPin": "Santa Maria · Katedral Zaharra",
+      "storyTag": "ZER ZEGOEN HEMEN? · SANTA MARIA",
+      "storyHeading": "Harresiaren parte zen katedrala",
+      "oldCaption": "Santa Maria eta Alde Zaharreko iparraldea, 1932ko aireko irudian.",
+      "newCaption": "Leku bera 2025ean: tenplua oraindik ezagut daiteke.",
+      "storyIntro": "Santa Maria Erdi Aroko harresiaren ondoan eraiki zen. Indusketek harresiaren eta aurreko eliza baten aztarnak dokumentatu zituzten. Historia hori eraikinaren azpian dago: aireko irudiek kokapena ulertzen laguntzen dute, baina ez dituzte indusketak erakusten.",
+      "storyClue": "Bi irudietan, bilatu eraikina Alde Zaharreko iparraldean. Begiratu zer mantendu den: tenpluaren kokapena eta inguruko kaleak.",
+      "storyCompare": "Alderatu mapan: 1932 / 2025",
+      "storyArchive": "Santa Maria Fundazioa: indusketak",
+      "storyGeo": "Santa Maria Fundazioa: harresia",
+      "storyCity": "Santa Maria Fundazioa: eraikina",
+      "storyCredit": "1932: Arabako Foru Aldundia / Diputación Foral de Álava. 2025: Eusko Jaurlaritza / Gobierno Vasco · geoEuskadi.",
+      "fotoOld": "Santa Maria ingurua, 1932ko aireko ikuspegia",
+      "fotoNew": "Santa Maria ingurua, 2025eko aireko ikuspegia"
+    }
+  }
+}
