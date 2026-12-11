@@ -13,4 +13,3 @@ Abre http://localhost:8000/ y entra en el atlas. La web es estática; no necesit
 ## Fuentes y reutilización
 
 Consulta [los créditos](CREDITOS.md) y el panel «Fuentes y créditos» del atlas. Las licencias de los materiales de terceros siguen siendo las de sus fuentes; que el repositorio sea público no convierte sus archivos en material de dominio público ni permite utilizar comercialmente las fotos con licencia no comercial.
-

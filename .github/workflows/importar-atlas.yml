@@ -19,7 +19,7 @@ jobs:
           cd _import
           sha256sum --strict -c manifest.sha256
           cat part-* > "$RUNNER_TEMP/atlas.bundle"
-          sha256sum --strict -c bundle.sha256
+          (cd "$RUNNER_TEMP" && sha256sum --strict -c "$GITHUB_WORKSPACE/_import/bundle.sha256")
           cd ..
           git bundle verify "$RUNNER_TEMP/atlas.bundle"
           git fetch "$RUNNER_TEMP/atlas.bundle" refs/heads/main:refs/heads/atlas-import-local
