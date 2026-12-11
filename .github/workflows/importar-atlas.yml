@@ -1,0 +1,38 @@
+name: Importar atlas revisado
+on:
+  push:
+    branches: [importar-atlas]
+    paths: ['_import/manifest.sha256']
+permissions:
+  contents: write
+jobs:
+  importar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: Validar y publicar el árbol del atlas
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd _import
+          sha256sum --strict -c manifest.sha256
+          cat part-* > "$RUNNER_TEMP/atlas.bundle"
+          sha256sum --strict -c bundle.sha256
+          cd ..
+          git bundle verify "$RUNNER_TEMP/atlas.bundle"
+          git fetch "$RUNNER_TEMP/atlas.bundle" refs/heads/main:refs/heads/atlas-import-local
+          actual="$(git rev-parse atlas-import-local^{tree})"
+          test "$actual" = "$(cat _import/arbol-esperado.txt)"
+          git cat-file -e "$actual:dist/mapa.html"
+          git cat-file -e "$actual:dist/city.js"
+          git cat-file -e "$actual:CREDITOS.md"
+          git cat-file -e "$actual:vercel.json"
+          git fetch origin main
+          test "$(git rev-parse origin/main)" = "996a7a2e854736a043bb09f9d2b80322fcd8f5cc"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          commit="$(git commit-tree "$actual" -p origin/main -m 'Publica Gasteiztoria con el atlas completo')"
+          git push origin "$commit:refs/heads/main"
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$commit"
