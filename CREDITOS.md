@@ -10,7 +10,7 @@
 - **Callejero, barrios y otros datos municipales**: Ayuntamiento de Vitoria-Gasteiz / Gasteizko Udala, GeoVitoria (CC BY 3.0 ES); datos adaptados. Callejero de Euskadi, Open Data Euskadi y fuentes institucionales enlazadas en cada ficha.
 - **OpenStreetMap**: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), base de datos ODbL 1.0; extracto adaptado al encuadre del atlas y guardado por separado en `dist/city/osm-centro.json`.
 - **Portada, La Florida**: Lorenzo Elorza · Photo Araba · ATHA-BAR-PV-006-064 · [ficha 94268](https://photo.araba.eus/s/photoaraba/item/94268), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Recortada.
-- **Fotos de época del atlas**: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), cada una con autoría, referencia y ficha original. Esta copia es para uso no comercial.
+- **Fotos de época del atlas y recorrido de portada**: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), cada una con autoría, referencia y ficha original. Esta copia es para uso no comercial.
 
 | Archivo | Autoría y referencia de archivo | Catálogo |
 | --- | --- | --- |

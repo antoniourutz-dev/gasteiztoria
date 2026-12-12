@@ -1,30 +1,250 @@
 <!doctype html>
-<html lang="eu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Gasteizko historia, mapetan eta dokumentuetan."><meta property="og:type" content="website"><meta property="og:title" content="Gasteiztoria · Gasteiz denboran"><meta property="og:description" content="Gasteizko atlas historiko elebiduna: 1848tik 2025era bitarteko planoak, aireko argazkiak, mugarriak eta garaiko argazkiak."><meta property="og:image" content="1958.webp"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/svg+xml" href="favicon.svg"><title>Gasteiztoria · Gasteiz denboran</title><link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
-<body><header><div class="wrap bar"><a class="brand" href="#hasiera" aria-label="Gasteiztoria"><svg width="35" height="35" viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="4" fill="currentColor"/><path d="M7 31h28M11 28v-9h7v9m0 0V11h6v17m0 0v-9h7v9M7 25h28" fill="none" stroke="#122722" stroke-width="1.7"/></svg><span>Gasteiz<i>toria</i></span></a><nav aria-label="Menu" data-label="menu"><a href="atlas-02" data-atlas data-t="navAtlas">Atlasa</a><a href="#historia" data-t="navStory">Historia</a><a href="#iturriak" data-t="navSources">Iturriak</a></nav><div class="lang" aria-label="Idioma"><button type="button" aria-pressed="true" data-lang="eu">EU</button><button type="button" aria-pressed="false" data-lang="es">ES</button></div></div></header>
+<html lang="eu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Gasteizko atlas historikoa eta koadernoak: mapak, aireko argazkiak, ibilbideak eta dokumentuak.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Gasteiztoria · Gasteiz denboran">
+  <meta property="og:description" content="Gasteizko atlas historiko elebiduna eta koadernoak: 1848tik 2025era bitarteko planoak, aireko argazkiak, mugarriak eta garaiko argazkiak.">
+  <meta property="og:image" content="1958.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <title>Gasteiztoria · Gasteiz denboran</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#hasiera" aria-label="Gasteiztoria">
+      <svg width="35" height="35" viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="4" fill="currentColor"/><path d="M7 31h28M11 28v-9h7v9m0 0V11h6v17m0 0v-9h7v9M7 25h28" fill="none" stroke="#122722" stroke-width="1.7"/></svg>
+      <span>Gasteiz<i>toria</i></span>
+    </a>
+    <nav aria-label="Nabigazioa" data-label="menu">
+      <a href="atlas-02" data-atlas data-t="navAtlas">Atlasa</a>
+      <a href="#jauziak" data-t="navJumps">3 jauziak</a>
+      <a href="#historia" data-t="navStory">Historia</a>
+      <a href="#iturriak" data-t="navSources">Iturriak</a>
+    </nav>
+    <div class="lang" aria-label="Hizkuntza" data-label="langSwitch">
+      <button type="button" aria-pressed="true" data-lang="eu">EU</button>
+      <button type="button" aria-pressed="false" data-lang="es">ES</button>
+    </div>
+  </div>
+</header>
+
 <main id="hasiera">
-<section class="hero"><div class="wrap heroContent"><p class="kicker" data-t="tag">GASTEIZKO ENTZIKLOPEDIA HISTORIKOA</p><h1 data-t="hero">Hiri bera.<br><em>Beste garai bat.</em></h1><p class="intro" data-t="intro">Ezagutu Gasteiz nola aldatu den, benetako mapen, aireko argazkien eta dokumentuen bidez.</p><div class="actions"><a class="primary" href="atlas-02" data-atlas data-t="explore">Ireki hiriaren mapa</a><a href="#atlasa" data-t="routeEntry">Egin ibilbidea</a><a href="#historia" data-t="read">Irakurri historia</a></div></div><div class="wrap heroCredit"><span data-t="heroPlace">Zabalgunea eta trenbidea · 1958</span><a href="#iturriak">Eusko Jaurlaritza / Gobierno Vasco</a></div></section>
-<section class="wrap atlas" id="atlasa"><div class="sectionLead"><div><p class="kicker" data-t="atlasTag">ATLAS HISTORIKOA</p><h2 data-t="atlasTitle">Gasteiz denboran</h2></div><p data-t="atlasIntro">Geltokia, Florida parkea eta Zabalgunea, begirada berean. Aukeratu urte bat eta alderatu gaur egungo irudiarekin.</p></div>
-<div class="modes" aria-label="Ikusteko modua" data-label="modes">
-<button type="button" class="mode" data-mode="route" aria-pressed="true" data-t="routeMode">Ibilbide gidatua</button>
-<button type="button" class="mode" data-mode="free" aria-pressed="false" data-t="freeMode">Atlas librea</button></div>
-<div class="routeTop" id="routeTop"><div><p class="kicker" data-t="walkTag">HIRI-IBILBIDE HISTORIKOA</p><h3 data-t="walkTitle">Floridatik geltokira</h3></div><div class="stops" id="stopButtons"><button type="button" data-stop="0">1 · Florida</button><button type="button" data-stop="1">2 · Zabalgunea</button><button type="button" data-stop="2">3 · Geltokia</button></div></div>
-<div class="atlasBody"><div class="mapBox"><div class="map" id="map"><div id="mapPlane"><img src="2024.webp" alt="Gasteiz, 2024" id="today" width="1000" height="780"><img src="1888.webp" alt="Gasteiz, 1888" id="past" width="1000" height="780"><div id="divider" aria-hidden="true"><span>‹ ›</span></div><div id="pins">
-<button type="button" class="pin" data-stop="0" style="--x:31.36%;--y:48.13%" aria-label="Florida">1</button>
-<button type="button" class="pin" data-stop="1" style="--x:50.05%;--y:52.15%" aria-label="Zabalgunea">2</button>
-<button type="button" class="pin" data-stop="2" style="--x:49.47%;--y:70.59%" aria-label="Geltokia">3</button>
-</div></div><div class="year left" id="pastYear">1888</div><div class="year right" id="todayYear">2024</div></div><div class="mapTools"><button type="button" id="thenNow" aria-pressed="false" data-t="then">Ikusi lehen</button><button type="button" id="zoomStop" aria-pressed="false" data-t="zoom">Hurbildu geldialdira</button></div><div class="slider"><label for="ratio" data-t="range">Mugitu banalerroa</label><input id="ratio" type="range" min="0" max="100" value="55"><output id="pct" for="ratio">55%</output></div></div>
-<aside aria-label="Años" data-label="years"><p class="kicker" data-t="period">AUKERATU URTEA</p><div class="dates"><button aria-pressed="true" data-year="1888">1888</button><button aria-pressed="false" data-year="1958">1958</button><button aria-pressed="false" data-year="2024">2024</button></div><div id="mapCopy" aria-live="polite"><h3 id="yearTitle">Hiria plano batean</h3><p id="yearText">Jarraitu trenbidearen marra. Casañalen planoak hiriaren eta inguruko lur irekien arteko kontrastea erakusten du.</p><a id="yearSource" href="#iturriak">Ikusi iturria</a></div></aside></div>
-<div class="routeDetail" id="routeDetail"><div class="routeText"><p class="kicker" id="stopProgress"></p><h3 id="stopTitle"></h3><p id="stopStory"></p><p class="challenge"><strong data-t="noticeThis">Begiratu mapan: </strong><span id="stopLook"></span></p><a id="stopSource" href="#iturriak"></a><div class="routeArrows"><button type="button" id="prev" data-t="prev">Aurrekoa</button><button type="button" id="next" data-t="next">Hurrengoa</button></div></div>
-<figure id="routeMedia"><img id="stopImage" src="florida-archivo.webp" alt="" loading="lazy"><figcaption id="stopCaption"></figcaption></figure></div>
-<p class="notice" data-t="geoNote">Irudiak eskala eta eremu berean daude. 1888ko planoak deslerrokatze txikiak izan ditzake.</p></section>
-<article class="story" id="historia"><div class="wrap storyGrid"><div><p class="kicker" data-t="storyTag">ENTZIKLOPEDIA · ERDI AROA</p><h2 data-t="storyTitle">Zer gertatu zen 1181ean?</h2><p class="dek" data-t="storyDek">Foruak data bat ematen digu. Arkeologiak, berriz, lehenagotik bizi zen herri baten aztarnak erakusten ditu.</p></div>
-<div class="evidence"><section><p class="kicker" data-t="e1">DOKUMENTATUTA</p><p data-t="proof1">1181ean, Antso VI.a Jakitunak forua eman zion hiribilduari, eta Nova Victoria izena ageri da dokumentuan.</p><a href="https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&amp;lang=es&amp;locale=es&amp;uid=u65682c63_18ad0d8aef6__67a1" data-t="city">Udalaren fitxa</a></section><section><p class="kicker" data-t="e2">ZER ARGITZEN DU ARKEOLOGIAK?</p><p data-t="proof2">Indusketek 1181 baino lehenagoko bizilekuaren arrastoak agerian utzi dituzte. Forua ez da hiriaren lehen biztanleen data.</p><a href="https://ekoizpen-zientifikoa.ehu.eus/documentos/5eccf5d929995207b7db5b51" data-t="research">UPV/EHUko ikerketa</a></section></div></div></article>
-<section class="wrap sources" id="iturriak"><p class="kicker" data-t="creditsTag">IRUDIEN JATORRIA</p><h2 data-t="creditsTitle">Iturriak eta kredituak</h2><ul><li id="sourceFlorida"><a href="https://photo.araba.eus/s/photoaraba/item/94268" data-t="photoCredit">Floridako parkearen argazkia (1890–1900)</a>. Lorenzo Elorza · Photo Araba · ATHA-BAR-PV-006-064 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <span data-t="photoChange">Neurrira egokitua.</span></li><li id="source1888"><strong>1888</strong> <a href="https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=10899618" data-t="source1888">Dionisio Casañalen planoa</a>. Obra derivada de Biblioteca del Instituto Geográfico Nacional CC-BY 4.0 ign.es. <a href="https://www.euskadi.eus/noticia/2018/cartografia-historica-en-geoeuskadi/web01-a2lurral/es/" data-t="geo">Geoerreferentzia: geoEuskadi</a>.</li><li id="source1958"><strong>1958</strong> <a href="https://www.euskadi.eus/gobierno-vasco/-/noticia/2025/alava-aire-1958-ventana-al-pasado-ahora-accesible-geoeuskadi/" data-t="source1958">Arabako aireko ortoargazkia</a>. Eusko Jaurlaritza / Gobierno Vasco.</li><li id="source2024"><strong>2024</strong> <a href="https://www.geo.euskadi.eus/geoeuskadi/rest/services/U11/ORTOARGAZKIAK/MapServer/186" data-t="source2024">Arabako ortoargazkia</a>. Eusko Jaurlaritza / Gobierno Vasco.</li></ul></section>
-</main><footer><div class="wrap"><strong>Gasteiztoria</strong><span data-t="edition">Hiriaren atlas historikoa</span></div></footer><script>
+  <section class="hero">
+    <div class="wrap heroContent">
+      <p class="kicker" data-t="tag">GASTEIZKO ATLAS HISTORIKOA ETA KOADERNOAK</p>
+      <h1 data-t="hero">Hiri bera.<br><em>Beste garai bat.</em></h1>
+      <p class="intro" data-t="intro">Ezagutu Gasteiz nola aldatu den, benetako mapen, aireko argazkien eta dokumentuen bidez.</p>
+      <div class="actions">
+        <a class="primary" href="atlas-02" data-atlas data-t="explore">Ireki hiriaren mapa</a>
+        <a href="#atlasa" data-t="routeEntry">Egin ibilbidea</a>
+        <a href="#jauziak" data-t="jumpsEntry">Ikusi 3 jauziak</a>
+      </div>
+    </div>
+    <div class="wrap heroCredit">
+      <span data-t="heroPlace">Zabalgunea eta trenbidea · 1958</span>
+      <a href="#iturriak">Eusko Jaurlaritza / Gobierno Vasco</a>
+    </div>
+  </section>
+
+  <section class="chaptersBand" id="koadernoak" aria-label="Koadernoak" data-label="chaptersLabel">
+    <div class="wrap">
+      <div class="chaptersHead">
+        <p class="kicker" data-t="chaptersTag">KOADERNOEN AURKIBIDEA</p>
+        <p class="chaptersHint" data-t="chaptersHint">Atlas bizia, gaika eta ibilbideka antolatutako koadernoetan.</p>
+      </div>
+      <ol class="chaptersGrid" id="chaptersList"></ol>
+    </div>
+  </section>
+
+  <section class="wrap atlas" id="atlasa">
+    <div class="sectionLead">
+      <div>
+        <p class="kicker" data-t="atlasTag">ATLAS HISTORIKOA · 01. KOADERNOA</p>
+        <h2 data-t="atlasTitle">Gasteiz denboran</h2>
+      </div>
+      <p data-t="atlasIntro">Geltokia, Florida parkea eta Zabalgunea, begirada berean. Aukeratu urte bat eta alderatu gaur egungo irudiarekin.</p>
+    </div>
+
+    <div class="modes" aria-label="Ikusteko modua" data-label="modes">
+      <button type="button" class="mode" data-mode="route" aria-pressed="true" data-t="routeMode">Ibilbide gidatua</button>
+      <button type="button" class="mode" data-mode="free" aria-pressed="false" data-t="freeMode">Atlas librea</button>
+    </div>
+
+    <div class="routeTop" id="routeTop">
+      <div>
+        <p class="kicker" data-t="walkTag">01. KOADERNOA · HIRI-IBILBIDE HISTORIKOA</p>
+        <h3 data-t="walkTitle">Floridatik geltokira</h3>
+      </div>
+      <div class="stops" id="stopButtons">
+        <button type="button" data-stop="0">1 · Florida</button>
+        <button type="button" data-stop="1">2 · Zabalgunea</button>
+        <button type="button" data-stop="2">3 · Geltokia</button>
+      </div>
+    </div>
+
+    <div class="atlasBody">
+      <div class="mapBox">
+        <div class="map" id="map">
+          <div id="mapPlane">
+            <img src="2024.webp" alt="Gasteiz, 2024" id="today" width="1000" height="780">
+            <img src="1888.webp" alt="Gasteiz, 1888" id="past" width="1000" height="780">
+            <div id="divider" aria-hidden="true"><span>‹ ›</span></div>
+            <div id="pins">
+              <button type="button" class="pin" data-stop="0" style="--x:31.36%;--y:48.13%" aria-label="Florida">1</button>
+              <button type="button" class="pin" data-stop="1" style="--x:50.05%;--y:52.15%" aria-label="Zabalgunea">2</button>
+              <button type="button" class="pin" data-stop="2" style="--x:49.47%;--y:70.59%" aria-label="Geltokia">3</button>
+            </div>
+          </div>
+          <div class="year left" id="pastYear">1888</div>
+          <div class="year right" id="todayYear">2024</div>
+        </div>
+        <div class="mapTools">
+          <button type="button" id="thenNow" aria-pressed="false" data-t="then">Ikusi lehen</button>
+          <button type="button" id="zoomStop" aria-pressed="false" data-t="zoom">Hurbildu geldialdira</button>
+        </div>
+        <div class="slider">
+          <label for="ratio" data-t="range">Mugitu banalerroa</label>
+          <input id="ratio" type="range" min="0" max="100" value="55">
+          <output id="pct" for="ratio">55%</output>
+        </div>
+      </div>
+
+      <aside aria-label="Urtea aukeratu" data-label="years">
+        <p class="kicker" data-t="period">AUKERATU URTEA</p>
+        <div class="dates" id="layerDates">
+          <button type="button" aria-pressed="true" data-year="1888">1888</button>
+          <button type="button" aria-pressed="false" data-year="1958">1958</button>
+          <button type="button" aria-pressed="false" data-year="2024">2024</button>
+        </div>
+        <div id="mapCopy" aria-live="polite">
+          <h3 id="yearTitle">Hiria plano batean</h3>
+          <p id="yearText">Jarraitu trenbidearen marra. Casañalen planoak hiriaren eta inguruko lur irekien arteko kontrastea erakusten du.</p>
+          <p class="cartoNote" id="yearCarto"></p>
+          <div class="yearLinks">
+            <a id="yearSource" href="#source1888">Ikusi iturria</a>
+            <a id="yearRelated" href="mapa.html?izq=1956-57&amp;der=2025" hidden></a>
+          </div>
+        </div>
+        <div class="plannedLayers" id="plannedLayers" hidden>
+          <p class="plannedTitle" data-t="plannedHeading">Beste garai batzuk (atlas osoan)</p>
+          <div class="plannedList" id="plannedList"></div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="routeDetail" id="routeDetail">
+      <div class="routeText">
+        <p class="kicker" id="stopProgress"></p>
+        <h3 id="stopTitle"></h3>
+        <p id="stopStory"></p>
+        <p class="challenge"><strong data-t="noticeThis">Begiratu mapan: </strong><span id="stopLook"></span></p>
+        <a id="stopSource" href="#iturriak"></a>
+
+        <details class="deepDive" id="stopDeepDive">
+          <summary data-t="deepDiveToggle">Sakondu eta iturriak</summary>
+          <div class="deepDiveBody" id="stopDeepDiveBody"></div>
+        </details>
+
+        <div class="routeArrows" aria-label="Geldialdien nabigazioa" data-label="walkNav">
+          <button type="button" id="prev" data-t="prev">Aurrekoa</button>
+          <span class="stepCounter" id="stepCounter" aria-live="polite">1 / 3</span>
+          <button type="button" id="next" data-t="next">Hurrengoa</button>
+        </div>
+      </div>
+
+      <figure class="photoCard" id="routeMedia">
+        <div class="photoCardHead">
+          <p class="kicker" data-t="photoModuleTag">GARAIKO ARGAZKIA · GEOLOKALIZATUA</p>
+          <div class="photoTabs" id="stopPhotoTabs" role="tablist" aria-label="Geldialdiko argazkiak" data-label="photoTabsLabel"></div>
+        </div>
+        <div class="photoFrame">
+          <img id="stopImage" src="florida-archivo.webp" alt="" loading="lazy">
+        </div>
+        <figcaption id="stopCaption">
+          <p class="photoTitle" id="stopPhotoTitle"></p>
+          <p class="cameraNote" id="stopCameraNote"></p>
+          <dl class="photoMeta" id="stopPhotoMeta"></dl>
+          <div class="photoCardActions">
+            <a id="stopPhotoArchiveLink" href="https://photo.araba.eus/s/photoaraba/item/94268" data-t="archiveRecord">Artxiboko fitxa</a>
+            <a id="stopPhotoMapLink" href="mapa.html" hidden data-t="openPhotoInMap">Kokatu atlas osoan</a>
+          </div>
+        </figcaption>
+      </figure>
+    </div>
+
+    <p class="notice" data-t="geoNote">Irudiak eskala eta eremu berean daude. 1888ko planoak deslerrokatze txikiak izan ditzake.</p>
+  </section>
+
+  <section class="jumpsBand" id="jauziak">
+    <div class="wrap">
+      <div class="sectionLead">
+        <div>
+          <p class="kicker" data-t="jumpsTag">02. KOADERNOA · HARIA ETA MORFOLOGIA</p>
+          <h2 data-t="jumpsTitle">Hiriaren 3 jauzi handiak</h2>
+        </div>
+        <p data-t="jumpsIntro">1181eko muino mediebaletik XIX. mendeko Zabalgunera eta XX. mendeko industriara: hiru une nagusik azaltzen dute gaurko Gasteizen forma.</p>
+      </div>
+      <ol class="jumpsGrid" id="jumpsGrid"></ol>
+    </div>
+  </section>
+
+  <article class="story" id="historia">
+    <div class="wrap storyGrid">
+      <div>
+        <p class="kicker" data-t="storyTag">03. KOADERNOA · ERDI AROA</p>
+        <h2 data-t="storyTitle">Zer gertatu zen 1181ean?</h2>
+        <p class="dek" data-t="storyDek">Foruak data bat ematen digu. Arkeologiak, berriz, lehenagotik bizi zen herri baten aztarnak erakusten ditu.</p>
+      </div>
+      <div class="evidence">
+        <section>
+          <p class="kicker" data-t="e1">DOKUMENTATUTA</p>
+          <p data-t="proof1">1181ean, Antso VI.a Jakitunak forua eman zion hiribilduari, eta Nova Victoria izena ageri da dokumentuan.</p>
+          <a href="https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&amp;lang=es&amp;locale=es&amp;uid=u65682c63_18ad0d8aef6__67a1" data-t="city">Udalaren fitxa</a>
+        </section>
+        <section>
+          <p class="kicker" data-t="e2">ZER ARGITZEN DU ARKEOLOGIAK?</p>
+          <p data-t="proof2">Indusketek 1181 baino lehenagoko bizilekuaren arrastoak agerian utzi dituzte. Forua ez da hiriaren lehen biztanleen data.</p>
+          <a href="https://ekoizpen-zientifikoa.ehu.eus/documentos/5eccf5d929995207b7db5b51" data-t="research">UPV/EHUko ikerketa</a>
+        </section>
+        <details class="deepDive storyDeep" id="storyDeepDive">
+          <summary data-t="deepDiveToggle">Sakondu eta iturriak</summary>
+          <div class="deepDiveBody" id="storyDeepDiveBody"></div>
+        </details>
+      </div>
+    </div>
+  </article>
+
+  <section class="wrap sources" id="iturriak">
+    <p class="kicker" data-t="creditsTag">IRUDIEN JATORRIA</p>
+    <h2 data-t="creditsTitle">Iturriak eta kredituak</h2>
+    <ul>
+      <li id="sourceFlorida"><a href="https://photo.araba.eus/s/photoaraba/item/94268" data-t="photoCredit">Floridako parkearen argazkia (1890–1900)</a>. Lorenzo Elorza · Photo Araba · ATHA-BAR-PV-006-064 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <span data-t="photoChange">Neurrira egokitua.</span></li>
+      <li id="sourceRoutePhotos"><strong data-t="routePhotosTag">Ibilbideko artxibo-argazkiak</strong> <span data-t="routePhotosIntro">Photo Araba (<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, erabilera ez-komertzialerako):</span> <a href="https://photo.araba.eus/s/photoaraba/item/114938">Thomas-Barcelona (1909, ES.01059.AHPA.POS.00020)</a>; <a href="https://photo.araba.eus/s/photoaraba/item/117655">Pío Luis Larrañaga (1911, ES.01059.AHPA.POS.02768)</a>; <a href="https://photo.araba.eus/s/photoaraba/item/99248">Schommer Koch (1958, ES.01059.ATHA.SCH.PC.23479)</a>; <a href="https://photo.araba.eus/s/photoaraba/item/53698">López de Guereñu (1940–1960, ES.01059.ATHA.GUE.CD.04229)</a>; <a href="https://photo.araba.eus/s/photoaraba/item/100890">Vicente Martín López Martínez (1951–1959, ATHA-VIC-A01-H57-F05-N3)</a>.</li>
+      <li id="source1888"><strong>1888</strong> <a href="https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=10899618" data-t="source1888">Dionisio Casañalen planoa</a>. Obra derivada de Biblioteca del Instituto Geográfico Nacional CC-BY 4.0 ign.es. <a href="https://www.euskadi.eus/noticia/2018/cartografia-historica-en-geoeuskadi/web01-a2lurral/es/" data-t="geo">Geoerreferentzia: geoEuskadi</a>.</li>
+      <li id="source1958"><strong>1958</strong> <a href="https://www.euskadi.eus/gobierno-vasco/-/noticia/2025/alava-aire-1958-ventana-al-pasado-ahora-accesible-geoeuskadi/" data-t="source1958">Arabako 1958ko aireko ortoargazki historikoa</a>. Eusko Jaurlaritza / Gobierno Vasco (geoEuskadi).</li>
+      <li id="source2024"><strong>2024</strong> <a href="https://www.geo.euskadi.eus/geoeuskadi/rest/services/U11/ORTOARGAZKIAK/MapServer/186" data-t="source2024">Arabako ortoargazkia</a>. Eusko Jaurlaritza / Gobierno Vasco.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <strong>Gasteiztoria</strong>
+    <span data-t="edition">Atlas historikoa eta koadernoak</span>
+  </div>
+</footer>
+<script>
 function atlasLanguage(){
  document.querySelectorAll('[data-atlas]').forEach(a=>a.href='atlas-02?lang='+document.documentElement.lang);
 }
 document.addEventListener('DOMContentLoaded',atlasLanguage);
 new MutationObserver(atlasLanguage).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
-</script></body></html>
-
+</script>
+</body>
+</html>

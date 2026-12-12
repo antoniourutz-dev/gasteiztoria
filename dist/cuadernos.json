@@ -1,0 +1,760 @@
+{
+  "version": 1,
+  "chapters": [
+    {
+      "id": "01",
+      "number": "01",
+      "status": "available",
+      "href": "#atlasa",
+      "kind": {
+        "eu": "Ibilbide-koadernoa",
+        "es": "Cuaderno de recorrido"
+      },
+      "title": {
+        "eu": "Floridatik geltokira",
+        "es": "De La Florida a la estación"
+      },
+      "period": {
+        "eu": "1820 – 2024",
+        "es": "1820 – 2024"
+      },
+      "summary": {
+        "eu": "Hiru geldialdiko ibilbidea parke, Zabalgune eta trenbidearen artean.",
+        "es": "Recorrido en tres paradas entre el parque, el Ensanche y el ferrocarril."
+      }
+    },
+    {
+      "id": "02",
+      "number": "02",
+      "status": "available",
+      "href": "#jauziak",
+      "kind": {
+        "eu": "Sintesi morfologikoa",
+        "es": "Síntesis morfológica"
+      },
+      "title": {
+        "eu": "Hiriaren 3 jauzi handiak",
+        "es": "Los 3 grandes saltos urbanos"
+      },
+      "period": {
+        "eu": "1181 – 2024",
+        "es": "1181 – 2024"
+      },
+      "summary": {
+        "eu": "Muino mediebaletik lautadara eta garapen industrialera.",
+        "es": "De la colina medieval al descenso al llano y la ciudad industrial."
+      }
+    },
+    {
+      "id": "03",
+      "number": "03",
+      "status": "available",
+      "href": "#historia",
+      "kind": {
+        "eu": "Historia-koadernoa",
+        "es": "Cuaderno de historia"
+      },
+      "title": {
+        "eu": "1181eko Gasteiz",
+        "es": "Vitoria-Gasteiz en 1181"
+      },
+      "period": {
+        "eu": "1181 aurretik – XII. m.",
+        "es": "Pre-1181 – s. XII"
+      },
+      "summary": {
+        "eu": "Foruaren data eta arkeologiak agerian utzitako aurreko herria.",
+        "es": "La fecha del fuero frente al poblado anterior documentado por la arqueología."
+      }
+    },
+    {
+      "id": "04",
+      "number": "04",
+      "status": "planned",
+      "href": "mapa.html?fase=industrial",
+      "kind": {
+        "eu": "Hurrengo koadernoa · Atlas osoan",
+        "es": "Próximo cuaderno · En el atlas"
+      },
+      "title": {
+        "eu": "Hiri industriala eta auzo berriak",
+        "es": "La ciudad industrial y los nuevos barrios"
+      },
+      "period": {
+        "eu": "1958 – 1985",
+        "es": "1958 – 1985"
+      },
+      "summary": {
+        "eu": "Laster koaderno gisa; jada esploragarri hiriaren atlas osoan.",
+        "es": "Próximamente como cuaderno; ya explorable en el atlas completo."
+      },
+      "todo": "TODO: redactar el cuaderno monográfico 04 (Zaramaga, polígonos industriales y expansión 1958–1985) cuando se incorpore la capa recortada 1977-78 en portada."
+    }
+  ],
+  "atlasLayers": [
+    {
+      "id": "1848",
+      "label": {
+        "eu": "1848 · Coello",
+        "es": "1848 · Coello"
+      },
+      "shortLabel": "1848",
+      "status": "planned",
+      "image": null,
+      "sourceAnchor": null,
+      "mapaUrl": "mapa.html?izq=1848&der=2025",
+      "heading": {
+        "eu": "Trenbidea iritsi aurreko hiria",
+        "es": "La ciudad antes del ferrocarril"
+      },
+      "summary": {
+        "eu": "Francisco Coelloren planoan oraindik ez dago geltokirik ezta 1865eko Zabalgunerik ere. Portadako enkoadraketa prestatzen ari gara; bitartean, atlas osoan alderatu daiteke.",
+        "es": "En el plano de Francisco Coello aún no existen la estación ni el Ensanche de 1865. Su recorte de portada está planificado; mientras tanto, puede compararse en el atlas completo."
+      },
+      "cartographicContext": {
+        "eu": "XIX. mende erdialdeko kartografia probintziala (Francisco Coello, c. 1848): funtsezkoa da 1862ko trenbidearen aurreko hiri-muga ikusteko.",
+        "es": "Cartografía provincial de mediados del siglo XIX (Francisco Coello, c. 1848): clave para observar el borde urbano previo al ferrocarril de 1862."
+      },
+      "todo": "TODO: generar recorte alineado 1000x780 dist/1848.webp a partir de dist/city/1848.webp para activar esta capa directamente en el comparador de portada."
+    },
+    {
+      "id": "1888",
+      "label": {
+        "eu": "1888",
+        "es": "1888"
+      },
+      "shortLabel": "1888",
+      "status": "available",
+      "image": "1888.webp",
+      "sourceAnchor": "#source1888",
+      "mapaUrl": "mapa.html?izq=1888&der=2025",
+      "heading": {
+        "eu": "Hiria plano batean",
+        "es": "La ciudad en un plano"
+      },
+      "summary": {
+        "eu": "Jarraitu trenbidearen marra. Casañalen planoak hiriaren eta inguruko lur irekien arteko kontrastea erakusten du.",
+        "es": "Sigue el trazado del ferrocarril. El plano de Casañal muestra el contraste entre la ciudad y los terrenos abiertos de su entorno."
+      },
+      "cartographicContext": {
+        "eu": "Dionisio Casañalen 1888ko planoa XIX. mende amaierako modernizazio kartografiko eta katastro-lanen testuinguruan sortu zen (IGNren Liburutegia, CC BY 4.0; geoEuskadik geoerreferentziatua). Oso argi erakusten ditu Zabalgunearen lerrokadurak eta trenbidea, baina doikuntza geometriko txikiak ditu.",
+        "es": "El plano de Dionisio Casañal (1888) responde a la modernización cartográfica y catastral de finales del siglo XIX (Biblioteca del IGN, CC BY 4.0; georreferenciado por geoEuskadi). Permite leer con claridad las alineaciones del Ensanche y el ferrocarril, con leves desajustes geométricos."
+      }
+    },
+    {
+      "id": "1958",
+      "label": {
+        "eu": "1958",
+        "es": "1958"
+      },
+      "shortLabel": "1958",
+      "status": "available",
+      "image": "1958.webp",
+      "sourceAnchor": "#source1958",
+      "mapaUrl": "mapa.html?izq=1958&der=2025",
+      "relatedLayerUrl": "mapa.html?izq=1956-57&der=2025",
+      "relatedLayerLabel": {
+        "eu": "Ikusi 1956–57ko Vuelo Americano (B seriea) atlasean",
+        "es": "Ver el Vuelo Americano Serie B (1956–57) en el atlas"
+      },
+      "heading": {
+        "eu": "Hiria airetik",
+        "es": "La ciudad desde el aire"
+      },
+      "summary": {
+        "eu": "Bilatu trenbidea irudiaren behealdean. Mugitu banalerroa eta begiratu nola aldatu diren inguruko etxadiak.",
+        "es": "Localiza la vía en la parte inferior. Mueve la separación y fíjate en cómo han cambiado las manzanas de alrededor."
+      },
+      "cartographicContext": {
+        "eu": "1958ko Arabako aireko hegaldi historikoaren ortoargazkia (Eusko Jaurlaritza / geoEuskadi): 1960ko hamarkadako hazkunde industrial handiaren aurreko hiri trinkoa erakusten du. Ez da 1956–57ko Vuelo Americano (B seriea) bera —hura ere kontsulta daiteke hiriaren atlas osoan—.",
+        "es": "Ortofoto procedente del vuelo aéreo histórico de Álava de 1958 publicado por geoEuskadi (Gobierno Vasco): retrata la ciudad todavía contenida en vísperas del gran despegue industrial de los años 60. Es un vuelo distinto del Vuelo Americano Serie B (1956–57), disponible también en el atlas completo."
+      }
+    },
+    {
+      "id": "1977-78",
+      "label": {
+        "eu": "1977–78 · Industria",
+        "es": "1977–78 · Desarrollismo"
+      },
+      "shortLabel": "1977–78",
+      "status": "planned",
+      "image": null,
+      "sourceAnchor": null,
+      "mapaUrl": "mapa.html?izq=1977-78&der=2025",
+      "heading": {
+        "eu": "Hazkunde industrialaren arrastoa",
+        "es": "La huella del desarrollismo industrial"
+      },
+      "summary": {
+        "eu": "1970eko hamarkada amaierako hegaldiak trenbidearen hegoaldeko eta auzo berrietako jauzia erakusten du. Portadako enkoadraketa prestatzen ari gara; bitartean, atlas osoan ikus daiteke.",
+        "es": "El vuelo de finales de los setenta muestra la transformación tras el desarrollismo industrial. Su recorte de portada está planificado; ya puede explorarse en el atlas completo."
+      },
+      "cartographicContext": {
+        "eu": "1977–78ko aireko ortoargazkiak (geoEuskadi) 1958ko muga trinkotik hiri industrial zabalagorako trantsizioa jasotzen du.",
+        "es": "La ortofoto aérea de 1977–78 (geoEuskadi) documenta el paso de la ciudad compacta de 1958 a la expansión urbana e industrial."
+      },
+      "todo": "TODO: generar recorte alineado 1000x780 dist/1977-78.webp a partir de dist/city/1977-78.webp para activar esta capa directamente en el comparador de portada."
+    },
+    {
+      "id": "2024",
+      "label": {
+        "eu": "2024",
+        "es": "2024"
+      },
+      "shortLabel": "2024",
+      "status": "available",
+      "image": "2024.webp",
+      "sourceAnchor": "#source2024",
+      "mapaUrl": "mapa.html?izq=1958&der=2025",
+      "heading": {
+        "eu": "Gaur egungo Gasteiz",
+        "es": "La ciudad actual"
+      },
+      "summary": {
+        "eu": "Aztertu gaurko hiria. Itzuli 1888ra edo 1958ra, kaleei eta trenbideari berriro begiratzeko.",
+        "es": "Explora la vista de hoy. Vuelve a 1888 o 1958 para comparar el trazado de las calles y del ferrocarril."
+      },
+      "cartographicContext": {
+        "eu": "2024ko Arabako ortoargazki ofiziala (Eusko Jaurlaritza / geoEuskadi): gaur egungo erreferentzia metrikoa, irudi historikoekin eskala berean alderatzeko.",
+        "es": "Ortofoto oficial de Álava de 2024 (Gobierno Vasco / geoEuskadi): referencia métrica actual sobre la que se comparan las capas históricas a igual escala."
+      }
+    }
+  ],
+  "urbanJumps": [
+    {
+      "id": "colina-medieval",
+      "number": "01",
+      "period": {
+        "eu": "1181 aurretik – XVIII. m.",
+        "es": "Pre-1181 – s. XVIII"
+      },
+      "title": {
+        "eu": "Erdi Aroko muinoa",
+        "es": "La colina medieval"
+      },
+      "summary": {
+        "eu": "Gasteiz herrixkatik 1181eko forura (Nova Victoria) eta harresi barruko almendrara: mendeetan hiria goiko muinoan trinkotuta mantendu zen.",
+        "es": "De la aldea de Gasteiz al fuero de 1181 (Nova Victoria) y al recinto amurallado: durante siglos la ciudad permaneció concentrada sobre la colina."
+      },
+      "links": [
+        {
+          "kind": "anchor",
+          "href": "#historia",
+          "label": {
+            "eu": "Irakurri 1181eko koadernoa",
+            "es": "Leer el cuaderno de 1181"
+          }
+        },
+        {
+          "kind": "mapa",
+          "href": "mapa.html?fase=medieval",
+          "label": {
+            "eu": "Ikusi muinoa atlasean",
+            "es": "Ver la colina en el atlas"
+          }
+        }
+      ]
+    },
+    {
+      "id": "descenso-llano",
+      "number": "02",
+      "period": {
+        "eu": "XVIII. m. amaiera – XIX. m.",
+        "es": "Finales s. XVIII – s. XIX"
+      },
+      "title": {
+        "eu": "Lautadarako jaitsiera",
+        "es": "El descenso al llano"
+      },
+      "summary": {
+        "eu": "Olagibelen Plaza Berriak eta Arkuek desnibela gainditu zuten; gero etorri ziren Florida parkea (1820), trenbidea (1862) eta Casañalek 1888an marraztutako Zabalgunea.",
+        "es": "Olaguíbel resolvió el desnivel con la Plaza Nueva y Los Arquillos; después llegaron el parque de La Florida (1820), el ferrocarril (1862) y el Ensanche dibujado por Casañal en 1888."
+      },
+      "links": [
+        {
+          "kind": "atlasStop",
+          "href": "#atlasa",
+          "stop": 1,
+          "year": "1888",
+          "label": {
+            "eu": "Ikusi Zabalgunea 1888an",
+            "es": "Ver el Ensanche en 1888"
+          }
+        },
+        {
+          "kind": "mapa",
+          "href": "mapa.html?fase=neoclasica",
+          "label": {
+            "eu": "Olagibel eta trantsizioa",
+            "es": "Olaguíbel y la transición"
+          }
+        }
+      ]
+    },
+    {
+      "id": "explosion-industrial",
+      "number": "03",
+      "period": {
+        "eu": "1958 – 2024",
+        "es": "1958 – 2024"
+      },
+      "title": {
+        "eu": "Eztanda industriala eta gaurko hiria",
+        "es": "La explosión industrial y la ciudad contemporánea"
+      },
+      "summary": {
+        "eu": "1958ko ortoargazkiko muga estutik industria-garapenera, langile-auzo berrietara eta gaur egungo hiri zabalera, trenbidearen bi aldeak erabat eraldatuz.",
+        "es": "Del borde todavía contenido en 1958 al desarrollismo industrial, los nuevos barrios obreros y la ciudad actual, transformando ambos lados de la vía férrea."
+      },
+      "links": [
+        {
+          "kind": "atlasStop",
+          "href": "#atlasa",
+          "stop": 2,
+          "year": "1958",
+          "label": {
+            "eu": "Alderatu 1958 / 2024",
+            "es": "Comparar 1958 / 2024"
+          }
+        },
+        {
+          "kind": "mapa",
+          "href": "mapa.html?fase=industrial",
+          "label": {
+            "eu": "Hiri industriala atlasean",
+            "es": "Ciudad industrial en el atlas"
+          }
+        }
+      ]
+    }
+  ],
+  "route": {
+    "id": "florida-geltokia",
+    "stops": [
+      {
+        "id": "florida",
+        "pos": [31.36, 48.13],
+        "year": "1888",
+        "name": {
+          "eu": "Florida",
+          "es": "La Florida"
+        },
+        "title": {
+          "eu": "Hiriaren ertzeko lorategia",
+          "es": "Un jardín en el borde de la ciudad"
+        },
+        "story": {
+          "eu": "Florida parkea 1820an sortu zen. 1855ean handitu zuten, Santa Klara komentuaren baratzeak baliatuta. Ordura arte baratze izandako lurrak paseatzeko eta elkartzeko toki bihurtu ziren.",
+          "es": "La Florida nació en 1820 y se amplió en 1855 sobre las huertas del convento de Santa Clara. Un terreno de huertas pasó a ser un lugar de paseo y encuentro."
+        },
+        "look": {
+          "eu": "Bilatu parkearen berdegunea 2024ko irudian, eta alderatu 1888ko planoan ageri den lorategiarekin.",
+          "es": "Localiza la mancha verde de 2024 y compárala con el jardín que dibujó Casañal en 1888."
+        },
+        "source": {
+          "url": "https://www.vitoria-gasteiz.org/docs/wb021/contenidosEstaticos/adjuntos/es/92/00/89200.pdf#page=1",
+          "label": {
+            "eu": "Udalaren parkearen historia",
+            "es": "Historia del parque, Ayuntamiento"
+          }
+        },
+        "deepDive": {
+          "socioHistorical": {
+            "eu": "Floridaren sorrerak (1820) eta 1855eko handitzeak erakusten dute nola aldatu zen hirigunetik kanpoko lurren zentzua XIX. mendean: baratze eta komentu-lurretatik pasealeku publiko eta hiri-soziabilitate espazio izatera igaro zen, geroko Zabalgunearen atari gisa.",
+            "es": "La creación de La Florida (1820) y su ampliación en 1855 sobre las huertas del convento de Santa Clara ilustran el cambio de función del borde urbano en el siglo XIX: de suelo hortícola y conventual extramuros a paseo público burgués y antesala del Ensanche."
+          },
+          "cartographic": {
+            "eu": "1888ko Dionisio Casañalen planoa Espainiako XIX. mende amaierako modernizazio kartografiko eta katastro-lanen barruan kokatzen da (IGNren Liburutegia, CC BY 4.0). Lorategiaren barne-bideak eta hiri-ertzaren muga xehetasunez jasotzen ditu, baina geoerreferentziazioan desdoikuntza txikiak ager daitezke.",
+            "es": "El plano de Dionisio Casañal (1888) se enmarca en la modernización cartográfica y catastral de finales del siglo XIX (Biblioteca del IGN, CC BY 4.0). Detalla los paseos interiores del jardín y el borde urbano, aunque al superponerse sobre la ortofoto actual presenta leves desajustes."
+          },
+          "sources": [
+            {
+              "url": "https://blogs.vitoria-gasteiz.org/medios/files/2020/07/DOSSIER-200-ANIVERSARIO-PARQUE-DE-LA-FLORIDA.pdf#page=3",
+              "label": {
+                "eu": "Gasteizko Udala · Floridaren berrehungarren urteurreneko dosierra",
+                "es": "Ayuntamiento · Dossier del bicentenario de La Florida"
+              }
+            },
+            {
+              "url": "https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=10899618",
+              "label": {
+                "eu": "IGN / CNIG · Dionisio Casañalen 1888ko planoaren fitxa",
+                "es": "IGN / CNIG · Ficha del plano de Dionisio Casañal (1888)"
+              }
+            }
+          ],
+          "primaryExcerpts": [
+            {
+              "ready": false,
+              "todo": "TODO: añadir cita breve verificada de actas municipales (1820 o 1855) sobre la creación o ampliación del parque de La Florida con signatura exacta del Archivo Municipal de Vitoria-Gasteiz."
+            }
+          ],
+          "bibliography": [
+            {
+              "ready": false,
+              "todo": "TODO: añadir referencia bibliográfica completa (autor, título, editorial, año y páginas) sobre el urbanismo decimonónico y el parque de La Florida (p. ej. Antonio Rivera u obras de historia urbana de Vitoria-Gasteiz)."
+            }
+          ]
+        },
+        "photos": [
+          {
+            "id": "florida-elorza",
+            "title": {
+              "eu": "Floridako parkea",
+              "es": "Parque de La Florida"
+            },
+            "year": {
+              "eu": "1890–1900",
+              "es": "1890–1900"
+            },
+            "author": "Lorenzo Elorza",
+            "archive": {
+              "eu": "Photo Araba · Arabako Lurralde Historikoaren Agiritegia",
+              "es": "Photo Araba · Archivo del Territorio Histórico de Álava"
+            },
+            "archiveUrl": "https://photo.araba.eus/s/photoaraba/item/94268",
+            "signature": "ATHA-BAR-PV-006-064",
+            "license": "CC BY 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+            "imageUrl": "florida-archivo.webp",
+            "cameraNote": {
+              "eu": "Parkeko pasealekuen ikuspegia; kameraren puntu zehatza ez dago artxiboan zehaztuta.",
+              "es": "Vista aproximada desde los paseos interiores del parque; el punto exacto de cámara no figura en catálogo."
+            }
+          },
+          {
+            "id": "florida-quiosco-1909",
+            "title": {
+              "eu": "Floridako musika-kioskoa 1909an",
+              "es": "El quiosco de música de La Florida en 1909"
+            },
+            "year": {
+              "eu": "1909 (katalogoa)",
+              "es": "1909 (catálogo)"
+            },
+            "author": "Thomas-Barcelona",
+            "archive": {
+              "eu": "Photo Araba · Arabako Probintziako Agiritegi Historikoa",
+              "es": "Photo Araba · Archivo Histórico Provincial de Álava"
+            },
+            "archiveUrl": "https://photo.araba.eus/s/photoaraba/item/114938",
+            "signature": "ES.01059.AHPA.POS.00020",
+            "license": "CC BY-NC-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+            "imageUrl": "city/photos/florida-quiosco-1909.webp",
+            "mapPhotoUrl": "mapa.html?foto=florida-quiosco-1909",
+            "cameraNote": {
+              "eu": "Parkeko gutxi gorabeherako puntua, pasealekutik kioskorantz begira; ez du kameraren kokapen zehatza adierazten.",
+              "es": "Vista a pie de paseo hacia el quiosco; punto orientativo del parque sin ubicación exacta de cámara."
+            }
+          }
+        ]
+      },
+      {
+        "id": "zabalgunea",
+        "pos": [50.05, 52.15],
+        "year": "1888",
+        "name": {
+          "eu": "Zabalgunea",
+          "es": "El Ensanche"
+        },
+        "title": {
+          "eu": "Erdigunea hegoaldera zabaldu zen",
+          "es": "El centro se abrió hacia el sur"
+        },
+        "story": {
+          "eu": "1865ean onartu zen zabalgune-plana. Dato kaleak, garai hartan Geltoki kalea izenekoak, gaurko Espainia plaza eta geltokia lotzen ditu.",
+          "es": "El plan de ensanche se aprobó en 1865. La calle Dato, entonces calle de la Estación, une la actual plaza de España con el ferrocarril."
+        },
+        "look": {
+          "eu": "Jarraitu kale zuzenari geltokiraino. Planoan ikusten da hirigune zaharraren eta zabalgunearen arteko aldea.",
+          "es": "Sigue esa calle recta hasta la estación. En el plano puedes distinguir el trazado del casco antiguo del de las nuevas manzanas."
+        },
+        "source": {
+          "url": "https://www.vitoria-gasteiz.org/docs/wb021/contenidosEstaticos/adjuntos/es/04/63/80463.pdf#page=14",
+          "label": {
+            "eu": "XIX. mendeko Zabalgunea, Udala",
+            "es": "El Ensanche del siglo XIX, Ayuntamiento"
+          }
+        },
+        "deepDive": {
+          "socioHistorical": {
+            "eu": "1865eko Zabalguneak trenbidearen etorrerari (1862) eta hiri-jabe zein merkatarien interes urbanistikoei erantzun zien. Geltoki kale zuzena —gero Eduardo Dato— merkataritza, ostatu eta etxebizitza burgesen ardatz nagusi bihurtu zen, Erdi Aroko bilbe estutik bereizita.",
+            "es": "El Ensanche de 1865 respondió a la llegada del ferrocarril (1862) y a los intereses inmobiliarios y comerciales de la burguesía urbana. La recta calle de la Estación —luego Eduardo Dato— articuló un nuevo eje representativo de comercios, cafés y viviendas frente a la trama densa medieval."
+          },
+          "cartographic": {
+            "eu": "Casañalen 1888ko planoan etxadi ortogonalak eta partzela eraiki gabeak bereizten dira. Aurreko egoera ikusteko, 1848ko Coelloren planoak (atlas osoan eskuragarri) Zabalgunea sortu aurreko baratze eta bideak erakusten ditu.",
+            "es": "El plano de Casañal (1888) documenta las manzanas ortogonales del Ensanche en plena consolidación y los solares todavía vacíos. Para contrastarlo con la situación previa, el plano de Coello (c. 1848) en el atlas completo muestra el suelo anterior al ferrocarril."
+          },
+          "sources": [
+            {
+              "url": "https://www.vitoria-gasteiz.org/docs/wb021/contenidosEstaticos/adjuntos/es/71/99/37199.pdf#page=47",
+              "label": {
+                "eu": "Gasteizko Udala · 1865eko zabalgunearen laburpena",
+                "es": "Ayuntamiento · Síntesis sobre el ensanche de 1865"
+              }
+            },
+            {
+              "url": "https://www.vitoria-gasteiz.org/http/wb021/contenidosEstaticos/especial/peri/2025/PERI_CM_Inicial_1a_Memoria_informativa.pdf#page=20",
+              "label": {
+                "eu": "Gasteizko Udala · Erdi Aroko hirigunearen eta trantsizioaren memoria",
+                "es": "Ayuntamiento · Memoria del casco medieval y la transición al llano"
+              }
+            }
+          ],
+          "primaryExcerpts": [
+            {
+              "ready": false,
+              "todo": "TODO: añadir extracto breve verificado del expediente del Plan de Ensanche de 1865 o nomenclátor municipal sobre el cambio de nombre de calle de la Estación a Eduardo Dato."
+            }
+          ],
+          "bibliography": [
+            {
+              "ready": false,
+              "todo": "TODO: añadir referencia bibliográfica completa (autor, título, editorial, año y páginas) de Antonio Rivera u otros estudios sobre la burguesía y el Ensanche decimonónico de Vitoria-Gasteiz."
+            }
+          ]
+        },
+        "photos": [
+          {
+            "id": "dato-1911",
+            "title": {
+              "eu": "Dato, Geltoki kalea zenean",
+              "es": "Dato cuando aún era la calle de la Estación"
+            },
+            "year": {
+              "eu": "1911 (katalogoa)",
+              "es": "1911 (catálogo)"
+            },
+            "author": "Pío Luis Larrañaga",
+            "archive": {
+              "eu": "Photo Araba · Arabako Probintziako Agiritegi Historikoa",
+              "es": "Photo Araba · Archivo Histórico Provincial de Álava"
+            },
+            "archiveUrl": "https://photo.araba.eus/s/photoaraba/item/117655",
+            "signature": "ES.01059.AHPA.POS.02768",
+            "license": "CC BY-NC-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+            "imageUrl": "city/photos/dato-1911.webp",
+            "mapPhotoUrl": "mapa.html?foto=dato-1911",
+            "cameraNote": {
+              "eu": "Dato kalearen hasieratik gertu, Posta kalean (ezkerrean 1. zenbakiko Café Universal); balkoia edo puntu zehatza ez da ezagutzen.",
+              "es": "Vista aproximada desde el arranque de Dato junto a Postas (a la izquierda, Café Universal n.º 1); no se conoce el balcón exacto."
+            }
+          },
+          {
+            "id": "dato-1958",
+            "title": {
+              "eu": "Dato kalea geltokirantz, 1958an",
+              "es": "Dato hacia la estación en 1958"
+            },
+            "year": {
+              "eu": "1958ko irailaren 18a",
+              "es": "18 de septiembre de 1958"
+            },
+            "author": "Schommer Koch",
+            "archive": {
+              "eu": "Photo Araba · Arabako Lurralde Historikoaren Agiritegia",
+              "es": "Photo Araba · Archivo del Territorio Histórico de Álava"
+            },
+            "archiveUrl": "https://photo.araba.eus/s/photoaraba/item/99248",
+            "signature": "ES.01059.ATHA.SCH.PC.23479",
+            "license": "CC BY-NC-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+            "imageUrl": "city/photos/dato-1958.webp",
+            "mapPhotoUrl": "mapa.html?foto=dato-1958",
+            "cameraNote": {
+              "eu": "Gutxi gorabeherako puntua Dato kaleko 24aren ondoan (Zulueta botika erreferentzia gisa), hegoalderantz begira.",
+              "es": "Punto aproximado junto a Dato 24 (tomando la farmacia Zulueta como referencia), mirando hacia la estación."
+            }
+          }
+        ]
+      },
+      {
+        "id": "geltokia",
+        "pos": [49.47, 70.59],
+        "year": "1958",
+        "name": {
+          "eu": "Geltokia",
+          "es": "La estación"
+        },
+        "title": {
+          "eu": "Hiria trenbidearen bi aldeetan",
+          "es": "La ciudad a ambos lados de la vía"
+        },
+        "story": {
+          "eu": "Trenbidea XIX. mendean iritsi zen; gaur egungo geltokiaren eraikina, ordea, 1934koa da. Ez dira gauza bera trenaren etorrera eta gaur ikusten dugun eraikinaren historia.",
+          "es": "El ferrocarril llegó en el siglo XIX, pero el edificio actual de la estación es de 1934. La llegada del tren y la historia del edificio que vemos hoy son dos cosas distintas."
+        },
+        "look": {
+          "eu": "Alderatu trenbidearen bi aldeak 1958ko eta 2024ko irudietan. Zer aldatu da gehien?",
+          "es": "Compara ambos lados de la vía en las vistas de 1958 y 2024. ¿Qué ha cambiado más?"
+        },
+        "source": {
+          "url": "https://www.adif.es/w/vitoria-gasteiz",
+          "label": {
+            "eu": "Geltokiaren fitxa, Adif",
+            "es": "Ficha de la estación, Adif"
+          }
+        },
+        "deepDive": {
+          "socioHistorical": {
+            "eu": "Geltokia hegoaldeko lautadan kokatu zen Madril–Irun linearen trazadura errazteko eta hiri zaharretik kanpo lur zabala izateko. Trenbideak kanpo-lotura eta hazkundea bultzatu zituen, baina aldi berean hesi fisiko eta sozial gisa jokatu zuen hamarkadetan, erdigune burgesa eta trenbideaz bestaldeko eremua bereiziz.",
+            "es": "La estación se emplazó en el llano meridional para facilitar el paso de la línea Madrid–Irún y disponer de playa de vías fuera del casco antiguo. El ferrocarril actuó a la vez como motor económico y como barrera física y social que marcó durante décadas la frontera entre el Ensanche y el sur urbano."
+          },
+          "cartographic": {
+            "eu": "Konparadoreko 1958ko irudia Arabako 1958ko aireko hegaldi historikoaren ortoargazkia da (Eusko Jaurlaritza / geoEuskadi). Hurbileko data duen 1956–57ko Vuelo Americano (B seriea) hegaldi fotogrametrikoa beste serie bat da, eta hiriaren atlas osoan alderatu daiteke.",
+            "es": "La vista de 1958 del comparador procede del vuelo aéreo histórico de Álava de 1958 publicado por geoEuskadi (Gobierno Vasco). Conviene distinguirla del Vuelo Americano Serie B (1956–57), un levantamiento fotogramétrico anterior disponible también en el atlas completo."
+          },
+          "relatedMapLink": {
+            "href": "mapa.html?izq=1956-57&der=2025",
+            "label": {
+              "eu": "Alderatu 1956–57ko Vuelo Americano (B seriea) atlasean",
+              "es": "Comparar el Vuelo Americano Serie B (1956–57) en el atlas"
+            }
+          },
+          "sources": [
+            {
+              "url": "https://www.euskadi.eus/gobierno-vasco/-/noticia/2025/alava-aire-1958-ventana-al-pasado-ahora-accesible-geoeuskadi/",
+              "label": {
+                "eu": "Eusko Jaurlaritza · 1958ko Arabako aireko ortoargazkiaren aurkezpena",
+                "es": "Gobierno Vasco · Presentación de la ortofoto histórica de Álava de 1958"
+              }
+            },
+            {
+              "url": "https://www.vitoria-gasteiz.org/docs/wb021/contenidosEstaticos/adjuntos/es/39/71/93971.pdf#page=29",
+              "label": {
+                "eu": "Gasteizko Udala · Hiri-hazkundea eta biztanleria",
+                "es": "Ayuntamiento · Crecimiento urbano y población"
+              }
+            }
+          ],
+          "primaryExcerpts": [
+            {
+              "ready": false,
+              "todo": "TODO: añadir cita breve verificada sobre la llegada del ferrocarril del Norte a Vitoria (1862) o el proyecto de reforma de la estación (1934) con referencia de archivo o prensa histórica."
+            }
+          ],
+          "bibliography": [
+            {
+              "ready": false,
+              "todo": "TODO: añadir referencia bibliográfica completa (autor, título, editorial, año y páginas) sobre el ferrocarril como barrera urbana y la transformación de la ciudad industrial (p. ej. Antonio Rivera u otros historiadores)."
+            }
+          ]
+        },
+        "photos": [
+          {
+            "id": "estacion",
+            "title": {
+              "eu": "Dato kalea geltokitik",
+              "es": "Dato desde la estación"
+            },
+            "year": {
+              "eu": "1940–1960 (gutxi gorabehera)",
+              "es": "1940–1960 (aprox.)"
+            },
+            "author": "López de Guereñu",
+            "archive": {
+              "eu": "Photo Araba · Arabako Lurralde Historikoaren Agiritegia",
+              "es": "Photo Araba · Archivo del Territorio Histórico de Álava"
+            },
+            "archiveUrl": "https://photo.araba.eus/s/photoaraba/item/53698",
+            "signature": "ES.01059.ATHA.GUE.CD.04229",
+            "license": "CC BY-NC-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+            "imageUrl": "city/photos/estacion.webp",
+            "mapPhotoUrl": "mapa.html?foto=estacion",
+            "cameraNote": {
+              "eu": "Geltoki barrutik Dato kalerantz begira hartutako irudia; gutxi gorabeherako kokapena eraikinean.",
+              "es": "Vista hacia la calle Dato desde el interior de la estación; posición aproximada en el edificio."
+            }
+          },
+          {
+            "id": "andenes-estacion-norte-1951-59",
+            "title": {
+              "eu": "Trenak eta bidaiariak Iparraldeko Geltokiko nasetan",
+              "es": "Trenes y viajeros en los andenes de la Estación del Norte"
+            },
+            "year": {
+              "eu": "1951–1959 (katalogoa)",
+              "es": "1951–1959 (catálogo)"
+            },
+            "author": "Vicente Martín López Martínez",
+            "archive": {
+              "eu": "Photo Araba · Arabako Lurralde Historikoaren Agiritegia",
+              "es": "Photo Araba · Archivo del Territorio Histórico de Álava"
+            },
+            "archiveUrl": "https://photo.araba.eus/s/photoaraba/item/100890",
+            "signature": "ATHA-VIC-A01-H57-F05-N3",
+            "license": "CC BY-NC-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+            "imageUrl": "city/photos/andenes-estacion-norte-1951-59.webp",
+            "mapPhotoUrl": "mapa.html?foto=andenes-estacion-norte-1951-59",
+            "cameraNote": {
+              "eu": "Nasetako eremua markatzen du; artxiboak ez du zehazten trenbidea ezta kameraren puntu zehatza ere.",
+              "es": "Vista hacia los andenes de la estación; no identifica la vía concreta ni el punto exacto de toma."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "story1181": {
+    "deepDive": {
+      "socioHistorical": {
+        "eu": "1181eko foruak Nafarroako Antso VI.a Jakitunaren estrategia politiko eta defentsiboan kokatzen du hiribildu berria (Nova Victoria), baina ez zen hutsetik sortu: muinoaren gainean bazen lehendik Gasteiz izeneko herrixka bat, nekazaritza-jarduerarekin, elizarekin eta lehen babes-egiturekin.",
+        "es": "El fuero de 1181 responde a la estrategia política y defensiva de Sancho VI el Sabio de Navarra al fundar la villa de Nova Victoria, pero no partió de un espacio vacío: sobre la colina existía previamente la aldea de Gasteiz, con viviendas, espacios productivos y estructuras defensivas anteriores."
+      },
+      "cartographic": {
+        "eu": "XII. mendetik ez dago Gasteizko plano garaikiderik; horregatik, hirigune historikoaren gaurko morfologiak (kale kontzentrikoek, harresiaren trazadurak eta Santa Maria katedraleko indusketek) funtzionatzen dute iturri espazial gisa, dokumentazio idatziarekin batera irakurrita.",
+        "es": "No conservamos planos coetáneos del siglo XII; por ello, la morfología actual de la almendra medieval —calles concéntricas, trazado de la muralla y estratigrafía excavada en torno a Santa María— actúa como fuente espacial complementaria del documento foral."
+      },
+      "relatedMapLink": {
+        "href": "mapa.html?fase=origenes",
+        "label": {
+          "eu": "Ikusi hasierako Gasteizko mugarriak atlasean",
+          "es": "Ver los hitos del Gasteiz primitivo en el atlas"
+        }
+      },
+      "sources": [
+        {
+          "url": "https://www.catedralvitoria.eus/es/restauracion-patrimonio/14/excavacion-arqueologica-1997-2007/",
+          "label": {
+            "eu": "Santa Maria Katedrala Fundazioa · 1997–2007ko indusketa arkeologikoak",
+            "es": "Fundación Catedral Santa María · Excavaciones arqueológicas (1997–2007)"
+          }
+        },
+        {
+          "url": "https://www.catedralvitoria.eus/es/actualidad/1447/visitas-a-la-antigua-muralla-medieval-s-xi-de-la-c",
+          "label": {
+            "eu": "Santa Maria Katedrala Fundazioa · XI. mendeko harresi-atala",
+            "es": "Fundación Catedral Santa María · Tramo recuperado de la muralla (s. XI)"
+          }
+        },
+        {
+          "url": "https://www.vitoria-gasteiz.org/docs/wb021/contenidosEstaticos/adjuntos/es/07/57/80757.pdf#page=3",
+          "label": {
+            "eu": "Gasteizko Udala · Erdi Aroko hirigunearen bilakaera",
+            "es": "Ayuntamiento · Evolución del casco medieval"
+          }
+        }
+      ],
+      "primaryExcerpts": [
+        {
+          "ready": false,
+          "todo": "TODO: añadir cita breve verificada del Fuero de 1181 (mención explícita a 'Gasteiz' y 'Nova Victoria') con referencia a la edición crítica utilizada."
+        }
+      ],
+      "bibliography": [
+        {
+          "ready": false,
+          "todo": "TODO: añadir referencia bibliográfica completa (título, editorial, año y páginas) de Agustín Azkarate y José Luis Solaun sobre la arqueología de la aldea de Gasteiz."
+        },
+        {
+          "ready": false,
+          "todo": "TODO: añadir referencia bibliográfica completa (título, editorial, año y páginas) de José Ramón Díaz de Durana sobre la sociedad y economía medieval de Vitoria y Álava."
+        }
+      ]
+    }
+  }
+}

@@ -59,7 +59,7 @@ def check_js_syntax() -> None:
 
 
 def check_json_files() -> None:
-    for jf in [ROOT / "vercel.json", *sorted((DIST / "city").glob("*.json"))]:
+    for jf in [ROOT / "vercel.json", DIST / "cuadernos.json", *sorted((DIST / "city").glob("*.json"))]:
         try:
             json.loads(jf.read_text(encoding="utf-8"))
         except Exception as exc:
@@ -71,9 +71,12 @@ def check_translations() -> None:
     idx = (DIST / "index.html").read_text(encoding="utf-8")
     appjs = (DIST / "app.js").read_text(encoding="utf-8")
     data_t = set(re.findall(r'data-t="([^"]+)"', idx))
-    app_es = set(re.findall(r'(?:[\{,]\s*)([A-Za-z0-9_]+)\s*:', appjs.split("const initial=")[0]))
+    data_label = set(re.findall(r'data-label="([^"]+)"', idx))
+    app_es = set(re.findall(r'(?:[\{,]\s*)([A-Za-z0-9_]+)\s*:', appjs.split("const initial")[0]))
     for k in sorted(data_t - app_es):
         err(f"index.html data-t='{k}' missing in dist/app.js es dictionary")
+    for k in sorted(data_label - app_es):
+        err(f"index.html data-label='{k}' missing in dist/app.js es dictionary")
 
     # mapa.html <-> city.js
     mapa = (DIST / "mapa.html").read_text(encoding="utf-8")
@@ -206,10 +209,82 @@ def check_map_assets() -> None:
         err("Missing dist/favicon.svg")
 
 
+def _require_bilingual(obj: dict, field: str, ctx: str) -> None:
+    val = obj.get(field)
+    if not isinstance(val, dict) or not val.get("eu") or not val.get("es"):
+        err(f"{ctx} missing EU/ES text in '{field}'")
+
+
+def check_cuadernos() -> None:
+    cpath = DIST / "cuadernos.json"
+    if not cpath.exists():
+        err("Missing dist/cuadernos.json")
+        return
+    data = json.loads(cpath.read_text(encoding="utf-8"))
+
+    for ch in data.get("chapters", []):
+        cid = ch.get("id", "<missing>")
+        if ch.get("status") not in ("available", "planned"):
+            err(f"cuadernos.json chapter '{cid}' has invalid status '{ch.get('status')}'")
+        for f in ("kind", "title", "period", "summary"):
+            _require_bilingual(ch, f, f"cuadernos.json chapter '{cid}'")
+
+    for layer in data.get("atlasLayers", []):
+        lid = layer.get("id", "<missing>")
+        st = layer.get("status")
+        if st not in ("available", "planned"):
+            err(f"cuadernos.json atlasLayer '{lid}' has invalid status '{st}'")
+        for f in ("label", "heading", "summary", "cartographicContext"):
+            _require_bilingual(layer, f, f"cuadernos.json atlasLayer '{lid}'")
+        if st == "available":
+            img = layer.get("image")
+            if not img or not (DIST / img).exists():
+                err(f"cuadernos.json available layer '{lid}' missing image: {img}")
+
+    jumps = data.get("urbanJumps", [])
+    if len(jumps) != 3:
+        err(f"cuadernos.json expected 3 urbanJumps, found {len(jumps)}")
+    for j in jumps:
+        jid = j.get("id", "<missing>")
+        for f in ("period", "title", "summary"):
+            _require_bilingual(j, f, f"cuadernos.json urbanJump '{jid}'")
+        for lnk in j.get("links", []):
+            _require_bilingual(lnk, "label", f"cuadernos.json urbanJump '{jid}' link")
+
+    stops = data.get("route", {}).get("stops", [])
+    if not stops:
+        err("cuadernos.json route.stops is empty")
+    for s in stops:
+        sid = s.get("id", "<missing>")
+        for f in ("name", "title", "story", "look"):
+            _require_bilingual(s, f, f"cuadernos.json stop '{sid}'")
+        dd = s.get("deepDive", {})
+        for f in ("socioHistorical", "cartographic"):
+            _require_bilingual(dd, f, f"cuadernos.json stop '{sid}' deepDive")
+        photos = s.get("photos", [])
+        if not photos:
+            err(f"cuadernos.json stop '{sid}' has no photos")
+        for p in photos:
+            pid = p.get("id", "<missing>")
+            for f in ("title", "year", "archive", "cameraNote"):
+                _require_bilingual(p, f, f"cuadernos.json stop '{sid}' photo '{pid}'")
+            for req in ("author", "signature", "license", "imageUrl"):
+                if not p.get(req):
+                    err(f"cuadernos.json stop '{sid}' photo '{pid}' missing '{req}'")
+            img_url = p.get("imageUrl", "")
+            if img_url and not img_url.startswith("TODO:") and not (DIST / img_url).exists():
+                err(f"cuadernos.json stop '{sid}' photo '{pid}' image missing on disk: dist/{img_url}")
+
+    s1181 = data.get("story1181", {}).get("deepDive", {})
+    for f in ("socioHistorical", "cartographic"):
+        _require_bilingual(s1181, f, "cuadernos.json story1181 deepDive")
+
+
 def main() -> int:
     check_js_syntax()
     check_json_files()
     check_translations()
+    check_cuadernos()
     feat_ids = check_history_layers()
     check_photos(feat_ids)
     check_map_assets()
