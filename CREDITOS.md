@@ -14,61 +14,61 @@
 
 | Archivo | Autoría y referencia de archivo | Catálogo |
 | --- | --- | --- |
-| `santa-maria.jpg` | López de Guereñu · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.GUE.CD.15981 | [Photo Araba 66283](https://photo.araba.eus/s/photoaraba/item/66283) |
-| `provincia-1925.jpg` | Gonzalo Busto · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.GON.CD.0446 | [Photo Araba 25548](https://photo.araba.eus/s/photoaraba/item/25548) |
-| `portalon-1955.jpg` | Schommer Koch · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.SCH.PC.23323 | [Photo Araba 99164](https://photo.araba.eus/s/photoaraba/item/99164) |
-| `florida-quiosco.jpg` | Schommer Koch · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.SCH.PC.23715 | [Photo Araba 99331](https://photo.araba.eus/s/photoaraba/item/99331) |
-| `correria-14.jpg` | Schommer Koch · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.SCH.PC.23326 | [Photo Araba 99167](https://photo.araba.eus/s/photoaraba/item/99167) |
-| `plaza-nueva.jpg` | Pío Luis Larrañaga · Archivo Histórico Provincial de Álava · ES.01059.AHPA.POS.02756 | [Photo Araba 117643](https://photo.araba.eus/s/photoaraba/item/117643) |
-| `virgen-blanca.jpg` | Librería General (Vitoria) · Archivo Histórico Provincial de Álava · ES.01059.AHPA.POS.02800 | [Photo Araba 117687](https://photo.araba.eus/s/photoaraba/item/117687) |
-| `dato-1911.jpg` | Pío Luis Larrañaga · Archivo Histórico Provincial de Álava · ES.01059.AHPA.POS.02768 | [Photo Araba 117655](https://photo.araba.eus/s/photoaraba/item/117655) |
-| `dato-1958.jpg` | Schommer Koch · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.SCH.PC.23479 | [Photo Araba 99248](https://photo.araba.eus/s/photoaraba/item/99248) |
-| `estacion.jpg` | López de Guereñu · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.GUE.CD.04229 | [Photo Araba 53698](https://photo.araba.eus/s/photoaraba/item/53698) |
-| `arca.jpg` | Schommer Koch · Archivo del Territorio Histórico de Álava · ATHA-SCH-PC-23681 | [Photo Araba 99321](https://photo.araba.eus/s/photoaraba/item/99321) |
-| `prado.jpg` | Schommer Koch · Archivo del Territorio Histórico de Álava · ATHA-SCH-PC-23665 | [Photo Araba 99312](https://photo.araba.eus/s/photoaraba/item/99312) |
-| `florida-dato.jpg` | Schommer Koch · Archivo del Territorio Histórico de Álava · ATHA-SCH-PC-23623 | [Photo Araba 99297](https://photo.araba.eus/s/photoaraba/item/99297) |
-| `gamarra-1964.jpg` | Schommer Koch · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.SCH.PC.25748 | [Photo Araba 160210](https://photo.araba.eus/s/photoaraba/item/160210) |
-| `abetxuko-panorama.jpg` | López de Guereñu · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.GUE.CD.12927 | [Photo Araba 71421](https://photo.araba.eus/s/photoaraba/item/71421) |
-| `correos-abastos.jpg` | López de Guereñu · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.GUE.CD.16249 | [Photo Araba 66258](https://photo.araba.eus/s/photoaraba/item/66258) |
-| `errekaleor-1962.jpg` | Schommer Koch · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.SCH.PC.24213 | [Photo Araba 99560](https://photo.araba.eus/s/photoaraba/item/99560) |
-| `adurtza-1962.jpg` | Schommer Koch · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.SCH.PC.24141 | [Photo Araba 99537](https://photo.araba.eus/s/photoaraba/item/99537) |
-| `general-alava-antes.jpg` | Schommer Koch · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.SCH.PC.25963 | [Photo Araba 160269](https://photo.araba.eus/s/photoaraba/item/160269) |
-| `general-alava-fuente.jpg` | Schommer Koch · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.SCH.PC.07573 | [Photo Araba 32653](https://photo.araba.eus/s/photoaraba/item/32653) |
-| `zaramaga-primera-piedra.jpg` | Schommer Koch · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.SCH.PC.24633 | [Photo Araba 99724](https://photo.araba.eus/s/photoaraba/item/99724) |
-| `san-cristobal-jardines.jpg` | Schommer Koch · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.SCH.PC.24166 | [Photo Araba 99547](https://photo.araba.eus/s/photoaraba/item/99547) |
-| `judimendi-polvorin-1972.jpg` | Schommer Koch · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.SCH.PC.24130 | [Photo Araba 99530](https://photo.araba.eus/s/photoaraba/item/99530) |
-| `fronton-vitoriano-cubierta-1961.jpg` | Schommer Koch · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.SCH.PC.25732 | [Photo Araba 160203](https://photo.araba.eus/s/photoaraba/item/160203) |
-| `fronton-vitoriano-renovado-1962.jpg` | Schommer Koch · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.SCH.PC.25733 | [Photo Araba 160204](https://photo.araba.eus/s/photoaraba/item/160204) |
-| `mercado-santa-barbara-1973.jpg` | Schommer Koch · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.SCH.PC.25922 | [Photo Araba 160252](https://photo.araba.eus/s/photoaraba/item/160252) |
-| `casino-artista-1909.jpg` | Pío Luis Larrañaga · Thomas-Barcelona · Archivo Histórico Provincial de Álava · ES.01059.AHPA.POS.00018 | [Photo Araba 114936](https://photo.araba.eus/s/photoaraba/item/114936) |
-| `casino-artista-derribo-1968.jpg` | Schommer Koch · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.SCH.PC.28123 | [Photo Araba 160677](https://photo.araba.eus/s/photoaraba/item/160677) |
-| `florida-quiosco-1909.jpg` | Thomas-Barcelona · Archivo Histórico Provincial de Álava · ES.01059.AHPA.POS.00020 | [Photo Araba 114938](https://photo.araba.eus/s/photoaraba/item/114938) |
-| `arana-trenico-barreras-1960.jpg` | Fondo Schommer Koch · Archivo del Territorio Histórico de Álava · ATHA-SCH-PC-24065 | [Photo Araba 99495](https://photo.araba.eus/s/photoaraba/item/99495) |
-| `arana-trenico-calle-1960.jpg` | Fondo Schommer Koch · Archivo del Territorio Histórico de Álava · ATHA-SCH-PC-24062 | [Photo Araba 99495](https://photo.araba.eus/s/photoaraba/item/99495) |
-| `calle-mercado-carcel-1909.jpg` | Pío Luis Larrañaga · Thomas-Barcelona · Archivo Histórico Provincial de Álava · ES.01059.AHPA.POS.00036 | [Photo Araba 114953](https://photo.araba.eus/s/photoaraba/item/114953) |
-| `castilla-inundacion-acceso-1960.jpg` | Fondo Schommer Koch · Archivo del Territorio Histórico de Álava · ATHA-SCH-PC-24409 | [Photo Araba 99636](https://photo.araba.eus/s/photoaraba/item/99636) |
-| `castilla-inundacion-bajo-puente-1960.jpg` | Fondo Schommer Koch · Archivo del Territorio Histórico de Álava · ATHA-SCH-PC-24412 | [Photo Araba 99636](https://photo.araba.eus/s/photoaraba/item/99636) |
-| `abastos-fachada-1963.jpg` | Alberto Schommer Koch · Archivo del Territorio Histórico de Álava · ATHA-SCH-PC-25919 | [Photo Araba 160251](https://photo.araba.eus/s/photoaraba/item/160251) |
-| `abastos-lateral-1963.jpg` | Alberto Schommer Koch · Archivo del Territorio Histórico de Álava · ATHA-SCH-PC-25917 | [Photo Araba 160251](https://photo.araba.eus/s/photoaraba/item/160251) |
-| `andenes-estacion-norte-1951-59.jpg` | Vicente Martín López Martínez · Archivo del Territorio Histórico de Álava · ATHA-VIC-A01-H57-F05-N3 | [Photo Araba 100890](https://photo.araba.eus/s/photoaraba/item/100890) |
-| `arkaia-capitel-romanico-1940-60.jpg` | Gerardo López de Guereñu Galarraga · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.GUE.CD.06302 | [Photo Araba 62254](https://photo.araba.eus/s/photoaraba/item/62254) |
-| `arkaia-palacio-escudo-1940-60.jpg` | Gerardo López de Guereñu Galarraga · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.GUE.CD.09111 | [Photo Araba 67517](https://photo.araba.eus/s/photoaraba/item/67517) |
-| `arkaia-portada-romanica-1940-60.jpg` | Gerardo López de Guereñu Galarraga · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.GUE.CD.06301 | [Photo Araba 62253](https://photo.araba.eus/s/photoaraba/item/62253) |
-| `artes-oficios-primera-piedra-1919.jpg` | Gonzalo Busto · Archivo del Territorio Histórico de Álava · ATHA-GON-CD-0356 | [Photo Araba 26118](https://photo.araba.eus/s/photoaraba/item/26118) |
-| `el-mineral-fuente-1970.jpg` | Alberto Schommer Koch · Archivo del Territorio Histórico de Álava · ATHA-SCH-PC-24308 | [Photo Araba 99590](https://photo.araba.eus/s/photoaraba/item/99590) |
-| `gobeo-puente-san-pedro-1940-60.jpg` | Gerardo López de Guereñu Galarraga · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.GUE.CD.14077 | [Photo Araba 68635](https://photo.araba.eus/s/photoaraba/item/68635) |
-| `gobeo-san-pedro-inmaculada-1940-60.jpg` | Gerardo López de Guereñu Galarraga · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.GUE.CD.22242 | [Photo Araba 62277](https://photo.araba.eus/s/photoaraba/item/62277) |
-| `judimendi-campa-1959.jpg` | Alberto Schommer Koch · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.SCH.PC.24128 | [Photo Araba 99529](https://photo.araba.eus/s/photoaraba/item/99529) |
-| `judimendi-monolito-1959.jpg` | Alberto Schommer Koch · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.SCH.PC.24125 | [Photo Araba 99529](https://photo.araba.eus/s/photoaraba/item/99529) |
-| `lopidana-iglesia-exterior-1940-60.jpg` | Gerardo López de Guereñu Galarraga · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.GUE.CD.02126 | [Photo Araba 49515](https://photo.araba.eus/s/photoaraba/item/49515) |
-| `lopidana-portada-1940-60.jpg` | Gerardo López de Guereñu Galarraga · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.GUE.CD.02127 | [Photo Araba 49516](https://photo.araba.eus/s/photoaraba/item/49516) |
-| `lovaina-desde-canciller-1962.jpg` | Alberto Schommer Koch · Archivo del Territorio Histórico de Álava · ATHA-SCH-PC-23275 | [Photo Araba 35216](https://photo.araba.eus/s/photoaraba/item/35216) |
-| `mendizorrotza-grada-1950-59.jpg` | Vicente Martín López Martínez · Archivo del Territorio Histórico de Álava · ATHA-VIC-A01-H58-F04-N5 | [Photo Araba 100900](https://photo.araba.eus/s/photoaraba/item/100900) |
-| `mendizorrotza-torreta-radio-1962.jpg` | Alberto Schommer Koch · Archivo del Territorio Histórico de Álava · ATHA-SCH-PC-25661 | [Photo Araba 160192](https://photo.araba.eus/s/photoaraba/item/160192) |
-| `prado-capilla-arboles-1940-60.jpg` | Gerardo López de Guereñu Galarraga · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.GUE.CD.19493 | [Photo Araba 65730](https://photo.araba.eus/s/photoaraba/item/65730) |
-| `prado-capilla-casa-1940-60.jpg` | Gerardo López de Guereñu Galarraga · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.GUE.CD.19548 | [Photo Araba 65731](https://photo.araba.eus/s/photoaraba/item/65731) |
-| `san-vicente-paul-capilla-1940-60.jpg` | Gerardo López de Guereñu Galarraga · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.GUE.CD.20792 | [Photo Araba 57384](https://photo.araba.eus/s/photoaraba/item/57384) |
-| `verastegui-estacion-nieve-1960.jpg` | Alberto Schommer Koch · Archivo del Territorio Histórico de Álava · ATHA-SCH-PC-24071 | [Photo Araba 99498](https://photo.araba.eus/s/photoaraba/item/99498) |
-| `otazu-vista-pueblo-1978.jpg` | Fondo Diputación (autor no indicado) · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.DIP.PP.14312 | [Photo Araba 23411](https://photo.araba.eus/s/photoaraba/item/23411) |
-| `otazu-portada-san-martin-1940-60.jpg` | Gerardo López de Guereñu Galarraga · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.GUE.CD.02933 | [Photo Araba 51122](https://photo.araba.eus/s/photoaraba/item/51122) |
-| `otazu-crucero-1940-60.jpg` | Gerardo López de Guereñu Galarraga · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.GUE.CD.02935 | [Photo Araba 51124](https://photo.araba.eus/s/photoaraba/item/51124) |
+| `santa-maria.webp` | López de Guereñu · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.GUE.CD.15981 | [Photo Araba 66283](https://photo.araba.eus/s/photoaraba/item/66283) |
+| `provincia-1925.webp` | Gonzalo Busto · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.GON.CD.0446 | [Photo Araba 25548](https://photo.araba.eus/s/photoaraba/item/25548) |
+| `portalon-1955.webp` | Schommer Koch · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.SCH.PC.23323 | [Photo Araba 99164](https://photo.araba.eus/s/photoaraba/item/99164) |
+| `florida-quiosco.webp` | Schommer Koch · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.SCH.PC.23715 | [Photo Araba 99331](https://photo.araba.eus/s/photoaraba/item/99331) |
+| `correria-14.webp` | Schommer Koch · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.SCH.PC.23326 | [Photo Araba 99167](https://photo.araba.eus/s/photoaraba/item/99167) |
+| `plaza-nueva.webp` | Pío Luis Larrañaga · Archivo Histórico Provincial de Álava · ES.01059.AHPA.POS.02756 | [Photo Araba 117643](https://photo.araba.eus/s/photoaraba/item/117643) |
+| `virgen-blanca.webp` | Librería General (Vitoria) · Archivo Histórico Provincial de Álava · ES.01059.AHPA.POS.02800 | [Photo Araba 117687](https://photo.araba.eus/s/photoaraba/item/117687) |
+| `dato-1911.webp` | Pío Luis Larrañaga · Archivo Histórico Provincial de Álava · ES.01059.AHPA.POS.02768 | [Photo Araba 117655](https://photo.araba.eus/s/photoaraba/item/117655) |
+| `dato-1958.webp` | Schommer Koch · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.SCH.PC.23479 | [Photo Araba 99248](https://photo.araba.eus/s/photoaraba/item/99248) |
+| `estacion.webp` | López de Guereñu · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.GUE.CD.04229 | [Photo Araba 53698](https://photo.araba.eus/s/photoaraba/item/53698) |
+| `arca.webp` | Schommer Koch · Archivo del Territorio Histórico de Álava · ATHA-SCH-PC-23681 | [Photo Araba 99321](https://photo.araba.eus/s/photoaraba/item/99321) |
+| `prado.webp` | Schommer Koch · Archivo del Territorio Histórico de Álava · ATHA-SCH-PC-23665 | [Photo Araba 99312](https://photo.araba.eus/s/photoaraba/item/99312) |
+| `florida-dato.webp` | Schommer Koch · Archivo del Territorio Histórico de Álava · ATHA-SCH-PC-23623 | [Photo Araba 99297](https://photo.araba.eus/s/photoaraba/item/99297) |
+| `gamarra-1964.webp` | Schommer Koch · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.SCH.PC.25748 | [Photo Araba 160210](https://photo.araba.eus/s/photoaraba/item/160210) |
+| `abetxuko-panorama.webp` | López de Guereñu · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.GUE.CD.12927 | [Photo Araba 71421](https://photo.araba.eus/s/photoaraba/item/71421) |
+| `correos-abastos.webp` | López de Guereñu · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.GUE.CD.16249 | [Photo Araba 66258](https://photo.araba.eus/s/photoaraba/item/66258) |
+| `errekaleor-1962.webp` | Schommer Koch · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.SCH.PC.24213 | [Photo Araba 99560](https://photo.araba.eus/s/photoaraba/item/99560) |
+| `adurtza-1962.webp` | Schommer Koch · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.SCH.PC.24141 | [Photo Araba 99537](https://photo.araba.eus/s/photoaraba/item/99537) |
+| `general-alava-antes.webp` | Schommer Koch · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.SCH.PC.25963 | [Photo Araba 160269](https://photo.araba.eus/s/photoaraba/item/160269) |
+| `general-alava-fuente.webp` | Schommer Koch · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.SCH.PC.07573 | [Photo Araba 32653](https://photo.araba.eus/s/photoaraba/item/32653) |
+| `zaramaga-primera-piedra.webp` | Schommer Koch · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.SCH.PC.24633 | [Photo Araba 99724](https://photo.araba.eus/s/photoaraba/item/99724) |
+| `san-cristobal-jardines.webp` | Schommer Koch · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.SCH.PC.24166 | [Photo Araba 99547](https://photo.araba.eus/s/photoaraba/item/99547) |
+| `judimendi-polvorin-1972.webp` | Schommer Koch · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.SCH.PC.24130 | [Photo Araba 99530](https://photo.araba.eus/s/photoaraba/item/99530) |
+| `fronton-vitoriano-cubierta-1961.webp` | Schommer Koch · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.SCH.PC.25732 | [Photo Araba 160203](https://photo.araba.eus/s/photoaraba/item/160203) |
+| `fronton-vitoriano-renovado-1962.webp` | Schommer Koch · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.SCH.PC.25733 | [Photo Araba 160204](https://photo.araba.eus/s/photoaraba/item/160204) |
+| `mercado-santa-barbara-1973.webp` | Schommer Koch · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.SCH.PC.25922 | [Photo Araba 160252](https://photo.araba.eus/s/photoaraba/item/160252) |
+| `casino-artista-1909.webp` | Pío Luis Larrañaga · Thomas-Barcelona · Archivo Histórico Provincial de Álava · ES.01059.AHPA.POS.00018 | [Photo Araba 114936](https://photo.araba.eus/s/photoaraba/item/114936) |
+| `casino-artista-derribo-1968.webp` | Schommer Koch · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.SCH.PC.28123 | [Photo Araba 160677](https://photo.araba.eus/s/photoaraba/item/160677) |
+| `florida-quiosco-1909.webp` | Thomas-Barcelona · Archivo Histórico Provincial de Álava · ES.01059.AHPA.POS.00020 | [Photo Araba 114938](https://photo.araba.eus/s/photoaraba/item/114938) |
+| `arana-trenico-barreras-1960.webp` | Fondo Schommer Koch · Archivo del Territorio Histórico de Álava · ATHA-SCH-PC-24065 | [Photo Araba 99495](https://photo.araba.eus/s/photoaraba/item/99495) |
+| `arana-trenico-calle-1960.webp` | Fondo Schommer Koch · Archivo del Territorio Histórico de Álava · ATHA-SCH-PC-24062 | [Photo Araba 99495](https://photo.araba.eus/s/photoaraba/item/99495) |
+| `calle-mercado-carcel-1909.webp` | Pío Luis Larrañaga · Thomas-Barcelona · Archivo Histórico Provincial de Álava · ES.01059.AHPA.POS.00036 | [Photo Araba 114953](https://photo.araba.eus/s/photoaraba/item/114953) |
+| `castilla-inundacion-acceso-1960.webp` | Fondo Schommer Koch · Archivo del Territorio Histórico de Álava · ATHA-SCH-PC-24409 | [Photo Araba 99636](https://photo.araba.eus/s/photoaraba/item/99636) |
+| `castilla-inundacion-bajo-puente-1960.webp` | Fondo Schommer Koch · Archivo del Territorio Histórico de Álava · ATHA-SCH-PC-24412 | [Photo Araba 99636](https://photo.araba.eus/s/photoaraba/item/99636) |
+| `abastos-fachada-1963.webp` | Alberto Schommer Koch · Archivo del Territorio Histórico de Álava · ATHA-SCH-PC-25919 | [Photo Araba 160251](https://photo.araba.eus/s/photoaraba/item/160251) |
+| `abastos-lateral-1963.webp` | Alberto Schommer Koch · Archivo del Territorio Histórico de Álava · ATHA-SCH-PC-25917 | [Photo Araba 160251](https://photo.araba.eus/s/photoaraba/item/160251) |
+| `andenes-estacion-norte-1951-59.webp` | Vicente Martín López Martínez · Archivo del Territorio Histórico de Álava · ATHA-VIC-A01-H57-F05-N3 | [Photo Araba 100890](https://photo.araba.eus/s/photoaraba/item/100890) |
+| `arkaia-capitel-romanico-1940-60.webp` | Gerardo López de Guereñu Galarraga · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.GUE.CD.06302 | [Photo Araba 62254](https://photo.araba.eus/s/photoaraba/item/62254) |
+| `arkaia-palacio-escudo-1940-60.webp` | Gerardo López de Guereñu Galarraga · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.GUE.CD.09111 | [Photo Araba 67517](https://photo.araba.eus/s/photoaraba/item/67517) |
+| `arkaia-portada-romanica-1940-60.webp` | Gerardo López de Guereñu Galarraga · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.GUE.CD.06301 | [Photo Araba 62253](https://photo.araba.eus/s/photoaraba/item/62253) |
+| `artes-oficios-primera-piedra-1919.webp` | Gonzalo Busto · Archivo del Territorio Histórico de Álava · ATHA-GON-CD-0356 | [Photo Araba 26118](https://photo.araba.eus/s/photoaraba/item/26118) |
+| `el-mineral-fuente-1970.webp` | Alberto Schommer Koch · Archivo del Territorio Histórico de Álava · ATHA-SCH-PC-24308 | [Photo Araba 99590](https://photo.araba.eus/s/photoaraba/item/99590) |
+| `gobeo-puente-san-pedro-1940-60.webp` | Gerardo López de Guereñu Galarraga · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.GUE.CD.14077 | [Photo Araba 68635](https://photo.araba.eus/s/photoaraba/item/68635) |
+| `gobeo-san-pedro-inmaculada-1940-60.webp` | Gerardo López de Guereñu Galarraga · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.GUE.CD.22242 | [Photo Araba 62277](https://photo.araba.eus/s/photoaraba/item/62277) |
+| `judimendi-campa-1959.webp` | Alberto Schommer Koch · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.SCH.PC.24128 | [Photo Araba 99529](https://photo.araba.eus/s/photoaraba/item/99529) |
+| `judimendi-monolito-1959.webp` | Alberto Schommer Koch · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.SCH.PC.24125 | [Photo Araba 99529](https://photo.araba.eus/s/photoaraba/item/99529) |
+| `lopidana-iglesia-exterior-1940-60.webp` | Gerardo López de Guereñu Galarraga · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.GUE.CD.02126 | [Photo Araba 49515](https://photo.araba.eus/s/photoaraba/item/49515) |
+| `lopidana-portada-1940-60.webp` | Gerardo López de Guereñu Galarraga · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.GUE.CD.02127 | [Photo Araba 49516](https://photo.araba.eus/s/photoaraba/item/49516) |
+| `lovaina-desde-canciller-1962.webp` | Alberto Schommer Koch · Archivo del Territorio Histórico de Álava · ATHA-SCH-PC-23275 | [Photo Araba 35216](https://photo.araba.eus/s/photoaraba/item/35216) |
+| `mendizorrotza-grada-1950-59.webp` | Vicente Martín López Martínez · Archivo del Territorio Histórico de Álava · ATHA-VIC-A01-H58-F04-N5 | [Photo Araba 100900](https://photo.araba.eus/s/photoaraba/item/100900) |
+| `mendizorrotza-torreta-radio-1962.webp` | Alberto Schommer Koch · Archivo del Territorio Histórico de Álava · ATHA-SCH-PC-25661 | [Photo Araba 160192](https://photo.araba.eus/s/photoaraba/item/160192) |
+| `prado-capilla-arboles-1940-60.webp` | Gerardo López de Guereñu Galarraga · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.GUE.CD.19493 | [Photo Araba 65730](https://photo.araba.eus/s/photoaraba/item/65730) |
+| `prado-capilla-casa-1940-60.webp` | Gerardo López de Guereñu Galarraga · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.GUE.CD.19548 | [Photo Araba 65731](https://photo.araba.eus/s/photoaraba/item/65731) |
+| `san-vicente-paul-capilla-1940-60.webp` | Gerardo López de Guereñu Galarraga · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.GUE.CD.20792 | [Photo Araba 57384](https://photo.araba.eus/s/photoaraba/item/57384) |
+| `verastegui-estacion-nieve-1960.webp` | Alberto Schommer Koch · Archivo del Territorio Histórico de Álava · ATHA-SCH-PC-24071 | [Photo Araba 99498](https://photo.araba.eus/s/photoaraba/item/99498) |
+| `otazu-vista-pueblo-1978.webp` | Fondo Diputación (autor no indicado) · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.DIP.PP.14312 | [Photo Araba 23411](https://photo.araba.eus/s/photoaraba/item/23411) |
+| `otazu-portada-san-martin-1940-60.webp` | Gerardo López de Guereñu Galarraga · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.GUE.CD.02933 | [Photo Araba 51122](https://photo.araba.eus/s/photoaraba/item/51122) |
+| `otazu-crucero-1940-60.webp` | Gerardo López de Guereñu Galarraga · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.GUE.CD.02935 | [Photo Araba 51124](https://photo.araba.eus/s/photoaraba/item/51124) |
