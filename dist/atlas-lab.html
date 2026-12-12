@@ -1,0 +1,400 @@
+<!doctype html><html lang="eu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Gasteizko bilakaera airetik, bi garai mapa berean."><meta property="og:type" content="website"><meta property="og:title" content="Gasteiztoria · Hiriaren bilakaera"><meta property="og:description" content="Alderatu Vitoria-Gasteizko 1848–2025 arteko planoak eta ortoargazkiak, mugarri historikoak eta garaiko argazkiak."><meta property="og:image" content="1958.webp"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/svg+xml" href="favicon.svg"><title>Gasteiztoria · Hiriaren bilakaera</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="city.css?v=mapa-bloque3-01"><script defer src="city.js?v=mapa-bloque3-01"></script><meta name="robots" content="noindex"><style>body>header,.cityTitle,.atlasModes,.findBar{display:none!important}
+main.citymain,.citymain .citycard{width:100%;max-width:none;margin:0;padding:0;border:0;border-radius:0}
+#lab{position:relative;height:100dvh;isolation:isolate;color:#103e39;--paper:#fffcf5;--ink:#103e39}
+#lab #frame{height:100%;width:100%}
+#lab .glass,#lab .maptools,#credit{position:absolute;background:var(--paper);color:var(--ink);border:0;border-radius:15px;box-shadow:0 3px 18px #13211d38;padding:7px;gap:6px;align-items:center;display:flex}
+#lab [hidden],#lab.quiet>.glass:not(#quiet),#lab.quiet .maptools,#dock:is(.folded,.exploring) #datesLab,#dock.exploring #fold{display:none!important}
+#lab .glass button,#lab .maptools button{background:transparent;color:var(--ink);border:none;cursor:pointer;font:600 14px system-ui;padding:9px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;min-height:40px}
+#lab .glass button:hover,#lab .maptools button:hover{background:#e5ebe4}
+#lab button:is([aria-pressed=true],[aria-expanded=true]):not(#fold){background:var(--ink);color:white}
+#lab #topLab{top:14px;left:14px;width:min(42%,545px);z-index:3}
+#topLab .citybrand{font:bold 24px Georgia;color:var(--ink);padding:0 8px}
+#topLab #findPlace{display:flex;flex:1;min-width:0;position:relative;width:auto}
+#lab #placeQuery{width:0;flex:1;min-width:0;background:none;border:0;border-left:1px solid #ccc;border-radius:0;font:15px system-ui}
+#lab #options{right:14px;top:14px}
+#lab #quiet{top:14px;left:50%;transform:translateX(-50%);padding:15px;font:600 14px system-ui;cursor:pointer}
+#lab.quiet #quiet{left:auto;right:14px;transform:none}
+#lab #drawer{right:14px;top:82px;width:340px;max-height:calc(100% - 122px);overflow:auto;display:block;padding:18px;z-index:2}
+#drawer header,#bases,#modes{display:flex;align-items:center;justify-content:space-between}
+#drawer header{position:static;background:none;font:bold 26px Georgia;color:var(--ink);border:none}
+#drawer h3{margin:18px 0 6px;font:bold 20px Georgia}
+#lab #closeLayers{font-size:24px}
+#lab #bases button{flex-direction:column;gap:5px;width:32%;padding:5px}
+#bases img{width:100%;height:64px;object-fit:cover;border-radius:8px}
+#drawer #mapOverlays{display:block;padding:0;margin:0}
+#drawer .namesToggle{display:flex;flex-direction:row-reverse;justify-content:space-between;width:100%;margin:0;padding:12px 0;border-bottom:1px solid #deddd5;font:15px system-ui;cursor:pointer}
+#drawer input[type=checkbox]{appearance:none;flex:none;width:38px;height:22px;border-radius:18px;background:#a6aea9;margin:0;cursor:pointer}
+#drawer input[type=checkbox]:checked{background:var(--ink)}
+#drawer input[type=checkbox]:before{content:'';display:block;background:white;width:16px;height:16px;margin:3px;border-radius:50%}
+#drawer input:checked:before{transform:translateX(16px)}
+#extras .storyControls{display:grid;margin-top:8px}
+#lab .maptools{left:15px;top:50%;bottom:auto;right:auto;transform:translateY(-50%);flex-direction:column}
+#lab .maptools button{font-size:22px;min-width:42px}
+#lab .maptools :is(#reset,#fullscreenMap){font-size:0}
+#reset:before{content:'⌂';font-size:25px}
+#fullscreenMap:before{content:'⛶';font-size:24px}
+#lab #dock{bottom:30px;left:50%;transform:translateX(-50%);flex-direction:column;max-width:95%}
+#lab.opened #dock{left:calc(50% - 170px);max-width:calc(100% - 390px)}
+#lab #fold{position:absolute;right:4px;top:6px;font-size:18px}
+#modes{margin:0 32px}
+#modes>div{display:flex}
+#datesLab{width:min(600px,90vw);max-width:100%}
+#lab #credit{bottom:3px;right:6px;padding:3px 7px;font:10px system-ui}
+@media(max-width:1050px){
+#lab #quiet{top:82px;left:14px;transform:none}
+#lab #topLab{width:48%}
+#lab.opened #dock{left:50%;max-width:95%}
+}
+@media(max-width:760px){
+#topLab .citybrand,#lab #shareView{display:none}
+#lab #topLab{left:6px;top:6px;width:calc(100% - 194px)}
+#lab #options{right:6px;top:6px}
+#lab .glass button{font-size:12px;padding:6px}
+#lab #drawer{width:100%;top:auto;bottom:0;right:0;max-height:63%;border-radius:18px 18px 0 0}
+#lab #quiet{top:68px;left:6px;padding:12px}
+#lab .maptools{left:6px;gap:0;padding:2px;top:41%}
+#lab #placeResults{width:90vw}
+#lab #dock{width:96%;padding:4px}
+#lab #datesLab{width:100%}
+#lab .yearsbar label{grid-template-columns:1fr;min-width:0}
+#lab .yearsbar{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+}
+#lab #topLab{width:min(43%,640px)}
+#lab #findPlace{display:flex;align-items:center;gap:4px;position:relative;min-width:0}
+#lab #findPlace :is(input,select,button),#lab #fullControls :is(select,button){border:1px solid #ced8d2;border-radius:9px;min-height:42px;font:500 14px system-ui;color:var(--ink);background:white;cursor:pointer;padding:7px;min-width:0}
+#lab #findPlace input{flex:1;width:0;cursor:text}
+#lab #findPlace select{max-width:105px}
+#lab #findPlace>button,#lab #fullControls button[aria-pressed=true]{background:var(--ink);color:white}
+#lab #placeResults{margin:0;list-style:none;padding:6px;position:absolute;top:calc(100% + 10px);left:0;right:0;max-height:48dvh;overflow:auto;overscroll-behavior:contain;background:var(--paper);border-radius:12px;box-shadow:0 6px 24px #0003;z-index:5}
+#lab #placeResults li button{display:flex;width:100%;text-align:left;justify-content:space-between;align-items:center;border:0;border-bottom:1px solid #ddd;background:none;gap:8px}
+#lab #placeResults small{color:#755138}
+#lab #placeResults li button:is(:hover,:focus-visible){background:#ddece5}
+#lab #fullControls{background:var(--paper);color:var(--ink);width:min(392px,100% - 24px);padding:0 16px 14px;box-shadow:0 8px 36px #0004}
+#lab .fullControlsHead{position:sticky;top:0;z-index:2;background:var(--paper);justify-content:space-between;padding:10px 0}
+#lab .fullControlsHead h3{font:bold 22px Georgia}
+#lab .fullControlsHead button{font-size:22px!important;width:42px}
+#lab #fullControls h4{color:inherit;font:bold 19px Georgia;margin:16px 0 6px}
+#lab #fullControls #mapOverlays{display:grid;grid-template-columns:1fr}
+#lab #fullControls .namesToggle{display:flex;align-items:center;flex-direction:row-reverse;justify-content:space-between;border-bottom:1px solid #d6dfdb;min-height:44px}
+#lab #fullControls input{accent-color:var(--ink)}
+#lab #fullControls input[type=checkbox]{width:20px;height:20px}
+#lab #fullControls #osmControls a{color:var(--ink)}
+#lab #fullControls #findPlace{flex-wrap:wrap;margin-bottom:12px}
+#lab #fullControls #placeResults{position:static;width:100%;max-height:32dvh;box-shadow:none;background:white}
+#lab #fullControls [aria-labelledby=modeLabel]{display:flex;gap:3px;flex-wrap:wrap}
+#lab #fullControls [aria-labelledby=modeLabel] button{flex:1;font-size:13px}
+#lab #fullControls #timeDate{color:white}
+#lab #fullControlsToggle,#lab #leaveMapFullscreen{opacity:1;pointer-events:auto;background:var(--paper);color:var(--ink);border-radius:12px}
+#lab #fullControlsToggle[aria-expanded=true]{background:var(--ink);color:white}
+#lab #frame:is(:fullscreen,.expandedMap) #fullscreenMap{display:none}
+#lab #frame:is(:fullscreen,.expandedMap) .maptools{display:flex}
+#lab #fullControls :focus-visible{outline:2px solid #a35424}
+@media(max-width:1250px){#lab #topLab .citybrand{display:none}}
+@media(max-width:760px){
+#lab #topLab{width:calc(100% - 12px);z-index:4}
+#lab #options{top:72px}
+#lab #quiet{top:74px}
+#lab #topLab #placeResults{width:100%}
+#lab #drawer{max-height:calc(100dvh - 144px)}
+#lab #fullControls .yearsbar{grid-template-columns:1fr}
+}
+</style><script defer src="atlas-search.js"></script><script defer src="atlas-catalog.js"></script><style>#lab #catalogPanel{display:block;position:absolute;z-index:5;right:14px;top:82px;width:min(368px,43vw);max-height:calc(100% - 112px);box-sizing:border-box;overflow:auto;overscroll-behavior:contain;padding:0 16px 16px;font:15px/1.45 system-ui;overflow-wrap:anywhere}
+#lab #catalogPanel[hidden],#lab.quiet #catalogPanel,#lab.quiet #catalogAim,#lab #catalogPanel [hidden]{display:none!important}
+#catalogPanel .cHead{position:sticky;top:0;background:var(--paper);display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid #d5dad3;font:bold 22px Georgia}
+#lab #catalogPanel button{display:block;min-height:42px;width:100%;text-align:left;white-space:normal;margin:3px 0}
+#lab #catalogPanel .cHead button{font-size:23px;width:44px;text-align:center}
+#catalogPanel :is(input,textarea,select){border-radius:8px;background:white;color:var(--ink);border:1px solid #b8c5c1;padding:9px;width:100%;min-height:42px;font:inherit;box-sizing:border-box;margin:4px 0}
+#catalogPanel h3{margin:8px 0;font:700 22px Georgia}
+#catalogPanel p{margin:9px 0}
+#catalogPanel p:empty{display:none}
+#catalogPanel small,#catalogPanel a{display:block;color:#46605b;font:13px/1.5 system-ui;margin:6px 0}
+#catalogPanel .cRows button{border-bottom:1px solid #d5dad3;border-radius:0}
+#lab #catalogPanel button.accent{background:var(--ink);color:white;text-align:center}
+#catalogPanel summary{cursor:pointer;font-weight:700;padding:12px 0}
+#catalogPanel .copy{white-space:pre-wrap;font:16px/1.55 Georgia}
+#catalogPanel .legend{display:grid;grid-template-columns:1fr 1fr}
+#catalogMarks{position:absolute;inset:0;pointer-events:none;z-index:6;overflow:hidden}
+#catalogMarks span{position:absolute;transform:translate(-50%,-100%);box-shadow:0 2px 6px #0007;border:2px solid white;color:white;width:30px;height:34px;text-align:center;border-radius:50% 50% 50% 0;font:700 16px/30px system-ui}
+#catalogAim{pointer-events:none;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:9;color:#7a2190;text-shadow:0 0 3px white,0 0 3px white;font:42px/1 system-ui}
+#lab.reviewOpen #dock{left:calc(50% - 190px);max-width:calc(100% - 400px)}
+@media(max-width:1250px){#lab #quiet{top:82px;left:14px;transform:none}}
+@media(max-width:900px){#lab #shareView{display:none}}
+@media(max-width:760px){
+#lab #catalogPanel{width:100%;bottom:0;top:auto;right:0;max-height:44%;border-radius:18px 18px 0 0}
+#lab #quiet{top:76px;left:6px;font-size:12px;padding:8px;max-width:89px}
+#lab #options{gap:0;padding:4px}
+#lab.reviewOpen #dock{display:none}
+}
+</style></head><body>
+<header><div class="citytop"><a class="citybrand" href="./">Gasteiz<i>toria</i></a><a href="./#atlasa" data-l="walk">Floridatik geltokira</a><div class="lang" aria-label="Hizkuntza / Idioma"><button type="button" data-lang="eu" aria-pressed="true">EU</button><button type="button" data-lang="es" aria-pressed="false">ES</button></div></div></header>
+<main class="citymain">
+<div class="cityTitle"><p class="kicker" data-l="over">ATLAS HISTORIKOA</p><h1 data-l="title">Gasteiz airetik</h1><p data-l="intro">Mugitu urtez urte Kronologian edo jarri bi garai elkarren ondoan Alderatu moduan.</p></div>
+<section class="citycard" aria-labelledby="compareHeading">
+<h2 class="sr" id="compareHeading" data-l="mapName">Hiriaren mapa konparatiboa</h2>
+<div class="atlasModes"><div role="group" aria-labelledby="modeLabel"><span id="modeLabel" class="sr" data-l="modeLabel">Mapa ikusteko modua</span><button type="button" class="atlasMode" id="compareMode" aria-pressed="true" data-l="compare">Alderatu</button><button type="button" class="atlasMode" id="timeMode" aria-pressed="false" data-l="timeline">Kronologia</button></div><div class="storyControls"><button type="button" id="historyToggle" aria-expanded="false" aria-controls="historyToolbar historyDetail" data-hist-label="toggle">Historia-geruzak</button><button type="button" id="lostBuildings" aria-expanded="false" aria-controls="historyToolbar historyDetail" data-hist-label="lostToggle" disabled>Gasteiz desagertua</button><button type="button" id="storyOpen" aria-expanded="false" aria-controls="storyPanel" data-l="storyOpen">Zer zegoen hemen?</button><button type="button" id="shareView" data-l="shareView">Partekatu</button><button type="button" id="fullscreenMap" data-l="full">Pantaila osoa</button></div></div>
+<div class="findBar"><form id="findPlace" role="search"><label class="sr" for="placeQuery" data-l="searchLabel">Kalea, auzoa, mugarria edo argazkia bilatu</label><input id="placeQuery" type="search" placeholder="Kalea, auzoa, mugarria edo argazkia bilatu" autocomplete="off" aria-controls="placeResults"><button type="submit" data-l="find">Bilatu</button><button type="button" id="layersToggle" class="layersToggle" aria-expanded="false" aria-controls="mapOverlays" data-l="layersBtn">Geruzak</button><ul id="placeResults" hidden aria-label="Bilaketaren emaitzak"></ul></form><div class="overlays" id="mapOverlays" role="group" aria-labelledby="overlayTitle"><span class="sr" id="overlayTitle" data-l="overlays">Mapa-geruzak</span><label class="namesToggle"><input type="checkbox" id="showDistricts"> <span data-l="districts">Auzoak</span></label><label class="namesToggle"><input type="checkbox" id="showNames"> <span data-l="names">Kale-izenak</span></label><label class="namesToggle"><input type="checkbox" id="showHistoricNames" aria-controls="streetHistoryTools"> <span data-l="historicStreetToggle">Garaiko kale-izenak</span></label><label class="namesToggle"><input type="checkbox" id="photoToggle" aria-controls="photoPins photoControls"> <span id="photoToggleText">Garaiko argazkiak</span></label><label class="namesToggle"><input type="checkbox" id="osmToggle" aria-controls="osmControls osmPlaces"> <span data-l="osmToggle">Gaur egungo hiria (OSM)</span></label></div></div>
+<div id="osmControls" hidden><span id="osmHint" role="status"></span> <button type="button" id="osmCenter" data-l="osmCenter">Erdigunea ikusi</button> <button type="button" id="osmExample" data-l="osmExample">Santa Maria ikusi</button> <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a></div>
+<div id="photoControls" hidden><span id="photoHint" role="status"></span> <button type="button" id="photoExample">1956–57 / 2025</button> <button type="button" id="photoCenterAll"></button> <select id="photoArea" aria-label="Aukeratu auzoa edo herria"></select> <label><input id="photoAll" type="checkbox" checked> <span id="photoAllText"></span></label></div>
+<div class="historyToolbar" id="historyToolbar" hidden><label for="historyPhase" data-hist-label="phase">Garai historikoa</label><select id="historyPhase"></select><span id="historyDate"></span><label class="sr" for="historyCategory" data-hist-label="categoryLabel">Leku mota</label><select id="historyCategory"></select><button type="button" id="historyCenter" data-hist-label="center">Garaia erdiratu</button><button type="button" id="historyRead" data-hist-label="read">Irakurri fitxa</button></div>
+<div class="yearsbar" id="yearsbar"><label><span data-l="left">EZKERREAN</span><select id="leftDate"></select></label><div class="dateversus" aria-hidden="true">/</div><label><span data-l="right">ESKUINEAN</span><select id="rightDate"></select></label></div>
+<div id="timelineBar" class="timelineBar" hidden><label class="sr" for="timeSlider" data-l="timeChoose">Urtea aukeratu</label><span id="firstTime" aria-hidden="true">1848</span><input id="timeSlider" type="range" min="0" max="42" step="1" value="0"><output id="timeDate" for="timeSlider">1932</output><span id="lastTime" aria-hidden="true">2025</span></div>
+<div class="mapFrame" id="frame" tabindex="0" role="region" aria-label="Gasteizko mapa" aria-describedby="hint">
+ <div class="layer rightLayer"><img id="imageRight" width="700" height="680" src="city/2025.webp" alt=""><div id="detailRight" class="hdTiles" aria-hidden="true"></div><div id="focusRight" class="focusTiles" aria-hidden="true"></div><canvas id="timePreview" width="420" height="408" aria-hidden="true" hidden></canvas></div>
+ <div class="layer leftLayer"><img id="imageLeft" width="700" height="680" src="city/1932.webp" alt=""><div id="detailLeft" class="hdTiles" aria-hidden="true"></div><div id="focusLeft" class="focusTiles" aria-hidden="true"></div></div>
+ <svg id="districtMap" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true" hidden></svg><canvas id="osmBuildings" aria-hidden="true" hidden></canvas><svg id="osmStreetText" aria-hidden="true" hidden></svg><div id="osmPlaces" hidden></div><div id="mapNames" aria-hidden="true"></div><div id="mapHistoricNames"></div><svg id="historyGeometry" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true" hidden></svg><div id="historyMarkers" hidden></div><svg id="storyTrace" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true" hidden><path class="traceEdge"></path><path class="traceLine"></path></svg><button type="button" id="storyPin" class="storyMarker" data-l="storyPin" data-place-story="trenico" aria-controls="storyPanel" hidden>Vitoria-Ciudad geltokia</button><button type="button" class="storyMarker" data-place-story="catedral-nueva" aria-controls="storyPanel" hidden>Maria Sortzez Garbia</button><button type="button" class="storyMarker" data-place-story="santa-maria" aria-controls="storyPanel" hidden>Santa Maria</button><div class="seam" id="seam" aria-hidden="true"><span>‹ ›</span></div>
+ <div id="photoPins" hidden></div>
+ <input id="separator" aria-label="Banalerroa" type="range" min="0" max="100" step="1" value="51">
+ <button id="leaveMapFullscreen" class="leaveMapFullscreen" type="button" aria-label="Irten pantaila osotik" title="Irten pantaila osotik" hidden><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+ <button id="fullControlsToggle" type="button" class="fullControlsToggle" aria-expanded="false" aria-controls="fullControls" aria-label="Maparen aukerak" title="Maparen aukerak" hidden><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h6m4 0h6M4 12h10m4 0h2M4 17h3m4 0h9"/><circle cx="12" cy="7" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="9" cy="17" r="2"/></svg></button>
+ <section id="fullControls" class="fullControls" aria-labelledby="fullControlsTitle" hidden>
+  <div class="fullControlsHead"><h3 id="fullControlsTitle" tabindex="-1">Maparen aukerak</h3></div>
+  <div id="fullControlDates"></div>
+  <h4 id="fullLayerTitle">Mapa-geruzak</h4>
+  <div id="fullControlLayers"></div>
+ </section>
+ <div class="maptools">
+  <button id="plus" type="button" aria-label="Hurbildu">+</button>
+  <button id="minus" type="button" aria-label="Urrundu">−</button>
+  <button id="reset" type="button" data-l="reset">Hiri osoa</button>
+ </div>
+</div>
+<div class="mapBelow"><p id="hint" data-l="hint">Hurbildu gurpilarekin, + botoiarekin edo bi hatzekin. Arrastatu mapa mugitzeko.</p><span id="zoomRead" aria-live="polite">1×</span></div><p class="overlayNote" id="overlayNote" data-l="overlayNote" hidden>Erreferentzia gisa: gaur egungo auzo-mugak eta kale-izenak dira, irudiaren urtea edozein dela ere.</p>
+<section id="streetHistoryTools" class="streetHistoryTools" hidden aria-labelledby="historicStreetHeading">
+ <div class="streetHistorySummary"><label id="historicStreetHeading" for="historicStreetChoice" data-l="historicStreetHeading">Kalea aukeratu</label>
+ <select id="historicStreetChoice"></select><p id="historicStreetHint"></p></div>
+ <div id="streetHistoryDetail" hidden><div id="historicStreetNames"></div><p id="historicStreetContext"></p><div id="historicStreetSources"></div></div>
+</section>
+<p class="coverage sourceNote" id="plan1848Note" hidden><span data-l="plan1848Note">Coelloren hiri-planoa, 1848 (1:10.000). Alde Zaharra eta ingurua hartzen ditu. Kokapena gutxi gorabeherakoa da; eremu ilunak planotik kanpo daude.</span> <a href="https://www.ign.es/web/catalogo-cartoteca/resources/html/030450.html">Obra derivada de Biblioteca del Instituto Geográfico Nacional CC-BY 4.0 ign.es</a>.</p>
+<p class="coverage sourceNote" id="plan1886Note" hidden><span data-l="plan1886Note">1886ko planoa. Gaurko maparekiko kokapena gutxi gorabeherakoa da; ertz ilunetan ez dago daturik.</span> <a href="https://www.ign.es/web/catalogo-cartoteca/resources/html/016433.html">Obra derivada de Biblioteca del Instituto Geográfico Nacional CC-BY 4.0 ign.es</a>.</p>
+<p class="coverage sourceNote" id="plan1918Note" hidden><span data-l="plan1918Note">1918ko planoa. Gaurko maparekiko kokapena gutxi gorabeherakoa da; ertz ilunetan ez dago daturik.</span> <a href="https://www.ign.es/web/catalogo-cartoteca/resources/html/016716.html">Obra derivada de Biblioteca del Instituto Geográfico Nacional CC-BY 4.0 ign.es</a>.</p>
+<p class="coverage sourceNote" id="plan1928Note" hidden><span data-l="plan1928Note">1928 · Udalerriko bederatzi herrigune (1:5.000), ez hirigunea. Zazpi zati 1932ko ortoargazkiarekin gutxi gorabehera kokatu dira; eremu ilunetan ez dago daturik. Berroztegieta neurri batean bisoretik kanpo dago. Krispiña eta Gometxa jatorrizko orrian daude, kokatu gabe.</span> <a href="https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=88230">Obra derivada de IGN/CNIG · CC BY 4.0 · 010198</a>.</p>
+<p class="coverage sourceNote" id="mtn1929Note" hidden><span data-l="mtn1929Note">MTN50aren lehen edizioa (1:50.000): Gasteizko 112. orria (1929) eta Argantzongo 138. orria (1936), hegoaldean. Mosaiko georreferentziatu ofiziala da, ez kale-planoa; bi orriak ez dira garaikideak.</span> <a href="https://contenido.ign.es/web/catalogo-cartoteca/resources/html/033696.html">Obra derivada de MTN50ImpresoSerie 1875–2026 CC BY 4.0 ign.es</a>.</p>
+<p class="coverage sourceNote" id="minutaNote" hidden><span data-l="minutaNote">MTN50aren minutak, 1:25.000. IGNren zerbitzuko katalogoan 1929 ageri da Gasteizerako eta 1928 Argantzonerako. Hiriaren hedapena inprimatutako ediziokoaren desberdina da; ez da egiaztatu ondorengo zuzenketarik dagoen. Konparatzeko eta aztertzeko da, ez kronologiako data baieztatutzat hartzeko.</span> <a href="https://datos.gob.es/es/catalogo/e00125901-spaignminutasmtn50">IGN · Minutas MTN50 · CC BY 4.0</a>.</p>
+<p class="coverage sourceNote" id="flight1972Note" hidden><span data-l="flight1972Note">1972ko uztaila: Alde Zaharreko eta inguruko aireko argazkiaren zati bat, gutxi gorabehera lerrokatua. Ez da ortoargazkia; eremu ilunetan ez dago 1972ko irudirik.</span> <a href="https://www.geo.euskadi.eus/bisorea/v4/Fototeca/?extent=524559,4742684,528159,4746284,25830&amp;v=1972_VIT&amp;f=01-7834" target="_blank" rel="noopener noreferrer" data-l="flight1972Source">Jatorrizko fotograma · 01-7834</a> · Eusko Jaurlaritza / Gobierno Vasco · <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">CC BY 3.0</a></p>
+<p class="coverage sourceNote" id="plan1970Note" hidden><span data-l="plan1970Note">1970eko planoa, 1968ko hegaldian oinarritua. Ez da aireko argazkia.</span> <a href="https://web.araba.eus/es/-/cartografia-1-500-del-ano-1970-una-imagen-con-subtitulos">Arabako Foru Aldundia / Diputación Foral de Álava</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p class="coverage sourceNote" id="pnoaOliNote" hidden><span data-l="pnoaOliNote">OLISTAT: 1997ko urria egiaztatutako erdialdean eta iparraldean, eta 1998ko otsaila hegoaldeko egiaztatutako eremuetan. Jatorrizko bereizmena: 1 m.</span> <a href="https://centrodedescargas.cnig.es/CentroDescargas/ortofotos-olistat">Obra derivada de Orto-OLISTAT 1997-1999 · scne.es (IGN y FEGA)</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p><p class="coverage sourceNote" id="pnoa03Note" hidden><span data-l="pnoa03Note">2003ko uztailaren 31: Hegaldi Kinkenaleko fotogramak gutxi gorabehera lerrokatu dira. Ez da ortoargazkia; eremu ilunetan ez dago egiaztatutako irudirik.</span> <a href="https://centrodedescargas.cnig.es/CentroDescargas/vuelo-quinquenal">Obra derivada de VueloQuinquenal 1998-2003 · scne.es (IGN)</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p class="coverage sourceNote" id="source98" hidden><span data-l="source98">1998ko ortoargazkia, GeoArabaren berrargitalpena (2026):</span> <a href="https://geo.araba.eus/es/detalle-aviso">Arabako Foru Aldundia / Diputación Foral de Álava</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p><p class="coverage sourceNote" id="historicNote" hidden data-l="historicNote">Hegaldi historikoa. Xehetasuna jatorrizko irudiaren araberakoa da.</p><p class="coverage" id="urbanCoverage" hidden data-l="urbanCoverage">2008–2009ko hiri-hegaldia. Eremu ilunak argazkien estalduratik kanpo daude.</p><p class="coverage" id="coverage" hidden data-l="coverage">1888ko planoak ez du eremu osoa hartzen. Itzalik gabeko planoaren ertzetik kanpo ez dago 1888ko daturik.</p>
+<section id="historyDetail" aria-labelledby="historyHeading" hidden>
+ <div class="historySummary"><h3 id="historyHeading"></h3><p id="historyIntro"></p><span id="historyCount"></span></div>
+ <span class="sr" id="historyFeatureLabel" data-hist-label="items">Lekuak eta kaleak</span><div id="historyFeatures" role="group" aria-labelledby="historyFeatureLabel"></div>
+ <div class="historyInfo" aria-live="polite">
+  <div class="historyText"><p id="historyKind"></p><h4 id="historyFeatureName" tabindex="-1"></h4><p id="historyFeatureDesc"></p><p id="historyFeatureContext"></p><p class="historyLook"><strong data-hist-label="look">Zeri begiratu:</strong> <span id="historyFeatureLook"></span></p><div id="historyPhotos" class="historyPhotos" hidden></div></div>
+  <div class="historyActions"><button type="button" id="lostCompare" hidden></button><button type="button" id="historyGo" data-hist-label="goto">Mapan ikusi</button><a id="historyLink" data-hist-label="link">Fitxaren esteka</a><a id="historySource" target="_blank" rel="noopener"></a><a id="historySource2" target="_blank" rel="noopener" hidden></a></div>
+ </div>
+ <p class="historyLegend" data-hist-label="legend"></p>
+</section>
+<p class="sr" id="loadState" aria-live="polite"></p><p class="sr" id="placeState" aria-live="polite"></p>
+</section>
+<section class="storyPanel" id="storyPanel" aria-labelledby="storyHeading" hidden>
+<div class="storyChooser" role="group" aria-labelledby="storyChooserTitle"><span id="storyChooserTitle" class="sr" data-l="storyPick">Aukeratu historia</span><button type="button" data-story-pick="trenico" data-l="pickTrain" aria-pressed="false">Trenicoa</button><button type="button" data-story-pick="catedral-nueva" data-l="pickNew" aria-pressed="true">Katedral Berria</button><button type="button" data-story-pick="santa-maria" data-l="pickOld" aria-pressed="false">Santa Maria</button></div><div class="storyPanelHead"><div><p class="kicker" data-l="storyTag">ZER ZEGOEN HEMEN? · HERRANDARREN KALEA</p><h2 id="storyHeading" tabindex="-1" data-l="storyHeading">Herrandarren kaletik trena igarotzen zenean</h2></div><button type="button" id="storyClose" data-l="storyClose">Itxi historia</button></div>
+<div class="storyPair">
+<figure><img src="city/trenico-1958.webp" loading="lazy" width="381" height="297" alt="" data-alt="fotoOld"><figcaption><strong id="storyYearOld">1958</strong> <span data-l="oldCaption">Trenbidea eta Vitoria-Ciudad geltokiaren ingurua.</span></figcaption></figure>
+<figure><img src="city/trenico-2025.webp" loading="lazy" width="381" height="297" alt="" data-alt="fotoNew"><figcaption><strong id="storyYearNew">2025</strong> <span data-l="newCaption">Hiriaren zati bera, gaurko kaleekin.</span></figcaption></figure>
+</div>
+<p class="storyText" data-l="storyIntro">Hemen zegoen Vasco-Navarro trenbidearen Vitoria-Ciudad geltokia, Herrandarren kaleko geltokia ere deitua. Gasteiztar askok trenari «trenico» esaten zioten. Azken bidaia 1967ko abenduaren 31n egin zuen.</p>
+<p class="storyObserve"><strong data-l="storyLook">Zeri begiratu:</strong> <span data-l="storyClue">1958ko irudian, bilatu trenbidearen zerrenda geltokiaren ondoan. Gero eraman banalerroa eta konparatu tarte bera 2025eko kaleekin. Koloretako lerroa antzinako trazatuaren zati baten gutxi gorabeherako kokapena da.</span></p>
+<div class="storyActions"><button type="button" id="storyCompare" data-l="storyCompare">Alderatu mapan: 1958 / 2025</button><a id="storyArchive" href="https://artxiboa.sanchoelsabio.eus/index.php/fss-se460" data-l="storyArchive">Artxiboko argazkiak</a></div>
+<div class="storySources"><a href="https://www.geo.euskadi.eus/cartografia/DatosDescarga/Documentacion/Geocuriosidades/Euskera/01-01%20Euskal%20Herriko%20trena.pdf#page=2" id="storyGeo" data-l="storyGeo">geoEuskadi: jatorrizko trazatuaren mapa</a><a id="storyCity" href="https://blogs.vitoria-gasteiz.org/medios/2025/05/22/los-herran-se-convierte-en-punto-de-memoria-del-trenico-mas-de-50-anos-despues-de-su-ultimo-viaje/" data-l="storyCity">Udala: trenicoaren memoria</a><small data-l="storyCredit">Ortoargazkien zatiak: Eusko Jaurlaritza / Gobierno Vasco · geoEuskadi.</small></div>
+</section>
+<button type="button" class="salburua" id="salburua" data-l="salburua">Probatu Salburua · 2001 / 2025</button>
+<details class="citysources planLibrary"><summary data-l="planTitle">Plano historikoak eta kartoteka</summary>
+<p data-l="planLead">Planoek argazkietan beti identifikatzen ez diren izen, kale eta eraikinak erakusten dituzte. Edozein ortoargazkirekin alderatu daitezke.</p>
+<div class="planLinks"><a href="mapa.html?fase=ensanche&amp;lugar=dato&amp;izq=1848&amp;der=1888" data-l="planBeforeRail">1848 eta 1888 · Trenbidearen aurretik eta ondoren</a><a href="mapa.html?fase=neoclasica&amp;lugar=plaza-nueva&amp;izq=1918&amp;der=1932" data-l="planRail1918">1918 eta 1932 · Plaza Berria</a><a href="mapa.html?fase=industrial&amp;lugar=fabrica-aranzabal&amp;izq=1970&amp;der=2025" data-l="planFactory">1970 eta 2025 · Aranzabal lantegia</a><a href="mapa.html?fase=industrial&amp;lugar=plaza-fueros&amp;izq=1970&amp;der=2025" data-l="planStart">1970 eta 2025 · Foru plaza</a><a href="mapa.html?fase=medieval&amp;lugar=san-pedro&amp;izq=1886&amp;der=2025" data-l="planRelief">1886 eta 2025 · Alde Zaharra</a></div>
+<p><strong data-l="planArchive">Artxiboan kontsultatzeko:</strong> <a href="https://blogs.vitoria-gasteiz.org/medios/files/2020/11/LA-FLORIDA-catalogo.pdf#page=15" data-l="plan1825">1825 · Chávarriren planoa</a> · <a href="https://www.vitoria-gasteiz.org/docs/wb021/contenidosEstaticos/adjuntos/es/06/93/80693.pdf#page=22" data-l="plan1864">1864 · Huetoren planoa</a> · <a href="https://www.ign.es/web/catalogo-cartoteca/resources/html/031680.html" data-l="plan1910">1910 · Gasteizko planoa (IGN)</a> · <a href="https://www.vitoria-gasteiz.org/docs/wb021/contenidosEstaticos/adjuntos/es/71/99/37199.pdf#page=48" data-l="plan1927">1927 · Zabalgune-proiektua (Udala)</a>. <span data-l="planNotLayer">Dokumentu hauek kontsultarako estekak dira, ez konparagailuko geruzak.</span></p>
+<p><a href="https://geo.araba.eus/es/-/geoteka-sigue-creciendo" data-l="plan1970Sheets">1970 · GeoArabako hiri-planoen 1:2.000 orriak</a></p>
+<section class="atlasResearch"><h3 data-l="flight1972Title">1972 · Alde Zaharra airetik</h3><p data-l="flight1972Lead">Uztaileko hegaldiko 01-7834 fotograma, mapara egokitutako zatia. Alderatu 1968ko edo 1977–78ko irudiekin; argazkiak ez du hiri osoa hartzen.</p><div class="planLinks"><a href="mapa.html?hegaldi=1972&amp;izq=1968&amp;der=1972" data-l="flight1972Compare">1968 eta 1972 alderatu</a><a href="mapa.html?hegaldi=1972&amp;izq=1972&amp;der=1977-78" data-l="flight1972CompareLater">1972 eta 1977–78 alderatu</a></div></section>
+<section class="atlasResearch"><h3 data-l="pnoaTitle">PNOA historikoa · Gasteizi beste begirada bat</h3><p data-l="pnoaLead">OLISTAT mosaikoak 1995 eta 1998 arteko ikuspegi bat gehitzen du. Hegaldi Kinkenalak 2003ko ikuspegi partziala berreskuratzen du. GeoArabaren 1998ko bertsioa mantendu dugu, xehetasun gehiago duelako.</p><div class="planLinks"><a href="mapa.html?pnoa=1&amp;izq=1995&amp;der=1997-98" data-l="pnoa1995">1995 / 1997–98 · ikusi hiriaren hedapena</a><a href="mapa.html?pnoa=1&amp;izq=1997-98&amp;der=1998" data-l="pnoa1998">1997–98 / 1998 · alderatu iturriak</a><a href="mapa.html?pnoa=1&amp;izq=2002&amp;der=2003" data-l="pnoa2003">2002 / 2003 · Hegaldi Kinkenala</a></div><p><span data-l="pnoaContrast">IGNren bidez, lehendik ditugun hegaldiak ere egiazta daitezke. Ministerioen arteko hegaldiak erdigunean hartutako fotogramak 1978ko ekainekoak dira; ez dira alderagailuko data berri bat.</span> <a href="https://pnoa.ign.es/pnoa-imagen/productos-a-descarga" data-l="pnoaCatalogue">PNOAren katalogoa eta deskargak</a> · <a href="https://fototeca.cnig.es/" data-l="pnoaArchive">Kontsultatu fotogramak CNIGen Fototekan</a>.</p></section>
+<section class="atlasResearch"><h3 data-l="plan1928Title">1928 · Gasteizko herriak</h3><p data-l="plan1928Desc">Aukeratu herrigunea eta alderatu planoa 1932ko aireko argazkiarekin. Ikusizko doikuntzak ez du katastro-zehaztasunik.</p><div class="planLinks"><button type="button" class="atlasMode" data-rural1928="0">Gobeu / Gobeo</button><button type="button" class="atlasMode" data-rural1928="1">Arriaga</button><button type="button" class="atlasMode" data-rural1928="2">Gamarra Nagusia / Gamarra Mayor</button><button type="button" class="atlasMode" data-rural1928="3">Ehari / Ali</button><button type="button" class="atlasMode" data-rural1928="4">Armentia</button><button type="button" class="atlasMode" data-rural1928="5">Lasarte</button><button type="button" class="atlasMode" data-rural1928="6">Berroztegieta / Berrosteguieta</button></div><p><a href="city/plans/1928-original.jpg" target="_blank" rel="noopener" data-l="plan1928Original">Ikusi jatorrizko orri osoa (JPG)</a> · IGN/CNIG · CC BY 4.0</p></section><section class="atlasResearch"><h3 data-l="mtnTitle">Lurralde-kartografia · MTN historikoa</h3><p data-l="mtnDesc">Mapa inprimatuak hiria, bideak, trenbideak, ibaiak, erliebea eta herriak erakusten ditu. Minutak xehetasun handiagoa eskaintzen du; data zehatza egiaztatzeko ondorengo zuzenketak aztertu behar dira.</p><div class="planLinks"><button type="button" class="atlasMode" data-mtncompare="map" data-l="mtnCompare">1929–1936 / 1932 · Mapa eta hegaldia</button><button type="button" class="atlasMode" data-mtncompare="minuta" data-l="minutaCompare">MTN50 / minuta · Dokumentuak alderatu</button></div><p><a href="https://contenido.ign.es/web/catalogo-cartoteca/resources/html/033696.html" data-l="mtnOriginal">Jatorrizko mapa · IGN fitxa</a> · <a href="https://datos.gob.es/es/catalogo/e00125901-spaignminutasmtn50" data-l="minutaOriginal">Minutak · IGN zerbitzu ofiziala</a>.</p></section><section class="atlasResearch" aria-labelledby="pendingAtlas"><h3 data-l="pendingTitle" id="pendingAtlas">Geruza berrien dokumentazioa</h3><p data-l="pendingLead">Hurrengo dokumentuak kontsultarako dira. Ez dira konparagailuko geruzak: jatorrizko fitxategia, baimenak eta kokapenaren zehaztasuna egiaztatu behar dira.</p><ul class="atlasResearchList"><li><a data-l="p1835" href="https://bibliotecavirtual.defensa.gob.es/BVMDefensa/es/consulta/registro.do?id=123324">1835 · González Serveraren hiriko krokisa</a><p data-l="p1835note">Archivo General Militar de Madrid, VI-2/3. Eskala: gutxi gorabehera 1:2.879. Kopia digitala CC BY 4.0; eskaneoa berreskuratu gabe.</p></li><li><a data-l="p1813" href="https://www.vitoria-gasteiz.org/docs/wb021/contenidosEstaticos/adjuntos/es/15/97/81597.pdf#page=46">1813 · Hiriaren irudikapena (udal-dokumentua)</a><p data-l="p1813note">46. orrialdeko irudia. Jatorrizko egilea eta data egiaztatu gabe daude; ezin da 1813ko hiriaren lekukotasun garaikidetzat hartu oraindik.</p></li><li><a data-l="p1918" href="https://www.ign.es/web/catalogo-cartoteca/resources/html/016716.html">1918 · Benito Chíasen planoa eta kale-izendegia</a><p data-l="p1918note">IGNren 016716 fitxak atzealdeko kale eta eraikinen izendegia dokumentatzen du; 016582 beste edizio bat da. Ez da geruza bikoiztuko; izendegia berreskuratu eta kontrastatu behar da.</p><a data-l="p1918alt" href="https://www.ign.es/web/catalogo-cartoteca/resources/html/016582.html">1918 · Beste edizioaren fitxa (IGN)</a></li></ul></section><section class="atlasResearch" aria-labelledby="projectAtlas"><h3 data-l="projectsTitle" id="projectAtlas">Proiektatutako hiria · Hirigintza-planak</h3><p data-l="projectsLead">Hurrengo planoak proposamenak dira, ez hiriaren benetako egoeraren erregistroak. Udal-memoriako irudiak kontsulta daitezke; jatorrizko planoen baimenak eta lerrokatzea egiaztatzeke daude.</p><p><a data-l="projDoc" href="https://www.vitoria-gasteiz.org/docs/wb021/contenidosEstaticos/adjuntos/es/06/93/80693.pdf">Udal-memoria · 3, 5–10 grafikoak</a></p><ul class="atlasResearchList"><li data-l="proj1865">1865 · Hegoaldeko zabalgunea. 1864ko planoarekin eta trenbidearen inguruan alderatzeko.</li><li data-l="proj1910">1910 · Zabalgune-ideia. Ez da IGNren urte bereko biztanlegune-planoa.</li><li data-l="proj1927">1927 · Duplang eta Apráizen zabalgunea. Hiri Lorategian 1928 eta 1932ko dokumentuekin alderatzeko, eskuragarri daudenean.</li><li data-l="proj1944">1944 · Apráiz anaien aurreproiektua, 1:5.000. Leg. 48, 46-1.</li><li data-l="proj1947">1947 · Antolamendu-proiektua eta mendebaldeko lerrokadurak (1:2.000). Leg. 48, 46-2.</li><li data-l="proj1956">1956 · Hiri Antolamenduko Plan Orokorra. Bereizi aurreikusitakoa eta eraikitakoa.</li></ul></section><section class="atlasResearch" aria-labelledby="researchCompare"><h3 data-l="compareResearchTitle" id="researchCompare">Dagoeneko erabilgarri dauden konparazioak</h3><div class="planLinks"><a data-l="compAjuria" href="mapa.html?fase=industrial&amp;lugar=fabrica-ajuria&amp;izq=1932&amp;der=1956-57">1932 / 1956–57 · Ajuria lantegia</a><a data-l="compZara" href="mapa.html?fase=industrial&amp;lugar=zaramaga&amp;izq=1956-57&amp;der=1970">1956–57 / 1970 · Zaramaga</a><a data-l="compDato" href="mapa.html?fase=ensanche&amp;lugar=dato&amp;izq=1888&amp;der=1932">1888 / 1932 · Dato kalea</a></div></section>
+</details>
+<details class="citysources"><summary data-l="credits">Iturriak eta kredituak</summary>
+<p><a href="https://www.geo.euskadi.eus/geoeuskadi/rest/services/U11/ORTOARGAZKIAK/MapServer" data-l="aerial">Aireko irudiak: geoEuskadi</a>. Eusko Jaurlaritza / Gobierno Vasco. 1932, 1968: Arabako Foru Aldundia / Diputación Foral de Álava. <a href="https://www.euskadi.eus/geograficos/servicio-de-visualizacion-de-ortofotografias-de-la-comunidad-autonoma-del-pais-vasco/web01-a2inghon/es/" data-l="terms">Erabilera eta egiletza</a>.</p>
+<p>1998 · <a href="https://geo.araba.eus/es/detalle-aviso">GeoAraba</a> · Arabako Foru Aldundia / Diputación Foral de Álava · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p data-l="resolutionNote">Hurbiltzean, iturriaren xehetasun gehiago kargatzen dira. Gehieneko zorroztasuna hegaldiaren araberakoa da: zoomak ez du xehetasun berririk sortzen.</p>
+<p><a href="https://web.araba.eus/es/urbanismo/ortoimagenes">GeoAraba</a> · <a href="https://www.euskadi.eus/gobierno-vasco/-/ortofotografia-de-7cm-de-zonas-urbanas-de-la-comunidad-autonoma-del-pais-vasco-2007-2009/">geoEuskadi · 2008–2009</a>.</p>
+<p><span data-hist-label="geometry"></span> <a href="https://www.euskadi.eus/principales-tributos/-/callejero-comunidad-autonoma-del-pais-vasco/">geoEuskadi · Euskadiko kale-izendegia / Callejero de Euskadi</a>.</p>
+<p><span data-hist-label="poiCredit"></span> <a href="https://opendata.euskadi.eus/catalogo/-/patrimonio-y-recursos-culturales-de-euskadi/">Open Data Euskadi</a>.</p>
+<p data-l="licIntro">Gaur egungo izenak eta kokapenak:</p><p><a href="https://www.vitoria-gasteiz.org/arcgis/rest/services/internet/10_geovitoriaWMS/MapServer/layers">Ayuntamiento de Vitoria-Gasteiz / Gasteizko Udala · GeoVitoria</a> · <a href="https://creativecommons.org/licenses/by/3.0/es/">CC BY 3.0 ES</a>. <span data-l="adapt">Kokapen adierazgarrietara egokituta.</span> <a href="https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&amp;uid=app_j34_0187" data-l="districtSource">Auzoen mugak</a>.</p>
+<p><a href="https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=10899618" data-l="paper">1888ko Casañalen planoa</a>. Obra derivada de Biblioteca del Instituto Geográfico Nacional CC-BY 4.0 ign.es. <a href="https://www.euskadi.eus/noticia/2018/cartografia-historica-en-geoeuskadi/web01-a2lurral/es/">geoEuskadi</a>.</p>
+<p><span data-l="creditExtraFlights">1945–46 eta 1972: geoEuskadi / IGN (CC BY 3.0). 1997–98 OLISTAT eta 2003 Hegaldi Kinkenala: IGN / FEGA / CNIG (CC BY 4.0).</span></p>
+<p><span data-l="creditPhotos">Garaiko argazkiak:</span> <a href="https://photo.araba.eus/">Photo Araba</a> (ATHA / AHPA) · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> <span data-l="creditPhotosNC">(erabilera ez-komertzialerako).</span></p>
+<p>OpenStreetMap: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · <a href="https://opendatacommons.org/licenses/odbl/">ODbL 1.0</a>.</p></details>
+<dialog id="osmDialog" aria-labelledby="osmTitle"><div class="photoSheet"><header><div><p data-l="osmCurrent">Gaur egungo lekua · OpenStreetMap</p><h2 id="osmTitle"></h2></div><form method="dialog"><button id="osmClose" aria-label="Itxi">×</button></form></header><a id="osmObject" target="_blank" rel="noopener noreferrer" data-l="osmObject">Ikusi OpenStreetMap-en</a></div></dialog>
+<dialog id="photoDialog" aria-labelledby="photoTitle"><div class="photoSheet">
+<header><div><p id="photoDate"></p><h2 id="photoTitle"></h2></div><form method="dialog"><button id="photoClose" aria-label="Itxi">×</button></form></header>
+<img id="photoImage" alt="">
+<p id="photoCaption"></p><button id="photoRelated" type="button" class="photoRelated" hidden></button><p id="photoPrecision"></p><p id="photoCredit"></p>
+<div class="photoRefs"><a id="photoArchive" target="_blank" rel="noopener noreferrer"></a> <a id="photoLocationSource" target="_blank" rel="noopener noreferrer" hidden></a> <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a></div>
+</div></dialog>
+</main><script>document.addEventListener("DOMContentLoaded",()=>{
+const one=q=>document.querySelector(q);
+const stage=document.createElement('section');
+stage.id='lab';
+atlasCard.prepend(stage);
+stage.innerHTML=`
+<div id="topLab" class="glass"></div>
+<div id="options" class="glass"></div>
+<button id="quiet" class="glass" aria-pressed="false"></button>
+<aside id="drawer" class="glass">
+<header><strong></strong><button id="closeLayers">×</button></header>
+<div id="bases"></div>
+<h3></h3>
+<div id="switches"></div>
+<div id="extras"></div>
+</aside>
+<div id="dock" class="glass"><div id="modes"><button id="explore" aria-pressed="false"></button></div><div id="datesLab"></div><button id="fold" aria-expanded="true">⌄</button></div>
+<small id="credit">Eusko Jaurlaritza / Gobierno Vasco · GeoAraba · IGN</small>`;
+stage.prepend(frame);
+$('topLab').append(one('.citybrand'),$('findPlace'));
+$('options').append($('layersToggle'),$('shareView'),one('.lang'));
+$('switches').append($('mapOverlays'),$('photoControls'),$('osmControls'));
+$('extras').append(one('.storyControls'),$('historyToolbar'));
+$('modes').append(one('[aria-labelledby="modeLabel"]'));
+$('datesLab').append($('yearsbar'),$('timelineBar'));
+const tools=one('.maptools');
+tools.append(fullscreenTrigger);
+function label(b,t){b.title=t;b.setAttribute('aria-label',t)}
+function localize(){
+ const es=lang==='es', pick=(a,b)=>es?a:b;
+ $('quiet').textContent=stage.classList.contains('quiet')?pick('Mostrar menús','Menuak erakutsi'):pick('Ocultar menús','Menuak ezkutatu');
+ $('explore').textContent=pick('Explorar','Arakatu');
+ one('#drawer strong').textContent=pick('Capas','Geruzak');
+ one('#drawer h3').textContent=pick('Contenido histórico','Eduki historikoa');
+ label($('closeLayers'),pick('Cerrar capas','Geruzak itxi'));
+ label($('fold'),pick('Plegar o desplegar fechas','Datak tolestu edo zabaldu'));
+ label($('reset'),$('reset').textContent);
+ label(fullscreenTrigger,fullscreenTrigger.textContent);
+}
+document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',localize));
+function panel(open){
+ $('drawer').hidden=!open;
+ $('layersToggle').setAttribute('aria-expanded',open);
+ stage.classList.toggle('opened',open);
+}
+$('layersToggle').setAttribute('aria-controls','drawer');
+$('layersToggle').addEventListener('click',e=>{e.stopImmediatePropagation();panel($('drawer').hidden)},true);
+$('closeLayers').onclick=()=>{panel(false);$('layersToggle').focus()};
+$('quiet').onclick=()=>{
+ const hidden=stage.classList.toggle('quiet');
+ $('quiet').setAttribute('aria-pressed',hidden);
+ localize();
+};
+$('fold').onclick=()=>{
+ const folded=$('dock').classList.toggle('folded');
+ $('fold').setAttribute('aria-expanded',!folded);
+ $('fold').textContent=folded?'⌃':'⌄';
+};
+function explore(year){
+ switchMode('time');
+ chooseYear(year);applyDate('right',year);actualCoverage();draw();scheduleExtra();
+ $('dock').classList.add('exploring');
+ $('explore').setAttribute('aria-pressed','true');
+ $('timeMode').setAttribute('aria-pressed','false');
+}
+$('explore').onclick=()=>explore(mode==='time'?timeYear:sources.right);
+for(const year of ['1932','1958','2025']){
+ if(!dates.includes(year))continue;
+ const b=document.createElement('button');
+ b.innerHTML='<img alt="" src="city/'+year+'.webp">'+year;
+ b.onclick=()=>explore(year);
+ $('bases').append(b);
+}
+function restoreDates(){
+ $('dock').classList.remove('exploring','folded');
+ $('explore').setAttribute('aria-pressed','false');
+ $('fold').textContent='⌄';$('fold').setAttribute('aria-expanded','true');
+}
+for(const id of ['compareMode','timeMode'])$(id).addEventListener('click',restoreDates);
+new MutationObserver(()=>{if(mode==='compare'&&$('dock').classList.contains('exploring'))restoreDates()}).observe($('yearsbar'),{attributes:true,attributeFilter:['hidden']});
+document.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.altKey||e.metaKey||e.repeat||e.target.closest('input,select,textarea,dialog')||mapIsFullscreen())return;
+ if(e.key.toLowerCase()==='h'||(e.key==='Escape'&&stage.classList.contains('quiet')))$('quiet').click();
+ else if(e.key==='Escape'&&!$('drawer').hidden)$('closeLayers').click();
+ else if(e.key.toLowerCase()==='f')fullscreenTrigger.click();
+});
+// The fullscreen controller must return each control to its new lab slot.
+for(const {node,position} of fullControlNodes)node.before(position);
+const group=one('[aria-labelledby="modeLabel"]');
+group.prepend($('explore'));
+const closeMenu=document.createElement('button');
+closeMenu.type='button';closeMenu.textContent='×';
+closeMenu.onclick=()=>setFullControls(false,true);
+one('.fullControlsHead').append(closeMenu);
+const searchSlot=document.createElement("div");searchSlot.id="fullSearch";one(".fullControlsHead").after(searchSlot);
+const finder=$('findPlace');
+const home=document.createComment('lab search');
+finder.before(home);
+fullControlNodes.push({node:finder,position:home,slot:searchSlot});
+const scope=document.createElement('select');
+scope.id='scope';
+for(const id of ['all','street','building'])scope.add(new Option('',id));
+finder.insertBefore(scope,placeQuery);
+placeResults.setAttribute('aria-live','polite');
+function searchLabels(){
+ const es=lang==='es';
+ label(closeMenu,es?'Cerrar opciones':'Aukerak itxi');
+ label(scope,es?'Tipo de búsqueda':'Bilaketa mota');
+ const labels=es?['Todo','Calles','Edificios']:['Dena','Kaleak','Eraikinak'];
+ labels.forEach((v,i)=>scope.options[i].text=v);
+ placeQuery.placeholder=(es?['Calle o edificio','Ej. Dato','Ej. Mercado de Abastos']:['Kalea edo eraikina','Adib. Dato','Adib. Udaletxea'])[scope.selectedIndex];
+}
+searchLabels();
+document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{searchLabels();placeResults.hidden=true}));
+let catalogHits=()=>[];
+const originalResults=results;
+const {clean,search}=GasteizSearch;
+let pending=false;
+function warmSearch(){
+ ensureHistory();
+ if(osmData||pending)return;
+ loadOsm();pending=true;
+ Promise.resolve(osmRequest).finally(()=>{pending=false;if(!placeResults.hidden&&placeQuery.value)results()});
+}
+placeQuery.addEventListener('focus',warmSearch);
+scope.onchange=()=>{searchLabels();placeQuery.focus();results()};
+function locate(row){
+ selectPlace(row);
+ z=Math.min(maxZoom(),row[4]==='s'?7:12);draw();
+}
+results=function(force=false){
+ if(!clean(placeQuery.value)){placeResults.replaceChildren();placeResults.hidden=true;return []}
+ const es=lang==='es';
+ const hits=search({text:placeQuery.value,lang,scope:scope.value,allPlaces,osmData,history:historyState.data,lostIds,locate,
+  onHistory:(phase,f)=>{
+    chosen=null;selectHistoryPhase(phase);historyState.category='all';showHistory(true,false);selectHistoryFeature(f,true);
+    z=Math.min(maxZoom(),Math.max(z,9));draw();
+   }});
+ if(scope.value==='all'){
+  hits.unshift(...catalogHits(placeQuery.value));
+  const extra=originalResults(force);
+  for(const item of extra)if(!hits.some(h=>clean(h.label)===clean(item.label)))hits.push(item);
+ }
+ placeResults.replaceChildren();
+ const top=hits.slice(0,20).map(item=>({...item,pick:()=>{
+  placeResults.hidden=true;
+  if(!fullControls.hidden)setFullControls(false,false);
+  if(innerWidth<1100)panel(false);
+  item.pick();placeQuery.value=item.label;placeResults.hidden=true;
+ }}));
+ for(const item of top){
+  const li=document.createElement('li'),b=document.createElement('button'),kind=document.createElement('small');
+  b.type='button';b.textContent=item.label;kind.textContent=item.kind;b.append(kind);b.onclick=item.pick;li.append(b);placeResults.append(li);
+ }
+ if(!top.length){
+  const li=document.createElement('li');
+  li.textContent=pending?(es?'Buscando…':'Bilatzen…'):(es?'Sin coincidencias en el atlas':'Ez dago emaitzarik atlasean');
+  placeResults.append(li);
+ }
+ placeResults.hidden=false;return top;
+};
+finder.addEventListener('submit',e=>{if(!placeQuery.value.trim()){e.preventDefault();placeQuery.focus()}},true);
+finder.addEventListener('keydown',e=>{if(e.key==='Escape'&&!placeResults.hidden)e.stopPropagation()});
+fullControls.addEventListener('pointerdown',e=>e.stopPropagation());
+panel(innerWidth>=1000);
+if(typeof mountCatalog==="function")catalogHits=mountCatalog({stage,panel,clean});
+localize();
+if(![...new URLSearchParams(location.search).keys()].some(k=>k!=='lang')){
+ z=2.1;explore('2025');
+}
+draw();
+
+});</script></body></html>
