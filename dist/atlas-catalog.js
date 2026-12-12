@@ -1,5 +1,5 @@
 // Browser client. The publishable key grants no access to the private schema.
-function mountCatalog({stage,panel,clean}) {
+function mountCatalog({stage,panel,clean,projection}) {
  const endpoint='https://gmwgwttwzkgyljevddul.supabase.co/rest/v1/rpc/';
  const apiKey='sb_publishable_-K_tjkVMyqf12uuXkUxcRA_Mqx-ij-A';
  const t=(es,eu)=>lang==='es'?es:eu;
@@ -86,13 +86,15 @@ function mountCatalog({stage,panel,clean}) {
   if(available().length)content.append(query,scope,count,rows);paint();
  }
  function paintMap(){
+  if(projection){for(const p of points){const {x,y}=projection.project(p.xy);p.mark.style.left=x+'px';p.mark.style.top=y+'px'}return}
   if(!geometry)return;
   const [,,iw,ih,dx,dy]=geometry;
   for(const p of points){p.mark.style.left=(dx+iw*p.xy[0])+'px';p.mark.style.top=(dy+ih*p.xy[1])+'px'}
  }
- new MutationObserver(paintMap).observe($('imageRight'),{attributes:true,attributeFilter:['style']});
+ if(projection)projection.onMove(paintMap);else new MutationObserver(paintMap).observe($('imageRight'),{attributes:true,attributeFilter:['style']});
  function fit(ps){
   if(!ps.length)return;
+  if(projection){projection.fit(ps.map(p=>p.xy));paintMap();return}
   const xx=ps.map(p=>p.xy[0]),yy=ps.map(p=>p.xy[1]);
   const w=frame.clientWidth,h=frame.clientHeight,s=viewportScale(w,h);
   const right=!card.hidden&&w>760?Math.min(390,w*.45):0,bottom=!card.hidden&&w<=760?h*.49:0;
@@ -102,6 +104,7 @@ function mountCatalog({stage,panel,clean}) {
   draw();paintMap();
  }
  function center(){
+  if(projection)return projection.center();
   const [x0,y0,x1,y1]=b3857;
   return [(x0+cx*(x1-x0))*180/Math.PI/6378137,Math.atan(Math.sinh((y1-cy*(y1-y0))/6378137))*180/Math.PI].map(x=>+x.toFixed(7));
  }
@@ -119,8 +122,8 @@ function mountCatalog({stage,panel,clean}) {
    function pin(key,label,xy,color){
     if(!xy)return;
     const mark=el('span',key);mark.style.background=color;markers.append(mark);
-    const p={xy,mark};points.push(p);
-    const b=btn(key+' · '+label,()=>{mark.hidden=false;markers.append(mark);fit([p])});
+    const p={xy,mark,key};points.push(p);
+    const b=btn(key+' · '+label,()=>{for(const other of points)other.mark.style.zIndex=other===p?1:0;mark.hidden=false;markers.append(mark);fit([p])});
     b.style.borderLeft='5px solid '+color;legend.append(b);
    }
    pin('D',pass?'Drive':t('Ubicación','Kokapena'),data.point&&photoXY(...data.point),'#a44911');
@@ -130,7 +133,13 @@ function mountCatalog({stage,panel,clean}) {
    if(points.length){
     content.append(legend,btn(t('Ver todos los puntos','Ikusi puntu guztiak'),()=>fit(points)));
     if(r.gap!=null)content.append(el('small',t('Drive ↔ Atlas · ','Drive ↔ Atlas · ')+r.gap+' m'));
-    fit(points);
+    const preferred=points.find(p=>p.key==='C');
+    if(preferred){
+     markers.append(preferred.mark);
+     preferred.mark.style.zIndex='1';
+     content.append(el('small',t('C · Referencia inicial de contraste. Sin certificar.','C · Hasierako kontraste-erreferentzia. Egiaztatu gabe.')));
+     fit([preferred]);
+    }else fit(points);
    }else content.append(el('p',t('Sin posición disponible','Kokapenik gabe')));
    if(pass&&r.decision&&r.decision!=='theme'){
     if(data.proposal)content.append(el('p',data.proposal.note));
