@@ -207,6 +207,68 @@
             "es": "Usa la plaza como referencia para las tres calles primitivas y el emplazamiento de la catedral.",
             "eu": "Erabili plaza hasierako hiru kaleak eta katedralaren kokapena aurkitzeko."
           }
+        },
+        {
+          "id": "atxa-poblado-yacimiento",
+          "name": {
+            "es": "Yacimiento de Atxa",
+            "eu": "Atxako aztarnategia"
+          },
+          "anchor": [
+            0.200535,
+            0.289168
+          ],
+          "kind": "approx",
+          "category": "sitios",
+          "period": {
+            "es": "Siglos IV–III a. C. · nueva ocupación en el siglo I d. C.",
+            "eu": "K.a. IV.–III. mendeak · berriz okupatua K.o. I. mendean"
+          },
+          "desc": {
+            "es": "En el cerro hubo un poblado de la Segunda Edad del Hierro. Siglos después, en época romana, volvió a ocuparse como campamento temporal. La excavación finalizó en 1988, según el Ayuntamiento.",
+            "eu": "Muinoan Bigarren Burdin Aroko herrixka bat egon zen. Mende batzuk geroago, erromatarren garaian, behin-behineko kanpaleku bat ezarri zuten bertan. Udalaren arabera, indusketa 1988an amaitu zen."
+          },
+          "context": {
+            "es": "El punto indica el yacimiento del parque del Zadorra, no los límites de las dos ocupaciones. No se debe confundir con el casco medieval de Vitoria ni localizar aquí sin más la desaparecida ermita de San Miguel.",
+            "eu": "Puntuak Zadorrako parkeko aztarnategia adierazten du, ez bi okupazioen mugak. Ez da Gasteizko Erdi Aroko hirigunea, eta ez du desagertutako San Migel baselizaren kokalekua zehazten."
+          },
+          "look": {
+            "es": "Alinea el meandro del Zadorra y observa cómo destaca el cerro sobre la llanura. La foto aérea permite leer el relieve y la expansión urbana, no reconstruir el plano antiguo.",
+            "eu": "Kokatu Zadorraren meandroa eta begiratu nola nabarmentzen den muinoa lautadaren gainean. Aireko argazkiak erliebea eta hiriaren zabalkundea erakusten ditu, ez antzinako oinplanoa."
+          },
+          "source": "atxaArkeologiaCEA",
+          "source2": "atxaArkeologiaIbilbidea"
+        },
+        {
+          "id": "termas-romanas-arkaia",
+          "name": {
+            "es": "Termas romanas de Arkaia",
+            "eu": "Arkaiako erromatar termak"
+          },
+          "anchor": [
+            0.830156,
+            0.625847
+          ],
+          "kind": "approx",
+          "category": "sitios",
+          "period": {
+            "es": "Finales del siglo I · comienzos del II d. C.",
+            "eu": "K.o. I. mendearen amaiera · II. mendearen hasiera"
+          },
+          "desc": {
+            "es": "La Diputación sitúa la construcción de los baños a finales del siglo I y el cese de su uso a principios del II. Eran parte de un núcleo romano situado cerca de la calzada que atravesaba Álava de oeste a este.",
+            "eu": "Diputazioak K.o. I. mendearen amaieran kokatzen du bainuetxearen eraikuntza, eta II. mendearen hasieran erabileraren amaiera. Araba mendebaldetik ekialdera zeharkatzen zuen galtzadatik gertu zegoen erromatar herrigune baten parte ziren."
+          },
+          "context": {
+            "es": "El punto marca el recinto de los restos termales. No delimita el asentamiento completo ni reconstruye el trazado de la calzada. Se usa la cronología de la ficha arqueológica foral para el edificio.",
+            "eu": "Puntuak termen aztarnen esparrua markatzen du. Ez du erromatar herrigune osoa mugatzen, ezta galtzadaren ibilbidea berreraikitzen ere. Eraikina datatzeko foru-fitxa arkeologikoa erabili da."
+          },
+          "look": {
+            "es": "Acerca el mapa actual al borde de Arkaia: localiza el recinto excavado y compáralo con el caserío. Para distinguir las salas de los baños, abre el catálogo arqueológico.",
+            "eu": "Hurbildu egungo mapa Arkaiaren ertzera: kokatu induskatutako esparrua eta alderatu herrigunearekin. Bainuetxeko gelak bereizteko, ireki katalogo arkeologikoa."
+          },
+          "source": "arkaiaTermasAraba",
+          "source2": "arkaiaConcejoTermas"
         }
       ]
     },
@@ -1005,6 +1067,99 @@
           },
           "source": "judimendiMemoria",
           "source2": "judimendiPromesa"
+        },
+        {
+          "id": "iglesia-purificacion-lopidana",
+          "name": {
+            "es": "Iglesia de la Purificación de Nuestra Señora de Lopidana",
+            "eu": "Lopidanako Andre Mariaren Garbikundearen eliza"
+          },
+          "anchor": [
+            0.129769,
+            0.239298
+          ],
+          "kind": "point",
+          "category": "iglesias",
+          "period": {
+            "es": "Siglo XIII · transición románico-gótica",
+            "eu": "XIII. mendea · erromanikotik gotikorako trantsizioa"
+          },
+          "desc": {
+            "es": "La parroquia de Lopidana conserva una portada apuntada y ventanales ornamentados que muestran la transición del románico al gótico. Por fuera destaca la torre cuadrada frente al volumen sencillo de la nave.",
+            "eu": "Lopidanako parrokiak erromanikotik gotikorako trantsizioa erakusten duten atari zorrotza eta leiho apainduak ditu. Kanpoan, dorre karratua nabarmentzen da nabearen bolumen xumearen ondoan."
+          },
+          "context": {
+            "es": "El punto corresponde a la parroquia del concejo, en la margen derecha del Zadorra. No se han trazado los límites del núcleo medieval ni los de la zona arqueológica.",
+            "eu": "Puntuak Zadorraren eskuinaldean dagoen kontzejuko parrokia adierazten du. Ez dira Erdi Aroko herrigunearen edo eremu arkeologikoaren mugak marraztu."
+          },
+          "look": {
+            "es": "Cambia entre 1932 y 2025 para separar el caserío de su entorno reciente. En las fotos, compara la vista general con los arcos y columnas de la portada.",
+            "eu": "Aldatu 1932 eta 2025 artean herrigunea inguruko aldaketa berrietatik bereizteko. Argazkietan, alderatu ikuspegi orokorra atariko arku eta zutabeekin."
+          },
+          "source": "lopidanaConcejoPurificacion",
+          "source2": "lopidanaPurificacionInventario"
+        },
+        {
+          "id": "iglesia-natividad-arkaia",
+          "name": {
+            "es": "Iglesia de la Natividad de Nuestra Señora",
+            "eu": "Andre Mariaren Natibitatearen eliza"
+          },
+          "anchor": [
+            0.816285,
+            0.620634
+          ],
+          "kind": "point",
+          "category": "iglesias",
+          "period": {
+            "es": "Vestigios medievales · ampliación del XVI · reformas del XVIII",
+            "eu": "Erdi Aroko aztarnak · XVI. mendeko handitzea · XVIII. mendeko berrikuntzak"
+          },
+          "desc": {
+            "es": "La ampliación del siglo XVI conservó piezas del templo románico anterior. En el XVIII cambiaron, entre otros elementos, el pórtico y la torre. En el interior se conserva una pila bautismal medieval con motivos geométricos.",
+            "eu": "XVI. mendeko handitze-lanetan aurreko eliza erromanikoko piezak gorde zituzten. XVIII. mendean, besteak beste, elizpea eta dorrea berritu zituzten. Barruan Erdi Aroko bataiarria dago, irudi geometrikoz apaindua."
+          },
+          "context": {
+            "es": "La fase medieval señala los vestigios conservados, no la fecha de todo el edificio. El remate del portal antiguo se conserva integrado en la construcción posterior.",
+            "eu": "Erdi Aroko faseak gordetako aztarnak adierazten ditu, ez eraikin osoaren data. Atal zaharreko atariaren zati bat geroko eraikinean txertatuta dago."
+          },
+          "look": {
+            "es": "Distingue la iglesia del recinto de las termas, que queda al este. Las fotos de época permiten ver detalles de piedra que no se aprecian desde el aire.",
+            "eu": "Bereizi eliza ekialdean dagoen termen esparrutik. Garai bateko argazkietan airetik ikusten ez diren harrizko xehetasunak ikus daitezke."
+          },
+          "source": "arkaiaConjuntoEJ",
+          "source2": "arkaiaConcejoTermas"
+        },
+        {
+          "id": "iglesia-san-martin-otazu",
+          "name": {
+            "es": "Iglesia de San Martín de Tours de Otazu",
+            "eu": "Otazuko Tourseko San Martin eliza"
+          },
+          "anchor": [
+            0.858456,
+            0.740288
+          ],
+          "kind": "point",
+          "category": "iglesias",
+          "period": {
+            "es": "Templo de origen medieval · concejo documentado en el siglo XI",
+            "eu": "Erdi Aroko jatorria duen eliza · kontzejua XI. mendean dokumentatua"
+          },
+          "desc": {
+            "es": "La parroquia de San Martín se reconoce en el caserío por su torre. La portada conservada tiene arcos apuntados y capiteles tallados, visibles en la fotografía de López de Guereñu. El Ayuntamiento documenta Otazu en la Reja de San Millán y su incorporación a Vitoria en 1332.",
+            "eu": "San Martin parrokia dorreari esker ezagutzen da herrigunean. Gordetako atariak arku zorrotzak eta kapitel landuak ditu, Lopez de Guereñuren argazkian ikus daitezkeenak. Udalak Otazu Donemiliagako Rejan jasota dagoela eta 1332an Gasteizi atxiki zitzaiola dokumentatu du."
+          },
+          "context": {
+            "es": "El siglo XI corresponde a la primera mención del concejo, no a una datación del edificio que vemos hoy. No se debe confundir Otazu con Otaza, junto a Astegieta.",
+            "eu": "XI. mendea kontzejuaren lehen aipamenari dagokio, ez gaur ikusten den eraikinari. Ez dira Otazu eta Astegieta ondoko Otaza nahastu behar."
+          },
+          "look": {
+            "es": "Empieza por la fotografía de diciembre de 1978 para reconocer la torre entre las casas; pasa después al detalle de la portada para ver lo que la vista aérea no muestra.",
+            "eu": "Hasi 1978ko abenduko argazkiarekin, dorrea etxeen artean ezagutzeko. Ondoren, begiratu atariaren xehetasunari, aireko irudian ageri ez dena ikusteko."
+          },
+          "source": "otazuInventario",
+          "source2": "otazuMunicipio"
         }
       ]
     },
@@ -1366,6 +1521,192 @@
           },
           "source": "pradoMemoria",
           "source2": "pradoUbicacion"
+        },
+        {
+          "id": "escuela-artes-campillo",
+          "name": {
+            "es": "Escuela de Artes y Oficios · sede de El Campillo",
+            "eu": "Arte eta Lanbide Eskola · Campilloko egoitza"
+          },
+          "anchor": [
+            0.483632,
+            0.532052
+          ],
+          "kind": "approx",
+          "category": "sitios",
+          "period": {
+            "es": "Desde 1830 · sede anterior a Peñaflorida",
+            "eu": "1830etik · Peñafloridaren aurreko egoitza"
+          },
+          "desc": {
+            "es": "En 1830, la Academia de Bellas Artes se instaló en El Campillo. Primero se construyó una sala con lucernario y, cuando faltó sitio, se añadió otro edificio. En 1889 adoptó el nombre de Escuela de Artes y Oficios. En 1840 empezó a impartir dibujo a niñas y jóvenes.",
+            "eu": "1830ean, Arte Ederren Akademia Campillon kokatu zen. Lehenik, sabai-leihoa zuen aretoa eraiki zuten; lekurik ez zegoenean, eraikin bat erantsi zioten. 1889an Arte eta Lanbide Eskola izena hartu zuen. 1840an neskei eta emakume gazteei marrazketa irakasten hasi zen."
+          },
+          "context": {
+            "es": "El conjunto se recuperó para el Centro Municipal de Empresas del Casco Medieval. La marca señala el acceso actual por Las Escuelas, 10, y no el perímetro histórico.",
+            "eu": "Eraikin multzoa Erdi Aroko Hiriguneko Udal Enpresa Zentrorako berreskuratu zuten. Markak Eskola kaleko 10. zenbakiko egungo sarrera adierazten du, ez garai bateko perimetroa."
+          },
+          "look": {
+            "es": "En el plano de 1888, sitúa esta sede dentro del casco antiguo. Localiza después la plaza de Peñaflorida, donde se construyó la sede de 1923.",
+            "eu": "1888ko planoan, kokatu egoitza Alde Zaharrean. Ondoren, bilatu 1923ko egoitza eraiki zuten Peñafloridako Kondearen plaza."
+          },
+          "source": "escuela-artes-sedes",
+          "source2": "escuela-artes-campillo-1840"
+        },
+        {
+          "id": "fuente-parque-el-mineral",
+          "anchor": [
+            0.315201,
+            0.707222
+          ],
+          "kind": "approx",
+          "category": "sitios",
+          "name": {
+            "es": "El Mineral · fuente y parque",
+            "eu": "Minerala · iturria eta parkea"
+          },
+          "period": {
+            "es": "Fuente documentada en 1727 · parque actual",
+            "eu": "Iturria 1727an dokumentatua · egungo parkea"
+          },
+          "desc": {
+            "es": "El archivo alavés conserva una traza de 1727 para dos fuentes con sus depósitos. El nombre El Mineral aludía al agua sulfurosa del manantial. Euskaltzaindia recoge que en 1821 se intentó separar esa agua de la de otro manantial dulce cercano.",
+            "eu": "Arabako artxiboak 1727ko plano bat gordetzen du, bi iturri eta haien ur-biltegiak egiteko. Mineral izenak iturburuko ur sufretsuari egiten zion erreferentzia. Euskaltzaindiak jaso duenez, 1821ean ur hori inguruko beste iturburu bateko ur gezatik bereizten saiatu ziren."
+          },
+          "context": {
+            "es": "El punto indica el entorno del parque, al final del paseo de Cervantes. No señala el caño ni la posición exacta de los depósitos históricos.",
+            "eu": "Puntuak parkearen ingurua adierazten du, Cervantes pasealekuaren amaieran. Ez du ur-irteera edo antzinako ur-biltegien kokaleku zehatza adierazten."
+          },
+          "look": {
+            "es": "Sigue el paseo de Cervantes desde El Prado hacia el suroeste. Compara 1958 y 2025 para distinguir la zona arbolada y la expansión de Mendizorrotza.",
+            "eu": "Jarraitu Cervantes pasealekua Pradotik hego-mendebalderantz. Alderatu 1958 eta 2025, zuhaiztia eta Mendizorrotzaren hedapena bereizteko."
+          },
+          "source": "mineral-toponimia",
+          "source2": "mineral-parque"
+        },
+        {
+          "id": "capilla-cristo-san-ildefonso-1845",
+          "name": {
+            "es": "Capilla del Cristo de San Ildefonso",
+            "eu": "San Ildefontsoko Kristoren kapera"
+          },
+          "anchor": [
+            0.498427,
+            0.515071
+          ],
+          "kind": "point",
+          "category": "iglesias",
+          "period": {
+            "es": "Capilla de 1845 · iglesia anterior desaparecida",
+            "eu": "1845eko kapera · aurreko eliza desagertua"
+          },
+          "desc": {
+            "es": "La capilla se levantó en 1845 para acoger la imagen del Cristo tras el derribo de la antigua iglesia de San Ildefonso. La documentación municipal sitúa el derribo entre 1837 y 1839.",
+            "eu": "Kapera 1845ean eraiki zuten Kristoren irudia gordetzeko, San Ildefontsoko eliza zaharra eraitsi ondoren. Udal-iturriak 1837 eta 1839 artean kokatzen du eraispena."
+          },
+          "context": {
+            "es": "El marcador indica la capilla actual, catalogada en San Ildefonso, 1. No reconstruye la planta ni fija el solar exacto de la iglesia medieval.",
+            "eu": "Markak gaurko kapera adierazten du, San Ildefontso kaleko 1. zenbakian. Ez du Erdi Aroko elizaren oinplanoa berreraikitzen, ezta haren orube zehatza finkatzen ere."
+          },
+          "look": {
+            "es": "Localiza la capilla junto al antiguo Hospicio y compara la trama de calles del entorno con la imagen actual.",
+            "eu": "Kokatu kapera antzinako babes-etxearen alboan eta alderatu inguruko kale-sarea egungo irudiarekin."
+          },
+          "source": "sanIldefonsoHistoria",
+          "source2": "sanIldefonsoCatalogo"
+        },
+        {
+          "id": "iglesia-san-pedro-gobeo",
+          "name": {
+            "es": "Iglesia de San Pedro Apóstol de Gobeo",
+            "eu": "Gobeuko San Petri Apostoluaren eliza"
+          },
+          "anchor": [
+            0.090246,
+            0.343651
+          ],
+          "kind": "point",
+          "category": "iglesias",
+          "period": {
+            "es": "Portada del siglo XVI · reformas posteriores",
+            "eu": "XVI. mendeko ataria · ondorengo eraberritzeak"
+          },
+          "desc": {
+            "es": "La portada apuntada, que el Ayuntamiento sitúa en el siglo XVI, es anterior al pórtico de arcos de medio punto. A la cabecera se añadió en el siglo XVIII una sacristía poligonal.",
+            "eu": "Udalak XVI. mendean kokatzen duen atari zorrotza erdi-puntuko arkuak dituen elizpea baino lehenagokoa da. XVIII. mendean sakristia poligonala erantsi zioten burualdeari."
+          },
+          "context": {
+            "es": "Es la parroquia de Gobeo, junto al puente del Zadorra, no la iglesia homónima del casco de Vitoria. La ficha del concejo data la torre del siglo XVII, mientras que el inventario urbanístico la sitúa en el XVIII.",
+            "eu": "Gobeuko parrokia da, Zadorrako zubitik gertu, eta ez Gasteizko Alde Zaharreko izen bereko eliza. Kontzejuaren fitxak XVII. mendekotzat jotzen du dorrea; hirigintza-inbentarioak, berriz, XVIII. mendekotzat."
+          },
+          "look": {
+            "es": "Localiza la iglesia junto a la salida hacia el puente y compara su perfil con la torre visible en la foto de época del puente.",
+            "eu": "Kokatu eliza zubirako irteeratik gertu eta alderatu haren silueta zubiko garaiko argazkian ageri den dorrearekin."
+          },
+          "source": "gobeoConcejoSanPedro",
+          "source2": "gobeoSanPedroInventario"
+        },
+        {
+          "id": "palacio-diaz-arcaya-ajuria-arkaia",
+          "name": {
+            "es": "Palacio Díaz de Arcaya / Ajuria",
+            "eu": "Diaz de Arkaia / Ajuria jauregia"
+          },
+          "anchor": [
+            0.819479,
+            0.618185
+          ],
+          "kind": "point",
+          "category": "palacios",
+          "period": {
+            "es": "Edad Moderna · protección documentada en 2012",
+            "eu": "Aro Modernoa · babesa 2012an dokumentatua"
+          },
+          "desc": {
+            "es": "La casa palacio se levanta junto al camino principal, en el conjunto formado con la parroquia y la bolera. El inventario municipal la identifica como bien protegido. Photo Araba conserva una imagen del escudo barroco de los Vélez de Guevara en una de sus fachadas.",
+            "eu": "Jauretxea bide nagusiaren ondoan dago, parrokiarekin eta bolatokiarekin multzoa osatuz. Udal-inbentarioak ondasun babestu gisa jasotzen du. Photo Arabak fatxadako Velez de Guevaratarren armarri barrokoaren argazkia gordetzen du."
+          },
+          "context": {
+            "es": "Es el palacio del concejo de Arkaia, no el palacio de Ajuria Enea del paseo de Fray Francisco ni una casa del cercano concejo de Aberasturi.",
+            "eu": "Arkaiako kontzejuko jauregia da, ez Frai Frantzisko pasealekuko Ajuria Enea jauregia, ezta inguruko Aberasturiko etxe bat ere."
+          },
+          "look": {
+            "es": "En el mapa actual busca el edificio al norte de la vía principal y la pista alargada contigua al límite de su recinto. El plano foral muestra qué edificio corresponde a cada uso.",
+            "eu": "Egungo mapan bilatu bide nagusiaren iparraldeko eraikina eta haren esparruaren mugaren ondoko pista luzea. Foru-planoak eraikin bakoitzaren erabilera bereizten du."
+          },
+          "source": "arkaiaPalacioPGOU",
+          "source2": "arkaiaBoleraDFA"
+        },
+        {
+          "id": "crucero-otazu-1636",
+          "name": {
+            "es": "Crucero de Otazu",
+            "eu": "Otazuko gurutzadura"
+          },
+          "anchor": [
+            0.882093,
+            0.740601
+          ],
+          "kind": "approx",
+          "category": "sitios",
+          "period": {
+            "es": "1636 · fecha inscrita",
+            "eu": "1636 · gurutzean idatzitako data"
+          },
+          "desc": {
+            "es": "La cruz de piedra se alza sobre una columna y tres gradas cuadradas. Su inscripción conserva la fecha de 1636. El inventario foral la sitúa en un ensanchamiento de los caminos del sector oriental del pueblo, en dirección a Estíbaliz.",
+            "eu": "Harrizko gurutzea zutabe baten eta hiru harmaila karraturen gainean dago. Inskripzioan 1636ko data ageri da. Foru-inbentarioak herriaren ekialdeko bide-zabalgune batean kokatzen du, Estibalizerako norabidean."
+          },
+          "context": {
+            "es": "El crucero no es el templo. La foto de archivo muestra el espacio con suelo de tierra; el inventario documenta una pavimentación posterior. El punto indica el entorno inmediato del cruce.",
+            "eu": "Gurutzadura ez da eliza. Artxiboko argazkian lurrezko zorua ageri da; inbentarioak geroko zoladura jasotzen du. Puntuak bidegurutzearen ingurua adierazten du."
+          },
+          "look": {
+            "es": "Compara el ensanchamiento de los caminos con el espacio que se ve en la fotografía. La cruz misma es demasiado pequeña para interpretarla desde una foto aérea.",
+            "eu": "Alderatu bideen zabalgunea eta argazkian ageri den espazioa. Gurutzea bera txikiegia da aireko argazkian bereizteko."
+          },
+          "source": "otazuCruceForal",
+          "source2": "otazuCruceMunicipal"
         }
       ]
     },
@@ -2067,6 +2408,130 @@
           },
           "source": "planeamientoCast018",
           "source2": "marianistasDio018"
+        },
+        {
+          "id": "capilla-prado-sagrada-familia",
+          "name": {
+            "es": "Capilla de El Prado · Sagrada Familia",
+            "eu": "Pradoko kapera · Familia Santua"
+          },
+          "anchor": [
+            0.351602,
+            0.638063
+          ],
+          "kind": "point",
+          "category": "iglesias",
+          "period": {
+            "es": "Proyecto de 1905 · consagrada en 1907",
+            "eu": "1905eko proiektua · 1907an sagaratua"
+          },
+          "desc": {
+            "es": "Fausto Íñiguez de Betolaza firmó en 1905 el proyecto de este templo neogótico. La capilla se consagró el 25 de mayo de 1907 y hoy es la parroquia de la Sagrada Familia.",
+            "eu": "Fausto Íñiguez de Betolazak 1905ean sinatu zuen eliza neogotiko honen proiektua. Kapera 1907ko maiatzaren 25ean sagaratu zuten; gaur Familia Santuaren parrokia da."
+          },
+          "context": {
+            "es": "El punto indica el edificio frente al Parque de El Prado, no la calle Prado del centro. El catálogo municipal lo sitúa en Particular de Areitio, 2.",
+            "eu": "Puntuak Prado parkearen pareko eraikina adierazten du, ez erdiguneko Prado kalea. Udal-katalogoak Areitioko kale partikularreko 2. zenbakian kokatzen du."
+          },
+          "look": {
+            "es": "En el vuelo de 1932, busca el pequeño edificio en el borde del parque. Las fotos de época permiten reconocer la cubierta y el remate de la capilla entre los árboles.",
+            "eu": "1932ko aireko argazkian, bilatu eraikin txikia parkearen ertzean. Garaiko argazkietan kaperaren teilatua eta goialdea bereiz daitezke zuhaitz artean."
+          },
+          "source": "pradoCapillaHistoria",
+          "source2": "pradoCapillaCatalogo"
+        },
+        {
+          "id": "harinera-ancora-abetxuko",
+          "name": {
+            "es": "Harinera El Áncora de Abetxuko",
+            "eu": "Abetxukuko El Áncora irin-fabrika"
+          },
+          "anchor": [
+            0.37807,
+            0.203571
+          ],
+          "kind": "point",
+          "category": "sitios",
+          "period": {
+            "es": "Harinera desde 1854 · cierre en 2003",
+            "eu": "Irin-fabrika 1854tik · 2003an itxia"
+          },
+          "desc": {
+            "es": "La harinera nació en 1854 junto al Zadorra, donde ya funcionaba un molino de origen medieval. Dejó de fabricar harina en 1991 y mantuvo la panificación hasta 2003.",
+            "eu": "Irin-fabrika 1854an sortu zen Zadorraren ondoan, Erdi Aroko errota bat zegoen lekuan. 1991n utzi zion irina ekoizteari, eta 2003ra arte jarraitu zuen ogia egiten."
+          },
+          "context": {
+            "es": "El estudio del CEA y la UPV-EHU documenta el molino precedente y distingue esa etapa de la fábrica posterior. El punto marca el edificio que se conserva, no el perímetro del molino medieval.",
+            "eu": "IGIren eta UPV-EHUren ikerketak aurreko errota dokumentatu eta geroagoko fabrikatik bereizten du. Puntuak zutik dagoen eraikina adierazten du, ez Erdi Aroko errotaren perimetroa."
+          },
+          "look": {
+            "es": "Compara 1932 con 2025: usa el curso del Zadorra para localizar la fábrica y fíjate en el crecimiento de Abetxuko hacia el río.",
+            "eu": "Alderatu 1932 eta 2025: erabili Zadorraren ibilgua fabrika kokatzeko, eta begiratu nola hazi den Abetxuku ibairantz."
+          },
+          "source": "ancoraEstudioCEA",
+          "source2": "ancoraRutaMolinos"
+        },
+        {
+          "id": "puente-historico-gobeo",
+          "name": {
+            "es": "Puente histórico de Gobeo",
+            "eu": "Gobeuko zubi historikoa"
+          },
+          "anchor": [
+            0.0935,
+            0.3377
+          ],
+          "kind": "approx",
+          "category": "sitios",
+          "period": {
+            "es": "Puente anterior · ampliación en 1892",
+            "eu": "Lehendik zegoen zubia · 1892an handitua"
+          },
+          "desc": {
+            "es": "El puente sobre el Zadorra une Gobeo con el camino hacia Lopidana. Según el inventario municipal, en 1892 se añadieron tres vanos y se reformó uno de los anteriores. Otra reforma, ya en el siglo XX, ensanchó el tablero y alteró el extremo de la orilla derecha.",
+            "eu": "Zadorraren gaineko zubiak Gobeu eta Lopidana alderako bidea lotzen ditu. Udal-inbentarioaren arabera, 1892an hiru bao gehitu zituzten eta lehengoetako bat eraberritu zuten. XX. mendean, beste lan batzuek zubiaren plataforma zabaldu eta eskuineko ertzeko muturra aldatu zuten."
+          },
+          "context": {
+            "es": "El puente forma parte del conjunto protegido de puentes de la cuenca del Zadorra. El punto marca el cruce del río, no la delimitación de protección ni la presa del antiguo molino situada aguas abajo.",
+            "eu": "Zubia Zadorraren arroko zubi multzo babestuaren parte da. Puntuak ibaia gurutzatzeko lekua markatzen du, ez babes-eremuaren muga edo ibaian beherago dagoen errota zaharreko presa."
+          },
+          "look": {
+            "es": "Busca el paso justo al norte del caserío. La foto de época permite ver los arcos y el campanario de San Pedro al otro lado; el vuelo actual ayuda a identificar el camino que cruza el río.",
+            "eu": "Bilatu pasabidea herrigunearen iparraldean. Garaiko argazkian arkuak eta San Pedro elizako kanpandorrea ageri dira; gaurko aireko irudiak ibaia zeharkatzen duen bidea aurkitzen laguntzen du."
+          },
+          "source": "gobeoPuenteInventario",
+          "source2": "gobeoPuenteProteccion"
+        },
+        {
+          "id": "deposito-aguas-campillo-1885",
+          "name": {
+            "es": "Antiguo Depósito de Aguas de El Campillo",
+            "eu": "Campilloko ur-biltegi zaharra"
+          },
+          "anchor": [
+            0.47807,
+            0.539167
+          ],
+          "kind": "approx",
+          "category": "sitios",
+          "period": {
+            "es": "1885 · posterior uso cultural",
+            "eu": "1885 · geroago, kultura-erabilera"
+          },
+          "desc": {
+            "es": "En 1885 se inauguró el depósito de El Campillo para mejorar el abastecimiento de una ciudad en crecimiento. Mucho después, se incorporó al Centro Cultural Montehermoso mediante una conexión subterránea bajo la calle Santa María.",
+            "eu": "1885ean Campilloko ur-biltegia inauguratu zuten hazten ari zen hiriko ur-hornidura hobetzeko. Askoz geroago, Montehermoso Kulturuneari lotu zioten lurpeko pasabide batez, Santa Maria kalearen azpitik."
+          },
+          "context": {
+            "es": "El marcador señala el entorno del antiguo depósito, frente al palacio, no la entrada actual ni los límites de la sala. No es el depósito anterior que recibía agua detrás de San Vicente.",
+            "eu": "Markak jauregiaren parean dagoen ur-biltegi zaharraren ingurua adierazten du, ez egungo sarrera edo aretoaren mugak. Ez da San Bizente elizaren atzean ura jasotzen zuen lehengo biltegia."
+          },
+          "look": {
+            "es": "En el plano de 1888, sitúa El Campillo en la cota alta del casco. Compáralo con el palacio y con las calles que bajan hacia el ensanche; la unión subterránea no se aprecia desde el aire.",
+            "eu": "1888ko planoan, kokatu Campillo hiriguneko goialdean. Alderatu jauregiarekin eta zabalgunera jaisten diren kaleekin; lurpeko lotura ez da airetik ikusten."
+          },
+          "source": "depositoCampilloHistoria",
+          "source2": "depositoCampilloMapa"
         }
       ]
     },
@@ -2954,6 +3419,130 @@
           },
           "source": "arizArchivo018",
           "source2": "sanPabloDir018"
+        },
+        {
+          "id": "lascaray-castilla-fabrica",
+          "name": {
+            "es": "Antigua jabonería Lascaray · Portal de Castilla",
+            "eu": "Lascarayren xaboi-fabrika zaharra · Gaztelako atea"
+          },
+          "anchor": [
+            0.394976,
+            0.59758
+          ],
+          "kind": "approx",
+          "category": "sitios",
+          "period": {
+            "es": "1956 · domicilio documentado / 1973–75 · traslado industrial",
+            "eu": "1956 · helbidea dokumentatuta / 1973–75 · lantegiaren lekualdaketa"
+          },
+          "desc": {
+            "es": "En Portal de Castilla funcionó una fábrica de Lascaray. En 1956 el BOE registró el domicilio de la empresa en el entonces número 34 de la calle y citó, entre sus productos, jabones, bujías y artículos de perfumería. La empresa sitúa el traslado a la zona industrial entre 1973 y 1975.",
+            "eu": "Lascarayk lantegi bat izan zuen Gaztelako atean. 1956an, BOEk konpainiaren helbidea garai hartako 34. zenbakian jaso zuen, eta haren produktuen artean xaboiak, kandelak eta lurringintzako gaiak aipatu zituen. Enpresaren arabera, lantegia 1973 eta 1975 artean eraman zuten industrialdera."
+          },
+          "context": {
+            "es": "La memoria del Plan Especial sitúa la vaquería de Aspe entre Lascaray y Aranzábal. El punto marca el entorno del actual Palacio de Justicia; no delimita la fábrica ni equivale al número 34 de hoy.",
+            "eu": "Plan Bereziaren memoriak Lascarayren eta Aranzábalen artean kokatzen du Asperen behitegia. Puntuak egungo Justizia Jauregiaren ingurua adierazten du; ez du fabrika mugatzen, eta ez dator bat gaur egungo 34. zenbakiarekin."
+          },
+          "look": {
+            "es": "Compara el plano de 1970 con 2025 junto a Portal de Castilla y la avenida de Gasteiz: los antiguos recintos industriales dejaron paso a manzanas residenciales y equipamientos públicos.",
+            "eu": "Alderatu 1970eko planoa eta 2025eko ortoargazkia Gaztelako atearen eta Gasteiz hiribidearen inguruan: garai bateko industria-esparruen ordez, bizitegi-etxadiak eta ekipamendu publikoak daude."
+          },
+          "source": "lascaray-peri2",
+          "source2": "lascaray-boe1956"
+        },
+        {
+          "id": "estacion-autobuses-calle-francia",
+          "anchor": [
+            0.5217,
+            0.5262
+          ],
+          "kind": "approx",
+          "category": "sitios",
+          "name": {
+            "es": "Antigua estación de autobuses de la calle Francia",
+            "eu": "Frantzia kaleko autobus-geltoki zaharra"
+          },
+          "period": {
+            "es": "En uso en 1960 · solar desafectado en 1999",
+            "eu": "1960an erabileran · oruboa 1999an zerbitzu publikotik kanpo"
+          },
+          "desc": {
+            "es": "La estación de la calle Francia, en el entonces número 24, ocupó el solar donde después se levantó Artium. Tras el traslado de los autobuses a la terminal provisional de Los Herrán, el Ayuntamiento retiró en 1999 la catalogación del solar como bien de servicio público.",
+            "eu": "Frantzia kaleko autobus-geltokia orduko 24. zenbakian zegoen, gero Artium eraiki zuten orubean. Autobusak Herrandarren kaleko behin-behineko geltokira eraman ondoren, Udalak 1999an kendu zion orubeari zerbitzu publikoko ondasun izaera."
+          },
+          "context": {
+            "es": "Este punto representa el solar de la primera estación, no el perímetro del edificio ni la terminal provisional de Los Herrán, que se encontraba más al este.",
+            "eu": "Puntuak lehen geltokiaren orubea adierazten du, ez eraikinaren perimetroa edo ekialderago zegoen Herrandarren kaleko behin-behineko geltokia."
+          },
+          "look": {
+            "es": "En 1968, busca la manzana entre Francia y Prudencio María de Verástegui. En 2025, el museo y su plaza ocupan el entorno.",
+            "eu": "1968an, bilatu Frantzia eta Prudencio Maria Berastegi kaleen arteko etxadia. 2025ean, museoa eta haren plaza daude inguruan."
+          },
+          "source": "primera-estacion-acta1999",
+          "source2": "primera-estacion-boletin2008"
+        },
+        {
+          "id": "bolera-arkaia",
+          "name": {
+            "es": "Bolera tradicional de Arkaia",
+            "eu": "Arkaiako bolatoki tradizionala"
+          },
+          "anchor": [
+            0.821207,
+            0.620559
+          ],
+          "kind": "point",
+          "category": "sitios",
+          "period": {
+            "es": "Documentada hacia 1980 · construcción sin fecha confirmada",
+            "eu": "1980 inguruan dokumentatua · eraikuntza-data egiaztatu gabe"
+          },
+          "desc": {
+            "es": "La bolera se construyó para jugar a la modalidad alavesa de palma de cuatro. La Diputación documenta una pista larga y estrecha, con un lateral abierto y siete postes de madera que sostienen la cubierta.",
+            "eu": "Bolatokia Arabako lauko ahurreko modalitatean aritzeko eraiki zuten. Aldundiak pista luze eta estua dokumentatu du, albo bat irekia duena eta estalkiari eusten dioten zazpi zurezko zutabe dituena."
+          },
+          "context": {
+            "es": "La fotografía de hacia 1980 que reproduce el catálogo acredita que ya existía para entonces, pero no fecha su construcción ni el origen del juego en el concejo. Es patrimonio etnográfico, no una dependencia de la iglesia ni del palacio.",
+            "eu": "Katalogoan jasotako 1980 inguruko argazkiak ordurako bazegoela erakusten du, baina ez noiz eraiki zuten edo noiz hasi ziren kontzejuan boloetan. Ondare etnografikoa da, ez elizaren edo jauregiaren eranskina."
+          },
+          "look": {
+            "es": "Acércate al camino: la pista estrecha corre junto al muro del palacio. Mira la planta y la posición respecto a la cabecera de la iglesia.",
+            "eu": "Hurbildu bidera: pista estua jauregiaren hormaren ondoan doa. Begiratu oinplanoa eta elizaren burualdearekiko kokapena."
+          },
+          "source": "arkaiaBoleraDFA",
+          "source2": "arkaiaBoleraPGOU"
+        },
+        {
+          "id": "cementerio-el-salvador-otazu-1973",
+          "name": {
+            "es": "Cementerio de El Salvador",
+            "eu": "El Salvador hilerria"
+          },
+          "anchor": [
+            0.970623,
+            0.725989
+          ],
+          "kind": "approx",
+          "category": "sitios",
+          "period": {
+            "es": "Inaugurado el 1 de enero de 1973",
+            "eu": "1973ko urtarrilaren 1ean inauguratua"
+          },
+          "desc": {
+            "es": "La expansión de Vitoria rodeó Santa Isabel y limitó sus posibilidades de ampliación. El Ayuntamiento abrió un nuevo cementerio en el término de Otazu, proyectado por Emilio y Luis Apraiz.",
+            "eu": "Gasteizko zabalkundeak Santa Isabel hilerria inguratu zuen eta handitzeko aukera mugatu. Udalak Otazuko lurretan zabaldu zuen hilerri berria, Emilio eta Luis Apraizek diseinatua."
+          },
+          "context": {
+            "es": "Es un recinto municipal situado fuera del núcleo de casas de Otazu. El marcador indica el recinto actual, no el perímetro que tenía el día de la inauguración.",
+            "eu": "Otazuko etxegunetik kanpoko udal-esparrua da. Markak egungo esparrua adierazten du, ez inaugurazio-eguneko perimetroa."
+          },
+          "look": {
+            "es": "Compara 1968 y 1977–78 al este del pueblo para observar cómo aparece el recinto en una zona antes rural.",
+            "eu": "Alderatu 1968ko eta 1977–78ko irudiak herriaren ekialdean, lehen landa-eremua zen tokian esparrua nola agertu zen ikusteko."
+          },
+          "source": "otazuSalvador",
+          "source2": "otazuSalvadorMemoria"
         }
       ]
     },
@@ -3439,6 +4028,161 @@
           },
           "source": "viveroZadorraProyecto019",
           "source2": "viveroZadorraPuesta019"
+        },
+        {
+          "id": "centro-civico-hegoalde",
+          "anchor": [
+            0.526951,
+            0.684168
+          ],
+          "kind": "point",
+          "category": "sitios",
+          "name": {
+            "es": "Centro cívico Hegoalde",
+            "eu": "Hegoalde gizarte etxea"
+          },
+          "period": {
+            "es": "1998 · apertura",
+            "eu": "1998 · irekiera"
+          },
+          "desc": {
+            "es": "Hegoalde abrió en 1998 y fue el primer edificio nuevo en la manzana del antiguo Hospital Militar. El centro reunió biblioteca e instalaciones deportivas y socioculturales en un mismo lugar.",
+            "eu": "Hegoalde 1998an ireki zuten. Ospitale Militar zaharraren etxadian eraikitako lehen eraikin berria izan zen. Liburutegia eta kirol- zein gizarte-kultur ekipamenduak leku berean bildu zituen."
+          },
+          "context": {
+            "es": "El marcador corresponde al centro de Alberto Schommer 10, no al pabellón del hospital que conserva la Universidad.",
+            "eu": "Markatzaileak Alberto Schommer kaleko 10. zenbakiko gizarte etxea adierazten du, ez Unibertsitateak mantendu duen ospitaleko pabiloia."
+          },
+          "look": {
+            "es": "Alterna 1984–85 y 2025 para ver cómo se reorganizó la manzana. Busca el centro cívico al este del antiguo pabellón.",
+            "eu": "Txandakatu 1984–85 eta 2025 etxadia nola berrantolatu zen ikusteko. Bilatu gizarte etxea pabiloi zaharraren ekialdean."
+          },
+          "source": "hegoalde-manzana",
+          "source2": "hegoalde-inauguracion"
+        },
+        {
+          "id": "centro-civico-arriaga-dos-edificios",
+          "anchor": [
+            0.431658,
+            0.335355
+          ],
+          "kind": "point",
+          "category": "sitios",
+          "name": {
+            "es": "Centro cívico Arriaga · dos edificios",
+            "eu": "Arriaga gizarte etxea · bi eraikin"
+          },
+          "period": {
+            "es": "1986 · polideportivo / 1993 · edificio sociocultural",
+            "eu": "1986 · kiroldegia / 1993 · gizarte- eta kultura-eraikina"
+          },
+          "desc": {
+            "es": "El polideportivo de Arriaga abrió en 1986. En 1993 se añadió un segundo edificio para actividades sociales y culturales. Un paso peatonal separa ambos equipamientos.",
+            "eu": "Arriagako kiroldegia 1986an ireki zuten. 1993an bigarren eraikin bat ireki zuten gizarte- eta kultura-jardueretarako. Oinezkoentzako bide batek bereizten ditu bi eraikinak."
+          },
+          "context": {
+            "es": "El marcador ubica la sede de Francisco Javier de Landaburu 9-A; no es el Centro Cívico Lakua de la senda de los Echanove.",
+            "eu": "Markatzailea Frantzisko Xabier Landaburu kaleko 9-A zenbakian dago; ez da Etxanobetarren zidorrako Lakua gizarte etxea."
+          },
+          "look": {
+            "es": "Alterna 1984–85 y 2025 y busca los dos cuerpos en la misma manzana, a ambos lados del paso.",
+            "eu": "Txandakatu 1984–85 eta 2025, eta bilatu bi eraikinak etxadi berean, pasabidearen alde banatan."
+          },
+          "source": "arriaga-1986-1993-gaceta",
+          "source2": "arriaga-centro-ubicacion"
+        },
+        {
+          "id": "centro-civico-aldabe-1998",
+          "anchor": [
+            0.469207,
+            0.492944
+          ],
+          "kind": "point",
+          "category": "sitios",
+          "name": {
+            "es": "Centro cívico Aldabe",
+            "eu": "Aldabe gizarte etxea"
+          },
+          "period": {
+            "es": "7 de septiembre de 1998 · apertura",
+            "eu": "1998ko irailaren 7a · irekiera"
+          },
+          "desc": {
+            "es": "El centro abrió al público en septiembre de 1998 como equipamiento compartido para Aldabe, Coronación y el Casco Viejo. Reunió en un mismo edificio actividades deportivas, culturales y de atención vecinal.",
+            "eu": "Zentroa 1998ko irailean ireki zuten, Aldabe, Koroatzea eta Alde Zaharrerako ekipamendu gisa. Kirol- eta kultura-jarduerak eta auzotarrentzako arreta eraikin berean bildu zituen."
+          },
+          "context": {
+            "es": "El punto señala el centro de Portal de Arriaga 1-A; no representa todo el barrio de Aldabe.",
+            "eu": "Puntuak Arriagako Ateko 1-A zenbakiko gizarte etxea adierazten du, ez Aldabe auzo osoa."
+          },
+          "look": {
+            "es": "Compara 1984–85 con 2025 y localiza el edificio al pie del casco por el Portal de Arriaga.",
+            "eu": "Alderatu 1984–85 eta 2025, eta kokatu eraikina Alde Zaharraren behealdean, Arriagako Atean."
+          },
+          "source": "aldabe-25-aniversario",
+          "source2": "aldabe-1998-gaceta"
+        },
+        {
+          "id": "centro-civico-judimendi-1990",
+          "name": {
+            "es": "Centro Cívico Judimendi",
+            "eu": "Judimendiko gizarte etxea"
+          },
+          "anchor": [
+            0.568827,
+            0.582986
+          ],
+          "kind": "point",
+          "category": "sitios",
+          "period": {
+            "es": "1990 · cuarta instalación de la red",
+            "eu": "1990 · sareko laugarren ekipamendua"
+          },
+          "desc": {
+            "es": "El centro abrió en marzo de 1990 y fue el cuarto de la red municipal. Reunió instalaciones deportivas y culturales en un mismo edificio para dar servicio también a barrios próximos como Santa Lucía y Desamparadas.",
+            "eu": "Gizarte etxea 1990eko martxoan ireki zuten, udal sareko laugarrena. Kirol- eta kultura-ekipamenduak eraikin berean bildu zituen, inguruko Santa Luzia eta Babesgabeak auzoei ere zerbitzua emateko."
+          },
+          "context": {
+            "es": "El marcador identifica el edificio de la avenida de Judimendi, frente al acceso por la plaza Sefarad. Es una ficha distinta de la memoria histórica del parque de Judimendi.",
+            "eu": "Markak Judimendi hiribideko eraikina adierazten du, Sefarad plazako sarreraren parean. Judimendi parkearen memoria historikoari buruzko fitxatik bereizita dago."
+          },
+          "look": {
+            "es": "Compara 1984–85 con 2001 para seguir la aparición del edificio. En la vista actual, distingue su cubierta de la plaza peatonal por la que se entra.",
+            "eu": "Alderatu 1984–85 eta 2001eko irudiak eraikina noiz agertu zen ikusteko. Egungo irudian bereizi eraikinaren estalkia sarrerako oinezkoen plazatik."
+          },
+          "source": "ccJudimendiRevista",
+          "source2": "ccJudimendiUbicacion"
+        },
+        {
+          "id": "centro-civico-ibaiondo-2010",
+          "name": {
+            "es": "Centro Cívico Ibaiondo",
+            "eu": "Ibaiondoko gizarte etxea"
+          },
+          "anchor": [
+            0.273959,
+            0.297202
+          ],
+          "kind": "point",
+          "category": "sitios",
+          "period": {
+            "es": "2010 · equipamiento de los nuevos barrios",
+            "eu": "2010 · auzo berrietako ekipamendua"
+          },
+          "desc": {
+            "es": "Abrió al público en 2010 como el centro cívico de mayor tamaño de la red municipal en aquel momento. Reunió servicios sociales, culturales y deportivos en más de 14.000 m² útiles y se pensó para el barrio y para usuarios del resto de la ciudad.",
+            "eu": "2010ean ireki zuten, eta orduan udal sareko gizarte etxerik handiena zen. Gizarte-, kultura- eta kirol-zerbitzuak bildu zituen 14.000 m² erabilgarri baino gehiagotan, auzoko nahiz hiriko gainerako herritarrentzat."
+          },
+          "context": {
+            "es": "Ocupa una parcela entre Landaberde y Río Bayas, en una etapa en que la red de centros cívicos se extendió a zonas de crecimiento urbano. No debe confundirse con el Centro Cívico Lakua.",
+            "eu": "Landaberde eta Baia Ibaiaren kaleen arteko lursaila hartzen du. Garai hartan gizarte etxeen sarea hazten ari ziren auzoetara hedatu zen. Ez da Lakuako gizarte etxea."
+          },
+          "look": {
+            "es": "Compara el entorno en 2004 y 2011. Localiza la manzana entre Landaberde y Río Bayas, y fíjate en el espacio abierto junto al edificio.",
+            "eu": "Alderatu 2004ko eta 2011ko ingurua. Kokatu Landaberde eta Baia Ibaiaren kaleen arteko etxadia, eta erreparatu eraikinaren ondoko gune irekiari."
+          },
+          "source": "ccIbaiondoAniversario",
+          "source2": "ccIbaiondoParcela"
         }
       ]
     }
@@ -4478,6 +5222,328 @@
       {
         "es": "Ayuntamiento · puesta en servicio en 2022",
         "eu": "Udala · 2022an zerbitzuan jartzea"
+      }
+    ],
+    "escuela-artes-campillo-sede": [
+      "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=u297522bd_13990cc071d__7ffb",
+      {
+        "es": "Ayuntamiento · Centro de Empresas, Las Escuelas 10",
+        "eu": "Udala · Enpresa Zentroa, Eskola kalea 10"
+      }
+    ],
+    "lascaray-peri2": [
+      "https://www.vitoria-gasteiz.org/docs/wb021/contenidosEstaticos/adjuntos/es/41/39/84139.pdf#page=14",
+      {
+        "es": "Archivo municipal de planeamiento · PERI 2, memoria",
+        "eu": "Hirigintza artxiboa · PERI 2, memoria"
+      }
+    ],
+    "lascaray-boe1956": [
+      "https://www.boe.es/gazeta/dias/1956/03/20/pdfs/BOE-U-1956-80.pdf#page=3",
+      {
+        "es": "BOE 1956 · domicilio y actividad",
+        "eu": "1956ko BOE · helbidea eta jarduera"
+      }
+    ],
+    "primera-estacion-acta1999": [
+      "https://www.vitoria-gasteiz.org/wb004/docs/es/Acta-2571.pdf#page=46",
+      {
+        "es": "Acta municipal · solar de Francia 24",
+        "eu": "Udal-akta · Frantzia kaleko 24ko orubea"
+      }
+    ],
+    "primera-estacion-boletin2008": [
+      "https://www.vitoria-gasteiz.org/http/wb021/contenidosEstaticos/adjuntos/es/53/45/5345.pdf#page=9",
+      {
+        "es": "Ayuntamiento · de la calle Francia a Artium",
+        "eu": "Udala · Frantzia kaletik Artiumera"
+      }
+    ],
+    "hegoalde-manzana": [
+      "https://www.vitoria-gasteiz.org/http/wb021/contenidosEstaticos/adjuntos/es/40/66/4066.pdf#page=15",
+      {
+        "es": "Gaceta municipal · transformación de la manzana",
+        "eu": "Udal-kazeta · etxadiaren eraldaketa"
+      }
+    ],
+    "hegoalde-inauguracion": [
+      "https://www.vitoria-gasteiz.org/docs/wb021/contenidosEstaticos/adjuntos/es/38/59/3859.pdf#page=8",
+      {
+        "es": "Ayuntamiento · inauguración y servicios",
+        "eu": "Udala · inaugurazioa eta zerbitzuak"
+      }
+    ],
+    "mineral-toponimia": [
+      "https://www.euskaltzaindia.eus/dok/iker_jagon_tegiak/72671-01.pdf#page=169",
+      {
+        "es": "Euskaltzaindia · Fuente del Mineral",
+        "eu": "Euskaltzaindia · Mineraleko iturria"
+      }
+    ],
+    "mineral-parque": [
+      "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=entuo_6_1_2",
+      {
+        "es": "Ayuntamiento · Parque del Mineral",
+        "eu": "Udala · Mineraleko parkea"
+      }
+    ],
+    "arriaga-1986-1993-gaceta": [
+      "https://www.vitoria-gasteiz.org/docs/wb021/contenidosEstaticos/adjuntos/es/38/61/3861.pdf#page=8",
+      {
+        "es": "Ayuntamiento · dos edificios y fechas",
+        "eu": "Udala · bi eraikinak eta datak"
+      }
+    ],
+    "arriaga-centro-ubicacion": [
+      "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=u1bff3d0d_131ff2e3f66__7ff1",
+      {
+        "es": "Ayuntamiento · sede de Landaburu 9-A",
+        "eu": "Udala · Landaburu kaleko 9-A"
+      }
+    ],
+    "aldabe-25-aniversario": [
+      "https://www.vitoria-gasteiz.org/docs/wb021/contenidosEstaticos/adjuntos/es/26/30/102630.pdf#page=80",
+      {
+        "es": "Ayuntamiento · 25.º aniversario",
+        "eu": "Udala · 25. urteurrena"
+      }
+    ],
+    "aldabe-1998-gaceta": [
+      "https://www.vitoria-gasteiz.org/docs/wb021/contenidosEstaticos/adjuntos/es/38/42/3842.pdf#page=16",
+      {
+        "es": "Gaceta municipal · apertura de Aldabe",
+        "eu": "Udal-kazeta · Aldaberen irekiera"
+      }
+    ],
+    "escuela-artes-campillo-1840": [
+      "https://www.vitoria-gasteiz.org/http/wb021/contenidosEstaticos/adjuntos/es/29/90/62990.pdf#page=20",
+      {
+        "es": "Ayuntamiento · historia de la Escuela y clases de dibujo",
+        "eu": "Udala · Eskolaren historia eta marrazketa-eskolak"
+      }
+    ],
+    "pradoCapillaHistoria": [
+      "https://www.vitoria-gasteiz.org/http/wb021/contenidosEstaticos/adjuntos/es/41/32/4132.pdf#page=22",
+      {
+        "es": "Ayuntamiento · historia de la Capilla del Prado",
+        "eu": "Udala · Pradoko kaperaren historia"
+      }
+    ],
+    "pradoCapillaCatalogo": [
+      "https://www.vitoria-gasteiz.org/wb021/http/contenidosEstaticos/especial/32837.pdf#page=51",
+      {
+        "es": "Ayuntamiento · catálogo patrimonial y dirección",
+        "eu": "Udala · ondare-katalogoa eta helbidea"
+      }
+    ],
+    "sanIldefonsoHistoria": [
+      "https://www.vitoria-gasteiz.org/http/wb021/contenidosEstaticos/adjuntos/es/31/71/33171.pdf#page=6",
+      {
+        "es": "Ayuntamiento · iglesia medieval y capilla posterior",
+        "eu": "Udala · Erdi Aroko eliza eta geroko kapera"
+      }
+    ],
+    "sanIldefonsoCatalogo": [
+      "https://www.vitoria-gasteiz.org/wb021/http/contenidosEstaticos/especial/32837.pdf#page=50",
+      {
+        "es": "Ayuntamiento · catálogo patrimonial y dirección",
+        "eu": "Udala · ondare-katalogoa eta helbidea"
+      }
+    ],
+    "ancoraEstudioCEA": [
+      "https://cea.vitoria-gasteiz.org/portal/documents/398301/1060618/actividad%2Bharinera%2Bancora%2Babetxuko%2B2021.pdf/02b886cf-1117-4eee-2c97-c9180c70030e?t=1733824171355#page=16",
+      {
+        "es": "CEA / UPV-EHU · estudio de la actividad harinera",
+        "eu": "IGI / UPV-EHU · irin-jardueraren azterlana"
+      }
+    ],
+    "ancoraRutaMolinos": [
+      "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=u_37ed7015_18ce7239044__3859",
+      {
+        "es": "Ayuntamiento · Ruta de los Molinos",
+        "eu": "Udala · Erroten ibilbidea"
+      }
+    ],
+    "gobeoPuenteInventario": [
+      "https://www.vitoria-gasteiz.org/docs/wb021/contenidosEstaticos/adjuntos/es/23/99/92399.pdf#page=142",
+      {
+        "es": "Ayuntamiento · inventario del puente de Gobeo",
+        "eu": "Udala · Gobeuko zubiaren inbentarioa"
+      }
+    ],
+    "gobeoPuenteProteccion": [
+      "https://www.araba.eus/botha/Boletines/2017/114/2017_114_03544_C.pdf#page=24",
+      {
+        "es": "BOTHA · delimitación oficial del puente de Gobeo",
+        "eu": "ALHAO · Gobeuko zubiaren muga ofiziala"
+      }
+    ],
+    "gobeoConcejoSanPedro": [
+      "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=u_4e9996a6_163d3559d75__7f55",
+      {
+        "es": "Ayuntamiento · historia del concejo de Gobeo",
+        "eu": "Udala · Gobeuko kontzejuaren historia"
+      }
+    ],
+    "gobeoSanPedroInventario": [
+      "https://www.vitoria-gasteiz.org/wb021/http/contenidosEstaticos/especial/32837.pdf#page=91",
+      {
+        "es": "Ayuntamiento · inventario de la iglesia de San Pedro",
+        "eu": "Udala · San Petri elizaren inbentarioa"
+      }
+    ],
+    "lopidanaConcejoPurificacion": [
+      "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=u7aab7c2e_163864de028__7f8a",
+      {
+        "es": "Ayuntamiento · historia del concejo de Lopidana",
+        "eu": "Udala · Lopidanako kontzejuaren historia"
+      }
+    ],
+    "lopidanaPurificacionInventario": [
+      "https://www.vitoria-gasteiz.org/wb021/http/contenidosEstaticos/especial/32837.pdf#page=98",
+      {
+        "es": "Ayuntamiento · inventario de la iglesia de la Purificación",
+        "eu": "Udala · Garbikundearen elizaren inbentarioa"
+      }
+    ],
+    "atxaArkeologiaCEA": [
+      "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=u_14508e8c_12dbba3c544__7fdb",
+      {
+        "es": "Ayuntamiento · parque del Zadorra y excavaciones de Atxa",
+        "eu": "Udala · Zadorrako parkea eta Atxako indusketak"
+      }
+    ],
+    "atxaArkeologiaIbilbidea": [
+      "https://www.vitoria-gasteiz.org/http/wb021/contenidosEstaticos/adjuntos/eu/84/29/58429.pdf#page=4",
+      {
+        "es": "Ayuntamiento / CEA · Atxa en el paseo del Zadorra",
+        "eu": "Udala / IGI · Atxa Zadorrako ibilbidean"
+      }
+    ],
+    "arkaiaTermasAraba": [
+      "https://investin.araba.eus/documents/1247685/1249094/Arkaiako%2Btermak.pdf/252790d2-f851-d27a-6603-182ef41387b9?t=1580387931657#page=4",
+      {
+        "es": "Diputación Foral de Álava · catálogo arqueológico de las termas",
+        "eu": "Arabako Foru Aldundia · termen katalogo arkeologikoa"
+      }
+    ],
+    "arkaiaConcejoTermas": [
+      "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=u_4e9996a6_163d3559d75__7eea",
+      {
+        "es": "Ayuntamiento · concejo de Arkaia",
+        "eu": "Udala · Arkaiako kontzejua"
+      }
+    ],
+    "depositoCampilloHistoria": [
+      "https://www.montehermoso.net/pagina.php?id_p=2394&m1=2&m2=31&temp=_temp",
+      {
+        "es": "Montehermoso Kulturunea · historia del depósito de 1885",
+        "eu": "Montehermoso Kulturunea · 1885eko ur-biltegiaren historia"
+      }
+    ],
+    "depositoCampilloMapa": [
+      "https://cea.vitoria-gasteiz.org/portal/documents/398301/1654841/Infraestructura%2BVerde%2BCasco%2BMedieval%2B2022%2B2.pdf/d747d9db-a37b-99ab-6794-ca0239eca81b?t=1742563929122#page=170",
+      {
+        "es": "CEA · ficha y mapa del antiguo depósito",
+        "eu": "IGI · ur-biltegi zaharraren fitxa eta mapa"
+      }
+    ],
+    "arkaiaConjuntoEJ": [
+      "https://www.euskadi.eus/conjunto-de-arkaia/arkaia-vitoria/web01-a4donjak/es/",
+      {
+        "es": "Gobierno Vasco · conjunto histórico de Arkaia",
+        "eu": "Eusko Jaurlaritza · Arkaiako multzo historikoa"
+      }
+    ],
+    "arkaiaBoleraDFA": [
+      "https://www.araba.eus/publicar/PatrimonioHistorico/Definicion-de-entornos-de-proteccion-de-elementos-patrimoniales-Tomo-1.pdf#page=97",
+      {
+        "es": "Diputación Foral de Álava · bolera y plano del conjunto",
+        "eu": "Arabako Foru Aldundia · bolatokia eta multzoaren planoa"
+      }
+    ],
+    "arkaiaPalacioPGOU": [
+      "https://www.vitoria-gasteiz.org/http/wb021/contenidosEstaticos/especial/pgou/2025/Definitivo/Textos/06_PGOU_TOMO_VI_Inventario_BCP_AD.pdf#page=9",
+      {
+        "es": "Ayuntamiento · inventario de patrimonio, ficha 421",
+        "eu": "Udala · ondare-inbentarioa, 421. fitxa"
+      }
+    ],
+    "arkaiaBoleraPGOU": [
+      "https://www.vitoria-gasteiz.org/docs/wb021/contenidosEstaticos/adjuntos/es/10/15/91015.pdf#page=16",
+      {
+        "es": "Ayuntamiento · patrimonio etnográfico de Arkaia",
+        "eu": "Udala · Arkaiako ondare etnografikoa"
+      }
+    ],
+    "ccJudimendiRevista": [
+      "https://www.vitoria-gasteiz.org/docs/wb021/contenidosEstaticos/adjuntos/es/38/68/3868.pdf#page=4",
+      {
+        "es": "Ayuntamiento · apertura del centro en 1990",
+        "eu": "Udala · zentroaren irekiera 1990ean"
+      }
+    ],
+    "ccJudimendiUbicacion": [
+      "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=u4878364b_12fc38fec62__7fb3",
+      {
+        "es": "Ayuntamiento · equipamiento y acceso por Sefarad",
+        "eu": "Udala · ekipamendua eta Sefarad plazako sarrera"
+      }
+    ],
+    "ccIbaiondoAniversario": [
+      "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=u20aca20e_1707ffa2acf__7ec8",
+      {
+        "es": "Ayuntamiento · décimo aniversario de Ibaiondo",
+        "eu": "Udala · Ibaiondoren hamargarren urteurrena"
+      }
+    ],
+    "ccIbaiondoParcela": [
+      "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=3e692c8b_11a0491f0b4__7fdb",
+      {
+        "es": "Ayuntamiento · proyecto y ubicación de la parcela",
+        "eu": "Udala · proiektua eta lursailaren kokalekua"
+      }
+    ],
+    "otazuMunicipio": [
+      "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=u_4e9996a6_163d3559d75__7eee",
+      {
+        "es": "Ayuntamiento · historia del concejo de Otazu",
+        "eu": "Udala · Otazuko kontzejuaren historia"
+      }
+    ],
+    "otazuInventario": [
+      "https://www.vitoria-gasteiz.org/http/wb021/contenidosEstaticos/especial/32837.pdf#page=107",
+      {
+        "es": "Ayuntamiento · núcleo histórico e iglesia parroquial",
+        "eu": "Udala · herrigune historikoa eta parrokia-eliza"
+      }
+    ],
+    "otazuCruceForal": [
+      "https://www.araba.eus/publicar/PatrimonioHistorico/Cuadrilla-de-Vitoria-Gasteiz.pdf#page=66",
+      {
+        "es": "Diputación Foral de Álava · inventario del crucero VIT-215",
+        "eu": "Arabako Foru Aldundia · VIT-215 gurutzaduraren inbentarioa"
+      }
+    ],
+    "otazuCruceMunicipal": [
+      "https://www.vitoria-gasteiz.org/docs/wb021/contenidosEstaticos/adjuntos/es/23/99/92399.pdf#page=81",
+      {
+        "es": "Ayuntamiento · crucero y patrimonio menor de Otazu",
+        "eu": "Udala · gurutzadura eta Otazuko ondare txikia"
+      }
+    ],
+    "otazuSalvador": [
+      "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=entuo_7_3_1",
+      {
+        "es": "Ayuntamiento · cementerio de El Salvador, inauguración",
+        "eu": "Udala · El Salvador hilerriaren inaugurazioa"
+      }
+    ],
+    "otazuSalvadorMemoria": [
+      "https://www.vitoria-gasteiz.org/docs/wb021/contenidosEstaticos/adjuntos/es/67/95/46795.pdf#page=7",
+      {
+        "es": "Ayuntamiento · Santa Isabel y el nuevo cementerio",
+        "eu": "Udala · Santa Isabel eta hilerri berria"
       }
     ]
   }
