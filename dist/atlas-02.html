@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Gasteiztoria · Atlas 02B</title>
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><title>Gasteiztoria · Atlas histórico de Vitoria-Gasteiz</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.15.0/dist/maplibre-gl.css" integrity="sha384-mnM9NG1099tBMNxdDQNDKIxYcn/fmqQXFJvbT5l1MsrWvzfxBEffceBsw75/cW2R" crossorigin="anonymous">
 <style>#lab #catalogPanel{display:block;position:absolute;z-index:5;right:14px;top:82px;width:min(368px,43vw);max-height:calc(100% - 112px);box-sizing:border-box;overflow:auto;overscroll-behavior:contain;padding:0 16px 16px;font:15px/1.45 system-ui;overflow-wrap:anywhere}
 #lab #catalogPanel[hidden],#lab.quiet #catalogPanel,#lab.quiet #catalogAim,#lab #catalogPanel [hidden]{display:none!important}
@@ -115,6 +115,8 @@ function photoXY(lon,lat){
 const $=id=>document.getElementById(id),stage=$('lab'),frame=$('frame'),placeQuery=$('placeQuery'),placeResults=$('placeResults');
 const params=new URLSearchParams(location.search),lang=params.get('lang')==='eu'?'eu':'es',t=(a,b)=>lang==='es'?a:b;
 document.documentElement.lang=lang;
+document.title=t('Gasteiztoria · Atlas histórico de Vitoria-Gasteiz','Gasteiztoria · Gasteizko atlas historikoa');
+document.querySelector('#find a').href='./?lang='+lang;
 const [x0,y0,x1,y1]=b3857;
 function ll([u,v]){
  return [(x0+u*(x1-x0))*180/Math.PI/6378137,Math.atan(Math.sinh((y1-v*(y1-y0))/6378137))*180/Math.PI];
@@ -289,6 +291,7 @@ lookup=mountCatalog({stage,panel,clean:GasteizSearch.clean,projection:{
   else map.fitBounds(ps.reduce((b,p)=>b.extend(ll(p)),new maplibregl.LngLatBounds()),{padding:{left:65,top:130,bottom:innerWidth<=760?Math.round(innerHeight*.44)+20:90,right:innerWidth>900?400:45},maxZoom:17,duration:0});
  }
 }});
+if(!params.has('revision'))$('catalogToggle').hidden=true;
 function locate(xy,name,desc,years){
  if(stage.classList.contains('reviewOpen'))$('catalogToggle').click();
  panel(false);placeQuery.value=name;
