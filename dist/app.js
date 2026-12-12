@@ -1,27 +1,34 @@
 const es={menu:'Navegación',years:'Selección de año',navAtlas:'Atlas',navStory:'Historia',navSources:'Fuentes',tag:'ENCICLOPEDIA HISTÓRICA DE VITORIA-GASTEIZ',hero:'La misma ciudad.<br><em>Otra época.</em>',intro:'Descubre cómo cambió Vitoria-Gasteiz a través de mapas, fotografías aéreas y documentos originales.',explore:'Abrir el atlas',read:'Leer la historia',heroPlace:'El Ensanche y el ferrocarril · 1958',atlasTag:'ATLAS HISTÓRICO',atlasTitle:'Gasteiz a través del tiempo',atlasIntro:'La estación, La Florida y el Ensanche en el mismo encuadre. Elige un año y compáralo con la vista actual.',range:'Mueve la línea divisoria',period:'ELIGE UN AÑO',geoNote:'Las imágenes muestran la misma zona a la misma escala. El plano de 1888 puede presentar leves desajustes.',storyTag:'ENCICLOPEDIA · EDAD MEDIA',storyTitle:'¿Qué ocurrió en 1181?',storyDek:'El fuero nos da una fecha. La arqueología, en cambio, muestra las huellas de una población anterior.',more:'Ver los demás temas del primer prototipo',e1:'DOCUMENTADO',proof1:'En 1181, Sancho VI el Sabio otorgó el fuero a la villa, que aparece con el nombre de Nova Victoria en el documento.',city:'Ficha del Ayuntamiento',e2:'¿QUÉ ACLARA LA ARQUEOLOGÍA?',proof2:'Las excavaciones han sacado a la luz restos de una población anterior a 1181. El fuero no marca la llegada de los primeros habitantes.',research:'Investigación de la UPV/EHU',creditsTag:'PROCEDENCIA DE LAS IMÁGENES',creditsTitle:'Fuentes y créditos',source1888:'Plano de Dionisio Casañal',geo:'Georreferenciación: geoEuskadi',source1958:'Ortofoto histórica de Álava',source2024:'Ortofoto de Álava',edition:'Atlas histórico de la ciudad'};
-Object.assign(es,{explore:'Abrir el mapa de la ciudad',routeEntry:'Hacer la ruta',routeMode:'Ruta guiada',freeMode:'Atlas libre',walkTag:'PASEO POR LA HISTORIA',walkTitle:'De La Florida a la estación',then:'Ver antes',zoom:'Acercar a la parada',noticeThis:'Fíjate en el mapa: ',prev:'Anterior',next:'Siguiente',photoCredit:'Fotografía del parque de La Florida (1890–1900)',photoChange:'Imagen redimensionada.'});
+Object.assign(es,{modes:'Modo de visualización',explore:'Abrir el mapa de la ciudad',routeEntry:'Hacer la ruta',routeMode:'Ruta guiada',freeMode:'Atlas libre',walkTag:'PASEO POR LA HISTORIA',walkTitle:'De La Florida a la estación',then:'Ver antes',zoom:'Acercar a la parada',noticeThis:'Fíjate en el mapa: ',prev:'Anterior',next:'Siguiente',photoCredit:'Fotografía del parque de La Florida (1890–1900)',photoChange:'Imagen redimensionada.'});
 const initial=Object.fromEntries([...document.querySelectorAll('[data-t]')].map(e=>[e.dataset.t,e.innerHTML]));
 const copy={
  eu:{1888:['Hiria plano batean','Jarraitu trenbidearen marra. Casañalen planoak hiriaren eta inguruko lur irekien arteko kontrastea erakusten du.'],1958:['Hiria airetik','Bilatu trenbidea irudiaren behealdean. Mugitu banalerroa eta begiratu nola aldatu diren inguruko etxadiak.'],2024:['Gaur egungo Gasteiz','Aztertu gaurko hiria. Itzuli 1888ra edo 1958ra, kaleei eta trenbideari berriro begiratzeko.']},
  es:{1888:['La ciudad en un plano','Sigue el trazado del ferrocarril. El plano de Casañal muestra el contraste entre la ciudad y los terrenos abiertos de su entorno.'],1958:['La ciudad desde el aire','Localiza la vía en la parte inferior. Mueve la separación y fíjate en cómo han cambiado las manzanas de alrededor.'],2024:['La ciudad actual','Explora la vista de hoy. Vuelve a 1888 o 1958 para comparar el trazado de las calles y del ferrocarril.']}
 };
 let lang='eu',year='1888';
+try{
+ const qLang=new URLSearchParams(location.search).get('lang');
+ const saved=qLang||localStorage.getItem('gasteizLang')||sessionStorage.getItem('gasteizLang');
+ if(saved==='es'||saved==='eu')lang=saved;
+}catch{}
 const $=id=>document.getElementById(id);
 function render(){
  document.documentElement.lang=lang;
- document.querySelectorAll('[data-t]').forEach(e=>{e.innerHTML=(lang==='es'?es:initial)[e.dataset.t]});
- document.querySelectorAll('[data-label]').forEach(e=>e.setAttribute('aria-label',(lang==='es'?es:{menu:'Nabigazioa',years:'Urtea aukeratu'})[e.dataset.label]));
+ document.title=lang==='es'?'Gasteiztoria · Vitoria-Gasteiz en el tiempo':'Gasteiztoria · Gasteiz denboran';
+ document.querySelectorAll('[data-t]').forEach(e=>{const v=(lang==='es'?es:initial)[e.dataset.t];if(v!==undefined)e.innerHTML=v;});
+ document.querySelectorAll('[data-label]').forEach(e=>e.setAttribute('aria-label',(lang==='es'?es:{menu:'Nabigazioa',years:'Urtea aukeratu',modes:'Ikusteko modua'})[e.dataset.label]));
  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));
  document.querySelectorAll('[data-year]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.year===year)));
  const single=year==='2024'; $('past').hidden=single;$('divider').hidden=single;$('pastYear').hidden=single;document.querySelector('.slider').hidden=single;
  if(!single&&$('past').getAttribute('src')!==year+'.webp')$('past').src=year+'.webp';
- $('past').alt=lang==='eu'?'Gasteiz, '+year:'Vitoria-Gasteiz, '+year;
+ $('past').alt=(lang==='es'?'Vitoria-Gasteiz, ':'Gasteiz, ')+year;
+ $('today').alt=lang==='es'?'Vitoria-Gasteiz, 2024':'Gasteiz, 2024';
  $('pastYear').textContent=year;
  const [heading,body]=copy[lang][year];$('yearTitle').textContent=heading;$('yearText').textContent=body;
  $('yearSource').textContent=lang==='eu'?'Ikusi iturria':'Ver la fuente';$('yearSource').href='#source'+year;
 }
 function slide(){const v=$('ratio').value;$('map').style.setProperty('--cut',v+'%');$('pct').textContent=v+'%'; if(year!=='2024'){ $('pastYear').hidden=+v<9;$('todayYear').hidden=+v>91; } else $('todayYear').hidden=false;}
-document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.lang;render();slide();drawRoute()}));
+document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.lang;try{localStorage.setItem('gasteizLang',lang);sessionStorage.setItem('gasteizLang',lang);}catch{}render();slide();drawRoute()}));
 document.querySelectorAll('[data-year]').forEach(b=>b.addEventListener('click',()=>{year=b.dataset.year;if(+($('ratio').value)<10||+($('ratio').value)>90){$('ratio').value='55';slide()}render();slide();drawRoute()}));
 $('ratio').addEventListener('input',()=>{slide();drawRoute()});
 const route=[

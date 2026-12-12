@@ -108,10 +108,11 @@
 #photoDialog{max-height:calc(100dvh - 2rem);width:min(720px,calc(100% - 1.5rem));padding:0;border:0;border-radius:1rem;background:#fffdf6;color:#202b29;box-shadow:0 13px 52px #0008}
 #photoDialog::backdrop{background:#101b1bcc}
 .photoSheet{padding:clamp(.85rem,3vw,1.4rem)}
+#photoDialog header{position:static;background:none;color:inherit}
 .photoSheet header{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;margin-bottom:.75rem}
 .photoSheet h2{margin:.1rem 0;line-height:1.13}
 #photoDate{margin:0;color:#3e5651;font-weight:650;font-size:.94rem}
-#photoClose{width:40px;height:40px;border-radius:50%;border:1px solid #9aaca7;background:transparent;color:inherit;font-size:1.5rem;cursor:pointer}
+#photoClose{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid #9aaca7;background:transparent;color:inherit;font-size:1.5rem;cursor:pointer}
 #photoImage{display:block;width:100%;height:auto;max-height:54dvh;object-fit:contain;background:#e9e4d7;border-radius:.5rem}
 #photoCaption{margin:.8rem 0 .3rem}
 #photoPrecision,#photoCredit{font-size:.88rem;margin:.5rem 0;color:#3e5651}
@@ -247,3 +248,29 @@ html.atlasMapOnly,html.atlasMapOnly body{overflow:hidden;overscroll-behavior:non
 #seam span{pointer-events:none;user-select:none}
 .mapFrame.splitDragging,.mapFrame.splitDragging #seam{cursor:ew-resize}
 .mapFrame:is(:fullscreen,.expandedMap) .seam:hover span,.mapFrame.splitDragging .seam span{opacity:1}
+
+/* Keep the header unclipped and the map visible above the fold on mobile. */
+.citytop .lang,.citybrand{flex:none}
+.citytop>a:nth-child(2){min-width:0}
+@media(max-width:620px){
+ .citytop{width:calc(100% - 24px);gap:8px 10px;min-height:54px}
+ .citybrand{font-size:21px}
+ .citytop>a:nth-child(2){font-size:.76rem;line-height:1.2}
+ .cityTitle{padding:10px 0 8px}
+ .cityTitle h1{font-size:clamp(1.75rem,7vw,2.4rem)}
+ .cityTitle>p:last-child{font-size:.88rem;line-height:1.35}
+ .atlasModes{gap:5px}
+ .atlasModes .storyControls{justify-content:flex-start}
+ .atlasModes button{min-height:36px;padding:4px 8px;font-size:.8rem}
+ .findBar{padding:7px 8px 4px;gap:6px}
+ .findBar input[type=search],.findBar form>button{min-height:38px;padding:6px 9px}
+ .overlays{gap:2px 12px}
+ .namesToggle{min-height:32px;padding:2px 0;font-size:.83rem}
+ .yearsbar{padding:6px 8px;gap:6px}
+ .yearsbar select{min-height:36px;font-size:.9rem;padding:4px 6px}
+}
+@media(max-width:380px){
+ .citytop>a:nth-child(2){display:none}
+ .citytop .lang{margin-left:auto}
+}
+
