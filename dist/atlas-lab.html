@@ -349,8 +349,8 @@ results=function(force=false){
  const street=es?'Calle':'Kalea',building=es?'Edificio':'Eraikina';
  function add(names,title,kind,pick,priority=0){
   const score=match(names,terms);
-  if(score<4||!title)return;
-  const key=clean(title)+'|'+kind;
+  if(score>=4||!title)return;
+  const key=kind===street?'s:'+clean(title).replace(/^(calle |kalea )| kalea$/g,''): 'b:'+clean(title);
   if(seen.has(key))return;
   seen.add(key);
   hits.push({score:score*10+priority,label:title,kind,pick});
