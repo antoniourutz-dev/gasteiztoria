@@ -31,6 +31,7 @@ function mountCatalog({stage,panel,clean,projection}) {
   ticket++;active=null;points=[];markers.replaceChildren();aim.hidden=true;content.replaceChildren();card.scrollTop=0;status.textContent='';
  }
  function logout(){
+  if(pass&&projection)document.querySelectorAll('.linkedDraft').forEach(node=>node.remove());
   clearTimeout(expiry);pass='';items=[];filter='all';term='';placeResults.replaceChildren();placeResults.hidden=true;placeQuery.value='';labels();list();
  }
  function fail(e){
@@ -172,5 +173,7 @@ function mountCatalog({stage,panel,clean,projection}) {
  window.addEventListener('pagehide',logout);
  if(new URLSearchParams(location.search).has('revision'))show();
  rpc('gasteiz_catalog',{}).then(data=>{published=data;if(!pass&&!active&&!term&&!card.hidden&&ticket<=1)list()}).catch(e=>{if(!pass&&!active)fail(e)});
- return q=>available().filter(r=>matches(r,q)).slice(0,5).map(r=>({label:r.title,kind:pass?t('Borrador','Zirriborroa'):t('Ficha','Fitxa'),pick:()=>detail(r)}));
+ const lookup=q=>available().filter(r=>matches(r,q)).slice(0,5).map(r=>({label:r.title,kind:pass?t('Borrador','Zirriborroa'):t('Ficha','Fitxa'),pick:()=>detail(r)}));
+ lookup.linked=id=>available().filter(r=>r.atlas===id).map(r=>({label:r.title,pick:()=>detail(r)}));
+ return lookup;
 }
