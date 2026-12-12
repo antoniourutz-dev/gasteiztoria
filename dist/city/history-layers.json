@@ -4038,8 +4038,8 @@
           "kind": "point",
           "category": "sitios",
           "name": {
-            "es": "Centro cívico Hegoalde",
-            "eu": "Hegoalde gizarte etxea"
+            "es": "Centro Cívico Hegoalde",
+            "eu": "Hegoalde gizarte-etxea"
           },
           "period": {
             "es": "1998 · apertura",
@@ -4069,8 +4069,8 @@
           "kind": "point",
           "category": "sitios",
           "name": {
-            "es": "Centro cívico Arriaga · dos edificios",
-            "eu": "Arriaga gizarte etxea · bi eraikin"
+            "es": "Centro Cívico Arriaga · dos edificios",
+            "eu": "Arriaga gizarte-etxea · bi eraikin"
           },
           "period": {
             "es": "1986 · polideportivo / 1993 · edificio sociocultural",
@@ -4100,8 +4100,8 @@
           "kind": "point",
           "category": "sitios",
           "name": {
-            "es": "Centro cívico Aldabe",
-            "eu": "Aldabe gizarte etxea"
+            "es": "Centro Cívico Aldabe",
+            "eu": "Aldabe gizarte-etxea"
           },
           "period": {
             "es": "7 de septiembre de 1998 · apertura",
@@ -4126,7 +4126,7 @@
           "id": "centro-civico-judimendi-1990",
           "name": {
             "es": "Centro Cívico Judimendi",
-            "eu": "Judimendiko gizarte etxea"
+            "eu": "Judimendiko gizarte-etxea"
           },
           "anchor": [
             0.568827,
@@ -4157,7 +4157,7 @@
           "id": "centro-civico-ibaiondo-2010",
           "name": {
             "es": "Centro Cívico Ibaiondo",
-            "eu": "Ibaiondoko gizarte etxea"
+            "eu": "Ibaiondoko gizarte-etxea"
           },
           "anchor": [
             0.273959,
