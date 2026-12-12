@@ -98,7 +98,34 @@ main.citymain,.citymain .citycard{width:100%;max-width:none;margin:0;padding:0;b
 #lab #drawer{max-height:calc(100dvh - 144px)}
 #lab #fullControls .yearsbar{grid-template-columns:1fr}
 }
-</style><script defer src="atlas-search.js"></script></head><body>
+</style><script defer src="atlas-search.js"></script><script defer src="atlas-catalog.js"></script><style>#lab #catalogPanel{display:block;position:absolute;z-index:5;right:14px;top:82px;width:min(368px,43vw);max-height:calc(100% - 112px);box-sizing:border-box;overflow:auto;overscroll-behavior:contain;padding:0 16px 16px;font:15px/1.45 system-ui;overflow-wrap:anywhere}
+#lab #catalogPanel[hidden],#lab.quiet #catalogPanel,#lab.quiet #catalogAim,#lab #catalogPanel [hidden]{display:none!important}
+#catalogPanel .cHead{position:sticky;top:0;background:var(--paper);display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid #d5dad3;font:bold 22px Georgia}
+#lab #catalogPanel button{display:block;min-height:42px;width:100%;text-align:left;white-space:normal;margin:3px 0}
+#lab #catalogPanel .cHead button{font-size:23px;width:44px;text-align:center}
+#catalogPanel :is(input,textarea,select){border-radius:8px;background:white;color:var(--ink);border:1px solid #b8c5c1;padding:9px;width:100%;min-height:42px;font:inherit;box-sizing:border-box;margin:4px 0}
+#catalogPanel h3{margin:8px 0;font:700 22px Georgia}
+#catalogPanel p{margin:9px 0}
+#catalogPanel p:empty{display:none}
+#catalogPanel small,#catalogPanel a{display:block;color:#46605b;font:13px/1.5 system-ui;margin:6px 0}
+#catalogPanel .cRows button{border-bottom:1px solid #d5dad3;border-radius:0}
+#lab #catalogPanel button.accent{background:var(--ink);color:white;text-align:center}
+#catalogPanel summary{cursor:pointer;font-weight:700;padding:12px 0}
+#catalogPanel .copy{white-space:pre-wrap;font:16px/1.55 Georgia}
+#catalogPanel .legend{display:grid;grid-template-columns:1fr 1fr}
+#catalogMarks{position:absolute;inset:0;pointer-events:none;z-index:6;overflow:hidden}
+#catalogMarks span{position:absolute;transform:translate(-50%,-100%);box-shadow:0 2px 6px #0007;border:2px solid white;color:white;width:30px;height:34px;text-align:center;border-radius:50% 50% 50% 0;font:700 16px/30px system-ui}
+#catalogAim{pointer-events:none;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:9;color:#7a2190;text-shadow:0 0 3px white,0 0 3px white;font:42px/1 system-ui}
+#lab.reviewOpen #dock{left:calc(50% - 190px);max-width:calc(100% - 400px)}
+@media(max-width:1250px){#lab #quiet{top:82px;left:14px;transform:none}}
+@media(max-width:900px){#lab #shareView{display:none}}
+@media(max-width:760px){
+#lab #catalogPanel{width:100%;bottom:0;top:auto;right:0;max-height:44%;border-radius:18px 18px 0 0}
+#lab #quiet{top:76px;left:6px;font-size:12px;padding:8px;max-width:89px}
+#lab #options{gap:0;padding:4px}
+#lab.reviewOpen #dock{display:none}
+}
+</style></head><body>
 <header><div class="citytop"><a class="citybrand" href="./">Gasteiz<i>toria</i></a><a href="./#atlasa" data-l="walk">Floridatik geltokira</a><div class="lang" aria-label="Hizkuntza / Idioma"><button type="button" data-lang="eu" aria-pressed="true">EU</button><button type="button" data-lang="es" aria-pressed="false">ES</button></div></div></header>
 <main class="citymain">
 <div class="cityTitle"><p class="kicker" data-l="over">ATLAS HISTORIKOA</p><h1 data-l="title">Gasteiz airetik</h1><p data-l="intro">Mugitu urtez urte Kronologian edo jarri bi garai elkarren ondoan Alderatu moduan.</p></div>
@@ -312,6 +339,7 @@ function searchLabels(){
 }
 searchLabels();
 document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{searchLabels();placeResults.hidden=true}));
+let catalogHits=()=>[];
 const originalResults=results;
 const {clean,search}=GasteizSearch;
 let pending=false;
@@ -336,6 +364,7 @@ results=function(force=false){
     z=Math.min(maxZoom(),Math.max(z,9));draw();
    }});
  if(scope.value==='all'){
+  hits.unshift(...catalogHits(placeQuery.value));
   const extra=originalResults(force);
   for(const item of extra)if(!hits.some(h=>clean(h.label)===clean(item.label)))hits.push(item);
  }
@@ -361,6 +390,7 @@ finder.addEventListener('submit',e=>{if(!placeQuery.value.trim()){e.preventDefau
 finder.addEventListener('keydown',e=>{if(e.key==='Escape'&&!placeResults.hidden)e.stopPropagation()});
 fullControls.addEventListener('pointerdown',e=>e.stopPropagation());
 panel(innerWidth>=1000);
+if(typeof mountCatalog==="function")catalogHits=mountCatalog({stage,panel,clean});
 localize();
 if(![...new URLSearchParams(location.search).keys()].some(k=>k!=='lang')){
  z=2.1;explore('2025');
