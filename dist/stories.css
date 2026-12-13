@@ -121,3 +121,9 @@
 .atlasShortcuts{display:flex;justify-content:space-between;align-items:center;gap:6px;border-bottom:1px solid #9fa997}
 .atlasShortcuts a{flex:1;padding:20px 2px;font:600 clamp(13px,1.3vw,19px)/1.35 system-ui;text-align:center;text-decoration:none}
 .atlasShortcuts a:hover,.atlasShortcuts a:focus-visible{text-decoration:underline}
+.findStreet{display:flex;align-items:stretch;gap:8px;margin-top:18px}
+.findStreet input[type=search]{flex:1;min-width:0;font:inherit;font-size:16px;background:white;border:1px solid #8a9e94;border-radius:8px;padding:12px}
+.findStreet button{background:#123c33;color:white;padding:10px 20px;border:0;border-radius:8px;font-weight:650;cursor:pointer}
+@media(max-width:600px){.atlasShortcuts{display:grid;grid-template-columns:1fr 1fr}.atlasShortcuts a{padding:10px 0}.findStreet button{padding:8px 12px}}
+
+@media(max-width:600px){.atlasShortcuts{grid-template-columns:repeat(6,1fr);gap:0}.atlasShortcuts a{grid-column:span 2}.atlasShortcuts a:nth-child(n+4){grid-column:span 3}}

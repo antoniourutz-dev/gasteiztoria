@@ -91,3 +91,13 @@
 .model button{margin:3px 4px 3px 0;padding:7px}
 @media(min-width:1241px) and (max-width:1360px){#lab #find{width:calc(50vw - 214px)}}
 #partial{grid-column:1/-1;width:100%;text-align:center;font-size:12px}
+.rephoto{--pos:50%;position:relative;aspect-ratio:1.55;max-height:55dvh;margin:auto;touch-action:pan-y;cursor:ew-resize;overflow:hidden}
+.rephoto img{position:absolute;width:100%;height:100%;object-fit:cover;inset:0}
+.rephoto img:nth-child(2){clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.dividerLine{position:absolute;inset:0 auto 0 var(--pos);width:3px;background:white;box-shadow:0 0 4px #0008}
+.compareYears{display:flex;align-items:center;margin-top:12px}
+.compareYears input{flex:1;min-width:0}
+#viewer a+a{margin:4px}
+#lab #placeResults{max-height:min(65dvh,520px)}
+#placeResults button{min-height:44px;border-radius:4px;border-bottom:1px solid #dedcd2}
+#placeResults small{max-width:35%;color:inherit}

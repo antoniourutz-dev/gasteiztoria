@@ -72,7 +72,8 @@
     ],
     "correria": [
       "correria-14",
-      "portalon-1955"
+      "portalon-1955",
+      "tienda-34816"
     ],
     "florida": [
       "florida-quiosco-1909",
@@ -230,6 +231,9 @@
     ],
     "crucero-gamarra-nagusia-vit96": [
       "gamarra-crucero-rural-25710"
+    ],
+    "zapateria": [
+      "tienda-34815"
     ]
   },
   "photos": [
@@ -2821,6 +2825,130 @@
       },
       "author": "Fondo Gonzalo Busto",
       "locationSource": "https://www.araba.eus/publicar/PatrimonioHistorico/Cuadrilla-de-Vitoria-Gasteiz.pdf#page=56"
+    },
+    {
+      "id": "tienda-34816",
+      "anchor": [
+        0.467775,
+        0.537746
+      ],
+      "years": [
+        1955,
+        1955
+      ],
+      "date": {
+        "es": "3 de octubre de 1955",
+        "eu": "1955eko urriaren 3a"
+      },
+      "title": {
+        "es": "Ultramarinos Ochoa · Correría",
+        "eu": "Ochoa janari denda · Hedegile kalea"
+      },
+      "caption": {
+        "es": "¿Qué hacía una niña subida a una pila de tabletas? En la esquina del cantón de la Soledad, el escaparate de Ochoa se había convertido en un anuncio de chocolates Cima. Mira cómo el dibujo cruza los dos cristales.",
+        "eu": "Zertan ari zen neskatila bat txokolate tableten gainean? Bakardade kantoiaren izkinan, Ochoaren erakusleihoa Cima txokolatearen iragarki bihurtu zuten. Begiratu nola igarotzen den marrazkia beira batetik bestera."
+      },
+      "precision": {
+        "es": "Esquina de Correría y cantón de la Soledad.",
+        "eu": "Hedegile kalearen eta Bakardade kantoiaren arteko izkina."
+      },
+      "archive": 34816,
+      "author": "Alberto Schommer Koch",
+      "ref": "ES.01059.ATHA.SCH.PC.20281-20283",
+      "group": "centro"
+    },
+    {
+      "id": "tienda-34815",
+      "anchor": [
+        0.463082,
+        0.528826
+      ],
+      "years": [
+        1956,
+        1956
+      ],
+      "date": {
+        "es": "31 de diciembre de 1956",
+        "eu": "1956ko abenduaren 31"
+      },
+      "title": {
+        "es": "Ultramarinos Izquierdo · Zapatería",
+        "eu": "Izquierdo janari denda · Zapatari kalea"
+      },
+      "caption": {
+        "es": "Es Nochevieja. Una mujer se asoma al mostrador de Izquierdo. Mira arriba, a la derecha, donde un rótulo anuncia el despacho de pan. ¿Cuánto de la compra de esa noche habrá salido por esa puerta?",
+        "eu": "Urtezahar eguna da. Emakume bat Izquierdoren saltokiko erakusmahaira hurbildu da. Goian, eskuinean, ogia saltzen zutela dio kartel batek. Zenbat afari aterako ziren ate hartatik?"
+      },
+      "precision": {
+        "es": "La marca sitúa la calle. El archivo no precisa el portal.",
+        "eu": "Markak kalea adierazten du. Artxiboak ez du ataria zehazten."
+      },
+      "archive": 34815,
+      "author": "Alberto Schommer Koch",
+      "ref": "ES.01059.ATHA.SCH.PC.20278-20280",
+      "group": "centro"
+    },
+    {
+      "id": "tienda-34813",
+      "anchor": [
+        0.431827,
+        0.546732
+      ],
+      "years": [
+        1960,
+        1960
+      ],
+      "date": {
+        "es": "17 de diciembre de 1960",
+        "eu": "1960ko abenduaren 17a"
+      },
+      "title": {
+        "es": "Ultramarinos Alonso · Landázuri",
+        "eu": "Alonso janari denda · Landazuri kalea"
+      },
+      "caption": {
+        "es": "Falta poco más de una semana para Navidad. Alonso ha llenado las baldas hasta casi tocar el suelo. Fíjate en los precios del borde y las cajas de la fila inferior. ¿Qué producto reconoces por el envoltorio?",
+        "eu": "Astebete pasatxo falta da Gabonetarako. Alonsok apalak ia lurreraino bete ditu. Erreparatu ertzeko prezioei eta beheko ilarako kaxei. Zer produktu ezagutzen duzu bilgarriari begiratuta?"
+      },
+      "precision": {
+        "es": "La marca sitúa la calle. El archivo no precisa el portal.",
+        "eu": "Markak kalea adierazten du. Artxiboak ez du ataria zehazten."
+      },
+      "archive": 34813,
+      "author": "Alberto Schommer Koch",
+      "ref": "ES.01059.ATHA.SCH.PC.20270-20275",
+      "group": "centro"
+    },
+    {
+      "id": "tienda-34790",
+      "anchor": [
+        0.462547,
+        0.589626
+      ],
+      "years": [
+        1957,
+        1957
+      ],
+      "date": {
+        "es": "23 de julio de 1957",
+        "eu": "1957ko uztailaren 23a"
+      },
+      "title": {
+        "es": "Cafetería Napoli · San Prudencio",
+        "eu": "Napoli kafetegia · San Prudentzio kalea"
+      },
+      "caption": {
+        "es": "Elige un taburete de la barra. La cámara de Schommer ha dejado la cafetería vacía y así podemos seguir el reflejo de las botellas. En la misma calle se podía completar la tarde con una película o un partido de pelota.",
+        "eu": "Aukeratu barrako aulki bat. Schommerrek kafetegia hutsik harrapatu du eta botilen isla ikus dezakegu. Kale berean filma edo pilota partida ikusten eman zitekeen arratsaldea."
+      },
+      "precision": {
+        "es": "La marca sitúa la calle. El archivo no precisa el portal.",
+        "eu": "Markak kalea adierazten du. Artxiboak ez du ataria zehazten."
+      },
+      "archive": 34790,
+      "author": "Alberto Schommer Koch",
+      "ref": "ES.01059.ATHA.SCH.PC.20145-20152",
+      "group": "centro"
     }
   ]
 }
