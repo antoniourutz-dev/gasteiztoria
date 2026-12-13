@@ -24,7 +24,7 @@ Consulta [los créditos](CREDITOS.md) y el panel «Fuentes y créditos» del atl
 
 ## Istorioak · Relatos
 
-`editorial/stories.json` es la fuente de las ocho historias en euskera y castellano.
+`editorial/stories.json` es la fuente de las historias en euskera y castellano.
 Editar ambas versiones juntas. `places` enlaza fichas, fotos o barrios del atlas
 en ambas direcciones. El primer destino abre el comparador con los dos años de
 `years`. `start` ordena los relatos por época y es aproximado en Arkaia.
@@ -46,3 +46,18 @@ principal al mapa es /atlas-02. El servidor local básico necesita /atlas-02.htm
 o una reescritura equivalente a cleanUrls de Vercel. No se requieren permisos
 del catálogo privado para leer historias. Los borradores del entorno editorial
 de Oposik no se sincronizan automáticamente.
+
+## Kale-ikuspegia · Street View
+
+En /atlas-02 el control de persona activa una selección de un solo uso.
+El enlace externo usa la latitud y longitud geográficas del clic, nunca la
+ubicación del dispositivo. También se puede elegir el centro del mapa o una
+ficha. Google determina la disponibilidad de imágenes y la fecha de captura.
+La opción ?street=1 inicia el atlas en este modo.
+
+El archivo editorial/memory.json contiene las reseñas de patrimonio perdido.
+Usar un lugar existente del atlas o una fuente pública y señalar cualquier
+identificación pendiente. El generador produce dist/memory.js.
+
+Comprobar el flujo en una vista previa con Playwright para Python y Chromium
+mediante `python3 scripts/test_street.py https://URL-DE-VISTA-PREVIA`.

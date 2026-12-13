@@ -1,4 +1,5 @@
 const es = {
+  streetEntry: 'Street View · Elegir punto',
   menu: 'Navegación',
   langSwitch: 'Idioma',
   chaptersLabel: 'Índice de cuadernos',
@@ -17,7 +18,9 @@ const es = {
   navStories: 'Relatos',
   collection: '¿Qué había aquí antes?',
   readStory: 'Leer la historia →',
-  allStories: 'Las 8 historias',
+  allStories: 'Todas las historias',
+  lostPlaces: 'La Vitoria desaparecida',
+  lostNote: 'Lugares desaparecidos y transformados. Las fechas señalan aperturas, derribos u otros cambios. Algunas ubicaciones del atlas son aproximadas.',
   orderStories: 'Orden de las historias',
   editorialOrder: 'Destacadas',
   timelineOrder: 'Más antiguas primero',
@@ -611,16 +614,61 @@ function syncMapaLinks() {
 const storyFilter = document.getElementById('storyFilter');
 const normalizeStory = text => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[-/]/g, ' ');
 
+const memoryPanel = document.getElementById('memory');
+const moreStories = document.getElementById('moreStories');
+let expanded = false;
+
+function renderMemory(filter) {
+  const list = document.getElementById('memoryList');
+  const eu = lang === 'eu';
+  const open = [...list.querySelectorAll('details[open]')].map(e=>e.id);
+  list.replaceChildren();
+  const groups = eu ? ['Lana eta merkataritza','Aisialdia','Elizak eta komentuak','Etxeak eta harresiak']
+                    : ['Trabajo y comercio','Ocio','Iglesias y conventos','Casas y murallas'];
+  let count = 0;
+  groups.forEach((name,index)=>{
+    const entries = memoryPlaces.filter(p => p.group === index+1 &&
+      [...Object.values(p.name),p.year,...Object.values(p.text)].some(x=>normalizeStory(x).includes(filter)));
+    if (!entries.length) return;
+    count += entries.length;
+    const block = document.createElement('details');
+    block.id = 'memory-'+index;
+    block.open = Boolean(filter) || open.includes(block.id);
+    const heading = document.createElement('summary');
+    heading.textContent = name+' · '+entries.length;
+    block.append(heading);
+    for(const entry of entries){
+      const section = document.createElement('article');
+      const title = document.createElement('h3');
+      title.textContent = entry.name[lang] + (entry.year==='—' ? '' : ' · '+entry.year);
+      const body = document.createElement('p');
+      body.textContent = entry.text[lang];
+      section.append(title,body);
+      if(entry.place || entry.source){
+        const a = document.createElement('a');
+        a.href = entry.source || 'atlas-02?'+new URLSearchParams({lang,place:entry.place,layer:entry.place.startsWith('foto/')?'photos':'heritage'});
+        a.textContent = entry.source ? (eu?'Iturria ↗':'Fuente ↗') : (eu?'Ikusi atlasean →':'Situar en el atlas →');
+        section.append(a);
+      }
+      block.append(section);
+    }
+    list.append(block);
+  });
+  memoryPanel.hidden = !count;
+  memoryPanel.querySelector('b').textContent = count;
+}
+
 function renderStories() {
   document.querySelector('.heroImage img').alt = lang === 'eu'
     ? 'Jendea Zaramagako zelai batean bilduta, 1959ko maiatzean'
     : 'Vecinos reunidos en un terreno de Zaramaga en mayo de 1959';
   const filter = normalizeStory(storyFilter.value.trim());
+  renderMemory(filter);
   const grid = document.getElementById('storyCards');
   grid.replaceChildren();
   storyFilter.placeholder = lang === 'eu' ? 'Bilatu istorioetan…' : 'Buscar entre las historias…';
   document.getElementById('featuredStory').href = 'istorioak/zaramaga-' + lang + '.html';
-  const ordered = [...cityStories];
+  const ordered = [...cityStories].sort((a,b) => Number(b.featured) - Number(a.featured));
   if (document.getElementById('storyOrder').value === 'years') ordered.sort((a,b) => a.start-b.start);
   for (const story of ordered) {
     const terms = [...Object.values(story.name), ...Object.values(story.title), ...story.places, ...story.aliases, story.period];
@@ -642,9 +690,22 @@ function renderStories() {
     card.append(img, credit, category, title);
     grid.append(card);
   }
-  document.getElementById('noStories').hidden = grid.childElementCount > 0;
+  const showAll = expanded || Boolean(filter);
+  [...grid.children].forEach((card,i)=>card.hidden = !showAll && i >= 4);
+  moreStories.hidden = grid.childElementCount <= 4 || Boolean(filter);
+  moreStories.setAttribute('aria-expanded', String(showAll));
+  moreStories.textContent = expanded ? (lang==='eu'?'Erakutsi gutxiago ↑':'Ver menos ↑')
+    : (lang==='eu'?'Ikusi '+ordered.length+' istorioak ↓':'Ver las '+ordered.length+' historias ↓');
+  document.getElementById('noStories').hidden = grid.childElementCount > 0 || !memoryPanel.hidden;
 }
+moreStories.onclick = () => {
+  expanded = !expanded;
+  renderStories();
+  if (expanded) document.querySelectorAll('.storyCard')[4]?.focus();
+  else document.getElementById('istorioak').scrollIntoView();
+};
 storyFilter.addEventListener('input', renderStories);
+if(location.hash==='#memory') memoryPanel.open = true;
 document.getElementById('storyOrder').addEventListener('change', renderStories);
 
 function render() {

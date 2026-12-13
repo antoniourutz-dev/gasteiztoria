@@ -103,3 +103,17 @@
 /* Identical framing for the two orthophotos. Centre on the eastern districts. */
 .reader .aerial{aspect-ratio:1.45;position:relative}
 .reader .aerial img{position:absolute;width:230%;max-height:none;left:-109%;top:-105%}
+
+#openStreet{background:var(--green);color:white;border-radius:4px;text-decoration:none;padding:10px 14px;font-weight:650}
+#memory{border-block:1px solid var(--line);margin:0 0 24px;scroll-margin-top:12px}
+#memory summary{cursor:pointer;font-weight:650;padding:13px 0}
+#memory summary::marker{color:var(--rust)}
+#memory b{display:inline-block;margin-left:6px;border-radius:20px;padding:2px 9px;background:var(--green);color:white;font-size:13px}
+#memory>p{margin-top:0;max-width:76ch;color:var(--muted)}
+#memoryList details{border-top:1px solid var(--line)}
+#memoryList article{display:inline-block;vertical-align:top;width:49%;padding:12px 4% 18px 0}
+#memoryList h3{font-size:24px}
+#memoryList p{margin:8px 0}
+#memoryList a{color:var(--rust);font-weight:650}
+#moreStories{display:block;margin:26px auto 0;border:none;background:var(--green);color:var(--paper);padding:12px 24px;font-weight:650;border-radius:4px}
+@media(max-width:680px){#memoryList article{width:100%;padding-right:0}}
