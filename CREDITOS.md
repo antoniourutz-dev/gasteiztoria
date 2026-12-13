@@ -98,3 +98,7 @@
 | `tienda-34815.webp` | Alberto Schommer Koch · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.SCH.PC.20278-20280 · 01 | [Photo Araba 34815](https://photo.araba.eus/s/photoaraba/item/34815) |
 | `tienda-34813.webp` | Alberto Schommer Koch · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.SCH.PC.20270-20275 · 01 | [Photo Araba 34813](https://photo.araba.eus/s/photoaraba/item/34813) |
 | `tienda-34790.webp` | Alberto Schommer Koch · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.SCH.PC.20145-20152 · 01 | [Photo Araba 34790](https://photo.araba.eus/s/photoaraba/item/34790) |
+
+## Hemeroteca · Hemeroteka
+
+[La Crónica Meridional, 17 de abril de 1880, p. 1](https://app.dipalme.org/pandora/pdf.raw?lang=es&page=1&query=id%3A0000069913&view=prensa#page=1) · Diputación de Almería · Miniatura de la portada / Azalaren irudi txikia (cronica-1880.jpg).

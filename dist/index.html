@@ -15,9 +15,12 @@
   <link rel="stylesheet" href="stories.css">
   <link rel="stylesheet" href="kaleak.css">
   <script defer src="kaleak-data.js"></script>
+  <link rel="stylesheet" href="ehun.css">
+  <script defer src="ehun-data.js"></script>
   <script defer src="kaleak.js"></script>
   <script defer src="story-index.js"></script>
   <script defer src="memory.js"></script>
+  <script defer src="ehun.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
@@ -30,8 +33,8 @@
     <nav aria-label="Nabigazioa" data-label="menu">
       <a href="atlas-02" data-atlas data-t="navAtlas">Atlasa</a>
       <a href="#istorioak" data-t="navStories">Istorioak</a>
-      <a href="#historia" data-t="navStory">Historia</a>
-      <a href="#iturriak" data-t="navSources">Iturriak</a>
+      <a href="#prentsa" id="pressJump">Prentsa</a>
+      <a href="#ba-al" id="factJump">Bitxikeriak</a>
     </nav>
     <div class="lang" aria-label="Hizkuntza" data-label="langSwitch">
       <button type="button" aria-pressed="true" data-lang="eu">EU</button>
@@ -43,19 +46,18 @@
 <main id="hasiera">
   <section class="hero featured">
     <div class="wrap heroContent">
-      <p class="kicker" data-t="tag">ZARAMAGA · 1959KO MAIATZA</p>
-      <h1 data-t="hero">Zeren zain dago jende hori guztia <em>zelaian?</em></h1>
-      <p class="intro" data-t="intro">Begiratu oinetakoei. Belarra dute oinpean. Handik gutxira, etxeak eraikiko zituzten hemen.</p>
+      <p class="kicker" id="dailyDate"></p>
+      <h1 id="dailyTitle"></h1>
+      <p class="intro" id="dailyLead"></p>
       <div class="actions">
-        <a class="primary" id="featuredStory" href="istorioak/zaramaga-eu.html" data-t="readStory">Irakurri istorioa →</a>
+        <a class="primary" id="featuredStory" href="#istorioak" data-t="readStory">Irakurri istorioa →</a>
+        <a href="#istorioak" id="allJump">100 istorioak</a>
         <a href="#kaleak" id="kJump">Kale hauek hitz egingo balute ↓</a>
-        <a href="#istorioak" data-t="allStories">Istorio guztiak</a>
-        <a href="atlas-02" data-atlas data-t="explore">Ireki atlasa</a>
       </div>
     </div>
     <figure class="heroImage">
-      <img src="city/photos/zaramaga-primera-piedra.webp" alt="Zaramaga, 1959" fetchpriority="high">
-      <figcaption>Schommer Koch · <a href="https://photo.araba.eus/s/photoaraba/item/99724">Photo Araba</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></figcaption>
+      <img alt="" fetchpriority="high">
+      <figcaption></figcaption>
     </figure>
   </section>
   <form class="wrap findStreet" action="atlas-02" role="search">
@@ -70,11 +72,15 @@
     <a data-view="layer=shops" href="atlas-02?layer=shops">Dendak</a>
     <a data-view="walk=all" href="atlas-02?walk=all">4 ibilaldi</a>
   </nav>
+  <div class="wrap newspaper">
+    <section id="ba-al"></section>
+    <section id="prentsa"></section>
+  </div>
   <section class="wrap" id="kaleak"></section>
   <dialog id="kReader" aria-labelledby="kTitle"></dialog>
   <section class="wrap stories" id="istorioak">
     <div class="collectionTop">
-      <h2 data-t="collection">Zer zegoen hemen lehen?</h2>
+      <h2 id="hundred">100 istorio</h2>
       <div class="storyTools">
         <input id="storyFilter" type="search" aria-label="Bilatu istorioetan" data-label="filterStories">
         <select id="storyOrder" aria-label="Istorioen hurrenkera" data-label="orderStories">
@@ -83,13 +89,13 @@
         </select>
       </div>
     </div>
-    <div id="kMatches" hidden></div>
+    <div class="bookTools"><select id="bookGroup"></select><output id="bookCount"></output></div>
     <details id="memory">
       <summary><span data-t="lostPlaces">Gasteiz desagertua</span> <b>19</b></summary>
       <p data-t="lostNote">Desagertutako eta eraldatutako lekuak. Urteak irekierari, eraispenari edo beste aldaketa bati dagozkio. Mapako kokapen batzuk gutxi gorabeherakoak dira.</p>
       <div id="memoryList"></div>
     </details>
-    <div class="storyGrid8" id="storyCards"></div>
+    <div class="hundredGrid" id="storyCards"></div>
     <button id="moreStories" type="button" aria-controls="storyCards" aria-expanded="false">+</button>
     <p role="status" id="noStories" hidden data-t="noStories">Ez dago emaitzarik. Saiatu beste izen batekin edo ireki atlasa.</p>
     <a href="#jauziak" data-t="jumpsEntry">Ikusi hiriaren 3 jauziak</a>

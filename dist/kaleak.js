@@ -1,7 +1,8 @@
 // The hash identifies the story independently of the language.
 (()=>{
  const root=document.getElementById('kaleak'),reader=document.getElementById('kReader');
- const items=kaleakData.flatMap(g=>g.items);
+ const catalog=[...kaleakData,...ehunData];
+ const items=catalog.flatMap(g=>g.items);
  const el=(tag,text='',cls='')=>{
   const n=document.createElement(tag);n.className=cls;n.textContent=text;return n;
  };
@@ -14,7 +15,7 @@
   return a;
  };
  const thumb=(entry,description)=>{
-  const img=el('img');img.src='city/photos/'+entry.photo+'.webp';img.alt=description;return img;
+  const img=el('img');img.src=entry.aerial||'city/photos/'+entry.photo+'.webp';img.alt=description;return img;
  };
  let language='',active,returnFocus,focusId;
  function render(languageCode){
@@ -38,35 +39,19 @@
   }
   if(active)open(active);
  }
- function searchResults(filter,normalize){
-  const list=document.getElementById('kMatches');
-  list.replaceChildren();
-  if(filter)for(const g of kaleakData)for(const item of g.items){
-   if(![g.title,item.name,item.title,item.lead,item.body,item.date].some(pair=>Object.values(pair).some(v=>normalize(v).includes(filter))))continue;
-   const hit=link(item.title[language]+' →','#kaleak/'+item.id);
-   hit.append(el('small',item.name[language]));
-   hit.onclick=ev=>{
-    if(ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey)return;
-    ev.preventDefault();returnFocus=hit;
-    history.pushState({streetReader:true},'',hit.hash);sync();
-   };
-   list.append(hit);
-  }
-  list.hidden=!list.childElementCount;
- }
- window.findKaleak=searchResults;
  function move(item){
   history.replaceState(history.state,'','#kaleak/'+item.id);open(item);
  }
  function close(){
   if(history.state?.streetReader)history.back();
   else{
-   history.replaceState(null,'','#kaleak');sync();root.scrollIntoView();
+   const target=active.end?'istorioak':'kaleak';
+   history.replaceState(null,'','#'+target);sync();document.getElementById(target).scrollIntoView();
   }
  }
  function open(item){
   active=item;
-  const g=kaleakData.find(g=>g.items.includes(item)),i=g.items.indexOf(item);
+  const g=catalog.find(g=>g.items.includes(item)),i=g.items.indexOf(item);
   const eu=language==='eu',tr=(es,euText)=>eu?euText:es;
   const top=el('div','','kTop');
   const exit=button('×',close);exit.setAttribute('aria-label',tr('Cerrar','Itxi'));
@@ -88,13 +73,22 @@
   },'kPhoto');
   enlarge.setAttribute('aria-expanded','false');
   enlarge.append(photo,el('span',tr('Ampliar','Handitu')));
+  if(item.xy){
+   const spot=el('i','','kSpot');
+   spot.style.left=item.xy[0]+'%';spot.style.top=item.xy[1]+'%';enlarge.insertBefore(spot,enlarge.lastChild);
+   figure.classList.add('kAerial');
+  }
   const credit=el('figcaption',item.date[language]+' · '+item.credit+' · ');
-  credit.append(link('Photo Araba ↗',item.original),' · ',link('CC BY-NC-SA 4.0','https://creativecommons.org/licenses/by-nc-sa/4.0/'));
+  if(item.aerial)credit.append(link('geoEuskadi ↗',item.original));
+  else credit.append(link('Photo Araba ↗',item.original),' · ',link('CC BY-NC-SA 4.0','https://creativecommons.org/licenses/by-nc-sa/4.0/'));
   const viewport=el('div','','kViewport');viewport.append(enlarge);figure.append(viewport,credit);
   const clue=el('aside',item.look[language]);
   const map=link(tr('Ver en el mapa','Ikusi mapan')+' ↗','atlas-02?'+new URLSearchParams({lang:language,place:item.place,layer:item.place.startsWith('foto/')?'photos':'heritage'}),'kMap');
-  const sources=el('details');sources.append(el('summary',tr('Fuentes y fotografía','Iturriak eta argazkia')),link('Photo Araba ↗',item.original));
-  item.links.forEach(url=>sources.append(link(new URL(url).hostname.replace(/^www\./,'')+' ↗',url)));
+  const sources=el('details');sources.append(el('summary',tr('Fuentes y fotografía','Iturriak eta argazkia')),link(item.aerial?'geoEuskadi ↗':'Photo Araba ↗',item.original));
+  item.links.forEach(url=>{
+   const u=new URL(url),page=u.hash.match(/page=(\d+)/);
+   sources.append(link(u.hostname.replace(/^www\./,'')+(page?' · '+page[1]:'')+' ↗',url));
+  });
   const share=button(tr('Copiar enlace','Kopiatu esteka'),async()=>{
    try{await navigator.clipboard.writeText(location.href);share.textContent=tr('Copiado','Kopiatuta')}
    catch{const input=el('input');input.value=location.href;input.readOnly=true;share.replaceWith(input);input.select()}
@@ -106,12 +100,23 @@
    const b=button(entry.title[language],()=>move(entry));
    b.disabled=entry===item;contents.append(b);
   }
-  main.append(el('p',item.name[language],'kEyebrow'),title,figure,el('p',item.lead[language]),el('p',item.body[language]),clue,actions,contents,sources);
+  main.append(el('p',item.name[language],'kEyebrow'),title,el('p',item.lead[language]),figure,el('p',item.body[language]));
+  if(item.end)main.append(el('p',item.end[language]));
+  if(item.sections)item.sections.forEach((s,j)=>{
+   main.append(el([0,3,6].includes(j)?'h3':'p',s[language]));
+   if(j===1){
+    const paper=link('',item.links[0],'kPaper');
+    const page=el('img');page.src='cronica-1880.jpg';page.alt='La Crónica Meridional · 17/04/1880';
+    paper.append(page,el('span',tr('Lee la portada original. Busca «Los procesos» en la columna de la derecha.','Irakurri jatorrizko azala. Bilatu «Los procesos» eskuineko zutabean.')+' ↗'));
+    main.append(paper);
+   }
+  });
+  main.append(clue,actions,contents,sources);
   const bottom=el('div','','kBottom');
   const prev=button(tr('‹ Anterior','‹ Aurrekoa'),()=>move(g.items[i-1]));
   prev.disabled=i===0;
   const last=i===g.items.length-1;
-  const next=button(last?tr('Colecciones ↑','Bildumak ↑'):tr('Siguiente ›','Hurrengoa ›'),last?close:()=>move(g.items[i+1]));
+  const next=button(last?(item.end?tr('Índice ↑','Aurkibidea ↑'):tr('Colecciones ↑','Bildumak ↑')):tr('Siguiente ›','Hurrengoa ›'),last?close:()=>move(g.items[i+1]));
   bottom.append(prev,el('span',(i+1)+' / '+g.items.length),next);
   reader.replaceChildren(top,main,bottom);
   if(!reader.open)reader.showModal();
@@ -141,6 +146,12 @@
    (ev.key==='ArrowRight'?nav.lastChild:nav.firstChild).click();
   }
  };
+ document.addEventListener('click',ev=>{
+  const a=ev.target.closest('a[href^="#kaleak/"]');
+  if(!a||ev.defaultPrevented||ev.ctrlKey||ev.metaKey||ev.altKey||ev.shiftKey)return;
+  ev.preventDefault();returnFocus=a;
+  history.pushState({streetReader:true},'',a.hash);sync();
+ });
  window.addEventListener('popstate',sync);
  window.addEventListener('hashchange',sync);
  window.renderKaleak=render;

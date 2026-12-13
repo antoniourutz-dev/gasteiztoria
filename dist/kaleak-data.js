@@ -143,26 +143,64 @@ const kaleakData = [
         },
         "original": "https://photo.araba.eus/s/photoaraba/item/99489",
         "links": [
+          "https://app.dipalme.org/pandora/pdf.raw?lang=es&page=1&query=id%3A0000069913&view=prensa#page=1",
+          "https://catalogo.sanchoelsabio.eus/Record/39313?print=1",
           "https://www.euskalmemoriadigitala.eus/bitstream/10357/48478/1/Autopsia_ciudad.pdf#page=17",
           "https://www.vitoria-gasteiz.org/wb004/docs/es/Acta-6327.pdf#page=62",
-          "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=u3f5b4b74_1616eb796a0__7ea7"
+          "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=u3f5b4b74_1616eb796a0__7ea7",
+          "https://www.euskalmemoriadigitala.eus/bitstream/10357/48478/1/Autopsia_ciudad.pdf#page=9",
+          "https://www.euskalmemoriadigitala.eus/bitstream/10357/48478/1/Autopsia_ciudad.pdf#page=37"
         ],
         "title": {
-          "es": "Cuando la prensa de Madrid miró hacia la cárcel de Vitoria",
-          "eu": "Madrilgo prentsak Gasteizko espetxera begiratu zuenean"
+          "es": "El Sacamantecas. Qué ocurrió y cómo acabó el caso",
+          "eu": "Sakamantekas. Zer gertatu zen eta nola amaitu zen auzia"
         },
         "lead": {
-          "es": "En febrero de 1880 los lectores de El Liberal podían asomarse a una cárcel de Vitoria sin salir de Madrid. El periodista Francisco de Asís Pacheco describió la ciudad y a sus presos al contar el caso de Juan Díaz de Garayo, condenado por asesinar a varias mujeres.",
-          "eu": "1880ko otsailean El Liberal egunkariko irakurleek Gasteizko espetxe bat ezagutu ahal izan zuten Madrildik atera gabe. Francisco de Asís Pacheco kazetariak hiria eta presoak deskribatu zituen hainbat emakume hiltzeagatik zigortutako Juan Díaz de Garayoren kasua kontatzean."
+          "es": "El sábado 17 de abril de 1880, un periódico de Almería llevaba a su primera página una pregunta que se hacía en Vitoria. ¿Era Juan Díaz de Garayo el hombre al que llamaban el Sacamantecas? El nombre ya circulaba antes de que lo detuvieran. Para entender cómo se llegó hasta él hay que volver al otoño anterior.",
+          "eu": "1880ko apirilaren 17an, larunbata, Almeriako egunkari batek Gasteizen zebilen galdera bat ekarri zuen azalera. Juan Díaz de Garayo ote zen Sakamantekas esaten zioten gizona? Atxilotu aurretik ere ezaguna zen goitizena. Harengana nola iritsi ziren ulertzeko, aurreko udazkenera itzuli behar dugu."
         },
         "body": {
-          "es": "El apodo de «Sacamantecas» acabó siendo más conocido que su nombre. Vale la pena volver a la fecha de la imagen. Schommer fotografió este muro en 1963, más de ochenta años después de aquellas crónicas. Para saber lo que ocurrió entonces tenemos que acudir a los documentos.",
-          "eu": "«Sacamantecas» goitizena haren izena baino ezagunagoa bihurtu zen. Begiratu argazkiaren datari. Schommerrek 1963an atera zuen horma honen argazkia, kronikak idatzi eta laurogei urte baino gehiagora. Orduan zer gertatu zen jakiteko dokumentuetara jo behar dugu."
+          "es": "El 10 de septiembre de 1879 comenzó la investigación judicial por la muerte de Manuela Audícana. El alguacil Pío Pinedo llevaba días siguiendo indicios. En los años anteriores varias mujeres habían sobrevivido a agresiones y sus testimonios habían dejado pistas. El 21 de septiembre detuvieron a Garayo en el centro de Vitoria. El 2 de octubre el juez lo procesó por la muerte de Manuela.",
+          "eu": "1879ko irailaren 10ean hasi zen Manuela Audícanaren heriotzari buruzko ikerketa judiziala. Pío Pinedo aguazilak egunak zeramatzan zantzuei jarraitzen. Aurreko urteetan hainbat emakume bizirik atera ziren erasoetatik eta haien lekukotasunek arrastoak utzi zituzten. Irailaren 21ean Garayo Gasteizko erdigunean atxilotu zuten. Urriaren 2an epaileak Manuelaren heriotzagatik auzipetu zuen."
         },
         "look": {
-          "es": "Busca el cruce de La Paz con Postas. En 2018 el Ayuntamiento incluyó el solar en los Lugares de la Memoria.",
-          "eu": "Bilatu Bake eta Posta kaleen arteko bidegurutzea. 2018an Udalak Memoriaren Lekuen artean sartu zuen orubea."
-        }
+          "es": "La cárcel de la fotografía estaba junto a La Paz y Postas. Schommer la retrató en 1963, 82 años después de la ejecución. El solar se incorporó a los Lugares de la Memoria en 2018.",
+          "eu": "Argazkiko espetxea Bake eta Posta kaleen ondoan zegoen. Schommerrek 1963an atera zuen argazkia, exekuzioa baino 82 urte geroago. Orubea Memoriaren Lekuen artean sartu zuten 2018an."
+        },
+        "sections": [
+          {
+            "es": "Dos nombres en el periódico",
+            "eu": "Bi izen egunkarian"
+          },
+          {
+            "es": "En febrero de 1880 Francisco de Asís Pacheco describió la prisión de Vitoria para los lectores de El Liberal de Madrid. Dos meses después La Crónica Meridional recogía en Almería las dos causas que se habían abierto. La otra víctima era María de los Dolores Cortázar. Su nombre y el de Manuela aparecen juntos en el apartado «Los procesos».",
+            "eu": "1880ko otsailean Francisco de Asís Pachecok Gasteizko espetxea deskribatu zuen Madrilgo El Liberal egunkariko irakurleentzat. Bi hilabete geroago, Almeriako La Crónica Meridional egunkariak irekitako bi auzien berri eman zuen. Beste biktima María de los Dolores Cortázar zen. Haren izena eta Manuelarena batera ageri dira «Los procesos» atalean."
+          },
+          {
+            "es": "¿Por qué a veces se habla de seis víctimas y otras de dos? La investigación histórica Autopsia de una ciudad distingue entre los seis asesinatos que se atribuyeron a Garayo y los dos últimos, por los que fue juzgado. Otras muertes violentas de mujeres en aquella década quedaron fuera de esas causas. Atribuírselas todas borraría lo que aún se desconoce.",
+            "eu": "Zergatik aipatzen dira batzuetan sei biktima eta besteetan bi? Autopsia de una ciudad ikerketak bereizi egiten ditu Garayori egotzitako sei hilketak eta epaitu zituzten azken biak. Hamarkada hartan indarkeriaz hildako beste emakume batzuen kasuak bi auzi horietatik kanpo geratu ziren. Guztiak hari egotziz gero, oraindik argitzeke dagoena ezkutatuko genuke."
+          },
+          {
+            "es": "Cómo terminó el juicio",
+            "eu": "Nola amaitu zen epaiketa"
+          },
+          {
+            "es": "En noviembre de 1879 el juez ya había dictado una primera condena a muerte. Cuando el periódico de Almería publicó su crónica en abril de 1880, el debate sobre la responsabilidad penal de Garayo continuaba. Los médicos discutían si podía responder de sus actos. La condena se mantuvo.",
+            "eu": "1879ko azaroan epaileak lehen heriotza zigorra ezarria zuen. Almeriako egunkariak 1880ko apirilean kronika argitaratu zuenean, Garayoren erantzukizun penalari buruzko eztabaidak jarraitzen zuen. Medikuek eztabaidatu zuten bere ekintzen erantzule izan ote zitekeen. Zigorrari eutsi zioten."
+          },
+          {
+            "es": "La mañana del 11 de mayo de 1881 lo llevaron al Polvorín de Vitoria, donde fue ejecutado. Los periódicos calcularon que acudieron unas diez mil personas. Es una estimación de la prensa de entonces. Da una idea de hasta qué punto aquel proceso se había convertido en un espectáculo público.",
+            "eu": "1881eko maiatzaren 11ko goizean Gasteizko Bolborategira eraman zuten eta han exekutatu zuten. Egunkarien arabera, hamar mila lagun inguru elkartu ziren. Garaiko prentsaren kalkulua da. Horrek erakusten du noraino bihurtu zen auzia jendaurreko ikuskizun."
+          },
+          {
+            "es": "¿Y de dónde venía el apodo?",
+            "eu": "Eta nondik zetorren goitizena?"
+          },
+          {
+            "es": "Según la declaración recogida por la prensa, el propio Garayo conocía el relato popular sobre un personaje que atacaba a la gente. Dijo que había intentado que culparan a ese ser imaginario para desviar las sospechas. El apodo acabó unido a su nombre. Para recuperar los de las mujeres que quedaron a su sombra basta con volver a aquella página de abril.",
+            "eu": "Prentsak jasotako deklarazioaren arabera, Garayok berak ere ezagutzen zuen jendeari erasotzen zion pertsonaiaren herri kontakizuna. Susmoak beregandik urruntzeko irudizko izaki hari errua egozten saiatu zela esan zuen. Azkenean goitizena bere izenari lotuta geratu zen. Haren itzalean geratu ziren emakumeen izenak berreskuratzeko, apirileko orrialde hartara itzul gaitezke."
+          }
+        ]
       },
       {
         "id": "armentia",

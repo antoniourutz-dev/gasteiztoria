@@ -616,7 +616,7 @@ const normalizeStory = text => text.toLowerCase().normalize('NFD').replace(/[\u0
 
 const memoryPanel = document.getElementById('memory');
 const moreStories = document.getElementById('moreStories');
-let expanded = false;
+let shown = 8;
 
 function renderMemory(filter) {
   const list = document.getElementById('memoryList');
@@ -658,59 +658,25 @@ function renderMemory(filter) {
   memoryPanel.querySelector('b').textContent = count;
 }
 
-function renderStories() {
-  document.querySelector('.heroImage img').alt = lang === 'eu'
-    ? 'Jendea Zaramagako zelai batean bilduta, 1959ko maiatzean'
-    : 'Vecinos reunidos en un terreno de Zaramaga en mayo de 1959';
-  const filter = normalizeStory(storyFilter.value.trim());
-  renderMemory(filter);
-  findKaleak(filter,normalizeStory);
-  const grid = document.getElementById('storyCards');
-  grid.replaceChildren();
-  storyFilter.placeholder = lang === 'eu' ? 'Bilatu istorioetan…' : 'Buscar entre las historias…';
-  document.getElementById('featuredStory').href = 'istorioak/zaramaga-' + lang + '.html';
-  const ordered = [...cityStories].sort((a,b) => Number(b.featured) - Number(a.featured));
-  if (document.getElementById('storyOrder').value === 'years') ordered.sort((a,b) => a.start-b.start);
-  for (const story of ordered) {
-    const terms = [...Object.values(story.name), ...Object.values(story.title), ...story.places, ...story.aliases, story.period];
-    if (!terms.some(term => normalizeStory(term).includes(filter))) continue;
-    const card = document.createElement('a');
-    card.href = 'istorioak/' + story.id + '-' + lang + '.html';
-    card.className = 'storyCard';
-    const img = new Image();
-    img.alt = '';
-    img.loading = 'lazy';
-    img.src = story.cover;
-    const credit = document.createElement('small');
-    credit.textContent = story.credit;
-    const category = document.createElement('span');
-    category.className = 'storyCategory';
-    category.textContent = story.name[lang] + ' · ' + story.period;
-    const title = document.createElement('h3');
-    title.textContent = story.title[lang];
-    card.append(img, credit, category, title);
-    grid.append(card);
-  }
-  const showAll = expanded || Boolean(filter);
-  [...grid.children].forEach((card,i)=>card.hidden = !showAll && i >= 4);
-  moreStories.hidden = grid.childElementCount <= 4 || Boolean(filter);
-  moreStories.setAttribute('aria-expanded', String(showAll));
-  moreStories.textContent = expanded ? (lang==='eu'?'Erakutsi gutxiago ↑':'Ver menos ↑')
-    : (lang==='eu'?'Ikusi '+ordered.length+' istorioak ↓':'Ver las '+ordered.length+' historias ↓');
-  document.getElementById('noStories').hidden = grid.childElementCount > 0 || !memoryPanel.hidden || !$('kMatches').hidden;
+function renderStories(){
+ const filter=normalizeStory(storyFilter.value.trim());
+ renderMemory(filter);
+ Ehun.list(lang,filter,shown,normalizeStory);
 }
-moreStories.onclick = () => {
-  expanded = !expanded;
-  renderStories();
-  if (expanded) document.querySelectorAll('.storyCard')[4]?.focus();
-  else document.getElementById('istorioak').scrollIntoView();
+moreStories.onclick=()=>{
+ const index=$('storyCards').childElementCount;
+ shown+=8;renderStories();
+ $('storyCards').children[index]?.focus();
 };
-storyFilter.addEventListener('input', renderStories);
+for(const id of ['storyFilter','bookGroup','storyOrder']){
+ $(id).addEventListener(id==='storyFilter'?'input':'change',()=>{shown=8;renderStories()});
+}
 if(location.hash==='#memory') memoryPanel.open = true;
-document.getElementById('storyOrder').addEventListener('change', renderStories);
+
 
 function render() {
   renderKaleak(lang);
+  Ehun.render(lang);
   renderStories();
   document.documentElement.lang = lang;
   document.title = lang === 'es'
