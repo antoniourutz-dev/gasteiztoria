@@ -102,3 +102,11 @@
 ## Hemeroteca · Hemeroteka
 
 [La Crónica Meridional, 17 de abril de 1880, p. 1](https://app.dipalme.org/pandora/pdf.raw?lang=es&page=1&query=id%3A0000069913&view=prensa#page=1) · Diputación de Almería · Miniatura de la portada / Azalaren irudi txikia (cronica-1880.jpg).
+
+## Tal día como hoy en Vitoria · Gaurko egunez Gasteizen
+
+Recortes de ejemplares históricos localizados en [Vitoria en fotos](https://vitoriaenfotos.blogspot.com/p/paginas-de-periodicos.html). Se conserva la referencia al número digitalizado, la fecha y la página en cada ficha. / Ale bakoitzaren esteka, data eta orrialdea fitxan daude.
+
+- Heraldo Alavés · 24.12.1906 · 1, 4.
+- La Libertad · 27.12.1917 · 1 / 09.09.1919 · 1 / 02.01.1920 · 4 / 05.08.1920 · 1, 2 / 22.12.1922 · 1.
+- La Crónica Meridional · 17.04.1880 · 1 · Diputación de Almería.

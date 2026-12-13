@@ -101,6 +101,15 @@
    b.disabled=entry===item;contents.append(b);
   }
   main.append(el('p',item.name[language],'kEyebrow'),title,el('p',item.lead[language]),figure,el('p',item.body[language]));
+  if(item.end)for(const e of egunezData.filter(e=>e.story===item.id&&e.key!=='estreno')){
+   main.append(el('h3',e.title[language]),el('p',e.body[language]));
+   if(e.image){
+    const pic=el('img');pic.loading='lazy';pic.src=e.image;pic.alt=e.name+' · '+e.printed;
+    const full=link('',e.image,'kPaper');full.append(pic,el('span',tr('Ampliar recorte','Handitu irudia')+' ↗'));
+    main.append(full);
+   }
+   main.append(link(e.name+(e.printed?' · '+e.printed.split('-').reverse().join('.'):'')+' ↗',e.url));
+  }
   if(item.end)main.append(el('p',item.end[language]));
   if(item.sections)item.sections.forEach((s,j)=>{
    main.append(el([0,3,6].includes(j)?'h3':'p',s[language]));

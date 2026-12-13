@@ -49,6 +49,7 @@ const Ehun=(()=>{
   const eu=l==='eu',tr=(a,b)=>eu?b:a;
   const item=daily(now);
   const local=new Date(Date.UTC(2026,11,13+date));
+  Egunez.render(l,local.toISOString().slice(5,10));
   const month='urtarrilak otsailak martxoak apirilak maiatzak ekainak uztailak abuztuak irailak urriak azaroak abenduak'.split(' ')[local.getUTCMonth()];
   byId('dailyDate').textContent=tr('Historia del día','Eguneko istorioa')+'  ·  '+(eu?month+' '+local.getUTCDate():new Intl.DateTimeFormat('es-ES',{timeZone:'Europe/Madrid',day:'numeric',month:'long'}).format(now));
   byId('dailyTitle').textContent=item.title[l];
@@ -103,7 +104,7 @@ const Ehun=(()=>{
  }
  function list(l,q,n,normalize){
   const eu=l==='eu',group=byId('bookGroup').value;
-  const matches=ordered.filter(s=>(!group||group===s.group)&&(!q||[s.name,s.title,s.lead,s.body,s.end,...(s.sections||[])].filter(Boolean).some(v=>Object.values(v).some(x=>normalize(x).includes(q)))||normalize([s.period?.[l]||s.period,s.start,...(s.aliases||[])].join(' ')).includes(q)));
+  const matches=ordered.filter(s=>(!group||group===s.group)&&(!q||[s.name,s.title,s.lead,s.body,s.end,...egunezData.filter(e=>e.story===s.id).flatMap(e=>[e.title,e.body]),...(s.sections||[])].filter(Boolean).some(v=>Object.values(v).some(x=>normalize(x).includes(q)))||normalize([s.period?.[l]||s.period,s.start,...(s.aliases||[])].join(' ')).includes(q)));
   if(byId('storyOrder').value==='years')matches.sort((a,b)=>(a.year??Infinity)-(b.year??Infinity));
   byId('storyFilter').placeholder=eu?'Bilatu…':'Buscar…';
   const grid=byId('storyCards');grid.replaceChildren();

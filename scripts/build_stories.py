@@ -3,6 +3,8 @@ from html import escape as h
 import json
 from pathlib import Path
 import sys
+from build_egunez import articles
+newspaper = articles()
 from urllib.parse import urlencode
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -66,6 +68,16 @@ def article(s, lang, number):
         media.append(f"""<figure id="view{i}"><div class="frame{' aerial' if pid.isdigit() else ''}"><img src="../{image(pid)}" alt="{alt}"></div>
         <figcaption>{alt} <span>{label} · {credit}</span><small>{precision}</small></figcaption></figure>""")
     pager = '<div id="tabs" hidden>' + ''.join(tabs) + '</div>' if len(tabs)>1 else ''
+    clippings = ''
+    for entry in newspaper:
+        if entry['story'] != s['id']:
+            continue
+        page = entry['page']
+        caption = entry['name']+' · '+'.'.join(reversed(entry['printed'].split('-')))+tr(f' · {page}. or.',f' · p. {page}')
+        clippings += f"""<section class="cutting"><h2>{h(entry['title'][lang])}</h2>
+<p>{h(entry['body'][lang])}</p>
+<a href="../{entry['image']}"><img loading="lazy" src="../{entry['image']}" alt="{caption}"></a>
+<a href="{entry['url']}">{caption} ↗</a></section>"""
     sources = ''.join(f'<li><a href="{h(link)}">{h(name[lang] if isinstance(name,dict) else name)} ↗</a></li>' for name,link in s['sources'])
     place = s['places'][0]
     layer = 'photos' if place.startswith('foto/') else 'lost' if place=='plaza-fueros' else 'heritage'
@@ -96,7 +108,7 @@ def article(s, lang, number):
 <div class="copy">
 <p class="label">{t('name')} · {s['period']}</p><h1>{heading}</h1>
 <p class="lead">{t('lead')}</p><h2>{t('heading')}</h2>
-<p>{t('first')}</p><p>{t('second')}</p>{memory}
+<p>{t('first')}</p><p>{t('second')}</p>{memory}{clippings}
 <section><h2>{t('aside')}</h2><p>{t('detail')}</p></section>
 <a class="compare" href="../atlas-02?{query}">{tr('Alderatu atlasean','Comparar en el atlas')} · {a} / {b} ↗</a>
 <details id="sources"><summary>{tr('Iturriak eta dokumentuak','Fuentes y documentos')}</summary><ul>{sources}</ul></details>
