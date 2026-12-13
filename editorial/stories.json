@@ -1,5 +1,298 @@
 [
   {
+    "id": "dato",
+    "period": "1865–1958",
+    "years": [
+      "1932",
+      "1958"
+    ],
+    "places": [
+      "dato",
+      "estacion",
+      "foto/dato-1911",
+      "foto/dato-1958",
+      "foto/estacion"
+    ],
+    "photos": [
+      "dato-1911",
+      "dato-1958",
+      "estacion"
+    ],
+    "related": "general-alava",
+    "start": 1865,
+    "aliases": [],
+    "sources": [
+      [
+        {
+          "es": "Ayuntamiento · Crecimiento y población",
+          "eu": "Udala · Hiri-hazkundea eta biztanleria"
+        },
+        "https://www.vitoria-gasteiz.org/docs/wb021/contenidosEstaticos/adjuntos/es/39/71/93971.pdf#page=29"
+      ],
+      [
+        {
+          "es": "Ayuntamiento · El ensanche de 1865",
+          "eu": "Udala · 1865eko zabalgunea"
+        },
+        "https://www.vitoria-gasteiz.org/docs/wb021/contenidosEstaticos/adjuntos/es/71/99/37199.pdf#page=47"
+      ],
+      [
+        {
+          "es": "Ayuntamiento · Memoria del Trenico",
+          "eu": "Udala · Trenicoaren memoria"
+        },
+        "https://blogs.vitoria-gasteiz.org/medios/2025/05/22/los-herran-se-convierte-en-punto-de-memoria-del-trenico-mas-de-50-anos-despues-de-su-ultimo-viaje/"
+      ]
+    ],
+    "featured": true,
+    "name": {
+      "eu": "Dato kalea",
+      "es": "Calle Dato"
+    },
+    "title": {
+      "eu": "Kafetegia lehenengo zenbakian, trena kale muturrean",
+      "es": "Un café en el número uno y un tren al fondo"
+    },
+    "lead": {
+      "eu": "Trenetik jaitsi berria zara eta norbait zain daukazu Universal kafetegian. Bidea aurkitzeko, 1911ko postal bat duzu eskuan. Zergatik ez da inon ageri Dato izena?",
+      "es": "Imagina que acabas de bajar del tren y que alguien te espera en el Café Universal. Tienes una postal de 1911 para orientarte. ¿Por qué no encuentras en ella el nombre de Dato?"
+    },
+    "heading": {
+      "eu": "Nora zindoazen esaten zizun kaleak",
+      "es": "Una calle que decía adónde ibas"
+    },
+    "first": {
+      "eu": "Irakurri postalaren beheko aldean zer dioen. «Calle de la Estación». 1865ean kalea ireki zutenean, trenbidea hirigunetik hegoaldera zegoen. Trenera heltzeko, kalean behera zuzen joatea nahikoa zen. Bide horren inguruan hazi zen Zabalgunea.",
+      "es": "Lee el pie de la postal. Dice «Calle de la Estación». Cuando la abrieron en 1865, las vías quedaban al sur del centro. Para llegar al tren bastaba con seguir aquella calle recta. A lo largo de ese camino fue creciendo el Ensanche."
+    },
+    "second": {
+      "eu": "Bilatu kafetegiaren errotulua ezkerrean, lehenengo zenbakian. Egin salto 1958ko irailera. Zulueta farmazia kameratik gertu dago. Urrunago Philips irakurriko duzu eta, kale muturrean, geltokia dugu oraindik zain.",
+      "es": "Busca el rótulo del café a la izquierda, en el número 1. Salta ahora a septiembre de 1958. La farmacia Zulueta queda cerca de la cámara. Más allá se lee Philips y, al fondo, sigue esperándonos la estación."
+    },
+    "aside": {
+      "eu": "Eman buelta",
+      "es": "Date la vuelta"
+    },
+    "detail": {
+      "eu": "Hirugarren argazkia geltoki barrutik atera zuten. Begiratu kaleari Gasteizera lehen aldiz iritsi zenaren begiekin. Zein aldetan bilatuko zenuke orain kafetegia?",
+      "es": "La tercera foto está hecha desde dentro de la estación. Mira la calle como la habría visto quien llegaba por primera vez a Vitoria. ¿En qué lado buscarías ahora el café?"
+    }
+  },
+  {
+    "id": "judimendi",
+    "period": "1492–1973",
+    "years": [
+      "1958",
+      "2025"
+    ],
+    "places": [
+      "judimendi-parque-memoria",
+      "barrio/Judimendi",
+      "foto/judimendi-campa-1959",
+      "foto/judimendi-monolito-1959"
+    ],
+    "photos": [
+      "judimendi-campa-1959",
+      "judimendi-monolito-1959"
+    ],
+    "related": "zaramaga",
+    "start": 1492,
+    "aliases": [],
+    "sources": [
+      [
+        {
+          "es": "Ayuntamiento / UPV-EHU · memoria histórica del parque",
+          "eu": "Udala / UPV-EHU · parkearen memoria historikoa"
+        },
+        "https://www.vitoria-gasteiz.org/http/wb021/contenidosEstaticos/adjuntos/es/40/68/4068.pdf#page=39"
+      ],
+      [
+        {
+          "es": "Ayuntamiento · memoria del cementerio judío",
+          "eu": "Udala · juduen hilerriaren oroimena"
+        },
+        "https://blogs.vitoria-gasteiz.org/medios/2019/02/04/la-comunidad-judia-de-euskadi-agradece-a-vitoria-gasteiz-cumplir-su-promesa-hace-526-anos-de-cuidar-su-antiguo-cementerio/"
+      ]
+    ],
+    "featured": true,
+    "name": {
+      "eu": "Judimendi",
+      "es": "Judimendi"
+    },
+    "title": {
+      "eu": "Zergatik utzi zuten zelai hau eraikinik gabe?",
+      "es": "¿Por qué dejaron libre esta campa?"
+    },
+    "lead": {
+      "eu": "1959ko irailaren 30ean bi argazki atera zituzten Judimendin. Batean zuhaitzak, etxeak eta belardi zabala ageri dira. Bestean, harri batek argitzen digu zergatik dagoen horrenbesteko tartea etxeen artean.",
+      "es": "El 30 de septiembre de 1959 alguien hizo dos fotos en Judimendi. En una caben árboles, casas y una gran extensión de hierba. En la otra, una piedra nos da la pista para entender tanto espacio libre."
+    },
+    "heading": {
+      "eu": "Alde egin behar izan zutenei egindako promesa",
+      "es": "Una promesa a quienes tuvieron que marcharse"
+    },
+    "first": {
+      "eu": "Hemen lurperatzen zituen hildakoak Gasteizko judu komunitateak. 1492an juduak kanporatu zituzten. Hiria uztean, senideen hilobiak ere atzean utzi behar izan zituzten. Bertan gelditu zirenek eta haien ondorengoek hitz bat bete behar zuten.",
+      "es": "Aquí enterraba a sus muertos la comunidad judía de Vitoria. En 1492 los judíos fueron expulsados. Al despedirse de la ciudad dejaban atrás también las tumbas de sus familias. Quedó un compromiso que obligaba a los vecinos que se quedaban y a los que vendrían después."
+    },
+    "second": {
+      "eu": "Hiriak hilerria zainduko zuela eta lur hartan ez zuela eraikiko agindu zuen. Ia bost mende igaro ziren. Zelaiaren argazkia atera zutenean, oraindik hamalau urte falta ziren 1973an parkea sortzeko.",
+      "es": "La ciudad se comprometió a respetar el antiguo cementerio y a dejar el terreno sin edificar. Pasaron casi cinco siglos. Cuando se tomó la foto de la campa todavía faltaban catorce años para que en 1973 se creara el parque."
+    },
+    "aside": {
+      "eu": "Harriak dakarkigun oroitzapena",
+      "es": "Lo que recuerda la piedra"
+    },
+    "detail": {
+      "eu": "Begiratu bigarren irudiko hilarriari. 1959an bazen hemen oinezkoei oinpean zer izan zuten gogorarazteko seinale bat. Mapako puntuak parkera eramango zaitu. Argazki horiekin ezin ditugu hilerriaren muga zehatzak ezagutu.",
+      "es": "Mira la estela de la segunda imagen. Ya en 1959 había aquí una señal para contar a los paseantes lo que hubo bajo sus pies. El punto del mapa te lleva al parque. Los límites exactos del cementerio quedan fuera de lo que sabemos por estas fotos."
+    }
+  },
+  {
+    "id": "artes",
+    "period": "1774–1923",
+    "years": [
+      "1918",
+      "1932"
+    ],
+    "places": [
+      "escuela-artes-actual",
+      "escuela-artes-campillo",
+      "foto/artes-oficios-primera-piedra-1919"
+    ],
+    "photos": [
+      "artes-oficios-primera-piedra-1919"
+    ],
+    "related": "maistrak",
+    "start": 1774,
+    "aliases": [],
+    "sources": [
+      [
+        {
+          "es": "Ayuntamiento · Escuela de Artes y Oficios",
+          "eu": "Udala · Arte eta Lanbide Eskola"
+        },
+        "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&lang=es&locale=es&uid=u475240a4_14d949fbf6e__7f7d"
+      ],
+      [
+        {
+          "es": "Ayuntamiento · Sus sedes a lo largo del tiempo",
+          "eu": "Udala · Eskolaren egoitzak historian zehar"
+        },
+        "https://blogs.vitoria-gasteiz.org/medios/2024/07/19/"
+      ],
+      [
+        {
+          "es": "Ayuntamiento · historia de la Escuela y clases de dibujo",
+          "eu": "Udala · Eskolaren historia eta marrazketa-eskolak"
+        },
+        "https://www.vitoria-gasteiz.org/http/wb021/contenidosEstaticos/adjuntos/es/29/90/62990.pdf#page=20"
+      ]
+    ],
+    "featured": true,
+    "name": {
+      "eu": "Arte eta Lanbide Eskola",
+      "es": "Artes y Oficios"
+    },
+    "title": {
+      "eu": "Nola izan ditzake eskola batek 145 urte lehen harria jartzen duten egunean?",
+      "es": "¿Cómo puede una escuela tener 145 años el día de su primera piedra?"
+    },
+    "lead": {
+      "eu": "Aldare bat dago, eta ezkerrean, apaindutako oholtza bat. Artxiboaren arabera, 1919koa da ekitaldia. Ordurako, gasteiztar belaunaldi askok ikasi zuten marrazten eskola hartan.",
+      "es": "Hay un altar y a su izquierda una tribuna engalanada. El archivo fecha la ceremonia en 1919. Para entonces, en Vitoria llevaban generaciones aprendiendo a dibujar en la misma escuela."
+    },
+    "heading": {
+      "eu": "Argia sabaitik sartzen zen",
+      "es": "La luz entraba por el techo"
+    },
+    "first": {
+      "eu": "1774an hasi zen dena, Eskoriatza Eskibel jauregiko gela batean. 1830ean akademia Landatxora aldatu zen. Han gela bat egin zuten, sabaian leiho bat zuela. Imajinatu zer alde dagoen mahai gainean marraztean argia goitik badatorkizu.",
+      "es": "Todo empezó en 1774 en una sala del palacio de Escoriaza-Esquivel. En 1830 la academia se instaló en El Campillo. Allí construyeron una sala con una ventana en el techo. Imagina la diferencia al dibujar sobre una mesa cuando la luz te llega desde arriba."
+    },
+    "second": {
+      "eu": "1840an neskei eta emakume gazteei marrazketa irakasten hasi ziren. Tokia txiki gelditu zitzaien, eta beste eraikin bat egin behar izan zuten. 1889an hartu zuen gaur ezagutzen dugun izena, Arte eta Lanbide Eskola.",
+      "es": "En 1840 empezaron a dar clases de dibujo a niñas y jóvenes. El espacio se quedó pequeño y hubo que añadir otro edificio. Hasta 1889 no llegó el nombre que conocemos hoy, Escuela de Artes y Oficios."
+    },
+    "aside": {
+      "eu": "Ospakizunetik lau urtera",
+      "es": "Cuatro años después de la fiesta"
+    },
+    "detail": {
+      "eu": "Argazkiko lehen harria eskolaren egoitza berriarena zen. 1923an eraiki zuten Peñafloridako Kondearen plazako egoitza. Jauregiko lehen gela hartatik plaza honetara 149 urte igaro ziren.",
+      "es": "La primera piedra de la foto era la de una nueva casa para la escuela. En 1923 se construyó la sede de la plaza del Conde de Peñaflorida. Entre aquella primera sala del palacio y esta plaza habían pasado 149 años."
+    }
+  },
+  {
+    "id": "fronton",
+    "period": "1961–1988",
+    "years": [
+      "1958",
+      "1968"
+    ],
+    "places": [
+      "fronton-vitoriano-san-prudencio",
+      "foto/fronton-vitoriano-cubierta-1961",
+      "foto/fronton-vitoriano-renovado-1962"
+    ],
+    "photos": [
+      "fronton-vitoriano-cubierta-1961",
+      "fronton-vitoriano-renovado-1962"
+    ],
+    "related": "vesa",
+    "start": 1961,
+    "aliases": [],
+    "sources": [
+      [
+        {
+          "es": "Ayuntamiento · acta del solar de San Prudencio 7",
+          "eu": "Udala · San Prudentzio kaleko 7. zenbakiko orubearen akta"
+        },
+        "https://www.vitoria-gasteiz.org/wb004/docs/es/Acta-2966.pdf#page=13"
+      ],
+      [
+        {
+          "es": "Archivo de Álava · cubierta del frontón, 1961",
+          "eu": "Arabako Artxiboa · frontoiaren estalkia, 1961"
+        },
+        "https://photo.araba.eus/s/photoaraba/item/160203"
+      ]
+    ],
+    "featured": true,
+    "name": {
+      "eu": "Gasteizko frontoia",
+      "es": "Frontón Vitoriano"
+    },
+    "title": {
+      "eu": "Nola sartzen da frontoi bat hotel baten atzean?",
+      "es": "¿Dónde cabe un frontón detrás de un hotel?"
+    },
+    "lead": {
+      "eu": "Gelditu San Prudentzio kaleko 7. zenbakiaren aurrean. Saiatu bigarren argazkiko kantxa eta eserleku ilara guztiak hor barruan irudikatzen. Espaloitik begiratuta, nekez sinets daiteke.",
+      "es": "Párate frente al número 7 de San Prudencio. Intenta colocar ahí dentro la cancha y todas las filas de asientos de la segunda foto. Desde la acera cuesta hacerse a la idea."
+    },
+    "heading": {
+      "eu": "Fatxadak ezkutatzen zuena",
+      "es": "Lo que tapaba la fachada"
+    },
+    "first": {
+      "eu": "Orubearen hondora begiratu behar da. Hotelak kalera ematen zuen. Haren atzean, etxadiaren barruan, Gasteizko frontoia zegoen. Udalak 1988ko akta batean lur hura deskribatu zuenean, biak bereizita aipatu zituen.",
+      "es": "La clave está en el fondo del solar. A la calle daba el hotel. A su espalda, en el interior de la manzana, se abría el Frontón Vitoriano. Los dos aparecen por separado en un acta del Ayuntamiento de 1988 que describe aquel terreno."
+    },
+    "second": {
+      "eu": "1961eko ekainaren 1ean, eraberritze lanen erdian, estalkiaren metalezko egitura jaso zuen kamerak. Jarraitu begiz pieza bati alde batetik bestera. Azpian kantxaren zabalera osoa libre utzi behar zen pilotan jokatzeko.",
+      "es": "El 1 de junio de 1961, en plena reforma, la cámara captó el armazón de metal de la cubierta. Sigue con la mirada una de las piezas de lado a lado. Debajo tenía que quedar libre toda la anchura de la cancha para que se pudiera jugar."
+    },
+    "aside": {
+      "eu": "Aukeratu eserlekua",
+      "es": "Elige asiento"
+    },
+    "detail": {
+      "eu": "1962ko argazkian harmaila berrituak ikusten dira. Aukeratu toki bat eta itzuli obretako irudira. Asmatuko al zenuke estalkiaren azpian non zeundekeen?",
+      "es": "En la foto de 1962 ya se ve el graderío renovado. Elige un sitio y vuelve a la imagen de las obras. ¿Consigues situarte debajo de la cubierta?"
+    }
+  },
+  {
     "id": "zaramaga",
     "period": "1956–1976",
     "years": [
@@ -476,8 +769,8 @@
       "es": "¿Por qué volvió el agua antes de que llegaran las casas?"
     },
     "lead": {
-      "eu": "Alderatu 2001eko eta 2025eko aireko irudiak. Gasteiz ekialderantz hazi da. Auzoko etxadiak osatu aurretik, beste aldaketa bat abian zen jada, lur azpiko urari lotua.",
-      "es": "Alterna las vistas aéreas de 2001 y 2025. Vitoria ha crecido hacia el este. Antes de que se dibujaran las manzanas del barrio ya había empezado otra transformación, ligada al agua del subsuelo."
+      "eu": "Zer egingo zenuke aintzira bat berreskuratzeko? Salburuan lehenik urak nondik ihes egiten zuen jakin behar izan zuten. Ehun urte lehenago zangak ireki zituztenek bazuten lurra lehor nahi izateko arrazoirik.",
+      "es": "¿Qué harías para recuperar una laguna? En Salburua hubo que averiguar primero por dónde se escapaba el agua. Quienes habían abierto aquellas zanjas un siglo antes tenían buenos motivos para querer la tierra seca."
     },
     "heading": {
       "eu": "Ura ateratzeko zangak itxi zituzten",
@@ -565,8 +858,8 @@
       "es": "De una sala a otra, de una temperatura a otra"
     },
     "first": {
-      "eu": "Araba mendebaldetik ekialdera zeharkatzen zuen galtzadatik gertu, erromatar garaiko herrigune bat zegoen. I. mendearen amaieran termak eraiki zituzten. Bainua hartzeaz gain, jendea elkartu eta solasean aritzeko lekua ziren.",
-      "es": "Cerca de la calzada que atravesaba Álava de oeste a este había un núcleo de población romano. A finales del siglo I se construyeron las termas. Además del baño, ofrecían un espacio para encontrarse y conversar."
+      "eu": "Non elkartuko zinateke lagun batekin erromatarren garaiko Arkaian? I. mendearen amaieran, Araba mendebaldetik ekialdera zeharkatzen zuen galtzadatik gertu, bainuetxe bat ireki zuten. Gela batetik bestera, bazen elkarri berri emateko astia.",
+      "es": "¿Dónde quedarías con un amigo en la Arkaia romana? A finales del siglo I, junto a la calzada que cruzaba Álava de oeste a este, los vecinos estrenaron unos baños. Entre una sala y otra había tiempo para ponerse al día."
     },
     "second": {
       "eu": "Arkaiako gelak bata bestearen segidan zeuden, tenperatura desberdinetako geletatik igaro ahal izateko. Foru Aldundiaren arabera, II. mendearen hasieran utzi zioten bainuak erabiltzeari. 1976an hasi ziren aztarnak induskatzen.",
@@ -733,8 +1026,8 @@
       "es": "Las dos orillas"
     },
     "first": {
-      "eu": "Hiria iparralderantz zabaltzean, etxebizitza berriak eraiki zituzten erdiguneko kale sare trinkotik urrun. Zadorra zeharkatzeko bidea lehendik zegoen. Harrizko zubia Gasteiztik iparraldera zihoan bide zaharraren parte zen.",
-      "es": "La expansión residencial hacia el norte llevó las nuevas viviendas lejos de las últimas calles del centro. El camino para atravesar el Zadorra ya existía. El puente de piedra formaba parte de la antigua salida de Vitoria hacia el norte."
+      "eu": "Nola iristen zinen Gasteiztik etxe berrietara? Hiriko azken kaleen eta auzoaren artean Zadorra zegoen. Familiak iritsi baino askoz lehenagotik, harrizko zubitik igarotzen ziren Gasteiztik iparralderantz zihoazenak.",
+      "es": "¿Cómo llegabas desde Vitoria a las casas nuevas? Entre las últimas calles de la ciudad y el barrio estaba el Zadorra. Mucho antes de que llegaran las familias, el puente de piedra ya llevaba al otro lado a quienes salían de Vitoria hacia el norte."
     },
     "second": {
       "eu": "Auzoko topaguneak ere pixkanaka sortu ziren. 1987an gizarte eta kultura jardueretarako egoitza eraiki zuten Kooperatibaren plazan. Sei urte geroago kiroldegia eraiki zuten beste leku batean, ibaitik gertu.",

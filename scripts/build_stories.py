@@ -125,7 +125,7 @@ def build():
         assert s['sources'] and all(link.startswith('https://') for _,link in s['sources'])
         for lang in ('es','eu'):
             write(f"istorioak/{s['id']}-{lang}.html", article(s,lang,n))
-        card = {k:s[k] for k in ('id','title','places','name','period','start','aliases')}
+        card = {k:s[k] for k in ('id','title','lead','places','name','period','start','aliases')}
         pic = s['photos'][0]
         card['cover'] = image(pic)
         card['featured'] = s.get('featured', False)
