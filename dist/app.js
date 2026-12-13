@@ -10,10 +10,19 @@ const es = {
   navJumps: '3 saltos',
   navStory: 'Historia',
   navSources: 'Fuentes',
-  tag: 'ATLAS HISTÓRICO Y CUADERNOS DE VITORIA-GASTEIZ',
-  hero: 'La misma ciudad.<br><em>Otra época.</em>',
-  intro: 'Descubre cómo cambió Vitoria-Gasteiz a través de mapas, fotografías aéreas y documentos originales.',
-  explore: 'Abrir el mapa de la ciudad',
+  tag: 'ZARAMAGA · MAYO DE 1959',
+  hero: '¿Qué espera tanta gente en un <em>descampado?</em>',
+  intro: 'Fíjate en los zapatos. Hay hierba bajo los pies. Pronto se levantarán aquí las primeras viviendas.',
+  explore: 'Abrir el atlas',
+  navStories: 'Relatos',
+  collection: '¿Qué había aquí antes?',
+  readStory: 'Leer la historia →',
+  allStories: 'Las 8 historias',
+  orderStories: 'Orden de las historias',
+  editorialOrder: 'Destacadas',
+  timelineOrder: 'Más antiguas primero',
+  filterStories: 'Buscar entre las historias',
+  noStories: 'Sin resultados. Prueba otro nombre o abre el atlas.',
   routeEntry: 'Hacer la ruta',
   jumpsEntry: 'Ver los 3 saltos',
   heroPlace: 'El Ensanche y el ferrocarril · 1958',
@@ -599,7 +608,47 @@ function syncMapaLinks() {
   });
 }
 
+const storyFilter = document.getElementById('storyFilter');
+const normalizeStory = text => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[-/]/g, ' ');
+
+function renderStories() {
+  document.querySelector('.heroImage img').alt = lang === 'eu'
+    ? 'Jendea Zaramagako zelai batean bilduta, 1959ko maiatzean'
+    : 'Vecinos reunidos en un terreno de Zaramaga en mayo de 1959';
+  const filter = normalizeStory(storyFilter.value.trim());
+  const grid = document.getElementById('storyCards');
+  grid.replaceChildren();
+  storyFilter.placeholder = lang === 'eu' ? 'Bilatu istorioetan…' : 'Buscar entre las historias…';
+  document.getElementById('featuredStory').href = 'istorioak/zaramaga-' + lang + '.html';
+  const ordered = [...cityStories];
+  if (document.getElementById('storyOrder').value === 'years') ordered.sort((a,b) => a.start-b.start);
+  for (const story of ordered) {
+    const terms = [...Object.values(story.name), ...Object.values(story.title), ...story.places, ...story.aliases, story.period];
+    if (!terms.some(term => normalizeStory(term).includes(filter))) continue;
+    const card = document.createElement('a');
+    card.href = 'istorioak/' + story.id + '-' + lang + '.html';
+    card.className = 'storyCard';
+    const img = new Image();
+    img.alt = '';
+    img.loading = 'lazy';
+    img.src = story.cover;
+    const credit = document.createElement('small');
+    credit.textContent = story.credit;
+    const category = document.createElement('span');
+    category.className = 'storyCategory';
+    category.textContent = story.name[lang] + ' · ' + story.period;
+    const title = document.createElement('h3');
+    title.textContent = story.title[lang];
+    card.append(img, credit, category, title);
+    grid.append(card);
+  }
+  document.getElementById('noStories').hidden = grid.childElementCount > 0;
+}
+storyFilter.addEventListener('input', renderStories);
+document.getElementById('storyOrder').addEventListener('change', renderStories);
+
 function render() {
+  renderStories();
   document.documentElement.lang = lang;
   document.title = lang === 'es'
     ? 'Gasteiztoria · Vitoria-Gasteiz en el tiempo'
@@ -751,6 +800,9 @@ function pickStop(i) {
 document.querySelectorAll('[data-lang]').forEach(b => {
   b.addEventListener('click', () => {
     lang = b.dataset.lang;
+    const url = new URL(location.href);
+    url.searchParams.set('lang', lang);
+    history.replaceState(null, '', url);
     try {
       localStorage.setItem('gasteizLang', lang);
       sessionStorage.setItem('gasteizLang', lang);

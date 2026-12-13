@@ -21,3 +21,28 @@ Comprueba sintaxis JavaScript, paridad de traducciones EU/ES, integridad de `his
 ## Fuentes y reutilización
 
 Consulta [los créditos](CREDITOS.md) y el panel «Fuentes y créditos» del atlas. Las licencias de los materiales de terceros siguen siendo las de sus fuentes; que el repositorio sea público no convierte sus archivos en material de dominio público ni permite utilizar comercialmente las fotos con licencia no comercial.
+
+## Istorioak · Relatos
+
+`editorial/stories.json` es la fuente de las ocho historias en euskera y castellano.
+Editar ambas versiones juntas. `places` enlaza fichas, fotos o barrios del atlas
+en ambas direcciones. El primer destino abre el comparador con los dos años de
+`years`. `start` ordena los relatos por época y es aproximado en Arkaia.
+Las imágenes y sus créditos proceden de city/photos.json o de las capas de geoEuskadi.
+Las referencias de cada relato se muestran al pie. Mantener separadas las
+tradiciones, las interpretaciones y las fechas documentadas.
+
+```sh
+python3 scripts/build_stories.py
+python3 scripts/build_stories.py --check
+python3 scripts/validate.py
+node scripts/test-atlas.cjs
+node scripts/test-review.cjs
+```
+
+El generador produce HTML estático para las dos lenguas en dist/istorioak y el
+índice compartido dist/story-index.js. Versionar ambos resultados. El acceso
+principal al mapa es /atlas-02. El servidor local básico necesita /atlas-02.html
+o una reescritura equivalente a cleanUrls de Vercel. No se requieren permisos
+del catálogo privado para leer historias. Los borradores del entorno editorial
+de Oposik no se sincronizan automáticamente.

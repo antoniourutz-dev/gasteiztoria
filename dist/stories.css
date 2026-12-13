@@ -1,0 +1,105 @@
+/* Historic photographs retain their proportions in the reader. */
+.reader{--green:#122722;--paper:#f8f6ef;--rust:#8b462f;--gold:#e7ca87;--line:#c9cabe;--serif:Georgia,serif;margin:0;background:var(--paper);color:var(--green);font:17px/1.65 system-ui,sans-serif}
+.reader *{box-sizing:border-box}
+.reader a{color:inherit;text-underline-offset:.2em}
+.reader .shell{width:min(1220px,92%);margin:auto}
+.reader header{background:var(--green);color:white}
+.reader header .shell,.reader .crumb,.reader footer,.collectionTop{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.reader header .shell{min-height:70px}
+.reader .wordmark{font:bold 29px var(--serif);text-decoration:none;letter-spacing:-.04em}
+.reader .wordmark i{color:var(--gold)}
+.reader nav{display:flex}
+.reader nav a{padding:9px 13px;border:1px solid #ffffff70;font-weight:650;font-size:14px;text-decoration:none}
+.reader nav [aria-current=true]{background:var(--gold);color:var(--green)}
+.reader .crumb{padding:20px 0;font-size:14px}
+.reader article{display:grid;grid-template-columns:1.13fr 1fr;align-items:start;gap:5vw;padding:16px 0 42px}
+.reader .album{position:sticky;top:20px;min-width:0}
+.reader figure{margin:0}
+.reader .frame{background:#e5e3d8;overflow:hidden}
+.reader img{display:block;width:100%;max-height:58vh;object-fit:contain}
+.reader figcaption{font-size:14px;line-height:1.45;margin:10px 0 18px;overflow-wrap:anywhere}
+.reader figcaption span,.reader small{display:block;color:#46564e;font-size:12px;margin-top:5px}
+#tabs:not([hidden]){display:flex;gap:5px;margin-bottom:10px;flex-wrap:wrap}
+#tabs button{flex:auto;font:600 13px system-ui;cursor:pointer;background:transparent;color:inherit;border:1px solid var(--line);border-radius:4px;padding:8px;min-height:44px}
+#tabs [aria-pressed=true],.reader .compare{background:var(--green);color:white}
+.reader .label,.storyCategory{color:var(--rust);font:750 12px/1.45 system-ui;letter-spacing:.115em;text-transform:uppercase;margin:0}
+.reader h1,.reader h2,.reader strong{font:normal clamp(38px,4.3vw,66px)/1.04 var(--serif);letter-spacing:-.045em;margin:12px 0 20px;text-wrap:balance}
+.reader h2,.reader strong{font-size:clamp(25px,2.4vw,36px);margin:28px 0 10px}
+.reader .lead{font:normal 1.34em/1.42 var(--serif)}
+.reader section{border-left:3px solid var(--rust);padding:3px 20px;background:#eeeade;margin:24px 0}
+.reader section h2{margin-top:14px;font-size:1.45em}
+.reader .compare{display:inline-block;border-radius:4px;padding:12px 16px;font-weight:650;text-decoration:none;font-size:16px}
+.reader summary{cursor:pointer;padding:18px 0;font-weight:600}
+.reader details ul{margin:0}
+.reader footer{border-top:1px solid var(--line);padding:26px 0 40px}
+.reader footer strong{display:block;max-width:35ch;margin:7px 0}
+.reader footer a:first-child{text-decoration:none}
+.reader footer a:hover{text-decoration:underline}
+.reader :focus-visible,.stories :focus-visible{outline:3px solid #ce7526;outline-offset:3px}
+@media(max-width:850px){
+ .reader article{display:flex;flex-direction:column;gap:12px;padding-top:0}
+ .reader .album{position:static;width:100%}
+ .reader img{max-height:36vh}
+ .reader .crumb{padding:12px 0}
+ .reader header .shell{min-height:58px}
+ .reader figcaption{margin-bottom:4px;font-size:13px}
+ .reader .lead{font-size:1.18em}
+ .reader .wordmark{font-size:24px}
+}
+.stories{padding-block:46px}
+.collectionTop{margin-bottom:22px}
+.collectionTop h2{font-size:clamp(36px,4vw,56px)}
+.collectionTop input{font-size:16px;width:min(100%,320px);background:#fffdf8;border:1px solid #969e90;padding:12px 14px;border-radius:5px;color:inherit}
+.storyGrid8{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 18px}
+.storyCard{text-decoration:none;display:block}
+.storyCard img{width:100%;aspect-ratio:1.56;object-fit:cover;display:block;background:var(--line)}
+.storyCard:hover h3{text-decoration:underline;text-decoration-color:var(--rust)}
+.storyCard h3{margin-top:6px;letter-spacing:-.026em;line-height:1.1;font-size:clamp(22px,2vw,29px);text-wrap:balance}
+.storyCard small{display:block;color:var(--muted);font-size:11px;margin:4px 0 9px}
+.storyCategory{letter-spacing:.055em}
+.hero.featured{min-height:0;display:grid;grid-template-columns:46% 54%;align-items:center;background:var(--green)}
+.hero.featured::before{display:none}
+.featured .heroContent{width:auto;margin:0;padding:clamp(30px,4vw,72px) 3vw clamp(32px,4vw,72px) max(52px,(100vw - 1210px)/2)}
+.featured h1{font-size:clamp(44px,5.1vw,83px);letter-spacing:-.05em;text-wrap:balance}
+.featured .intro{font-size:1.08rem;margin:16px 0}
+.featured .actions{gap:14px 20px;margin-top:20px}
+.heroImage{position:relative;align-self:stretch;min-height:380px;margin:0}
+.heroImage img{position:absolute;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.heroImage figcaption{position:absolute;bottom:0;right:0;background:#0f211ddd;font-size:12px;padding:6px 12px}
+@media(max-width:960px){
+ .storyGrid8{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .bar{gap:12px} .bar nav{gap:14px}
+ .featured .heroContent{padding:30px 24px}
+}
+@media(max-width:760px){
+ .bar{display:grid;height:auto;grid-template-columns:1fr auto;gap:6px;padding:10px 0}
+ .bar .lang{grid-area:1/2}
+ .bar nav{grid-column:1/-1;width:100%;justify-content:space-between;gap:6px;flex-wrap:wrap}
+ .bar nav a{font-size:.85rem}
+ .hero.featured{display:flex;flex-direction:column}
+ .featured .heroContent{width:100%;padding:22px 5vw 26px}
+ .featured h1{font-size:clamp(37px,7vw,50px)}
+ .featured .intro{font-size:1rem;margin:12px 0}
+ .featured .actions{font-size:.94rem;margin-top:14px}
+ .heroImage{order:-1;min-height:0;height:clamp(172px,54vw,300px)}
+ .heroImage figcaption{font-size:10px;padding:4px 8px}
+ .stories{padding-block:28px}
+ .storyGrid8{gap:24px 12px}
+ .storyCategory{font-size:11px}
+ .storyCard h3{font-size:21px;overflow-wrap:anywhere}
+ .collectionTop input{width:100%}
+}
+@media(max-width:365px){.storyGrid8{grid-template-columns:1fr}}
+.storyTools{display:flex;flex-wrap:wrap;gap:8px;max-width:100%}
+.storyTools select{padding:10px;border:1px solid #969e90;background:#fffdf8;color:var(--green);font:inherit;border-radius:5px}
+.storyTools input{width:240px}
+.stories>a{display:inline-block;margin-top:24px}
+@media(max-width:760px){
+ .featured .actions [data-atlas]{display:none}
+ .storyTools{width:100%}
+ .storyTools input{min-width:130px;flex:1}
+ .storyTools select{max-width:45%;font-size:14px}
+}
+/* Identical framing for the two orthophotos. Centre on the eastern districts. */
+.reader .aerial{aspect-ratio:1.45;position:relative}
+.reader .aerial img{position:absolute;width:230%;max-height:none;left:-109%;top:-105%}

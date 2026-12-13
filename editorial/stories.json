@@ -1,0 +1,610 @@
+[
+  {
+    "id": "zaramaga",
+    "period": "1956–1976",
+    "years": [
+      "1958",
+      "1968"
+    ],
+    "places": [
+      "foto/zaramaga-primera-piedra",
+      "zaramaga",
+      "barrio/Zaramaga"
+    ],
+    "photos": [
+      "zaramaga-primera-piedra"
+    ],
+    "related": "fournier",
+    "name": {
+      "eu": "Zaramaga",
+      "es": "Zaramaga"
+    },
+    "title": {
+      "eu": "Zeren zain dago jende hori guztia zelaian?",
+      "es": "¿Qué espera tanta gente en un descampado?"
+    },
+    "lead": {
+      "eu": "Begiratu aurrean daudenen berokiei eta, gero, oinetakoei. Belarra dute oinpean. Zergatik bildu ziren hemen 1959ko maiatzean? Oraindik eraiki gabe zeuden 138 etxebizitzaren lehen harria jartzeko.",
+      "es": "Fíjate en los abrigos de la primera fila y baja la mirada hasta los zapatos. Hay hierba bajo los pies. En mayo de 1959, el motivo de aquella reunión eran 138 viviendas que aún no se veían."
+    },
+    "heading": {
+      "eu": "Lantegien ondoan bizitzea",
+      "es": "Vivir cerca de las fábricas"
+    },
+    "first": {
+      "eu": "Gasteizko industria hazi ahala, familia gehiagok behar zuten etxea. 1956ko hirigintza-plangintzak Alde Zaharraren iparraldean etxebizitza sozialak egiteko bidea ireki zuen, Gamarrako lantegietatik gertu. Zaramaga zen egitasmo horietako bat.",
+      "es": "El crecimiento industrial de Vitoria atrajo a familias que necesitaban vivienda. El planeamiento de 1956 abrió la vía para construir vivienda social al norte del casco, cerca de las fábricas de Gamarra. Una de esas operaciones fue Zaramaga."
+    },
+    "second": {
+      "eu": "Schommer Kochek ekitaldia jaso zuen. Udalak gaur egungo Zaramaga plazan kokatzen ditu etxe haiek. Auzoa pixkanaka eraiki zuten. Alderatu 1958ko eta 1968ko irudiak eta bilatu etxadi berrien artean geratu ziren hutsuneak.",
+      "es": "Schommer Koch fotografió la ceremonia de la primera piedra. El Ayuntamiento sitúa aquellas casas en la actual plaza de Zaramaga. El barrio se construyó por etapas. Compara 1958 y 1968 y busca los huecos que quedaban entre los bloques nuevos."
+    },
+    "aside": {
+      "eu": "Zergatik ez dugu egun zehatza eman?",
+      "es": "¿Por qué falta el día en el pie de foto?"
+    },
+    "detail": {
+      "eu": "Artxiboko fitxa eta udalaren kontakizuna ez datoz bat egunari buruz. Biak bat datoz hilabetean eta urtean. Mapako puntuak inguru hori adierazten du.",
+      "es": "La ficha del archivo y el relato municipal discrepan en el día. Coinciden en el mes y el año. El punto del mapa señala el entorno de las viviendas."
+    },
+    "sources": [
+      [
+        "Zaramaga · 1956",
+        "https://www.vitoria-gasteiz.org/docs/wb021/contenidosEstaticos/adjuntos/es/39/71/93971.pdf#page=29"
+      ],
+      [
+        "Gasteizko Udala · Zaramaga",
+        "https://blogs.vitoria-gasteiz.org/medios/2025/07/23/una-nueva-iniciativa-publica-activara-el-trabajo-comunitario-para-recuperar-la-memoria-de-zaramaga-plasmar-el-presente-y-disenar-el-futuro/"
+      ],
+      [
+        "Gogora · 1976",
+        "https://www.gogora.euskadi.eus/noticias/-/noticia/2021/victimas-del-3-de-marzo-zaramaga/"
+      ],
+      [
+        "RTVE · 03.03.1976",
+        "https://www.rtve.es/noticias/20260303/masacre-vitoria-3-marzo-1976/16960688.shtml"
+      ]
+    ],
+    "start": 1956,
+    "aliases": [
+      "Gamarra",
+      "vivienda",
+      "etxebizitzak",
+      "138",
+      "1959",
+      "1976",
+      "martxoak 3",
+      "3 de marzo",
+      "memoria obrera",
+      "langileak"
+    ],
+    "memory": {
+      "eu": "1976ko martxoaren 3an, langileak batzarrean zeuden Zaramagako Asisko San Frantzisko elizan. Polizia Armatuak eliza hustu eta tiro egin zuen. Bost langile hil ziren tiroen ondorioz. Auzoaren lan eta gizarte historia ulertzeko ezinbesteko lekua da eliza.",
+      "es": "El 3 de marzo de 1976 se celebraba una asamblea obrera en la iglesia de San Francisco de Asís de Zaramaga. La Policía Armada desalojó la iglesia y abrió fuego. Cinco trabajadores murieron a consecuencia de los disparos. La iglesia es un lugar fundamental de la memoria obrera del barrio."
+    }
+  },
+  {
+    "id": "casino",
+    "period": "1842–1968",
+    "years": [
+      "1958",
+      "1977-78"
+    ],
+    "places": [
+      "foto/casino-artista-1909",
+      "foto/casino-artista-derribo-1968"
+    ],
+    "photos": [
+      "casino-artista-1909",
+      "casino-artista-derribo-1968"
+    ],
+    "related": "abastos",
+    "name": {
+      "eu": "Casino Artista",
+      "es": "Casino Artista"
+    },
+    "title": {
+      "eu": "Eraikina kenduz gero, ezagutuko zenuke izkina hau?",
+      "es": "¿Reconocerías esta esquina sin el edificio?"
+    },
+    "lead": {
+      "eu": "Bilatu bi fatxadek bat egiten duten ertza 1909ko postalean. Orain ireki 1968ko irudia. Argazkilaria lekuz aldatu da, eta eraikina hondakin multzo bat da.",
+      "es": "Busca en la postal de 1909 la arista donde se juntan las fachadas. Abre ahora la foto de 1968. El fotógrafo ha cambiado de sitio y el edificio se ha convertido en escombros."
+    },
+    "heading": {
+      "eu": "Aduanatik elkartera",
+      "es": "De aduana a lugar de encuentro"
+    },
+    "first": {
+      "eu": "Loma Jeneralaren plazaren eta San Antonio kalearen arteko izkinan zegoen Gasteizko azken aduana. 1842an kostaldera eraman zuten. Geroago, Gipuzkoako Kapitaintza Nagusiak erabili zuen eraikina, 1893an Burgosera joan zen arte.",
+      "es": "En la esquina de la plaza del General Loma con San Antonio estuvo la última aduana de Vitoria. En 1842 la trasladaron a la costa. Después, el edificio albergó la Capitanía General de Gipuzkoa hasta su traslado a Burgos en 1893."
+    },
+    "second": {
+      "eu": "XX. mendearen hasieran, Casino Artista Vitoriano aisialdiko elkarteak bertan zuen egoitza. 1967an eraikina hutsik geratu zen. Hurrengo urtean jabeek eraitsi egin zuten, bulegoak eta etxebizitzak egiteko.",
+      "es": "A comienzos del siglo XX ya era la sede de una sociedad recreativa, el Casino Artista Vitoriano. Quedó sin uso en 1967. Al año siguiente los propietarios lo hicieron derribar para construir oficinas y apartamentos."
+    },
+    "aside": {
+      "eu": "Bi argazki, bi begirada",
+      "es": "Dos imágenes, dos puntos de vista"
+    },
+    "detail": {
+      "eu": "Postala eta Schommer Kochen argazkia angelu desberdinetatik egin zituzten. Erabili kaleen arteko angelua erreferentzia gisa. Eraikina desagertu arren, hor jarraitzen du bidegurutzeak.",
+      "es": "La postal y la fotografía de Schommer Koch se tomaron desde ángulos distintos. Usa como referencia el encuentro de las calles. La esquina sobrevive al edificio."
+    },
+    "sources": [
+      [
+        "Photo Araba · 22",
+        "https://www.araba.eus/publicar/photoaraba/photoaraba.pdf#page=22"
+      ],
+      [
+        "Gasteizko Udala · 22",
+        "https://www.vitoria-gasteiz.org/http/wb021/contenidosEstaticos/adjuntos/es/41/28/4128.pdf#page=22"
+      ]
+    ],
+    "start": 1842,
+    "aliases": [
+      "General Loma",
+      "Loma Jenerala",
+      "San Antonio",
+      "aduana",
+      "desaparecidos",
+      "desagertuak",
+      "1909",
+      "1968"
+    ]
+  },
+  {
+    "id": "santa-maria",
+    "period": "1181–1202",
+    "years": [
+      "1932",
+      "2025"
+    ],
+    "places": [
+      "catedral-vieja",
+      "foto/santa-maria"
+    ],
+    "photos": [
+      "santa-maria"
+    ],
+    "related": "arkaia",
+    "name": {
+      "eu": "Santa Maria",
+      "es": "Santa María"
+    },
+    "title": {
+      "eu": "Zergatik konpondu eliza bat, beste bat eraikitzekotan baziren?",
+      "es": "¿Por qué reparar una iglesia si iban a levantar otra?"
+    },
+    "lead": {
+      "eu": "Plazatik begiratuta, Katedral Zaharra betidanik hor egon dela dirudi. Zoruaren azpian, ordea, lehenagoko eliza baten aztarnak eta are zaharragoak diren etxeen arrastoak agertu dira.",
+      "es": "Desde la plaza parece que la Catedral Vieja siempre estuvo ahí. Bajo el suelo aparecieron los restos de otra iglesia y las huellas de viviendas aún más antiguas."
+    },
+    "heading": {
+      "eu": "Suak agerian utzi zuen premia",
+      "es": "La urgencia después del incendio"
+    },
+    "first": {
+      "eu": "1181ean Antso VI.ak forua eman zuenerako, Gasteizko muinoan jendea bizi zen. 1202ko suteak eliza kaltetu zuen. Santa Maria Katedrala Fundazioaren arabera, bi lan abiarazi zituzten orduan, eliza zaharra konpontzea eta handiago bat eraikitzea.",
+      "es": "La colina de Gasteiz ya estaba habitada cuando Sancho VI concedió el fuero en 1181. El incendio de 1202 dañó la iglesia. La Fundación Catedral Santa María explica que se emprendieron dos tareas, reparar el templo existente y levantar otro mayor."
+    },
+    "second": {
+      "eu": "Konponketak eliza berria amaitu aurretik zaharra erabiltzeko aukera ematen zuen. Tenplu berriak hiriaren defentsan ere bazuen zeregina. Begiratu kanpotik burualdeko hormei, muinoaren ertzean.",
+      "es": "La reparación permitía utilizar la iglesia antigua mientras avanzaba una obra mucho más larga. El nuevo templo también formó parte de las defensas de la villa. Mira desde fuera los muros de la cabecera, al borde de la colina."
+    },
+    "aside": {
+      "eu": "Kondaira · Noren oihala da?",
+      "es": "Leyenda · ¿De quién es la tela?"
+    },
+    "detail": {
+      "eu": "Kondairak dio Andre Mariak kasulla brodatu bat oparitu ziola San Ildefontsori. Gasteizko atariko irudi bat azaltzeko erabili izan da kontakizun hori. Beste interpretazio baten arabera, San Martin da, kapa eskuan. Irudiaren nortasuna eztabaidagai da oraindik.",
+      "es": "Cuenta la leyenda que la Virgen regaló una casulla bordada a san Ildefonso. Ese relato se ha usado para interpretar una figura de la portada vitoriana. Otra lectura ve a san Martín con su capa. La identidad de la figura sigue abierta a discusión."
+    },
+    "sources": [
+      [
+        "Santa Maria Katedrala Fundazioa · 1202",
+        "https://www.catedralvitoria.eus/es/actualidad/1229/los-origenes-de-vitoria-gasteiz-a-traves-de-su-cat"
+      ],
+      [
+        "Santa Maria · 70–73",
+        "https://arte.catedralvitoria.eus/documentos/2012_IconografiaTimpanos_CAI_41.pdf#page=72"
+      ]
+    ],
+    "start": 1181,
+    "aliases": [
+      "Catedral Vieja",
+      "Katedral Zaharra",
+      "Alde Zaharra",
+      "Casco Medieval",
+      "iglesia",
+      "eliza",
+      "leyenda",
+      "kondaira",
+      "San Ildefonso",
+      "San Martín",
+      "1181",
+      "1202"
+    ]
+  },
+  {
+    "id": "trenico",
+    "period": "1889–1967",
+    "years": [
+      "1958",
+      "2025"
+    ],
+    "places": [
+      "foto/arana-trenico-barreras-1960",
+      "foto/arana-trenico-calle-1960",
+      "estacion-vasco-navarro-olarizu-d-vi-ar-05"
+    ],
+    "photos": [
+      "arana-trenico-barreras-1960",
+      "arana-trenico-calle-1960"
+    ],
+    "related": "casino",
+    "name": {
+      "eu": "Tren txikia · Arana",
+      "es": "El Trenico · Arana"
+    },
+    "title": {
+      "eu": "Zerk geldiarazten zuen trafikoa Arana kalean?",
+      "es": "¿Qué detenía el tráfico en la calle Arana?"
+    },
+    "lead": {
+      "eu": "Elurretan bi langa altxatuta ageri dira. Bigarren argazkian, autobus bat. Arana eta Herrandarren kaleek bat egiten duten inguruan, errepideak eta trenbideak lur zati bera partekatzen zuten.",
+      "es": "Dos barreras levantadas en la nieve. En la segunda foto, un autobús. Cerca del encuentro actual de Arana y Los Herrán, la carretera y el ferrocarril compartían un mismo trozo de suelo."
+    },
+    "heading": {
+      "eu": "Kale bat, bi ordutegi",
+      "es": "Una calle con dos horarios"
+    },
+    "first": {
+      "eu": "1889an hasi zen Vasco-Navarro trena ibiltzen, Gasteiz eta Leintz Gatzaga lotzen zituen lehen zatian. Urteen poderioz, Bergara eta Lizarra lotu zituen Gasteizen barrena. Aranako pasagunean trenari bidea uzteko jaisten zituzten langak.",
+      "es": "El Vasco-Navarro empezó a circular en 1889 entre Vitoria y Salinas de Léniz. Con los años llegó a unir Bergara y Estella pasando por Vitoria. En el cruce de Arana bajaban las barreras para dejar vía libre al tren."
+    },
+    "second": {
+      "eu": "1967ko abenduaren 31n egin zuen azken bidaia tren txikiak. Gaur egun, garai bateko trenbidearen zati batzuk oinez edo bizikletaz egin daitezke. Hirian, berriz, kaleen artean bilatu behar da haren arrastoa.",
+      "es": "El Trenico hizo su último viaje el 31 de diciembre de 1967. Hoy se pueden recorrer a pie o en bici tramos de la antigua vía. Dentro de la ciudad hay que buscar su rastro entre las calles."
+    },
+    "aside": {
+      "eu": "Gabonzaharreko azken bidaia",
+      "es": "El último viaje fue en Nochevieja"
+    },
+    "detail": {
+      "eu": "Argazkietako elurrak ez gaitu engainatu behar. Artxiboak 1959 eta 1960 artean kokatzen ditu bi irudiak, azken bidaia baino hainbat urte lehenago.",
+      "es": "La nieve puede llevar a engaño. El archivo sitúa ambas fotos entre 1959 y 1960, varios años antes de aquella última Nochevieja."
+    },
+    "sources": [
+      [
+        "Euskadi Turismo · Vasco-Navarro",
+        "https://turismo.euskadi.eus/contenidos/recurso_tecnico/aa30_folletos/es_def/folletos/2018/vasco_navarro_eseu.pdf#page=1"
+      ],
+      [
+        "Gasteizko Udala · 38",
+        "https://www.vitoria-gasteiz.org/http/wb021/contenidosEstaticos/adjuntos/es/40/47/4047.pdf#page=38"
+      ],
+      [
+        "geoEuskadi · Vasco-Navarro",
+        "https://www.geo.euskadi.eus/cartografia/DatosDescarga/Documentacion/Geocuriosidades/Castellano/01-01%20Ferrocarril%20Vasco-Navarro.pdf#page=1"
+      ]
+    ],
+    "start": 1889,
+    "aliases": [
+      "Vasco Navarro",
+      "tren",
+      "ferrocarril",
+      "trenbidea",
+      "Los Herrán",
+      "Herrandarrak",
+      "1967",
+      "1889"
+    ]
+  },
+  {
+    "id": "fournier",
+    "period": "1887–1993",
+    "years": [
+      "1958",
+      "2025"
+    ],
+    "places": [
+      "fabrica-fournier-san-cristobal-1948",
+      "foto/fabrica-fournier-san-cristobal-286785",
+      "fournier-manuel-iradier",
+      "barrio/San Cristóbal"
+    ],
+    "photos": [
+      "fabrica-fournier-san-cristobal-286785"
+    ],
+    "related": "trenico",
+    "name": {
+      "eu": "Fournier · San Kristobal",
+      "es": "Fournier · San Cristóbal"
+    },
+    "title": {
+      "eu": "Non egiten ziren etxeko kartak?",
+      "es": "¿Dónde se hacía la baraja de casa?"
+    },
+    "lead": {
+      "eu": "Bilatu Fournier izena izkina biribilduan. Atzean, teilatuak bata bestearen ondoan. 1948ko aireko argazki horretan, Gasteizko karta sortak egiteko zenbat toki behar zuten ikus daiteke.",
+      "es": "Busca las letras de Fournier en la esquina curva. Detrás se suceden las cubiertas de las naves. La vista aérea de 1948 da una idea del espacio que hacía falta para fabricar las barajas de Vitoria."
+    },
+    "heading": {
+      "eu": "Etxe eta lantegi izatetik etxadi oso bat hartzera",
+      "es": "De una casa con taller a una manzana industrial"
+    },
+    "first": {
+      "eu": "1887an Heraclio Fournierrek etxea eta lantegia jarri zituen Manuel Iradier eta Foru kaleen arteko izkinan. Langile gehienak emakumeak ziren. Ekoizpenak gora egin zuen eta leku gehiago behar zuten. 1948an San Kristobalera eraman zuten lantegia.",
+      "es": "En 1887 Heraclio Fournier instaló vivienda y fábrica en la esquina de Manuel Iradier con Fueros. Las mujeres eran mayoría en la plantilla. Al crecer la producción hizo falta más espacio y en 1948 la fábrica se trasladó a San Cristóbal."
+    },
+    "second": {
+      "eu": "1993an enpresak egoitza hura utzi zuen. Geroago, Joan Bataiatzailea Gamiz kalea ireki zuten etxadiaren barrutik. Gaur kale horretatik pasatzean, garai batean lantegiaren barruan zegoen eremua zeharkatzen dugu.",
+      "es": "En 1993 la empresa dejó esta sede. La urbanización posterior abrió la calle Juan Bautista Gámiz por el interior de la manzana. Al recorrerla hoy cruzamos lo que antes formaba parte del recinto fabril."
+    },
+    "aside": {
+      "eu": "Kartak ikustera ere joaten ziren",
+      "es": "También se iba a ver cartas"
+    },
+    "detail": {
+      "eu": "Felix Alfarok bildutako kartak San Kristobalgo lantegian erakutsi zizkieten lehen aldiz bisitariei. Karta berriak egiten zituzten toki berean, antzinakoak ere ikus zitezkeen.",
+      "es": "La colección de naipes iniciada por Félix Alfaro se abrió al público por primera vez en esta fábrica. En el mismo lugar donde se imprimían cartas nuevas se podían ver las antiguas."
+    },
+    "sources": [
+      [
+        "Gasteizko Udala · Fournier",
+        "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=u_704bb4b8_154e61e7562__7d85"
+      ],
+      [
+        "Gasteizko Udala · 34",
+        "https://www.vitoria-gasteiz.org/http/wb021/contenidosEstaticos/adjuntos/es/29/90/62990.pdf#page=34"
+      ],
+      [
+        "San Kristobal · 1993",
+        "https://www.vitoria-gasteiz.org/wb021/was/we001Action.do?accionWe001=adjunto&idioma=en&nombre=70581.pdf"
+      ]
+    ],
+    "start": 1887,
+    "aliases": [
+      "naipes",
+      "cartas",
+      "kartak",
+      "fábrica",
+      "industria",
+      "lantegia",
+      "Manuel Iradier",
+      "1948",
+      "1993"
+    ]
+  },
+  {
+    "id": "abastos",
+    "period": "1899–1975",
+    "years": [
+      "1958",
+      "2025"
+    ],
+    "places": [
+      "plaza-fueros",
+      "foto/abastos-fachada-1963",
+      "foto/abastos-lateral-1963",
+      "foto/correos-abastos"
+    ],
+    "photos": [
+      "abastos-fachada-1963",
+      "abastos-lateral-1963",
+      "correos-abastos"
+    ],
+    "related": "santa-maria",
+    "name": {
+      "eu": "Foru plaza",
+      "es": "Plaza de los Fueros"
+    },
+    "title": {
+      "eu": "Zer zegoen gaur pilotan jokatzen den lekuan?",
+      "es": "¿Qué había donde hoy se juega a pelota?"
+    },
+    "lead": {
+      "eu": "Goizeko hamaikak ziren, 1899ko abenduaren 31n. Federico Baraibar alkateak azoka berria inauguratu zuen. Saskia betetzera joan nahi zuenak, ordea, urtarrilera arte itxaron behar izan zuen.",
+      "es": "Eran las once de la mañana del 31 de diciembre de 1899. El alcalde Federico Baraibar inauguraba el nuevo mercado. Quien quisiera llenar allí la cesta de la compra tuvo que esperar hasta enero."
+    },
+    "heading": {
+      "eu": "Janari postuek beste plaza bat hartu zuten",
+      "es": "Los puestos de alimentación cambiaron de plaza"
+    },
+    "first": {
+      "eu": "Javier Aguirrek diseinatutako azokan, Independentzia kalearen ondoan, hiriko eguneroko erosketak egiten ziren. Begiratu aurrealdeko leiho arkudunei eta ireki alboko ikuspegia. Hortik hobeto antzematen da eraikinaren luzera.",
+      "es": "El mercado diseñado por Javier Aguirre, junto a la calle Independencia, concentraba la compra diaria de alimentos. Fíjate en las ventanas arqueadas del frente y abre la vista lateral. Desde ahí se aprecia cuánto se prolongaba el edificio."
+    },
+    "second": {
+      "eu": "1975ean Santa Barbara plazan azoka berria ireki zuten. Saltokiak hara eramanda, zaharra eraitsi eta beste erabilera bat eman zioten orubeari. Luis Peña Gancheguik eta Eduardo Chillidak foruen omenezko plaza diseinatu zuten.",
+      "es": "En 1975 abrió el nuevo mercado de la plaza de Santa Bárbara. El traslado de los puestos permitió derribar el antiguo y dar otro uso al solar. Luis Peña Ganchegui y Eduardo Chillida diseñaron la plaza dedicada a los Fueros."
+    },
+    "aside": {
+      "eu": "Postetxetik begira",
+      "es": "La pista está en Correos"
+    },
+    "detail": {
+      "eu": "Hirugarren argazkia Postetxeko eskailera batetik egina dago. Aurrean prentsa kioskoak daude eta, atzean, azoka. Saiatu gaurko plazan begirada bera egiten.",
+      "es": "La tercera fotografía se tomó desde una escalera de Correos. Delante están los quioscos de prensa y al fondo, el mercado. Prueba a reconstruir esa línea de visión en la plaza actual."
+    },
+    "sources": [
+      [
+        "Gasteizko Udala · 42",
+        "https://www.vitoria-gasteiz.org/http/wb021/contenidosEstaticos/adjuntos/es/40/71/4071.pdf#page=42"
+      ],
+      [
+        "Gasteizko Udala · Foru plaza",
+        "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=a810c37_125fceffe0c__7fc7"
+      ]
+    ],
+    "start": 1899,
+    "aliases": [
+      "Mercado de Abastos",
+      "Azoka",
+      "Plaza de Abastos",
+      "Santa Bárbara",
+      "Chillida",
+      "Peña Ganchegui",
+      "1975",
+      "1899"
+    ]
+  },
+  {
+    "id": "salburua",
+    "period": "1857–2015",
+    "years": [
+      "2001",
+      "2025"
+    ],
+    "places": [
+      "salburua",
+      "barrio/Salburua",
+      "centro-civico-salburua-bratislava"
+    ],
+    "photos": [
+      "2001",
+      "2025"
+    ],
+    "related": "zaramaga",
+    "name": {
+      "eu": "Salburua",
+      "es": "Salburua"
+    },
+    "title": {
+      "eu": "Zergatik itzuli zen ura etxeak iritsi aurretik?",
+      "es": "¿Por qué volvió el agua antes de que llegaran las casas?"
+    },
+    "lead": {
+      "eu": "Alderatu 2001eko eta 2025eko aireko irudiak. Gasteiz ekialderantz hazi da. Auzoko etxadiak osatu aurretik, beste aldaketa bat abian zen jada, lur azpiko urari lotua.",
+      "es": "Alterna las vistas aéreas de 2001 y 2025. Vitoria ha crecido hacia el este. Antes de que se dibujaran las manzanas del barrio ya había empezado otra transformación, ligada al agua del subsuelo."
+    },
+    "heading": {
+      "eu": "Ura ateratzeko zangak itxi zituzten",
+      "es": "Por qué se cerraron los desagües"
+    },
+    "first": {
+      "eu": "1857tik aurrera hezeguneak lehortzen hasi ziren, batez ere lurrak lantzeko. Zangek ura kanporatzen zuten. 1994an Gasteizko Udalak alderantzizko bideari ekin zion. Hustubideak itxita, ura berriro pilatu ahal izan zen sakonuneetan.",
+      "es": "A partir de 1857 se drenaron los humedales para ganar, sobre todo, tierras de cultivo. Los canales sacaban el agua. En 1994 el Ayuntamiento emprendió el camino inverso. Al cerrar drenajes, el agua pudo volver a acumularse en las depresiones del terreno."
+    },
+    "second": {
+      "eu": "2003ko hirigintza-plangintzan Salburuko hainbat bizitegi eremu ageri ziren. 2015eko maiatzean gizarte etxea ireki zuten, Bratislava hiribidearen eta Iliada ibilbidearen artean. Atlasak auzoa kokatzen du. Urmaelak ikusteko, begiratu iparralderantz.",
+      "es": "En 2003 el planeamiento ya recogía varios sectores residenciales de Salburua. En mayo de 2015 abrió el centro cívico entre la avenida de Bratislava y el paseo de la Ilíada. El atlas señala el barrio. Para buscar las balsas, mira hacia el norte."
+    },
+    "aside": {
+      "eu": "Hiriaren azpiko ur biltegia",
+      "es": "La reserva bajo la ciudad"
+    },
+    "detail": {
+      "eu": "Gasteizko akuiferoak hezegunea elikatzen du. Aireko argazkietan urmaelak ikus ditzakegu, baina lurpeko ur erreserba hori ez da ageri.",
+      "es": "El acuífero de Vitoria-Gasteiz alimenta el humedal. En las fotos aéreas se distinguen las balsas, pero queda fuera de la vista la reserva subterránea que las sostiene."
+    },
+    "sources": [
+      [
+        "Salburua · 1857–1994",
+        "https://www.vitoria-gasteiz.org/docs/wb021/contenidosEstaticos/adjuntos/es/54/47/85447.pdf#page=26"
+      ],
+      [
+        "Ataria · Salburua",
+        "https://ataria.vitoria-gasteiz.org/portal/es/importancia-ecologica-humedales-salburua"
+      ],
+      [
+        "Gasteizko Udala · 2003",
+        "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=7fe61a6b_1199d92f009__7ff4"
+      ],
+      [
+        "Gasteizko Udala · 2015",
+        "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=u_27e69ded_141587d023d__7fdf"
+      ]
+    ],
+    "start": 1857,
+    "aliases": [
+      "Ataria",
+      "humedal",
+      "hezegunea",
+      "balsas",
+      "urmaelak",
+      "1857",
+      "1994",
+      "2001",
+      "2025"
+    ]
+  },
+  {
+    "id": "arkaia",
+    "period": "I–II · XVI–XVIII",
+    "years": [
+      "1958",
+      "2025"
+    ],
+    "places": [
+      "termas-romanas-arkaia",
+      "iglesia-natividad-arkaia",
+      "foto/arkaia-portada-romanica-1940-60",
+      "foto/arkaia-capitel-romanico-1940-60"
+    ],
+    "photos": [
+      "arkaia-portada-romanica-1940-60",
+      "arkaia-capitel-romanico-1940-60"
+    ],
+    "related": "salburua",
+    "name": {
+      "eu": "Arkaia",
+      "es": "Arkaia"
+    },
+    "title": {
+      "eu": "Zer egiten zuten erromatarrek Arkaian bainuaz gain?",
+      "es": "¿A qué iban los romanos a Arkaia además de bañarse?"
+    },
+    "lead": {
+      "eu": "Irudiko harrizko arkua Erdi Arokoa da. Herrian badago askoz lehenagoko topagune bat ere. Hura ikusteko, elizatik irten eta erromatarren termetara jo behar da.",
+      "es": "El arco de piedra de la foto es medieval. En el pueblo hay otro lugar de encuentro mucho más antiguo. Para verlo hay que dejar la iglesia y acercarse a las termas romanas."
+    },
+    "heading": {
+      "eu": "Gela batetik bestera, tenperatura batetik bestera",
+      "es": "De una sala a otra, de una temperatura a otra"
+    },
+    "first": {
+      "eu": "Araba mendebaldetik ekialdera zeharkatzen zuen galtzadatik gertu, erromatar garaiko herrigune bat zegoen. I. mendearen amaieran termak eraiki zituzten. Bainua hartzeaz gain, jendea elkartu eta solasean aritzeko lekua ziren.",
+      "es": "Cerca de la calzada que atravesaba Álava de oeste a este había un núcleo de población romano. A finales del siglo I se construyeron las termas. Además del baño, ofrecían un espacio para encontrarse y conversar."
+    },
+    "second": {
+      "eu": "Arkaiako gelak bata bestearen segidan zeuden, tenperatura desberdinetako geletatik igaro ahal izateko. Foru Aldundiaren arabera, II. mendearen hasieran utzi zioten bainuak erabiltzeari. 1976an hasi ziren aztarnak induskatzen.",
+      "es": "En Arkaia las salas se disponían en línea para recorrer espacios a distintas temperaturas. La Diputación sitúa el final del uso de los baños a comienzos del siglo II. Las excavaciones comenzaron en 1976."
+    },
+    "aside": {
+      "eu": "Begiratu berriro arkuari",
+      "es": "Vuelve a mirar el arco"
+    },
+    "detail": {
+      "eu": "XVI. mendean eliza handitu zutenean aurreko eliza erromanikoaren zatiak gorde zituzten. XVIII. mendean arkupea eta dorrea aldatu zituzten. Kapitela gertutik ikusita, zizelkatutako harria eta ondorengo horma non elkartzen diren antzeman daiteke.",
+      "es": "Al ampliar la iglesia en el siglo XVI conservaron piezas del templo románico. En el XVIII cambiaron el pórtico y la torre. En el detalle del capitel busca la unión entre la piedra tallada y el muro posterior."
+    },
+    "sources": [
+      [
+        "Arabako Foru Aldundia · Arkaia",
+        "https://web.araba.eus/es/patrimonio-arqueologico/yacimientos/arkaia"
+      ],
+      [
+        "Arkaiako termak · 4–8",
+        "https://investin.araba.eus/documents/1247685/1249094/Arkaiako%2Btermak.pdf/252790d2-f851-d27a-6603-182ef41387b9?t=1580387931657#page=4"
+      ],
+      [
+        "Euskadi · Arkaia",
+        "https://www.euskadi.eus/conjunto-de-arkaia/arkaia-vitoria/web01-a4donjak/es/"
+      ]
+    ],
+    "start": 90,
+    "aliases": [
+      "termas",
+      "termak",
+      "romanos",
+      "erromatarrak",
+      "iglesia",
+      "eliza",
+      "románico",
+      "erromanikoa",
+      "Arcaya"
+    ]
+  }
+]
