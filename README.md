@@ -61,3 +61,39 @@ identificación pendiente. El generador produce dist/memory.js.
 
 Comprobar el flujo en una vista previa con Playwright para Python y Chromium
 mediante `python3 scripts/test_street.py https://URL-DE-VISTA-PREVIA`.
+
+## Archivo bilingüe
+
+La portada enlaza las vistas `#istorioak`, `#argazkiak`, `#egunez`,
+`#gordeak` y `#koadernoak`. Una fotografía se comparte con
+`/?lang=eu#argazkia/virgen-blanca`. La fototeca utiliza los metadatos,
+los intervalos de fecha y los créditos de `dist/city/photos.json`.
+El buscador (Ctrl/Cmd + K) carga los índices de lugares al abrirse.
+Los guardados usan identificadores comunes para ambos idiomas y se
+conservan en localStorage. Si el navegador bloquea ese almacenamiento,
+permanecen en memoria mientras se mantenga la página.
+
+El comparador de `/atlas-02` permite copiar una vista con los dos años,
+la posición del separador, el centro, la orientación, la inclinación y
+el zoom. La opción de mostrar marcas al comparar está en Capas.
+Los grupos numerados representan elementos cercanos a la escala visible.
+Al pulsarlos, se amplía la zona. La localización del dispositivo solo
+se solicita al pulsar «Cerca de mí».
+
+MapLibre GL JS 5.15.0 se sirve desde `dist/vendor` con integridad SHA-384
+y licencia incluida. Las fuentes DM Sans y Newsreader se sirven desde
+`dist/fonts` con sus licencias OFL. Al actualizar MapLibre, sustituir
+JS, CSS y licencia, y actualizar los dos atributos de integridad.
+
+Para las pruebas se necesita un servidor con las rutas limpias de Vercel
+y Playwright para Python con Chromium y WebKit. Se puede indicar la ruta
+al ejecutable de Chromium con CHROMIUM_PATH.
+
+```sh
+python3 scripts/test_archive.py http://localhost:8000 chromium webkit
+python3 scripts/test_street.py http://localhost:8000
+```
+
+La prueba del archivo simula una interrupción de las fuentes externas
+para comprobar que la cartografía local sigue visible. No escribe en el
+catálogo editorial.

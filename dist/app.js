@@ -319,7 +319,20 @@ function withLang(url) {
   const [base, query] = pathPart.split('?');
   const params = new URLSearchParams(query || '');
   params.set('lang', lang);
-  return base + '?' + params.toString() + (hashPart ? '#' + hashPart : '');
+  const current = new URLSearchParams({ lang });
+  if (params.has('foto')) {
+    current.set('place', 'foto/' + params.get('foto'));
+    current.set('layer', 'photos');
+  } else if (params.has('fase')) {
+    current.set('layer', params.get('fase'));
+  } else if (params.has('izq') && params.has('der')) {
+    current.set('left', params.get('izq'));
+    current.set('right', params.get('der'));
+    current.set('compare', '1');
+  } else {
+    return base + '?' + params.toString() + (hashPart ? '#' + hashPart : '');
+  }
+  return 'atlas-02?' + current;
 }
 
 function el(tag, props = {}, children = []) {
@@ -831,7 +844,7 @@ document.querySelectorAll('[data-lang]').forEach(b => {
     lang = b.dataset.lang;
     const url = new URL(location.href);
     url.searchParams.set('lang', lang);
-    history.replaceState(null, '', url);
+    history.replaceState(history.state, '', url);
     try {
       localStorage.setItem('gasteizLang', lang);
       sessionStorage.setItem('gasteizLang', lang);

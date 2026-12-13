@@ -27,7 +27,7 @@ def run(browser, base):
     for width, height, lang in [(390,840,'eu'), (1280,790,'es'), (320,680,'es'), (800,390,'eu')]:
         page.set_viewport_size(dict(width=width, height=height))
         page.goto(f'{base}/atlas-02?compare=1&lang={lang}', wait_until='domcontentloaded')
-        page.wait_for_selector('#explore')
+        page.wait_for_selector('#explore select', state='attached')
         street = page.locator('#street')
         street.click()
         page.keyboard.press('Escape')
