@@ -47,6 +47,10 @@ for line in lines:
                links=list(dict.fromkeys(links)))
     for field in ('title','lead','body','look'):
         row[field]=both(*next(lines).split('|'))
+    if key=='espetxea':
+        row['sections']=[both(*line.split('|')) for line in (ROOT/'editorial/garayo.txt').read_text().splitlines()]
+        row['links'][:0]=['https://app.dipalme.org/pandora/pdf.raw?lang=es&page=1&query=id%3A0000069913&view=prensa#page=1','https://catalogo.sanchoelsabio.eus/Record/39313?print=1']
+        row['links'].extend('https://www.euskalmemoriadigitala.eus/bitstream/10357/48478/1/Autopsia_ciudad.pdf#page='+n for n in ('9','37'))
     groups[-1]['items'].append(row)
 assert len(groups)==len({g['id'] for g in groups})==6 and all(len(g['items'])>=3 for g in groups)
 out = DIST/'kaleak-data.js'
