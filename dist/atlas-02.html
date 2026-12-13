@@ -1,5 +1,5 @@
 <!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><title>Gasteiztoria · Atlas histórico de Vitoria-Gasteiz</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.15.0/dist/maplibre-gl.css" integrity="sha384-mnM9NG1099tBMNxdDQNDKIxYcn/fmqQXFJvbT5l1MsrWvzfxBEffceBsw75/cW2R" crossorigin="anonymous">
+<link rel="stylesheet" href="vendor/maplibre-5.15.0/maplibre-gl.css" integrity="sha384-mnM9NG1099tBMNxdDQNDKIxYcn/fmqQXFJvbT5l1MsrWvzfxBEffceBsw75/cW2R" crossorigin="anonymous">
 <style>#lab #catalogPanel{display:block;position:absolute;z-index:5;right:14px;top:82px;width:min(368px,43vw);max-height:calc(100% - 112px);box-sizing:border-box;overflow:auto;overscroll-behavior:contain;padding:0 16px 16px;font:15px/1.45 system-ui;overflow-wrap:anywhere}
 #lab #catalogPanel[hidden],#lab.quiet #catalogPanel,#lab.quiet #catalogAim,#lab #catalogPanel [hidden]{display:none!important}
 #catalogPanel .cHead{position:sticky;top:0;background:var(--paper);display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid #d5dad3;font:bold 22px Georgia}
@@ -97,28 +97,33 @@ button:hover,select:hover,.glass>a:hover{background:#e5eee9}button[aria-pressed=
 #lab.picking #streetHelp{bottom:38px}
 @media(max-width:480px){#lab #options{max-width:calc(100% - 16px)}#options button,#options a{padding:5px}}
 </style><link rel="stylesheet" href="discover.css">
+<link rel="icon" href="favicon.svg"><link rel="stylesheet" href="type.css"><link rel="stylesheet" href="atlas-ui.css">
 <body><main id="lab">
 <div id="frame"><div class="map" id="now"></div><div class="map" id="before" hidden></div>
-<div id="photoCards"></div><div id="separate" hidden><button id="grip" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">‹ ›</button></div></div>
-<dialog id="viewer"></dialog><nav class="glass ui" id="discover"></nav><nav id="explore" class="glass ui" hidden></nav><form id="find" class="glass ui"><a href="./">Gasteiztoria</a><input type="search" id="placeQuery" autocomplete="off"><button id="go">Buscar</button><div id="placeResults" hidden></div></form>
+<div id="photoCards"></div>
+<div id="yearLabels" hidden><span></span><span></span></div><div id="separate" hidden><button id="grip" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">‹ ›</button></div></div>
+<dialog id="viewer"></dialog><nav class="glass ui" id="discover"></nav><nav id="explore" class="glass ui" hidden></nav><form id="find" class="glass ui"><a href="./" aria-label="Gasteiztoria"><img src="favicon.svg" width="32" height="30" alt=""><span>Gasteiztoria</span></a><input type="search" id="placeQuery" autocomplete="off"><button id="go">Buscar</button><div id="placeResults" hidden></div></form>
 <nav class="glass ui" id="options"><button id="street" aria-pressed="false" aria-describedby="streetTip">
 <svg width="26" height="28" viewBox="0 0 28 30" aria-hidden="true" fill="currentColor">
 <circle cx="14" cy="4" r="3.5"/><path d="M7 12q0-3.5 4-3.5h6q4 0 4 3.5v5h-3v-5h-1v13h-2.5v-7h-1v7H11V12h-1v5H7Z"/>
-<path d="M8 22Q2 23 2 25c0 5 24 5 24 0q0-2-6-3" stroke="currentColor" stroke-width="1.8" fill="none"/></svg></button><button id="layers">Capas</button><button id="hide">Ocultar</button><button id="full">⛶</button><a id="language">EU</a></nav>
+<path d="M8 22Q2 23 2 25c0 5 24 5 24 0q0-2-6-3" stroke="currentColor" stroke-width="1.8" fill="none"/></svg></button><button id="layers">Capas</button><button id="copyMap"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V2m-5 5 5-5 5 5M7 10H4v11h16V10h-3"/></svg></button><button id="hide">Ocultar</button><button id="full">⛶</button><a id="language">EU</a></nav>
 <div id="streetHelp" hidden><span id="streetTip" role="status"></span> <button id="streetCenter"></button><button id="streetCancel"></button></div>
 <button id="restore" hidden>Mostrar menús</button>
 <aside id="drawer" class="glass ui" hidden><button id="shut" style="float:right">×</button><h2 id="layerTitle"></h2>
+<div id="mobileLayers"></div>
+<label id="marksLabel" hidden><input type="checkbox" id="marks"> <span></span></label>
 <label><input type="checkbox" id="volume"> <span id="volLabel"></span></label>
 <label><input type="checkbox" id="hd" checked> <span id="hdLabel"></span></label>
 <p id="sourceNote"></p><a id="classic" href="atlas-lab?lang=es">Atlas anterior</a></aside>
 <aside id="info" class="glass ui" hidden></aside>
 <div id="tools" class="glass ui"><button id="plus">+</button><button id="minus">−</button><button id="home">⌂</button><button id="north">↑</button><button id="pitch">3D</button></div>
 <div id="bar" class="glass ui"><div id="timeline"><span>1848</span><input id="timeRange" type="range" min="0" step="1"><span>2025</span><output id="timeValue"></output></div><small id="partial" hidden></small><button id="single">Explorar</button><button id="dual">Comparar</button><select id="left" hidden></select><button id="prev">‹</button><select id="right"></select><button id="next">›</button></div>
+<div id="copyStatus" role="status" hidden></div>
 <div id="credit">Eusko Jaurlaritza / Gobierno Vasco · GeoAraba · IGN · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a> · MapLibre</div>
 <div id="issue" role="status">Cargando · Kargatzen… <a href="atlas-lab">Atlas</a></div>
 </main>
-<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.15.0/dist/maplibre-gl.js" integrity="sha384-YhF9vhIfvucb/wOyTQ2aaSCaHO3Tzp/lb74ZMq7t2VBHZfrW3+FojKSxIEVynxN8" crossorigin="anonymous"></script>
-<script src="egunez-data.js"></script><script src="ehun-data.js"></script><script src="kaleak-data.js"></script><script src="walks.js"></script><script src="discover.js"></script><script src="story-index.js"></script><script src="atlas-search.js"></script><script src="atlas-catalog.js?v=02b"></script><script>
+<script src="vendor/maplibre-5.15.0/maplibre-gl.js" integrity="sha384-YhF9vhIfvucb/wOyTQ2aaSCaHO3Tzp/lb74ZMq7t2VBHZfrW3+FojKSxIEVynxN8" crossorigin="anonymous"></script>
+<script src="atlas-ui.js"></script><script src="egunez-data.js"></script><script src="ehun-data.js"></script><script src="kaleak-data.js"></script><script src="walks.js"></script><script src="discover.js"></script><script src="story-index.js"></script><script src="atlas-search.js"></script><script src="atlas-catalog.js?v=02b"></script><script>
 const dates=["1848","1886","1888","1918","1928","1929-36","1932","1945-46","1956-57","1958","1968","1970","1972","1977-78","1984-85","1989","1991","1995","1997-98","1998","2001","2002","2003","2004","2005","2006","2007","2008","2008-09","2009","2010","2011","2012","2013","2014","2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"];
 const liveLayers={"1932":174,"1945-46":0,"1956-57":1,"1958":181,"1968":104,"1977-78":3,"1984-85":5,"1989":182,"1991":8,"1995":184,"1998":10,"2001":11,"2002":12,"2004":13,"2005":14,"2006":16,"2007":17,"2008":18,"2009":50,"2010":52,"2011":54,"2012":56,"2013":58,"2014":60,"2015":62,"2016":64,"2017":79,"2018":82,"2019":110,"2020":118,"2021":121,"2022":135,"2023":178,"2024":186,"2025":189,"2008-09":90};
 const b3857=[-303568.25139325694,5283233.975546054,-290877.8294428238,5295561.814012188];
@@ -186,8 +191,12 @@ const ensureHistory=()=>historyReady;
 const placeReady=read('places').then(rows=>allPlaces=rows||[]);
 const osmReady=read('osm-centro').then(d=>osmData=d);
 const initial={center:[-2.672,42.847],zoom:14.3,pitch:0,bearing:0};
+const sharedCamera=AtlasUI.parseCamera(params.get('v'));
+const dividerPosition=Number(params.get('split')||50);
+$('marks').checked=params.get('marks')==='1';
+$('marksLabel').querySelector('span').textContent=t('Mostrar lugares al comparar','Erakutsi lekuak alderatzean');
 function create(container){
- return new maplibregl.Map({container,...initial,interactive:container==='now',maxBounds:[ll([0,1]),ll([1,0])],minZoom:12,maxZoom:19,maxPitch:55,renderWorldCopies:false,attributionControl:false,
+ return new maplibregl.Map({container,...(sharedCamera||initial),interactive:container==='now',maxBounds:[ll([0,1]),ll([1,0])],minZoom:12,maxZoom:19,maxPitch:55,renderWorldCopies:false,attributionControl:false,
  style:{version:8,sources:{},layers:[{id:'paper',type:'background',paint:{'background-color':'#e6e2d7'}}]}});
 }
 function fatal(){
@@ -245,6 +254,7 @@ function render(m,year){
  if(m===map)volume();drawStories(m);
 }
 function prepare(m,select){
+ m.on('styleimagemissing',e=>AtlasUI.clusterBadge(m,e.id));
  m.on('error',e=>{
   if(e.sourceId==='live'){
    remove(m,'live');$('sourceNote').textContent=t('geoEuskadi no responde. Se mantiene la copia local. ','geoEuskadik ez du erantzun. Tokiko kopia erabiliko da. ')+t(...labels.sourceNote);
@@ -262,23 +272,34 @@ let theme='heritage',selected=null,entries=[],districts=[],pictures=[],photoLink
 function address(){
  const q=new URLSearchParams({lang,right:right.value,left:left.value});
  if(ready){q.set('layer',theme);if(selected){q.set('place',selected.id);if(info.classList.contains('modelOpen')&&roofs[selected.id]?.[2]===Number(right.value))q.set('view','3d')}}
- if(compare)q.set('compare','1');
+ if(compare){
+  q.set('compare','1');
+  if($('marks').checked)q.set('marks','1');
+  const split=$('grip').getAttribute('aria-valuenow');
+  if(split!=='50')q.set('split',split);
+ }
+ $('yearLabels').firstElementChild.textContent=left.value;
+ $('yearLabels').lastElementChild.textContent=right.value;
  if(activeWalk)q.set('walk',activeWalk.id);
  q.set('pins',showPhotos?'1':'0');
  if(slider)syncTime();
  $('partial').hidden=!partial.has(right.value)&&!(compare&&partial.has(left.value));
  $('partial').textContent=t('* Cobertura parcial. Si no ves tu calle, prueba 1932.','* Eremu mugatua. Zure kalea ikusten ez baduzu, probatu 1932.');
+ if(sharedCamera)q.set('v',params.get('v'));
  if(params.has('revision'))q.set('revision','1');
  history.replaceState(null,'','?'+q);q.set('lang',t('eu','es'));$('language').href='?'+q;
  $('prev').disabled=!right.selectedIndex;$('next').disabled=right.selectedIndex===dates.length-1;
 }
 function mode(on){
- compare=on;if(pins)refreshPhotos();left.hidden=$('before').hidden=$('separate').hidden=!on;
+ compare=on;stage.classList.toggle('comparing',on);
+ $('yearLabels').hidden=$('marksLabel').hidden=!on;
+ if(pins)refreshPhotos();left.hidden=$('before').hidden=$('separate').hidden=!on;
  $('dual').setAttribute('aria-pressed',on);$('single').setAttribute('aria-pressed',!on);
  if(on){
   if(!other){other=create('before');prepare(other,left)}
   other.resize();sync();detail(other);
  }else if(other){other.remove();other=null}
+ if(ready)paintAll();
  address();
 }
 prepare(map,right);
@@ -302,10 +323,16 @@ function split(n){
  n=Math.min(100,Math.max(0,Math.round(n)));grip.setAttribute('aria-valuenow',n);
  $('separate').style.left=n+'%';$('before').style.clipPath='inset(0 '+(100-n)+'% 0 0)';
 }
+split(Number.isFinite(dividerPosition)?dividerPosition:50);
 grip.onpointerdown=e=>grip.setPointerCapture(e.pointerId);
+grip.onlostpointercapture=address;
 grip.onpointermove=e=>{if(grip.hasPointerCapture(e.pointerId))split(e.clientX/frame.clientWidth*100)};
-grip.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key))split(+grip.getAttribute('aria-valuenow')+(e.key==='ArrowRight'?5:-5))};
-function panel(open){activeWalk=null;hideStory();if(pins)refreshPhotos();$('drawer').hidden=!open;$('info').hidden=true;marker?.remove();placeResults.hidden=true}
+grip.onkeydown=e=>{
+ const value=Number(grip.getAttribute('aria-valuenow'));
+ const positions={ArrowLeft:value-5,ArrowRight:value+5,Home:0,End:100};
+ if(Object.hasOwn(positions,e.key)){e.preventDefault();split(positions[e.key]);address()}
+};
+function panel(open){$('layers').setAttribute('aria-expanded',String(open));activeWalk=null;hideStory();if(pins)refreshPhotos();$('drawer').hidden=!open;$('info').hidden=true;marker?.remove();placeResults.hidden=true}
 $('layers').onclick=()=>panel($('drawer').hidden);$('shut').onclick=()=>panel(false);
 function quiet(on){stage.classList.toggle('quiet',on);$('restore').hidden=!on}
 $('hide').onclick=()=>quiet(true);$('restore').onclick=()=>quiet(false);
@@ -432,11 +459,12 @@ function area(e,ring){
  const coords=ring.map(ll);coords.push(coords[0]);
  return {type:'Feature',properties:{key:e.id},geometry:{type:'Polygon',coordinates:[coords]}};
 }
-const overlayIds=['zones','edges','roofs','trace','dots','focus'];
+const overlayIds=['zones','edges','roofs','trace','dots','counts','focus'];
 function drawStories(m){
  if(!ready||!m?.readyForAtlas)return;
- const list=group(),active=selected?[selected]:[],year=parseInt(m.year);
- const zones=(theme==='district'?districts:active.filter(e=>e.ring)).map(e=>area(e,e.ring));
+ const uncluttered=compare&&!$('marks').checked;
+ const list=uncluttered?[]:group(),active=selected?[selected]:[],year=parseInt(m.year);
+ const zones=(theme==='district'&&!uncluttered?districts:active.filter(e=>e.ring)).map(e=>area(e,e.ring));
  const footprints=[],traces=[];
  for(const item of entries.filter(e=>roofs[e.id]&&(theme==='lost'||selected===e||theme===e.phase))){
   const [from,to,ref,vertices]=roofs[item.id];
@@ -447,7 +475,11 @@ function drawStories(m){
  function layer(id,type,features,paint){
   const data={type:'FeatureCollection',features};
   if(m.getSource(id)){m.getSource(id).setData(data);if(id==="dots")m.setPaintProperty(id,"circle-color",paint["circle-color"]);m.moveLayer(id)}
-  else{m.addSource(id,{type:'geojson',data});m.addLayer({id,type,source:id,paint})}
+  else{
+   const cluster=id==='dots';
+   m.addSource(id,{type:'geojson',data,...(cluster?{cluster:true,clusterMaxZoom:16,clusterRadius:56}:{})});
+   m.addLayer({id,type,source:id,paint,...(cluster?{filter:['!', ['has','point_count']]}:{})});
+  }
  }
  const activeColor=['==',['get','key'],selected?.id||''];
  layer('zones','fill',zones,{'fill-color':['case',activeColor,'#ffb13e','#0f6c60'],'fill-opacity':['case',activeColor,.38,.15]});
@@ -455,6 +487,9 @@ function drawStories(m){
  layer('roofs','fill-extrusion',footprints,{'fill-extrusion-height':10,'fill-extrusion-color':'#ec843c','fill-extrusion-opacity':.83});
  layer('trace','line',traces,{'line-width':4,'line-color':'#ffc449','line-dasharray':[2,1]});
  layer('dots','circle',list.map(point),{'circle-radius':['interpolate',['linear'],['zoom'],12,4,16,7],'circle-color':theme==='murals'?'#b32565':theme==='photos'?'#573987':theme==='lost'?'#a14310':'#08584d','circle-stroke-width':1.7,'circle-stroke-color':'#fff9e9'});
+ if(!m.getLayer('counts'))m.addLayer({id:'counts',type:'symbol',source:'dots',filter:['has','point_count'],
+  layout:{'icon-image':['concat','count-', ['to-string',['get','point_count']]],'icon-allow-overlap':true,'icon-ignore-placement':true}});
+ else m.moveLayer('counts');
  layer('focus','circle',active.map(point),{'circle-radius':9,'circle-color':'#dc5c22','circle-stroke-width':3,'circle-stroke-color':'white'});
 }
 function paintAll(){drawStories(map);drawStories(other)}
@@ -607,8 +642,10 @@ function hitAt(ev){
  const m=compare&&ev.point.x<frame.clientWidth*Number(grip.getAttribute('aria-valuenow'))/100?other:map;
  if(!m?.getLayer('focus'))return;
  const {x,y}=ev.point;
- const hits=m.queryRenderedFeatures([[x-6,y-6],[x+6,y+6]],{layers:['dots','roofs','zones','focus']});
- const h=hits.find(a=>a.layer.id==='dots')||hits[0];return h&&findEntry(h.properties.key);
+ const hits=m.queryRenderedFeatures([[x-6,y-6],[x+6,y+6]],{layers:['dots','counts','roofs','zones','focus']});
+ const h=hits.find(a=>a.layer.id==='focus')||hits[0];
+ if(h?.layer.id==='counts')return {cluster:h.geometry.coordinates};
+ return h&&findEntry(h.properties.key);
 }
 // A single click uses the displayed map's geographic position, even on the comparison side.
 const street=$('street');
@@ -642,11 +679,14 @@ street.onclick=()=>streetMode(!picking);
 $('streetCancel').onclick=()=>streetMode(false);
 $('streetCenter').onclick=()=>openStreet(map.getCenter());
 startDiscovery();
+AtlasUI.mount();
+$('marks').onchange=()=>{paintAll();address()};
 if(params.get('street')==='1')streetMode(true);
 map.on('click',ev=>{
  if(picking){openStreet(ev.lngLat);return}
  const e=hitAt(ev);
- if(e)openStory(e);
+ if(e?.cluster)map.easeTo({center:e.cluster,zoom:Math.min(map.getZoom()+1.6,18),duration:380});
+ else if(e)openStory(e);
  else if(!info.hidden)panel(false);
  else if(ready&&!stage.classList.contains('quiet')&&!stage.classList.contains('reviewOpen'))locate(photoXY(ev.lngLat.lng,ev.lngLat.lat),t('Por aquí','Inguru honetan'),t('Descubre qué había cerca','Ezagutu inguruan zer zegoen'));
 });
@@ -668,7 +708,7 @@ Promise.all([historyReady,placeReady,read('barrios'),read('photos'),districtRead
  if(!entry&&['district','murals','shops'].includes(theme)&&!params.has('walk'))index();
  if(params.has('q')){placeQuery.value=params.get('q');search();osmReady.then(()=>{if(!placeResults.hidden)search()})}
  if(entry&&!params.has('revision')){
-  openStory(entry,true,walks.find(w=>w.id===params.get('walk')&&w.stops.some(s=>s[0]===entry.id))||null);
+  openStory(entry,!sharedCamera,walks.find(w=>w.id===params.get('walk')&&w.stops.some(s=>s[0]===entry.id))||null);
   if(params.get('view')==='3d'&&roofs[entry.id]){
    modelView(entry);
   }

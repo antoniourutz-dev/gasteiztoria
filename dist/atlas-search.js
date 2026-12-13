@@ -64,6 +64,7 @@ function atlasIndex(entries,lang){
   'catedral-vieja':['catedral vieja','katedral zaharra','Catedral Vieja Santa María','Santa Maria katedral zaharra'],
   'catedral-nueva':['Catedral Nueva María Inmaculada','Katedral berria'],
   'virgen-blanca':['virgen blanca','andre maria zuria','Monumento a la Batalla de Vitoria 1813','Gasteizko guduaren monumentua','Plaza Vieja'],
+  'plaza-fueros':['antiguo mercado de abastos','plaza de abastos','hornidura merkatu zaharra','foru plaza'],
   'dato':['dato','eduardo dato','calle eduardo dato','Calle de la Estación','Geltoki kalea'],
   'imvg-no-hay-presente-ni-futuro-sin-memoria':['3 de marzo 1976','martxoaren 3a'],
   'machete':['Plaza del Machete','Matxete plaza']

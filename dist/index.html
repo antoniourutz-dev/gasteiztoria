@@ -7,10 +7,12 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Gasteiztoria · Gasteiz denboran">
   <meta property="og:description" content="Gasteizko atlas historiko elebiduna eta koadernoak: 1848tik 2025era bitarteko planoak, aireko argazkiak, mugarriak eta garaiko argazkiak.">
-  <meta property="og:image" content="city/photos/zaramaga-primera-piedra.webp">
+  <meta property="og:image" content="https://gasteiztoria.vercel.app/city/photos/virgen-blanca.webp">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <title>Gasteiztoria · Gasteiz denboran</title>
+  <meta name="theme-color" content="#faf8f2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/newsreader-latin-standard-normal.woff2">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="stories.css">
   <link rel="stylesheet" href="kaleak.css">
@@ -24,33 +26,118 @@
   <script defer src="story-index.js"></script>
   <script defer src="memory.js"></script>
   <script defer src="ehun.js"></script>
+  <link rel="stylesheet" href="type.css">
+  <link rel="stylesheet" href="archive.css">
+  <script defer src="atlas-search.js"></script>
+  <script defer src="bookmarks.js"></script>
   <script defer src="app.js"></script>
+  <script defer src="archive.js"></script>
 </head>
 <body>
-<header>
+<a href="#main" class="skip" data-es="Saltar al contenido">Edukira joan</a>
+<header class="mast">
   <div class="wrap bar">
-    <a class="brand" href="#hasiera" aria-label="Gasteiztoria">
-      <svg width="35" height="35" viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="4" fill="currentColor"/><path d="M7 31h28M11 28v-9h7v9m0 0V11h6v17m0 0v-9h7v9M7 25h28" fill="none" stroke="#122722" stroke-width="1.7"/></svg>
-      <span>Gasteiz<i>toria</i></span>
-    </a>
-    <nav aria-label="Nabigazioa" data-label="menu">
+    <a class="brand" href="#hasiera" aria-label="Gasteiztoria"><img src="favicon.svg" width="48" height="44" alt=""><span>Gasteiztoria</span></a>
+    <nav id="navigation" aria-label="Nabigazioa" data-label="menu">
+      <a href="#hasiera" data-es="Inicio">Hasiera</a>
       <a href="atlas-02" data-atlas data-t="navAtlas">Atlasa</a>
-      <a href="#istorioak" data-t="navStories">Istorioak</a>
-      <a href="#egunez" id="pressJump">Prentsa</a>
-      <a href="#ba-al" id="factJump">Bitxikeriak</a>
+      <a href="#istorioak" data-es="Historias">Istorioak</a>
+      <a href="#argazkiak" data-es="Fototeca">Argazkitegia</a>
+      <a href="#egunez" data-es="Hemeroteca">Hemeroteka</a>
     </nav>
-    <div class="lang" aria-label="Hizkuntza" data-label="langSwitch">
-      <button type="button" aria-pressed="true" data-lang="eu">EU</button>
-      <button type="button" aria-pressed="false" data-lang="es">ES</button>
+    <div class="utilities">
+      <button class="iconBtn" id="openSearch" data-icon="search" data-label-es="Buscar en el archivo" aria-label="Artxiboan bilatu" aria-haspopup="dialog"></button>
+      <a class="iconBtn" href="#gordeak" id="shelf" data-icon="bookmark" data-label-es="Guardados" aria-label="Gordetakoak"></a>
+      <div class="lang" aria-label="Hizkuntza" data-label="langSwitch">
+        <button type="button" aria-pressed="true" data-lang="eu" lang="eu">EU</button>
+        <button type="button" aria-pressed="false" data-lang="es" lang="es">ES</button>
+      </div>
+      <button id="menuToggle" class="iconBtn" aria-controls="navigation" aria-expanded="false" data-icon="menu" aria-label="Menua" data-label-es="Menú"></button>
     </div>
   </div>
 </header>
-
-<main id="hasiera">
-  <section class="hero featured">
+<main id="main" tabindex="-1">
+  <noscript><p class="wrap">Aktibatu JavaScript artxiboa arakatzeko. Activa JavaScript para explorar el archivo.</p>
+    <p class="wrap"><a href="istorioak/dato-eu.html">Dato kalea</a> · <a href="istorioak/dato-es.html">Calle Dato</a></p>
+  </noscript>
+  <div data-page="home">
+    <section class="cover" id="hasiera" aria-labelledby="coverTitle">
+      <img class="panorama" alt="" src="city/photos/virgen-blanca.webp" fetchpriority="high">
+      <div class="wrap coverBody">
+        <div class="coverCopy">
+          <p class="eyebrow" data-es="Archivo histórico digital">Artxibo historiko digitala</p>
+          <h1 id="coverTitle"><span data-es="Vitoria-Gasteiz">Gasteiz</span> <em data-es="en el tiempo">denboran</em></h1>
+          <p class="subtitle" data-es="Descubre cómo ha cambiado la ciudad a través de mapas, fotografías y relatos de sus calles.">Ezagutu nola aldatu den hiria mapen, argazkien eta kaleetako istorioen bidez.</p>
+          <div class="coverLinks">
+            <a data-view="compare=1&amp;left=1932&amp;right=2025" href="atlas-02?compare=1"><i data-icon="map"></i><span data-es="Explorar el atlas">Arakatu atlasa</span></a>
+            <a href="#istorioak"><i data-icon="book"></i><span data-es="Leer historias">Irakurri istorioak</span></a>
+          </div>
+        </div>
+        <div class="folio">
+          <div class="carousel">
+            <button type="button" id="backSlide" data-icon="back" class="iconBtn" data-label-es="Foto anterior" aria-label="Aurreko argazkia"></button>
+            <button type="button" id="nextSlide" data-icon="arrow" class="iconBtn" data-label-es="Foto siguiente" aria-label="Hurrengo argazkia"></button>
+            <span id="position">01</span><span class="meter"></span><span id="totalSlides">05</span>
+          </div>
+          <a id="coverInfo" href="#argazkia/virgen-blanca"><i data-icon="pin"></i><span aria-live="polite">Andre Maria Zuriaren plaza · 1920</span><i data-icon="info"></i></a>
+        </div>
+      </div>
+    </section>
+    <section class="wrap gateway">
+      <div class="sectionLine">
+        <h2 data-es="Explora el archivo">Arakatu artxiboa</h2>
+        <button id="findAll" aria-haspopup="dialog"><i data-icon="search"></i><span data-es="Buscar en el archivo">Artxiboan bilatu</span></button>
+      </div>
+      <div class="portals">
+        <a data-atlas href="atlas-02"><img src="1888.webp" alt=""><i data-icon="map"></i><strong data-es="Atlas histórico">Atlas historikoa</strong><i data-icon="diagonal"></i></a>
+        <a href="#argazkiak"><img src="city/photos/florida-dato.webp" alt=""><i data-icon="camera"></i><strong data-es="Fototeca">Argazkitegia</strong><i data-icon="diagonal"></i></a>
+        <a href="#istorioak"><img src="city/photos/provincia-1925.webp" alt=""><i data-icon="book"></i><strong data-es="Historias">Istorioak</strong><i data-icon="diagonal"></i></a>
+        <a href="#egunez"><img src="cronica-1880.jpg" alt=""><i data-icon="press"></i><strong data-es="Hemeroteca">Hemeroteka</strong><i data-icon="diagonal"></i></a>
+      </div>
+    </section>
+  </div>
+  <section class="wrap library" data-page="photos" id="argazkiak" hidden>
+    <div class="sectionLine"><h2 data-es="Fototeca">Argazkitegia</h2><a data-view="layer=photos" href="atlas-02?layer=photos"><i data-icon="map"></i><span data-es="Ver en el mapa">Ikusi mapan</span></a></div>
+    <div class="filters">
+      <input id="photoTerm" type="search" placeholder="Lekua, egilea edo urtea" aria-label="Lekua, egilea edo urtea" data-label-es="Lugar, autor o año">
+      <select id="photoZone" aria-label="Eremua" data-label-es="Zona"></select>
+      <select id="photoSort" aria-label="Hurrenkera" data-label-es="Orden">
+        <option value="curated" data-es="Destacadas">Nabarmenduak</option>
+        <option value="old" data-es="Más antiguas primero">Zaharrenak lehenik</option>
+        <option value="new" data-es="Más recientes primero">Berrienak lehenik</option>
+      </select>
+      <button id="clearPhotos" data-es="Limpiar filtros">Garbitu iragazkiak</button>
+    </div>
+    <p id="photoCount" role="status"></p><div id="photoGrid" class="tiles"></div>
+    <button id="morePhotos" class="outline" hidden data-es="Ver más fotos">Ikusi argazki gehiago</button>
+  </section>
+  <section class="wrap library" data-page="saved" id="gordeak" hidden>
+    <h2 data-es="Guardados">Gordetakoak</h2>
+    <p id="deviceNote" data-es="Tus historias y fotografías se guardan en este navegador.">Istorioak eta argazkiak nabigatzaile honetan gordetzen dira.</p>
+    <div id="savedGrid" class="tiles"></div>
+  </section>
+  <dialog id="finder" aria-labelledby="findTitle">
+    <div class="dialogHead"><h2 id="findTitle" data-es="Buscar en el archivo">Artxiboan bilatu</h2><button class="iconBtn" data-dismiss data-label-es="Cerrar" aria-label="Itxi" data-icon="close"></button></div>
+    <form class="globalSearch" role="search" action="atlas-02">
+      <input type="hidden" name="lang" value="eu">
+      <input type="search" id="query" name="q" minlength="2" required autofocus autocomplete="off" placeholder="Kalea, argazkia, istorioa…" aria-label="Kalea, argazkia, istorioa…" data-label-es="Calle, foto, historia…">
+      <button id="goQuery" data-icon="search" aria-label="Bilatu" data-label-es="Buscar"></button>
+    </form>
+    <p id="matches" role="status"></p><div id="results"></div>
+  </dialog>
+  <dialog id="lightbox" aria-labelledby="shotTitle">
+    <div class="dialogHead"><span id="frameCount"></span>
+      <button class="iconBtn" id="previousPhoto" data-icon="back" aria-label="Aurrekoa" data-label-es="Anterior"></button>
+      <button class="iconBtn" id="nextPhoto" data-icon="arrow" aria-label="Hurrengoa" data-label-es="Siguiente"></button>
+      <button class="iconBtn" data-dismiss data-icon="close" aria-label="Itxi" data-label-es="Cerrar"></button>
+    </div>
+    <div class="shotBody"><button id="shotImage" aria-expanded="false" aria-label="Handitu edo txikitu" data-label-es="Ampliar o reducir"><img alt=""></button><article id="shotDetail"></article></div>
+  </dialog>
+  <div data-page="home">
+  <section class="hero featured wrap" id="egunekoa">
     <div class="wrap heroContent">
       <p class="kicker" id="dailyDate"></p>
-      <h1 id="dailyTitle"></h1>
+      <h2 id="dailyTitle"></h2>
       <p class="intro" id="dailyLead"></p>
       <div class="actions">
         <a class="primary" id="featuredStory" href="#istorioak" data-t="readStory">Irakurri istorioa →</a>
@@ -59,29 +146,33 @@
       </div>
     </div>
     <figure class="heroImage">
-      <img alt="" fetchpriority="high">
+      <img alt="" loading="lazy">
       <figcaption></figcaption>
     </figure>
   </section>
-  <form class="wrap findStreet" action="atlas-02" role="search">
-    <input type="hidden" name="lang" value="eu">
-    <input type="search" name="q" minlength="2" required placeholder="Kalea, monumentua edo horma irudia" aria-label="Bilatu mapan">
-    <button>Bilatu</button>
-  </form>
-  <nav class="wrap atlasShortcuts">
-    <a data-view="layer=murals" href="atlas-02?layer=murals">19 horma irudi</a>
-    <a data-view="layer=photos" href="atlas-02?layer=photos">84 argazki</a>
-    <a data-view="layer=district" href="atlas-02?layer=district">28 auzo</a>
-    <a data-view="layer=shops" href="atlas-02?layer=shops">Dendak</a>
-    <a data-view="walk=all" href="atlas-02?walk=all">4 ibilaldi</a>
-  </nav>
+    <section class="wrap localLinks">
+      <h2 data-es="Recorre la ciudad">Ezagutu hiria</h2>
+      <div class="cityLinks">
+        <a data-view="walk=all" href="atlas-02?walk=all" data-es="Paseos históricos">Ibilaldi historikoak</a>
+        <a data-view="layer=district" href="atlas-02?layer=district" data-es="Barrios">Auzoak</a>
+        <a data-view="layer=murals" href="atlas-02?layer=murals" data-es="Murales">Horma irudiak</a>
+        <a data-view="layer=shops" href="atlas-02?layer=shops" data-es="Comercios">Dendak</a>
+        <a data-view="street=1" id="openStreet" href="atlas-02?street=1" data-t="streetEntry">Street View · Hautatu puntua</a>
+        <a href="#atlasa" data-es="De La Florida a la estación">Floridatik geltokira</a>
+        <a href="#memory" data-t="lostPlaces">Gasteiz desagertua</a>
+        <a href="#jauziak" data-t="jumpsEntry">Ikusi hiriaren 3 jauziak</a>
+      </div>
+    </section>
+  </div>
+  <div data-page="press" hidden>
   <section class="wrap" id="egunez"></section>
   <div class="wrap newspaper">
     <section id="ba-al"></section>
     <section id="prentsa"></section>
   </div>
-  <section class="wrap" id="kaleak"></section>
+  </div>
   <dialog id="kReader" aria-labelledby="kTitle"></dialog>
+  <div data-page="stories" hidden>
   <section class="wrap stories" id="istorioak">
     <div class="collectionTop">
       <h2 id="hundred">100 istorio</h2>
@@ -106,6 +197,9 @@
     · <a href="#atlasa" data-t="routeEntry">Egin ibilbidea</a>
   </section>
 
+  <section class="wrap" id="kaleak"></section>
+  </div>
+  <div data-page="guide" hidden>
   <section class="chaptersBand" id="koadernoak" aria-label="Koadernoak" data-label="chaptersLabel">
     <div class="wrap">
       <div class="chaptersHead">
@@ -159,7 +253,7 @@
           <div class="year right" id="todayYear">2024</div>
         </div>
         <div class="mapTools">
-          <a id="openStreet" href="atlas-02?street=1&amp;lang=eu" data-t="streetEntry">Street View · Hautatu puntua</a>
+          <a data-view="street=1" href="atlas-02?street=1&amp;lang=eu" data-t="streetEntry">Street View · Hautatu puntua</a>
           <button type="button" id="thenNow" aria-pressed="false" data-t="then">Ikusi lehen</button>
           <button type="button" id="zoomStop" aria-pressed="false" data-t="zoom">Hurbildu geldialdira</button>
         </div>
@@ -286,31 +380,17 @@
       <li id="source2024"><strong>2024</strong> <a href="https://www.geo.euskadi.eus/geoeuskadi/rest/services/U11/ORTOARGAZKIAK/MapServer/186" data-t="source2024">Arabako ortoargazkia</a>. Eusko Jaurlaritza / Gobierno Vasco.</li>
     </ul>
   </section>
+  </div>
 </main>
-
 <footer>
   <div class="wrap">
-    <strong>Gasteiztoria</strong>
-    <span data-t="edition">Atlas historikoa eta koadernoak</span>
+    <a href="#hasiera" class="footBrand">Gasteiztoria</a>
+    <a href="#egunekoa" data-es="Historia del día">Eguneko istorioa</a>
+    <a href="#ba-al" id="factJump">Bitxikeriak</a>
+    <a href="#prentsa" id="pressJump">Prentsa</a>
+    <a href="#koadernoak" data-es="Cuadernos">Koadernoak</a>
+    <a href="#iturriak" data-es="Fuentes y créditos">Iturriak eta kredituak</a>
   </div>
 </footer>
-<script>
-function atlasLanguage(){
- document.getElementById('openStreet').href='atlas-02?street=1&lang='+document.documentElement.lang;
- const l=document.documentElement.lang;
- const form=document.querySelector('.findStreet');
- form.elements.lang.value=l;
- form.elements.q.placeholder=l==='eu'?'Kalea, monumentua edo horma irudia':'Calle, monumento o mural';
- form.elements.q.setAttribute('aria-label',form.elements.q.placeholder);
- form.querySelector('button').textContent=l==='eu'?'Bilatu':'Buscar';
- document.querySelectorAll('[data-view]').forEach((a,i)=>{
-  a.href='atlas-02?lang='+l+'&'+a.dataset.view;
-  a.textContent=(l==='eu'?['19 horma irudi','84 argazki','28 auzo','Dendak','4 ibilaldi']:['19 murales','84 fotos','28 barrios','Comercios','4 paseos'])[i]+' →';
- });
- document.querySelectorAll('[data-atlas]').forEach(a=>a.href='atlas-02?lang='+document.documentElement.lang);
-}
-document.addEventListener('DOMContentLoaded',atlasLanguage);
-new MutationObserver(atlasLanguage).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
-</script>
 </body>
 </html>

@@ -62,7 +62,7 @@
    history.replaceState(state,'',location.href);
    reader.querySelector('.kLang').focus();
   },'kLang');
-  top.append(el('strong',g.title[language]),toggle,exit);
+  top.append(el('strong',g.title[language]),Bookmarks.button('story/'+item.id,language,item.title[language],true),toggle,exit);
   const main=el('article','','kText'),title=el('h2',item.title[language]);
   title.id='kTitle';
   const figure=el('figure'),photo=thumb(item,item.alt[language]);

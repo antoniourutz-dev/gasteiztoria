@@ -7,7 +7,7 @@ const districtReady=fetch('neighborhoods.json').then(r=>r.json()).then(data=>{
 let dock,pins,slider,showPhotos,tick,photosBtn,gps;
 function startDiscovery(){
 dock=$('discover');pins=$('photoCards');slider=$('timeRange');
-showPhotos=params.get('pins')!=='0';
+showPhotos=params.has('pins')?params.get('pins')!=='0':params.get('layer')==='photos';
 const quick=(id,es,eu,fn)=>{
  const b=action(t(es,eu),fn,'quick');
  b.id=id;dock.append(b);return b;
@@ -116,8 +116,8 @@ function refreshPhotos(){
  const candidates=activeWalk?activeWalk.stops.map(s=>findEntry(s[0])):showPhotos?pictures:[];
  candidates.forEach((e,i)=>{
   const p=map.project(ll(e.anchor));
-  if(p.x<30||p.x>w-30||p.y<45||p.y>h-15)return;
-  if(!activeWalk&&(used.length>= (w<700?8:16)||used.some(q=>Math.abs(p.x-q.x)<70&&Math.abs(p.y-q.y)<66)))return;
+  if(!activeWalk&&(p.x<38||p.x>w-38||p.y<(w<760?163:134)||p.y>h-(w<760?164:130)))return;
+  if(!activeWalk&&(used.length>= (w<700?4:9)||used.some(q=>Math.abs(p.x-q.x)<70&&Math.abs(p.y-q.y)<66)))return;
   used.push(p);
   const b=action('',()=>activeWalk?walkStop(activeWalk,i):openStory(e),activeWalk?'walkPin':'photoPin');
   b.title=nameOf(e);b.setAttribute('aria-label',nameOf(e));

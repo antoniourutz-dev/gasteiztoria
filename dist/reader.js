@@ -1,5 +1,6 @@
 // All images and captions remain visible with scripting disabled.
 (() => {
+  document.querySelector(".crumb").append(Bookmarks.button("story/" + document.body.dataset.story, document.documentElement.lang, document.querySelector("h1").textContent));
   const tabs = document.getElementById('tabs');
   const links = document.querySelectorAll('header nav a');
   const sources = document.getElementById('sources');
