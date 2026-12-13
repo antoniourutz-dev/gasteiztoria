@@ -94,3 +94,7 @@
 | `san-prudencio-solar-vesa-160176.webp` | Alberto Schommer Koch · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.SCH.PC.25614 | [Photo Araba 160176](https://photo.araba.eus/s/photoaraba/item/160176) |
 | `san-prudencio-entrada-vesa-160177.webp` | Alberto Schommer Koch · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.SCH.PC.25618 | [Photo Araba 160177](https://photo.araba.eus/s/photoaraba/item/160177) |
 | `gamarra-crucero-rural-25710.webp` | Fondo Gonzalo Busto · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.GON.CD.0653 | [Photo Araba 25710](https://photo.araba.eus/s/photoaraba/item/25710) |
+| `tienda-34816.webp` | Alberto Schommer Koch · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.SCH.PC.20281-20283 · 01 | [Photo Araba 34816](https://photo.araba.eus/s/photoaraba/item/34816) |
+| `tienda-34815.webp` | Alberto Schommer Koch · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.SCH.PC.20278-20280 · 01 | [Photo Araba 34815](https://photo.araba.eus/s/photoaraba/item/34815) |
+| `tienda-34813.webp` | Alberto Schommer Koch · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.SCH.PC.20270-20275 · 01 | [Photo Araba 34813](https://photo.araba.eus/s/photoaraba/item/34813) |
+| `tienda-34790.webp` | Alberto Schommer Koch · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.SCH.PC.20145-20152 · 01 | [Photo Araba 34790](https://photo.araba.eus/s/photoaraba/item/34790) |

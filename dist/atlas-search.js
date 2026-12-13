@@ -58,7 +58,33 @@ function search({text,lang,scope,allPlaces,osmData,history,lostIds,locate,onHist
 
  return hits;
 }
-const api=Object.freeze({search,clean});
+// Search both languages together, retaining the original display names.
+function atlasIndex(entries,lang){
+ const aliases={
+  'catedral-vieja':['catedral vieja','katedral zaharra','Catedral Vieja Santa María','Santa Maria katedral zaharra'],
+  'catedral-nueva':['Catedral Nueva María Inmaculada','Katedral berria'],
+  'virgen-blanca':['virgen blanca','andre maria zuria','Monumento a la Batalla de Vitoria 1813','Gasteizko guduaren monumentua','Plaza Vieja'],
+  'dato':['dato','eduardo dato','calle eduardo dato','Calle de la Estación','Geltoki kalea'],
+  'imvg-no-hay-presente-ni-futuro-sin-memoria':['3 de marzo 1976','martxoaren 3a'],
+  'machete':['Plaza del Machete','Matxete plaza']
+ };
+ return entries.map(e=>{
+  const names=[e.name.es,e.name.eu,...(aliases[e.id]||[])].map(clean);
+  const fields=[...names,e.street?.es,e.street?.eu,e.zone,e.year,e.raw?.date.es,e.raw?.date.eu,e.raw?.author,
+   e.zone?'mural murales horma irudia hormairudia horma irudiak':'',
+   e.raw?.id.startsWith('tienda-')?'comercios tiendas dendak':''].filter(Boolean);
+  return {e,names,label:e.name[lang],all:clean(fields.join(' '))};
+ });
+}
+function findAtlas(index,text){
+ const q=clean(text);
+ const tokens=q.split(' ').filter(w=>!['de','del','la','las','los','el','calle','kalea','plaza','monumento','monumentua'].includes(w));
+ if(!q)return [];
+ if(!tokens.length)tokens.push(q);
+ return index.filter(r=>r.names.includes(q)||tokens.every(w=>r.all.includes(w)))
+ .map(r=>({...r,score:r.names.includes(q)||r.names.includes(tokens.join(' '))?-5:r.names.some(n=>n.startsWith(q))?(r.e.raw?4:-2):tokens.every(w=>r.all.split(' ').some(v=>v.startsWith(w)))?(r.e.raw?7:3):25}));
+}
+const api=Object.freeze({search,clean,atlasIndex,findAtlas});
 if(typeof module!=='undefined'&&module.exports)module.exports=api;
 else root.GasteizSearch=api;
 })(globalThis);

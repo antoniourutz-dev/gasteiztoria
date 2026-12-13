@@ -1,0 +1,420 @@
+[
+  {
+    "id": "imvg-al-hilo-del-tiempo",
+    "name": {
+      "es": "Al hilo del tiempo",
+      "eu": "Denboraren harira"
+    },
+    "street": {
+      "es": "Chiquita 9",
+      "eu": "Txiki kalea 9"
+    },
+    "desc": {
+      "es": "Desde la Burullería busca los paños. En esta plaza medieval se comerciaba con telas. En 2007, trece personas voluntarias retomaron el hilo con pinceles. Dedicaron dos semanas al dibujo y cuatro a pintar la primera pared del itinerario.",
+      "eu": "Buruileria plazatik begiratuta, bilatu oihalak. Erdi Aroan ehunak saltzen zituzten hemen. 2007an hamahiru boluntariok berriro heldu zioten hariari, pintzelak eskuan. Bi astez zirriborroak egin eta lau astez ibilbideko lehen horma margotu zuten."
+    },
+    "url": "https://www.muralismopublico.com/p/es/murales/vitoria-gasteiz/al-hilo-del-tiempo-2007.php",
+    "year": "2007",
+    "anchor": [
+      0.4775404,
+      0.5022365
+    ],
+    "zone": "Casco Medieval"
+  },
+  {
+    "id": "imvg-auzoan-hazi-hezi-bizi",
+    "name": {
+      "es": "Auzoan Hazi Hezi Bizi",
+      "eu": "Auzoan Hazi Hezi Bizi"
+    },
+    "street": {
+      "es": "Cantón de Santa Ana",
+      "eu": "Santa Ana kantoia"
+    },
+    "desc": {
+      "es": "Mira desde la entrada de Ramón Bajo. Quienes traen a los niños al colegio también hacen barrio. Esta pared agradece a las familias de la escuela pública el tiempo que dedican a la vida de estas calles.",
+      "eu": "Begiratu Ramon Bajo eskolako sarreratik. Haurrak eskolara ekartzen dituztenek ere auzoa egiten dute. Eskola publikoko familiek kale hauei eskainitako denbora eskertzen du horma honek."
+    },
+    "url": "https://www.muralismopublico.com/p/es/murales/vitoria-gasteiz/auzoan-hazi-hezi-bizi-2018.php",
+    "year": "2018",
+    "anchor": [
+      0.4830632,
+      0.5219695
+    ],
+    "zone": "Casco Medieval"
+  },
+  {
+    "id": "imvg-continentes",
+    "name": {
+      "es": "Continentes",
+      "eu": "Kontinenteak"
+    },
+    "street": {
+      "es": "Cantón de Santa María",
+      "eu": "Santa Maria kantoia"
+    },
+    "desc": {
+      "es": "Rodea el edificio. Hay cuatro fachadas y el equipo tuvo seis semanas para incorporar ventanas, tubos y chimeneas al dibujo. Dentro convivían una escuela infantil y un hogar de acogida. Fuera, gente llegada de muchos lugares.",
+      "eu": "Eman buelta eraikinari. Lau fatxada ditu eta sei aste izan zituzten leihoak, hodiak eta tximiniak marrazkian txertatzeko. Barruan haur eskola eta harrera etxea zeuden. Kanpoan, jatorri askotako auzotarrak."
+    },
+    "url": "https://www.muralismopublico.com/p/es/murales/vitoria-gasteiz/continentes-2008.php",
+    "year": "2008",
+    "anchor": [
+      0.4922395,
+      0.5010196
+    ],
+    "zone": "Casco Medieval"
+  },
+  {
+    "id": "imvg-cubierto-de-cielo-y-estrellas",
+    "name": {
+      "es": "Cubiertos de cielo y estrellas",
+      "eu": "Zeru eta izarrez estalirik"
+    },
+    "street": {
+      "es": "Pintorería 76",
+      "eu": "Pintore kalea 76"
+    },
+    "desc": {
+      "es": "El nombre del cantón de Santa Ana da una pista sobre la pareja. El beso de Ana y Joaquín viene de una pintura de Giotto del siglo XIV. En 2009 la escena saltó a una pared de la Pintorería.",
+      "eu": "Santa Ana kantoiaren izenak bikotea ezagutzen lagunduko dizu. Anaren eta Joakinen musua Giottoren XIV. mendeko margolan batetik dator. 2009an Pintore kaleko hormara iritsi zen."
+    },
+    "url": "https://www.muralismopublico.com/p/es/murales/vitoria-gasteiz/cubierto-de-cielo-y-estrellas-2009.php",
+    "year": "2009",
+    "anchor": [
+      0.4928746,
+      0.5206861
+    ],
+    "zone": "Casco Medieval"
+  },
+  {
+    "id": "imvg-el-lince-de-zaramaga",
+    "name": {
+      "es": "El lince de Zaramaga",
+      "eu": "Zaramagako katamotza"
+    },
+    "street": {
+      "es": "Reyes de Navarra 27",
+      "eu": "Nafarroako Erregeak 27"
+    },
+    "desc": {
+      "es": "Acércate desde la antigua Telefónica. Karen Warner propuso imaginar alianzas entre animales. Algunas se dan en la naturaleza y otras nacieron en el taller. ¿Qué especies te gustaría volver a ver cerca de casa?",
+      "eu": "Hurbildu Telefonicaren eraikin zaharretik. Karen Warnerrek animalien arteko harremanak irudikatzea proposatu zuen. Batzuk naturan gertatzen dira eta besteak tailerrean asmatu zituzten. Zein espezie ikusi nahiko zenuke berriro etxe inguruan?"
+    },
+    "url": "https://www.muralismopublico.com/p/es/murales/vitoria-gasteiz/el-lince-de-zaramaga-2015.php",
+    "year": "2015",
+    "anchor": [
+      0.5020737,
+      0.4237331
+    ],
+    "zone": "Zaramaga"
+  },
+  {
+    "id": "imvg-el-triunfo-de-vitoria",
+    "name": {
+      "es": "El triunfo de Vitoria",
+      "eu": "Gasteizen garaipena"
+    },
+    "street": {
+      "es": "Santa María 9",
+      "eu": "Santa Maria kalea 9"
+    },
+    "desc": {
+      "es": "Desde el jardín de Etxanobe, vigila las manos de los jugadores. Alguien hace trampas y su rival es la propia ciudad, convertida en dama. El taller trasladó una partida pintada por Georges de La Tour al ambiente de la Vitoria medieval.",
+      "eu": "Etxanobe lorategitik begiratu jokalarien eskuei. Norbait tranpan ari da eta aurkaria hiria bera da, dama bihurtuta. Georges de La Tourrek margotutako partida Erdi Aroko Gasteizera ekarri zuen tailerrak."
+    },
+    "url": "https://www.muralismopublico.com/p/es/murales/vitoria-gasteiz/el-triunfo-de-vitoria-2009.php",
+    "year": "2009",
+    "anchor": [
+      0.4773693,
+      0.5282917
+    ],
+    "zone": "Casco Medieval"
+  },
+  {
+    "id": "imvg-en-la-cresta-de-la-arruga",
+    "name": {
+      "es": "En la cresta de la arruga",
+      "eu": "Zimurraren gailurrean"
+    },
+    "street": {
+      "es": "Mendoza 59",
+      "eu": "Mendoza kalea 59"
+    },
+    "desc": {
+      "es": "¿Quién recuerda cómo era Zaramaga cuando las familias llegaban a trabajar a la ciudad? El taller de 2014 y 2015 puso en primer plano a la gente mayor del barrio. Observa cuánto puede contar una cara.",
+      "eu": "Nork gogoratzen du nolakoa zen Zaramaga familiak hirira lanera iristen zirenean? 2014ko eta 2015eko tailerrak auzoko adinekoak jarri zituen erdigunean. Begira zenbat konta dezakeen aurpegi batek."
+    },
+    "url": "https://www.muralismopublico.com/p/es/murales/vitoria-gasteiz/en-la-cresta-de-la-arruga-2014.php",
+    "year": "2014",
+    "anchor": [
+      0.5151614,
+      0.3984233
+    ],
+    "zone": "Zaramaga"
+  },
+  {
+    "id": "imvg-erase-una-vez-el-voluntariado",
+    "name": {
+      "es": "Érase una vez el voluntariado",
+      "eu": "Bazen behin boluntariotza"
+    },
+    "street": {
+      "es": "Barrancal 20",
+      "eu": "Barrenkale 20"
+    },
+    "desc": {
+      "es": "Desde Aldabe piensa en quienes subieron al andamio al terminar su jornada. En 2012 el itinerario dedicó una pared a las personas que regalan horas para cambiar el aspecto de las calles.",
+      "eu": "Aldabetik begira, pentsatu lanaldia amaitu ondoren aldamiora igo zirenengan. 2012an kaleen itxura aldatzeko beren denbora eskaintzen dutenei eskaini zien horma bat ibilbideak."
+    },
+    "url": "https://www.muralismopublico.com/p/es/murales/vitoria-gasteiz/erase-una-vez-el-voluntariado-2012.php",
+    "year": "2012",
+    "anchor": [
+      0.4738167,
+      0.4880126
+    ],
+    "zone": "Casco Medieval"
+  },
+  {
+    "id": "imvg-eskuz-esku-herreria",
+    "name": {
+      "es": "Eskuz Esku · Herrería",
+      "eu": "Eskuz Esku · Errementari"
+    },
+    "street": {
+      "es": "Herrería 86",
+      "eu": "Errementari kalea 86"
+    },
+    "desc": {
+      "es": "En este extremo del cantón de las Carnicerías las manos trabajan la tierra. Sigue el crecimiento de las plantas y baja la mirada al mosaico. La historia sigue hasta la calle Zapatería.",
+      "eu": "Harategien kantoiaren alde honetan eskuek lurra lantzen dute. Jarraitu landareen hazkundeari eta jaitsi begirada mosaikora. Istorioak Zapatari kaleraino jarraitzen du."
+    },
+    "url": "https://www.muralismopublico.com/p/es/murales/vitoria-gasteiz/eskuz-esku-herreria-2010.php",
+    "year": "2010",
+    "anchor": [
+      0.4617939,
+      0.5163875
+    ],
+    "zone": "Casco Medieval"
+  },
+  {
+    "id": "imvg-eskuz-esku-mosaico",
+    "name": {
+      "es": "Eskuz Esku · Mosaico",
+      "eu": "Eskuz Esku · Mosaikoa"
+    },
+    "street": {
+      "es": "Cantón de las Carnicerías",
+      "eu": "Harategien kantoia"
+    },
+    "desc": {
+      "es": "Entre las dos fachadas pintadas hay una tercera obra a ras de calle. Busca en el mosaico la mano que recoge un tomate y la mano de Fátima. ¿Cuántas formas de contar algo con una mano encuentras?",
+      "eu": "Margotutako bi fatxaden artean hirugarren obra bat dago, kalearen parean. Bilatu mosaikoan tomatea hartzen duen eskua eta Fatimaren eskua. Zenbat modu aurkitu dituzu esku batekin zerbait kontatzeko?"
+    },
+    "url": "https://www.muralismopublico.com/p/es/murales/vitoria-gasteiz/eskuz-esku-mosaico-2010.php",
+    "year": "2010",
+    "anchor": [
+      0.4625228,
+      0.5165439
+    ],
+    "zone": "Casco Medieval"
+  },
+  {
+    "id": "imvg-eskuz-esku-zapateria",
+    "name": {
+      "es": "Eskuz Esku · Zapatería",
+      "eu": "Eskuz Esku · Zapatari"
+    },
+    "street": {
+      "es": "Zapatería 79",
+      "eu": "Zapatari kalea 79"
+    },
+    "desc": {
+      "es": "¿Cómo sonaría esta pared? En Zapatería las manos hacen música y celebran la fiesta. Cruza hacia Herrería siguiendo el mosaico para ver cómo cambia el oficio de esas mismas manos.",
+      "eu": "Nolako soinua izango luke horma honek? Zapatari kalean eskuek musika egiten dute eta jaietan dabiltza. Jarraitu mosaikoari Errementari kalerantz, esku berberek ofizioa nola aldatzen duten ikusteko."
+    },
+    "url": "https://www.muralismopublico.com/p/es/murales/vitoria-gasteiz/eskuz-esku-zapateria-2010.php",
+    "year": "2010",
+    "anchor": [
+      0.463064,
+      0.5166782
+    ],
+    "zone": "Casco Medieval"
+  },
+  {
+    "id": "imvg-la-luz-de-la-esperanza",
+    "name": {
+      "es": "La luz de la esperanza",
+      "eu": "Itxaropenaren argia"
+    },
+    "street": {
+      "es": "Zapatería 76",
+      "eu": "Zapatari kalea 76"
+    },
+    "desc": {
+      "es": "Lee la pared por colores. En los fríos, el equipo pintó las desigualdades y los prejuicios. A medida que aparecen tonos cálidos, la educación abre una salida. ¿Dónde notas que cambia la escena?",
+      "eu": "Irakurri horma koloreei jarraituz. Tonu hotzetan desberdinkeriak eta aurreiritziak margotu zituzten. Kolore epelak azaldu ahala, hezkuntzak irtenbidea eskaintzen du. Non sumatzen duzu aldaketa?"
+    },
+    "url": "https://www.muralismopublico.com/p/es/murales/vitoria-gasteiz/la-luz-de-la-esperanza-2011.php",
+    "year": "2011",
+    "anchor": [
+      0.4639816,
+      0.5285454
+    ],
+    "zone": "Casco Medieval"
+  },
+  {
+    "id": "imvg-la-noche-mas-corta",
+    "name": {
+      "es": "La noche más corta",
+      "eu": "Gaurik laburrena"
+    },
+    "street": {
+      "es": "Correría 96",
+      "eu": "Hedegile kalea 96"
+    },
+    "desc": {
+      "es": "La noche de San Juan dura aquí todo el año. Busca la escena desde el jardín de la muralla. El taller llevó al muro la parte fantástica de una fiesta que cada junio reúne a la gente alrededor del fuego.",
+      "eu": "Hemen San Joan gauak urte osoa irauten du. Bilatu irudia harresiko lorategitik. Ekainean jendea suaren inguruan elkartzen duen jaiaren alderdi fantastikoa hormara eraman zuen tailerrak."
+    },
+    "url": "https://www.muralismopublico.com/p/es/murales/vitoria-gasteiz/la-noche-mas-corta-2010.php",
+    "year": "2010",
+    "anchor": [
+      0.4718991,
+      0.5189063
+    ],
+    "zone": "Casco Medieval"
+  },
+  {
+    "id": "imvg-no-hay-presente-ni-futuro-sin-memoria",
+    "name": {
+      "es": "No hay presente ni futuro sin memoria",
+      "eu": "Egiaren mesede jarrai eta ekin"
+    },
+    "street": {
+      "es": "Reyes de Navarra 28",
+      "eu": "Nafarroako Erregeak 28"
+    },
+    "desc": {
+      "es": "El primer mural del itinerario en Zaramaga nació de una petición vecinal. Había que recordar el 3 de marzo de 1976. Al desalojar la iglesia de San Francisco, la policía disparó contra los trabajadores. Cinco murieron. La memoria de aquel día salió a la calle en 2013.",
+      "eu": "Auzotarrek eskatuta sortu zen Zaramagako ibilbideko lehen horma irudia. 1976ko martxoaren 3a gogoratu nahi zuten. San Frantzisko eliza hustu zutenean, poliziek langileen aurka tiro egin zuten. Bost hil ziren. 2013an egun haren oroitzapena kalera atera zen."
+    },
+    "url": "https://www.muralismopublico.com/p/es/murales/vitoria-gasteiz/no-hay-presente-ni-futuro-sin-memoria-2013.php",
+    "year": "2013",
+    "anchor": [
+      0.5164728,
+      0.4359393
+    ],
+    "zone": "Zaramaga"
+  },
+  {
+    "id": "imvg-que-haremos-con-lo-que-sabemos-moving-mural",
+    "name": {
+      "es": "¿Qué haremos con lo que sabemos?",
+      "eu": "Zer egingo dugu dakigunarekin?"
+    },
+    "street": {
+      "es": "Colegio de San Prudencio",
+      "eu": "San Prudentzio Ikastetxearen kalea"
+    },
+    "desc": {
+      "es": "Antes de que Vitoria ejerciera como capital verde europea en 2012, el taller se preguntó qué significaba ser una ciudad verde. Mira a tu alrededor. ¿Qué ha cambiado en esta calle desde entonces?",
+      "eu": "Gasteiz 2012an Europako hiriburu berdea izan aurretik, hiri berdea izatea zer ote zen galdetu zuten tailerrean. Begiratu ingurura. Zer aldatu da kale honetan ordutik?"
+    },
+    "url": "https://www.muralismopublico.com/p/es/murales/vitoria-gasteiz/que-haremos-con-lo-que-sabemos-moving-mural-2011.php",
+    "year": "2011",
+    "anchor": [
+      0.51165,
+      0.5272017
+    ],
+    "zone": "Casco Medieval"
+  },
+  {
+    "id": "imvg-somos-agua-somos-arte",
+    "name": {
+      "es": "Somos agua, somos arte",
+      "eu": "Ura gara, artea gara"
+    },
+    "street": {
+      "es": "Centro cívico Aldabe",
+      "eu": "Aldabe gizarte etxea"
+    },
+    "desc": {
+      "es": "Para encontrar esta obra hay que entrar en Aldabe. Se ve desde la piscina y el teatro. Para reunir agua y arte en una pared trabajaron juntos grupos de tres centros cívicos, Aldabe, Landázuri y El Campillo.",
+      "eu": "Lan hau aurkitzeko Aldaben sartu behar da. Igerilekutik eta antzokitik ikusten da. Ura eta artea horma batean elkartzeko hiru gizarte etxetako taldeak aritu ziren elkarrekin, Aldabe, Landazuri eta Landatxo."
+    },
+    "url": "https://www.muralismopublico.com/p/es/murales/vitoria-gasteiz/somos-agua-somos-arte-2011.php",
+    "year": "2011",
+    "anchor": [
+      0.4667877,
+      0.4945346
+    ],
+    "zone": "Casco Medieval"
+  },
+  {
+    "id": "imvg-usted-esta-aqui",
+    "name": {
+      "es": "Usted está aquí",
+      "eu": "Hemen zaude"
+    },
+    "street": {
+      "es": "Mendoza 1",
+      "eu": "Mendoza kalea 1"
+    },
+    "desc": {
+      "es": "¿Dónde empieza el camino que te trajo a esta esquina? La obra recuerda a quienes dejaron su lugar de origen y construyeron una vida en Zaramaga. Prueba a contar el viaje de tu familia a quien pasea contigo.",
+      "eu": "Non hasten da txoko honetara ekarri zaituen bidea? Sorterria utzi eta Zaramagan bizimodu berria eraiki zutenak gogoratzen ditu lanak. Kontatu zurekin paseoan doanari zure familiaren bidaia."
+    },
+    "url": "https://www.muralismopublico.com/p/es/murales/vitoria-gasteiz/usted-esta-aqui-2016.php",
+    "year": "2016",
+    "anchor": [
+      0.5117202,
+      0.4161277
+    ],
+    "zone": "Zaramaga"
+  },
+  {
+    "id": "imvg-uzta-la-cosecha",
+    "name": {
+      "es": "Uzta · La cosecha",
+      "eu": "Uzta"
+    },
+    "street": {
+      "es": "Ariznabarra 1",
+      "eu": "Ariznabarra kalea 1"
+    },
+    "desc": {
+      "es": "Mira desde la calle Castillo de Bernedo hacia el patio del colegio Hogar San José. La cosecha empezó recogiendo anécdotas del barrio. En el verano de 2019 aquellos recuerdos dieron lugar a un documental y al último mural de este itinerario.",
+      "eu": "Begiratu Bernedoko Gazteluaren kaletik Hogar San José ikastetxeko patiora. Auzoko pasadizoak biltzen hasi zen uzta. 2019ko udan oroitzapen haietatik dokumental bat eta ibilbide honetako azken horma irudia sortu ziren."
+    },
+    "url": "https://www.muralismopublico.com/p/es/murales/vitoria-gasteiz/uzta-la-cosecha-2019.php",
+    "year": "2019",
+    "anchor": [
+      0.3280974,
+      0.6276587
+    ],
+    "zone": "Ariznabarra"
+  },
+  {
+    "id": "imvg-vecinas",
+    "name": {
+      "es": "Vecinas",
+      "eu": "Auzokideak"
+    },
+    "street": {
+      "es": "Ariznabarra 25",
+      "eu": "Ariznabarra kalea 25"
+    },
+    "desc": {
+      "es": "¿A quién de tu portal le dejarías una llave? Matías Mata llevó a la pared una pregunta cotidiana sobre lo que significa vivir cerca de otra persona. Al alejarte, mira las ventanas que rodean la obra.",
+      "eu": "Zure atariko nori utziko zenioke giltza bat? Beste norbaiten ondoan bizitzeak zer esan nahi duen hausnartzeko gonbita egin zuen Matías Matak. Urruntzean, begiratu obraren inguruko leihoei."
+    },
+    "url": "https://www.muralismopublico.com/p/es/murales/vitoria-gasteiz/vecinas-2018.php",
+    "year": "2018",
+    "anchor": [
+      0.3115667,
+      0.6021389
+    ],
+    "zone": "Ariznabarra"
+  }
+]

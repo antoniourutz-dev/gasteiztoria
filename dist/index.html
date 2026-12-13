@@ -54,9 +54,16 @@
       <figcaption>Schommer Koch · <a href="https://photo.araba.eus/s/photoaraba/item/99724">Photo Araba</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></figcaption>
     </figure>
   </section>
+  <form class="wrap findStreet" action="atlas-02" role="search">
+    <input type="hidden" name="lang" value="eu">
+    <input type="search" name="q" minlength="2" required placeholder="Kalea, monumentua edo horma irudia" aria-label="Bilatu mapan">
+    <button>Bilatu</button>
+  </form>
   <nav class="wrap atlasShortcuts">
-    <a data-view="layer=photos" href="atlas-02?layer=photos">80 argazki mapan</a>
+    <a data-view="layer=murals" href="atlas-02?layer=murals">19 horma irudi</a>
+    <a data-view="layer=photos" href="atlas-02?layer=photos">84 argazki</a>
     <a data-view="layer=district" href="atlas-02?layer=district">28 auzo</a>
+    <a data-view="layer=shops" href="atlas-02?layer=shops">Dendak</a>
     <a data-view="walk=all" href="atlas-02?walk=all">4 ibilaldi</a>
   </nav>
   <section class="wrap stories" id="istorioak">
@@ -274,9 +281,14 @@
 function atlasLanguage(){
  document.getElementById('openStreet').href='atlas-02?street=1&lang='+document.documentElement.lang;
  const l=document.documentElement.lang;
+ const form=document.querySelector('.findStreet');
+ form.elements.lang.value=l;
+ form.elements.q.placeholder=l==='eu'?'Kalea, monumentua edo horma irudia':'Calle, monumento o mural';
+ form.elements.q.setAttribute('aria-label',form.elements.q.placeholder);
+ form.querySelector('button').textContent=l==='eu'?'Bilatu':'Buscar';
  document.querySelectorAll('[data-view]').forEach((a,i)=>{
   a.href='atlas-02?lang='+l+'&'+a.dataset.view;
-  a.textContent=(l==='eu'?['80 argazki mapan','28 auzo','4 ibilaldi']:['80 fotos en el mapa','28 barrios','4 paseos'])[i]+' →';
+  a.textContent=(l==='eu'?['19 horma irudi','84 argazki','28 auzo','Dendak','4 ibilaldi']:['19 murales','84 fotos','28 barrios','Comercios','4 paseos'])[i]+' →';
  });
  document.querySelectorAll('[data-atlas]').forEach(a=>a.href='atlas-02?lang='+document.documentElement.lang);
 }

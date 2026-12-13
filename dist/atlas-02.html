@@ -147,7 +147,7 @@ for(const [id,pair] of Object.entries(labels))$(id).textContent=t(...pair);
 for(const [id,pair] of Object.entries({plus:['Acercar','Hurbildu'],minus:['Alejar','Urrundu'],north:['Orientar al norte','Iparraldera orientatu'],pitch:['Inclinar mapa','Mapa okertu'],home:['Volver al centro','Erdigunera itzuli'],grip:['Separador','Bereizlea'],prev:['Anterior','Aurrekoa'],next:['Siguiente','Hurrengoa'],left:['Año izquierdo','Ezkerreko urtea'],right:['Año principal','Urte nagusia'],full:['Pantalla completa','Pantaila osoa'],shut:['Cerrar','Itxi']})){
  $(id).setAttribute('aria-label',$(id).title=t(...pair));
 }
-placeQuery.setAttribute('aria-label',placeQuery.placeholder=t('Calle, edificio o barrio','Kalea, eraikina edo auzoa'));
+placeQuery.setAttribute('aria-label',placeQuery.placeholder=t('Calle, monumento o mural','Kalea, monumentua edo horma irudia'));
 $('language').textContent=t('EU','ES');$('classic').href='atlas-lab?lang='+lang;
 const partial=new Set(['1848','1886','1888','1918','1928','1972','2003','2008-09']);
 const left=$('left'),right=$('right');
@@ -172,7 +172,16 @@ function lostPhase(data){
  center:[.445,.572],zoom:5.5,
  features:lostIds.map(([id,year])=>{const f=all.find(f=>f.id===id);return f&&{...f,compare:[year,'2025'],...(id==='plaza-fueros'?{name:{es:'Antigua Plaza de Abastos',eu:'Hornidura-merkatu zaharra'},kind:'approx'}:{})};}).filter(Boolean)};
 }
-const historyReady=read('history-layers').then(h=>{if(h)h.phases.push(lostPhase(h));return historyData=h});
+const publicArt=fetch('murals.json').then(r=>r.json()).catch(()=>[]);
+const historyReady=Promise.all([read('history-layers'),publicArt]).then(([h,art])=>{
+ if(h){
+  h.phases.push(lostPhase(h));
+  h.phases.push({id:'murals',name:{es:'Murales',eu:'Horma irudiak'},date:{es:'IMVG · 2007–2019',eu:'IMVG · 2007–2019'},
+   desc:{es:'Busca por título, barrio o calle. Cada obra enlaza con las fotografías del taller.',eu:'Bilatu izenburuaren, auzoaren edo kalearen arabera. Obra bakoitzak tailerreko argazkietara darama.'},
+   features:art.map(m=>({...m,category:'murals',kind:'point'}))});
+ }
+ return historyData=h;
+});
 const ensureHistory=()=>historyReady;
 const placeReady=read('places').then(rows=>allPlaces=rows||[]);
 const osmReady=read('osm-centro').then(d=>osmData=d);
@@ -329,25 +338,41 @@ function locate(xy,name,desc,years){
  }
  info.hidden=false;
 }
+let atlasNames=[];
 function search(){
- const text=placeQuery.value,clean=GasteizSearch.clean,q=clean(text);
+ const text=placeQuery.value,q=GasteizSearch.clean(text);
  placeResults.replaceChildren();placeResults.hidden=q.length<2;if(placeResults.hidden)return;
- const pick=row=>row[4]==="b"&&ready?openStory(findEntry("barrio/"+row[1])):locate(row.slice(2,4),row[lang==='es'?1:0]);
- const hits=[...lookup(text),...GasteizSearch.search({text,lang,scope:'all',allPlaces,osmData,history:historyData,lostIds,locate:pick,onHistory:(phase,f)=>ready?openStory(findEntry(f.id)):locate(f.anchor,f.name[lang],f.desc?.[lang],f.compare)})];
- for(const p of allPlaces)if(p[4]==='b'&&clean(p.slice(0,2).join(' ')).includes(q))hits.unshift({label:p[lang==='es'?1:0],kind:t('Barrio','Auzoa'),pick:()=>pick(p)});
- if(ready&&['catedral vieja','katedral zaharra'].includes(q)){
-  const old=findEntry('catedral-vieja');hits.unshift({label:nameOf(old),kind:types.heritage,pick:()=>openStory(old)});
+ const hits=lookup(text).slice();
+ for(const r of GasteizSearch.findAtlas(atlasNames,text)){
+  const e=r.e;
+  hits.push({label:r.label,kind:e.zone?types.murals:e.raw?types.photos:e.ring?types.district:types.heritage,
+   score:r.score,pick:()=>openStory(e)});
  }
- for(const e of entries)if(!e.ring&&cleanName(e.name.es+' '+e.name.eu).includes(q)&&!hits.some(h=>h.label===nameOf(e)))hits.push({label:nameOf(e),kind:e.raw?types.photos:types.heritage,pick:()=>openStory(e)});
- for(const hit of hits.slice(0,12)){
-  const b=document.createElement('button'),small=document.createElement('small');b.type='button';b.textContent=hit.label;small.textContent=hit.kind;b.append(small);
-  b.onclick=()=>{placeResults.hidden=true;hit.pick()};placeResults.append(b);
+ const more=GasteizSearch.search({text,lang,scope:'all',allPlaces,osmData,history:null,lostIds,locate:row=>locate(row.slice(2,4),row[lang==='es'?1:0])});
+ hits.push(...more);
+ hits.sort((a,b)=>(a.score??0)-(b.score??0));
+ const seen=new Set();
+ for(const hit of hits){
+  const key=(hit.kind===t('Edificio','Eraikina')?types.heritage:hit.kind)+hit.label;if(seen.has(key))continue;seen.add(key);
+  const b=action(hit.label,()=>{placeResults.hidden=true;hit.pick()},'');b.type='button';
+  b.append(tag('small',hit.kind));placeResults.append(b);
  }
- if(!hits.length)placeResults.textContent=t('Sin resultados','Emaitzarik gabe');
+ if(!hits.length)placeResults.textContent=t('Prueba otra palabra o quita el número del portal.','Probatu beste hitz bat edo kendu atariaren zenbakia.');
 }
+placeQuery.onkeydown=e=>{
+ if(e.key==='Escape')placeResults.hidden=true;
+ if(e.key==='ArrowDown'){e.preventDefault();placeResults.querySelector('button')?.focus()}
+};
+placeResults.onkeydown=e=>{
+ if(e.key==='Escape'){placeQuery.focus();placeResults.hidden=true}
+ if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+  e.preventDefault();(e.key==='ArrowDown'?e.target.nextElementSibling:e.target.previousElementSibling||placeQuery)?.focus();
+ }
+};
+document.addEventListener('pointerdown',e=>{if(!$('find').contains(e.target))placeResults.hidden=true});
 placeQuery.oninput=placeQuery.onfocus=search;$('find').onsubmit=e=>{e.preventDefault();search();placeResults.querySelector('button')?.click()};
 
-const types={heritage:t('Patrimonio','Ondarea'),district:t('Barrios','Auzoak'),photos:t('Fotos','Argazkiak'),lost:t('Desaparecidos','Desagertuak'),off:t('Sin marcas','Markarik gabe')};
+const types={shops:t('Comercios','Dendak'),murals:t('Murales','Horma irudiak'),heritage:t('Patrimonio','Ondarea'),district:t('Barrios','Auzoak'),photos:t('Fotos','Argazkiak'),lost:t('Desaparecidos','Desagertuak'),off:t('Sin marcas','Markarik gabe')};
 const txt=x=>x?.[lang]||'';
 function tag(name,value,cls=''){const e=document.createElement(name);e.className=cls;e.textContent=value;return e}
 function action(label,fn,cls='row'){let b=tag('button',label,cls);b.onclick=fn;return b}
@@ -375,6 +400,7 @@ const findEntry=id=>entries.find(e=>e.id===id);
 function group(){
  if(theme==='district')return districts;
  if(theme==='photos')return pictures;
+ if(theme==='shops')return pictures.filter(p=>p.raw.id.startsWith('tienda-'));
  if(theme==='lost')return entries.filter(e=>pilots.has(e.id));
  if(theme==='off')return [];
  if(theme==='heritage')return entries.filter(e=>e.phase&&!['barrios','calles'].includes(e.category));
@@ -388,7 +414,7 @@ function toolbar(){
  select.onchange=()=>change(select.value);
  const when=tag('select','');when.setAttribute('aria-label',t('Etapas urbanas','Hiriaren aldiak'));
  when.add(new Option(t('Épocas','Garaiak'),''));
- for(const p of phases)when.add(new Option(txt(p.name),p.id));
+ for(const p of phases.filter(p=>p.id!=='murals'))when.add(new Option(txt(p.name),p.id));
  when.value=theme in types?'':theme;when.onchange=()=>change(when.value||'heritage');
  guide.append(select,when,action(t('Índice','Aurkibidea')+' · '+group().length,index,''));
  guide.hidden=false;
@@ -401,16 +427,17 @@ function area(e,ring){
  const coords=ring.map(ll);coords.push(coords[0]);
  return {type:'Feature',properties:{key:e.id},geometry:{type:'Polygon',coordinates:[coords]}};
 }
-const overlayIds=['zones','edges','roofs','dots','focus'];
+const overlayIds=['zones','edges','roofs','trace','dots','focus'];
 function drawStories(m){
  if(!ready||!m?.readyForAtlas)return;
  const list=group(),active=selected?[selected]:[],year=parseInt(m.year);
  const zones=(theme==='district'?districts:active.filter(e=>e.ring)).map(e=>area(e,e.ring));
- const footprints=[];
+ const footprints=[],traces=[];
  for(const item of entries.filter(e=>roofs[e.id]&&(theme==='lost'||selected===e||theme===e.phase))){
   const [from,to,ref,vertices]=roofs[item.id];
-  if(year<from||year>to)continue;
-  footprints.push(area(item,vertices.map(([x,y])=>[item.anchor[0]+(x-240)/2/(x1-x0),item.anchor[1]+(y-240)/2/(y1-y0)])));
+  const trace=year===2025&&item===selected&&info.classList.contains('modelOpen');
+  if(!trace&&(year<from||year>to))continue;
+  (trace?traces:footprints).push(area(item,vertices.map(([x,y])=>[item.anchor[0]+(x-240)/2/(x1-x0),item.anchor[1]+(y-240)/2/(y1-y0)])));
  }
  function layer(id,type,features,paint){
   const data={type:'FeatureCollection',features};
@@ -421,7 +448,8 @@ function drawStories(m){
  layer('zones','fill',zones,{'fill-color':['case',activeColor,'#ffb13e','#0f6c60'],'fill-opacity':['case',activeColor,.38,.15]});
  layer('edges','line',zones,{'line-color':'#fff4c9','line-width':1.8});
  layer('roofs','fill-extrusion',footprints,{'fill-extrusion-height':10,'fill-extrusion-color':'#ec843c','fill-extrusion-opacity':.83});
- layer('dots','circle',list.map(point),{'circle-radius':['interpolate',['linear'],['zoom'],12,4,16,7],'circle-color':theme==='photos'?'#573987':theme==='lost'?'#a14310':'#08584d','circle-stroke-width':1.7,'circle-stroke-color':'#fff9e9'});
+ layer('trace','line',traces,{'line-width':4,'line-color':'#ffc449','line-dasharray':[2,1]});
+ layer('dots','circle',list.map(point),{'circle-radius':['interpolate',['linear'],['zoom'],12,4,16,7],'circle-color':theme==='murals'?'#b32565':theme==='photos'?'#573987':theme==='lost'?'#a14310':'#08584d','circle-stroke-width':1.7,'circle-stroke-color':'#fff9e9'});
  layer('focus','circle',active.map(point),{'circle-radius':9,'circle-color':'#dc5c22','circle-stroke-width':3,'circle-stroke-color':'white'});
 }
 function paintAll(){drawStories(map);drawStories(other)}
@@ -446,10 +474,18 @@ function index(){
  begin(t('Atlas histórico','Historia-atlasa'));
  const phase=phases.find(p=>p.id===theme);
  info.append(tag('h2',titleOf(theme)));
+ if(theme==='murals'){
+  for(const zone of [...new Set(group().map(e=>e.zone))]){
+   info.append(tag('h3',nameOf(findEntry('barrio/'+zone))));
+   rows(group().filter(e=>e.zone===zone).sort((a,b)=>a.year-b.year));
+  }
+  return;
+ }
  if(theme==='lost'){
   const collection=tag('a',t('Los 19 lugares de la colección →','Bildumako 19 lekuak →'));
   collection.href='./?lang='+lang+'#memory';info.append(collection);
  }
+ if(theme==='shops')info.append(tag('p',t('Cuatro paradas entre 1955 y 1960. Abre una foto para descubrir qué se vendía tras el cristal.','Lau geldialdi 1955etik 1960ra. Ireki argazki bat kristalaren atzean zer saltzen zen ikusteko.')));
  if(phase)info.append(tag('strong',txt(phase.date)),tag('p',txt(phase.desc)));
  if(theme==='lost')info.append(tag('p',t('Las marcas identifican lugares de todas las épocas. Los volúmenes naranjas solo aparecen en años con evidencia.','Markek garai guztietako lekuak adierazten dituzte. Bolumen laranjak datuak dauden urteetan baino ez dira agertzen.')));
  rows(group().sort((a,b)=>nameOf(a).localeCompare(nameOf(b),lang)));
@@ -472,6 +508,11 @@ function openStory(e,fly=true,walk=null){
  selected=e;activeWalk=walk;paintAll();address();refreshPhotos();
  if(walk)walkNav(e);
  info.append(tag('h2',nameOf(e)));
+ if(e.zone){
+  muralCard(e);
+  if(fly)map.easeTo({center:ll(e.anchor),zoom:17,pitch:0,offset:innerWidth<=760?[0,-innerHeight*.13]:[-150,0]});
+  return;
+ }
  const story=cityStories.find(s=>s.places.includes(e.id));
  if(story){
   const read=tag('a',t('Leer la historia','Irakurri istorioa')+' · '+story.title[lang]+' →');
@@ -479,9 +520,10 @@ function openStory(e,fly=true,walk=null){
   info.append(read);
  }
  const [lng,lat]=ll(e.anchor);
- if(district)districtReading(e);
+ if(district){districtReading(e);extraReading(e)}
  if(!photo&&!district){
   info.append(tag('p',txt(story?.places[0]===e.id?story.lead:e.desc),'introLine'));
+  if(e.id==='dato')photoPairButton();
   if(!photoLinks[e.id]?.length){
    const duo=tag('div','','eraPair');
    duo.append(eraView(e,roofs[e.id]?.[2]||'1958'),eraView(e,'2025'));info.append(duo);
@@ -503,6 +545,8 @@ function openStory(e,fly=true,walk=null){
  }
  if(photo){
   photoBlock(e,true);
+  if(['dato-1911','dato-1958'].includes(photo.id))photoPairButton();
+  if(photo.id.startsWith('tienda-'))info.append(action(t('Todos los comercios','Denda guztiak'),()=>change('shops')));
   if(e.raw.years)compareButton(e.anchor,dates.filter(y=>!partial.has(y)).reduce((best,y)=>Math.abs(parseInt(y)-e.raw.years[0])<Math.abs(parseInt(best)-e.raw.years[0])?y:best,'1958'),16.5);
   rows(entries.filter(a=>photoLinks[a.id]?.includes(photo.id)));
  }else{
@@ -518,7 +562,9 @@ function openStory(e,fly=true,walk=null){
   }else{
 
    if(e.kind==='approx')info.append(tag('small',t('Posición orientativa','Gutxi gorabeherako kokapena')));
-   const details=tag('details','');details.append(tag('summary',t('Historia y pistas para mirar','Historia eta behatzeko arrastoak')),tag('p',txt(e.context)),tag('p',txt(e.look)));info.append(details);
+   info.append(tag('h3',t('La historia del lugar','Lekuaren historia')),tag('p',txt(e.context)));
+   extraReading(e);
+   info.append(tag('h3',t('Fíjate en esto','Erreparatu honi')),tag('p',txt(e.look)));
    for(const key of [e.source,e.source2]){
     const src=historyData.sources[key];if(src)link(txt(src[1]),src[0]);
    }
@@ -588,13 +634,15 @@ Promise.all([historyReady,placeReady,read('barrios'),read('photos'),districtRead
  pictures=d.photos.map(raw=>({raw,id:'foto/'+raw.id,name:raw.title,anchor:raw.anchor}));photoLinks=d.featurePhotos;
  entries=[...districts,...pictures,...phases.flatMap(p=>p.features.map(f=>({...f,phase:p.id})))];
  findEntry('plaza-fueros').name={es:'Antiguo Mercado de Abastos',eu:'Hornidura-merkatu zaharra'};
+ atlasNames=GasteizSearch.atlasIndex(entries,lang);
  ready=true;const wanted=params.get('layer');
  if(!params.has('pins')&&wanted&&wanted!=='photos'&&wanted!=='heritage')showPhotos=false;
  if(Object.hasOwn(types,wanted)||phases.some(p=>p.id===wanted))theme=wanted;
  toolbar();paintAll();address();refreshPhotos();
  const entry=findEntry(params.get('place'));
  if(params.has('walk')&&!entry)walkIndex();
- if(!entry&&theme==='district'&&!params.has('walk'))index();
+ if(!entry&&['district','murals','shops'].includes(theme)&&!params.has('walk'))index();
+ if(params.has('q')){placeQuery.value=params.get('q');search();osmReady.then(()=>{if(!placeResults.hidden)search()})}
  if(entry&&!params.has('revision')){
   openStory(entry,true,walks.find(w=>w.id===params.get('walk')&&w.stops.some(s=>s[0]===entry.id))||null);
   if(params.get('view')==='3d'&&roofs[entry.id]){
