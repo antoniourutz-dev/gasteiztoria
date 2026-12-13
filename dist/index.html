@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="stories.css">
   <script defer src="story-index.js"></script>
+  <script defer src="memory.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
@@ -44,7 +45,7 @@
       <p class="intro" data-t="intro">Begiratu oinetakoei. Belarra dute oinpean. Handik gutxira, etxeak eraikiko zituzten hemen.</p>
       <div class="actions">
         <a class="primary" id="featuredStory" href="istorioak/zaramaga-eu.html" data-t="readStory">Irakurri istorioa →</a>
-        <a href="#istorioak" data-t="allStories">8 istorioak</a>
+        <a href="#istorioak" data-t="allStories">Istorio guztiak</a>
         <a href="atlas-02" data-atlas data-t="explore">Ireki atlasa</a>
       </div>
     </div>
@@ -64,7 +65,13 @@
         </select>
       </div>
     </div>
+    <details id="memory">
+      <summary><span data-t="lostPlaces">Gasteiz desagertua</span> <b>19</b></summary>
+      <p data-t="lostNote">Desagertutako eta eraldatutako lekuak. Urteak irekierari, eraispenari edo beste aldaketa bati dagozkio. Mapako kokapen batzuk gutxi gorabeherakoak dira.</p>
+      <div id="memoryList"></div>
+    </details>
     <div class="storyGrid8" id="storyCards"></div>
+    <button id="moreStories" type="button" aria-controls="storyCards" aria-expanded="false">+</button>
     <p role="status" id="noStories" hidden data-t="noStories">Ez dago emaitzarik. Saiatu beste izen batekin edo ireki atlasa.</p>
     <a href="#jauziak" data-t="jumpsEntry">Ikusi hiriaren 3 jauziak</a>
     · <a href="#atlasa" data-t="routeEntry">Egin ibilbidea</a>
@@ -123,6 +130,7 @@
           <div class="year right" id="todayYear">2024</div>
         </div>
         <div class="mapTools">
+          <a id="openStreet" href="atlas-02?street=1&amp;lang=eu" data-t="streetEntry">Street View · Hautatu puntua</a>
           <button type="button" id="thenNow" aria-pressed="false" data-t="then">Ikusi lehen</button>
           <button type="button" id="zoomStop" aria-pressed="false" data-t="zoom">Hurbildu geldialdira</button>
         </div>
@@ -259,6 +267,7 @@
 </footer>
 <script>
 function atlasLanguage(){
+ document.getElementById('openStreet').href='atlas-02?street=1&lang='+document.documentElement.lang;
  document.querySelectorAll('[data-atlas]').forEach(a=>a.href='atlas-02?lang='+document.documentElement.lang);
 }
 document.addEventListener('DOMContentLoaded',atlasLanguage);

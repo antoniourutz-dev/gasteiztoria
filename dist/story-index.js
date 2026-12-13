@@ -30,6 +30,7 @@ const cityStories = [
       "langileak"
     ],
     "cover": "city/photos/zaramaga-primera-piedra.webp",
+    "featured": false,
     "credit": "Schommer Koch · Photo Araba"
   },
   {
@@ -59,6 +60,7 @@ const cityStories = [
       "1968"
     ],
     "cover": "city/photos/casino-artista-1909.webp",
+    "featured": false,
     "credit": "Pío Luis Larrañaga · Thomas-Barcelona · Photo Araba"
   },
   {
@@ -92,6 +94,7 @@ const cityStories = [
       "1202"
     ],
     "cover": "city/photos/santa-maria.webp",
+    "featured": false,
     "credit": "López de Guereñu · Photo Araba"
   },
   {
@@ -122,6 +125,7 @@ const cityStories = [
       "1889"
     ],
     "cover": "city/photos/arana-trenico-barreras-1960.webp",
+    "featured": false,
     "credit": "Fondo Schommer Koch · Photo Araba"
   },
   {
@@ -154,6 +158,7 @@ const cityStories = [
       "1993"
     ],
     "cover": "city/photos/fabrica-fournier-san-cristobal-286785.webp",
+    "featured": false,
     "credit": "Fondo Alfaro-Fournier (autor no indicado) · Photo Araba"
   },
   {
@@ -185,6 +190,7 @@ const cityStories = [
       "1899"
     ],
     "cover": "city/photos/abastos-fachada-1963.webp",
+    "featured": false,
     "credit": "Alberto Schommer Koch · Photo Araba"
   },
   {
@@ -216,6 +222,7 @@ const cityStories = [
       "2025"
     ],
     "cover": "city/2001.webp",
+    "featured": false,
     "credit": "geoEuskadi"
   },
   {
@@ -248,6 +255,198 @@ const cityStories = [
       "Arcaya"
     ],
     "cover": "city/photos/arkaia-portada-romanica-1940-60.webp",
+    "featured": false,
     "credit": "Gerardo López de Guereñu Galarraga · Photo Araba"
+  },
+  {
+    "id": "general-alava",
+    "title": {
+      "eu": "Zergatik amaitzen zen kalea etxe baten aurrean?",
+      "es": "¿Por qué terminaba la calle delante de una casa?"
+    },
+    "places": [
+      "general-alava-prolongacion-1959",
+      "foto/general-alava-antes",
+      "foto/general-alava-fuente"
+    ],
+    "name": {
+      "eu": "Alaba Jenerala",
+      "es": "General Álava"
+    },
+    "period": "1957–1959",
+    "start": 1957,
+    "aliases": [
+      "Dato",
+      "Foruak",
+      "Fueros",
+      "Ortiz de Zúñiga",
+      "Independencia",
+      "kaleak",
+      "calles"
+    ],
+    "cover": "city/photos/general-alava-antes.webp",
+    "featured": true,
+    "credit": "Schommer Koch · Photo Araba"
+  },
+  {
+    "id": "abetxuko",
+    "title": {
+      "eu": "Zer ikusten zen hiritik kanpoko muinotik?",
+      "es": "¿Qué se veía desde la colina de Abetxuko?"
+    },
+    "places": [
+      "abetxuko",
+      "puente-viejo-abetxuko",
+      "centro-civico-abetxuko-cooperativa",
+      "barrio/Abetxuko",
+      "foto/abetxuko-panorama"
+    ],
+    "name": {
+      "eu": "Abetxuko",
+      "es": "Abetxuko"
+    },
+    "period": "1950–2017",
+    "start": 1950,
+    "aliases": [
+      "Abetxuco",
+      "Zadorra",
+      "auzoak",
+      "barrios",
+      "Cooperativa",
+      "puente",
+      "zubia"
+    ],
+    "cover": "city/photos/abetxuko-panorama.webp",
+    "featured": true,
+    "credit": "López de Guereñu · Photo Araba"
+  },
+  {
+    "id": "zeledon",
+    "title": {
+      "eu": "Zer falta da 1920ko argazki honetan?",
+      "es": "¿Qué falta en esta foto de 1920?"
+    },
+    "places": [
+      "virgen-blanca",
+      "san-miguel",
+      "foto/virgen-blanca"
+    ],
+    "name": {
+      "eu": "Andre Maria Zuria",
+      "es": "Virgen Blanca"
+    },
+    "period": "1917–1957",
+    "start": 1917,
+    "aliases": [
+      "Celedón",
+      "Zeledon",
+      "fiestas",
+      "jaiak",
+      "San Miguel",
+      "Los Tímidos",
+      "tradición",
+      "ohiturak"
+    ],
+    "cover": "city/photos/virgen-blanca.webp",
+    "featured": true,
+    "credit": "Librería General (Vitoria) · Photo Araba"
+  },
+  {
+    "id": "vesa",
+    "title": {
+      "eu": "Zein zen zinemako sarrera eta zein antzokikoa?",
+      "es": "¿Cuál era la puerta del cine y cuál la del teatro?"
+    },
+    "places": [
+      "gran-cinema-vesa-opera-1951",
+      "teatro-principal",
+      "foto/san-prudencio-solar-vesa-160176",
+      "foto/san-prudencio-entrada-vesa-160177"
+    ],
+    "name": {
+      "eu": "Gran Cinema Vesa",
+      "es": "Gran Cinema Vesa"
+    },
+    "period": "1944–1988",
+    "start": 1944,
+    "aliases": [
+      "cine",
+      "zinema",
+      "San Prudencio",
+      "Teatro Principal",
+      "antzokia",
+      "Vesa",
+      "Ópera"
+    ],
+    "cover": "city/photos/san-prudencio-solar-vesa-160176.webp",
+    "featured": true,
+    "credit": "Alberto Schommer Koch · Photo Araba"
+  },
+  {
+    "id": "autobuses",
+    "title": {
+      "eu": "Zergatik zeuden autobusak gaur museoa dagoen tokian?",
+      "es": "¿Por qué había autobuses donde hoy hay un museo?"
+    },
+    "places": [
+      "estacion-autobuses-calle-francia",
+      "estacion-provisional-autobuses-los-herran",
+      "estacion-autobuses-euskaltzaindia-2015",
+      "artium",
+      "foto/autobuses-francia-fachada-160443",
+      "foto/autobuses-francia-darsenas-160442",
+      "foto/autobuses-francia-calle-160440"
+    ],
+    "name": {
+      "eu": "Frantzia kalea",
+      "es": "Calle Francia"
+    },
+    "period": "1950–2015",
+    "start": 1950,
+    "aliases": [
+      "autobuses",
+      "autobusak",
+      "Artium",
+      "Francia",
+      "Frantzia",
+      "Los Herrán",
+      "Euskaltzaindia",
+      "geltokia"
+    ],
+    "cover": "city/photos/autobuses-francia-fachada-160443.webp",
+    "featured": false,
+    "credit": "Alberto Schommer Koch · Photo Araba"
+  },
+  {
+    "id": "maistrak",
+    "title": {
+      "eu": "Non ikasten zuten maistrek eskolak ematen?",
+      "es": "¿Dónde aprendían a enseñar las maestras?"
+    },
+    "places": [
+      "escuela-magisterio-villa-nieves",
+      "escuela-normal-maestras-campillo-1864",
+      "foto/magisterio-villa-nieves-99573"
+    ],
+    "name": {
+      "eu": "Gasteizko maistrak",
+      "es": "Las maestras de Vitoria"
+    },
+    "period": "1847–1960",
+    "start": 1847,
+    "aliases": [
+      "maestras",
+      "mujeres",
+      "emakumeak",
+      "hezkuntza",
+      "escuela",
+      "irakasleak",
+      "Magisterio",
+      "Campillo",
+      "Villa Nieves"
+    ],
+    "cover": "city/photos/magisterio-villa-nieves-99573.webp",
+    "featured": false,
+    "credit": "Alberto Schommer Koch · Photo Araba"
   }
 ];

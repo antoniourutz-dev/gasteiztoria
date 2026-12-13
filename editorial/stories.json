@@ -606,5 +606,577 @@
       "erromanikoa",
       "Arcaya"
     ]
+  },
+  {
+    "id": "general-alava",
+    "period": "1957–1959",
+    "years": [
+      "1958",
+      "1968"
+    ],
+    "places": [
+      "general-alava-prolongacion-1959",
+      "foto/general-alava-antes",
+      "foto/general-alava-fuente"
+    ],
+    "photos": [
+      "general-alava-antes",
+      "general-alava-fuente"
+    ],
+    "related": "casino",
+    "start": 1957,
+    "aliases": [
+      "Dato",
+      "Foruak",
+      "Fueros",
+      "Ortiz de Zúñiga",
+      "Independencia",
+      "kaleak",
+      "calles"
+    ],
+    "name": {
+      "eu": "Alaba Jenerala",
+      "es": "General Álava"
+    },
+    "title": {
+      "eu": "Zergatik amaitzen zen kalea etxe baten aurrean?",
+      "es": "¿Por qué terminaba la calle delante de una casa?"
+    },
+    "lead": {
+      "eu": "Bilatu Almacenes Pelegrín saltokiaren izena lehen argazkiaren eskuinaldean. Handik aurrera begiratuta, etxe batek ixten du ikuspegia. Dato kaleraino iristen zen orduan Alaba Jeneralaren kalea.",
+      "es": "Busca a la derecha el letrero de Almacenes Pelegrín. Al fondo, una casa cierra la vista. Hasta ahí, hasta la calle Dato, llegaba General Álava."
+    },
+    "heading": {
+      "eu": "Etxadi bat zeharkatu zuen kaleak",
+      "es": "Una calle a través de una manzana"
+    },
+    "first": {
+      "eu": "Dato eta Foru kaleak zuzenean lotzeko, bien arteko etxadian pasabide bat ireki behar izan zuten. Hainbat eraikin eraitsi zituzten, besteak beste Pedro Ortiz de Zúñigaren etxea. 1958ko aireko irudian, saiatu gaurko kalearen lerroari jarraitzen.",
+      "es": "Para comunicar Dato con Fueros se abrió paso a través de la manzana que las separaba. Entre los inmuebles derribados estaba el chalet de Pedro Ortiz de Zúñiga. Intenta seguir en la vista aérea de 1958 la línea que hoy recorre la calle."
+    },
+    "second": {
+      "eu": "1959ko abuztuan, kale berriak iturri bat zuen amaieran, Foru eta Independentzia kaleekin bat egiten zuen tokian. Bigarren argazkia hilaren 26koa da. Orain, alderatu bi irudietan kaleak eskaintzen duen ikuspegia.",
+      "es": "En agosto de 1959 el nuevo tramo terminaba en una fuente donde se encuentran Fueros e Independencia. La segunda foto es del día 26 de aquel mes. Compara hasta dónde alcanzaba la vista antes y después de abrir la calle."
+    },
+    "aside": {
+      "eu": "Obrak koloretan",
+      "es": "Las obras se filmaron en color"
+    },
+    "detail": {
+      "eu": "Juan Manuel Alfarok lanak filmatu zituen. Arabako Artxiboak Benetako kolorea proiektuan berreskuratu zituen irudiak. Bi argazkien artean gertatutakoa mugimenduan ikusteko modua da.",
+      "es": "Juan Manuel Alfaro filmó la transformación. El Archivo de Álava recuperó esas imágenes en El color auténtico. La película permite ver en movimiento lo que ocurrió entre las dos fotografías."
+    },
+    "sources": [
+      [
+        "Vitoria en fotos · Pedro Ortiz",
+        "https://vitoriaenfotos.blogspot.com/2019/01/chalet-de-don-pedro-ortiz.html?m=0"
+      ],
+      [
+        {
+          "es": "Archivo de Álava · El color auténtico",
+          "eu": "Arabako Artxiboa · Benetako kolorea"
+        },
+        "https://web.araba.eus/es/cultura/el-color-autentico"
+      ],
+      [
+        {
+          "es": "Diputación Foral de Álava · La apertura de General Álava",
+          "eu": "Arabako Foru Aldundia · Alaba Jeneralaren kalearen irekiera"
+        },
+        "https://www.araba.eus/publicar/photoaraba/photoaraba.pdf#page=23"
+      ]
+    ],
+    "featured": true
+  },
+  {
+    "id": "abetxuko",
+    "period": "1950–2017",
+    "years": [
+      "1968",
+      "1989"
+    ],
+    "places": [
+      "abetxuko",
+      "puente-viejo-abetxuko",
+      "centro-civico-abetxuko-cooperativa",
+      "barrio/Abetxuko",
+      "foto/abetxuko-panorama"
+    ],
+    "photos": [
+      "abetxuko-panorama"
+    ],
+    "related": "zaramaga",
+    "start": 1950,
+    "aliases": [
+      "Abetxuco",
+      "Zadorra",
+      "auzoak",
+      "barrios",
+      "Cooperativa",
+      "puente",
+      "zubia"
+    ],
+    "name": {
+      "eu": "Abetxuko",
+      "es": "Abetxuko"
+    },
+    "title": {
+      "eu": "Zer ikusten zen hiritik kanpoko muinotik?",
+      "es": "¿Qué se veía desde la colina de Abetxuko?"
+    },
+    "lead": {
+      "eu": "San Migel elizako dorrea nabarmentzen da etxeen gainetik. Atzean, Gorbeia elurtuta. Irudiak herri zaharra erakusten du. Handik gertu, beste Abetxuko bat hazi zen XX. mendearen erdialdean.",
+      "es": "La torre de San Miguel sobresale entre las casas. Detrás se distingue el Gorbea nevado. Es el antiguo pueblo. Muy cerca creció otro Abetxuko a mediados del siglo XX."
+    },
+    "heading": {
+      "eu": "Ibaiaren bi aldeak",
+      "es": "Las dos orillas"
+    },
+    "first": {
+      "eu": "Hiria iparralderantz zabaltzean, etxebizitza berriak eraiki zituzten erdiguneko kale sare trinkotik urrun. Zadorra zeharkatzeko bidea lehendik zegoen. Harrizko zubia Gasteiztik iparraldera zihoan bide zaharraren parte zen.",
+      "es": "La expansión residencial hacia el norte llevó las nuevas viviendas lejos de las últimas calles del centro. El camino para atravesar el Zadorra ya existía. El puente de piedra formaba parte de la antigua salida de Vitoria hacia el norte."
+    },
+    "second": {
+      "eu": "Auzoko topaguneak ere pixkanaka sortu ziren. 1987an gizarte eta kultura jardueretarako egoitza eraiki zuten Kooperatibaren plazan. Sei urte geroago kiroldegia eraiki zuten beste leku batean, ibaitik gertu.",
+      "es": "Los lugares de encuentro llegaron por etapas. En 1987 se levantó la sede sociocultural en la plaza de la Cooperativa. Seis años después se construyó el polideportivo en otro punto, cerca del río."
+    },
+    "aside": {
+      "eu": "Hiru arku, urari bidea emateko",
+      "es": "Tres arcos para dejar pasar el agua"
+    },
+    "detail": {
+      "eu": "2017an URAk zubi zaharreko hiru arku nagusiak zaharberritu eta ingurua egokitu zuen, uraldietan urak errazago igaro zitezen. Bilatu harrizko zubia gaurko zubiaren ekialdean.",
+      "es": "En 2017 URA restauró los tres arcos principales y acondicionó el entorno para facilitar el paso del agua en las crecidas. Busca el puente de piedra al este del moderno."
+    },
+    "sources": [
+      [
+        {
+          "es": "Ayuntamiento · Crecimiento y población",
+          "eu": "Udala · Hiri-hazkundea eta biztanleria"
+        },
+        "https://www.vitoria-gasteiz.org/docs/wb021/contenidosEstaticos/adjuntos/es/39/71/93971.pdf#page=29"
+      ],
+      [
+        {
+          "es": "URA · restauración de 2017",
+          "eu": "URA · 2017ko zaharberritzea"
+        },
+        "https://www.uragentzia.euskadi.eus/noticia/2017/finaliza-el-acondicionamiento-hidraulico-y-arquitectonico-del-puente-antiguo-de-abetxuko/webura00-contents/es/"
+      ],
+      [
+        {
+          "es": "Ayuntamiento · plano de patrimonio, elemento 558",
+          "eu": "Udala · ondarearen planoa, 558. elementua"
+        },
+        "https://www.vitoria-gasteiz.org/http/wb021/contenidosEstaticos/especial/pgou/2025/Definitivo/Planos/PGOU_Definitiva_PPC_Planos_de_patrimonio_cultural.pdf#page=13"
+      ],
+      [
+        {
+          "es": "Ayuntamiento · historia del centro cívico Abetxuko",
+          "eu": "Udala · Abetxukuko gizarte-etxearen historia"
+        },
+        "https://www.vitoria-gasteiz.org/http/wb021/contenidosEstaticos/adjuntos/es/38/62/3862.pdf#page=8"
+      ],
+      [
+        {
+          "es": "Ayuntamiento · centro cívico Abetxuko",
+          "eu": "Udala · Abetxukuko gizarte-etxea"
+        },
+        "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=u_5bc3b646_131fa0c5dc0__7fc6"
+      ]
+    ],
+    "featured": true
+  },
+  {
+    "id": "zeledon",
+    "period": "1917–1957",
+    "years": [
+      "1956-57",
+      "2025"
+    ],
+    "places": [
+      "virgen-blanca",
+      "san-miguel",
+      "foto/virgen-blanca"
+    ],
+    "photos": [
+      "virgen-blanca"
+    ],
+    "related": "general-alava",
+    "start": 1917,
+    "aliases": [
+      "Celedón",
+      "Zeledon",
+      "fiestas",
+      "jaiak",
+      "San Miguel",
+      "Los Tímidos",
+      "tradición",
+      "ohiturak"
+    ],
+    "name": {
+      "eu": "Andre Maria Zuria",
+      "es": "Virgen Blanca"
+    },
+    "title": {
+      "eu": "Zer falta da 1920ko argazki honetan?",
+      "es": "¿Qué falta en esta foto de 1920?"
+    },
+    "lead": {
+      "eu": "Gasteizko Guduaren monumentua hor dago jada. San Migel ere bai. Baina abuztuaren 4an denok begiratzen dugun tokian ez zen oraindik aterkidun panpinarik jaisten.",
+      "es": "Ya está el monumento a la Batalla de Vitoria. También San Miguel. Pero por donde hoy miramos cada 4 de agosto todavía no bajaba ningún muñeco con paraguas."
+    },
+    "heading": {
+      "eu": "Plaza zaharra, ohitura berriagoa",
+      "es": "Una costumbre más joven que la plaza"
+    },
+    "first": {
+      "eu": "Aspaldi azoka egiten zen hemen. Aldamenean Plaza Berria eraiki zutenean, azokarako tartea txikitu egin zen. 1917an inauguratu zuten erdiko monumentua. Hiru urte geroagokoa da artxiboak datatutako irudia.",
+      "es": "Aquí se celebraba el mercado. Al construirse la plaza Nueva al lado, el espacio del mercado se redujo. En 1917 se inauguró el monumento central. El archivo fecha la imagen tres años después."
+    },
+    "second": {
+      "eu": "1957an Los Tímidos kuadrillako bederatzi lagunek festari hasiera emateko modu bat asmatu zuten. Blusa jantzita eta aterkia zabalik, baserritar baten itxurako panpina jaitsiko zen plazara. Horrela hasi zen Zeledonen jaitsiera.",
+      "es": "En 1957 nueve amigos de la cuadrilla Los Tímidos idearon una forma de abrir las fiestas. Un muñeco vestido de aldeano, con blusa y paraguas abierto, descendería sobre la plaza. Así empezó la bajada de Celedón."
+    },
+    "aside": {
+      "eu": "Panpinatik pertsonara",
+      "es": "Del muñeco a la persona"
+    },
+    "detail": {
+      "eu": "Jaitsieraren jokoak bi protagonista ditu. Airean panpina ikusten dugu. Gero, pertsona batek hartzen du haren lekua. José Luis Isasi izan zen lehenengoa. Aspaldiko ohitura dirudien arren, argazkiko plazak hamarkadak eman zituen jaitsierarik gabe.",
+      "es": "La gracia del recorrido está en el relevo. Por el aire viaja un muñeco. Después, una persona toma su lugar. José Luis Isasi fue el primero. Aunque la costumbre parezca antiquísima, la plaza de la foto pasó décadas sin esa bajada."
+    },
+    "sources": [
+      [
+        "Ararteko · 50",
+        "https://repositorio.ararteko.eus/cgi-bin/koha/opac-retrieve-file.pl?id=008788#page=50"
+      ],
+      [
+        "Gasteizko Udala · 14",
+        "https://www.vitoria-gasteiz.org/http/wb021/contenidosEstaticos/adjuntos/es/41/35/4135.pdf#page=14"
+      ],
+      [
+        {
+          "es": "Ayuntamiento · Plazas de la ciudad",
+          "eu": "Udala · Hiriko plazak"
+        },
+        "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=a810c37_125fceffe0c__7fc7"
+      ],
+      [
+        {
+          "es": "Ayuntamiento · San Miguel",
+          "eu": "Udala · San Migel"
+        },
+        "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=u_63bbbc03_1648793fbea__7cf2"
+      ],
+      [
+        {
+          "es": "Gobierno Vasco · Casco histórico",
+          "eu": "Eusko Jaurlaritza · Alde Zaharra"
+        },
+        "https://www.euskadi.eus/gobierno-vasco/-/conjunto-del-casco-historico-de-vitoria/vitoria/"
+      ]
+    ],
+    "featured": true
+  },
+  {
+    "id": "vesa",
+    "period": "1944–1988",
+    "years": [
+      "1945-46",
+      "1968"
+    ],
+    "places": [
+      "gran-cinema-vesa-opera-1951",
+      "teatro-principal",
+      "foto/san-prudencio-solar-vesa-160176",
+      "foto/san-prudencio-entrada-vesa-160177"
+    ],
+    "photos": [
+      "san-prudencio-solar-vesa-160176",
+      "san-prudencio-entrada-vesa-160177"
+    ],
+    "related": "autobuses",
+    "start": 1944,
+    "aliases": [
+      "cine",
+      "zinema",
+      "San Prudencio",
+      "Teatro Principal",
+      "antzokia",
+      "Vesa",
+      "Ópera"
+    ],
+    "name": {
+      "eu": "Gran Cinema Vesa",
+      "es": "Gran Cinema Vesa"
+    },
+    "title": {
+      "eu": "Zein zen zinemako sarrera eta zein antzokikoa?",
+      "es": "¿Cuál era la puerta del cine y cuál la del teatro?"
+    },
+    "lead": {
+      "eu": "San Prudentzio kalean bi zenbaki besterik ez ziren behar lagunekin hitzordua nahasteko. 29an antzokia zegoen. 31n, berriz, arku erraldoi baten azpitik sartzen zen zinemara.",
+      "es": "En San Prudencio bastaba equivocarse en un número para perder de vista a la cuadrilla. El 29 era el teatro. En el 31 se entraba al cine bajo un enorme arco."
+    },
+    "heading": {
+      "eu": "Zuhaitzak zeuden tokian",
+      "es": "Donde había árboles"
+    },
+    "first": {
+      "eu": "1944ko irudian zuhaitzak ikusten dira antzokiaren ondoan. Urte hartan sinatu zuten Jesús Guineak eta Emilio de Apraizek zinema berriaren proiektua. Gran Cinema Vesa 1951n ireki zuten.",
+      "es": "La foto de 1944 muestra un solar arbolado junto al teatro. Ese año Jesús Guinea y Emilio de Apraiz firmaron el proyecto de la nueva sala. El Gran Cinema Vesa abrió en 1951."
+    },
+    "second": {
+      "eu": "1958ko abenduaren 26ko argazkian bi fatxadak elkarren ondoan ikus daitezke. Zinemak 1982an itxi zituen ateak. 1988an saldu ondoren, dendak eta bulegoak egokitu zituzten eraikinean.",
+      "es": "En la fotografía del 26 de diciembre de 1958 ya puedes distinguir las dos fachadas contiguas. El cine cerró en 1982. Tras la venta de 1988, el edificio se destinó a comercios y oficinas."
+    },
+    "aside": {
+      "eu": "Bi estreinaldi 1951n",
+      "es": "Dos estrenos en 1951"
+    },
+    "detail": {
+      "eu": "Aldameneko antzokiak ere izena estreinatu zuen urte hartan. 1918an Teatro Nuevo izenarekin ireki zuten. 1951n Principal izena hartu zuen, beste orube batean egondako antzokiaren oroimenez.",
+      "es": "Ese mismo año el vecino también estrenó algo, su nombre. El teatro había abierto en 1918 como Teatro Nuevo. En 1951 tomó el nombre de Principal en recuerdo del que había existido en otro solar."
+    },
+    "sources": [
+      [
+        {
+          "es": "Ayuntamiento · historia y proyectos del antiguo cine",
+          "eu": "Udala · zinema zaharraren historia eta proiektuak"
+        },
+        "https://www.vitoria-gasteiz.org/docs/wb021/contenidosEstaticos/adjuntos/eu/37/52/93752.pdf#page=5"
+      ],
+      [
+        {
+          "es": "Ayuntamiento · ficha del edificio Ópera-Cinema Vesa",
+          "eu": "Udala · Ópera-Cinema Vesa eraikinaren fitxa"
+        },
+        "https://www.vitoria-gasteiz.org/docs/wb021/contenidosEstaticos/adjuntos/es/47/41/94741.pdf#page=1"
+      ],
+      [
+        {
+          "es": "Ayuntamiento · Teatro Principal",
+          "eu": "Udala · Principal antzokia"
+        },
+        "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=b864f49_1468923428a__7f96"
+      ]
+    ],
+    "featured": true
+  },
+  {
+    "id": "autobuses",
+    "period": "1950–2015",
+    "years": [
+      "1968",
+      "2025"
+    ],
+    "places": [
+      "estacion-autobuses-calle-francia",
+      "estacion-provisional-autobuses-los-herran",
+      "estacion-autobuses-euskaltzaindia-2015",
+      "artium",
+      "foto/autobuses-francia-fachada-160443",
+      "foto/autobuses-francia-darsenas-160442",
+      "foto/autobuses-francia-calle-160440"
+    ],
+    "photos": [
+      "autobuses-francia-fachada-160443",
+      "autobuses-francia-darsenas-160442",
+      "autobuses-francia-calle-160440"
+    ],
+    "related": "trenico",
+    "start": 1950,
+    "aliases": [
+      "autobuses",
+      "autobusak",
+      "Artium",
+      "Francia",
+      "Frantzia",
+      "Los Herrán",
+      "Euskaltzaindia",
+      "geltokia"
+    ],
+    "name": {
+      "eu": "Frantzia kalea",
+      "es": "Calle Francia"
+    },
+    "title": {
+      "eu": "Zergatik zeuden autobusak gaur museoa dagoen tokian?",
+      "es": "¿Por qué había autobuses donde hoy hay un museo?"
+    },
+    "lead": {
+      "eu": "Bilatu arkuak lehenengo irudian. Gero sartu bigarrenean. Estalkiaren azpian bi autobus daude zain. Frantzia kaleko 24an, gaur Artium dagoen orubean, autobus geltokia zegoen.",
+      "es": "Localiza los arcos en la primera foto y entra en la segunda. Dos autobuses esperan bajo las cerchas. En el antiguo número 24 de la calle Francia, en el solar que ocupa Artium, estaba la estación de autobuses."
+    },
+    "heading": {
+      "eu": "Geltoki bat, hiru helbide",
+      "es": "Una estación, tres direcciones"
+    },
+    "first": {
+      "eu": "1993an Herrandarren kalean behin-behineko geltokia ireki zuten. Autobusak lekuz aldatuta, Frantzia kaleko orubeak beste erabilera bat har zezakeen. 1999an Udalak zerbitzu publikoko ondasunen zerrendatik atera zuen.",
+      "es": "En 1993 abrió la estación provisional de Los Herrán. El traslado liberó el solar de Francia para otros usos. En 1999 el Ayuntamiento retiró su clasificación como bien de servicio público."
+    },
+    "second": {
+      "eu": "2015eko martxoaren 16an itxi zuten Herrandarren kaleko geltokia. Egun berean hasi ziren autobusak Euskaltzaindia plazatik irteten. Horrela iritsi zen geltokia Lakua eta Gazalbide ingurura.",
+      "es": "El 16 de marzo de 2015 cerró Los Herrán. Ese mismo día empezó a funcionar la estación de la plaza de Euskaltzaindia. Las salidas interurbanas se desplazaron así al entorno de Lakua y Gazalbide."
+    },
+    "aside": {
+      "eu": "Behin-behinekoa, bi hamarkadaz",
+      "es": "Más de dos décadas de provisionalidad"
+    },
+    "detail": {
+      "eu": "Herrandarren kaleko eraikinak ere beste bizitza bat izan zuen. Autobusak joan ondoren, haurrentzako jolasleku estalia egokitu zuten bertan eta, geroago, bizikletentzako aparkalekua.",
+      "es": "El edificio provisional sobrevivió a los autobuses. Se reutilizó para un parque infantil cubierto y, más tarde, para guardar bicicletas."
+    },
+    "sources": [
+      [
+        {
+          "es": "Acta municipal · solar de Francia 24",
+          "eu": "Udal-akta · Frantzia kaleko 24ko orubea"
+        },
+        "https://www.vitoria-gasteiz.org/wb004/docs/es/Acta-2571.pdf#page=46"
+      ],
+      [
+        {
+          "es": "Ayuntamiento · de la calle Francia a Artium",
+          "eu": "Udala · Frantzia kaletik Artiumera"
+        },
+        "https://www.vitoria-gasteiz.org/http/wb021/contenidosEstaticos/adjuntos/es/53/45/5345.pdf#page=9"
+      ],
+      [
+        {
+          "es": "Síndico municipal · origen provisional de la terminal",
+          "eu": "Udal sindikoa · geltokiaren behin-behineko izaera"
+        },
+        "https://www.vitoria-gasteiz.org/docs/wb021/contenidosEstaticos/adjuntos/es/43/87/4387.pdf#page=30"
+      ],
+      [
+        {
+          "es": "Ayuntamiento · parque y aparcabicis en Los Herrán",
+          "eu": "Udala · Los Herrango haur-parkea eta bizikleta-aparkalekua"
+        },
+        "https://blogs.vitoria-gasteiz.org/medios/2025/03/27/el-parque-infantil-cubierto-de-la-calle-los-herran-abre-de-nuevo-sus-instalaciones-desde-este-fin-de-semana/"
+      ],
+      [
+        {
+          "es": "Ayuntamiento · cambio de terminal el 16 de marzo de 2015",
+          "eu": "Udala · autobus-geltokiaren 2015eko martxoaren 16ko lekualdaketa"
+        },
+        "https://www.vitoria-gasteiz.org/wb004/docs/es/Acta-5549.pdf#page=10"
+      ],
+      [
+        {
+          "es": "Ayuntamiento · plano de situación de la terminal",
+          "eu": "Udala · autobus-geltokiaren kokapen-planoa"
+        },
+        "https://www.vitoria-gasteiz.org/docs/wb021/contenidosEstaticos/adjuntos/es/55/29/105529.pdf#page=8"
+      ],
+      [
+        {
+          "es": "Artium · Programa de 2002",
+          "eu": "Artium · 2002ko programa"
+        },
+        "https://www.artium.eus/images/historico/pdfs/melodrama.pdf#page=1"
+      ],
+      [
+        {
+          "es": "Artium · Apertura del museo",
+          "eu": "Artium · Museoaren irekiera"
+        },
+        "https://artium.eus/es/publicaciones/item/55662-francesco-petrarca-la-ascension-al-mont-ventoux"
+      ]
+    ]
+  },
+  {
+    "id": "maistrak",
+    "period": "1847–1960",
+    "years": [
+      "1958",
+      "1968"
+    ],
+    "places": [
+      "escuela-magisterio-villa-nieves",
+      "escuela-normal-maestras-campillo-1864",
+      "foto/magisterio-villa-nieves-99573"
+    ],
+    "photos": [
+      "magisterio-villa-nieves-99573"
+    ],
+    "related": "abetxuko",
+    "start": 1847,
+    "aliases": [
+      "maestras",
+      "mujeres",
+      "emakumeak",
+      "hezkuntza",
+      "escuela",
+      "irakasleak",
+      "Magisterio",
+      "Campillo",
+      "Villa Nieves"
+    ],
+    "name": {
+      "eu": "Gasteizko maistrak",
+      "es": "Las maestras de Vitoria"
+    },
+    "title": {
+      "eu": "Non ikasten zuten maistrek eskolak ematen?",
+      "es": "¿Dónde aprendían a enseñar las maestras?"
+    },
+    "lead": {
+      "eu": "Argazkian horma bat desegiten ari dira. Atzean eraikin berri bat hazten ari da. 1960ko ekainaren 24a da, Villa Nieveseko orubean. Irakasleen prestakuntzak ordurako mende bat baino gehiago zeraman hirian.",
+      "es": "En primer plano desmontan una tapia. Al fondo crecen las alas de un nuevo edificio. Es el 24 de junio de 1960 en el solar de Villa Nieves. La ciudad llevaba más de un siglo formando docentes."
+    },
+    "heading": {
+      "eu": "Hedegile kaletik Landatxora",
+      "es": "De Zapatería a El Campillo"
+    },
+    "first": {
+      "eu": "1847an maisuentzako eskola sortu zen Errementari kalean. Emakumeentzako Eskola Normala 1856an ireki zuten. Lehen eskolak Hedegile kalean eman zituzten. 1864an irakaskuntzarako propio eraikitako egoitzara aldatu ziren, Landatxora.",
+      "es": "En 1847 se creó la escuela de maestros en Herrería. La Escuela Normal de Maestras abrió en 1856. Las primeras alumnas acudían a Zapatería. En 1864 se trasladaron a un edificio construido para la enseñanza en El Campillo."
+    },
+    "second": {
+      "eu": "Landatxoko egoitzak nesken eskola bat zuen atxikita. Han egiten zituzten praktikak etorkizuneko maistrek. Horrela, ikasgelan ikasitakoa haurrekin probatzeko aukera zuten.",
+      "es": "La sede de El Campillo tenía anexa una escuela de niñas. Allí hacían las prácticas las futuras maestras. Podían pasar de estudiar cómo se daba una clase a impartirla ante las alumnas."
+    },
+    "aside": {
+      "eu": "Bi eraikin bereizteko pista",
+      "es": "Una pista para distinguir las dos sedes"
+    },
+    "detail": {
+      "eu": "Argazkia Villa Nievesen egin zuten. Landatxoko egoitza zaharra, berriz, Frai Zakarias Martinez kaleko 3an dago. 1986an udal bulegoetarako egokitu zuten.",
+      "es": "La fotografía corresponde a Villa Nieves. La antigua sede de El Campillo está en Fray Zacarías Martínez, 3. En 1986 se rehabilitó para dependencias municipales."
+    },
+    "sources": [
+      [
+        {
+          "es": "EHU · historia de la Facultad de Educación y Deporte",
+          "eu": "EHU · Hezkuntza eta Kirol Fakultatearen historia"
+        },
+        "https://www.ehu.eus/es/web/hezkuntza-eta-kirol-fakultatea/historia"
+      ],
+      [
+        {
+          "es": "EHU · plano de la sede de Educación",
+          "eu": "EHU · Hezkuntza egoitzaren mapa"
+        },
+        "https://www.ehu.eus/es/web/hezkuntza-eta-kirol-fakultatea/kokapena-hezkuntza"
+      ],
+      [
+        {
+          "es": "Ayuntamiento · edificio y rehabilitación",
+          "eu": "Udala · eraikina eta zaharberritzea"
+        },
+        "https://www.vitoria-gasteiz.org/docs/wb021/contenidosEstaticos/adjuntos/es/88/93/88893.pdf#page=10"
+      ],
+      [
+        {
+          "es": "Ayuntamiento · historia de la Escuela de Maestras",
+          "eu": "Udala · Maistren Eskolaren historia"
+        },
+        "https://www.vitoria-gasteiz.org/docs/wb021/contenidosEstaticos/adjuntos/es/29/90/62990.pdf#page=137"
+      ]
+    ]
   }
 ]

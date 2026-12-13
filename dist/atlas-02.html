@@ -85,12 +85,27 @@ button:hover,select:hover,.glass>a:hover{background:#e5eee9}button[aria-pressed=
 #lab #drawer{z-index:15}
 }
 @media(max-height:560px){#tools{display:none}#lab #info.story{max-height:52%}#lab.storyOpen #bar{display:none}}
+#options #street{width:42px;padding:5px;color:#834308}
+#options #street[aria-pressed=true]{background:#ffcb54;color:#132b26}
+#streetHelp{position:absolute;z-index:18;bottom:110px;left:50%;transform:translateX(-50%);width:max-content;max-width:94%;padding:10px 14px;background:#102e28;color:white;border-radius:12px;box-shadow:0 3px 14px #0003;font:500 14px/1.35 system-ui}
+#streetHelp button{color:#ffdc88;text-decoration:underline;padding:4px 8px}
+#streetHelp button:hover{background:#ffffff21}
+#lab.picking #now canvas{cursor:crosshair!important}
+#lab.picking #explore,#lab.picking #tools,#lab.picking #bar,#lab.picking #find{display:none}
+#lab.picking #options{top:10px}
+#lab.picking #options>:not(#street){display:none}
+#lab.picking #streetHelp{bottom:38px}
+@media(max-width:480px){#lab #options{max-width:calc(100% - 16px)}#options button,#options a{padding:5px}}
 </style>
 <body><main id="lab">
 <div id="frame"><div class="map" id="now"></div><div class="map" id="before" hidden></div>
 <div id="separate" hidden><button id="grip" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">‹ ›</button></div></div>
 <nav id="explore" class="glass ui" hidden></nav><form id="find" class="glass ui"><a href="./">Gasteiztoria</a><input type="search" id="placeQuery" autocomplete="off"><button id="go">Buscar</button><div id="placeResults" hidden></div></form>
-<nav class="glass ui" id="options"><button id="layers">Capas</button><button id="hide">Ocultar</button><button id="full">⛶</button><a id="language">EU</a></nav>
+<nav class="glass ui" id="options"><button id="street" aria-pressed="false" aria-describedby="streetTip">
+<svg width="26" height="28" viewBox="0 0 28 30" aria-hidden="true" fill="currentColor">
+<circle cx="14" cy="4" r="3.5"/><path d="M7 12q0-3.5 4-3.5h6q4 0 4 3.5v5h-3v-5h-1v13h-2.5v-7h-1v7H11V12h-1v5H7Z"/>
+<path d="M8 22Q2 23 2 25c0 5 24 5 24 0q0-2-6-3" stroke="currentColor" stroke-width="1.8" fill="none"/></svg></button><button id="layers">Capas</button><button id="hide">Ocultar</button><button id="full">⛶</button><a id="language">EU</a></nav>
+<div id="streetHelp" hidden><span id="streetTip" role="status"></span> <button id="streetCenter"></button><button id="streetCancel"></button></div>
 <button id="restore" hidden>Mostrar menús</button>
 <aside id="drawer" class="glass ui" hidden><button id="shut" style="float:right">×</button><h2 id="layerTitle"></h2>
 <label><input type="checkbox" id="volume"> <span id="volLabel"></span></label>
@@ -281,7 +296,7 @@ function quiet(on){stage.classList.toggle('quiet',on);$('restore').hidden=!on}
 $('hide').onclick=()=>quiet(true);$('restore').onclick=()=>quiet(false);
 $('full').hidden=!document.fullscreenEnabled;
 $('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():stage.requestFullscreen();
-document.onkeydown=e=>{if(e.key==='Escape'){quiet(false);panel(false);if(stage.classList.contains('reviewOpen'))$('catalogToggle').click()}};
+document.onkeydown=e=>{if(e.key==='Escape'){if(picking){streetMode(false);return}quiet(false);panel(false);if(stage.classList.contains('reviewOpen'))$('catalogToggle').click()}};
 
 lookup=mountCatalog({stage,panel,clean:GasteizSearch.clean,projection:{
  project:xy=>map.project(ll(xy)),onMove:f=>map.on('move',f),center:()=>map.getCenter().toArray(),
@@ -423,6 +438,10 @@ function index(){
  begin(t('Atlas histórico','Historia-atlasa'));
  const phase=phases.find(p=>p.id===theme);
  info.append(tag('h2',titleOf(theme)));
+ if(theme==='lost'){
+  const collection=tag('a',t('Los 19 lugares de la colección →','Bildumako 19 lekuak →'));
+  collection.href='./?lang='+lang+'#memory';info.append(collection);
+ }
  if(phase)info.append(tag('strong',txt(phase.date)),tag('p',txt(phase.desc)));
  if(theme==='lost')info.append(tag('p',t('Las marcas identifican lugares de todas las épocas. Los volúmenes naranjas solo aparecen en años con evidencia.','Markek garai guztietako lekuak adierazten dituzte. Bolumen laranjak datuak dauden urteetan baino ez dira agertzen.')));
  rows(group().sort((a,b)=>nameOf(a).localeCompare(nameOf(b),lang)));
@@ -448,6 +467,10 @@ function openStory(e,fly=true){
   read.href='istorioak/'+story.id+'-'+lang+'.html';
   info.append(read);
  }
+ const [lng,lat]=ll(e.anchor);
+ const panorama=tag('a',t('Ver en Google Street View ↗','Ikusi Google Street View-n ↗'));
+ panorama.href=streetURL({lng,lat});panorama.target='_blank';panorama.rel='noopener noreferrer';
+ info.append(panorama);
  if(e.period)info.append(tag('strong',txt(e.period)));
  if(isLost){
   const year=pilots.get(e.id);
@@ -500,7 +523,42 @@ function hitAt(ev){
  const hits=m.queryRenderedFeatures([[x-6,y-6],[x+6,y+6]],{layers:['dots','roofs','zones','focus']});
  const h=hits.find(a=>a.layer.id==='dots')||hits[0];return h&&findEntry(h.properties.key);
 }
-map.on('click',ev=>{const e=hitAt(ev);if(e)openStory(e);else panel(false)});
+// A single click uses the displayed map's geographic position, even on the comparison side.
+const street=$('street');
+let picking=false;
+street.title=t('Street View · Elige un punto del mapa','Street View · Hautatu puntu bat mapan');
+street.setAttribute('aria-label',street.title);
+$('streetTip').textContent=t('Pulsa un punto. Google Street View abrirá la panorámica más cercana en otra pestaña, si existe.','Sakatu puntu bat. Google Street View-k hurbilen dagoen panoramika beste fitxa batean irekiko du, halakorik badago.');
+$('streetCenter').textContent=t('Abrir el centro del mapa','Ireki maparen erdigunea');
+$('streetCancel').textContent=t('Cancelar','Utzi');
+function streetURL({lat,lng}){
+ const url=new URL('https://www.google.com/maps/@');
+ url.search=new URLSearchParams({api:'1',map_action:'pano',viewpoint:lat.toFixed(7)+','+lng.toFixed(7),hl:lang});
+ return url.href;
+}
+function streetMode(on){
+ picking=on;
+ if(on){
+  if(stage.classList.contains('reviewOpen'))$('catalogToggle').click();
+  panel(false);
+ }
+ street.setAttribute('aria-pressed',String(on));
+ stage.classList.toggle('picking',on);
+ $('streetHelp').hidden=!on;
+ if(!on)street.focus({preventScroll:true});
+}
+function openStreet(point){
+ streetMode(false);
+ window.open(streetURL(point),'_blank','noopener,noreferrer');
+}
+street.onclick=()=>streetMode(!picking);
+$('streetCancel').onclick=()=>streetMode(false);
+$('streetCenter').onclick=()=>openStreet(map.getCenter());
+if(params.get('street')==='1')streetMode(true);
+map.on('click',ev=>{
+ if(picking){openStreet(ev.lngLat);return}
+ const e=hitAt(ev);if(e)openStory(e);else panel(false);
+});
 map.on('mousemove',ev=>map.getCanvas().style.cursor=hitAt(ev)?'pointer':'');
 Promise.all([historyReady,placeReady,read('barrios'),read('photos')]).then(([h,places,b,d])=>{
  if(!h||!b||!d||!places.length){guide.hidden=false;guide.textContent=t('Historia no disponible','Historia ez dago erabilgarri');return}
