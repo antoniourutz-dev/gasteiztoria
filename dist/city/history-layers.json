@@ -1160,6 +1160,223 @@
           },
           "source": "otazuInventario",
           "source2": "otazuMunicipio"
+        },
+        {
+          "id": "basilica-san-prudencio-san-andres-armentia",
+          "kind": "point",
+          "category": "iglesias",
+          "anchor": [
+            0.2186754,
+            0.7266544
+          ],
+          "name": {
+            "es": "Basílica de San Prudencio y San Andrés · Armentia",
+            "eu": "San Prudentzio eta San Andres basilika · Armentia"
+          },
+          "period": {
+            "es": "Siglo XII · reforma en el siglo XVIII",
+            "eu": "XII. mendea · XVIII. mendeko eraberritzea"
+          },
+          "desc": {
+            "es": "El templo románico de Armentia data del siglo XII. La reforma culminada en 1776 alteró buena parte del edificio; se conservó la cabecera semicircular y quedan elementos de la portada original.",
+            "eu": "Armentiako eliza erromanikoa XII. mendekoa da. 1776an amaitutako eraberritzeak eraikinaren zati handi bat aldatu zuen; buru erdizirkularra eta jatorrizko atariko zenbait osagai gorde dira."
+          },
+          "context": {
+            "es": "El punto corresponde a la basílica del Camino de Armentia. Las campas de la romería están en su entorno, pero no son parte del edificio.",
+            "eu": "Puntuak Armentiako Bideko basilika adierazten du. Erromeriako zelaiak inguruan daude, baina ez dira eraikinaren parte."
+          },
+          "look": {
+            "es": "En 1956–57, busca el conjunto de Armentia separado del centro urbano. En 2025, compara su relación con las viviendas y los caminos del entorno.",
+            "eu": "1956–57ko irudian, bilatu Armentiako multzoa, hiri erdigunetik aparte. 2025ekoan, alderatu inguruko etxebizitzen eta bideen arteko kokapena."
+          },
+          "source": "armentia-basilica-municipal",
+          "source2": "armentia-reforma-1776"
+        },
+        {
+          "id": "iglesia-natividad-gamarra-gutxia",
+          "kind": "point",
+          "category": "iglesias",
+          "anchor": [
+            0.6999432,
+            0.0931345
+          ],
+          "name": {
+            "es": "Antigua iglesia de la Natividad de Gamarra Menor",
+            "eu": "Gamarra Gutxiko Andre Mariaren Jaiotzaren eliza zaharra"
+          },
+          "period": {
+            "es": "Siglo XIII · portada románica",
+            "eu": "XIII. mendea · atari erromanikoa"
+          },
+          "desc": {
+            "es": "El Ayuntamiento data la parroquia en el siglo XIII y destaca su portada románica. La talla medieval titular se custodia en Gamarra Mayor. Un diagnóstico municipal describe la antigua iglesia en ruinas y señala el valor de su portada.",
+            "eu": "Udalak XIII. mendean kokatzen du parrokia, eta atari erromanikoa nabarmentzen du. Elizaren Erdi Aroko irudi titularra Gamarra Nagusian gordetzen da. Udal diagnostiko batek eliza zaharra hondatuta zegoela jaso zuen, eta atariaren balioa nabarmendu zuen."
+          },
+          "context": {
+            "es": "Se señala el edificio del núcleo de Gamarra Menor. No es la ermita de San José, situada fuera del caserío, ni la parroquia de la Asunción de Gamarra Mayor.",
+            "eu": "Gamarra Gutxiko herriguneko eraikina markatzen da. Ez da herrigunetik kanpoko San Jose baseliza, ezta Gamarra Nagusiko Jasokundearen parrokia ere."
+          },
+          "look": {
+            "es": "Usa 1958 y 2025 para seguir la huella del edificio en el núcleo. La portada se conoce por la documentación patrimonial, no por una imagen aérea.",
+            "eu": "Erabili 1958ko eta 2025eko irudiak eraikinak herrigunean utzitako aztarna ikusteko. Atariaren berri ondare-dokumentazioak ematen du, ez aireko irudiak."
+          },
+          "source": "gamarra-gutxia-natividad-municipal",
+          "source2": "gamarra-gutxia-natividad-pgou"
+        },
+        {
+          "id": "iglesia-san-esteban-betono",
+          "anchor": [
+            0.6250774,
+            0.3749204
+          ],
+          "kind": "point",
+          "category": "iglesias",
+          "name": {
+            "es": "Iglesia de San Esteban de Betoño",
+            "eu": "Betoñuko San Esteban eliza"
+          },
+          "period": {
+            "es": "Portada del XIII · fábrica principal del XVI",
+            "eu": "XIII. mendeko ataria · eraikinaren zati nagusia XVI. mendekoa"
+          },
+          "desc": {
+            "es": "San Esteban conserva la portada del templo del siglo XIII. La mayor parte del edificio y sus pinturas murales corresponden al siglo XVI.",
+            "eu": "San Esteban elizak XIII. mendeko ataria gorde du. Eraikinaren zatirik handiena eta horma-pinturak XVI. mendekoak dira."
+          },
+          "context": {
+            "es": "Es la parroquia histórica del concejo, no la capilla neogótica del antiguo convento. Punto del edificio a partir de © OpenStreetMap.",
+            "eu": "Kontzejuko parrokia historikoa da, ez komentu zaharreko kapera neogotikoa. Eraikinaren puntua: © OpenStreetMap."
+          },
+          "look": {
+            "es": "Compara 1958 y 2025: busca el núcleo del pueblo alrededor de la iglesia y luego el antiguo convento, un poco al oeste.",
+            "eu": "Alderatu 1958 eta 2025: bilatu elizaren inguruko herrigunea, eta gero komentu zaharra, mendebalderago."
+          },
+          "source": "betonoSanEstebanMunicipal",
+          "source2": "betonoSanEstebanPhoto"
+        },
+        {
+          "id": "iglesia-san-juan-bautista-aretxabaleta",
+          "anchor": [
+            0.484043,
+            0.7309372
+          ],
+          "kind": "point",
+          "category": "iglesias",
+          "name": {
+            "es": "Iglesia de San Juan Bautista de Aretxabaleta",
+            "eu": "Aretxabaletako San Joan Bataiatzailearen eliza"
+          },
+          "period": {
+            "es": "Aldea incorporada en 1258 · templo sin fecha de obra confirmada",
+            "eu": "Herrixka 1258an atxikia · elizaren eraikuntza-data egiaztatu gabe"
+          },
+          "desc": {
+            "es": "San Juan Bautista ocupa la parte alta del antiguo núcleo de Aretxabaleta. La aldea pasó a la jurisdicción de Vitoria en 1258. El año se refiere a la incorporación de la aldea, no a la construcción de la iglesia.",
+            "eu": "San Joan Bataiatzailearen eliza Aretxabaletako herrigune zaharraren goialdean dago. Herrixka 1258an sartu zen Gasteizko jurisdikzioan. Data hori herrixkaren atxikipenari dagokio, ez elizaren eraikuntzari."
+          },
+          "context": {
+            "es": "La fotografía de archivo enseña el campanario y los edificios contiguos. El punto marca la parroquia, no la fuente del concejo ni la desaparecida ermita de San Miguel. Ubicación: © OpenStreetMap.",
+            "eu": "Artxiboko argazkiak kanpandorrea eta ondoko eraikinak erakusten ditu. Puntuak parrokia adierazten du, ez kontzejuko iturria, ezta desagertutako San Migel baseliza ere. Kokapena: © OpenStreetMap."
+          },
+          "look": {
+            "es": "En 1958 y 2025, compara el caserío que rodea la iglesia con los bloques nuevos que se acercan al núcleo.",
+            "eu": "Alderatu 1958 eta 2025: begiratu eliza inguratzen duen herriguneari eta ondora iritsi diren etxebizitza-bloke berriei."
+          },
+          "source": "aret-concejo",
+          "source2": "aret-archivo"
+        },
+        {
+          "id": "iglesia-san-pedro-gardelegi",
+          "anchor": [
+            0.448231,
+            0.8392601
+          ],
+          "kind": "point",
+          "category": "iglesias",
+          "name": {
+            "es": "Iglesia de San Pedro de Gardelegi",
+            "eu": "Gardelegiko San Pedro eliza"
+          },
+          "period": {
+            "es": "Pinturas murales de 1579",
+            "eu": "1579ko horma-pinturak"
+          },
+          "desc": {
+            "es": "Una restauración sacó a la luz, detrás del retablo mayor, las pinturas de un retablo fingido de 1579 atribuido a Juan de Bustillo. Entre las escenas están la Oración del Huerto y la Flagelación.",
+            "eu": "Zaharberritze batean, erretaula nagusiaren atzean, 1579ko itxurazko erretaula margotua aurkitu zuten, Juan de Bustillori egotzia. Besteak beste, Baratzean otoitzean eta Zigorkatzea ageri dira."
+          },
+          "context": {
+            "es": "El punto corresponde a la parroquia del pueblo, no a la ermita desaparecida de San Pedro de Barria. La fecha es la de las pinturas, no la del templo. Ubicación: © OpenStreetMap.",
+            "eu": "Puntuak herriko parrokia adierazten du, ez desagertutako San Pedro de Barria baseliza. Data pinturei dagokie, ez elizari. Kokapena: © OpenStreetMap."
+          },
+          "look": {
+            "es": "Compara el perfil del templo en la foto de archivo con su posición junto al camino en las vistas de 1958 y 2025.",
+            "eu": "Alderatu artxiboko argazkiko elizaren profila 1958ko eta 2025eko irudietan bidearen ondoan duen kokapenarekin."
+          },
+          "source": "gard-concejo",
+          "source2": "gard-archivo"
+        },
+        {
+          "id": "iglesia-asuncion-lasarte",
+          "anchor": [
+            0.3194638,
+            0.8993854
+          ],
+          "kind": "point",
+          "category": "iglesias",
+          "name": {
+            "es": "Iglesia de la Asunción de Lasarte",
+            "eu": "Lasarteko Andre Mariaren Jasokundearen eliza"
+          },
+          "period": {
+            "es": "Portada y ventanales del románico tardío",
+            "eu": "Erromaniko berantiarreko ataria eta leihoak"
+          },
+          "desc": {
+            "es": "El Ayuntamiento sitúa la primera iglesia entre finales del siglo XII y principios del XIII. Del edificio románico quedan la portada y dos ventanales. La portada apunta ya al gótico: la fotografía histórica deja ver su arco apuntado.",
+            "eu": "Udalak XII. mendearen amaiera eta XIII.aren hasiera artean kokatzen du lehen eliza. Eraikin erromanikotik ataria eta bi leiho geratu dira. Atariak gotikorako trantsizioa erakusten du: artxiboko argazkian arku zorrotza ikus daiteke."
+          },
+          "context": {
+            "es": "La fecha se refiere a los elementos más antiguos, no a todas las fases de la iglesia. El punto indica el edificio de Lasarte, en Vitoria-Gasteiz. Ubicación: © OpenStreetMap.",
+            "eu": "Data elementu zaharrenei dagokie, ez elizaren fase guztiei. Puntuak Gasteizko Lasarteko eraikina adierazten du. Kokapena: © OpenStreetMap."
+          },
+          "look": {
+            "es": "Abre el plano de Lasarte de 1928 y ubica la iglesia en el caserío. Luego mira en la foto de archivo las tres arquivoltas de la portada.",
+            "eu": "Ireki Lasarteko 1928ko planoa eta kokatu eliza herrigunean. Ondoren, begiratu artxiboko argazkian atariko hiru arkiboltei."
+          },
+          "source": "las-concejo",
+          "source2": "las-archivo"
+        },
+        {
+          "id": "iglesia-santa-eulalia-berroztegieta",
+          "anchor": [
+            0.1554575,
+            0.9688051
+          ],
+          "kind": "point",
+          "category": "iglesias",
+          "name": {
+            "es": "Iglesia de Santa Eulalia de Berrosteguieta",
+            "eu": "Berroztegietako Santa Eulalia eliza"
+          },
+          "period": {
+            "es": "Iglesia de los siglos XV y XVI según la ficha municipal",
+            "eu": "XV. eta XVI. mendeetako eliza udal-fitxaren arabera"
+          },
+          "desc": {
+            "es": "La iglesia de Santa Eulalia conserva una talla policromada de su titular fechada en el siglo XVI. Mucho antes, en 1025, el cartulario de San Millán ya citaba la aldea como Berroztegieta.",
+            "eu": "Santa Eulalia elizak XVI. mendeko irudi polikromatu bat gordetzen du, elizaren titularrarena. Askoz lehenago, 1025ean, Donemiliagako kartularioak Berroztegieta izenez aipatzen zuen herrixka."
+          },
+          "context": {
+            "es": "La mención de 1025 corresponde al pueblo, no a la iglesia actual. El punto señala el templo del núcleo histórico. Ubicación: © OpenStreetMap.",
+            "eu": "1025eko aipamena herriari dagokio, ez gaur egungo elizari. Puntuak herrigune historikoko eliza adierazten du. Kokapena: © OpenStreetMap."
+          },
+          "look": {
+            "es": "Usa el plano de Berrosteguieta de 1928 para situar el templo y compara su entorno con la vista actual. La fotografía atribuida al periodo 1890–1920 muestra el exterior.",
+            "eu": "Erabili Berroztegietako 1928ko planoa eliza kokatzeko eta alderatu ingurua egungo irudiarekin. 1890–1920 aldiari egotzitako argazkiak kanpoaldea erakusten du."
+          },
+          "source": "berro-concejo",
+          "source2": "berro-archivo"
         }
       ]
     },
@@ -1707,6 +1924,594 @@
           },
           "source": "otazuCruceForal",
           "source2": "otazuCruceMunicipal"
+        },
+        {
+          "id": "molino-hidraulico-arkaia",
+          "name": {
+            "es": "Molino hidráulico de Arkaia",
+            "eu": "Arkaiako errota hidraulikoa"
+          },
+          "anchor": [
+            0.790874,
+            0.642734
+          ],
+          "kind": "approx",
+          "category": "sitios",
+          "period": {
+            "es": "Documentado en 1675 · en uso hasta los años setenta del siglo XX",
+            "eu": "1675ean dokumentatua · XX. mendeko 1970eko hamarkadara arte erabilia"
+          },
+          "desc": {
+            "es": "El molino aprovechaba el agua del Santo Tomás para moler grano. El agua acumulada en el cubo bajaba hacia dos ruedas horizontales de hierro. En 1813 se arrendó al concejo de Arkaia. Dejó de usarse en los años setenta del siglo XX y lo sustituyó un molino eléctrico en otra parte del pueblo.",
+            "eu": "Errotak Santo Tomas ibaiko ura baliatzen zuen alea ehotzeko. Kuboan metatutako ura burdinazko bi gurpil horizontaletara jaisten zen. 1813an Arkaiako kontzejuari errentan eman zioten. XX. mendeko 1970eko hamarkadan utzi zioten erabiltzeari, eta herriko beste toki batean jarritako errota elektriko batek ordezkatu zuen."
+          },
+          "context": {
+            "es": "El marcador indica la zona arqueológica 139, al suroeste del pueblo, no la huella exacta del edificio. La intervención arqueológica documentó parte del cubo y recuperó dos ruedas del mecanismo.",
+            "eu": "Markak 139. eremu arkeologikoa adierazten du, herriaren hego-mendebaldean, ez eraikinaren oinplano zehatza. Esku-hartze arkeologikoan kuboaren zati bat dokumentatu eta mekanismoko bi gurpil berreskuratu zituzten."
+          },
+          "look": {
+            "es": "Compara 1958 y 2025 y sigue la franja del Santo Tomás junto al camino que sale del pueblo hacia el oeste. El antiguo canal del molino no se distingue con seguridad en estas imágenes.",
+            "eu": "Alderatu 1958 eta 2025, eta jarraitu Santo Tomas ibaiaren ertzari, herritik mendebalderantz irteten den bidearen ondoan. Irudi hauetan ezin da errotaren antzinako ubidea ziurtasunez bereizi."
+          },
+          "source": "arkaia-molino-arke21",
+          "source2": "arkaia-zpa139-ppc-d5"
+        },
+        {
+          "id": "puente-viejo-abetxuko",
+          "name": {
+            "es": "Puente viejo de Abetxuko",
+            "eu": "Abetxukuko zubi zaharra"
+          },
+          "anchor": [
+            0.400341,
+            0.238258
+          ],
+          "kind": "point",
+          "category": "sitios",
+          "period": {
+            "es": "Primer tercio del siglo XIX · restauración de 2017",
+            "eu": "XIX. mendearen lehen herena · 2017an zaharberritua"
+          },
+          "desc": {
+            "es": "El puente histórico cruza el Zadorra por el antiguo camino de salida de Vitoria hacia el norte. En 2017 URA restauró sus tres arcos principales y acondicionó el entorno para mejorar el paso del agua durante las crecidas.",
+            "eu": "Zubi historikoak Zadorra zeharkatzen du, Gasteiztik iparralderantz ateratzen zen bide zaharrean. 2017an URAk hiru arku nagusiak zaharberritu eta ingurua egokitu zuen, uraldietan urari bidea errazteko."
+          },
+          "context": {
+            "es": "La marca señala el puente de piedra, al este del puente moderno, no la pasarela situada aguas arriba.",
+            "eu": "Markak harrizko zubia adierazten du, zubi modernoaren ekialdean; ez du ibaian gora dagoen pasabidea adierazten."
+          },
+          "look": {
+            "es": "Compara 1958 y 2025. En la primera imagen se reconoce un único cruce en este punto; en la actual se distinguen los dos pasos paralelos.",
+            "eu": "Alderatu 1958 eta 2025. Lehen irudian, puntu honetan zeharkabide bakarra antzematen da; gaurkoan, elkarren ondoko bi igarobideak bereizten dira."
+          },
+          "source": "zubiURA",
+          "source2": "zubiPGOU"
+        },
+        {
+          "id": "puente-historico-gamarra-mayor",
+          "name": {
+            "es": "Puente histórico de Gamarra Mayor",
+            "eu": "Gamarra Nagusiko zubi historikoa"
+          },
+          "anchor": [
+            0.611015,
+            0.2047
+          ],
+          "kind": "point",
+          "category": "sitios",
+          "period": {
+            "es": "Documentado en 1540 · reparaciones desde el siglo XVII",
+            "eu": "1540an dokumentatua · XVII. mendetik konpondua"
+          },
+          "desc": {
+            "es": "Era el paso del Zadorra en el camino que comunicaba Vitoria con Durango y Bilbao. El inventario municipal recoge que en 1659 tenía ocho ojos. Después se añadió un vano menor en la orilla derecha y el tablero se ensanchó para el tráfico de la carretera.",
+            "eu": "Gasteiz Durangorekin eta Bilborekin lotzen zuen bideak hemen zeharkatzen zuen Zadorra. Udal-inbentarioaren arabera, zubiak zortzi begi zituen 1659an. Gero, eskuinaldeko ertzean begi txiki bat erantsi eta zubiaren gainaldea zabaldu zuten errepideko trafikorako."
+          },
+          "context": {
+            "es": "La marca señala el cruce de la N‑240 catalogado como 557. La primera referencia no permite fechar todas las partes conservadas.",
+            "eu": "Markak N‑240 errepideko zubia adierazten du, 557. zenbakiarekin katalogatua. Lehen aipamenak ez du aukera ematen gorde diren atal guztiak datatzeko."
+          },
+          "look": {
+            "es": "Compara 1958 y 2025: la carretera sigue cruzando por el mismo punto, pero cambian sus accesos y la anchura del tablero. Los arcos se leen en la ficha del inventario, no desde el aire.",
+            "eu": "Alderatu 1958 eta 2025: errepideak puntu berean zeharkatzen du ibaia, baina sarbideak eta zubiaren zabalera aldatu dira. Arkuak inbentarioko fitxan ikus daitezke, ez airetik."
+          },
+          "source": "gamarraPuenteInventario",
+          "source2": "gamarraPuenteMapa"
+        },
+        {
+          "id": "puente-zadorra-ihurre",
+          "name": {
+            "es": "Puente de Ihurre sobre el Zadorra",
+            "eu": "Ihurreko zubia, Zadorraren gainean"
+          },
+          "anchor": [
+            0.2733254,
+            0.2414604
+          ],
+          "kind": "point",
+          "category": "sitios",
+          "period": {
+            "es": "Siglo XVIII · conjunto monumental desde 2017",
+            "eu": "XVIII. mendea · monumentu-multzoan 2017tik"
+          },
+          "desc": {
+            "es": "Este puente de piedra formaba parte de la comunicación entre el concejo de Ihurre y Vitoria. En 1797 se documentó que la calzada situada entre el puente mayor del Zadorra y el antiguo crucero estaba muy deteriorada.",
+            "eu": "Harrizko zubi hau Ihurre eta Gasteiz lotzen zituen bidearen parte zen. 1797ko agiri baten arabera, Zadorrako zubi nagusiaren eta gurutze zaharraren arteko galtzada oso hondatuta zegoen."
+          },
+          "context": {
+            "es": "Señala el paso sobre el Zadorra localizado en el plano 57, al sur del concejo. El puente de Iturzabaleta es otro, sobre un arroyo distinto.",
+            "eu": "57. planoan ageri den Zadorrako igarobidea adierazten du, kontzejuaren hegoaldean. Iturzabaletako zubia beste bat da, beste erreka baten gainean."
+          },
+          "look": {
+            "es": "En las imágenes de 1958 y 2025 sigue distinguiéndose la unión de los caminos de ambas orillas, aunque el arbolado oculta parte del puente.",
+            "eu": "1958ko eta 2025eko irudietan bi ertzetako bideen lotura bereizten da oraindik, zuhaitzek zubiaren zati bat ezkutatzen badute ere."
+          },
+          "source": "yurrePuentesGuia",
+          "source2": "yurrePuenteCamino"
+        },
+        {
+          "id": "puente-iturzabaleta-ihurre",
+          "name": {
+            "es": "Puente de Iturzabaleta",
+            "eu": "Iturzabaletako zubia"
+          },
+          "anchor": [
+            0.2387041,
+            0.1977465
+          ],
+          "kind": "approx",
+          "category": "sitios",
+          "period": {
+            "es": "Siglo XVIII · conjunto monumental desde 2017",
+            "eu": "XVIII. mendea · monumentu-multzoan 2017tik"
+          },
+          "desc": {
+            "es": "Un único arco de piedra salva el arroyo de Iturzabaleta en el borde oriental de Ihurre. El paso forma parte del mismo conjunto protegido de puentes que el del Zadorra, aunque cruza otro cauce.",
+            "eu": "Harrizko arku bakarrak Iturzabaletako erreka zeharkatzen du, Ihurreren ekialdeko ertzean. Zadorrako zubiarekin batera babestuta dago monumentu-multzo berean, baina beste ubide bat zeharkatzen du."
+          },
+          "context": {
+            "es": "La marca aproxima la zona protegida del plano 58. La vegetación no permite separar con seguridad los extremos del arco en la ortofoto.",
+            "eu": "Markak 58. planoko eremu babestua hurbil kokatzen du. Landarediak ez du uzten arkuaren muturrak ortoargazkian ziurtasunez bereizten."
+          },
+          "look": {
+            "es": "Sigue el arroyo desde el último tramo de la calle del pueblo. La fotografía de la guía fluvial permite ver el arco que apenas se distingue desde arriba.",
+            "eu": "Jarraitu errekari herriko kalearen azken zatitik. Ibai-paisaiaren gidako argazkian ikus daiteke goitik ia bereizten ez den arkua."
+          },
+          "source": "yurrePuentesGuia",
+          "source2": "yurrePuentesDecreto"
+        },
+        {
+          "id": "casa-dehesa-olarizu-1727",
+          "kind": "point",
+          "category": "sitios",
+          "anchor": [
+            0.5818333,
+            0.8200119
+          ],
+          "name": {
+            "es": "Casa de la Dehesa de Olarizu",
+            "eu": "Olarizuko etxaldea"
+          },
+          "period": {
+            "es": "1727 · de establo municipal a sede del Jardín Botánico",
+            "eu": "1727 · udal ukuilutik Lorategi Botanikoaren egoitzara"
+          },
+          "desc": {
+            "es": "En 1727 el Ayuntamiento levantó un establo en la dehesa de Olarizu. Servía para recoger el ganado que pastaba allí y abastecía a las carnicerías de la ciudad. Perdido ese uso, la casa pasó a servir de almacén.",
+            "eu": "1727an Udalak ukuilu bat eraiki zuen Olarizuko dehesan. Han bazkatzen zen eta hiriko harategiak hornitzen zituen abere-taldea biltzeko erabiltzen zen. Erabilera hori galdu ondoren, etxaldea biltegi bihurtu zen."
+          },
+          "context": {
+            "es": "La restauración empezó en 1987. El edificio es hoy la sede y centro de visitantes del Jardín Botánico. El punto sitúa la casa, no la aldea medieval desaparecida ni su antigua parroquia.",
+            "eu": "Zaharberritzea 1987an hasi zen. Gaur egun Lorategi Botanikoaren egoitza eta bisitarien zentroa da. Puntua etxaldeari dagokio, ez desagertutako Erdi Aroko herrixkari edo haren parrokiari."
+          },
+          "look": {
+            "es": "Compara 1958 y 2025: busca la casa junto al arbolado y fíjate en cómo se han extendido los senderos del jardín hacia el este.",
+            "eu": "Alderatu 1958ko eta 2025eko irudiak: bilatu etxaldea zuhaiztiaren ondoan, eta ikusi nola zabaldu diren lorategiko bideak ekialderantz."
+          },
+          "source": "olarizu-historia-municipal",
+          "source2": "olarizu-plano-botanico"
+        },
+        {
+          "id": "fuente-mayor-y-puente-otazu",
+          "kind": "approx",
+          "category": "sitios",
+          "anchor": [
+            0.8805263,
+            0.7641972
+          ],
+          "name": {
+            "es": "Fuente Mayor y puente de la Fuente · Otazu",
+            "eu": "Fuente Mayor iturria eta iturriko zubia · Otazu"
+          },
+          "period": {
+            "es": "Abastecimiento tradicional de Otazu",
+            "eu": "Otazuko ur-hornidura tradizionala"
+          },
+          "desc": {
+            "es": "En el extremo sur de Otazu, la Fuente Mayor abastecía de agua al vecindario. Para llegar se cruzaba el arroyo Santo Tomás por un puente de piedra y se bajaban unos peldaños hasta el caño y el pequeño pilón.",
+            "eu": "Otazuko hegoaldeko muturrean, Fuente Mayor iturriak auzokideak urez hornitzen zituen. Hara iristeko, Santo Tomas erreka harrizko zubi batetik zeharkatu eta mailak jaitsi behar ziren, isurbideraino eta aska txikiraino."
+          },
+          "context": {
+            "es": "La fuente está a una cota más baja que el terreno. El puente daba paso también a fincas de labranza. El punto indica el conjunto del manantial y su acceso, no el puente de la carretera dentro del pueblo.",
+            "eu": "Iturria inguruko lurra baino beherago dago. Zubiak soroetara ere ematen zuen bidea. Markak iturburua eta haren sarbidea adierazten ditu, ez herri barruko errepideko zubia."
+          },
+          "look": {
+            "es": "Busca la salida sur del caserío, antes del cruce con la antigua vía. Compara 1956–57 y 2025 y sigue la franja arbolada del arroyo.",
+            "eu": "Bilatu herrigunearen hegoaldeko irteera, trenbide zaharraren gurutzagunera heldu aurretik. Alderatu 1956–57ko eta 2025eko irudiak eta jarraitu errekaren zuhaiztiari."
+          },
+          "source": "fuente-mayor-otazu-vit216",
+          "source2": "otazu-puente-fuente-1214"
+        },
+        {
+          "id": "molino-hidraulico-otazu-vit218",
+          "kind": "approx",
+          "category": "sitios",
+          "anchor": [
+            0.9049123,
+            0.7797113
+          ],
+          "name": {
+            "es": "Molino hidráulico de Otazu",
+            "eu": "Otazuko ur-errota"
+          },
+          "period": {
+            "es": "Documentado desde 1655",
+            "eu": "1655etik dokumentatua"
+          },
+          "desc": {
+            "es": "En 1655 consta un encargo para colocar una piedra de moler en Otazu. El inventario municipal describe un pequeño molino de mampostería, alimentado por un canal y un depósito de agua. Sus elementos se conservaban de forma desigual cuando se hizo el inventario.",
+            "eu": "1655ean Otazuko errotan ehotzeko harri bat jartzeko enkargua jaso zen agirietan. Udal inbentarioak harlangaitzezko errota txiki bat deskribatzen du, ubide batetik eta ur-biltegi batetik elikatzen zena. Inbentarioa egin zutenean, osagai batzuk besteak baino hobeto kontserbatuta zeuden."
+          },
+          "context": {
+            "es": "Se situaba fuera del caserío, en la franja entre el arroyo y la carretera hacia Ullíbarri de los Olleros. El punto indica ese entorno; no señala la presa ni la entrada de una finca.",
+            "eu": "Herrigunetik kanpo zegoen, errekaren eta Uribarri Nagusira doan errepidearen arteko zerrendan. Markak ingurua adierazten du, ez presa edo lursail bateko sarbidea."
+          },
+          "look": {
+            "es": "Desde la antigua estación, sigue hacia el sureste el corredor del arroyo y la carretera. El molino no era el edificio de viajeros junto a la vía.",
+            "eu": "Geltoki zaharretik, jarraitu hego-ekialderantz, errekaren eta errepidearen korridorean barrena. Errota ez zen trenbide ondoko bidaiarien eraikina."
+          },
+          "source": "molino-otazu-vit218",
+          "source2": "molino-otazu-toponimia"
+        },
+        {
+          "id": "crucero-gamarra-nagusia-vit96",
+          "kind": "point",
+          "category": "sitios",
+          "anchor": [
+            0.6070309,
+            0.1896503
+          ],
+          "name": {
+            "es": "Crucero de Gamarra Mayor",
+            "eu": "Gamarra Nagusiko gurutzadura"
+          },
+          "period": {
+            "es": "Siglo XVII · ubicación inventariada actualmente",
+            "eu": "XVII. mendea · gaur egun inbentariatutako kokalekua"
+          },
+          "desc": {
+            "es": "La cruz de término, sobre una columna con escudo y tres gradas, estuvo junto al antiguo camino que subía desde el puente del Zadorra hacia la iglesia y seguía en dirección a Barazar.",
+            "eu": "Mugarri-gurutzea, armarria eta hiru harmaila dituen zutabearen gainean, Zadorrako zubitik elizarantz igo eta Barazarrerantz jarraitzen zuen bide zaharraren ondoan zegoen."
+          },
+          "context": {
+            "es": "El inventario foral lo sitúa en el siglo XVII. El punto marca el emplazamiento inventariado; pudo desplazarse ligeramente al urbanizarse el entorno. No debe confundirse con otra cruz del pueblo que desapareció.",
+            "eu": "Foru inbentarioak XVII. mendean kokatzen du. Puntuak inbentariatutako kokalekua adierazten du; ingurua urbanizatzean apur bat lekuz aldatu ahal izan zuten. Ez nahastu herrian desagertu zen beste gurutzearekin."
+          },
+          "look": {
+            "es": "Compara el casco del concejo en el plano de 1928 y la vista de 2025. En la foto histórica, fíjate en el camino de tierra y las viviendas junto al monumento.",
+            "eu": "Alderatu kontzejuko herrigunea 1928ko planoan eta 2025eko irudian. Argazki zaharrean, begiratu monumentuaren ondoko lurrezko bideari eta etxeei."
+          },
+          "source": "gamarra-crucero-foral-vit96",
+          "source2": "gamarra-crucero-inventario-vit96"
+        },
+        {
+          "id": "iglesia-asuncion-gamarra-nagusia",
+          "kind": "point",
+          "category": "iglesias",
+          "anchor": [
+            0.6116228,
+            0.16913
+          ],
+          "name": {
+            "es": "Iglesia de la Asunción de Gamarra Mayor",
+            "eu": "Gamarra Nagusiko Andre Mariaren Jasokundearen eliza"
+          },
+          "period": {
+            "es": "Posible fábrica del siglo XVI · reformas posteriores",
+            "eu": "Baliteke XVI. mendeko eraikina izatea · geroko eraberritzeak"
+          },
+          "desc": {
+            "es": "Un estudio arqueológico distinguió seis fases constructivas. Identificó restos de la nave más antigua, posiblemente del siglo XVI, y una amplia reforma del XVIII. En la capilla norte, del XVII, está la sepultura de Francisco de Gamarra.",
+            "eu": "Azterketa arkeologiko batek sei eraikuntza-aldi bereizi zituen. Habearte zaharrenaren aztarnak identifikatu zituen, agian XVI. mendekoak, baita XVIII. mendeko eraberritze handi bat ere. XVII. mendeko iparraldeko kaperan dago Francisco de Gamarraren hilobia."
+          },
+          "context": {
+            "es": "La primera mención conocida de la localidad, de 1025, no fecha la fábrica que vemos. La existencia de una iglesia medieval anterior es una hipótesis del estudio.",
+            "eu": "Herriaren lehen aipamen ezagunak, 1025ekoak, ez du gaur ikusten dugun eraikina datatzen. Lehenago Erdi Aroko eliza bat egon izana ikerketaren hipotesia da."
+          },
+          "look": {
+            "es": "Compara 1928 con 2025 para seguir la posición del templo dentro del núcleo. El pórtico y las fases de sus muros se conocen por el estudio del edificio, no por el vuelo aéreo.",
+            "eu": "Alderatu 1928ko eta 2025eko irudiak, elizak herrigunean duen kokapena ikusteko. Eliz ataria eta hormen eraikuntza-aldiak eraikinaren azterketari esker ezagutzen dira, ez aireko irudiei esker."
+          },
+          "source": "gamarra-asuncion-arkeoi09",
+          "source2": "gamarra-concejo-monumentos"
+        },
+        {
+          "id": "crucero-gamarra-gutxia-vit102",
+          "kind": "point",
+          "category": "sitios",
+          "anchor": [
+            0.6896427,
+            0.0791404
+          ],
+          "name": {
+            "es": "Crucero de Gamarra Menor",
+            "eu": "Gamarra Gutxiko gurutzadura"
+          },
+          "period": {
+            "es": "Siglo XVII · antiguo Camino Real",
+            "eu": "XVII. mendea · antzinako Errege Bidea"
+          },
+          "desc": {
+            "es": "Al norte del pueblo, en el paraje de Perramburua, la cruz de piedra y la ermita de San José señalaban el paso del antiguo Camino Real hacia Retana y Legutio. El crucero tiene una columna de piedra rematada por una cruz sin figuras.",
+            "eu": "Herriaren iparraldean, Perramburuan, harrizko gurutzeak eta San Jose baselizak Erretana eta Legutiorako Errege Bide zaharraren igarobidea markatzen zuten. Harrizko zutabearen gaineko gurutzeak ez du irudirik."
+          },
+          "context": {
+            "es": "Los cambios de trazado y la concentración parcelaria alteraron el entorno. El marcador indica la cruz inventariada, no el trazado exacto del camino ni la iglesia de la Natividad.",
+            "eu": "Bideen trazadura aldatzeak eta lurzatiak biltzeak ingurua eraldatu zuten. Markak inbentariatutako gurutzea adierazten du, ez bidearen trazadura zehatza ezta Jaiotzaren eliza ere."
+          },
+          "look": {
+            "es": "Compara el entorno rural de la ermita entre 1958 y 2025 y observa cómo se conectaba con el caserío; la cruz no se distingue de forma fiable desde arriba.",
+            "eu": "Alderatu baselizaren landa-ingurunea 1958tik 2025era, eta begiratu nola lotzen zen herrigunearekin; gurutzea ezin da goitik ziurtasunez bereizi."
+          },
+          "source": "gamarra-gutxia-crucero-vit102",
+          "source2": "gamarra-gutxia-crucero-camino"
+        },
+        {
+          "id": "crucero-gobeo-vit115-1587",
+          "kind": "point",
+          "category": "sitios",
+          "anchor": [
+            0.0935212,
+            0.355772
+          ],
+          "name": {
+            "es": "Crucero de Gobeo",
+            "eu": "Gobeuko gurutzadura"
+          },
+          "period": {
+            "es": "1587 · traslados en 1942 y 1970",
+            "eu": "1587 · lekualdaketak 1942an eta 1970ean"
+          },
+          "desc": {
+            "es": "El crucero renacentista está fechado en 1587 por una inscripción documentada. Estaba fuera del pueblo, junto al camino de Lopidana. Un vendaval lo derribó en 1942 y se trasladó al centro. En 1970 volvió a moverse al acondicionarse las calles.",
+            "eu": "Errenazimentuko gurutzeak 1587koa da, dokumentatutako inskripzioaren arabera. Herritik kanpo zegoen, Lopidanarako bidearen ondoan. Haizete batek bota zuen 1942an, eta herrigunera eraman zuten. 1970ean berriro lekuz aldatu zuten, kaleak egokitzean."
+          },
+          "context": {
+            "es": "El punto indica su emplazamiento actual junto a la antigua casa cural. El inventario distingue la talla histórica del fuste y el apoyo que la sostienen hoy, que han cambiado.",
+            "eu": "Puntuak gaur egungo tokia adierazten du, apaizetxe zaharraren ondoan. Inbentarioak jatorrizko zizelkadura eta aldatu diren egungo fustea eta euskarria bereizten ditu."
+          },
+          "look": {
+            "es": "Sigue el camino de Lopidana en el plano de 1928 y localiza la plaza en 2025. El punto no reconstruye el emplazamiento original extramuros del caserío.",
+            "eu": "Jarraitu Lopidanarako bideari 1928ko planoan, eta kokatu plaza 2025eko irudian. Puntuak ez du herrigunetik kanpoko jatorrizko kokalekua berreraikitzen."
+          },
+          "source": "gobeo-crucero-vit115",
+          "source2": "gobeo-crucero-foral-vit115"
+        },
+        {
+          "id": "fuente-andetxa-vit19-1778",
+          "anchor": [
+            0.0113531,
+            0.0557818
+          ],
+          "kind": "point",
+          "category": "sitios",
+          "name": {
+            "es": "Fuente de Antezana de Foronda",
+            "eu": "Andetxako iturria"
+          },
+          "period": {
+            "es": "1778 · abastecimiento del concejo",
+            "eu": "1778 · kontzejuko ur-hornidura"
+          },
+          "desc": {
+            "es": "La fecha de 1778 está grabada en el frente de piedra. La inscripción explica que parte del agua iba a la casa de quien costeó la obra; la fuente también servía al vecindario.",
+            "eu": "Harrizko aurrealdean 1778ko data dago zizelkatuta. Inskripzioaren arabera, uraren zati bat obra ordaindu zuenaren etxera zihoan; iturriak herritarrak ere hornitzen zituen."
+          },
+          "context": {
+            "es": "Según el inventario foral, el punto de agua ocupaba originalmente el centro de la plazoleta a una cota más baja. El marcador indica la posición inventariada, al este de San Miguel.",
+            "eu": "Foru-inbentarioaren arabera, ur-hargunea plazatxoaren erdian zegoen hasieran, lur-mailaren azpitik. Markak inbentarioko kokapena adierazten du, San Migel elizaren ekialdean."
+          },
+          "look": {
+            "es": "Busca la plazoleta junto a la iglesia y compara su forma en 1958 y 2025. En la fuente, fíjate en el frontón y en dónde está grabado el año.",
+            "eu": "Bilatu eliza ondoko plazatxoa, eta alderatu haren forma 1958an eta 2025ean. Iturrian, begiratu frontoiari eta bilatu zizelkatutako urtea."
+          },
+          "source": "aguaAndetxaVit19"
+        },
+        {
+          "id": "casa-juntas-hijosdalgo-elorriaga",
+          "anchor": [
+            0.7484035,
+            0.5225755
+          ],
+          "kind": "point",
+          "category": "sitios",
+          "name": {
+            "es": "Casa de Juntas de Elorriaga",
+            "eu": "Elorriagako Batzar Etxea"
+          },
+          "period": {
+            "es": "Junta del siglo XVI · casa catalogada del XVII",
+            "eu": "XVI. mendeko batzarra · XVII. mendeko etxe katalogatua"
+          },
+          "desc": {
+            "es": "La Junta de Hijosdalgo surgió en el siglo XVI para defender intereses de las aldeas del término de Vitoria, como el aprovechamiento de los comunales. La casa blasonada donde se reunía se cataloga en el siglo XVII.",
+            "eu": "Elorriagako Aitoren Semeen Batzarra XVI. mendean sortu zen Gasteizko herrixken interesak defendatzeko, besteak beste herri-lurren erabilera. Biltzeko erabiltzen zuten armarri-etxea XVII. mendekotzat dago katalogatuta."
+          },
+          "context": {
+            "es": "El punto marca la Casa de Juntas, en Elorriaga 9, no el archivo histórico, custodiado en la cercana iglesia de San Pedro. Ubicación del edificio: © OpenStreetMap.",
+            "eu": "Markak Batzar Etxea adierazten du, Elorriagako 9. zenbakian, ez gertuko San Pedro elizan gordetako artxibo historikoa. Eraikinaren kokapena: © OpenStreetMap."
+          },
+          "look": {
+            "es": "Localiza ambos edificios en 1958 y 2025. En la fotografía de archivo, busca el escudo y el letrero sobre el portón.",
+            "eu": "Kokatu bi eraikinak 1958ko eta 2025eko irudietan. Artxiboko argazkian, bilatu armarria eta atari gaineko idazkuna."
+          },
+          "source": "elorriagaJuntaArchivo",
+          "source2": "elorriagaJuntaEscudo"
+        },
+        {
+          "id": "casa-palacio-diputacion-1844",
+          "anchor": [
+            0.4467105,
+            0.5568696
+          ],
+          "kind": "point",
+          "category": "palacios",
+          "name": {
+            "es": "Casa Palacio de la Diputación Foral de Álava",
+            "eu": "Arabako Foru Aldundiaren Jauregi Etxea"
+          },
+          "period": {
+            "es": "Inauguración oficial en 1844 · ampliación terminada en 1859",
+            "eu": "Inaugurazio ofiziala 1844an · handitzea 1859an amaitua"
+          },
+          "desc": {
+            "es": "Martín de Saracíbar diseñó una sede propia para las instituciones forales, con plaza delantera y jardín trasero. Inaugurada oficialmente en noviembre de 1844, se amplió en la década siguiente con una segunda planta y una nueva decoración heráldica.",
+            "eu": "Martín de Saracíbarrek foru-erakundeentzako egoitza diseinatu zuen, aurrean plaza eta atzean lorategia zituela. 1844ko azaroan inauguratu zuten ofizialki; hurrengo hamarkadan bigarren solairua eta armarri berriak gehitu zizkioten."
+          },
+          "context": {
+            "es": "La marca señala el portal de la sede, no la plaza ni el torreón de Diputación 6. Las figuras de bronce de la escalinata son vaciados de 1995 de las esculturas de piedra colocadas en 1864.",
+            "eu": "Markak egoitzaren ataria adierazten du, ez plaza, ezta Diputazio kaleko 6. zenbakiko dorretxoa ere. Eskailerako brontzezko irudiak 1864an jarritako harrizko eskulturen 1995eko molde bidezko kopiak dira."
+          },
+          "look": {
+            "es": "En 1888 y 2025, mira el retranqueo del pórtico entre los dos cuerpos laterales. La foto de archivo muestra el palacio y la estatua de Moraza desde la plaza.",
+            "eu": "1888ko eta 2025eko planoetan, begiratu nola dagoen ataria alboetako bi gorputzak baino barrurago. Artxiboko argazkiak plazatik erakusten ditu jauregia eta Morazaren estatua."
+          },
+          "source": "palacio-provincia-diputacion",
+          "source2": "palacio-provincia-photo-58070"
+        },
+        {
+          "id": "molino-arangiz-vit27",
+          "anchor": [
+            0.1958549,
+            0.0714093
+          ],
+          "kind": "point",
+          "category": "sitios",
+          "name": {
+            "es": "Molino hidráulico de Arangiz",
+            "eu": "Arangizko errota hidraulikoa"
+          },
+          "period": {
+            "es": "Documentado en 1612 · reconstruido entre 1846 y 1848",
+            "eu": "1612an dokumentatua · 1846 eta 1848 artean berreraikia"
+          },
+          "desc": {
+            "es": "El molino, al suroeste del pueblo, aprovechaba el arroyo de Mendiguren. Varios vecinos copropietarios reconstruyeron el edificio a mediados del siglo XIX en el lugar del anterior.",
+            "eu": "Herritik hego-mendebaldera dagoen errotak Mendigurengo errekako ura erabiltzen zuen. Jabe ziren hainbat auzokidek XIX. mendearen erdialdean berreraiki zuten, aurreko errotaren lekuan."
+          },
+          "context": {
+            "es": "El punto marca el edificio inventariado, no la presa: esta se situaba unos 140 metros al norte. El inventario distingue la sala de molienda del canal de derivación, hoy en gran parte perdido.",
+            "eu": "Puntuak inbentarioko eraikina adierazten du, ez presa: presa 140 metro inguru iparralderago zegoen. Inbentarioak ehotzeko gela eta ura bideratzeko ubidea bereizten ditu; ubidearen zati handi bat galdu da."
+          },
+          "look": {
+            "es": "Compara 1958 y 2025 y sigue el arroyo hacia el norte desde el marcador; la arboleda puede ocultar los restos.",
+            "eu": "Alderatu 1958 eta 2025 eta jarraitu errekari markatik iparralderantz; zuhaiztiak aztarnak ezkuta ditzake."
+          },
+          "source": "foral-molino-arangiz",
+          "source2": "ruta-molinos-cea"
+        },
+        {
+          "id": "molino-askartza-vit56",
+          "anchor": [
+            0.9898264,
+            0.6007089
+          ],
+          "kind": "point",
+          "category": "sitios",
+          "name": {
+            "es": "Molino hidráulico de Askartza",
+            "eu": "Askartzako errota hidraulikoa"
+          },
+          "period": {
+            "es": "Documentado en 1622",
+            "eu": "1622an dokumentatua"
+          },
+          "desc": {
+            "es": "Al noroeste de Askartza, un molino pequeño convirtió el propio cauce del Errekabarri en depósito. En vez de conducir agua desde una presa separada por un canal, unos muros de ribera la encauzaban hacia la rueda.",
+            "eu": "Askartzatik ipar-mendebaldera, errota txiki batek Errekabarriren ibilgua bera baliatzen zuen ur-biltegi gisa. Bereizitako presa batetik ura ubidez ekarri ordez, ertzetako hormek gurpilerantz bideratzen zuten ura."
+          },
+          "context": {
+            "es": "Un documento de 1622 da noticia del molino. El inventario describe los restos y la sala de una sola pareja de muelas; no se atribuye a ese año la construcción de los muros conservados.",
+            "eu": "1622ko agiri batek errotaren berri ematen du. Inbentarioak aztarnak eta errotarri pare bakarreko gela deskribatzen ditu; ez dakigu gordetako hormak urte hartakoak diren."
+          },
+          "look": {
+            "es": "Entre 1958 y 2025, busca el borde del caserío y el encuentro del camino con el curso del arroyo.",
+            "eu": "Alderatu 1958 eta 2025: bilatu herrigunearen ertza eta bideak erreka topatzen duen ingurua."
+          },
+          "source": "foral-molino-askartza",
+          "source2": "askartza-concejo"
+        },
+        {
+          "id": "molino-presa-gobeo-vit117",
+          "anchor": [
+            0.0549734,
+            0.3884767
+          ],
+          "kind": "point",
+          "category": "sitios",
+          "name": {
+            "es": "Molino y presa de Gobeo",
+            "eu": "Gobeuko errota eta presa"
+          },
+          "period": {
+            "es": "Documentado en 1628 · uso eléctrico desde 1900",
+            "eu": "1628an dokumentatua · 1900etik elektrizitatea sortzeko erabilia"
+          },
+          "desc": {
+            "es": "La rueda de Gobeo molía cereal junto al Zadorra. En 1900, Azucarera Alavesa adquirió el conjunto y aprovechó el salto de agua de la antigua presa para generar electricidad.",
+            "eu": "Gobeuko errotak zereala ehotzen zuen Zadorraren ondoan. 1900ean, Arabako Azukre Fabrikak multzoa erosi eta presa zaharreko ur-jauzia erabili zuen elektrizitatea sortzeko."
+          },
+          "context": {
+            "es": "El marcador sitúa la presa del conjunto VIT-117, en el entorno de los restos. No señala el puente de Gobeo ni la fábrica azucarera, que tienen fichas propias.",
+            "eu": "Markak VIT-117 multzoko presa kokatzen du, aztarnen inguruan. Ez du adierazten Gobeuko zubia, ezta azukre-fabrika ere: bakoitzak bere fitxa du."
+          },
+          "look": {
+            "es": "Desde el puente, sigue el Zadorra aguas abajo en las vistas de 1958 y 2025. Busca el punto donde el trazado de la presa corta el cauce en diagonal.",
+            "eu": "Zubitik, jarraitu Zadorrari ibaian behera 1958ko eta 2025eko irudietan. Bilatu presaren trazadurak ibilgua zeharka ebakitzen duen ingurua."
+          },
+          "source": "foral-molino-gobeo",
+          "source2": "ruta-molinos-cea"
+        },
+        {
+          "id": "molino-panaderia-ihurre-vit251",
+          "anchor": [
+            0.2290765,
+            0.1881633
+          ],
+          "kind": "point",
+          "category": "sitios",
+          "name": {
+            "es": "Molino de Ihurre y antigua panadería",
+            "eu": "Ihurreko errota eta okindegi zaharra"
+          },
+          "period": {
+            "es": "Documentado desde mediados del siglo XVI",
+            "eu": "XVI. mendearen erdialdetik dokumentatua"
+          },
+          "desc": {
+            "es": "El molino ocupa la planta baja de un edificio del pueblo. La antigua panadería contigua forma parte del conjunto: bajo ella discurría un pequeño paso hacia el canal y el depósito. El inventario documenta una gestión compartida por vecinos de cuatro concejos.",
+            "eu": "Errotak herriko eraikin baten beheko solairua hartzen du. Ondoko okindegi zaharra multzoaren parte da: haren azpitik igarobide txiki bat zihoan ubidera eta ur-biltegira. Inbentarioak lau kontzejutako auzokideen kudeaketa partekatua dokumentatzen du."
+          },
+          "context": {
+            "es": "La marca corresponde al edificio del molino. La presa se encuentra más al norte, al otro lado de la autovía; el punto no señala el puente del Zadorra.",
+            "eu": "Markak errotaren eraikina adierazten du. Presa iparralderago dago, autobidearen beste aldean; puntuak ez du Zadorrako zubia adierazten."
+          },
+          "look": {
+            "es": "En 1958 y 2025, sigue la alineación del arroyo hasta el caserío. La autovía separa hoy el molino de la presa en el mapa.",
+            "eu": "1958ko eta 2025eko irudietan, jarraitu errekaren lerroari herriguneraino. Gaur, autobideak errota eta presa bereizten ditu mapan."
+          },
+          "source": "foral-molino-ihurre",
+          "source2": "ihurre-molino-municipal"
         }
       ]
     },
@@ -2532,6 +3337,253 @@
           },
           "source": "depositoCampilloHistoria",
           "source2": "depositoCampilloMapa"
+        },
+        {
+          "id": "cuartel-artilleria-desamparadas",
+          "name": {
+            "es": "Antiguo cuartel de Artillería · General Álava",
+            "eu": "Artilleria-kuartel zaharra · Alaba Jenerala"
+          },
+          "anchor": [
+            0.5202,
+            0.5869
+          ],
+          "kind": "approx",
+          "category": "sitios",
+          "period": {
+            "es": "Figura en el plano de 1886 · fotografiado en 1973",
+            "eu": "1886ko planoan ageri da · 1973an fotografiatua"
+          },
+          "desc": {
+            "es": "El plano de 1886 muestra el cuartel junto a la plaza de las Desamparadas. La fachada a La Paz quedó documentada por Schommer en 1963. En otro reportaje suyo, de noviembre de 1973, el cuartel todavía aparece junto al nuevo mercado.",
+            "eu": "1886ko planoak kuartela erakusten du, Babesgabetuen plazaren ondoan. Schommerrek Bake kalera ematen zuen fatxada fotografiatu zuen 1963an. 1973ko azaroko beste erreportaje batean, kuartela merkatu berriaren ondoan ageri da oraindik."
+          },
+          "context": {
+            "es": "El punto aproxima el centro del recinto que se aprecia en la cartografía antigua, no su perímetro ni la posición de la cámara. No es el cuartel de Santiago ni la antigua prisión de La Paz.",
+            "eu": "Puntuak kartografia zaharrean ageri den barrutiaren erdigunea adierazten du gutxi gorabehera, ez haren perimetroa edo kameraren kokapena. Ez da Santiago kuartela, ezta Bake kaleko kartzela zaharra ere."
+          },
+          "look": {
+            "es": "Compara 1886, 1958 y 2025. El patio cerrado del recinto antiguo contrasta con la trama comercial y peatonal actual.",
+            "eu": "Alderatu 1886, 1958 eta 2025. Barruti zaharreko patio itxiaren ordez, gaur egun saltokiak eta oinezkoentzako espazioak ikusiko dituzu."
+          },
+          "source": "dsmPlan",
+          "source2": "dsmFoto"
+        },
+        {
+          "id": "casa-alfaro-fournier-iradier-5",
+          "anchor": [
+            0.451833,
+            0.608029
+          ],
+          "category": "palacios",
+          "kind": "point",
+          "name": {
+            "es": "Casa Alfaro-Fournier · Manuel Iradier 5",
+            "eu": "Alfaro-Fournierren etxea · Manuel Iradier kalea, 5"
+          },
+          "period": {
+            "es": "Finales del siglo XIX · cierre documentado en 1897",
+            "eu": "XIX. mendearen amaiera · itxitura 1897an dokumentatua"
+          },
+          "desc": {
+            "es": "Villa exenta con jardín del primer ensanche. El estudio de Sara Fernández Jubín documenta que la promovió José María Zabala. Un plano de 1897 está firmado por Fausto Íñiguez de Betolaza y corresponde al cierre de la parcela; la atribución de la casa al arquitecto es razonada, no definitiva.",
+            "eu": "Lehen zabalguneko lorategidun etxe bakartua. Sara Fernández Jubínen ikerketaren arabera, José María Zabalak sustatu zuen. Fausto Íñiguez de Betolazak sinatutako 1897ko planoa lurzatiaren itxiturarena da; etxea hari egozteko arrazoiak badaude, baina ez da behin betiko frogatu."
+          },
+          "context": {
+            "es": "En 1943 ya consta la familia Alfaro como propietaria. No debe confundirse con la casa y fábrica Fournier de la esquina de Manuel Iradier con Fueros, ni con la fábrica de San Cristóbal.",
+            "eu": "1943rako Alfaro familia ageri da jabe gisa. Ez da Foru kaleko izkinan zegoen Fournier etxe eta fabrika, ezta San Kristobaleko fabrika ere."
+          },
+          "look": {
+            "es": "Contrasta 1888 con 1932 y observa cómo se inserta la vivienda con jardín en la manzana. Su cubierta y la separación respecto a la calle ayudan a distinguirla.",
+            "eu": "Alderatu 1888 eta 1932, eta ikusi lorategidun etxea etxadian nola txertatu zen. Estalkiak eta kalerainoko tarteak bereizten laguntzen dute."
+          },
+          "source": "alfaro-ars-bilduma",
+          "source2": "alfaro-plan-especial"
+        },
+        {
+          "id": "corazonistas-fray-francisco-1912",
+          "anchor": [
+            0.427632,
+            0.637364
+          ],
+          "category": "sitios",
+          "kind": "approx",
+          "name": {
+            "es": "Colegio Corazonistas · paseo de Fray Francisco",
+            "eu": "Corazonistas ikastetxea · Frai Frantzisko pasealekua"
+          },
+          "period": {
+            "es": "1904: primera escuela; nueva sede a comienzos del siglo XX",
+            "eu": "1904: lehen eskola; egoitza berria XX. mendearen hasieran"
+          },
+          "desc": {
+            "es": "Los Corazonistas comenzaron las clases en 1904 en la calle San Antonio. Al crecer la escuela, Felicia Olave cedió a la congregación la finca conocida como Fábrica de Gas, en el paseo del Cuarto de Hora. Allí se levantó la sede del actual paseo de Fray Francisco.",
+            "eu": "Corazonistek 1904an hasi zituzten eskolak San Antonio kalean. Eskola handitzean, Felicia Olavek Gas Fabrika izenez ezagutzen zen lursaila eman zien, Ordu Laurdeneko pasealekuan. Han eraiki zuten gaur egungo Frai Frantzisko pasealekuko egoitza."
+          },
+          "context": {
+            "es": "En 2012 el Ayuntamiento conmemoró el centenario de la construcción del colegio. El punto marca el recinto de Fray Francisco, no la sede anterior ni la huella exacta de la fábrica.",
+            "eu": "2012an Udalak ikastetxearen eraikuntzaren mendeurrena ospatu zuen. Markak Frai Frantziskoko esparrua adierazten du, ez aurreko egoitza edo fabrikaren oin zehatza."
+          },
+          "look": {
+            "es": "Busca la entrada al paseo en 1932 y compárala con 2025. En la foto histórica, la torre de las Salesas sirve de referencia junto al acceso.",
+            "eu": "Bilatu pasealekuaren hasiera 1932ko irudian, eta alderatu 2025ekoarekin. Argazki zaharrean Salesatarren dorreak sarrera ingurua kokatzen laguntzen du."
+          },
+          "source": "corazonistas-origen",
+          "source2": "corazonistas-centenario"
+        },
+        {
+          "id": "estacion-vasco-navarro-olarizu-d-vi-ar-05",
+          "kind": "approx",
+          "category": "sitios",
+          "anchor": [
+            0.637807,
+            0.7449889
+          ],
+          "name": {
+            "es": "Estación de Olarizu · Vasco-Navarro",
+            "eu": "Olarizuko geltokia · Vasco-Navarro"
+          },
+          "period": {
+            "es": "Siglo XX · estación desaparecida",
+            "eu": "XX. mendea · desagertutako geltokia"
+          },
+          "desc": {
+            "es": "El tramo del Vasco-Navarro que salía de Gasteiz hacia Estella pasaba por la estación de Olarizu. La fotografía de Luis Lladó permite reconocer el pórtico de arcos, la torre y las vías frente al edificio.",
+            "eu": "Gasteiztik Lizarrara zihoan Vasco-Navarro trenbidea Olarizuko geltokitik igarotzen zen. Luis Lladóren argazkian arkupeko arkuak, dorrea eta eraikinaren aurreko trenbideak ikus daitezke."
+          },
+          "context": {
+            "es": "El plano de protección identifica la estación desaparecida como D-VI-AR-05 y la distingue del depósito de automotores, junto al arroyo. El marcador sitúa el entorno de la estación, no el perímetro exacto.",
+            "eu": "Babes-planoak D-VI-AR-05 kodeaz identifikatzen du desagertutako geltokia, eta erreka ondoko automotorren gordailutik bereizten du. Markak geltokiaren ingurua adierazten du, ez muga zehatza."
+          },
+          "look": {
+            "es": "Compara 1956–57 y 2025. En la foto antigua, sigue las vías en diagonal hacia el arroyo; en la actual, busca el corredor entre las naves y los campos.",
+            "eu": "Alderatu 1956–57ko eta 2025eko irudiak. Irudi zaharrean, jarraitu trenbideei diagonalean errekarantz; gaurkoan, bilatu nabeen eta soroen arteko korridorea."
+          },
+          "source": "trenico-olarizu-plano-bopv",
+          "source2": "trenico-olarizu-estacion-llado"
+        },
+        {
+          "id": "deposito-automotores-olarizu-vi-ar-06",
+          "kind": "approx",
+          "category": "sitios",
+          "anchor": [
+            0.6583333,
+            0.7728162
+          ],
+          "name": {
+            "es": "Depósito de automotores de Olarizu",
+            "eu": "Olarizuko automotorren gordailua"
+          },
+          "period": {
+            "es": "Siglo XX · patrimonio del Vasco-Navarro",
+            "eu": "XX. mendea · Vasco-Navarro trenbideko ondarea"
+          },
+          "desc": {
+            "es": "Olarizu contó con instalaciones para los automotores del Vasco-Navarro. El inventario municipal recoge el depósito con la ficha 511 y el código VI-AR-06.",
+            "eu": "Olarizun Vasco-Navarro trenbideko automotorrentzako instalazioak egon ziren. Udal inbentarioak gordailua jasotzen du 511. fitxan, VI-AR-06 kodearekin."
+          },
+          "context": {
+            "es": "El plano del conjunto ferroviario lo coloca junto al antiguo puente sobre el Errekaleor, al otro lado de las vías respecto al edificio de viajeros. La marca orienta junto al cruce; no certifica qué partes del depósito se conservan.",
+            "eu": "Trenbide-multzoaren planoak Errekaleor gaineko zubi zaharraren ondoan kokatzen du, bidaiarien eraikinarekiko trenbideen beste aldean. Markak gurutzagunearen ingurua adierazten du; ez zein zati gorde diren."
+          },
+          "look": {
+            "es": "En 1956–57, localiza el paso de las vías sobre el arroyo y compara ese encuentro con la vía verde actual. No lo confundas con el antiguo edificio de viajeros, más al noroeste.",
+            "eu": "1956–57ko irudian, bilatu trenbideek erreka zeharkatzen zuten lekua eta alderatu gaur egungo bide berdearekin. Ez nahastu bidaiarien eraikin zaharrarekin: hura ipar-mendebalderago zegoen."
+          },
+          "source": "trenico-olarizu-deposito-pgou",
+          "source2": "trenico-olarizu-plano-bopv"
+        },
+        {
+          "id": "fuente-ehari-vit74-1862",
+          "anchor": [
+            0.2152763,
+            0.4861064
+          ],
+          "kind": "point",
+          "category": "sitios",
+          "name": {
+            "es": "Fuente histórica de Ali",
+            "eu": "Ehariko iturri historikoa"
+          },
+          "period": {
+            "es": "1862 · reforma de la fuente vecinal",
+            "eu": "1862 · herriko iturriaren berrikuntza"
+          },
+          "desc": {
+            "es": "En 1862 la fuente, que ya existía, perdió su débil pilar de hierro y recibió uno de piedra. José Antonio de Garaizabal preparó el proyecto y Simón Ibáñez ejecutó la obra.",
+            "eu": "1862an, ordurako bazegoen iturriko burdinazko pilare ahularen ordez harrizkoa jarri zuten. Jose Antonio de Garaizabalek prestatu zuen proiektua, eta Simon Ibañezek egin zuen obra."
+          },
+          "context": {
+            "es": "La Diputación sitúa la fuente cerca del Perrechín y considera probable que conserve su emplazamiento, aunque los caminos de tierra y el cierre rural dejaron paso a un espacio pavimentado.",
+            "eu": "Aldundiak iturria Perretxin errekaren ondoan kokatzen du, eta litekeena dela jatorrizko tokian egotea dio. Lurrezko bideen eta landa-itxituraren ordez, gunea zolatu zuten."
+          },
+          "look": {
+            "es": "Compara 1958 y 2025 para distinguir el antiguo núcleo del crecimiento que lo rodea. El punto marca la fuente, no el cauce.",
+            "eu": "Alderatu 1958 eta 2025, herrigune zaharra eta inguruko hiri-hazkundea bereizteko. Markak iturria adierazten du, ez errekaren ibilgua."
+          },
+          "source": "aguaEhariVit74"
+        },
+        {
+          "id": "casa-taller-bonilla-1916",
+          "anchor": [
+            0.4429386,
+            0.5540122
+          ],
+          "kind": "point",
+          "category": "sitios",
+          "name": {
+            "es": "Casa-taller Bonilla",
+            "eu": "Bonilla etxe-tailerra"
+          },
+          "period": {
+            "es": "Proyecto de 1916",
+            "eu": "1916ko proiektua"
+          },
+          "desc": {
+            "es": "Francisco Albiñana y Joaquín Casaús proyectaron en 1916 este edificio de Lovaina, que reunía vivienda, taller y exposición de muebles. Las curvas de la fachada y la balaustrada continua de la primera planta lo distinguen de los edificios vecinos.",
+            "eu": "Francisco Albiñanak eta Joaquín Casaúsek 1916an diseinatu zuten Lovainako eraikin hau. Etxebizitza, tailerra eta altzarien erakusketa biltzen zituen. Fatxadako lerro kurbatuek eta lehen solairuko balaustrada jarraituak inguruko eraikinetatik bereizten dute."
+          },
+          "context": {
+            "es": "El punto señala Bizente Goikoetxea 15. La foto de 1952 muestra un conjunto de muebles Bonilla; el archivo no identifica el local de la toma.",
+            "eu": "Puntuak Bizente Goikoetxea kaleko 15. zenbakia adierazten du. 1952ko argazkian Bonilla altzari multzo bat ageri da; artxiboak ez du esaten non atera zen."
+          },
+          "look": {
+            "es": "Compara 1932 y 2025: localiza la parcela y fíjate en cómo el antiguo taller quedó integrado en la manzana.",
+            "eu": "Alderatu 1932 eta 2025: kokatu lursaila eta ikusi nola geratu den tailer zaharra etxadiaren barruan."
+          },
+          "source": "bonilla-patrimonio-industrial",
+          "source2": "bonilla-mueble-1952"
+        },
+        {
+          "id": "escuela-normal-maestras-campillo-1864",
+          "anchor": [
+            0.4751579,
+            0.5424225
+          ],
+          "kind": "point",
+          "category": "sitios",
+          "name": {
+            "es": "Antigua Escuela Normal de Maestras · El Campillo",
+            "eu": "Maistren Eskola Normala izandakoa · Campillo"
+          },
+          "period": {
+            "es": "Sede de 1864 · rehabilitada en 1986",
+            "eu": "1864ko egoitza · 1986an zaharberritua"
+          },
+          "desc": {
+            "es": "La Escuela Normal de Maestras abrió en 1856. Las primeras clases se impartieron en Zapatería; en 1864 se trasladaron al edificio de El Campillo, construido para la enseñanza. La escuela aneja de niñas servía para las prácticas de las futuras maestras.",
+            "eu": "Maistren Eskola Normala 1856an ireki zuten. Lehen eskolak Zapatari kalean eman zituzten; 1864an irakaskuntzarako eraikitako Campilloko eraikinera aldatu ziren. Atxikitako nesken eskolan egiten zituzten praktikak etorkizuneko maistrek."
+          },
+          "context": {
+            "es": "El punto señala Fray Zacarías Martínez 3, no la sede anterior ni la Escuela de Artes y Oficios. En 1986 se rehabilitó el edificio para dependencias municipales.",
+            "eu": "Puntuak Frai Zacarias Martinez kaleko 3. zenbakia adierazten du, ez aurreko egoitza, ezta Arte eta Lanbide Eskola ere. 1986an eraikina zaharberritu zuten udal-zerbitzuak bertan jartzeko."
+          },
+          "look": {
+            "es": "Busca el edificio alargado junto al Campillo en 1958 y 2025; en la vista actual fíjate en el espacio abierto junto a la muralla.",
+            "eu": "Bilatu Campillo ondoko eraikin luzanga 1958ko eta 2025eko irudietan; egungo irudian, erreparatu harresi ondoko gune irekiari."
+          },
+          "source": "normal-inventario",
+          "source2": "normal-historia-maestras"
         }
       ]
     },
@@ -3543,6 +4595,749 @@
           },
           "source": "otazuSalvador",
           "source2": "otazuSalvadorMemoria"
+        },
+        {
+          "id": "antigua-estacion-ferrocarril-otazu",
+          "name": {
+            "es": "Antigua estación de Otazu",
+            "eu": "Otazuko tren-geltoki zaharra"
+          },
+          "anchor": [
+            0.899079,
+            0.770124
+          ],
+          "kind": "point",
+          "category": "sitios",
+          "period": {
+            "es": "Siglo XX · ferrocarril y albergue",
+            "eu": "XX. mendea · trenbidea eta aterpetxea"
+          },
+          "desc": {
+            "es": "La parada de Otazu perteneció al ferrocarril de vía estrecha Vasco-Navarro, en el tramo hacia Estella abierto en la década de 1920. La línea dejó de funcionar en 1967. En octubre de 1993 el Ayuntamiento abrió un albergue juvenil en el antiguo edificio ferroviario.",
+            "eu": "Otazuko geralekua bide estuko Vasco-Navarro trenbidearen parte izan zen, 1920ko hamarkadan irekitako Lizarraranzko tartean. Lineak 1967an utzi zion funtzionatzeari. 1993ko urrian Udalak gazteentzako aterpetxea ireki zuen trenbideko eraikin zaharrean."
+          },
+          "context": {
+            "es": "El marcador señala el edificio del inventario patrimonial, al sureste del núcleo, junto a la actual vía verde. No indica el centro del pueblo.",
+            "eu": "Markak ondare-inbentarioko eraikina adierazten du, herrigunearen hego-ekialdean, gaur egungo bide berdearen ondoan. Ez du herriaren erdigunea adierazten."
+          },
+          "look": {
+            "es": "Compara 1958 y 2025: sigue el corredor recto junto al edificio y localiza cómo el camino actual salva la carretera.",
+            "eu": "Alderatu 1958 eta 2025: jarraitu eraikinaren ondoko lerro zuzenari, eta ikusi gaur egungo bideak errepidea nola zeharkatzen duen."
+          },
+          "source": "bopv-estacion-otazu-vi-ar-07",
+          "source2": "pleno-albergue-otazu-2017"
+        },
+        {
+          "id": "colegio-publico-judimendi-1967",
+          "name": {
+            "es": "Colegio público Judimendi",
+            "eu": "Judimendi herri-ikastetxea"
+          },
+          "anchor": [
+            0.57948,
+            0.573012
+          ],
+          "kind": "point",
+          "category": "sitios",
+          "period": {
+            "es": "Desde 1967 · enseñanza pública",
+            "eu": "1967tik · irakaskuntza publikoa"
+          },
+          "desc": {
+            "es": "La escuela empezó a funcionar el 16 de septiembre de 1967 como centro de párvulos y EGB. Su inauguración oficial se celebró en noviembre de aquel año. Se levantó en el extremo norte del antiguo campo de Judimendi, cerca de la parroquia de San Juan Bautista.",
+            "eu": "Ikastetxeak 1967ko irailaren 16an hasi zuen jarduna, haur-hezkuntzako eta Oinarrizko Hezkuntza Orokorreko ikastetxe gisa. Urte hartako azaroan egin zuten inaugurazio ofiziala. Judimendiko zelai zaharraren iparraldeko muturrean eraiki zuten, San Joan Bataiatzailearen parrokiatik gertu."
+          },
+          "context": {
+            "es": "Punto en el recinto del centro de la avenida de Judimendi 15B. Distingue la ubicación del colegio de la del centro cívico y de la memoria del antiguo cementerio.",
+            "eu": "Puntua Judimendi hiribideko 15B zenbakiko ikastetxearen eremuan dago. Ez nahastu ikastetxea gizarte-etxearekin edo hilerri zaharraren memoria-gunearekin."
+          },
+          "look": {
+            "es": "Busca el borde norte del parque. Al comparar la foto aérea de 1958 con la de 1968 podrás ver cómo se ocupó parte del antiguo espacio abierto.",
+            "eu": "Bilatu parkearen iparraldeko ertza. 1958ko eta 1968ko aireko irudiak alderatuta, lehengo eremu irekiaren zati bat nola bete zen ikus daiteke."
+          },
+          "source": "judimendi-eskola-1967",
+          "source2": "judimendi-eskola-plano"
+        },
+        {
+          "id": "iglesia-desamparados",
+          "name": {
+            "es": "Iglesia de Nuestra Señora Madre de los Desamparados",
+            "eu": "Babesgabetuen Andre Mariaren eliza"
+          },
+          "anchor": [
+            0.5202439,
+            0.5949517
+          ],
+          "kind": "point",
+          "category": "iglesias",
+          "period": {
+            "es": "Parroquia erigida en 1961 · nueva plaza en la ordenación de 1969",
+            "eu": "Parrokia 1961ean sortua · plaza berria 1969ko antolamenduan"
+          },
+          "desc": {
+            "es": "La parroquia se creó en 1961 y empezó a funcionar en la capilla del antiguo convento-asilo de San José, de las Oblatas. Al trasladarse el convento a las afueras, su entorno se urbanizó para viviendas y una nueva iglesia. La plaza recibió su nombre actual en 1969.",
+            "eu": "Parrokia 1961ean sortu zen, eta Oblaten San Jose komentu eta babesetxe zaharreko kaperan hasi zen. Komentua hiriaren kanpoaldera eraman zutenean, ingurua etxebizitzak eta eliza berria egiteko urbanizatu zuten. Plazak 1969an hartu zuen gaur egungo izena."
+          },
+          "context": {
+            "es": "El punto marca el templo actual. No sitúa por separado la capilla primitiva ni la huerta del convento.",
+            "eu": "Puntuak gaur egungo eliza markatzen du. Ez ditu bereiz kokatzen jatorrizko kapera eta komentuko baratzea."
+          },
+          "look": {
+            "es": "Compara 1958 y 2025. Busca la plaza arbolada que hoy funciona como atrio del templo y su conexión con la calle Jesús Guridi.",
+            "eu": "Alderatu 1958 eta 2025. Bilatu gaur egun elizaren atari gisa erabiltzen den plaza zuhaiztuna eta Jesus Guridi kalearekiko lotura."
+          },
+          "source": "dsmParroquia",
+          "source2": "dsmToponimia"
+        },
+        {
+          "id": "grupo-escolar-samaniego-1935",
+          "anchor": [
+            0.519151,
+            0.488392
+          ],
+          "category": "sitios",
+          "kind": "approx",
+          "name": {
+            "es": "Grupo Escolar Samaniego",
+            "eu": "Samaniego eskola-taldea"
+          },
+          "period": {
+            "es": "Primera piedra en 1933 · inauguración en 1935",
+            "eu": "Lehen harria 1933an · inaugurazioa 1935ean"
+          },
+          "desc": {
+            "es": "El grupo escolar de la calle Monseñor Estenaga se inauguró el día de San Prudencio de 1935. El acta municipal recuerda que el ministro Fernando de los Ríos asistió a la colocación de la primera piedra en mayo de 1933.",
+            "eu": "Estenaga apezpikuaren kaleko eskola-taldea 1935eko San Prudentzio egunean inauguratu zuten. Udal aktak jasotzen du Fernando de los Ríos ministroa 1933ko maiatzean izan zela lehen harria jartzeko ekitaldian."
+          },
+          "context": {
+            "es": "Fue una de las iniciativas de ampliación de la enseñanza pública durante la Segunda República. La marca señala el recinto escolar, no la huella exacta del edificio inaugurado en 1935.",
+            "eu": "Bigarren Errepublikaren garaian hezkuntza publikoa zabaltzeko ekimenetako bat izan zen. Markak ikastetxearen esparrua adierazten du, ez 1935ean inauguratutako eraikinaren oinplano zehatza."
+          },
+          "look": {
+            "es": "Compara 1932 y 1958 en la ladera norte del Casco. Sigue la calle hacia el Portal de Villarreal para distinguir el colegio de las manzanas de viviendas.",
+            "eu": "Alderatu 1932 eta 1958 Alde Zaharreko ipar-hegalean. Jarraitu kalea Legutioko aterantz, eskola etxebizitzen etxadietatik bereizteko."
+          },
+          "source": "acta-samaniego-1935",
+          "source2": "osm-recinto-samaniego"
+        },
+        {
+          "id": "escuela-magisterio-villa-nieves",
+          "anchor": [
+            0.468757,
+            0.636735
+          ],
+          "category": "sitios",
+          "kind": "approx",
+          "name": {
+            "es": "Escuela de Magisterio · solar de Villa Nieves",
+            "eu": "Magisteritza Eskola · Villa Nievesen orubea"
+          },
+          "period": {
+            "es": "Obras documentadas en junio de 1960",
+            "eu": "1960ko ekaineko obrak dokumentatuta"
+          },
+          "desc": {
+            "es": "En 1960 se documentaron las obras de la Escuela de Magisterio en el solar de Villa Nieves. La Escuela Normal de Maestros, origen de la institución, se había creado en 1847 y tuvo su primera sede en la calle Herrería.",
+            "eu": "1960an, Magisteritza Eskolaren obrak dokumentatu zituzten Villa Nievesen orubean. Erakundearen jatorria Maisuen Eskola Normala da: 1847an sortu zen, eta lehen egoitza Errementari kalean izan zuen."
+          },
+          "context": {
+            "es": "El punto corresponde a la actual sede de Educación de la EHU. No señala la posición exacta de la villa ni de su tapia. No debe confundirse con la biblioteca universitaria de Las Nieves, en otro edificio.",
+            "eu": "Puntuak EHUren egungo Hezkuntza egoitza adierazten du. Ez du etxearen edo hormaren kokapen zehatza markatzen. Las Nieves unibertsitateko liburutegia beste eraikin batean dago."
+          },
+          "look": {
+            "es": "Compara 1958 y 1968 para seguir el paso del antiguo recinto a la manzana educativa, junto a la calle Juan Ibáñez de Santo Domingo.",
+            "eu": "Alderatu 1958 eta 1968, antzinako esparrutik hezkuntza-etxadirako aldaketa ikusteko, Juan Ibáñez de Santo Domingo kalearen ondoan."
+          },
+          "source": "magisterio-hist-ehu",
+          "source2": "magisterio-plano-ehu"
+        },
+        {
+          "id": "san-ignacio-adurtza-1961",
+          "anchor": [
+            0.548772,
+            0.689454
+          ],
+          "category": "iglesias",
+          "kind": "point",
+          "name": {
+            "es": "Parroquia de San Ignacio de Loyola · Adurtza",
+            "eu": "Loiolako San Ignazioren parrokia · Adurtza"
+          },
+          "period": {
+            "es": "Templo abierto en 1961",
+            "eu": "Eliza 1961ean ireki zen"
+          },
+          "desc": {
+            "es": "La parroquia de la calle Cauce de los Molinos abrió en 1961, en el contexto de la expansión residencial de Adurtza. Tiene una nave y una torre campanario separada.",
+            "eu": "Adurtzako parrokia 1961ean ireki zen, Adurtzako etxebizitzak ugaritzen ari zirenean. Nabe bakarra eta kanpandorre bereizia ditu."
+          },
+          "context": {
+            "es": "El Obispado vincula su origen al trabajo social de Carlos Abaitua y a la llegada de familias trabajadoras a los barrios del sur.",
+            "eu": "Gotzaindegiak haren sorrera Carlos Abaituaren gizarte-lanarekin eta langile-familiak hegoaldeko auzoetara iristearekin lotzen du."
+          },
+          "look": {
+            "es": "Compara 1958 con 1968 y busca el templo junto al conjunto de equipamientos de Adurtza. La foto de 1962 permite reconocer la gran cruz y la torre.",
+            "eu": "Alderatu 1958 eta 1968, eta bilatu eliza Adurtzako ekipamenduen ondoan. 1962ko argazkian gurutze handia eta dorrea antzeman daitezke."
+          },
+          "source": "diocesis-san-ignacio",
+          "source2": "osm-san-ignacio-adurtza"
+        },
+        {
+          "id": "fabrica-fournier-san-cristobal-1948",
+          "name": {
+            "es": "Fábrica de naipes Fournier · San Cristóbal",
+            "eu": "Fournier karta-fabrika · San Kristobal"
+          },
+          "anchor": [
+            0.546337,
+            0.659328
+          ],
+          "category": "sitios",
+          "kind": "approx",
+          "period": {
+            "es": "1948–1993",
+            "eu": "1948–1993"
+          },
+          "desc": {
+            "es": "La fábrica se instaló en San Cristóbal en 1948, al crecer la producción de naipes. Aquí se abrió por primera vez al público la colección que había iniciado Félix Alfaro. La empresa se trasladó en 1993; esta sede no es la de Manuel Iradier.",
+            "eu": "Karta-ekoizpena handitu zenean, fabrika San Kristobalen ezarri zen 1948an. Hemen ireki zuten jendearentzat lehen aldiz Félix Alfarok hasitako bilduma. Enpresak 1993an aldatu zuen egoitza; hau ez da Manuel Iradier kalekoa."
+          },
+          "context": {
+            "es": "El plan de 1993 dibuja las antiguas naves entre Castro Urdiales, Heraclio Fournier y Raimundo Olabide. La urbanización posterior abrió Juan Bautista Gámiz por el interior de la manzana. El punto indica el recinto aproximado, no la entrada.",
+            "eu": "1993ko planoak Castro Urdiales, Heraclio Fournier eta Erraimun Olabide kaleen arteko pabiloi zaharrak erakusten ditu. Ondorengo urbanizazioan, Juan Bautista Gamiz kalea ireki zuten etxadiaren barrutik. Puntuak esparrua gutxi gorabehera adierazten du, ez sarrera."
+          },
+          "look": {
+            "es": "Compara 1991 y 1998 para seguir el paso de las naves a las viviendas. La fotografía de 1948 ayuda a reconocer el volumen curvo de la esquina y los patios entre naves.",
+            "eu": "Alderatu 1991 eta 1998, pabiloiak etxebizitzek nola ordezkatu zituzten ikusteko. 1948ko argazkian izkinako fatxada kurbatua eta pabiloien arteko patioak antzeman daitezke."
+          },
+          "source": "fournier-sc-historia",
+          "source2": "fournier-peri-p1"
+        },
+        {
+          "id": "plazuela-de-los-naipes-adurtza",
+          "anchor": [
+            0.554781,
+            0.662055
+          ],
+          "category": "plazas",
+          "kind": "point",
+          "name": {
+            "es": "Plazuela de los Naipes · Adurtza",
+            "eu": "Karta plazatxoa · Adurtza"
+          },
+          "period": {
+            "es": "Documentada en 1993",
+            "eu": "1993an dokumentatua"
+          },
+          "desc": {
+            "es": "El plano municipal de 1993 ya dibuja la plazuela junto al recinto de la fábrica Fournier. El estudio de Adurtza distingue este espacio interior de la plaza abierta hacia la calle Heraclio Fournier.",
+            "eu": "1993ko udal-planoak plazatxoa Fournier fabrikaren esparruaren ondoan erakusten du. Adurtzako azterlanak barruko gune hori eta Heraclio Fournier kalerantz irekitzen den plaza bereizten ditu."
+          },
+          "context": {
+            "es": "Era un espacio junto a la fábrica, no el solar de esta. Tampoco es la Plaza de las Naiperas del Iradier Arena, otro lugar de la ciudad.",
+            "eu": "Fabrikaren ondoko gunea zen, ez haren orubea. Ez da Iradier Arenako Naiperen plaza ere, hiriko beste toki batean baitago."
+          },
+          "look": {
+            "es": "Compara 1991 y 2025 y busca el espacio entre las viviendas que conserva la apertura hacia Heraclio Fournier.",
+            "eu": "Alderatu 1991 eta 2025, eta bilatu etxebizitzen artean Heraclio Fournier kalerako irekigunea mantentzen duen tokia."
+          },
+          "source": "adurza-ur04-ur05",
+          "source2": "fournier-peri-p1"
+        },
+        {
+          "id": "mercado-de-adurtza",
+          "anchor": [
+            0.561913,
+            0.67956
+          ],
+          "category": "sitios",
+          "kind": "approx",
+          "name": {
+            "es": "Mercado de Adurtza",
+            "eu": "Adurtzako merkatua"
+          },
+          "period": {
+            "es": "Comercio vecinal · documentado en el siglo XX",
+            "eu": "Auzoko merkataritza · XX. mendean dokumentatua"
+          },
+          "desc": {
+            "es": "El mercado ocupaba locales en planta baja y el interior de la manzana entre Adurtza, Heraclio Fournier, Los Molinos y el paseo de la Zumaquera. La investigación urbana de finales de los setenta ya lo enumera entre los mercados de barrio.",
+            "eu": "Merkatuak beheko solairuko lokalak eta Adurtza, Heraclio Fournier eta Los Molinos kaleen eta Zumakadi ibilbidearen arteko etxadiaren barrualdea hartzen zituen. 1970eko hamarkadaren amaierako hiri-ikerketak auzoko merkatuen artean aipatzen du."
+          },
+          "context": {
+            "es": "También atraía compras desde San Cristóbal. El estudio municipal de 2018 constató que quedaba una sola lonja abierta y propuso recuperar el conjunto; no indica la fecha exacta de apertura original.",
+            "eu": "San Kristobaleko bizilagunak ere erakartzen zituen. 2018ko udal-azterlanak lokal bakarra zabalik zegoela jaso zuen, eta multzoa berreskuratzea proposatu zuen; ez du lehen irekieraren data zehatza ematen."
+          },
+          "look": {
+            "es": "Busca el interior de la manzana, no una nave aislada. El punto es orientativo y señala el local comercial, no una puerta concreta.",
+            "eu": "Bilatu etxadiaren barrualdea, ez pabiloi isolatu bat. Puntuak merkatuaren kokapen orientagarria ematen du, ez sarrera zehatz bat."
+          },
+          "source": "adurza-mercado-municipal",
+          "source2": "adurza-mercado-zarate"
+        },
+        {
+          "id": "centro-social-adurtza-1960",
+          "anchor": [
+            0.566356,
+            0.683722
+          ],
+          "category": "sitios",
+          "kind": "approx",
+          "name": {
+            "es": "Centro Social de Adurtza",
+            "eu": "Adurtzako gizarte-etxea"
+          },
+          "period": {
+            "es": "Inaugurado en 1960",
+            "eu": "1960an inauguratua"
+          },
+          "desc": {
+            "es": "El Centro Social se inauguró en 1960 en la calle Heraclio Fournier. Lo proyectó Ramón de Aspiazu Tolosana y lo construyó la cooperativa Mundo Mejor, en el contexto del crecimiento obrero de Adurtza.",
+            "eu": "Gizarte-etxea 1960an inauguratu zuten Heraclio Fournier kalean. Ramón de Aspiazu Tolosanak proiektatu zuen, eta Mundo Mejor kooperatibak eraiki, Adurtzako langile-auzoa hazten ari zenean."
+          },
+          "context": {
+            "es": "El edificio acogió biblioteca, cursos y actividades vecinales. El Ayuntamiento documentó trabajos de renovación de la cubierta y la terraza en la década de 2020. El marcador indica el entorno del inmueble, no una puerta.",
+            "eu": "Eraikinean liburutegia, ikastaroak eta auzoko jarduerak izan ziren. Udalak estalkia eta terraza berritzeko lanak dokumentatu zituen 2020ko hamarkadan. Markak eraikinaren ingurua adierazten du, ez atari bat."
+          },
+          "look": {
+            "es": "Compara el centro en obras en la foto de 1959–1960 con la fachada rotulada de 1962. Los bloques altos alrededor ayudan a situar la pieza de menor altura.",
+            "eu": "Alderatu 1959–1960ko obretako argazkia eta 1962ko fatxada errotulatua. Inguruko bloke altuek eraikin baxuagoa kokatzen laguntzen dute."
+          },
+          "source": "adurza-centro-ehu",
+          "source2": "adurza-centro-ayto"
+        },
+        {
+          "id": "hogar-san-jose-ariznabarra-1966",
+          "anchor": [
+            0.32749,
+            0.624884
+          ],
+          "category": "sitios",
+          "kind": "approx",
+          "name": {
+            "es": "Colegio Hogar San José · Ariznabarra",
+            "eu": "Hogar San José ikastetxea · Ariznabarra"
+          },
+          "period": {
+            "es": "19 de marzo de 1966",
+            "eu": "1966ko martxoaren 19a"
+          },
+          "desc": {
+            "es": "El Colegio Hogar San José se inauguró el 19 de marzo de 1966. La exposición del Archivo Municipal documenta la colocación de la primera piedra del complejo dos años antes.",
+            "eu": "Hogar San José ikastetxea 1966ko martxoaren 19an inauguratu zuten. Udal Artxiboaren erakusketak bi urte lehenago multzoaren lehen harria jarri zutela dokumentatzen du."
+          },
+          "context": {
+            "es": "El centro figura vinculado a las Hijas de la Caridad y se ubica en Ariznabarra 1A. Es un equipamiento de los primeros años del barrio; el punto señala el recinto, no la entrada de 1966.",
+            "eu": "Ikastetxea Karitatearen Alabekin lotuta dago, eta Ariznabarra kaleko 1A zenbakian dago. Auzoaren lehen urteetako ekipamendua da; markak esparrua adierazten du, ez 1966ko sarrera."
+          },
+          "look": {
+            "es": "Entre 1958 y 1977–78, sigue el crecimiento de las manzanas junto a Portal de Castilla y localiza el recinto escolar.",
+            "eu": "1958 eta 1977–78 artean, jarraitu Gaztelako atearen inguruko etxadien hazkundea eta kokatu ikastetxearen esparrua."
+          },
+          "source": "hogar-sanjose-50",
+          "source2": "hogar-sanjose-mapa"
+        },
+        {
+          "id": "gran-cinema-vesa-opera-1951",
+          "kind": "point",
+          "category": "sitios",
+          "anchor": [
+            0.4975842,
+            0.5915993
+          ],
+          "name": {
+            "es": "Gran Cinema Vesa · edificio Ópera",
+            "eu": "Gran Cinema Vesa · Ópera eraikina"
+          },
+          "period": {
+            "es": "1951–1982 · sala de cine",
+            "eu": "1951–1982 · zinema-aretoa"
+          },
+          "desc": {
+            "es": "El Gran Cinema Vesa abrió en 1951 junto al Teatro Principal. Jesús Guinea y Emilio de Apraiz firmaron el proyecto de 1944. El cine cerró en 1982; tras su venta en 1988, el edificio se destinó a comercios y oficinas.",
+            "eu": "Gran Cinema Vesa 1951n ireki zuten, Principal antzokiaren ondoan. Jesús Guineak eta Emilio de Apraizek sinatu zuten 1944ko proiektua. Zinema 1982an itxi zuten; 1988an saldu ondoren, dendak eta bulegoak jarri zituzten eraikinean."
+          },
+          "context": {
+            "es": "El punto corresponde a San Prudencio 31, no al Principal del número 29. El conjunto conserva, entre otros elementos protegidos, las fachadas a San Prudencio y Fueros y el patio del vestíbulo.",
+            "eu": "Puntua San Prudentzio kaleko 31n dago, ez 29ko Principal antzokian. Babestutako atalen artean daude San Prudentzio eta Foru kaleetako fatxadak eta atondoko patioa."
+          },
+          "look": {
+            "es": "Mira la pareja de fotos: en 1944 se ve el solar junto al teatro; en 1958 ya destaca el gran arco de la entrada del cine.",
+            "eu": "Begiratu bi argazkiei: 1944koan orubea ageri da antzokiaren ondoan; 1958koan, berriz, zinemako sarrerako arku handia nabarmentzen da."
+          },
+          "source": "vesa-estudio-teatro-municipal",
+          "source2": "vesa-ficha-edificio-opera"
+        },
+        {
+          "id": "cine-samaniego-1959",
+          "kind": "approx",
+          "category": "sitios",
+          "anchor": [
+            0.4345895,
+            0.5414446
+          ],
+          "name": {
+            "es": "Cine y Multicines Samaniego",
+            "eu": "Samaniego zinema eta zinema-aretoak"
+          },
+          "period": {
+            "es": "1959–2001 · de sala única a multicine",
+            "eu": "1959–2001 · areto bakarretik zinema anitzera"
+          },
+          "desc": {
+            "es": "El cine abrió el 24 de diciembre de 1959 con Helena de Troya. Volvió a abrir en 1983 con cuatro salas tras la reforma del recinto. Dejó de proyectar en 2001.",
+            "eu": "Zinema 1959ko abenduaren 24an ireki zuten, Helena de Troya filmarekin. Aretoak eraberritu ondoren, 1983an ireki zuten berriro, lau aretorekin. 2001ean utzi zion filmak emateari."
+          },
+          "context": {
+            "es": "La Diputación adquirió el recinto para ampliar su sede de Hacienda. El punto orienta en el tramo de Félix María de Samaniego en torno al número 12, no en la escuela que comparte el apellido.",
+            "eu": "Foru Aldundiak esparrua erosi zuen Ogasunaren egoitza handitzeko. Markak Félix María Samaniego kaleko 12aren ingurua adierazten du, ez izen bereko ikastetxea."
+          },
+          "look": {
+            "es": "Localiza el cine cerca del actual complejo foral. Compara los volúmenes del entorno en 1958 y 1968, sin atribuirles desde el aire una puerta exacta.",
+            "eu": "Kokatu zinema gaur egungo foru-eraikinen inguruan. Alderatu inguruko eraikinen bolumenak 1958an eta 1968an, aireko irudietan sarrera zehatzik esleitu gabe."
+          },
+          "source": "samaniego-ansola-1959",
+          "source2": "samaniego-edificio-uso"
+        },
+        {
+          "id": "gran-cinema-gasteiz-general-alava-1964",
+          "kind": "approx",
+          "category": "sitios",
+          "anchor": [
+            0.4856965,
+            0.5803649
+          ],
+          "name": {
+            "es": "Gran Cinema Gasteiz · General Álava",
+            "eu": "Gran Cinema Gasteiz · Araba Jeneralaren kalea"
+          },
+          "period": {
+            "es": "1964–1991 · sala de estrenos",
+            "eu": "1964–1991 · estreinaldietarako aretoa"
+          },
+          "desc": {
+            "es": "Abrió el 1 de agosto de 1964 con Cleopatra. Los arquitectos Jesús Guinea y Emilio de Apraiz proyectaron una sala en el interior de la manzana, con una pantalla curva preparada para el formato Todd-AO de 70 mm.",
+            "eu": "1964ko abuztuaren 1ean ireki zuten, Cleopatra filmarekin. Jesús Guinea eta Emilio de Apraiz arkitektoek etxadiko barrualdean diseinatu zuten aretoa, Todd-AO 70 mm-ko formaturako pantaila kurbatuarekin."
+          },
+          "context": {
+            "es": "El cine ocupó uno de los locales abiertos tras la prolongación de General Álava. El punto orienta en el entorno del actual número 9, donde hubo un local comercial instalado en el antiguo cine. No es el Gran Cinema Vesa de San Prudencio.",
+            "eu": "Zinema Araba Jeneralaren kalea luzatu ondoren irekitako lokaletako batean zegoen. Markak gaur egungo 9. zenbakiaren ingurua adierazten du; antzinako zineman saltoki bat egon zen. Ez da San Prudentzio kaleko Gran Cinema Vesa."
+          },
+          "look": {
+            "es": "Compara 1958 y 1968 y fíjate en el corredor abierto en la manzana entre Dato e Independencia.",
+            "eu": "Alderatu 1958ko eta 1968ko irudiak eta begiratu Dato eta Independentzia kaleen arteko etxadian irekitako korridoreari."
+          },
+          "source": "gasteiz-cine-ansola-1964",
+          "source2": "gasteiz-local-actual"
+        },
+        {
+          "id": "astoria-palace-general-alava-1966",
+          "kind": "approx",
+          "category": "sitios",
+          "anchor": [
+            0.4964447,
+            0.5834093
+          ],
+          "name": {
+            "es": "Astoria Palace · General Álava",
+            "eu": "Astoria Palace · Araba Jeneralaren kalea"
+          },
+          "period": {
+            "es": "1966–1990 · cine y teatro",
+            "eu": "1966–1990 · zinema eta antzokia"
+          },
+          "desc": {
+            "es": "El Astoria Palace abrió en diciembre de 1966 y su primera proyección fue El barco de los locos. Compartió calle con el Gran Cinema Gasteiz, pero ocupaba la acera opuesta. Cerró en 1990.",
+            "eu": "Astoria Palace 1966ko abenduan ireki zuten. El barco de los locos izan zen eman zuten lehen filma. Gran Cinema Gasteiz kale berean zegoen, baina beste espaloian. 1990ean itxi zuten."
+          },
+          "context": {
+            "es": "El local pasó del cine al comercio. El punto sitúa el establecimiento que ocupa el antiguo Astoria; no delimita las dependencias interiores de la sala.",
+            "eu": "Lokala zinema izatetik saltoki izatera igaro zen. Markak Astoria zaharreko saltokia kokatzen du; ez ditu aretoaren barruko gelak edo mugak adierazten."
+          },
+          "look": {
+            "es": "Compara 1958 y 1968 para ver cómo se completó el nuevo tramo de General Álava. Busca el Astoria en la otra acera respecto al Gran Cinema Gasteiz.",
+            "eu": "Alderatu 1958ko eta 1968ko irudiak Araba Jeneralaren kaleko tarte berria nola osatu zen ikusteko. Bilatu Astoria Gran Cinema Gasteiz pareko beste espaloian."
+          },
+          "source": "astoria-lugar-y-fechas",
+          "source2": "astoria-local-comercial"
+        },
+        {
+          "id": "casa-cultura-ignacio-aldecoa-florida",
+          "category": "sitios",
+          "kind": "point",
+          "anchor": [
+            0.4536842,
+            0.5914774
+          ],
+          "name": {
+            "es": "Casa de Cultura Ignacio Aldecoa",
+            "eu": "Ignacio Aldekoa kultura-etxea"
+          },
+          "period": {
+            "es": "Década de 1970 · casa de cultura y biblioteca",
+            "eu": "1970eko hamarkada · kultura-etxea eta liburutegia"
+          },
+          "desc": {
+            "es": "La Casa de Cultura se construyó entre 1970 y 1974 en un borde del parque de La Florida. En ese solar habían estado la casa del jardinero y la fábrica Larramendi. El edificio de hormigón visto se concibió para reunir biblioteca y otras actividades culturales.",
+            "eu": "Kultura-etxea 1970etik 1974ra bitartean eraiki zuten, Florida parkearen ertzean. Orube horretan lorazainaren etxea eta Larramendi fabrika egon ziren lehenago. Hormigoi ageriko eraikinean liburutegia eta bestelako kultura-jarduerak biltzea zen helburua."
+          },
+          "context": {
+            "es": "El punto corresponde a la sede del paseo de La Florida 9. Distingue el edificio de la biblioteca de los paseos y jardines del parque.",
+            "eu": "Puntua Florida pasealekuko 9. zenbakiko egoitzari dagokio. Liburutegiaren eraikina eta parkeko pasealekuak eta lorategiak bereizten ditu."
+          },
+          "look": {
+            "es": "Compara 1968 y 1977–78: busca el cambio en el borde del parque donde se alza la biblioteca, no solo en el arbolado.",
+            "eu": "Alderatu 1968ko eta 1977–78ko irudiak: bilatu liburutegia dagoen parkearen ertzeko aldaketa, ez zuhaiztikoa bakarrik."
+          },
+          "source": "aldecoa-araba-arquitectura",
+          "source2": "aldecoa-red-bibliotecas"
+        },
+        {
+          "id": "bolera-gamarra-nagusia-vit98",
+          "kind": "point",
+          "category": "sitios",
+          "anchor": [
+            0.6106,
+            0.1798049
+          ],
+          "name": {
+            "es": "Bolera del pueblo de Gamarra Mayor",
+            "eu": "Gamarra Nagusiko herriko bolalekua"
+          },
+          "period": {
+            "es": "Juego tradicional · fecha de construcción no documentada",
+            "eu": "Joko tradizionala · eraikuntza-data dokumentatu gabe"
+          },
+          "desc": {
+            "es": "El concejo y sus vecinos hicieron una pista descubierta para jugar a la modalidad alavesa de palma de cuatro. El inventario describe la superficie en Y, el tablón que guía la bola y la zona de derribo.",
+            "eu": "Kontzejuak eta auzotarrek aire zabaleko pista egin zuten Arabako lauko ahurrean jokatzeko. Inbentarioak Y formako zorua, bola gidatzeko ohola eta boloak botatzeko gunea deskribatzen ditu."
+          },
+          "context": {
+            "es": "Está delante de las antiguas escuelas, identificadas por el inventario como txoko. Esta pista del núcleo no es la bolera del parque y las piscinas de Gamarra.",
+            "eu": "Eskola zaharren aurrean dago; inbentarioak eskola horien eraikina txoko gisa identifikatu zuen. Herriguneko pista ez da Gamarrako parke eta igerilekuetako bolalekua."
+          },
+          "look": {
+            "es": "En la imagen actual, busca la franja estrecha pegada al edificio del pueblo. Usa la vista histórica para reconocer la trama anterior, no para fechar la pista.",
+            "eu": "Gaur egungo irudian, bilatu herriko eraikinaren ondoko zerrenda estua. Erabili irudi historikoa lehenagoko kale-sarea antzemateko, ez pista datatzeko."
+          },
+          "source": "gamarra-bolera-vit98",
+          "source2": "gamarra-bolera-osm"
+        },
+        {
+          "id": "bolera-betono-vit68",
+          "kind": "point",
+          "category": "sitios",
+          "anchor": [
+            0.6236019,
+            0.3720131
+          ],
+          "name": {
+            "es": "Bolera cubierta de Betoño",
+            "eu": "Betoñuko bolatoki estalia"
+          },
+          "period": {
+            "es": "Pista moderna para un juego tradicional · fecha sin documentar",
+            "eu": "Joko tradizionalerako pista modernoa · data dokumentatu gabe"
+          },
+          "desc": {
+            "es": "Junto a la parroquia de San Esteban y al centro social, la bolera conserva la forma alargada de las pistas cubiertas de palma de cuatro de la Llanada. El inventario describe un edificio moderno, sin fechar su construcción.",
+            "eu": "San Esteban parrokiaren eta gizarte etxearen ondoan, bolatokiak Lautadako lauko ahurrean aritzeko pista estalien forma luzanga gordetzen du. Inbentarioak eraikin modernoa deskribatzen du, eraikuntza-datarik eman gabe."
+          },
+          "context": {
+            "es": "Su pista está bajo cubierta, a diferencia de la del concejo de Gamarra Mayor. Son dos instalaciones distintas para la misma modalidad.",
+            "eu": "Pista estalita dago, Gamarra Nagusiko kontzejukoa ez bezala. Modalitate bererako bi instalazio dira."
+          },
+          "look": {
+            "es": "Busca la pieza estrecha junto a la iglesia en el plano actual. Compara 1958 y 2025 para leer el entorno, no para atribuir un año a la bolera.",
+            "eu": "Bilatu elizaren ondoko eraikin estua gaur egungo planoan. Alderatu 1958 eta 2025 ingurua ulertzeko, ez bolatokia urte jakin batean kokatzeko."
+          },
+          "source": "betono-bolera-vit68",
+          "source2": "betono-bolera-foral-vit68"
+        },
+        {
+          "id": "fuente-abrevadero-aretxabaleta-vit28",
+          "anchor": [
+            0.4630464,
+            0.7510015
+          ],
+          "kind": "point",
+          "category": "sitios",
+          "name": {
+            "es": "Fuente y abrevadero de Aretxabaleta",
+            "eu": "Aretxabaletako iturria eta aska"
+          },
+          "period": {
+            "es": "Documentada en la primera mitad del siglo XX",
+            "eu": "XX. mendearen lehen erdian dokumentatua"
+          },
+          "desc": {
+            "es": "La fuente surtía de agua a los vecinos y al ganado. El caño vertía directamente al abrevadero de piedra, de unos catorce metros, adosado a un muro de contención. No consta el año de construcción.",
+            "eu": "Iturriak herritarrak eta azienda urez hornitzen zituen. Tututik ura zuzenean erortzen zen eustormari atxikitako harrizko askara, hamalau metro ingurukora. Ez dakigu noiz eraiki zuten."
+          },
+          "context": {
+            "es": "El inventario municipal compara una foto de la primera mitad del siglo XX con la plaza pavimentada posterior y documenta la adaptación del abrevadero a jardinera.",
+            "eu": "Udal-inbentarioak XX. mendearen lehen erdiko argazkia eta gerora zolatutako plaza alderatzen ditu; aska loreontzi bihurtu izana ere jasotzen du."
+          },
+          "look": {
+            "es": "Compara el núcleo rural de 1958 con la expansión urbana de 2025. Localiza el murete largo al borde de la plaza, no un manantial junto al Zapardiel.",
+            "eu": "Alderatu 1958ko herrigunea eta 2025eko hiri-hedapena. Bilatu plazaren ertzeko horma luzea, ez Zapardiel ondoko ur-begia."
+          },
+          "source": "aguaAretxabaletaVit28",
+          "source2": "aguaAretxabaletaMunicipal"
+        },
+        {
+          "id": "fuente-lavadero-lopidana-vit160",
+          "anchor": [
+            0.1208558,
+            0.239926
+          ],
+          "kind": "point",
+          "category": "sitios",
+          "name": {
+            "es": "Fuente, abrevadero y lavadero de Lopidana",
+            "eu": "Lopidako iturria, aska eta garbitegia"
+          },
+          "period": {
+            "es": "Abastecimiento tradicional · sin fecha exacta",
+            "eu": "Ur-hornidura tradizionala · data zehatzik gabe"
+          },
+          "desc": {
+            "es": "El concejo y los vecinos reunieron tres usos en la entrada suroeste: recoger agua, abrevar el ganado y lavar la ropa. El lavadero cubierto está a unos veinte metros de la fuente y el pilón.",
+            "eu": "Kontzejuak eta bizilagunek hiru erabilera bildu zituzten hego-mendebaldeko sarreran: ura hartu, aziendari edaten eman eta arropa garbitu. Garbitegi estalia iturritik eta askatik hogei bat metrora dago."
+          },
+          "context": {
+            "es": "El inventario describe un pequeño canal entre la fuente y el abrevadero, y un lavadero semienterrado. No fija la fecha de construcción del conjunto.",
+            "eu": "Inbentarioak iturriaren eta askaren arteko erreten txiki bat eta erdi lurperatutako garbitegia deskribatzen ditu. Ez du multzoaren eraikuntza-datarik zehazten."
+          },
+          "look": {
+            "es": "Sigue la entrada desde Gobeo entre 1958 y 2025. Busca la cubierta junto al acceso, separada de la iglesia y del puente del Zadorra.",
+            "eu": "Jarraitu Gobeutik datorren sarbideari 1958ko eta 2025eko irudietan. Bilatu bide ondoko estalkia, elizatik eta Zadorrako zubitik bereizita."
+          },
+          "source": "aguaLopidanaVit160"
+        },
+        {
+          "id": "convento-carmelitas-betono-idarte",
+          "anchor": [
+            0.6092193,
+            0.3761322
+          ],
+          "kind": "point",
+          "category": "sitios",
+          "name": {
+            "es": "Antiguo convento de las Carmelitas de Betoño",
+            "eu": "Betoñuko karmeldarren komentu zaharra"
+          },
+          "period": {
+            "es": "Obras iniciadas en 1904 · IDarte desde 2019",
+            "eu": "Obrak 1904an hasi · IDarte 2019az geroztik"
+          },
+          "desc": {
+            "es": "El Ayuntamiento sitúa en 1904 el comienzo de las obras del convento neogótico. En 2019 IDarte estrenó allí sus instalaciones, tras dos décadas en Zaramaga.",
+            "eu": "Udalaren arabera, 1904an hasi ziren komentu neogotikoa eraikitzeko lanak. 2019an IDartek egoitza berria ireki zuen han, Zaramagan bi hamarkada eman ondoren."
+          },
+          "context": {
+            "es": "El marcador sitúa el acceso de Portal de Betoño 23, según CartoCiudad. No representa toda la parcela ni el antiguo cementerio conventual.",
+            "eu": "Markak Betoñuko Atea kaleko 23. zenbakiko sarbidea adierazten du, CartoCiudaden arabera. Ez du lursail osoa edo komentuko hilerri zaharra adierazten."
+          },
+          "look": {
+            "es": "Compara la parcela en 1958 y 2025 para ver cómo la ciudad creció a su alrededor. En Photo Araba se puede ver la fachada neogótica hacia 1940–1960.",
+            "eu": "Alderatu lursaila 1958an eta 2025ean, hiria haren inguruan nola hazi zen ikusteko. Photo Araban fatxada neogotikoa ikus daiteke, 1940–1960 ingurukoa."
+          },
+          "source": "carmelitasBetonoHistoria",
+          "source2": "carmelitasBetonoPhoto"
+        },
+        {
+          "id": "bolera-gobeo-vit116",
+          "anchor": [
+            0.0899834,
+            0.3539847
+          ],
+          "kind": "point",
+          "category": "sitios",
+          "name": {
+            "es": "Bolera tradicional de Gobeo",
+            "eu": "Gobeuko bolatoki tradizionala"
+          },
+          "period": {
+            "es": "Palma de cuatro · fecha de obra no documentada",
+            "eu": "Arabako lauko ahurra · eraikuntza-datarik gabe"
+          },
+          "desc": {
+            "es": "El concejo y los vecinos levantaron esta bolera cubierta para la modalidad alavesa de palma de cuatro. La Diputación la destaca por conservar rasgos del juego tradicional.",
+            "eu": "Kontzejuak eta bizilagunek bolatoki estali hau eraiki zuten Arabako lauko ahurrean aritzeko. Aldundiak joko tradizionalaren ezaugarriak gorde dituela azpimarratzen du."
+          },
+          "context": {
+            "es": "Ocupa un lado del espacio central del pueblo, frente al crucero. Los dos elementos tienen fichas distintas; no consta el año de construcción de la bolera.",
+            "eu": "Herriko erdialdeko gunearen alde batean dago, gurutzaduraren parean. Bi elementuek fitxa bana dute; ez dakigu bolatokia noiz eraiki zuten."
+          },
+          "look": {
+            "es": "En 1958 y 2025, mira la relación entre la plaza y el edificio cubierto. El punto no señala el crucero.",
+            "eu": "1958ko eta 2025eko irudietan, begiratu plazari eta eraikin estaliari. Markak ez du gurutzadura adierazten."
+          },
+          "source": "gobeoBoleraForal",
+          "source2": "gobeoBoleraMunicipal"
+        },
+        {
+          "id": "escuela-jesus-obrero-francia",
+          "anchor": [
+            0.5042368,
+            0.5010381
+          ],
+          "kind": "point",
+          "category": "sitios",
+          "name": {
+            "es": "Escuela profesional Jesús Obrero · calle Francia",
+            "eu": "Jesús Obrero lanbide-eskola · Frantzia kalea"
+          },
+          "period": {
+            "es": "Escuela fundada en 1945",
+            "eu": "Eskola 1945ean sortua"
+          },
+          "desc": {
+            "es": "Jesús Obrero nació en 1945 como escuela profesional. El archivo de la antigua Caja Vital documenta talleres de carpintería, mecánica y electricidad en el centro del cruce de Francia y Monseñor Estenaga. Su trayectoria se unió a la de Diocesanas en Egibide.",
+            "eu": "Jesús Obrero 1945ean sortu zen, lanbide-eskola gisa. Vital Kutxa ohiaren artxiboak arotzeria, mekanika eta elektrizitateko tailerrak dokumentatzen ditu Frantzia eta Monseñor Estenaga kaleen elkarguneko ikastetxean. Gero, Jesús Obreroren eta Diocesanasen ibilbideak Egibiden elkartu ziren."
+          },
+          "context": {
+            "es": "La marca señala el acceso de Francia 32, no todos los edificios que llegó a ocupar el centro. El reportaje de Photo Araba retrata talleres, no la evolución de la fachada.",
+            "eu": "Markak Frantzia kaleko 32. zenbakiko sarrera adierazten du, ez ikastetxeak erabilitako eraikin guztiak. Photo Arabako erreportajeak tailerrak erakusten ditu, ez fatxadaren bilakaera."
+          },
+          "look": {
+            "es": "Compara el entorno de la calle Francia en 1958 y 2025. En la vista antigua localiza el centro y el corredor ferroviario cercano antes de su transformación.",
+            "eu": "Alderatu Frantzia kalearen ingurua 1958an eta 2025ean. Irudi zaharrean, kokatu ikastetxea eta inguruko trenbidea, eremua eraldatu aurretik."
+          },
+          "source": "jesus-obrero-historia",
+          "source2": "jesus-obrero-archivo"
+        },
+        {
+          "id": "frontones-beti-jai",
+          "anchor": [
+            0.3586746,
+            0.6789806
+          ],
+          "kind": "point",
+          "category": "sitios",
+          "name": {
+            "es": "Frontones Beti Jai",
+            "eu": "Beti Jai frontoiak"
+          },
+          "period": {
+            "es": "1979 · inauguración del edificio",
+            "eu": "1979 · eraikinaren inaugurazioa"
+          },
+          "desc": {
+            "es": "Los frontones se inauguraron en 1979 como parte del complejo deportivo de Mendizorrotza. El conjunto reúne el frontón Ogueta, el trinquete Maitena, el frontón Olave y tres frontones más.",
+            "eu": "Frontoiak 1979an inauguratu ziren, Mendizorrotzako kirolgunearen barruan. Multzoan daude Ogeta frontoia, Maitena trinketea, Olabe frontoia eta beste hiru frontoi."
+          },
+          "context": {
+            "es": "El punto corresponde a los frontones de la plaza Amadeo García de Salazar, 2, no al estadio ni al pabellón. Photo Araba conserva un reportaje de la inauguración cuya ficha no indica fecha. Ubicación: © OpenStreetMap.",
+            "eu": "Puntuak Amadeo García de Salazar plazako 2. zenbakiko frontoiak adierazten ditu, ez estadioa edo kiroldegia. Photo Arabak inaugurazioaren erreportajea gordetzen du; fitxak ez du datarik ematen. Kokapena: © OpenStreetMap."
+          },
+          "look": {
+            "es": "Compara 1958 y 2025: al sur del pabellón distingue las cubiertas del conjunto y sepáralas del recinto del campo de fútbol.",
+            "eu": "Alderatu 1958 eta 2025: begiratu kiroldegiaren hegoaldeko estalkiei, eta bereizi futbol-zelaitik."
+          },
+          "source": "beti-instalacion",
+          "source2": "beti-archivo"
         }
       ]
     },
@@ -4183,6 +5978,347 @@
           },
           "source": "ccIbaiondoAniversario",
           "source2": "ccIbaiondoParcela"
+        },
+        {
+          "id": "conservatorio-jesus-guridi-1984",
+          "anchor": [
+            0.40343,
+            0.447814
+          ],
+          "category": "sitios",
+          "kind": "point",
+          "name": {
+            "es": "Conservatorio Jesús Guridi · sede de 1984",
+            "eu": "Jesus Guridi kontserbatorioa · 1984ko egoitza"
+          },
+          "period": {
+            "es": "Construcción terminada en 1984",
+            "eu": "Eraikina 1984an amaitu zen"
+          },
+          "desc": {
+            "es": "El conservatorio nació en 1928 en el Casco Viejo. El edificio de la plaza de la Constitución, marcado aquí, se terminó en 1984: no es su primera sede.",
+            "eu": "Kontserbatorioa Alde Zaharrean sortu zen 1928an. Hemen markatutako Konstituzio plazako eraikina 1984an amaitu zen; ez da lehen egoitza."
+          },
+          "context": {
+            "es": "El consorcio promovió un edificio nuevo tras incorporar en 1980 a Carmelo Bernaola a la dirección. La institución obtuvo el Grado Superior en 1990.",
+            "eu": "Partzuergoak eraikin berria sustatu zuen, 1980an Carmelo Bernaola zuzendari izendatu ondoren. Erakundeak goi-mailako ikasketak emateko baimena 1990ean jaso zuen."
+          },
+          "look": {
+            "es": "Entre las vistas de 1977–78 y 1991, localiza la nueva sede y su relación con el espacio abierto de la plaza.",
+            "eu": "1977–78ko eta 1991ko ikuspegietan, kokatu egoitza berria eta ikusi zer lotura duen plazako gune irekiarekin."
+          },
+          "source": "guridi-historia",
+          "source2": "guridi-ubicacion"
+        },
+        {
+          "id": "epa-paulo-freire-ariznabarra-1998",
+          "anchor": [
+            0.316974,
+            0.623079
+          ],
+          "category": "sitios",
+          "kind": "approx",
+          "name": {
+            "es": "Escuela de adultos Paulo Freire · Ariznabarra",
+            "eu": "Paulo Freire helduen eskola · Ariznabarra"
+          },
+          "period": {
+            "es": "Sede en Castillo de Guevara desde 1998",
+            "eu": "Gebarako gazteluaren kaleko egoitza, 1998tik"
+          },
+          "desc": {
+            "es": "La educación de adultos de Ariznabarra comenzó en locales de la iglesia y se trasladó en 1998 a la calle Castillo de Guevara. Se marca esta segunda sede, recogida en el BOPV en los números 9–11.",
+            "eu": "Ariznabarreko helduen hezkuntza elizako lokaletan hasi zen, eta 1998an Gebarako gazteluaren kalera lekualdatu zen. Bigarren egoitza dago markatuta: EHAAn 9–11 zenbakietan ageri da."
+          },
+          "context": {
+            "es": "En 2017, el Ayuntamiento documentó la renovación de la fachada con un mural de Imanol Marrodán, coincidiendo con el Año Europeo de la Educación de Adultos.",
+            "eu": "2017an Udalak fatxada berritu zutela dokumentatu zuen: Imanol Marrodánen horma-irudia egin zuten, Helduen Hezkuntzaren Europako Urtearekin bat eginez."
+          },
+          "look": {
+            "es": "Localiza el tramo 9–11, cerca de Ariznabarra kalea. El cambio principal es de uso y de fachada: una vista aérea sirve para situarlo, no para leer el mural.",
+            "eu": "Kokatu 9–11 zenbakien zatia, Ariznabarra kaletik gertu. Aldaketa nagusia erabileran eta fatxadan dago: aireko irudiak kokatzeko balio du, ez horma-irudia irakurtzeko."
+          },
+          "source": "epa-ariz-mural",
+          "source2": "epa-ariz-bopv"
+        },
+        {
+          "id": "estacion-autobuses-euskaltzaindia-2015",
+          "anchor": [
+            0.368772,
+            0.408272
+          ],
+          "category": "sitios",
+          "kind": "point",
+          "name": {
+            "es": "Estación de autobuses · plaza de Euskaltzaindia",
+            "eu": "Autobus-geltokia · Euskaltzaindia plaza"
+          },
+          "period": {
+            "es": "Desde el 16 de marzo de 2015",
+            "eu": "2015eko martxoaren 16tik"
+          },
+          "desc": {
+            "es": "La terminal de la plaza de Euskaltzaindia entró en servicio el 16 de marzo de 2015. Ese día se cerró la estación provisional de Los Herrán, en funcionamiento desde 1993.",
+            "eu": "Euskaltzaindia plazako geltokia 2015eko martxoaren 16an jarri zen martxan. Egun hartan itxi zuten Herrandarren kaleko behin-behineko geltokia, 1993tik zerbitzua ematen zuena."
+          },
+          "context": {
+            "es": "El cambio llevó el servicio interurbano desde Los Herrán hasta el entorno de Lakua y Gazalbide. Es el tercer emplazamiento de esta secuencia, tras la calle Francia y Los Herrán.",
+            "eu": "Aldaketaren ondorioz, hiriarteko zerbitzua Herrandarren kaletik Lakua eta Gazalbide ingurura eraman zuten. Ibilbide historiko horretako hirugarren kokalekua da, Frantzia kalekoaren eta Herrandarren kalekoaren ondoren."
+          },
+          "look": {
+            "es": "Compara 2011 y 2015 para localizar la cubierta de la terminal y la explanada de la plaza. Después, busca las dos estaciones anteriores en la capa histórica.",
+            "eu": "Alderatu 2011 eta 2015, geltokiaren estalkia eta plazako zabalgunea kokatzeko. Ondoren, bilatu aurreko bi geltokiak historia-geruzan."
+          },
+          "source": "euskaltzaindia-estacion-2015",
+          "source2": "euskaltzaindia-estacion-plano"
+        },
+        {
+          "id": "antiguo-recinto-esmaltaciones-puente-alto",
+          "anchor": [
+            0.608073,
+            0.729845
+          ],
+          "category": "sitios",
+          "kind": "approx",
+          "name": {
+            "es": "De las fábricas al barrio · Puente Alto",
+            "eu": "Lantegietatik auzora · Zubigarai"
+          },
+          "period": {
+            "es": "Reconversión industrial · década de 2000",
+            "eu": "Industria-eraldaketa · 2000ko hamarkada"
+          },
+          "desc": {
+            "es": "El plan de reforma de Puente Alto reorganizó terrenos de Esmaltaciones San Ignacio, PEMCO y antiguos depósitos de CAMPSA para un uso principalmente residencial. El Ayuntamiento documenta que los edificios del ámbito ya se habían demolido en julio de 2009.",
+            "eu": "Zubigaraiko eraberritze-planak Esmaltaciones San Ignacio eta PEMCO enpresen lurrak eta CAMPSAren biltegi zaharrak berrantolatu zituen, nagusiki bizitegietarako. Udalak dokumentatu zuenez, 2009ko uztailerako eremuko eraikinak eraitsita zeuden."
+          },
+          "context": {
+            "es": "El marcador es orientativo: señala la parte occidental del ámbito, próxima a la actual calle Eugenio Lázaro. No identifica una nave ni las viviendas que la empresa encargó en Arkatxa.",
+            "eu": "Marka orientagarria da: eremuaren mendebaldea adierazten du, gaur egungo Eugenio Lázaro kaletik hurbil. Ez du pabiloi jakin bat edo enpresak Arkatxan enkargatutako etxebizitzarik adierazten."
+          },
+          "look": {
+            "es": "Compara 2005 con 2025: al sur de Heraclio Fournier y al este de la avenida de Olárizu se distinguen antiguas cubiertas industriales y las nuevas manzanas residenciales.",
+            "eu": "Alderatu 2005 eta 2025: Heraclio Fournier kalearen hegoaldean eta Olarizu hiribidearen ekialdean, industria-estalki zaharrak eta bizitegi-etxadi berriak bereiz daitezke."
+          },
+          "source": "esmaltaciones-peri11",
+          "source2": "esmaltaciones-peri11-plano"
+        },
+        {
+          "id": "tranvia-ibaiondo-landaberde-2008",
+          "anchor": [
+            0.218684,
+            0.336821
+          ],
+          "category": "sitios",
+          "kind": "point",
+          "name": {
+            "es": "Ibaiondo · primera línea del tranvía",
+            "eu": "Ibaiondo · tranbiaren lehen linea"
+          },
+          "period": {
+            "es": "23 de diciembre de 2008",
+            "eu": "2008ko abenduaren 23a"
+          },
+          "desc": {
+            "es": "El primer tranvía de Vitoria-Gasteiz salió de las cocheras de Ibaiondo hacia Angulema el 23 de diciembre de 2008. El marcador sitúa la parada de Ibaiondo, junto a las cocheras, no el punto de salida en su interior.",
+            "eu": "Gasteizko lehen tranbia Ibaiondoko kotxetegietatik Angulemarantz irten zen 2008ko abenduaren 23an. Markak Ibaiondoko geralekua adierazten du, kotxetegien ondoan, ez barruko abiapuntua."
+          },
+          "context": {
+            "es": "Este extremo del ramal de Lakua incorporó parada, talleres y cocheras a la calle Landaberde. La red se amplió más adelante; la primera línea no llegaba a Salburua.",
+            "eu": "Lakuako adarraren mutur honetan geralekua, tailerrak eta kotxetegiak jarri zituzten Landaberde kalean. Sarea geroago handitu zuten; lehen linea ez zen Salburura iristen."
+          },
+          "look": {
+            "es": "Compara 2005 con 2010 y sigue el trazado que llega hasta el recinto por Landaberde.",
+            "eu": "Alderatu 2005 eta 2010, eta jarraitu Landaberde kaletik esparruraino iristen den trazadura."
+          },
+          "source": "ibaiondo-tranvia-2008",
+          "source2": "ibaiondo-euskotren-parada"
+        },
+        {
+          "id": "huertas-urarte-abetxuko-2007",
+          "kind": "approx",
+          "category": "sitios",
+          "anchor": [
+            0.365614,
+            0.2189113
+          ],
+          "name": {
+            "es": "Huertas de Urarte · Abetxuko",
+            "eu": "Urarteko baratzeak · Abetxuku"
+          },
+          "period": {
+            "es": "2007 · apertura de las huertas municipales",
+            "eu": "2007 · udal baratzeen irekiera"
+          },
+          "desc": {
+            "es": "Las huertas municipales de Urarte abrieron en 2007. El Centro de Estudios Ambientales las creó para responder a la demanda de parcelas y ofrecer una alternativa tras la retirada de huertas no autorizadas al acondicionar la ribera del Zadorra.",
+            "eu": "Urarteko udal baratzeak 2007an ireki zituzten. Ingurugiro Gaietarako Ikastegiak sortu zituen lursailen eskaerari erantzuteko eta Zadorraren ertza egokitzean kendutako baimenik gabeko baratzeen ordezko aukera eskaintzeko."
+          },
+          "context": {
+            "es": "Forman parte del Anillo Verde y se dedican a la horticultura ecológica. El punto orienta dentro del recinto de las huertas, no señala una parcela concreta.",
+            "eu": "Eraztun Berdearen barruan daude, eta baratzezaintza ekologikorako erabiltzen dira. Markak baratzeen esparrua kokatzen laguntzen du; ez du lursail jakin bat adierazten."
+          },
+          "look": {
+            "es": "Compara 2005 y 2010. En la llanura de Abetxuko, al oeste del puente, aparece la trama de parcelas dentro del recodo del río.",
+            "eu": "Alderatu 2005eko eta 2010eko irudiak. Abetxukuko lautadan, zubiaren mendebaldean, lursailen sarea ageri da ibaiaren bihurgunean."
+          },
+          "source": "huertas-urarte-cea",
+          "source2": "huertas-urarte-mapa"
+        },
+        {
+          "id": "parque-fluvial-atxa-landaberde-2006",
+          "kind": "approx",
+          "category": "sitios",
+          "anchor": [
+            0.2434211,
+            0.2630216
+          ],
+          "name": {
+            "es": "Atxa-Landaberde · recuperación de la ribera del Zadorra",
+            "eu": "Atxa-Landaberde · Zadorraren ibaiertzaren lehengoratzea"
+          },
+          "period": {
+            "es": "2006 · restauración de la ribera",
+            "eu": "2006 · ibaiertza lehengoratzea"
+          },
+          "desc": {
+            "es": "A comienzos de 2006 acabaron las obras para recuperar este tramo degradado de la margen izquierda del Zadorra. Se retiraron residuos y ocupaciones no autorizadas, se restauraron terrenos alterados y se habilitaron recorridos públicos.",
+            "eu": "2006aren hasieran amaitu ziren Zadorraren ezkerraldeko tarte narriatu hau lehengoratzeko lanak. Hondakinak eta baimenik gabeko okupazioak kendu ziren, eraldatutako lurrak lehengoratu eta ibiltzeko bide publikoak egokitu zituzten."
+          },
+          "context": {
+            "es": "El tramo queda al norte de Ibaiondo, entre Ihurre y Gobeo, y se integró en el Anillo Verde. La marca orienta en el parque fluvial, no en el cercano yacimiento arqueológico de Atxa.",
+            "eu": "Tartea Ibaiondoren iparraldean dago, Ihurre eta Gobeu artean, eta Eraztun Berdean sartu zuten. Markak ibai-parkea kokatzen laguntzen du, ez inguruko Atxako aztarnategia."
+          },
+          "look": {
+            "es": "Compara 2005 con 2010 en la franja entre el río y la ronda. Fíjate en los caminos y las superficies verdes que se distinguen en la vista posterior.",
+            "eu": "Alderatu 2005eko eta 2010eko irudiak ibaiaren eta ingurabidearen arteko zerrendan. Begiratu geroagoko irudian bereizten diren bideei eta berdeguneei."
+          },
+          "source": "atxa-landaberde-obras-2006",
+          "source2": "atxa-landaberde-tramo"
+        },
+        {
+          "id": "florida-wynton-marsalis-jazz-2006",
+          "category": "sitios",
+          "kind": "point",
+          "anchor": [
+            0.4457851,
+            0.5977337
+          ],
+          "name": {
+            "es": "La Florida · homenaje a Wynton Marsalis",
+            "eu": "Florida · Wynton Marsalisi omenaldia"
+          },
+          "period": {
+            "es": "10 de julio de 2006 · treinta ediciones del Festival de Jazz",
+            "eu": "2006ko uztailaren 10a · Jazzaldiaren hogeita hamar edizio"
+          },
+          "desc": {
+            "es": "El Ayuntamiento instaló en La Florida una escultura de bronce de Koko Rico dedicada al trompetista Wynton Marsalis. El músico asistió a la inauguración en 2006.",
+            "eu": "Udalak Koko Ricoren brontzezko eskultura bat jarri zuen Floridan, Wynton Marsalis tronpeta-jotzailearen omenez. Musikaria 2006ko inaugurazioan izan zen."
+          },
+          "context": {
+            "es": "La figura se apoya en un banco donde se grabaron los nombres de músicos y grupos de las primeras treinta ediciones del festival. El punto señala la escultura, no el lugar de los conciertos.",
+            "eu": "Irudia banku baten gainean dago bermatuta. Bankuan Jazzaldiaren lehen hogeita hamar edizioetako musikari eta taldeen izenak grabatu zituzten. Puntuak eskultura adierazten du, ez kontzertuen lekua."
+          },
+          "look": {
+            "es": "Usa el plano actual para localizar el paseo donde está la obra. La figura no se distingue de forma fiable en una ortofoto.",
+            "eu": "Erabili gaur egungo planoa eskultura dagoen pasealekua aurkitzeko. Irudia ezin da ortoargazkian ziurtasunez bereizi."
+          },
+          "source": "jazz-marsalis-florida-inventario",
+          "source2": "jazz-marsalis-2006-publicacion"
+        },
+        {
+          "id": "centro-civico-arana-aragon",
+          "anchor": [
+            0.6056561,
+            0.5166856
+          ],
+          "kind": "point",
+          "category": "sitios",
+          "name": {
+            "es": "Arana · centro social y centro cívico",
+            "eu": "Arana · gizarte-zentroa eta gizarte-etxea"
+          },
+          "period": {
+            "es": "1976 · centro social; punto en la sede actual",
+            "eu": "1976 · gizarte-zentroa; puntua egungo egoitzan"
+          },
+          "desc": {
+            "es": "El centro social Aranako abrió en 1976 y fue el origen del centro cívico actual. La red municipal documentó después dos localizaciones distintas: el área sociocultural en los bajos de un bloque de viviendas y el área deportiva en Aranalde.",
+            "eu": "Aranako gizarte-zentroa 1976an ireki zen, eta egungo gizarte-etxearen abiapuntua izan zen. Udal-sareak bi kokaleku bereizi dokumentatu zituen gero: gizarte eta kultura arloa etxebizitza-bloke baten behealdean, eta kirol arloa Aranalden."
+          },
+          "context": {
+            "es": "El marcador señala la sede sociocultural de Aragón, 7. Las fuentes no permiten situar aquí, sin más, la apertura de 1976. Ubicación del portal actual: © OpenStreetMap.",
+            "eu": "Markatzaileak Aragoi kaleko 7. zenbakiko gizarte eta kultura egoitza adierazten du. Iturriek ez dute egiaztatzen 1976ko inaugurazioa hemen egin zenik. Egungo atariaren kokapena: © OpenStreetMap."
+          },
+          "look": {
+            "es": "En la vista actual fíjate en el bloque de viviendas del centro y, al noroeste, busca por separado el volumen mayor de Aranalde.",
+            "eu": "Egungo irudian, begiratu gizarte-etxearen etxebizitza-blokeari; gero, ipar-mendebaldera, bilatu Aranaldeko eraikin handiagoa."
+          },
+          "source": "arana-aniversario",
+          "source2": "arana-red"
+        },
+        {
+          "id": "centro-civico-salburua-bratislava",
+          "anchor": [
+            0.6641178,
+            0.5931273
+          ],
+          "kind": "point",
+          "category": "sitios",
+          "name": {
+            "es": "Centro cívico Salburua",
+            "eu": "Salburuko gizarte-etxea"
+          },
+          "period": {
+            "es": "Mayo de 2015 · apertura",
+            "eu": "2015eko maiatza · irekiera"
+          },
+          "desc": {
+            "es": "En mayo de 2015 abrió el centro cívico de Salburua, entre la avenida de Bratislava y el paseo de la Ilíada. Reunió en un edificio biblioteca, espacios de encuentro y equipamientos deportivos, entre ellos piscinas cubiertas.",
+            "eu": "2015eko maiatzean ireki zen Salburuko gizarte-etxea, Bratislava hiribidearen eta Iliada ibilbidearen artean. Liburutegia, elkarguneak eta kirol-instalazioak, igerileku estaliak barne, eraikin berean bildu zituen."
+          },
+          "context": {
+            "es": "El punto corresponde al edificio de la avenida de Bratislava, 2. Es distinto del parque de Salburua y del centro de interpretación Ataria. Ubicación: © OpenStreetMap.",
+            "eu": "Puntuak Bratislava hiribideko 2. zenbakiko eraikina adierazten du. Salburuko parketik eta Ataria interpretazio-zentrotik bereizita dago. Kokapena: © OpenStreetMap."
+          },
+          "look": {
+            "es": "Alterna 1958 y 2025 sin cambiar de lugar: el volumen compacto del centro sirve para localizar el cruce en el nuevo barrio.",
+            "eu": "Txandakatu 1958 eta 2025 lekuz aldatu gabe: gizarte-etxearen bolumen trinkoak auzo berriko bidegurutzea kokatzen laguntzen du."
+          },
+          "source": "sal-obra",
+          "source2": "sal-instalacion"
+        },
+        {
+          "id": "centro-civico-zabalgana-juan-gris",
+          "anchor": [
+            0.1966666,
+            0.5729645
+          ],
+          "kind": "point",
+          "category": "sitios",
+          "name": {
+            "es": "Centro cívico Zabalgana",
+            "eu": "Zabalganeko gizarte-etxea"
+          },
+          "period": {
+            "es": "28 de septiembre de 2017 · inicio del servicio",
+            "eu": "2017ko irailaren 28a · zerbitzuaren hasiera"
+          },
+          "desc": {
+            "es": "Zabalgana completó en 2017 la red municipal de catorce centros cívicos. El proyecto extendió las distintas piezas del edificio por buena parte de la parcela para adaptarse a su relieve, en contraste con el volumen más compacto de Salburua.",
+            "eu": "Zabalganek 2017an osatu zuen hamalau gizarte-etxeko udal-sarea. Proiektuak eraikinaren atalak lursailaren zati handi batean banatu zituen, erliebeari egokitzeko; Salburuko eraikina, aldiz, trinkoagoa da."
+          },
+          "context": {
+            "es": "El punto señala el equipamiento de Juan Gris, 2, no el centro geográfico del barrio. Ubicación: © OpenStreetMap.",
+            "eu": "Puntuak Juan Gris kaleko 2. zenbakiko ekipamendua adierazten du, ez auzoaren erdigune geografikoa. Kokapena: © OpenStreetMap."
+          },
+          "look": {
+            "es": "Compara las cubiertas extendidas por la parcela en 2025 con el lugar en 1958 y con la forma del centro de Salburua.",
+            "eu": "Alderatu 2025ean lursailean zabaldutako estalkiak 1958ko lekuarekin eta Salburuko gizarte-etxearen formarekin."
+          },
+          "source": "zab-obra",
+          "source2": "zab-apertura"
         }
       ]
     }
@@ -5544,6 +7680,923 @@
       {
         "es": "Ayuntamiento · Santa Isabel y el nuevo cementerio",
         "eu": "Udala · Santa Isabel eta hilerri berria"
+      }
+    ],
+    "bopv-estacion-otazu-vi-ar-07": [
+      "https://www.euskadi.eus/bopv2/datos/2023/11/2305055a.pdf#page=30",
+      {
+        "es": "BOPV · inventario del Vasco-Navarro, plano VI-AR-07",
+        "eu": "EHAA · Vasco-Navarro trenbidearen inbentarioa, VI-AR-07 planoa"
+      }
+    ],
+    "pleno-albergue-otazu-2017": [
+      "https://www.vitoria-gasteiz.org/wb004/docs/es/Acta-6503.pdf#page=224",
+      {
+        "es": "Ayuntamiento · antiguo albergue de Otazu",
+        "eu": "Udala · Otazuko antzinako aterpetxea"
+      }
+    ],
+    "judimendi-eskola-1967": [
+      "https://blogs.vitoria-gasteiz.org/medios/2017/11/27/el-ayuntamiento-de-vitoria-gasteiz-felicita-y-agradece-el-trabajo-del-ceip-judimendi-en-su-50o-aniversario/",
+      {
+        "es": "Ayuntamiento · cincuentenario del colegio Judimendi",
+        "eu": "Udala · Judimendi ikastetxearen 50. urteurrena"
+      }
+    ],
+    "judimendi-eskola-plano": [
+      "https://www.vitoria-gasteiz.org/docs/wb021/contenidosEstaticos/adjuntos/es/78/25/107825.pdf#page=15",
+      {
+        "es": "Ayuntamiento · plano de situación del CEIP Judimendi",
+        "eu": "Udala · Judimendi HLHIren kokapen-planoa"
+      }
+    ],
+    "arkaia-molino-arke21": [
+      "https://www.euskadi.eus/contenidos/informacion/kultura_ondare_argitalpenak/eu_def/adjuntos/ARKEOIK-2021.pdf#page=153",
+      {
+        "es": "Gobierno Vasco · Arkeoikuska 2021, pp. 152–155",
+        "eu": "Eusko Jaurlaritza · Arkeoikuska 2021, 152–155 or."
+      }
+    ],
+    "arkaia-zpa139-ppc-d5": [
+      "https://www.vitoria-gasteiz.org/http/wb021/contenidosEstaticos/especial/pgou/2025/Definitivo/Planos/PGOU_Definitiva_PPC_Planos_de_patrimonio_cultural.pdf#page=19",
+      {
+        "es": "Ayuntamiento · plano PPC-1.D5, zona arqueológica 139",
+        "eu": "Udala · PPC-1.D5 planoa, 139. eremu arkeologikoa"
+      }
+    ],
+    "zubiPGOU": [
+      "https://www.vitoria-gasteiz.org/http/wb021/contenidosEstaticos/especial/pgou/2025/Definitivo/Planos/PGOU_Definitiva_PPC_Planos_de_patrimonio_cultural.pdf#page=13",
+      {
+        "es": "Ayuntamiento · plano de patrimonio, elemento 558",
+        "eu": "Udala · ondarearen planoa, 558. elementua"
+      }
+    ],
+    "zubiURA": [
+      "https://www.uragentzia.euskadi.eus/noticia/2017/finaliza-el-acondicionamiento-hidraulico-y-arquitectonico-del-puente-antiguo-de-abetxuko/webura00-contents/es/",
+      {
+        "es": "URA · restauración de 2017",
+        "eu": "URA · 2017ko zaharberritzea"
+      }
+    ],
+    "dsmPlan": [
+      "https://www.vitoria-gasteiz.org/http/wb021/contenidosEstaticos/adjuntos/es/45/03/54503.pdf#page=6",
+      {
+        "es": "Ayuntamiento · evolución urbanística del entorno de la Plaza de Abastos",
+        "eu": "Udala · Hornidura Merkatuaren inguruaren hiri-bilakaera"
+      }
+    ],
+    "dsmFoto": [
+      "https://photo.araba.eus/s/photoaraba/item/99484",
+      {
+        "es": "Photo Araba · Schommer Koch, 16 de abril de 1963",
+        "eu": "Photo Araba · Schommer Koch, 1963ko apirilaren 16a"
+      }
+    ],
+    "dsmParroquia": [
+      "https://parroquiadesamparados.org/vitoria/historias/",
+      {
+        "es": "Parroquia · historia de las Oblatas y de la parroquia",
+        "eu": "Parrokia · Oblaten eta parrokiaren historia"
+      }
+    ],
+    "dsmToponimia": [
+      "https://www.euskaltzaindia.eus/dok/iker_jagon_tegiak/72671-01.pdf#page=482",
+      {
+        "es": "Euskaltzaindia · Toponimia de Vitoria",
+        "eu": "Euskaltzaindia · Gasteizko Toponimia"
+      }
+    ],
+    "gamarraPuenteInventario": [
+      "https://www.vitoria-gasteiz.org/docs/wb021/contenidosEstaticos/adjuntos/es/23/99/92399.pdf#page=135",
+      {
+        "es": "Ayuntamiento · inventario del puente de Gamarra Mayor, pp. 135–136 PDF",
+        "eu": "Udala · Gamarrako zubiaren inbentarioa, PDFko 135–136 or."
+      }
+    ],
+    "gamarraPuenteMapa": [
+      "https://www.vitoria-gasteiz.org/http/wb021/contenidosEstaticos/especial/pgou/2025/Definitivo/Planos/PGOU_Definitiva_PPC_Planos_de_patrimonio_cultural.pdf#page=13",
+      {
+        "es": "Ayuntamiento · plano patrimonial, elemento 557",
+        "eu": "Udala · ondarearen planoa, 557. elementua"
+      }
+    ],
+    "yurrePuentesGuia": [
+      "https://www.euskadi.eus/contenidos/informacion/divulgacion_paisaje/es_def/adjuntos/2.guia_compressed.pdf#page=143",
+      {
+        "es": "UPV/EHU y Gobierno Vasco · Espacios urbanos fluviales",
+        "eu": "EHU eta Eusko Jaurlaritza · Espacios urbanos fluviales"
+      }
+    ],
+    "yurrePuentesDecreto": [
+      "https://www.araba.eus/botha/Boletines/2017/114/2017_114_03544_C.pdf#page=23",
+      {
+        "es": "Decreto 222/2017 · planos 57 y 58",
+        "eu": "222/2017 Dekretua · 57. eta 58. planoak"
+      }
+    ],
+    "yurrePuenteCamino": [
+      "https://www.vitoria-gasteiz.org/docs/wb021/contenidosEstaticos/adjuntos/es/23/99/92399.pdf#page=179",
+      {
+        "es": "Ayuntamiento · inventario del crucero de Ihurre y camino histórico",
+        "eu": "Udala · Ihurreko gurutzearen eta bide historikoaren inbentarioa"
+      }
+    ],
+    "acta-samaniego-1935": [
+      "https://www.vitoria-gasteiz.org/wb004/docs/es/Acta-9805.pdf#page=26",
+      {
+        "es": "Acta municipal · Grupo Escolar Samaniego (p. 26)",
+        "eu": "Udal akta · Samaniego eskola-taldea (26. or.)"
+      }
+    ],
+    "osm-recinto-samaniego": [
+      "https://www.openstreetmap.org/way/409235829",
+      {
+        "es": "Recinto escolar · © colaboradores de OpenStreetMap",
+        "eu": "Ikastetxearen esparrua · © OpenStreetMapeko laguntzaileak"
+      }
+    ],
+    "guridi-historia": [
+      "https://conservatoriovitoria.com/index.php/es/el-conservatorio/historia-del-conservatorio",
+      {
+        "es": "Historia del Conservatorio Jesús Guridi",
+        "eu": "Jesus Guridi kontserbatorioaren historia"
+      }
+    ],
+    "guridi-ubicacion": [
+      "https://www.conservatoriovitoria.com/index.php/es/el-conservatorio/ubicacion-y-contacto",
+      {
+        "es": "Conservatorio · plano de su sede",
+        "eu": "Kontserbatorioa · egoitzaren mapa"
+      }
+    ],
+    "magisterio-hist-ehu": [
+      "https://www.ehu.eus/es/web/hezkuntza-eta-kirol-fakultatea/historia",
+      {
+        "es": "EHU · historia de la Facultad de Educación y Deporte",
+        "eu": "EHU · Hezkuntza eta Kirol Fakultatearen historia"
+      }
+    ],
+    "magisterio-plano-ehu": [
+      "https://www.ehu.eus/es/web/hezkuntza-eta-kirol-fakultatea/kokapena-hezkuntza",
+      {
+        "es": "EHU · plano de la sede de Educación",
+        "eu": "EHU · Hezkuntza egoitzaren mapa"
+      }
+    ],
+    "diocesis-san-ignacio": [
+      "https://diocesisvitoria.org/60-san-ignacio-vitoria/",
+      {
+        "es": "Diócesis de Vitoria · 60 años de San Ignacio",
+        "eu": "Gasteizko Elizbarrutia · San Ignazioren 60 urteak"
+      }
+    ],
+    "osm-san-ignacio-adurtza": [
+      "https://www.openstreetmap.org/way/122282220",
+      {
+        "es": "Templo · © colaboradores de OpenStreetMap",
+        "eu": "Eliza · © OpenStreetMapeko laguntzaileak"
+      }
+    ],
+    "fournier-sc-historia": [
+      "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=u_704bb4b8_154e61e7562__7d85",
+      {
+        "es": "Ayuntamiento · historia de Fournier en San Cristóbal",
+        "eu": "Udala · Fournierrek San Kristobalen izan zuen historia"
+      }
+    ],
+    "fournier-peri-p1": [
+      "https://www.vitoria-gasteiz.org/wb021/was/we001Action.do?accionWe001=adjunto&idioma=en&nombre=70581.pdf",
+      {
+        "es": "PERI Fournier · plano de estado previo (1993)",
+        "eu": "Fournier BBPB · aurreko egoeraren planoa (1993)"
+      }
+    ],
+    "adurza-ur04-ur05": [
+      "https://www.vitoria-gasteiz.org/docs/wb021/contenidosEstaticos/adjuntos/es/83/67/78367.pdf#page=100",
+      {
+        "es": "Estudio de Adurtza · unidades UR04 y UR05",
+        "eu": "Adurtzako azterlana · UR04 eta UR05 unitateak"
+      }
+    ],
+    "adurza-mercado-municipal": [
+      "https://www.vitoria-gasteiz.org/docs/wb021/contenidosEstaticos/adjuntos/es/83/67/78367.pdf#page=136",
+      {
+        "es": "Estudio de Adurtza · propuesta para el mercado (p. 136)",
+        "eu": "Adurtzako azterlana · merkatuaren proposamena (136. or.)"
+      }
+    ],
+    "adurza-mercado-zarate": [
+      "https://www.academia.edu/104695853/Vitoria_Estudio_geogr%C3%A1fico_de_la_ciudad_espa%C3%B1ola_de_mayor_evoluci%C3%B3n_entre_1950_1975",
+      {
+        "es": "Manuel A. Zárate · estudio geográfico de Vitoria",
+        "eu": "Manuel A. Zárate · Gasteizko azterketa geografikoa"
+      }
+    ],
+    "adurza-centro-ehu": [
+      "https://addi.ehu.es/bitstream/handle/10810/21217/TFG_IbarraDiez%2CB.pdf?isAllowed=y&sequence=2#page=18",
+      {
+        "es": "EHU · historia del Centro Social de Adurtza",
+        "eu": "EHU · Adurtzako gizarte-etxearen historia"
+      }
+    ],
+    "adurza-centro-ayto": [
+      "https://www.vitoria-gasteiz.org/http/wb021/contenidosEstaticos/adjuntos/es/38/62/3862.pdf#page=15",
+      {
+        "es": "Ayuntamiento · Centro Social en Heraclio Fournier (p. 15)",
+        "eu": "Udala · Heraclio Fournier kaleko gizarte-etxea (15. or.)"
+      }
+    ],
+    "alfaro-ars-bilduma": [
+      "https://ojs.ehu.eus/index.php/ars_bilduma/article/view/26174",
+      {
+        "es": "Ars Bilduma · estudio documental del edificio",
+        "eu": "Ars Bilduma · eraikinaren dokumentu-azterketa"
+      }
+    ],
+    "alfaro-plan-especial": [
+      "https://www.euskadi.eus/contenidos/informacion/eaes_775_peou_casa_alfaro/eu_def/adjuntos/Plan-especial.pdf#page=61",
+      {
+        "es": "Plan Especial Casa Alfaro · emplazamiento",
+        "eu": "Casa Alfaro Plan Berezia · kokapena"
+      }
+    ],
+    "hogar-sanjose-50": [
+      "https://blogs.vitoria-gasteiz.org/medios/2016/03/14/el-ayuntamiento-recibe-al-colegio-hogar-san-jose-en-su-50-aniversario/",
+      {
+        "es": "Ayuntamiento · aniversario del colegio",
+        "eu": "Udala · ikastetxearen urteurrena"
+      }
+    ],
+    "hogar-sanjose-mapa": [
+      "https://www.euskadi.eus/gobierno-vasco/-/equipamiento/c-pr-hogar-san-jose/c-pr-hogar-san-jose-gimnasio/131485801/",
+      {
+        "es": "Gobierno Vasco · ubicación del recinto",
+        "eu": "Eusko Jaurlaritza · esparruaren kokapena"
+      }
+    ],
+    "epa-ariz-mural": [
+      "https://blogs.vitoria-gasteiz.org/medios/2017/12/20/el-centro-de-epa-de-ariznabarra-estrena-un-mural-del-artista-imanol-marrodan-como-colofon-al-ano-europeo-de-la-educacion-de-adultos/",
+      {
+        "es": "Ayuntamiento · traslado de 1998 y mural de 2017",
+        "eu": "Udala · 1998ko lekualdaketa eta 2017ko horma-irudia"
+      }
+    ],
+    "epa-ariz-bopv": [
+      "https://www.euskadi.eus/bopv2/datos/2015/07/1503033a.pdf#page=5",
+      {
+        "es": "BOPV · CEPA Paulo Freire, Castillo de Guevara 9–11",
+        "eu": "EHAA · Paulo Freire HHI, Gebarako gazteluaren kalea 9–11"
+      }
+    ],
+    "euskaltzaindia-estacion-2015": [
+      "https://www.vitoria-gasteiz.org/wb004/docs/es/Acta-5549.pdf#page=10",
+      {
+        "es": "Ayuntamiento · cambio de terminal el 16 de marzo de 2015",
+        "eu": "Udala · autobus-geltokiaren 2015eko martxoaren 16ko lekualdaketa"
+      }
+    ],
+    "euskaltzaindia-estacion-plano": [
+      "https://www.vitoria-gasteiz.org/docs/wb021/contenidosEstaticos/adjuntos/es/55/29/105529.pdf#page=8",
+      {
+        "es": "Ayuntamiento · plano de situación de la terminal",
+        "eu": "Udala · autobus-geltokiaren kokapen-planoa"
+      }
+    ],
+    "esmaltaciones-peri11": [
+      "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=u7c25a52e_12b8a142bcd__7fb0",
+      {
+        "es": "Ensanche 21 · reconversión y derribos",
+        "eu": "Ensanche 21 · eraldaketa eta eraispenak"
+      }
+    ],
+    "esmaltaciones-peri11-plano": [
+      "https://www.vitoria-gasteiz.org/docs/wb021/contenidosEstaticos/adjuntos/es/82/07/48207.pdf",
+      {
+        "es": "Ayuntamiento · plano del ámbito PERI 11",
+        "eu": "Udala · 11. BBPBren eremuaren planoa"
+      }
+    ],
+    "corazonistas-origen": [
+      "https://www.hermanoscorazonistas.com/colegios/",
+      {
+        "es": "Corazonistas · historia institucional",
+        "eu": "Corazonistak · erakundearen historia"
+      }
+    ],
+    "corazonistas-centenario": [
+      "https://blogs.vitoria-gasteiz.org/medios/2012/page/108/",
+      {
+        "es": "Ayuntamiento · centenario de la construcción (2012)",
+        "eu": "Udala · eraikuntzaren mendeurrena (2012)"
+      }
+    ],
+    "ibaiondo-tranvia-2008": [
+      "https://www.irekia.euskadi.eus/mobile/es/news/50730-euskotrenek-hazkunde-fasean-dagoen-vitoria-gasteizko-tranbiaren-urteurrena-ospatuko",
+      {
+        "es": "Irekia · primer recorrido del tranvía",
+        "eu": "Irekia · tranbiaren lehen ibilbidea"
+      }
+    ],
+    "ibaiondo-euskotren-parada": [
+      "https://www.euskotren.eus/es/node/212",
+      {
+        "es": "Euskotren · parada de Ibaiondo",
+        "eu": "Euskotren · Ibaiondoko geralekua"
+      }
+    ],
+    "olarizu-historia-municipal": [
+      "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=u_14508e8c_12dbba3c544__7fa3",
+      {
+        "es": "Ayuntamiento · historia de Olarizu",
+        "eu": "Udala · Olarizuren historia"
+      }
+    ],
+    "olarizu-plano-botanico": [
+      "https://www.vitoria-gasteiz.org/docs/wb021/contenidosEstaticos/adjuntos/es/25/87/82587.pdf",
+      {
+        "es": "Ayuntamiento · plano del Jardín Botánico",
+        "eu": "Udala · Lorategi Botanikoaren planoa"
+      }
+    ],
+    "huertas-urarte-cea": [
+      "https://cea.vitoria-gasteiz.org/portal/es/w/huertos-municipales",
+      {
+        "es": "CEA · origen de las Huertas de Urarte",
+        "eu": "IGI · Urarteko baratzeen sorrera"
+      }
+    ],
+    "huertas-urarte-mapa": [
+      "https://blogs.vitoria-gasteiz.org/medios/files/2018/05/Mapa-Paseo-de-Jane-Abetxuko.pdf#page=2",
+      {
+        "es": "Ayuntamiento · mapa de Abetxuko y las huertas",
+        "eu": "Udala · Abetxukuko eta baratzeetako mapa"
+      }
+    ],
+    "trenico-olarizu-plano-bopv": [
+      "https://www.euskadi.eus/bopv2/datos/2023/11/2305055a.pdf#page=29",
+      {
+        "es": "BOPV · plano patrimonial 2/01",
+        "eu": "EHAA · ondarearen 2/01 planoa"
+      }
+    ],
+    "trenico-olarizu-estacion-llado": [
+      "https://simurg.csic.es/view/2042254",
+      {
+        "es": "CSIC · fotografía de Luis Lladó, 1910–1936",
+        "eu": "CSIC · Luis Lladóren argazkia, 1910–1936"
+      }
+    ],
+    "trenico-olarizu-deposito-pgou": [
+      "https://www.vitoria-gasteiz.org/http/wb021/contenidosEstaticos/especial/pgou/2025/Definitivo/Textos/06_PGOU_TOMO_VI_Inventario_BCP_AD.pdf#page=11",
+      {
+        "es": "Ayuntamiento · inventario municipal, ficha 511",
+        "eu": "Udala · udal inbentarioko 511. fitxa"
+      }
+    ],
+    "armentia-basilica-municipal": [
+      "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=a810c37_125fceffe0c__7fe7",
+      {
+        "es": "Ayuntamiento · basílica de Armentia",
+        "eu": "Udala · Armentiako basilika"
+      }
+    ],
+    "armentia-reforma-1776": [
+      "https://www.vitoria-gasteiz.org/docs/wb021/contenidosEstaticos/adjuntos/es/95/89/99589.pdf#page=2",
+      {
+        "es": "Ayuntamiento · reforma y recorrido del templo",
+        "eu": "Udala · elizaren eraberritzea eta ibilbidea"
+      }
+    ],
+    "atxa-landaberde-obras-2006": [
+      "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=u5aad0af1_12e4bd39f94__7fef",
+      {
+        "es": "Ayuntamiento · obras de restauración del parque",
+        "eu": "Udala · parkea lehengoratzeko lanak"
+      }
+    ],
+    "atxa-landaberde-tramo": [
+      "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=u_14508e8c_12dbba3c544__7fdb",
+      {
+        "es": "Ayuntamiento · tramo de Atxa-Landaberde",
+        "eu": "Udala · Atxa-Landaberdeko tartea"
+      }
+    ],
+    "molino-otazu-vit218": [
+      "https://www.vitoria-gasteiz.org/docs/wb021/contenidosEstaticos/adjuntos/es/23/99/92399.pdf#page=82",
+      {
+        "es": "Inventario municipal · molino de Otazu",
+        "eu": "Udal inbentarioa · Otazuko errota"
+      }
+    ],
+    "molino-otazu-toponimia": [
+      "https://www.euskaltzaindia.eus/dok/iker_jagon_tegiak/72671-05.pdf#page=841",
+      {
+        "es": "Euskaltzaindia · El Molino en el mapa de Otazu, n.º 24",
+        "eu": "Euskaltzaindia · Errota Otazuko mapan, 24. zk."
+      }
+    ],
+    "fuente-mayor-otazu-vit216": [
+      "https://www.vitoria-gasteiz.org/docs/wb021/contenidosEstaticos/adjuntos/es/23/99/92399.pdf#page=81",
+      {
+        "es": "Inventario municipal · Fuente Mayor",
+        "eu": "Udal inbentarioa · Fuente Mayor iturria"
+      }
+    ],
+    "otazu-puente-fuente-1214": [
+      "https://www.vitoria-gasteiz.org/http/wb021/contenidosEstaticos/especial/pgou/2025/Definitivo/Planos/PGOU_Definitiva_PPC_Planos_de_patrimonio_cultural.pdf#page=24",
+      {
+        "es": "PGOU · plano patrimonial, elemento 1214",
+        "eu": "HAPO · ondarearen planoa, 1214. elementua"
+      }
+    ],
+    "vesa-estudio-teatro-municipal": [
+      "https://www.vitoria-gasteiz.org/docs/wb021/contenidosEstaticos/adjuntos/eu/37/52/93752.pdf#page=5",
+      {
+        "es": "Ayuntamiento · historia y proyectos del antiguo cine",
+        "eu": "Udala · zinema zaharraren historia eta proiektuak"
+      }
+    ],
+    "vesa-ficha-edificio-opera": [
+      "https://www.vitoria-gasteiz.org/docs/wb021/contenidosEstaticos/adjuntos/es/47/41/94741.pdf#page=1",
+      {
+        "es": "Ayuntamiento · ficha del edificio Ópera-Cinema Vesa",
+        "eu": "Udala · Ópera-Cinema Vesa eraikinaren fitxa"
+      }
+    ],
+    "samaniego-ansola-1959": [
+      "https://www.eusko-ikaskuntza.eus/PDFAnlt/ikusgaiak/06/06159176.pdf#page=12",
+      {
+        "es": "Eusko Ikaskuntza · apertura del Cine Samaniego",
+        "eu": "Eusko Ikaskuntza · Samaniego zinemaren inaugurazioa"
+      }
+    ],
+    "samaniego-edificio-uso": [
+      "https://www.eldiario.es/euskadi/techos-lujo-bazar-memorial-victimas-han-transformado-antiguos-cines-teatros-vitoria_1_9012818.html",
+      {
+        "es": "elDiario.es · antiguo cine y reutilización del edificio",
+        "eu": "elDiario.es · zinema zaharra eta eraikinaren berrerabilera"
+      }
+    ],
+    "gasteiz-cine-ansola-1964": [
+      "https://www.eusko-ikaskuntza.eus/PDFAnlt/ikusgaiak/06/06159176.pdf#page=13",
+      {
+        "es": "Eusko Ikaskuntza · Gran Cinema Gasteiz, proyecto y apertura",
+        "eu": "Eusko Ikaskuntza · Gran Cinema Gasteiz, proiektua eta inaugurazioa"
+      }
+    ],
+    "gasteiz-local-actual": [
+      "https://cadenaser.com/euskadi/2022/11/09/stradivarius-se-traslada-a-un-nuevo-local-en-la-calle-general-alava-ser-vitoria/",
+      {
+        "es": "SER Vitoria · local de General Álava 9",
+        "eu": "SER Vitoria · Araba Jeneralaren kaleko 9.eko lokala"
+      }
+    ],
+    "astoria-lugar-y-fechas": [
+      "https://www.eldiario.es/euskadi/techos-lujo-bazar-memorial-victimas-han-transformado-antiguos-cines-teatros-vitoria_1_9012818.html",
+      {
+        "es": "elDiario.es · el Astoria Palace en General Álava",
+        "eu": "elDiario.es · Astoria Palace Araba Jeneralaren kalean"
+      }
+    ],
+    "astoria-local-comercial": [
+      "https://www.zara.com/es/es/stores-locator/zara-vitoria-gasteiz-general-alava-s45",
+      {
+        "es": "Ficha del establecimiento · ubicación del antiguo local",
+        "eu": "Saltokiaren fitxa · antzinako lokalaren kokapena"
+      }
+    ],
+    "aldecoa-araba-arquitectura": [
+      "https://prentsa.araba.eus/documents/1047263/1047456/NP_20231109%2Bcasa%2Bcul%2Bplaca.pdf/511a8b4f-3868-fa73-1967-f4f2917e9dd1?t=1699530165753#page=1",
+      {
+        "es": "Diputación · origen y arquitectura de la Casa de Cultura",
+        "eu": "Aldundia · kultura-etxearen jatorria eta arkitektura"
+      }
+    ],
+    "aldecoa-red-bibliotecas": [
+      "https://www.euskadi.eus/biblioteca/vitoria-gasteiz-casa-de-cultura-ignacio-aldecoa/web01-a2kulond/es/",
+      {
+        "es": "Gobierno Vasco · biblioteca y dirección",
+        "eu": "Eusko Jaurlaritza · liburutegia eta helbidea"
+      }
+    ],
+    "jazz-marsalis-florida-inventario": [
+      "https://www.vitoria-gasteiz.org/wb021/was/we001Action.do?accionWe001=adjunto&idioma=es&nombre=95417.pdf#page=82",
+      {
+        "es": "Inventario municipal de escultura · ficha 162",
+        "eu": "Udal eskultura-inbentarioa · 162. fitxa"
+      }
+    ],
+    "jazz-marsalis-2006-publicacion": [
+      "https://www.vitoria-gasteiz.org/http/wb021/contenidosEstaticos/adjuntos/es/41/24/4124.pdf#page=7",
+      {
+        "es": "Ayuntamiento · crónica municipal de julio de 2006",
+        "eu": "Udala · 2006ko uztaileko kronika"
+      }
+    ],
+    "gamarra-crucero-foral-vit96": [
+      "https://www.araba.eus/publicar/PatrimonioHistorico/Cuadrilla-de-Vitoria-Gasteiz.pdf#page=56",
+      {
+        "es": "Diputación · ficha VIT-96 y coordenadas",
+        "eu": "Aldundia · VIT-96 fitxa eta koordenatuak"
+      }
+    ],
+    "gamarra-crucero-inventario-vit96": [
+      "https://www.vitoria-gasteiz.org/docs/wb021/contenidosEstaticos/adjuntos/es/23/99/92399.pdf#page=134",
+      {
+        "es": "Inventario municipal · crucero y posible desplazamiento",
+        "eu": "Udal inbentarioa · gurutzea eta balizko lekualdaketa"
+      }
+    ],
+    "gamarra-bolera-vit98": [
+      "https://www.vitoria-gasteiz.org/docs/wb021/contenidosEstaticos/adjuntos/es/23/99/92399.pdf#page=135",
+      {
+        "es": "Inventario municipal · juego de bolos VIT-98",
+        "eu": "Udal inbentarioa · VIT-98 bola-jokoa"
+      }
+    ],
+    "gamarra-bolera-osm": [
+      "https://www.openstreetmap.org/way/235204568",
+      {
+        "es": "OpenStreetMap · pista del concejo",
+        "eu": "OpenStreetMap · kontzejuko bolalekua"
+      }
+    ],
+    "gamarra-asuncion-arkeoi09": [
+      "https://www.euskadi.eus/contenidos/informacion/kultura_ondare_argitalpenak/eu_def/adjuntos/Arkeoikuska2009.pdf#page=169",
+      {
+        "es": "Arkeoikuska 2009 · seis fases de la iglesia",
+        "eu": "Arkeoikuska 2009 · elizaren sei eraikuntza-aldiak"
+      }
+    ],
+    "gamarra-concejo-monumentos": [
+      "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=u_4e9996a6_163d3559d75__7f5e",
+      {
+        "es": "Ayuntamiento · patrimonio de Gamarra Mayor",
+        "eu": "Udala · Gamarra Nagusiko ondarea"
+      }
+    ],
+    "gamarra-gutxia-crucero-vit102": [
+      "https://www.araba.eus/publicar/PatrimonioHistorico/Cuadrilla-de-Vitoria-Gasteiz.pdf#page=57",
+      {
+        "es": "Diputación · crucero VIT-102",
+        "eu": "Aldundia · VIT-102 gurutzadura"
+      }
+    ],
+    "gamarra-gutxia-crucero-camino": [
+      "https://www.vitoria-gasteiz.org/docs/wb021/contenidosEstaticos/adjuntos/es/23/99/92399.pdf#page=138",
+      {
+        "es": "Inventario municipal · crucero y Camino Real",
+        "eu": "Udal inbentarioa · gurutzadura eta Errege Bidea"
+      }
+    ],
+    "gamarra-gutxia-natividad-municipal": [
+      "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=u_4e9996a6_163d3559d75__7f5b",
+      {
+        "es": "Ayuntamiento · parroquia de la Natividad",
+        "eu": "Udala · Jaiotzaren parrokia"
+      }
+    ],
+    "gamarra-gutxia-natividad-pgou": [
+      "https://www.vitoria-gasteiz.org/wb021/http/contenidosEstaticos/especial/32837.pdf#page=89",
+      {
+        "es": "Ayuntamiento · diagnóstico patrimonial de la parroquia",
+        "eu": "Udala · parrokiaren ondare-diagnostikoa"
+      }
+    ],
+    "betono-bolera-vit68": [
+      "https://www.vitoria-gasteiz.org/docs/wb021/contenidosEstaticos/adjuntos/es/23/99/92399.pdf#page=53",
+      {
+        "es": "Inventario municipal · bolera de Betoño",
+        "eu": "Udal inbentarioa · Betoñuko bolalekua"
+      }
+    ],
+    "betono-bolera-foral-vit68": [
+      "https://www.araba.eus/publicar/PatrimonioHistorico/Cuadrilla-de-Vitoria-Gasteiz.pdf#page=108",
+      {
+        "es": "Diputación · bolera VIT-68 y coordenadas",
+        "eu": "Aldundia · VIT-68 bolalekua eta koordenatuak"
+      }
+    ],
+    "gobeo-crucero-vit115": [
+      "https://www.vitoria-gasteiz.org/docs/wb021/contenidosEstaticos/adjuntos/es/23/99/92399.pdf#page=140",
+      {
+        "es": "Inventario municipal · historia del crucero de Gobeo",
+        "eu": "Udal inbentarioa · Gobeuko gurutzaduraren historia"
+      }
+    ],
+    "gobeo-crucero-foral-vit115": [
+      "https://www.araba.eus/publicar/PatrimonioHistorico/Cuadrilla-de-Vitoria-Gasteiz.pdf#page=59",
+      {
+        "es": "Diputación · crucero VIT-115 y coordenadas",
+        "eu": "Aldundia · VIT-115 gurutzadura eta koordenatuak"
+      }
+    ],
+    "aguaAndetxaVit19": [
+      "https://www.araba.eus/publicar/PatrimonioHistorico/Cuadrilla-de-Vitoria-Gasteiz.pdf#page=206",
+      {
+        "es": "Diputación · fuente VIT-19 e inscripción de 1778",
+        "eu": "Aldundia · VIT-19 iturria eta 1778ko inskripzioa"
+      }
+    ],
+    "aguaAretxabaletaVit28": [
+      "https://www.araba.eus/publicar/PatrimonioHistorico/Cuadrilla-de-Vitoria-Gasteiz.pdf#page=207",
+      {
+        "es": "Diputación · fuente y abrevadero VIT-28",
+        "eu": "Aldundia · VIT-28 iturria eta aska"
+      }
+    ],
+    "aguaAretxabaletaMunicipal": [
+      "https://www.vitoria-gasteiz.org/docs/wb021/contenidosEstaticos/adjuntos/es/23/99/92399.pdf#page=187",
+      {
+        "es": "Inventario municipal · transformación de la fuente y el entorno",
+        "eu": "Udal-inbentarioa · iturriaren eta inguruaren eraldaketa"
+      }
+    ],
+    "aguaEhariVit74": [
+      "https://www.araba.eus/publicar/PatrimonioHistorico/Cuadrilla-de-Vitoria-Gasteiz.pdf#page=211",
+      {
+        "es": "Diputación · fuente VIT-74 y obra de 1862",
+        "eu": "Aldundia · VIT-74 iturria eta 1862ko obra"
+      }
+    ],
+    "aguaLopidanaVit160": [
+      "https://www.araba.eus/publicar/PatrimonioHistorico/Cuadrilla-de-Vitoria-Gasteiz.pdf#page=219",
+      {
+        "es": "Diputación · conjunto hidráulico VIT-160",
+        "eu": "Aldundia · VIT-160 ur-multzoa"
+      }
+    ],
+    "carmelitasBetonoHistoria": [
+      "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=u_4e9996a6_163d3559d75__7f47",
+      {
+        "es": "Ayuntamiento · historia de Betoño y del convento",
+        "eu": "Udala · Betoñuren eta komentuaren historia"
+      }
+    ],
+    "carmelitasBetonoPhoto": [
+      "https://photo.araba.eus/s/photoaraba/item/62262",
+      {
+        "es": "Photo Araba · fachada del convento (ca. 1940–1960)",
+        "eu": "Photo Araba · komentuaren fatxada (1940–1960 inguru)"
+      }
+    ],
+    "betonoSanEstebanMunicipal": [
+      "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=u_4e9996a6_163d3559d75__7f47",
+      {
+        "es": "Ayuntamiento · historia de San Esteban",
+        "eu": "Udala · San Estebanen historia"
+      }
+    ],
+    "betonoSanEstebanPhoto": [
+      "https://photo.araba.eus/s/photoaraba/item/66393",
+      {
+        "es": "Photo Araba · portada de San Esteban",
+        "eu": "Photo Araba · San Estebango ataria"
+      }
+    ],
+    "elorriagaJuntaArchivo": [
+      "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=_16fcc450_1194b2cd25d__7fd8",
+      {
+        "es": "Archivo Municipal · Junta de Elorriaga",
+        "eu": "Udal Artxiboa · Elorriagako Batzarra"
+      }
+    ],
+    "elorriagaJuntaEscudo": [
+      "https://photo.araba.eus/s/photoaraba/item/59423",
+      {
+        "es": "Photo Araba · escudo de la Casa de Juntas",
+        "eu": "Photo Araba · Batzar Etxeko armarria"
+      }
+    ],
+    "gobeoBoleraForal": [
+      "https://www.araba.eus/publicar/PatrimonioHistorico/Cuadrilla-de-Vitoria-Gasteiz.pdf#page=113",
+      {
+        "es": "Diputación · bolera VIT-116 y coordenadas",
+        "eu": "Aldundia · VIT-116 bolalekua eta koordenatuak"
+      }
+    ],
+    "gobeoBoleraMunicipal": [
+      "https://www.vitoria-gasteiz.org/docs/wb021/contenidosEstaticos/adjuntos/es/23/99/92399.pdf#page=140",
+      {
+        "es": "Ayuntamiento · bolera y plaza de Gobeo",
+        "eu": "Udala · Gobeuko bolalekua eta plaza"
+      }
+    ],
+    "bonilla-patrimonio-industrial": [
+      "https://www.euskadi.eus/contenidos/informacion/kultura_ondare_argitalpenak/eu_def/adjuntos/Euskadiko%20Industria%20Ondarea%2C%201.liburukia.pdf#page=411",
+      {
+        "es": "Gobierno Vasco · patrimonio industrial",
+        "eu": "Eusko Jaurlaritza · industria-ondarea"
+      }
+    ],
+    "bonilla-mueble-1952": [
+      "https://photo.araba.eus/s/photoaraba/item/33133",
+      {
+        "es": "Photo Araba · mobiliario Bonilla (1952)",
+        "eu": "Photo Araba · Bonillaren altzariak (1952)"
+      }
+    ],
+    "normal-inventario": [
+      "https://www.vitoria-gasteiz.org/docs/wb021/contenidosEstaticos/adjuntos/es/88/93/88893.pdf#page=10",
+      {
+        "es": "Ayuntamiento · edificio y rehabilitación",
+        "eu": "Udala · eraikina eta zaharberritzea"
+      }
+    ],
+    "normal-historia-maestras": [
+      "https://www.vitoria-gasteiz.org/docs/wb021/contenidosEstaticos/adjuntos/es/29/90/62990.pdf#page=137",
+      {
+        "es": "Ayuntamiento · historia de la Escuela de Maestras",
+        "eu": "Udala · Maistren Eskolaren historia"
+      }
+    ],
+    "jesus-obrero-historia": [
+      "https://www.egibide.org/pasado-presente-futuro/",
+      {
+        "es": "Egibide · historia de las dos escuelas",
+        "eu": "Egibide · bi eskolen historia"
+      }
+    ],
+    "jesus-obrero-archivo": [
+      "https://photo.araba.eus/s/photoaraba/item/34575",
+      {
+        "es": "Photo Araba · talleres, 1952–1953",
+        "eu": "Photo Araba · tailerrak, 1952–1953"
+      }
+    ],
+    "palacio-provincia-diputacion": [
+      "https://web.araba.eus/es/175-aniversario-casa-palacio/casa-palacio-audio",
+      {
+        "es": "Diputación · historia de la Casa Palacio",
+        "eu": "Aldundia · Jauregi Etxearen historia"
+      }
+    ],
+    "palacio-provincia-photo-58070": [
+      "https://photo.araba.eus/s/photoaraba/item/58070",
+      {
+        "es": "Photo Araba · fachada y plaza (ca. 1940–1960)",
+        "eu": "Photo Araba · fatxada eta plaza (ca. 1940–1960)"
+      }
+    ],
+    "foral-molino-arangiz": [
+      "https://www.araba.eus/publicar/PatrimonioHistorico/Cuadrilla-de-Vitoria-Gasteiz.pdf#page=293",
+      {
+        "es": "Diputación · molino de Arangiz",
+        "eu": "Aldundia · Arangizko errota"
+      }
+    ],
+    "foral-molino-askartza": [
+      "https://www.araba.eus/publicar/PatrimonioHistorico/Cuadrilla-de-Vitoria-Gasteiz.pdf#page=295",
+      {
+        "es": "Diputación · molino de Askartza",
+        "eu": "Aldundia · Askartzako errota"
+      }
+    ],
+    "foral-molino-gobeo": [
+      "https://www.araba.eus/publicar/PatrimonioHistorico/Cuadrilla-de-Vitoria-Gasteiz.pdf#page=299",
+      {
+        "es": "Diputación · molino de Gobeo",
+        "eu": "Aldundia · Gobeuko errota"
+      }
+    ],
+    "foral-molino-ihurre": [
+      "https://www.araba.eus/publicar/PatrimonioHistorico/Cuadrilla-de-Vitoria-Gasteiz.pdf#page=321",
+      {
+        "es": "Diputación · molino de Ihurre",
+        "eu": "Aldundia · Ihurreko errota"
+      }
+    ],
+    "ruta-molinos-cea": [
+      "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=u_37ed7015_18ce7239044__3859",
+      {
+        "es": "Ayuntamiento · ruta de los molinos",
+        "eu": "Udala · erroten ibilbidea"
+      }
+    ],
+    "ihurre-molino-municipal": [
+      "https://www.vitoria-gasteiz.org/docs/wb021/contenidosEstaticos/adjuntos/es/23/99/92399.pdf#page=180",
+      {
+        "es": "Ayuntamiento · molino y canal de Ihurre",
+        "eu": "Udala · Ihurreko errota eta ubidea"
+      }
+    ],
+    "askartza-concejo": [
+      "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=u_4e9996a6_163d3559d75__7f4d",
+      {
+        "es": "Ayuntamiento · Askartza y el Errekabarri",
+        "eu": "Udala · Askartza eta Errekabarri"
+      }
+    ],
+    "aret-concejo": [
+      "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=u_4e9996a6_163d3559d75__7f0e",
+      {
+        "es": "Ayuntamiento · Aretxabaleta y su parroquia",
+        "eu": "Udala · Aretxabaleta eta bertako parrokia"
+      }
+    ],
+    "gard-concejo": [
+      "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=u_4e9996a6_163d3559d75__7f56",
+      {
+        "es": "Ayuntamiento · San Pedro y las pinturas murales",
+        "eu": "Udala · San Pedro eta horma-pinturak"
+      }
+    ],
+    "las-concejo": [
+      "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=u_4e9996a6_163d3559d75__7f38",
+      {
+        "es": "Ayuntamiento · arquitectura de la Asunción",
+        "eu": "Udala · Jasokundeko elizaren arkitektura"
+      }
+    ],
+    "berro-concejo": [
+      "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=u_631d57c1_163f761d803__7ca4",
+      {
+        "es": "Ayuntamiento · Santa Eulalia",
+        "eu": "Udala · Santa Eulalia"
+      }
+    ],
+    "aret-archivo": [
+      "https://photo.araba.eus/s/photoaraba/item/46071",
+      {
+        "es": "Photo Araba · vista exterior",
+        "eu": "Photo Araba · kanpoko ikuspegia"
+      }
+    ],
+    "gard-archivo": [
+      "https://photo.araba.eus/s/photoaraba/item/94756",
+      {
+        "es": "Photo Araba · vista de San Pedro",
+        "eu": "Photo Araba · San Pedroren ikuspegia"
+      }
+    ],
+    "las-archivo": [
+      "https://photo.araba.eus/s/photoaraba/item/49302",
+      {
+        "es": "Photo Araba · la portada de la Asunción",
+        "eu": "Photo Araba · Jasokundeko elizaren ataria"
+      }
+    ],
+    "berro-archivo": [
+      "https://photo.araba.eus/s/photoaraba/item/94729",
+      {
+        "es": "Photo Araba · vista de Santa Eulalia",
+        "eu": "Photo Araba · Santa Eulaliaren ikuspegia"
+      }
+    ],
+    "beti-instalacion": [
+      "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=entuo_8_2_1_1",
+      {
+        "es": "Ayuntamiento · Frontones Beti Jai",
+        "eu": "Udala · Beti Jai frontoiak"
+      }
+    ],
+    "beti-archivo": [
+      "https://photo.araba.eus/s/photoaraba/item/277894",
+      {
+        "es": "Photo Araba · inauguración (fecha no consignada)",
+        "eu": "Photo Araba · inaugurazioa (datarik gabe)"
+      }
+    ],
+    "arana-aniversario": [
+      "https://blogs.vitoria-gasteiz.org/medios/2026/10/30/arana-conmemora-los-50-anos-de-su-centro-social-germen-del-actual-centro-civico/",
+      {
+        "es": "Ayuntamiento · 50 años del centro social de Arana",
+        "eu": "Udala · Aranako gizarte-zentroaren 50 urte"
+      }
+    ],
+    "arana-red": [
+      "https://www.vitoria-gasteiz.org/docs/wb021/contenidosEstaticos/adjuntos/es/58/42/25842.pdf#page=27",
+      {
+        "es": "Red municipal · las dos sedes de Arana",
+        "eu": "Udal-sarea · Aranako bi egoitzak"
+      }
+    ],
+    "sal-obra": [
+      "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=u_27e69ded_141587d023d__7fdf",
+      {
+        "es": "Ayuntamiento · obras y apertura de Salburua",
+        "eu": "Udala · Salburuko obrak eta irekiera"
+      }
+    ],
+    "sal-instalacion": [
+      "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=u_723d698f_14d333feed3__7ecc",
+      {
+        "es": "Ayuntamiento · edificio y equipamiento",
+        "eu": "Udala · eraikina eta ekipamendua"
+      }
+    ],
+    "zab-obra": [
+      "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=u561cbbb6_14975bb93c0__7fd0",
+      {
+        "es": "Ayuntamiento · proyecto de Zabalgana",
+        "eu": "Udala · Zabalganeko proiektua"
+      }
+    ],
+    "zab-apertura": [
+      "https://blogs.vitoria-gasteiz.org/medios/files/2018/09/Datos-usuarios-Zabalgana.pdf#page=1",
+      {
+        "es": "Ayuntamiento · fecha de inicio del servicio",
+        "eu": "Udala · zerbitzuaren hasiera-data"
       }
     ]
   }

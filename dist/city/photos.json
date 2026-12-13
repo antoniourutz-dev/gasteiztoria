@@ -47,6 +47,14 @@
     "zaramaga": {
       "es": "Zaramaga",
       "eu": "Zaramaga"
+    },
+    "armentia": {
+      "es": "Armentia",
+      "eu": "Armentia"
+    },
+    "olarizu": {
+      "es": "Olarizu",
+      "eu": "Olarizu"
     }
   },
   "featurePhotos": {
@@ -124,7 +132,8 @@
       "arana-trenico-calle-1960"
     ],
     "antigua-prision-provincial-paz-postas": [
-      "calle-mercado-carcel-1909"
+      "calle-mercado-carcel-1909",
+      "prision-provincial-la-paz-1963"
     ],
     "puente-ferroviario-portal-castilla": [
       "castilla-inundacion-acceso-1960",
@@ -138,7 +147,10 @@
       "mendizorrotza-torreta-radio-1962"
     ],
     "estacion-autobuses-calle-francia": [
-      "verastegui-estacion-nieve-1960"
+      "verastegui-estacion-nieve-1960",
+      "autobuses-francia-fachada-160443",
+      "autobuses-francia-darsenas-160442",
+      "autobuses-francia-calle-160440"
     ],
     "fuente-parque-el-mineral": [
       "el-mineral-fuente-1970"
@@ -181,6 +193,43 @@
     ],
     "crucero-otazu-1636": [
       "otazu-crucero-1940-60"
+    ],
+    "cuartel-artilleria-desamparadas": [
+      "cuartel-artilleria-la-paz-1963"
+    ],
+    "escuela-magisterio-villa-nieves": [
+      "magisterio-villa-nieves-99573"
+    ],
+    "san-ignacio-adurtza-1961": [
+      "san-ignacio-adurtza-99543"
+    ],
+    "fabrica-fournier-san-cristobal-1948": [
+      "fabrica-fournier-san-cristobal-286785"
+    ],
+    "centro-social-adurtza-1960": [
+      "centro-social-adurtza-obras-99578",
+      "centro-social-adurtza-fachada-99542"
+    ],
+    "hospital-santiago-olaguibel": [
+      "capilla-hospital-santiago-99490"
+    ],
+    "corazonistas-fray-francisco-1912": [
+      "corazonistas-fray-francisco-58519"
+    ],
+    "casa-dehesa-olarizu-1727": [
+      "olarizu-dehesa-nieve-58081",
+      "olarizu-romeria-campas-26360"
+    ],
+    "basilica-san-prudencio-san-andres-armentia": [
+      "armentia-basilica-portada-59892",
+      "armentia-basilica-romeria-149741"
+    ],
+    "gran-cinema-vesa-opera-1951": [
+      "san-prudencio-solar-vesa-160176",
+      "san-prudencio-entrada-vesa-160177"
+    ],
+    "crucero-gamarra-nagusia-vit96": [
+      "gamarra-crucero-rural-25710"
     ]
   },
   "photos": [
@@ -2060,6 +2109,718 @@
         "eu": "Markak foru-inbentarioko gurutzadura adierazten du; kameraren kokalekua ez da egiaztatu."
       },
       "locationSource": "https://www.araba.eus/publicar/PatrimonioHistorico/Cuadrilla-de-Vitoria-Gasteiz.pdf#page=66"
+    },
+    {
+      "id": "cuartel-artilleria-la-paz-1963",
+      "group": "centro",
+      "archive": 99484,
+      "anchor": [
+        0.5202,
+        0.5869
+      ],
+      "years": [
+        1963,
+        1963
+      ],
+      "date": {
+        "es": "16 de abril de 1963",
+        "eu": "1963ko apirilaren 16a"
+      },
+      "title": {
+        "es": "El Síndico y el cuartel de Artillería en La Paz",
+        "eu": "Sindikoa eta Artilleria-kuartela Bake kalean"
+      },
+      "caption": {
+        "es": "El catálogo identifica dos edificios en el encuadre: el Síndico municipal y el cuartel, ambos en la calle La Paz.",
+        "eu": "Katalogoak irudiko bi eraikin identifikatzen ditu: udaleko Sindikoa eta kuartela, biak Bake kalean."
+      },
+      "precision": {
+        "es": "El punto indica el entorno del antiguo recinto del cuartel; no la posición del fotógrafo ni la parcela exacta del Síndico.",
+        "eu": "Puntuak kuartel zaharraren ingurua adierazten du, ez argazkilariaren kokapena edo Sindikoaren lurzati zehatza."
+      },
+      "author": "Alberto Schommer Koch",
+      "ref": "ES.01059.ATHA.SCH.PC.24048",
+      "locationSource": "https://www.vitoria-gasteiz.org/http/wb021/contenidosEstaticos/adjuntos/es/45/03/54503.pdf#page=6"
+    },
+    {
+      "id": "prision-provincial-la-paz-1963",
+      "group": "centro",
+      "archive": 99489,
+      "anchor": [
+        0.516753,
+        0.573187
+      ],
+      "years": [
+        1963,
+        1963
+      ],
+      "date": {
+        "es": "16 de abril de 1963",
+        "eu": "1963ko apirilaren 16a"
+      },
+      "title": {
+        "es": "La antigua prisión provincial en 1963",
+        "eu": "Probintzia Kartzela zaharra 1963an"
+      },
+      "caption": {
+        "es": "La foto muestra el frente de la prisión y su muro hacia la calle La Paz. El recinto dejó de funcionar como prisión en 1973.",
+        "eu": "Argazkian kartzelaren aurrealdea eta Bake kalerako horma ageri dira. Barrutiak 1973an utzi zion kartzela izateari."
+      },
+      "precision": {
+        "es": "El punto remite al cruce de La Paz y Postas que documenta el Ayuntamiento; no es la posición de la cámara.",
+        "eu": "Puntuak Udalak dokumentatutako Bake eta Posta kaleen bidegurutzea adierazten du, ez kameraren kokapena."
+      },
+      "author": "Alberto Schommer Koch",
+      "ref": "ES.01059.ATHA.SCH.PC.24055",
+      "locationSource": "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=u3f5b4b74_1616eb796a0__7ec4",
+      "related": "calle-mercado-carcel-1909"
+    },
+    {
+      "id": "magisterio-villa-nieves-99573",
+      "ref": "ES.01059.ATHA.SCH.PC.24241",
+      "archive": 99573,
+      "anchor": [
+        0.468757,
+        0.636735
+      ],
+      "years": [
+        1960,
+        1960
+      ],
+      "date": {
+        "es": "24 de junio de 1960",
+        "eu": "1960ko ekainaren 24a"
+      },
+      "title": {
+        "es": "Obras de Magisterio en Villa Nieves",
+        "eu": "Magisteritza Eskolaren obrak Villa Nievesen"
+      },
+      "caption": {
+        "es": "En primer término se desmonta la tapia; detrás se levantan las nuevas alas de la Escuela de Magisterio.",
+        "eu": "Aurrean horma botatzen ari dira; atzean, Magisteritza Eskolaren hegal berriak eraikitzen."
+      },
+      "precision": {
+        "es": "Solar retratado · cámara sin localizar",
+        "eu": "Argazkiko orubea · kameraren kokapena ezezaguna"
+      },
+      "group": "san-cristobal",
+      "locationSource": "https://www.ehu.eus/es/web/hezkuntza-eta-kirol-fakultatea/kokapena-hezkuntza",
+      "author": "Alberto Schommer Koch"
+    },
+    {
+      "id": "san-ignacio-adurtza-99543",
+      "ref": "ES.01059.ATHA.SCH.PC.24153",
+      "archive": 99543,
+      "anchor": [
+        0.548772,
+        0.689454
+      ],
+      "years": [
+        1962,
+        1962
+      ],
+      "date": {
+        "es": "1962",
+        "eu": "1962"
+      },
+      "title": {
+        "es": "Iglesia de San Ignacio en Adurtza",
+        "eu": "Adurtzako San Ignazio eliza"
+      },
+      "caption": {
+        "es": "Vista frontal de la iglesia un año después de abrir. La cruz blanca sobresale de la fachada y la torre campanario queda a la derecha.",
+        "eu": "Elizaren aurrealdea, ireki eta urtebetera. Gurutze zuria fatxadan nabarmentzen da, eta kanpandorrea eskuinaldean dago."
+      },
+      "precision": {
+        "es": "Edificio retratado · cámara sin localizar",
+        "eu": "Argazkiko eraikina · kameraren kokapena ezezaguna"
+      },
+      "group": "adurtza",
+      "locationSource": "https://www.openstreetmap.org/way/122282220",
+      "author": "Alberto Schommer Koch"
+    },
+    {
+      "id": "fabrica-fournier-san-cristobal-286785",
+      "ref": "ES.01059.ATHA.ALF.PP.00106",
+      "archive": 286785,
+      "anchor": [
+        0.546337,
+        0.659328
+      ],
+      "group": "san-cristobal",
+      "years": [
+        1948,
+        1948
+      ],
+      "date": {
+        "es": "1948",
+        "eu": "1948"
+      },
+      "title": {
+        "es": "La nueva fábrica de naipes Fournier",
+        "eu": "Fournier karta-fabrika berria"
+      },
+      "caption": {
+        "es": "Vista aérea oblicua del edificio de San Cristóbal: se distingue la esquina curva con el rótulo Fournier, las cubiertas y los patios de la fábrica.",
+        "eu": "San Kristobaleko eraikinaren aireko ikuspegi zeiharra: izkina kurbatua, Fournier errotulua, estalkiak eta fabrikako patioak bereizten dira."
+      },
+      "precision": {
+        "es": "Recinto industrial retratado · cámara sin localizar",
+        "eu": "Argazkiko industria-esparrua · kameraren kokapena ezezaguna"
+      },
+      "author": "Fondo Alfaro-Fournier (autor no indicado)",
+      "locationSource": "https://www.vitoria-gasteiz.org/wb021/was/we001Action.do?accionWe001=adjunto&idioma=en&nombre=70581.pdf"
+    },
+    {
+      "id": "centro-social-adurtza-obras-99578",
+      "ref": "ES.01059.ATHA.SCH.PC.24254",
+      "archive": 99578,
+      "anchor": [
+        0.566356,
+        0.683722
+      ],
+      "group": "adurtza",
+      "years": [
+        1959,
+        1960
+      ],
+      "date": {
+        "es": "1959–1960",
+        "eu": "1959–1960"
+      },
+      "title": {
+        "es": "El Centro Social de Adurtza en obras",
+        "eu": "Adurtzako gizarte-etxea eraikitzen"
+      },
+      "caption": {
+        "es": "El edificio bajo sigue en obras; al fondo ya destacan los bloques residenciales de varias plantas.",
+        "eu": "Eraikin baxua eraikitzen ari dira oraindik; atzean, solairu anitzeko etxebizitza-blokeak nabarmentzen dira."
+      },
+      "precision": {
+        "es": "Edificio retratado · cámara sin localizar",
+        "eu": "Argazkiko eraikina · kameraren kokapena ezezaguna"
+      },
+      "author": "Alberto Schommer Koch",
+      "locationSource": "https://www.vitoria-gasteiz.org/http/wb021/contenidosEstaticos/adjuntos/es/38/62/3862.pdf#page=15"
+    },
+    {
+      "id": "centro-social-adurtza-fachada-99542",
+      "ref": "ES.01059.ATHA.SCH.PC.24148",
+      "archive": 99542,
+      "anchor": [
+        0.566356,
+        0.683722
+      ],
+      "group": "adurtza",
+      "years": [
+        1962,
+        1962
+      ],
+      "date": {
+        "es": "1962",
+        "eu": "1962"
+      },
+      "title": {
+        "es": "La fachada del Centro Social de Adurtza",
+        "eu": "Adurtzako gizarte-etxearen fatxada"
+      },
+      "caption": {
+        "es": "El rótulo identifica el centro sobre la escalinata de la fachada. Los bloques de viviendas siguen siendo la referencia al fondo.",
+        "eu": "Errotuluak gizarte-etxea identifikatzen du fatxadako eskaileraren gainean. Atzean, etxebizitza-blokeak dira erreferentzia."
+      },
+      "precision": {
+        "es": "Edificio retratado · cámara sin localizar",
+        "eu": "Argazkiko eraikina · kameraren kokapena ezezaguna"
+      },
+      "author": "Alberto Schommer Koch",
+      "locationSource": "https://www.vitoria-gasteiz.org/http/wb021/contenidosEstaticos/adjuntos/es/38/62/3862.pdf#page=15"
+    },
+    {
+      "id": "autobuses-francia-fachada-160443",
+      "ref": "ES.01059.ATHA.SCH.PC.27122",
+      "archive": 160443,
+      "anchor": [
+        0.5217,
+        0.5262
+      ],
+      "group": "centro",
+      "years": [
+        1950,
+        1950
+      ],
+      "date": {
+        "es": "1950, fecha estimada",
+        "eu": "1950, data zenbatetsia"
+      },
+      "title": {
+        "es": "La fachada de la estación de la calle Francia",
+        "eu": "Frantzia kaleko geltokiaren fatxada"
+      },
+      "caption": {
+        "es": "Los arcos se abren a la antigua plaza, en el entorno donde después se construyó Artium. El archivo estima la fecha en 1950. Copia optimizada; el original está en la ficha del archivo.",
+        "eu": "Arkuak antzinako plazara irekitzen dira, gero Artium eraiki zuten inguruan. Artxiboaren arabera, argazkia 1950 ingurukoa da. Weberako kopia; jatorrizkoa artxiboko fitxan dago."
+      },
+      "precision": {
+        "es": "Solar de la estación retratada · cámara sin localizar",
+        "eu": "Argazkiko geltokiaren orubea · kameraren kokapena ezezaguna"
+      },
+      "author": "Alberto Schommer Koch",
+      "locationSource": "https://www.araba.eus/botha/Boletines/1999/070/1999_070_B.pdf#page=28",
+      "related": "autobuses-francia-darsenas-160442"
+    },
+    {
+      "id": "autobuses-francia-darsenas-160442",
+      "ref": "ES.01059.ATHA.SCH.PC.27120",
+      "archive": 160442,
+      "anchor": [
+        0.5217,
+        0.5262
+      ],
+      "group": "centro",
+      "years": [
+        1950,
+        1950
+      ],
+      "date": {
+        "es": "1950, fecha estimada",
+        "eu": "1950, data zenbatetsia"
+      },
+      "title": {
+        "es": "Autobuses bajo la cubierta de la estación",
+        "eu": "Autobusak geltokiaren estalkiaren azpian"
+      },
+      "caption": {
+        "es": "Vista interior de la zona cubierta, con dos vehículos y las cerchas a la vista. Es el primer positivo de un reportaje de dos fotografías. Copia optimizada; el original está en la ficha del archivo.",
+        "eu": "Barruko ikuspegia: bi ibilgailu eta estalkiko habe-sare agerikoa. Bi argazkiko erreportajearen lehen positiboa da. Weberako kopia; jatorrizkoa artxiboko fitxan dago."
+      },
+      "precision": {
+        "es": "Solar de la estación retratada · cámara sin localizar",
+        "eu": "Argazkiko geltokiaren orubea · kameraren kokapena ezezaguna"
+      },
+      "author": "Alberto Schommer Koch",
+      "locationSource": "https://www.araba.eus/botha/Boletines/1999/070/1999_070_B.pdf#page=28",
+      "related": "autobuses-francia-fachada-160443"
+    },
+    {
+      "id": "autobuses-francia-calle-160440",
+      "ref": "ES.01059.ATHA.SCH.PC.27118",
+      "archive": 160440,
+      "anchor": [
+        0.5217,
+        0.5262
+      ],
+      "group": "centro",
+      "years": [
+        1959,
+        1959
+      ],
+      "date": {
+        "es": "15 de mayo de 1959",
+        "eu": "1959ko maiatzaren 15a"
+      },
+      "title": {
+        "es": "La estación y el tráfico de la plaza en 1959",
+        "eu": "Geltokia eta plazako trafikoa 1959an"
+      },
+      "caption": {
+        "es": "Nueve años después de la fecha estimada de la primera imagen, coches y una bicicleta enmarcan la misma fachada. Copia optimizada; el original está en la ficha del archivo.",
+        "eu": "Lehen irudiaren data zenbatetsitik bederatzi urtera, autoak eta bizikleta bat ikusten dira fatxada beraren aurrean. Weberako kopia; jatorrizkoa artxiboko fitxan dago."
+      },
+      "precision": {
+        "es": "Solar de la estación retratada · cámara sin localizar",
+        "eu": "Argazkiko geltokiaren orubea · kameraren kokapena ezezaguna"
+      },
+      "author": "Alberto Schommer Koch",
+      "locationSource": "https://www.araba.eus/botha/Boletines/1999/070/1999_070_B.pdf#page=28",
+      "related": "autobuses-francia-fachada-160443"
+    },
+    {
+      "id": "francia-portal-rey-99491",
+      "ref": "ES.01059.ATHA.SCH.PC.24057",
+      "archive": 99491,
+      "anchor": [
+        0.519812,
+        0.556709
+      ],
+      "group": "centro",
+      "years": [
+        1963,
+        1963
+      ],
+      "date": {
+        "es": "16 de abril de 1963",
+        "eu": "1963ko apirilaren 16a"
+      },
+      "title": {
+        "es": "La esquina de Francia y Portal del Rey",
+        "eu": "Frantzia kalearen eta Errege Atearen izkina"
+      },
+      "caption": {
+        "es": "Las galerías acristaladas presiden la esquina, con la ferretería Retana y Ultramarinos Arcaya en los bajos. La calle Francia figuraba entonces como Calvo Sotelo. Copia optimizada; el original está en la ficha del archivo.",
+        "eu": "Beiratezko galeriek izkina nabarmentzen dute; beheko solairuan Retana burdindegia eta Ultramarinos Arcaya daude. Frantzia kaleak Calvo Sotelo izena zuen orduan. Weberako kopia; jatorrizkoa artxiboko fitxan dago."
+      },
+      "precision": {
+        "es": "Cruce retratado · cámara sin localizar",
+        "eu": "Argazkiko bidegurutzea · kameraren kokapena ezezaguna"
+      },
+      "author": "Alberto Schommer Koch",
+      "locationSource": "https://www.vitoria-gasteiz.org/http/wb021/contenidosEstaticos/adjuntos/es/31/19/33119.pdf#page=1"
+    },
+    {
+      "id": "la-paz-olaguibel-99479",
+      "ref": "ES.01059.ATHA.SCH.PC.24040",
+      "archive": 99479,
+      "anchor": [
+        0.517912,
+        0.56631
+      ],
+      "group": "centro",
+      "years": [
+        1954,
+        1954
+      ],
+      "date": {
+        "es": "1954",
+        "eu": "1954"
+      },
+      "title": {
+        "es": "El chaflán de La Paz con Olaguíbel",
+        "eu": "Bake kalearen eta Olagibel kalearen arteko izkinaldea"
+      },
+      "caption": {
+        "es": "La fachada curva reúne los dos frentes de calle. Photo Araba fecha el edificio en 1947 e identifica a José Luis López de Uralde como su arquitecto. Copia optimizada; el original está en la ficha del archivo.",
+        "eu": "Fatxada kurbatuak bi kaleetako aldeak elkartzen ditu. Photo Arabak 1947an datatzen du eraikina, eta José Luis López de Uralde aipatzen du arkitekto gisa. Weberako kopia; jatorrizkoa artxiboko fitxan dago."
+      },
+      "precision": {
+        "es": "Cruce retratado · cámara sin localizar",
+        "eu": "Argazkiko bidegurutzea · kameraren kokapena ezezaguna"
+      },
+      "author": "Alberto Schommer Koch",
+      "locationSource": "https://photo.araba.eus/s/photoaraba/item/99479"
+    },
+    {
+      "id": "capilla-hospital-santiago-99490",
+      "ref": "ES.01059.ATHA.SCH.PC.24056",
+      "archive": 99490,
+      "anchor": [
+        0.5260614,
+        0.5625104
+      ],
+      "group": "centro",
+      "years": [
+        1963,
+        1963
+      ],
+      "date": {
+        "es": "16 de abril de 1963",
+        "eu": "1963ko apirilaren 16a"
+      },
+      "title": {
+        "es": "La antigua capilla del Hospital de Santiago",
+        "eu": "Santiago ospitaleko kapera zaharra"
+      },
+      "caption": {
+        "es": "El rosetón, los contrafuertes y las ventanas altas distinguen la capilla del conjunto hospitalario. El punto señala el recinto, no la entrada histórica ni el lugar de la cámara. Copia optimizada; el original está en la ficha del archivo.",
+        "eu": "Arrosa-leihoak, horma-bularrek eta leiho garaiek kapera ospitale-multzotik bereizten dute. Markak esparrua adierazten du, ez antzinako sarrera edo kameraren kokalekua. Weberako kopia; jatorrizkoa artxiboko fitxan dago."
+      },
+      "precision": {
+        "es": "Recinto histórico · posición orientativa",
+        "eu": "Esparru historikoa · kokapen orientagarria"
+      },
+      "author": "Alberto Schommer Koch",
+      "locationSource": "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=app_a24_021702645158959570632084984064"
+    },
+    {
+      "id": "corazonistas-fray-francisco-58519",
+      "ref": "ES.01059.ATHA.GUE.CD.15904",
+      "archive": 58519,
+      "anchor": [
+        0.427632,
+        0.637364
+      ],
+      "group": "centro",
+      "years": [
+        1940,
+        1960
+      ],
+      "date": {
+        "es": "1940–1960, estimada",
+        "eu": "1940–1960, zenbatetsia"
+      },
+      "title": {
+        "es": "Un autobús en la entrada de Corazonistas",
+        "eu": "Autobus bat Corazonistasen sarreran"
+      },
+      "caption": {
+        "es": "Un autobús entra en el colegio al comienzo del paseo. La torre de las Salesas asoma detrás de las cubiertas. Copia optimizada; el original está en la ficha del archivo.",
+        "eu": "Autobus bat ikastetxera sartzen ari da, pasealekuaren hasieran. Salesatarren dorrea estalkien gainetik ageri da. Weberako kopia; jatorrizkoa artxiboko fitxan dago."
+      },
+      "precision": {
+        "es": "Recinto retratado · cámara sin localizar",
+        "eu": "Argazkiko esparrua · kameraren kokapena ezezaguna"
+      },
+      "author": "Gerardo López de Guereñu (fondo)",
+      "locationSource": "https://www.corazonistasvitoria.com/contacto"
+    },
+    {
+      "id": "marianistas-luis-heintz-99674",
+      "ref": "ES.01059.ATHA.SCH.PC.24473",
+      "archive": 99674,
+      "anchor": [
+        0.4204825,
+        0.5765753
+      ],
+      "group": "centro",
+      "years": [
+        1959,
+        1960
+      ],
+      "date": {
+        "es": "1959–1960, catalogada como 1960",
+        "eu": "1959–1960, 1960 gisa katalogatua"
+      },
+      "title": {
+        "es": "Los Marianistas desde Luis Heintz",
+        "eu": "Marianistak Luis Heintz kaletik"
+      },
+      "caption": {
+        "es": "El colegio aparece a la izquierda, detrás del muro; la vista callejera deja ver cómo se abre el eje al fondo. Copia optimizada; el original está en la ficha del archivo.",
+        "eu": "Ikastetxea ezkerrean ageri da, hormaren atzean; kaleko ikuspegiak ardatza hondoan nola zabaltzen den erakusten du. Weberako kopia; jatorrizkoa artxiboko fitxan dago."
+      },
+      "precision": {
+        "es": "Recinto retratado · cámara sin localizar",
+        "eu": "Argazkiko esparrua · kameraren kokapena ezezaguna"
+      },
+      "author": "Alberto Schommer Koch",
+      "locationSource": "https://www.marias-gasteiz.org/colegio"
+    },
+    {
+      "id": "olarizu-dehesa-nieve-58081",
+      "archive": 58081,
+      "ref": "ES.01059.ATHA.GUE.CD.17564",
+      "anchor": [
+        0.5818333,
+        0.8200119
+      ],
+      "group": "olarizu",
+      "years": [
+        1940,
+        1960
+      ],
+      "date": {
+        "es": "1940–1960, estimada",
+        "eu": "1940–1960, zenbatetsia"
+      },
+      "title": {
+        "es": "La Casa de la Dehesa bajo la nieve",
+        "eu": "Olarizuko etxaldea elurpean"
+      },
+      "caption": {
+        "es": "La arboleda enmarca la explanada nevada; a la derecha asoma parte del edificio, con el monte Olarizu al fondo. Copia optimizada; el original está en la ficha del archivo.",
+        "eu": "Zuhaiztiak elurrez estalitako zelaia inguratzen du. Eskuinean eraikinaren zati bat ageri da, eta atzean Olarizu mendia. Weberako kopia; jatorrizkoa artxiboko fitxan dago."
+      },
+      "precision": {
+        "es": "Edificio retratado · cámara sin localizar",
+        "eu": "Argazkiko eraikina · kameraren kokapena ezezaguna"
+      },
+      "author": "Gerardo López de Guereñu (fondo)",
+      "locationSource": "https://www.vitoria-gasteiz.org/docs/wb021/contenidosEstaticos/adjuntos/es/25/87/82587.pdf"
+    },
+    {
+      "id": "olarizu-romeria-campas-26360",
+      "archive": 160358,
+      "ref": "ES.01059.ATHA.SCH.PC.26360",
+      "anchor": [
+        0.575,
+        0.8125853
+      ],
+      "group": "olarizu",
+      "years": [
+        1963,
+        1963
+      ],
+      "date": {
+        "es": "1963 · reportaje catalogado entre el 9 de septiembre y el 31 de diciembre",
+        "eu": "1963 · erreportajea irailaren 9tik abenduaren 31ra katalogatuta"
+      },
+      "title": {
+        "es": "Día de Olarizu · la romería en las campas",
+        "eu": "Olarizu eguna · erromeria zelaietan"
+      },
+      "caption": {
+        "es": "La gente se reúne en la campa al pie de Olarizu. El archivo agrupa esta imagen en un reportaje de diez imágenes del Día de Olarizu. Copia optimizada; el original está en la ficha del archivo.",
+        "eu": "Jendea Olarizu mendiaren oineko zelaian bildu da. Artxiboak Olarizu eguneko hamar irudiko erreportajean bildu du argazki hau. Weberako kopia; jatorrizkoa artxiboko fitxan dago."
+      },
+      "precision": {
+        "es": "Campas de Olarizu · ubicación orientativa, cámara sin localizar",
+        "eu": "Olarizuko zelaiak · gutxi gorabeherako kokapena, kamera non zegoen jakin gabe"
+      },
+      "author": "Alberto Schommer Koch",
+      "locationSource": "https://www.vitoria-gasteiz.org/docs/wb021/contenidosEstaticos/adjuntos/es/25/87/82587.pdf"
+    },
+    {
+      "id": "armentia-basilica-portada-59892",
+      "archive": 59892,
+      "ref": "ES.01059.ATHA.GUE.CD.06385",
+      "anchor": [
+        0.2186754,
+        0.7266544
+      ],
+      "group": "armentia",
+      "years": [
+        1940,
+        1960
+      ],
+      "date": {
+        "es": "1940–1960, estimada",
+        "eu": "1940–1960, zenbatetsia"
+      },
+      "title": {
+        "es": "La portada de la basílica de Armentia",
+        "eu": "Armentiako basilikaren ataria"
+      },
+      "caption": {
+        "es": "Vista frontal de la entrada. En el arco se distingue la decoración tallada y en la puerta, el herraje con tachones. Copia optimizada; el original está en la ficha del archivo.",
+        "eu": "Sarreraren aurrez aurreko irudia. Arkuan landutako apaingarriak bereizten dira, eta atean, burdinazko iltze-buruak. Weberako kopia; jatorrizkoa artxiboko fitxan dago."
+      },
+      "precision": {
+        "es": "Edificio retratado · cámara sin localizar",
+        "eu": "Argazkiko eraikina · kameraren kokapena ezezaguna"
+      },
+      "author": "Gerardo López de Guereñu (fondo)",
+      "locationSource": "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=a810c37_125fceffe0c__7fe7",
+      "related": "armentia-basilica-romeria-149741"
+    },
+    {
+      "id": "armentia-basilica-romeria-149741",
+      "archive": 149741,
+      "ref": "ES.01059.ATHA.LYP.NP120.02626.44 · fotograma 01",
+      "anchor": [
+        0.2186754,
+        0.7266544
+      ],
+      "group": "armentia",
+      "years": [
+        1994,
+        1994
+      ],
+      "date": {
+        "es": "Abril de 1994, sin día en el catálogo",
+        "eu": "1994ko apirila, egunik gabe katalogoan"
+      },
+      "title": {
+        "es": "Danzas en las campas de Armentia, 1994",
+        "eu": "Dantzak Armentiako zelaietan, 1994an"
+      },
+      "caption": {
+        "es": "El reportaje de las fiestas de San Prudencio muestra un grupo de baile sobre el césped. La torre y el muro lateral de la basílica sitúan la escena. Copia optimizada; el original está en la ficha del archivo.",
+        "eu": "San Prudentzio jaietako erreportajean dantza-talde bat ageri da belardian. Basilikako dorreak eta alboko hormak eszena kokatzen laguntzen dute. Weberako kopia; jatorrizkoa artxiboko fitxan dago."
+      },
+      "precision": {
+        "es": "Entorno de la basílica · cámara sin localizar",
+        "eu": "Basilikaren ingurua · kameraren kokapena ezezaguna"
+      },
+      "author": "Luis Montoya Pérez y Pedro Elorza Rodríguez",
+      "locationSource": "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=a810c37_125fceffe0c__7fe7",
+      "related": "armentia-basilica-portada-59892"
+    },
+    {
+      "id": "san-prudencio-solar-vesa-160176",
+      "archive": 160176,
+      "ref": "ES.01059.ATHA.SCH.PC.25614",
+      "anchor": [
+        0.4975842,
+        0.5915993
+      ],
+      "group": "centro",
+      "years": [
+        1944,
+        1944
+      ],
+      "date": {
+        "es": "1944, día no documentado",
+        "eu": "1944, eguna dokumentatu gabe"
+      },
+      "title": {
+        "es": "El solar del futuro Gran Cinema Vesa",
+        "eu": "Gran Cinema Vesa eraikiko zuten orubea"
+      },
+      "caption": {
+        "es": "Al lado del teatro aún se ve el espacio arbolado que recoge el archivo en la serie del solar del cine. Copia optimizada; el original está en la ficha del archivo.",
+        "eu": "Antzokiaren ondoan artean zuhaiztia ikusten da: artxiboak zinema eraikiko zuten orubeari buruzko seriean jaso zuen. Weberako kopia; jatorrizkoa artxiboko fitxan dago."
+      },
+      "precision": {
+        "es": "Solar retratado · cámara sin localizar",
+        "eu": "Argazkiko orubea · kameraren kokapena ezezaguna"
+      },
+      "author": "Alberto Schommer Koch",
+      "locationSource": "https://www.vitoria-gasteiz.org/docs/wb021/contenidosEstaticos/adjuntos/es/47/41/94741.pdf#page=1",
+      "related": "san-prudencio-entrada-vesa-160177"
+    },
+    {
+      "id": "san-prudencio-entrada-vesa-160177",
+      "archive": 160177,
+      "ref": "ES.01059.ATHA.SCH.PC.25618",
+      "anchor": [
+        0.4975842,
+        0.5915993
+      ],
+      "group": "centro",
+      "years": [
+        1958,
+        1958
+      ],
+      "date": {
+        "es": "26 de diciembre de 1958",
+        "eu": "1958ko abenduaren 26a"
+      },
+      "title": {
+        "es": "Gran Cinema Vesa y el Principal, 1958",
+        "eu": "Gran Cinema Vesa eta Principal, 1958"
+      },
+      "caption": {
+        "es": "El arco monumental del cine ya abre a San Prudencio. Junto al edificio se conserva la fachada del Teatro Principal, con la cornisa alineada. Copia optimizada; el original está en la ficha del archivo.",
+        "eu": "Zinemako arku handia ordurako San Prudentzio kalera zabaltzen zen. Ondoan Principal antzokiaren fatxada dago, erlaitza lerro berean duela. Weberako kopia; jatorrizkoa artxiboko fitxan dago."
+      },
+      "precision": {
+        "es": "Edificio retratado · cámara sin localizar",
+        "eu": "Argazkiko eraikina · kameraren kokapena ezezaguna"
+      },
+      "author": "Alberto Schommer Koch",
+      "locationSource": "https://www.vitoria-gasteiz.org/docs/wb021/contenidosEstaticos/adjuntos/es/47/41/94741.pdf#page=1",
+      "related": "san-prudencio-solar-vesa-160176"
+    },
+    {
+      "id": "gamarra-crucero-rural-25710",
+      "archive": 25710,
+      "ref": "ES.01059.ATHA.GON.CD.0653",
+      "anchor": [
+        0.6070309,
+        0.1896503
+      ],
+      "group": "gamarra",
+      "years": [
+        1910,
+        1930
+      ],
+      "date": {
+        "es": "1910–1930 (fecha atribuida)",
+        "eu": "1910–1930 (esleitutako data)"
+      },
+      "title": {
+        "es": "La cruz junto al camino de Gamarra",
+        "eu": "Gurutzea Gamarrako bidearen ondoan"
+      },
+      "caption": {
+        "es": "El crucero aparece junto a un camino de tierra, con viviendas y chopos al fondo. Copia optimizada; consulta el original en el archivo.",
+        "eu": "Gurutzea lurrezko bide baten ondoan ageri da, etxeak eta makalak atzean dituela. Weberako kopia; ikusi jatorrizkoa artxiboan."
+      },
+      "precision": {
+        "es": "Monumento: emplazamiento inventariado actual · cámara y posición histórica sin fijar",
+        "eu": "Monumentua: egungo kokaleku inbentariatua · kameraren eta antzinako kokalekua zehaztu gabe"
+      },
+      "author": "Fondo Gonzalo Busto",
+      "locationSource": "https://www.araba.eus/publicar/PatrimonioHistorico/Cuadrilla-de-Vitoria-Gasteiz.pdf#page=56"
     }
   ]
 }
