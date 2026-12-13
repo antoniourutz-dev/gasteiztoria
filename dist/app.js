@@ -664,6 +664,7 @@ function renderStories() {
     : 'Vecinos reunidos en un terreno de Zaramaga en mayo de 1959';
   const filter = normalizeStory(storyFilter.value.trim());
   renderMemory(filter);
+  findKaleak(filter,normalizeStory);
   const grid = document.getElementById('storyCards');
   grid.replaceChildren();
   storyFilter.placeholder = lang === 'eu' ? 'Bilatu istorioetan…' : 'Buscar entre las historias…';
@@ -696,7 +697,7 @@ function renderStories() {
   moreStories.setAttribute('aria-expanded', String(showAll));
   moreStories.textContent = expanded ? (lang==='eu'?'Erakutsi gutxiago ↑':'Ver menos ↑')
     : (lang==='eu'?'Ikusi '+ordered.length+' istorioak ↓':'Ver las '+ordered.length+' historias ↓');
-  document.getElementById('noStories').hidden = grid.childElementCount > 0 || !memoryPanel.hidden;
+  document.getElementById('noStories').hidden = grid.childElementCount > 0 || !memoryPanel.hidden || !$('kMatches').hidden;
 }
 moreStories.onclick = () => {
   expanded = !expanded;
@@ -709,6 +710,7 @@ if(location.hash==='#memory') memoryPanel.open = true;
 document.getElementById('storyOrder').addEventListener('change', renderStories);
 
 function render() {
+  renderKaleak(lang);
   renderStories();
   document.documentElement.lang = lang;
   document.title = lang === 'es'

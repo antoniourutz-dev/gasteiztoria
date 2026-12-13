@@ -13,6 +13,9 @@
   <title>Gasteiztoria · Gasteiz denboran</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="stories.css">
+  <link rel="stylesheet" href="kaleak.css">
+  <script defer src="kaleak-data.js"></script>
+  <script defer src="kaleak.js"></script>
   <script defer src="story-index.js"></script>
   <script defer src="memory.js"></script>
   <script defer src="app.js"></script>
@@ -45,6 +48,7 @@
       <p class="intro" data-t="intro">Begiratu oinetakoei. Belarra dute oinpean. Handik gutxira, etxeak eraikiko zituzten hemen.</p>
       <div class="actions">
         <a class="primary" id="featuredStory" href="istorioak/zaramaga-eu.html" data-t="readStory">Irakurri istorioa →</a>
+        <a href="#kaleak" id="kJump">Kale hauek hitz egingo balute ↓</a>
         <a href="#istorioak" data-t="allStories">Istorio guztiak</a>
         <a href="atlas-02" data-atlas data-t="explore">Ireki atlasa</a>
       </div>
@@ -66,6 +70,8 @@
     <a data-view="layer=shops" href="atlas-02?layer=shops">Dendak</a>
     <a data-view="walk=all" href="atlas-02?walk=all">4 ibilaldi</a>
   </nav>
+  <section class="wrap" id="kaleak"></section>
+  <dialog id="kReader" aria-labelledby="kTitle"></dialog>
   <section class="wrap stories" id="istorioak">
     <div class="collectionTop">
       <h2 data-t="collection">Zer zegoen hemen lehen?</h2>
@@ -77,6 +83,7 @@
         </select>
       </div>
     </div>
+    <div id="kMatches" hidden></div>
     <details id="memory">
       <summary><span data-t="lostPlaces">Gasteiz desagertua</span> <b>19</b></summary>
       <p data-t="lostNote">Desagertutako eta eraldatutako lekuak. Urteak irekierari, eraispenari edo beste aldaketa bati dagozkio. Mapako kokapen batzuk gutxi gorabeherakoak dira.</p>
