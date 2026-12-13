@@ -127,3 +127,4 @@
 @media(max-width:600px){.atlasShortcuts{display:grid;grid-template-columns:1fr 1fr}.atlasShortcuts a{padding:10px 0}.findStreet button{padding:8px 12px}}
 
 @media(max-width:600px){.atlasShortcuts{grid-template-columns:repeat(6,1fr);gap:0}.atlasShortcuts a{grid-column:span 2}.atlasShortcuts a:nth-child(n+4){grid-column:span 3}}
+.reader .cutting img{display:block;width:100%;height:auto;max-height:380px;object-fit:contain;background:#ebe3d2;margin-bottom:8px}.reader .cutting a{font-size:15px}

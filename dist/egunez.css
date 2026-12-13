@@ -1,0 +1,31 @@
+#egunez{margin-top:24px;padding:clamp(14px,2.4vw,36px);background:#f2e9d4;color:#16332d;border-block:4px double #6f6a58;scroll-margin-top:12px}
+.egTop,.egTools,.egBar,.egLinks{display:flex;align-items:center;gap:8px}
+.egTop,.egLinks{flex-wrap:wrap;justify-content:space-between}
+#egunez h2,#egunez h3{margin:0;font:normal clamp(30px,3vw,48px)/1.07 var(--serif);letter-spacing:-.03em;text-wrap:balance}
+.egBar{border-block:1px solid #918b79;padding:6px 0;margin:16px 0}
+#egunez select,#egunez button{font:600 16px system-ui;color:inherit;background:transparent;min-height:44px;border:0;cursor:pointer;min-width:0}
+#egunez button{min-width:44px;border-radius:6px;background:#133e34;color:white;padding:6px 12px}
+#egunez button:disabled{opacity:.45}
+.egBar select{flex:1;text-overflow:ellipsis}
+#egunez article{display:grid;grid-template-columns:32% 1fr;gap:clamp(16px,3vw,48px);align-items:center}
+#egunez figure{margin:0;min-width:0}
+#egunez figure a{display:block;position:relative;background:#e8ddc4}
+#egunez figure span{position:absolute;bottom:0;right:0;color:white;background:#102a27ed;font:600 13px system-ui;padding:7px}
+#egunez img{display:block;width:100%;height:265px;object-fit:contain}
+#egunez figcaption{font-size:12px;line-height:1.4;margin-top:6px}
+.egText{min-width:0;overflow-wrap:anywhere}
+.egText small{font:700 13px system-ui;color:#823920}
+#egunez h3{font-size:clamp(27px,2.5vw,39px);margin-top:8px}
+.egText p{font-size:18px;line-height:1.55;margin:12px 0}
+.egText summary,.egText a{font:650 15px system-ui;cursor:pointer;padding:12px 0}
+.egText details{border-block:1px solid #b5ab91}
+#egunez details img{height:auto;max-height:430px;margin-bottom:10px}
+.egLinks a{display:inline-block}
+@media(max-width:680px){
+ #egunez article{grid-template-columns:1fr;gap:12px}
+ #egunez img{height:150px}
+ .egTools{justify-content:space-between;width:100%}
+ .egText p{font-size:16px}
+ .egBar{margin:8px 0 14px}
+}
+.egLinks input{min-width:0;max-width:100%}#egunez .egLinks button{font-size:14px}.egBar select{width:0}
