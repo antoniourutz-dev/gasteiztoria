@@ -7,11 +7,13 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Gasteiztoria · Gasteiz denboran">
   <meta property="og:description" content="Gasteizko atlas historiko elebiduna eta koadernoak: 1848tik 2025era bitarteko planoak, aireko argazkiak, mugarriak eta garaiko argazkiak.">
-  <meta property="og:image" content="1958.webp">
+  <meta property="og:image" content="city/photos/zaramaga-primera-piedra.webp">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <title>Gasteiztoria · Gasteiz denboran</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="stories.css">
+  <script defer src="story-index.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
@@ -23,7 +25,7 @@
     </a>
     <nav aria-label="Nabigazioa" data-label="menu">
       <a href="atlas-02" data-atlas data-t="navAtlas">Atlasa</a>
-      <a href="#jauziak" data-t="navJumps">3 jauziak</a>
+      <a href="#istorioak" data-t="navStories">Istorioak</a>
       <a href="#historia" data-t="navStory">Historia</a>
       <a href="#iturriak" data-t="navSources">Iturriak</a>
     </nav>
@@ -35,21 +37,37 @@
 </header>
 
 <main id="hasiera">
-  <section class="hero">
+  <section class="hero featured">
     <div class="wrap heroContent">
-      <p class="kicker" data-t="tag">GASTEIZKO ATLAS HISTORIKOA ETA KOADERNOAK</p>
-      <h1 data-t="hero">Hiri bera.<br><em>Beste garai bat.</em></h1>
-      <p class="intro" data-t="intro">Ezagutu Gasteiz nola aldatu den, benetako mapen, aireko argazkien eta dokumentuen bidez.</p>
+      <p class="kicker" data-t="tag">ZARAMAGA · 1959KO MAIATZA</p>
+      <h1 data-t="hero">Zeren zain dago jende hori guztia <em>zelaian?</em></h1>
+      <p class="intro" data-t="intro">Begiratu oinetakoei. Belarra dute oinpean. Handik gutxira, etxeak eraikiko zituzten hemen.</p>
       <div class="actions">
-        <a class="primary" href="atlas-02" data-atlas data-t="explore">Ireki hiriaren mapa</a>
-        <a href="#atlasa" data-t="routeEntry">Egin ibilbidea</a>
-        <a href="#jauziak" data-t="jumpsEntry">Ikusi 3 jauziak</a>
+        <a class="primary" id="featuredStory" href="istorioak/zaramaga-eu.html" data-t="readStory">Irakurri istorioa →</a>
+        <a href="#istorioak" data-t="allStories">8 istorioak</a>
+        <a href="atlas-02" data-atlas data-t="explore">Ireki atlasa</a>
       </div>
     </div>
-    <div class="wrap heroCredit">
-      <span data-t="heroPlace">Zabalgunea eta trenbidea · 1958</span>
-      <a href="#iturriak">Eusko Jaurlaritza / Gobierno Vasco</a>
+    <figure class="heroImage">
+      <img src="city/photos/zaramaga-primera-piedra.webp" alt="Zaramaga, 1959" fetchpriority="high">
+      <figcaption>Schommer Koch · <a href="https://photo.araba.eus/s/photoaraba/item/99724">Photo Araba</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></figcaption>
+    </figure>
+  </section>
+  <section class="wrap stories" id="istorioak">
+    <div class="collectionTop">
+      <h2 data-t="collection">Zer zegoen hemen lehen?</h2>
+      <div class="storyTools">
+        <input id="storyFilter" type="search" aria-label="Bilatu istorioetan" data-label="filterStories">
+        <select id="storyOrder" aria-label="Istorioen hurrenkera" data-label="orderStories">
+          <option value="editorial" data-t="editorialOrder">Gomendatuak</option>
+          <option value="years" data-t="timelineOrder">Zaharrenak lehenik</option>
+        </select>
+      </div>
     </div>
+    <div class="storyGrid8" id="storyCards"></div>
+    <p role="status" id="noStories" hidden data-t="noStories">Ez dago emaitzarik. Saiatu beste izen batekin edo ireki atlasa.</p>
+    <a href="#jauziak" data-t="jumpsEntry">Ikusi hiriaren 3 jauziak</a>
+    · <a href="#atlasa" data-t="routeEntry">Egin ibilbidea</a>
   </section>
 
   <section class="chaptersBand" id="koadernoak" aria-label="Koadernoak" data-label="chaptersLabel">
