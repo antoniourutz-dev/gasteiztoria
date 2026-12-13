@@ -118,7 +118,7 @@ button:hover,select:hover,.glass>a:hover{background:#e5eee9}button[aria-pressed=
 <div id="issue" role="status">Cargando · Kargatzen… <a href="atlas-lab">Atlas</a></div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.15.0/dist/maplibre-gl.js" integrity="sha384-YhF9vhIfvucb/wOyTQ2aaSCaHO3Tzp/lb74ZMq7t2VBHZfrW3+FojKSxIEVynxN8" crossorigin="anonymous"></script>
-<script src="walks.js"></script><script src="discover.js"></script><script src="story-index.js"></script><script src="atlas-search.js"></script><script src="atlas-catalog.js?v=02b"></script><script>
+<script src="kaleak-data.js"></script><script src="walks.js"></script><script src="discover.js"></script><script src="story-index.js"></script><script src="atlas-search.js"></script><script src="atlas-catalog.js?v=02b"></script><script>
 const dates=["1848","1886","1888","1918","1928","1929-36","1932","1945-46","1956-57","1958","1968","1970","1972","1977-78","1984-85","1989","1991","1995","1997-98","1998","2001","2002","2003","2004","2005","2006","2007","2008","2008-09","2009","2010","2011","2012","2013","2014","2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"];
 const liveLayers={"1932":174,"1945-46":0,"1956-57":1,"1958":181,"1968":104,"1977-78":3,"1984-85":5,"1989":182,"1991":8,"1995":184,"1998":10,"2001":11,"2002":12,"2004":13,"2005":14,"2006":16,"2007":17,"2008":18,"2009":50,"2010":52,"2011":54,"2012":56,"2013":58,"2014":60,"2015":62,"2016":64,"2017":79,"2018":82,"2019":110,"2020":118,"2021":121,"2022":135,"2023":178,"2024":186,"2025":189,"2008-09":90};
 const b3857=[-303568.25139325694,5283233.975546054,-290877.8294428238,5295561.814012188];
@@ -348,6 +348,11 @@ function search(){
   hits.push({label:r.label,kind:e.zone?types.murals:e.raw?types.photos:e.ring?types.district:types.heritage,
    score:r.score,pick:()=>openStory(e)});
  }
+ for(const g of kaleakData)for(const r of g.items){
+  if([r.title.es,r.title.eu,g.title.es,g.title.eu].some(v=>GasteizSearch.clean(v).includes(q))){
+   hits.push({label:r.title[lang],kind:t('Relato','Kontakizuna'),score:8,pick:()=>location.assign('./?lang='+lang+'#kaleak/'+r.id)});
+  }
+ }
  const more=GasteizSearch.search({text,lang,scope:'all',allPlaces,osmData,history:null,lostIds,locate:row=>locate(row.slice(2,4),row[lang==='es'?1:0])});
  hits.push(...more);
  hits.sort((a,b)=>(a.score??0)-(b.score??0));
@@ -513,6 +518,16 @@ function openStory(e,fly=true,walk=null){
   if(fly)map.easeTo({center:ll(e.anchor),zoom:17,pitch:0,offset:innerWidth<=760?[0,-innerHeight*.13]:[-150,0]});
   return;
  }
+ const reading=kaleakData.flatMap(g=>g.items).find(r=>r.place===e.id||'foto/'+r.photo===e.id);
+ if(reading){
+  const storyBox=tag('div','','streetStory');
+  const read=tag('a',txt(reading.title)+' →');
+  read.href='./?lang='+lang+'#kaleak/'+reading.id;
+  storyBox.append(tag('small',t('Si estas calles hablaran','Kale hauek hitz egingo balute')),read);
+  const expanded=tag('details','');
+  expanded.append(tag('summary',t('Leer sin salir del mapa','Irakurri mapan bertan')),tag('p',txt(reading.lead)),tag('p',txt(reading.body)),tag('p',txt(reading.look)));
+  storyBox.append(expanded);info.append(storyBox);
+ }
  const story=cityStories.find(s=>s.places.includes(e.id));
  if(story){
   const read=tag('a',t('Leer la historia','Irakurri istorioa')+' · '+story.title[lang]+' →');
@@ -520,7 +535,16 @@ function openStory(e,fly=true,walk=null){
   info.append(read);
  }
  const [lng,lat]=ll(e.anchor);
- if(district){districtReading(e);extraReading(e)}
+ if(district){
+  districtReading(e);extraReading(e);
+  const local=kaleakData.flatMap(g=>g.items).filter(r=>inside(findEntry('foto/'+r.photo).anchor,district));
+  if(local.length){
+   info.append(tag('h3',t('Si estas calles hablaran','Kale hauek hitz egingo balute')));
+   for(const item of local){
+    const link=tag('a',txt(item.title)+' →');link.href='./?lang='+lang+'#kaleak/'+item.id;info.append(link);
+   }
+  }
+ }
  if(!photo&&!district){
   info.append(tag('p',txt(story?.places[0]===e.id?story.lead:e.desc),'introLine'));
   if(e.id==='dato')photoPairButton();
