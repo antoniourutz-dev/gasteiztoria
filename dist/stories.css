@@ -117,3 +117,7 @@
 #memoryList a{color:var(--rust);font-weight:650}
 #moreStories{display:block;margin:26px auto 0;border:none;background:var(--green);color:var(--paper);padding:12px 24px;font-weight:650;border-radius:4px}
 @media(max-width:680px){#memoryList article{width:100%;padding-right:0}}
+
+.atlasShortcuts{display:flex;justify-content:space-between;align-items:center;gap:6px;border-bottom:1px solid #9fa997}
+.atlasShortcuts a{flex:1;padding:20px 2px;font:600 clamp(13px,1.3vw,19px)/1.35 system-ui;text-align:center;text-decoration:none}
+.atlasShortcuts a:hover,.atlasShortcuts a:focus-visible{text-decoration:underline}

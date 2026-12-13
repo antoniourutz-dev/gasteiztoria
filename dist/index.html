@@ -54,6 +54,11 @@
       <figcaption>Schommer Koch · <a href="https://photo.araba.eus/s/photoaraba/item/99724">Photo Araba</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></figcaption>
     </figure>
   </section>
+  <nav class="wrap atlasShortcuts">
+    <a data-view="layer=photos" href="atlas-02?layer=photos">80 argazki mapan</a>
+    <a data-view="layer=district" href="atlas-02?layer=district">28 auzo</a>
+    <a data-view="walk=all" href="atlas-02?walk=all">4 ibilaldi</a>
+  </nav>
   <section class="wrap stories" id="istorioak">
     <div class="collectionTop">
       <h2 data-t="collection">Zer zegoen hemen lehen?</h2>
@@ -268,6 +273,11 @@
 <script>
 function atlasLanguage(){
  document.getElementById('openStreet').href='atlas-02?street=1&lang='+document.documentElement.lang;
+ const l=document.documentElement.lang;
+ document.querySelectorAll('[data-view]').forEach((a,i)=>{
+  a.href='atlas-02?lang='+l+'&'+a.dataset.view;
+  a.textContent=(l==='eu'?['80 argazki mapan','28 auzo','4 ibilaldi']:['80 fotos en el mapa','28 barrios','4 paseos'])[i]+' →';
+ });
  document.querySelectorAll('[data-atlas]').forEach(a=>a.href='atlas-02?lang='+document.documentElement.lang);
 }
 document.addEventListener('DOMContentLoaded',atlasLanguage);
