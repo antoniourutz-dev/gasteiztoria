@@ -167,7 +167,7 @@ for(const select of [left,right]){
  const v=params.get(select.id);select.value=dates.includes(v)?v:select===left?'1932':'2025';
 }
 let allPlaces=[],historyData,osmData,other,marker,lookup=()=>[],compare=false;
-const read=name=>fetch('city/'+name+'.json').then(r=>r.json()).catch(()=>null);
+const read=name=>fetch('city/'+name+'.json'+(name==='history-layers'?'?v=306':name==='photos'?'?v=96':'')).then(r=>r.json()).catch(()=>null);
 const lostIds=[
  ['convento-san-francisco-restos','1888'],
  ['plaza-fueros','1958'],
@@ -581,7 +581,7 @@ function openStory(e,fly=true,walk=null){
   const storyBox=tag('div','','streetStory');
   const read=tag('a',txt(reading.title)+' →');
   read.href='./?lang='+lang+'#kaleak/'+reading.id;
-  storyBox.append(tag('small',reading.end?t('100 historias','100 istorio'):t('Si estas calles hablaran','Kale hauek hitz egingo balute')),read);
+  storyBox.append(tag('small',reading.end?t('Historias de Vitoria','Gasteizko istorioak'):t('Si estas calles hablaran','Kale hauek hitz egingo balute')),read);
   const expanded=tag('details','');
   expanded.append(tag('summary',t('Leer sin salir del mapa','Irakurri mapan bertan')),tag('p',txt(reading.lead)),tag('p',txt(reading.body)),...[...(reading.sections||[]),...egunezData.filter(r=>reading.end&&r.story===reading.id&&r.key!=='estreno').map(r=>r.body),reading.end].filter(Boolean).map(s=>tag('p',txt(s))),tag('p',txt(reading.look)));
   storyBox.append(expanded);info.append(storyBox);
@@ -589,8 +589,13 @@ function openStory(e,fly=true,walk=null){
  const story=cityStories.find(s=>s.places.includes(e.id));
  if(story){
   const read=tag('a',t('Leer la historia','Irakurri istorioa')+' · '+story.title[lang]+' →');
-  read.href='istorioak/'+story.id+'-'+lang+'.html';
+  const view=story.exhibit?.indexOf(e.raw?.id)??-1;
+  read.href='istorioak/'+story.id+'-'+lang+'.html'+(view>0?'?photo='+view:'');
   info.append(read);
+  if(view>=0){
+   const exhibit=tag('a',t('Ver el detalle en la exposición','Ikusi xehetasuna erakusketan')+' →');
+   exhibit.href='./?lang='+lang+'#erakusketa/'+e.raw.id;info.append(exhibit);
+  }
  }
  const [lng,lat]=ll(e.anchor);
  if(district){
@@ -604,7 +609,7 @@ function openStory(e,fly=true,walk=null){
   }
  }
  if(!photo&&!district){
-  info.append(tag('p',txt(story?.places[0]===e.id?story.lead:e.desc),'introLine'));
+  info.append(tag('p',txt(!story?.exhibit&&story?.places[0]===e.id?story.lead:e.desc),'introLine'));
   if(e.id==='dato')photoPairButton();
   if(!photoLinks[e.id]?.length){
    const duo=tag('div','','eraPair');

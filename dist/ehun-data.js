@@ -247,21 +247,17 @@ const ehunData = [
           "https://www.euskadi.eus/es/patrimonio-cultural/torre-de-dona-otxanda/web01-ejeduki/es/",
           "https://www.vitoria-gasteiz.org/docs/wb021/contenidosEstaticos/adjuntos/es/88/93/88893.pdf#page=7"
         ],
-        "aerial": "city/detail/2025/2-2.webp",
-        "xy": [
-          29.99,
-          57.36
-        ],
+        "photo": "otxanda-museo-1986-05313",
         "date": {
-          "es": "Entorno en 2025",
-          "eu": "Ingurua 2025ean"
+          "es": "18 de mayo de 1986",
+          "eu": "1986ko maiatzaren 18a"
         },
-        "credit": "geoEuskadi · Eusko Jaurlaritza / Gobierno Vasco",
+        "credit": "Fondo Diputación, autor no indicado / egilea zehaztu gabe",
         "alt": {
-          "es": "Vista aérea del entorno actual",
-          "eu": "Gaur egungo inguruaren aireko irudia"
+          "es": "La torre vista desde la calle el día de la inauguración. Se distinguen el zócalo de piedra y el cuerpo alto de la torre.",
+          "eu": "Dorrea kaletik ikusia, inaugurazio egunean. Harrizko oinarria eta dorrearen goiko atala bereizten dira."
         },
-        "original": "https://www.geo.euskadi.eus/"
+        "original": "https://photo.araba.eus/s/photoaraba/item/22967"
       },
       {
         "id": "vg-convento-santa-cruz",

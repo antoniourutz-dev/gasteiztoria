@@ -1471,5 +1471,766 @@
         "https://www.vitoria-gasteiz.org/docs/wb021/contenidosEstaticos/adjuntos/es/29/90/62990.pdf#page=137"
       ]
     ]
+  },
+  {
+    "id": "naiperas",
+    "period": "1950–1970",
+    "start": 1950,
+    "years": [
+      "1958",
+      "1998"
+    ],
+    "related": "fournier",
+    "aliases": [
+      "baraja",
+      "naipes",
+      "escogedora",
+      "Adurza",
+      "Adurtza",
+      "San Cristóbal",
+      "karta sorta",
+      "Bendaña"
+    ],
+    "places": [
+      "fournier-primer-taller-plaza-nueva",
+      "foto/fournier-revisado-5063"
+    ],
+    "photos": [
+      "fournier-revisado-5063"
+    ],
+    "name": {
+      "es": "Las naiperas de Fournier",
+      "eu": "Fournierren karta-langileak"
+    },
+    "title": {
+      "es": "Cuando el dorso delata la carta",
+      "eu": "Karta bizkarraldetik ezagutuz gero"
+    },
+    "lead": {
+      "es": "Imagina que, antes de darle la vuelta, ya sabes qué carta te ha tocado. Bastaría una pequeña mancha en el dorso. Ahora mira la cantidad de mesas que hay en esta sala de San Cristóbal.",
+      "eu": "Imajinatu karta irauli aurretik badakizula zein egokitu zaizun. Atzealdeko orban txiki bat nahikoa litzateke. Begiratu orain zenbat mahai dauden San Kristobalgo areto honetan."
+    },
+    "heading": {
+      "es": "Un oficio en tres fotografías",
+      "eu": "Lanbide bat hiru argazkitan"
+    },
+    "first": {
+      "es": "La primera mesa está vacía. Desde ahí se puede seguir la fila de respaldos hasta el fondo de la nave. El archivo llama a este espacio «sección de revisado». En otra foto del mismo fondo, la cámara se acerca a una sola trabajadora. La ficha le da un nombre de oficio que hoy se oye poco, escogedora.",
+      "eu": "Lehen mahaia hutsik dago. Hortik abiatuta, aulkien bizkarren ilarari jarrai diezaiokezu nabearen hondoraino. Artxiboak kartak berrikusteko atala zela dio. Bilduma bereko beste argazki batean, kamera langile bakar batengana hurbildu da. Fitxak haren lanbidea ere jaso du, karta-hautatzailea."
+    },
+    "second": {
+      "es": "Una máquina de cortar y una mesa de empaquetado completan la visita. Las tres tareas dejaron huella en el fondo Alfaro-Fournier. En 2021, el museo de Bendaña reunió fotografías y la investigación de Aritza Sáenz del Castillo sobre las mujeres que hicieron de la baraja su trabajo.",
+      "eu": "Kartak ebakitzeko makina batek eta paketatzeko mahai batek osatzen dute bisita. Hiru lanen arrastoa gorde du Alfaro-Fournier funtsak. 2021ean, Bendañako museoak argazkiak eta Aritza Sáenz del Castillok karta-langileei buruz egindako ikerketa bildu zituen."
+    },
+    "aside": {
+      "es": "Del escaparate a la nave",
+      "eu": "Erakusleihotik nabe barrura"
+    },
+    "detail": {
+      "es": "En el atlas, empieza en la Plaza Nueva. Allí estaba la pequeña imprenta con la que Heraclio Fournier inició su actividad en 1870. La sala de la foto pertenece a otra etapa y a otro barrio. La fábrica de San Cristóbal empezó a funcionar en 1948.",
+      "eu": "Atlasean, hasi Plaza Berrian. Han zegoen Heraclio Fournierrek 1870ean lanean hasteko erabili zuen inprenta txikia. Argazkiko aretoa beste garai eta auzo batekoa da. San Kristobalgo lantegia 1948an hasi zen lanean."
+    },
+    "documents": [
+      {
+        "archive": 5061,
+        "ref": "ATHA-ALF-E01-P48-N01",
+        "title": {
+          "es": "La escogedora",
+          "eu": "Karta-hautatzailea"
+        },
+        "note": {
+          "es": "Acércate a la tarea que apenas se distingue al fondo de la sala.",
+          "eu": "Ikusi gertutik aretoaren hondoan apenas antzematen den lana."
+        }
+      },
+      {
+        "archive": 5074,
+        "ref": "ATHA-ALF-E23-P10-N03",
+        "title": {
+          "es": "La máquina de cortar",
+          "eu": "Ebakitzeko makina"
+        },
+        "note": {
+          "es": "Fíjate en cuánto espacio ocupa la máquina sobre la mesa de trabajo.",
+          "eu": "Erreparatu makinak lan-mahaian hartzen duen lekuari."
+        }
+      },
+      {
+        "archive": 5062,
+        "ref": "ATHA-ALF-E01-P49-N01",
+        "title": {
+          "es": "El empaquetado",
+          "eu": "Paketatzea"
+        },
+        "note": {
+          "es": "La baraja ya reunida pasa por las manos de otra trabajadora.",
+          "eu": "Karta sorta osatua beste langile baten eskuetatik igarotzen da."
+        }
+      }
+    ],
+    "sources": [
+      [
+        {
+          "es": "Ayuntamiento · inicios de Fournier",
+          "eu": "Udala · Fournierren hastapenak"
+        },
+        "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=u_704bb4b8_154e61e7562__7d8e"
+      ],
+      [
+        {
+          "es": "Identificación histórica · Plaza Nueva 5",
+          "eu": "Kokaleku historikoa · Plaza Berria 5"
+        },
+        "https://historiasdevitoriagasteiz.eu/heraclio-fournier-gonzalez-y-la-fabrica-de-naipes-fournier-vitoria/"
+      ],
+      [
+        {
+          "es": "Diputación Foral de Álava · Naiperas (2021)",
+          "eu": "Arabako Foru Aldundia · Naiperas (2021)"
+        },
+        "https://prentsa.araba.eus/documents/1047263/1047364/NP_20210324%2Bnaiperas.pdf/5a821aec-0a0e-2e69-5d9f-2fda3e186165?t=1616582402503"
+      ],
+      [
+        {
+          "es": "Ayuntamiento · historia de Fournier en San Cristóbal",
+          "eu": "Udala · Fournierrek San Kristobalen izan zuen historia"
+        },
+        "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=u_704bb4b8_154e61e7562__7d85"
+      ]
+    ]
+  },
+  {
+    "id": "azoka",
+    "period": "1960–1985",
+    "start": 1960,
+    "years": [
+      "1968",
+      "1984-85"
+    ],
+    "related": "abastos",
+    "aliases": [
+      "Plaza de España",
+      "mercado de Navidad",
+      "Gabonetako azoka",
+      "Plaza Berria",
+      "Santa María"
+    ],
+    "places": [
+      "plaza-nueva",
+      "plaza-santa-maria",
+      "foto/plaza-nueva-mercado-1970",
+      "foto/santa-maria-mercado-navidad-1985"
+    ],
+    "photos": [
+      "plaza-nueva-mercado-1970",
+      "santa-maria-mercado-navidad-1985"
+    ],
+    "name": {
+      "es": "Dos días de mercado",
+      "eu": "Bi azoka egun"
+    },
+    "title": {
+      "es": "El puesto que cabía entre dos columnas",
+      "eu": "Bi zutaberen artean kabitzen zen postua"
+    },
+    "lead": {
+      "es": "En el cesto del primer plano se lee «Francisco». ¿Era el nombre del vendedor, del dueño del cesto o de alguien que lo había prestado? La foto nos deja la pregunta.",
+      "eu": "Lehen planoko saskian «Francisco» irakur daiteke. Saltzailearen izena ote zen, saskiaren jabearena ala hura maileguan utzi zuen norbaitena? Argazkiak galdera zabalik uzten du."
+    },
+    "heading": {
+      "es": "El tamaño de una plaza",
+      "eu": "Plaza baten neurria"
+    },
+    "first": {
+      "es": "Desde el centro de la plaza, todos los arcos se parecen. Desde el puesto, una columna da sombra, el hueco siguiente deja pasar la luz y el borde de la mesa separa a quien compra de quien vende. Prueba a tapar la parte de arriba de la imagen. ¿Reconocerías aún la plaza?",
+      "eu": "Plazaren erditik begiratuta, arku guztiek antzekoak dirudite. Postutik, zutabe batek itzala egiten du, hurrengo hutsunetik argia sartzen da eta mahaiaren ertzak eroslea eta saltzailea bereizten ditu. Estali irudiaren goialdea. Ezagutuko al zenuke oraindik plaza?"
+    },
+    "second": {
+      "es": "Sube ahora a Santa María. Es 21 de diciembre de 1985. Delante de la verja de la catedral, las cajas de verdura se escalonan casi hasta los pies de quien hace la foto. El reportaje de L&P conserva ocho imágenes de aquel mercado de Navidad. Esta es la sexta.",
+      "eu": "Igo orain Santa Mariara. 1985eko abenduaren 21a da. Katedraleko burdin hesiaren aurrean, barazki kutxak argazkilariaren oinetaraino iristen dira ia, mailaka. L&Pren erreportajeak Gabonetako azoka hartako zortzi irudi gorde ditu. Hau seigarrena da."
+    },
+    "aside": {
+      "es": "¿Cuándo se pesó aquella compra?",
+      "eu": "Noiz pisatu zuten erosketa hura?"
+    },
+    "detail": {
+      "es": "El título del primer reportaje dice 1970. El catálogo también recoge el intervalo 1960–1970. La imagen conserva las letras del cesto y hasta la forma de la balanza. El precio de aquella compra y el día exacto se nos escapan.",
+      "eu": "Lehen erreportajearen izenburuak 1970 dio. Katalogoak 1960–1970 tartea ere jasotzen du. Irudian saskiaren letrak eta balantzaren forma ere gorde dira. Erosketaren prezioa eta egun zehatza ezezagunak zaizkigu."
+    },
+    "documents": [
+      {
+        "archive": 58055,
+        "ref": "ATHA-GUE-CD-22117",
+        "title": {
+          "es": "Carros bajo la nieve",
+          "eu": "Gurdiak elurretan"
+        },
+        "note": {
+          "es": "Busca los soportales detrás de la fila de carros de la plaza de España.",
+          "eu": "Bilatu Espainia plazako arkupeak gurdi ilararen atzean."
+        }
+      },
+      {
+        "archive": 160253,
+        "ref": "ATHA-SCH-PC-25924–25926",
+        "title": {
+          "es": "El nuevo mercado de Santa Bárbara",
+          "eu": "Santa Barbarako azoka berria"
+        },
+        "note": {
+          "es": "Compara los puestos al aire libre con el edificio construido para la venta.",
+          "eu": "Alderatu kaleko postuak eta saltzeko eraikitako eraikina."
+        }
+      }
+    ],
+    "sources": [
+      [
+        {
+          "es": "Ayuntamiento · Memoria del casco medieval",
+          "eu": "Udala · Erdi Aroko hirigunearen memoria"
+        },
+        "https://www.vitoria-gasteiz.org/http/wb021/contenidosEstaticos/especial/peri/2025/PERI_CM_Inicial_1a_Memoria_informativa.pdf#page=20"
+      ],
+      [
+        {
+          "es": "Ayuntamiento · Plazas de la ciudad",
+          "eu": "Udala · Hiriko plazak"
+        },
+        "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=a810c37_125fceffe0c__7fc7"
+      ],
+      [
+        {
+          "es": "Fundación Catedral Santa María · Excavaciones",
+          "eu": "Santa Maria Katedrala Fundazioa · Indusketak"
+        },
+        "https://www.catedralvitoria.eus/es/restauracion-patrimonio/14/excavacion-arqueologica-1997-2007/"
+      ]
+    ]
+  },
+  {
+    "id": "loma",
+    "period": "1908–1974",
+    "start": 1908,
+    "years": [
+      "1932",
+      "1977-78"
+    ],
+    "related": "general-alava",
+    "aliases": [
+      "Kolkay",
+      "tráfico",
+      "autobuses",
+      "San Antonio",
+      "jostailuak"
+    ],
+    "places": [
+      "plaza-general-loma",
+      "convento-san-antonio",
+      "foto/general-loma-1974-99462"
+    ],
+    "photos": [
+      "general-loma-1974-99462"
+    ],
+    "name": {
+      "es": "Plaza del General Loma",
+      "eu": "Loma Jeneralaren plaza"
+    },
+    "title": {
+      "es": "Cruzar entre los coches",
+      "eu": "Auto artean, beste aldera"
+    },
+    "lead": {
+      "es": "Por el borde inferior izquierdo asoma el capó de un coche. Si estuvieras detrás del volante, ¿a quién tendrías que dejar pasar?",
+      "eu": "Beheko ezker ertzean auto baten kapota ageri da. Bolantearen atzean egongo bazina, nori utziko zenioke pasatzen?"
+    },
+    "heading": {
+      "es": "Una plaza a ras de suelo",
+      "eu": "Plaza bat kale mailatik"
+    },
+    "first": {
+      "es": "El 25 de julio de 1974, Alberto Schommer Koch fotografió la plaza del General Loma. Entre dos hileras de vehículos, varias personas cruzan la calzada. A la derecha asoma el rótulo de la juguetería Kolkay. Para quien iba a comprar un juguete, ese nombre quizá bastara para dar las señas.",
+      "eu": "1974ko uztailaren 25ean, Alberto Schommer Kochek Loma Jeneralaren plaza erretratatu zuen. Bi ibilgailu ilararen artean hainbat lagun galtzada gurutzatzen ari dira. Eskuinean Kolkay jostailu dendaren errotulua ageri da. Jostailu bila zihoanarentzat, beharbada, izen hura nahikoa zen bidea azaltzeko."
+    },
+    "second": {
+      "es": "Abre la postal de 1908 que acompaña a esta historia. Está escrita por las dos caras. Entre los edificios del fondo se distingue la torre de San Miguel. Vuelve a la foto de julio y busca la torre por encima de los coches. Esa pequeña referencia permite alinear las dos vistas a ojo.",
+      "eu": "Ireki istorio honekin batera datorren 1908ko postala. Bi aldeetan idatzita dago. Atzeko eraikinen artean San Migel dorrea bereizten da. Itzuli uztaileko argazkira eta bilatu dorrea autoen gainetik. Erreferentzia txiki horrek bi ikuspegiak begiz lerrokatzen laguntzen du."
+    },
+    "aside": {
+      "es": "Una parada en el camino",
+      "eu": "Geltoki bat bidean"
+    },
+    "detail": {
+      "es": "También había quien esperaba aquí el autobús urbano. Otra toma de Schommer conserva la parada. En el atlas puedes seguir el corto trecho que separa esta plaza de la Virgen Blanca.",
+      "eu": "Hemen hiriko autobusaren zain egoten zenik ere bazen. Schommerren beste irudi batean geltokia ageri da. Atlasean, jarraitu plaza honetatik Andre Maria Zuriaren plazarainoko bide laburrari."
+    },
+    "documents": [
+      {
+        "archive": 114935,
+        "ref": "AHPA-POS-00017",
+        "title": {
+          "es": "La postal de 1908",
+          "eu": "1908ko postala"
+        },
+        "note": {
+          "es": "Localiza la torre de San Miguel y busca la escritura en ambas caras.",
+          "eu": "Kokatu San Migel dorrea eta bilatu bi aldeetako idazkera."
+        }
+      },
+      {
+        "archive": 99464,
+        "ref": "ATHA-SCH-PC-24018",
+        "title": {
+          "es": "En la parada del autobús",
+          "eu": "Autobus geltokian"
+        },
+        "note": {
+          "es": "Otra forma de ocupar la plaza, esta vez esperando el autobús urbano.",
+          "eu": "Plazan egoteko beste modu bat, oraingoan hiriko autobusaren zain."
+        }
+      }
+    ],
+    "sources": [
+      [
+        {
+          "es": "Ayuntamiento · Ruta del Camino de Santiago",
+          "eu": "Udala · Donejakue Bidearen ibilbidea"
+        },
+        "https://www.vitoria-gasteiz.org/docs/wb021/contenidosEstaticos/adjuntos/es/29/02/52902.pdf#page=32"
+      ],
+      [
+        {
+          "es": "Ayuntamiento · Entorno de la plaza del General Loma",
+          "eu": "Udala · Loma Jeneralaren plazaren ingurua"
+        },
+        "https://www.vitoria-gasteiz.org/wb021/http/contenidosEstaticos/especial/32837.pdf#page=69"
+      ]
+    ]
+  },
+  {
+    "id": "lasarte",
+    "period": "1940–1960",
+    "start": 1940,
+    "years": [
+      "1945-46",
+      "2025"
+    ],
+    "related": "ihurre",
+    "aliases": [
+      "fotomontaje",
+      "Apostolado",
+      "erromanikoa",
+      "románico"
+    ],
+    "places": [
+      "iglesia-asuncion-lasarte",
+      "foto/lasarte-anunciacion-montaje-56698",
+      "foto/lasarte-portada-tardia-49302"
+    ],
+    "photos": [
+      "lasarte-anunciacion-montaje-56698",
+      "lasarte-portada-tardia-49302"
+    ],
+    "name": {
+      "es": "La Anunciación de Lasarte",
+      "eu": "Lasarteko Deikundea"
+    },
+    "title": {
+      "es": "La raya que atraviesa la piedra",
+      "eu": "Harria zeharkatzen duen marra"
+    },
+    "lead": {
+      "es": "Entre las dos figuras hay una línea vertical. Síguela de arriba abajo. A mitad de camino, las juntas de la piedra dejan de coincidir. ¿Qué ha pasado en esa pared?",
+      "eu": "Bi irudien artean marra bertikal bat dago. Jarraitu goitik behera. Erdibidean, harrien arteko junturak ez datoz bat. Zer gertatu da horma horretan?"
+    },
+    "heading": {
+      "es": "La unión está en la copia",
+      "eu": "Lotura argazkian dago"
+    },
+    "first": {
+      "es": "Gerardo López de Guereñu reunió en un montaje las dos esculturas de la Anunciación. El catálogo las sitúa antes en la ventana del Apostolado y documenta su traslado al interior de la iglesia. Al juntar las dos tomas, la escena se puede leer de un vistazo.",
+      "eu": "Gerardo López de Guereñuk Deikundeko bi eskulturak elkartu zituen muntaketa batean. Katalogoak Apostoluen leihoan kokatzen ditu lehen, eta eliza barrura eraman zituztela jasotzen du. Bi hartualdiak batuta, eszena osoa begiratu batean ikus daiteke."
+    },
+    "second": {
+      "es": "Mira los pies de las figuras. Cada una descansa en su propia repisa, que se estrecha hasta acabar en punta. Sobre las cabezas, dos capiteles de hojas. La fotografía nos acerca al trabajo del tallista, aunque deja sin resolver qué distancia separaba ambas figuras en la ventana.",
+      "eu": "Begiratu irudien oinei. Bakoitza bere mentsularen gainean dago, eta bi mentsulak estutu egiten dira puntan amaitu arte. Buruen gainean, hostoz apaindutako bi kapitel. Tailugilearen lana gertutik ikus dezakegu. Leihoan irudien artean zenbat tarte zegoen jakiteko, ordea, beste froga bat behar dugu."
+    },
+    "aside": {
+      "es": "Una segunda mirada",
+      "eu": "Bigarren begirada"
+    },
+    "detail": {
+      "es": "En la otra foto, la cámara se aleja hasta abarcar la puerta. Sigue con la vista las tres arquivoltas que enmarcan el hueco. Aquí sí puedes recorrer la curva completa, de un apoyo al otro, sin saltar de una fotografía a otra.",
+      "eu": "Beste argazkian, kamera urrundu egin da ate osoa hartzeko. Jarraitu begiz baoaren inguruko hiru arkiboltei. Oraingoan kurba osoa egin dezakezu euskarri batetik bestera, argazkiz aldatu gabe."
+    },
+    "documents": [
+      {
+        "archive": 27427,
+        "ref": "ATHA-BAC-CD-30749",
+        "title": {
+          "es": "Una ventana de Lasarte",
+          "eu": "Lasarteko leiho bat"
+        },
+        "note": {
+          "es": "Cambia de colección y compara el encuadre de la ventana con el montaje.",
+          "eu": "Aldatu bildumaz eta alderatu leihoaren enkoadraketa eta muntaketa."
+        }
+      }
+    ],
+    "sources": [
+      [
+        {
+          "es": "Ayuntamiento · arquitectura de la Asunción",
+          "eu": "Udala · Jasokundeko elizaren arkitektura"
+        },
+        "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=u_4e9996a6_163d3559d75__7f38"
+      ]
+    ]
+  },
+  {
+    "id": "ihurre",
+    "period": "1940–1960",
+    "start": 1940,
+    "years": [
+      "1958",
+      "2025"
+    ],
+    "related": "lasarte",
+    "aliases": [
+      "Yurre",
+      "Coronación",
+      "Santiago",
+      "retablo gótico",
+      "koroatzea"
+    ],
+    "places": [
+      "santiago-ihurre-retablo",
+      "san-miguel-santo-cristo-abetxuko",
+      "foto/ihurre-retablo-coronacion-67888",
+      "foto/abetxuko-san-miguel-ventana-70265"
+    ],
+    "photos": [
+      "ihurre-retablo-coronacion-67888",
+      "abetxuko-san-miguel-ventana-70265"
+    ],
+    "name": {
+      "es": "De Ihurre a Abetxuko",
+      "eu": "Ihurretik Abetxukura"
+    },
+    "title": {
+      "es": "Una palabra al pie del retablo",
+      "eu": "Hitz bat erretaularen oinean"
+    },
+    "lead": {
+      "es": "Antes de mirar las coronas, baja los ojos hasta la última línea de la imagen. Alguien dejó escrito el nombre de la escena. Todavía se lee, letra a letra, «Coronación».",
+      "eu": "Koroak aztertu aurretik, jaitsi begirada irudiaren azken lerroraino. Norbaitek eszenaren izena idatzita utzi zuen. Oraindik irakur daiteke, letraz letra, «Coronación»."
+    },
+    "heading": {
+      "es": "Cuatro paneles y una imagen",
+      "eu": "Lau ohol eta irudi bat"
+    },
+    "first": {
+      "es": "La cartela pertenece a uno de los paneles de la iglesia de Santiago de Ihurre. El fotógrafo llenó el encuadre con dos figuras sentadas. Apenas cabe el borde de la escena. Si solo tuviéramos esta copia, ¿cómo sabríamos que había más imágenes a su alrededor?",
+      "eu": "Idazkuna Ihurreko Santiago elizako oholetako bati dagokio. Argazkilariak eserita dauden bi irudirekin bete zuen enkoadraketa. Eszenaren ertza ozta-ozta sartzen da. Kopia hau besterik ez bagenu, nola jakingo genuke inguruan irudi gehiago zeudela?"
+    },
+    "second": {
+      "es": "El estudio publicado en 2021 documenta cuatro paneles conservados y la imagen de la Virgen con el Niño. La investigación sitúa la obra en el segundo cuarto del siglo XIV. La fecha aproximada de la fotografía, entre 1940 y 1960, pertenece a una historia distinta, la de quien fue a verla con una cámara.",
+      "eu": "2021ean argitaratutako azterlanak gordetako lau oholak eta Andra Maria Haurra besoetan duen irudia dokumentatzen ditu. Lana XIV. mendearen bigarren laurdenean kokatzen du. Argazkiaren gutxi gorabeherako data, 1940tik 1960ra bitartekoa, kamerarekin hara joan zenaren historiari dagokio."
+    },
+    "aside": {
+      "es": "La misma mirada en Abetxuko",
+      "eu": "Begirada bera Abetxukun"
+    },
+    "detail": {
+      "es": "Cambia de foto. En San Miguel de Abetxuko, López de Guereñu volvió a elegir una sola pieza. A ambos lados de la ventana, justo donde empieza a curvarse el arco, se ve una estrecha franja de hojas talladas.",
+      "eu": "Aldatu argazkia. Abetxukuko San Migelen ere, López de Guereñuk osagai bakarra aukeratu zuen. Leihoaren bi aldeetan, arkua okertzen hasten den tokian bertan, zizelkatutako hosto zerrenda estua ikusten da."
+    },
+    "documents": [
+      {
+        "archive": 66085,
+        "ref": "ATHA-GUE-CD-08565",
+        "title": {
+          "es": "La pila de Santiago de Ihurre",
+          "eu": "Ihurreko Santiagoko bataiarria"
+        },
+        "note": {
+          "es": "Compara la copa lisa con las molduras que ciñen el pie.",
+          "eu": "Alderatu ontzi leuna eta oinaren inguruko moldurak."
+        }
+      },
+      {
+        "archive": 69075,
+        "ref": "ATHA-GUE-CD-22413",
+        "title": {
+          "es": "Retablo de San Miguel de Abetxuko",
+          "eu": "Abetxukuko San Migelen erretaula"
+        },
+        "note": {
+          "es": "Entra en la iglesia de la segunda imagen y busca a San Miguel en lo alto.",
+          "eu": "Sartu bigarren argazkiko elizan eta bilatu San Migel goialdean."
+        }
+      }
+    ],
+    "sources": [
+      [
+        {
+          "es": "Universidad de Valladolid · estudio del retablo (2021)",
+          "eu": "Valladolideko Unibertsitatea · erretaularen azterketa (2021)"
+        },
+        "https://uvadoc.uva.es/bitstream/handle/10324/46130/Retablo-Yurre.pdf?sequence=1#page=2"
+      ],
+      [
+        {
+          "es": "Ayuntamiento · concejo de Ihurre",
+          "eu": "Udala · Ihurreko kontzejua"
+        },
+        "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=u_4e9996a6_163d3559d75__7f3e"
+      ],
+      [
+        {
+          "es": "Ayuntamiento · patrimonio de Abetxuko",
+          "eu": "Udala · Abetxukuko ondarea"
+        },
+        "https://www.vitoria-gasteiz.org/wb021/http/contenidosEstaticos/especial/32837.pdf#page=73"
+      ]
+    ]
+  },
+  {
+    "id": "san-prudentzio",
+    "period": "1806–1940",
+    "start": 1806,
+    "years": [
+      "1945-46",
+      "2025"
+    ],
+    "related": "museos",
+    "aliases": [
+      "San Prudencio",
+      "Olaguíbel",
+      "Casa del Santo",
+      "erromeria"
+    ],
+    "places": [
+      "monumento-san-prudencio-armentia-1940",
+      "palacio-casa-del-santo-armentia-1806",
+      "basilica-san-prudencio-san-andres-armentia",
+      "foto/armentia-monumento-san-prudencio-63377",
+      "foto/armentia-casa-santo-58085"
+    ],
+    "photos": [
+      "armentia-monumento-san-prudencio-63377",
+      "armentia-casa-santo-58085"
+    ],
+    "name": {
+      "es": "San Prudencio en Armentia",
+      "eu": "San Prudentzio Armentian"
+    },
+    "title": {
+      "es": "Un santo a dos alturas",
+      "eu": "Santu bera bi altueratan"
+    },
+    "lead": {
+      "es": "Al llegar a Armentia se ve a San Prudencio de cuerpo entero. Un poco más allá, para volver a encontrarlo, hay que alzar la vista por encima de una puerta.",
+      "eu": "Armentiara iristean, San Prudentzio gorputz osoz ageri da. Pixka bat aurrerago, berriz aurkitzeko, ate baten gainera jaso behar da begirada."
+    },
+    "heading": {
+      "es": "La ciudad a la espalda",
+      "eu": "Hiria bizkarrean"
+    },
+    "first": {
+      "es": "En la primera foto, el templete ocupa un lado. El fotógrafo dejó el otro abierto hacia Vitoria. Entre los árboles, a lo lejos, se recortan los campanarios. La escultura de José Marín Bosque se inauguró el 28 de abril de 1940. La imagen del archivo recoge también el paisaje que se veía desde allí.",
+      "eu": "Lehen argazkian, tenpletea albo batean dago. Argazkilariak beste aldea Gasteizera zabalik utzi zuen. Urrunean, zuhaitzen artean, kanpandorreen siluetak ageri dira. José Marín Bosqueren eskultura 1940ko apirilaren 28an inauguratu zuten. Artxiboko irudiak handik ikusten zen paisaia ere jaso zuen."
+    },
+    "second": {
+      "es": "La otra imagen nos coloca ante la Casa del Santo. Dos columnas enmarcan la entrada. Sigue el eje de la puerta hasta dar con el busto. En 1806, el obispo de La Habana, Juan José Díaz de Espada, encargó este palacio a Justo Antonio de Olaguíbel.",
+      "eu": "Beste irudiak Santuaren Etxearen aurrean kokatzen gaitu. Bi zutabek sarrera mugatzen dute. Jarraitu atearen ardatzari bustoa aurkitu arte. 1806an, Juan José Díaz de Espada Habanako apezpikuak jauregia egiteko eskatu zion Justo Antonio Olagibeli."
+    },
+    "aside": {
+      "es": "Hasta dónde llega una tradición",
+      "eu": "Noraino iristen da tradizioa?"
+    },
+    "detail": {
+      "es": "La tradición sitúa el nacimiento de Prudencio en ese solar. La ficha de patrimonio del Gobierno Vasco deja la cuestión abierta por falta de pruebas arqueológicas o documentales. Lo que sí puede contarnos la fachada es cómo quisieron recordarlo muchos siglos después.",
+      "eu": "Tradizioak orube horretan kokatzen du Prudentzioren jaiotza. Eusko Jaurlaritzaren ondare fitxak auzia zabalik uzten du, froga arkeologiko eta dokumentalik ez dagoelako. Fatxadak, berriz, mende asko geroago nola gogoratu nahi izan zuten erakusten digu."
+    },
+    "documents": [
+      {
+        "archive": 277816,
+        "ref": "ATHA-DIC-PP-02076…",
+        "title": {
+          "es": "La basílica y la casa",
+          "eu": "Basilika eta etxea"
+        },
+        "note": {
+          "es": "Cinco imágenes para distinguir los dos edificios que comparten el nombre del santo.",
+          "eu": "Santuaren izena daramaten bi eraikinak bereizteko bost irudi."
+        }
+      },
+      {
+        "archive": 149575,
+        "ref": "ATHA-LYP-NP120-01221-31",
+        "title": {
+          "es": "La romería de 1990",
+          "eu": "1990eko erromeria"
+        },
+        "note": {
+          "es": "Del monumento a la gente que se reunió en las campas en abril.",
+          "eu": "Monumentutik apirilean zelaietan elkartu zen jendearengana."
+        }
+      }
+    ],
+    "sources": [
+      [
+        {
+          "es": "Diócesis de Vitoria · autor e inauguración",
+          "eu": "Gasteizko Elizbarrutia · egilea eta inaugurazioa"
+        },
+        "https://diocesisvitoria.org/nueva-junta-cofradia-san-prudencio/"
+      ],
+      [
+        {
+          "es": "Diócesis de Vitoria · primera piedra en 1937",
+          "eu": "Gasteizko Elizbarrutia · lehen harria 1937an"
+        },
+        "https://diocesisvitoria.org/san-prudencio-de-armentia/"
+      ],
+      [
+        {
+          "es": "Gobierno Vasco · historia y arquitectura del palacio",
+          "eu": "Eusko Jaurlaritza · jauregiaren historia eta arkitektura"
+        },
+        "https://www.euskadi.eus/gobierno-vasco/-/palacio-casa-del-santo/armentia-vitoria/"
+      ],
+      [
+        {
+          "es": "BOTHA · plano de delimitación",
+          "eu": "ALHAO · mugaketa-planoa"
+        },
+        "https://www.araba.eus/botha/Boletines/2002/115/2002_115_B.pdf#page=40"
+      ],
+      [
+        {
+          "es": "Ayuntamiento · basílica de Armentia",
+          "eu": "Udala · Armentiako basilika"
+        },
+        "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=a810c37_125fceffe0c__7fe7"
+      ],
+      [
+        {
+          "es": "Ayuntamiento · reforma y recorrido del templo",
+          "eu": "Udala · elizaren eraberritzea eta ibilbidea"
+        },
+        "https://www.vitoria-gasteiz.org/docs/wb021/contenidosEstaticos/adjuntos/es/95/89/99589.pdf#page=2"
+      ]
+    ]
+  },
+  {
+    "id": "museos",
+    "period": "1951–1986",
+    "start": 1951,
+    "years": [
+      "1956-57",
+      "1989"
+    ],
+    "related": "naiperas",
+    "aliases": [
+      "Museo de Ciencias Naturales",
+      "Otxanda",
+      "Bellas Artes",
+      "Bendaña",
+      "Arte Ederrak"
+    ],
+    "places": [
+      "augustin-zulueta",
+      "otxanda",
+      "foto/otxanda-museo-1986-05313",
+      "foto/augustin-bellas-artes-1951-25385"
+    ],
+    "photos": [
+      "otxanda-museo-1986-05313",
+      "augustin-bellas-artes-1951-25385"
+    ],
+    "name": {
+      "es": "Dos museos de Álava",
+      "eu": "Arabako bi museo"
+    },
+    "title": {
+      "es": "Del paso de cebra al jardín",
+      "eu": "Zebra-bidetik lorategira"
+    },
+    "lead": {
+      "es": "Para entrar en un museo hay que cruzar un paso de cebra. Para entrar en el otro, rodear un parterre. En las dos fotografías, el recorrido del visitante empieza antes de llegar a la puerta.",
+      "eu": "Museo batean sartzeko zebra-bidea gurutzatu behar da. Bestean, lore sail bat inguratu. Bi argazkietan, bisitariaren ibilbidea atera iritsi aurretik hasten da."
+    },
+    "heading": {
+      "es": "Un domingo en la torre",
+      "eu": "Igande bat dorrean"
+    },
+    "first": {
+      "es": "El 18 de mayo de 1986 se inauguró el Museo de Ciencias Naturales de Álava en la torre de Doña Otxanda. En la calle hay coches aparcados y banderas en los balcones. Un detalle puede engañarnos al fechar la torre. Las almenas que coronan el edificio se deben a la reconstrucción de 1970.",
+      "eu": "1986ko maiatzaren 18an Arabako Natura Zientzien Museoa inauguratu zuten Otxanda Andrearen dorrean. Kalean autoak daude aparkatuta, eta balkoietan banderak. Xehetasun batek nahas gaitzake dorrea datatzean. Goiko almenak 1970eko berreraikuntzakoak dira."
+    },
+    "second": {
+      "es": "La foto del jardín se tomó en 1951. El palacio Augustin Zulueta había sido una vivienda particular. Cuando abrió como Casa de Álava en 1942, bajo el mismo techo había sitio para cuadros, piezas de arqueología, naipes, libros y documentos del archivo.",
+      "eu": "Lorategiko argazkia 1951koa da. Augustin Zulueta jauregia bizileku pribatua izana zen. 1942an Arabako Etxe gisa ireki zutenean, sabai beraren azpian margolanak, arkeologia piezak, kartak, liburuak eta artxiboko agiriak bildu zituzten."
+    },
+    "aside": {
+      "es": "El paseo de una baraja",
+      "eu": "Karta sorta baten ibilbidea"
+    },
+    "detail": {
+      "es": "Hoy para ir de las pinturas a los naipes hay que atravesar parte de la ciudad. El Museo de Bellas Artes sigue en el palacio del jardín. La colección de naipes te espera en Bendaña, en la calle Cuchillería.",
+      "eu": "Gaur egun margolanetatik kartetara joateko hiriaren zati bat zeharkatu behar da. Arte Ederren Museoak lorategiko jauregian jarraitzen du. Karta bilduma Bendañan duzu zain, Aiztogile kalean."
+    },
+    "documents": [
+      {
+        "archive": 159991,
+        "ref": "ATHA-SCH-PC-25389",
+        "title": {
+          "es": "Otra vista del palacio",
+          "eu": "Jauregiaren beste ikuspegi bat"
+        },
+        "note": {
+          "es": "Busca los balcones que te han servido de referencia desde el jardín.",
+          "eu": "Bilatu lorategitik erreferentzia gisa hartu dituzun balkoiak."
+        }
+      }
+    ],
+    "sources": [
+      [
+        {
+          "es": "Diputación · Museo de Bellas Artes",
+          "eu": "Aldundia · Arte Ederren Museoa"
+        },
+        "https://web.araba.eus/documents/d/araba/museos-divulgativo-2020-castellano-pdf#page=8"
+      ],
+      [
+        {
+          "es": "Gobierno Vasco · Torre de Doña Otxanda",
+          "eu": "Eusko Jaurlaritza · Otxanda Andrearen dorrea"
+        },
+        "https://www.euskadi.eus/es/patrimonio-cultural/torre-de-dona-otxanda/web01-ejeduki/es/"
+      ],
+      [
+        {
+          "es": "Ayuntamiento · Ficha arquitectónica",
+          "eu": "Udala · Arkitektura-fitxa"
+        },
+        "https://www.vitoria-gasteiz.org/docs/wb021/contenidosEstaticos/adjuntos/es/88/93/88893.pdf#page=7"
+      ],
+      [
+        {
+          "es": "Juntas Generales de Álava · Historia de las colecciones",
+          "eu": "Arabako Batzar Nagusiak · Bildumen historia"
+        },
+        "https://www.araba.eus/botha/boletines/2002/048/2002_048_J.pdf#page=1"
+      ],
+      [
+        {
+          "es": "Diputación · Museo Fournier de Naipes",
+          "eu": "Foru Aldundia · Fournier Karta Museoa"
+        },
+        "https://web.araba.eus/documents/d/araba/museos-divulgativo-2020-castellano-pdf#page=11"
+      ]
+    ]
   }
 ]

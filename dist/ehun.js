@@ -15,11 +15,14 @@ const Ehun=(()=>{
  const catalog=groups.flatMap(g=>g.items.map(s=>({...s,group:g.id,
   year:s.start??(s.end?s.sortYear:s.id==='espetxea'?1879:Number(s.date.es.match(/\d{4}/)?.[0]||0))})));
  const find=id=>catalog.find(s=>s.id===id);
- const featured=['espetxea','vg-estadio-mendizorrotza','vg-teatro-principal','ochoa','vg-virgen-blanca','zaramaga','vg-portalon','vg-florida','vg-cine-samaniego-1959','vg-casa-dehesa-olarizu-1727','vg-muralla','vg-florida-wynton-marsalis-jazz-2006'];
+ const featured=['espetxea','naiperas','lasarte','vg-estadio-mendizorrotza','azoka','loma','museos','san-prudentzio','ihurre','vg-teatro-principal','ochoa','vg-virgen-blanca','zaramaga','vg-portalon','vg-florida','vg-cine-samaniego-1959','vg-casa-dehesa-olarizu-1727','vg-muralla','vg-florida-wynton-marsalis-jazz-2006'];
  const ordered=[...featured.map(find),...catalog.filter(s=>!featured.includes(s.id))];
  const href=(s,l)=>s.cover?'istorioak/'+s.id+'-'+l+'.html':'#kaleak/'+s.id;
  const image=s=>s.cover||s.aerial||'city/photos/'+s.photo+'.webp';
  const questions=[
+ ['azoka','¿Qué nombre se lee en un cesto de la Plaza Nueva?','Zein izen irakur daiteke Plaza Berriko saski batean?','Francisco. La foto conserva el nombre, pero deja abierta la identidad del dueño del cesto.','Francisco. Argazkiak izena gorde du, baina ez dakigu nor zen saskiaren jabea.'],
+ ['lasarte','¿Por qué hay una línea entre las dos figuras de Lasarte?','Zergatik dago marra bat Lasarteko bi irudien artean?','Es la unión de dos tomas. López de Guereñu reunió las figuras de la Anunciación en un montaje.','Bi hartualdien arteko lotura da. López de Guereñuk Deikundeko irudiak muntaketa batean elkartu zituen.'],
+ ['museos','¿Qué compartían los cuadros y las barajas de Álava?','Zer zuten elkarrekin Arabako margolanek eta karta sortek?','El techo del palacio Augustin Zulueta. La Casa de Álava acogió las dos colecciones.','Augustin Zulueta jauregiko teilatua. Arabako Etxeak bi bildumak hartu zituen.'],
  ['vg-estadio-mendizorrotza','¿Cuándo se estrenó Mendizorrotza?','Noiz estreinatu zen Mendizorrotza?','El 27 de abril de 1924, la víspera de San Prudencio. Las gradas han cambiado varias veces de forma en el mismo emplazamiento.','1924ko apirilaren 27an, San Prudentzio bezperan. Toki berean harmailak hainbat aldiz aldatu dira.'],
  ['vg-teatro-principal','¿Cómo se llamaba el Principal en 1918?','Zein izen zuen Principalek 1918an?','Teatro Nuevo. Los vecinos ayudaron a financiarlo y el nombre de Principal volvió en 1951.','Teatro Nuevo. Auzotarrek diruz lagundu zuten eta Principal izena 1951n itzuli zen.'],
  ['vg-catedral-nueva','¿Cuánto duró la pausa en las obras de la Catedral Nueva?','Zenbat iraun zuen Katedral Berriko lanen etenak?','32 años, de 1914 a 1946. La consagración llegó en 1969.','32 urte, 1914tik 1946ra. 1969an sagaratu zuten.'],
@@ -39,7 +42,14 @@ const Ehun=(()=>{
   const {year:y,month:m,day:d}=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid'}).formatToParts(now).map(x=>[x.type,Number(x.value)]));
   return Math.round((Date.UTC(y,m-1,d)-Date.UTC(2026,11,13))/86400000);
  }
- function daily(now){return ordered[((day(now)*37)%100+100)%100]}
+ // Pick a coprime stride so every story gets a turn as the collection grows.
+ const gcd=(a,b)=>b?gcd(b,a%b):a;
+ let stride=37;
+ while(gcd(stride,ordered.length)!==1)stride++;
+ function daily(now){
+  const n=ordered.length;
+  return ordered[((day(now)*stride)%n+n)%n];
+ }
  let current,previousDay,question=0,edition=0;
  function render(l){
   const now=new Date(),date=day(now);
@@ -62,10 +72,10 @@ const Ehun=(()=>{
   cap.replaceChildren(item.date?item.date[l]+' · ':'',item.credit);
   if(item.original)cap.append(' · ',link(item.aerial?'geoEuskadi':'Photo Araba',item.original));
   if(item.photo)cap.append(' · ',link('CC BY-NC-SA','https://creativecommons.org/licenses/by-nc-sa/4.0/'));
-  byId('allJump').textContent=tr('Las 100 historias','100 istorioak')+' ↓';
+  byId('allJump').textContent=tr('Las '+ordered.length+' historias',ordered.length+' istorioak')+' ↓';
   byId('factJump').textContent=tr('Curiosidades','Bitxikeriak');
   byId('pressJump').textContent=tr('Prensa','Prentsa');
-  byId('hundred').textContent=tr('100 historias de Vitoria','Gasteizko 100 istorio');
+  byId('hundred').textContent=tr(ordered.length+' historias de Vitoria','Gasteizko '+ordered.length+' istorio');
   const select=byId('bookGroup'),selected=select.value;
   select.replaceChildren(new Option(tr('Todos los temas','Gai guztiak'),''));
   for(const g of groups)select.add(new Option(g.title[l]+' · '+g.items.length,g.id));
@@ -104,7 +114,7 @@ const Ehun=(()=>{
  }
  function list(l,q,n,normalize){
   const eu=l==='eu',group=byId('bookGroup').value;
-  const matches=ordered.filter(s=>(!group||group===s.group)&&(!q||[s.name,s.title,s.lead,s.body,s.end,...egunezData.filter(e=>e.story===s.id).flatMap(e=>[e.title,e.body]),...(s.sections||[])].filter(Boolean).some(v=>Object.values(v).some(x=>normalize(x).includes(q)))||normalize([s.period?.[l]||s.period,s.start,...(s.aliases||[])].join(' ')).includes(q)));
+  const matches=ordered.filter(s=>(!group||group===s.group)&&(!q||[s.name,s.title,s.lead,s.body,s.end,...(s.documents||[]).flatMap(d=>[d.title,d.note]),...egunezData.filter(e=>e.story===s.id).flatMap(e=>[e.title,e.body]),...(s.sections||[])].filter(Boolean).some(v=>Object.values(v).some(x=>normalize(x).includes(q)))||normalize([s.period?.[l]||s.period,s.start,...(s.aliases||[])].join(' ')).includes(q)));
   if(byId('storyOrder').value==='years')matches.sort((a,b)=>(a.year??Infinity)-(b.year??Infinity));
   byId('storyFilter').placeholder=eu?'Bilatu…':'Buscar…';
   const grid=byId('storyCards');grid.replaceChildren();

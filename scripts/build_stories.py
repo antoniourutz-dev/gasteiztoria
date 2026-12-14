@@ -79,6 +79,19 @@ def article(s, lang, number):
 <a href="../{entry['image']}"><img loading="lazy" src="../{entry['image']}" alt="{caption}"></a>
 <a href="{entry['url']}">{caption} ↗</a></section>"""
     sources = ''.join(f'<li><a href="{h(link)}">{h(name[lang] if isinstance(name,dict) else name)} ↗</a></li>' for name,link in s['sources'])
+    documents = ''
+    if s.get('documents'):
+        records = []
+        for doc in s['documents']:
+            target = f"https://photo.araba.eus/s/photoaraba/item/{doc['archive']}"
+            records.append(f"""<a href="{target}" target="_blank" rel="noopener noreferrer">
+<strong>{h(doc['title'][lang])} ↗</strong>
+<span>{h(doc['note'][lang])}</span><small>Photo Araba · {h(doc['ref'])}</small></a>""")
+        documents = f"""<section class="documents" id="documents">
+<h2>{tr("Artxiboan ikertzen jarraitu", "Sigue la pista en el archivo")}</h2>
+{''.join(records)}
+<a class="returnShow" href="../?lang={lang}#erakusketa/{s['photos'][0]}">← {tr("Gasteiz gertutik · Erakusketa", "Vitoria de cerca · Exposición")}</a>
+</section>"""
     place = s['places'][0]
     layer = 'photos' if place.startswith('foto/') else 'lost' if place=='plaza-fueros' else 'heritage'
     a,b = s['years']
@@ -109,7 +122,7 @@ def article(s, lang, number):
 <p class="label">{t('name')} · {s['period']}</p><h1>{heading}</h1>
 <p class="lead">{t('lead')}</p><h2>{t('heading')}</h2>
 <p>{t('first')}</p><p>{t('second')}</p>{memory}{clippings}
-<section><h2>{t('aside')}</h2><p>{t('detail')}</p></section>
+<section><h2>{t('aside')}</h2><p>{t('detail')}</p></section>{documents}
 <a class="compare" href="../atlas-02?{query}">{tr('Alderatu atlasean','Comparar en el atlas')} · {a} / {b} ↗</a>
 <details id="sources"><summary>{tr('Iturriak eta dokumentuak','Fuentes y documentos')}</summary><ul>{sources}</ul></details>
 </div></article>
@@ -142,6 +155,12 @@ def build():
         card['cover'] = image(pic)
         card['featured'] = s.get('featured', False)
         card['credit'] = photos[pic]['author']+' · Photo Araba' if pic in photos else 'geoEuskadi'
+        if s.get('documents'):
+            for doc in s['documents']:
+                assert isinstance(doc['archive'], int) and doc['ref']
+                assert all(doc[k][lang].strip() for lang in ('es', 'eu') for k in ('title','note'))
+            card['exhibit'] = s['photos']
+            card['documents'] = s['documents']
         cards.append(card)
     memory = json.loads((ROOT / 'editorial/memory.json').read_text())
     for item in memory:

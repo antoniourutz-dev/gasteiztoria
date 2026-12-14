@@ -13,8 +13,11 @@ for(const d of districts){
  for(const key of d.entries)assert(places.has(key)||key.startsWith('https://'),key);
 }
 const walks=vm.runInNewContext(fs.readFileSync(__dirname+'/../dist/walks.js','utf8')+';walks');
-assert.equal(new Set(walks.map(w=>w.id)).size,4);
+assert(walks.length>=6);
+assert.equal(new Set(walks.map(w=>w.id)).size,walks.length);
+const pictures=new Set(require('../dist/city/photos.json').photos.map(p=>p.id));
 for(const w of walks){
+ assert(pictures.has(w.cover),w.cover);
  assert(w.name.es&&w.name.eu&&w.stops.length>1);
  for(const [id,es,eu] of w.stops)assert(places.has(id)&&es&&eu,id);
 }

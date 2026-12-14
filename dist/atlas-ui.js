@@ -64,6 +64,7 @@ const AtlasUI = (() => {
     collections();
     const paths = tag('div','','atlasLinks');
     for (const [hash,es,eu] of [['istorioak','Historias','Istorioak'],['argazkiak','Fototeca','Argazkitegia'],
+      ['erakusketa','Exposición','Erakusketa'],['bilduma','Fichas','Fitxak'],
       ['egunez','Hemeroteca','Hemeroteka'],['koadernoak','Cuadernos','Koadernoak']]) {
       const a=tag('a',t(es,eu));a.href='./?lang='+lang+'#'+hash;paths.append(a);
     }
