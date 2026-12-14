@@ -44,7 +44,7 @@ const Egunez=(()=>{
    const s=Ehun.ordered.find(r=>r.id===item.story);
    const img=el('img');img.loading='lazy';img.src=item.image||s.cover||s.aerial||'city/photos/'+s.photo+'.webp';
    img.alt=item.image?item.name+' · '+item.printed:s.alt[lang];
-   const photo=link('',img.getAttribute('src'));photo.target='_blank';photo.rel='noopener';photo.append(img,el('span',tr('Ampliar','Handitu')+' ↗'));
+   const photo=link('',img.getAttribute('src'));photo.append(img,el('span',tr('Ampliar','Handitu')));
    const fig=el('figure');fig.append(photo,el('figcaption',item.printed?item.name+' · '+item.printed.split('-').reverse().join('.')+(eu?' · '+item.page+'. or.':' · p. '+item.page):s.date[lang]+' · '+s.credit));
    const text=el('div','','egText');
    const stamp=item.day.slice(5)===today?tr('Tal día como hoy','Gaurko egunez'):manual?label(item.topic):tr('Próxima efeméride','Hurrengo efemeridea');
@@ -57,7 +57,8 @@ const Egunez=(()=>{
     const compare=el('details');compare.append(el('summary',tr('Comparar con otro recorte','Alderatu beste pasarte batekin')));
     const pic=el('img');pic.alt=other.title[lang];pic.loading='lazy';pic.src=other.image;
     const source=link(other.name+' · '+display(other.printed)+' ↗',other.url);
-    compare.append(pic,source,el('p',other.body[lang]));text.append(compare);
+    const expand=link('',other.image);expand.append(pic);
+    compare.append(expand,source,el('p',other.body[lang]));text.append(compare);
    }
    const direct=new URL(location.pathname,location.origin);
    direct.search=new URLSearchParams({lang,dia:item.key});direct.hash='egunez';

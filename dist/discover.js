@@ -85,7 +85,14 @@ function walkIndex(){
  activeWalk=null;
  begin(t('Paseos','Ibilaldiak'));
  info.append(tag('h2',t('Elige un paseo','Aukeratu ibilaldia')),tag('p',t('Sigue las paradas en orden. Los números indican lugares, no un recorrido peatonal calculado.','Jarraitu geltokiak ordenan. Zenbakiek lekuak adierazten dituzte, ez kalkulatutako oinezko bidea.')));
- for(const walk of walks)info.append(action(txt(walk.name)+' · '+walk.stops.length+' '+t('paradas','geldialdi'),()=>walkStop(walk,0)));
+ for(const walk of walks){
+  const button=action('',()=>walkStop(walk,0),'row walkStart');
+  const img=tag('img','');
+  img.alt='';img.src='city/photos/'+walk.cover+'.webp';img.loading='lazy';
+  const words=tag('span','');
+  words.append(tag('small',walk.stops.length+' '+t('paradas','geldialdi')),tag('b',txt(walk.name)));
+  button.append(img,words);info.append(button);
+ }
  refreshPhotos();address();
 }
 function walkStop(walk,index){
@@ -96,10 +103,25 @@ function walkStop(walk,index){
 function walkNav(e){
  const walk=activeWalk;
  const i=walk.stops.findIndex(s=>s[0]===e.id);
+ stage.classList.add('walking');
  const box=tag('div','','walk');
- const back=action('‹ '+t('Atrás','Atzera'),()=>walkStop(walk,i-1),'');
+ const progress=tag('div','','walkProgress');
+ progress.setAttribute('role','group');
+ progress.setAttribute('aria-label',txt(walk.name));
+ walk.stops.forEach(([id],j)=>{
+  const visit=action(String(j+1),()=>walkStop(walk,j),'');
+  const target=findEntry(id);
+  visit.title=(j+1)+' · '+nameOf(target);
+  visit.setAttribute('aria-label',visit.title);
+  if(i===j)visit.setAttribute('aria-current','step');
+  progress.append(visit);
+ });
+ const back=action(i===0?t('Paseos','Ibilaldiak'):'‹ '+t('Atrás','Atzera'),()=>walkStop(walk,i-1),'');
  const next=action(i===walk.stops.length-1?t('Terminar','Amaitu'):t('Siguiente ›','Hurrengoa ›'),()=>walkStop(walk,i+1),'on');
- box.append(tag('b',txt(walk.name)+' · '+(i+1)+'/'+walk.stops.length),tag('p',t(...walk.stops[i].slice(1))),back,next);
+ const actions=tag('div','','walkActions');actions.append(back,next);
+ box.append(tag('b',txt(walk.name)+' · '+(i+1)+'/'+walk.stops.length),progress,tag('p',t(...walk.stops[i].slice(1))),actions);
+ info.setAttribute('aria-label',nameOf(e));
+ requestAnimationFrame(()=>{if(info.contains(box))info.focus({preventScroll:true})});
  info.append(box);
 }
 function syncTime(){
@@ -122,7 +144,10 @@ function refreshPhotos(){
   const b=action('',()=>activeWalk?walkStop(activeWalk,i):openStory(e),activeWalk?'walkPin':'photoPin');
   b.title=nameOf(e);b.setAttribute('aria-label',nameOf(e));
   b.style.left=p.x+'px';b.style.top=p.y+'px';
-  if(activeWalk)b.textContent=i+1;
+  if(activeWalk){
+   b.textContent=i+1;
+   if(e===selected)b.setAttribute('aria-current','step');
+  }
   else{
    const img=tag('img','');img.src='city/photos/'+e.raw.id+'.webp';img.alt='';
    const [start,end]=e.raw.years||["≥1956","≥1956"];

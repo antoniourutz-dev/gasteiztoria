@@ -50,8 +50,35 @@ const AtlasUI = (() => {
     saved.href = './?lang='+lang+'#gordeak';
     root.append(saved);
   }
+  // Centre on the part of the map left between the toolbar and the open sheet.
+  function cardOffset() {
+    const w=frame.clientWidth, h=frame.clientHeight;
+    if (w<=760 && h>560) {
+      const top=$('options').getBoundingClientRect().bottom;
+      return [0, Math.round((top + h*.51)/2 - h/2 + 12)];
+    }
+    const width=Math.min(info.offsetWidth || 360, w*.55);
+    return [Math.round(-width/2 + (h>560?22:0)),h>560?0:26];
+  }
   function mount() {
     collections();
+    const paths = tag('div','','atlasLinks');
+    for (const [hash,es,eu] of [['istorioak','Historias','Istorioak'],['argazkiak','Fototeca','Argazkitegia'],
+      ['egunez','Hemeroteca','Hemeroteka'],['koadernoak','Cuadernos','Koadernoak']]) {
+      const a=tag('a',t(es,eu));a.href='./?lang='+lang+'#'+hash;paths.append(a);
+    }
+    $('mapTrips').after(paths);
+    $('language').setAttribute('aria-label',t('Euskara','Castellano'));
+    $('language').lang=t('eu','es');
+    const icons = {
+      full:'M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5',
+      home:'M3 11l9-8 9 8M6 9v11h12V9M10 20v-6h4v6',
+      plus:'M5 12h14M12 5v14',minus:'M5 12h14',north:'M12 3l7 17-7-4-7 4z',
+      prev:'M15 5l-7 7 7 7',next:'M9 5l7 7-7 7'
+    };
+    for(const [id,d] of Object.entries(icons)){
+      $(id).innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" width="20" height="20" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>';
+    }
     $('grip').innerHTML = '<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5m8-10 5 5-5 5M3 12h18"/></svg>';
     const mobile = matchMedia('(max-width: 1050px), (max-height: 560px)');
     function layout() {
@@ -96,5 +123,5 @@ const AtlasUI = (() => {
       if (e.key==='Escape') $('layers').focus();
     });
   }
-  return {mount,parseCamera,clusterBadge};
+  return {mount,parseCamera,clusterBadge,cardOffset};
 })();

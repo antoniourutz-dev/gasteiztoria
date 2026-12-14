@@ -125,7 +125,7 @@ main.citymain,.citymain .citycard{width:100%;max-width:none;margin:0;padding:0;b
 #lab #options{gap:0;padding:4px}
 #lab.reviewOpen #dock{display:none}
 }
-</style></head><body>
+</style><link rel="stylesheet" href="type.css"><link rel="stylesheet" href="classic.css"></head><body>
 <header><div class="citytop"><a class="citybrand" href="./">Gasteiz<i>toria</i></a><a href="./#atlasa" data-l="walk">Floridatik geltokira</a><div class="lang" aria-label="Hizkuntza / Idioma"><button type="button" data-lang="eu" aria-pressed="true">EU</button><button type="button" data-lang="es" aria-pressed="false">ES</button></div></div></header>
 <main class="citymain">
 <div class="cityTitle"><p class="kicker" data-l="over">ATLAS HISTORIKOA</p><h1 data-l="title">Gasteiz airetik</h1><p data-l="intro">Mugitu urtez urte Kronologian edo jarri bi garai elkarren ondoan Alderatu moduan.</p></div>
@@ -335,9 +335,10 @@ function searchLabels(){
  label(scope,es?'Tipo de búsqueda':'Bilaketa mota');
  const labels=es?['Todo','Calles','Edificios']:['Dena','Kaleak','Eraikinak'];
  labels.forEach((v,i)=>scope.options[i].text=v);
- placeQuery.placeholder=(es?['Calle o edificio','Ej. Dato','Ej. Mercado de Abastos']:['Kalea edo eraikina','Adib. Dato','Adib. Udaletxea'])[scope.selectedIndex];
+ placeQuery.placeholder=finder.clientWidth<325?(es?'Buscar…':'Bilatu…'):(es?['Calle o edificio','Ej. Dato','Ej. Mercado de Abastos']:['Kalea edo eraikina','Adib. Dato','Adib. Udaletxea'])[scope.selectedIndex];
 }
 searchLabels();
+new ResizeObserver(searchLabels).observe(finder);
 document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{searchLabels();placeResults.hidden=true}));
 let catalogHits=()=>[];
 const originalResults=results;

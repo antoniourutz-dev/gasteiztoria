@@ -100,7 +100,7 @@ const Ehun=(()=>{
    panel.replaceChildren(facsimile,detail);
   }
   press.forEach((s,i)=>{const b=node('button',s[1].slice(-4));b.onclick=()=>selectPaper(i);tabs.append(b)});
-  archive.replaceChildren(node('h2',tr('Hemeroteca','Hemeroteka')),tabs,panel);selectPaper(edition);
+  archive.replaceChildren(node('h2',tr('Prensa histórica','Prentsa historikoa')),tabs,panel);selectPaper(edition);
  }
  function list(l,q,n,normalize){
   const eu=l==='eu',group=byId('bookGroup').value;

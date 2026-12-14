@@ -46,7 +46,8 @@
   if(history.state?.streetReader)history.back();
   else{
    const target=active.end?'istorioak':'kaleak';
-   history.replaceState(null,'','#'+target);sync();document.getElementById(target).scrollIntoView();
+   history.replaceState(null,'','#'+target);
+   window.dispatchEvent(new PopStateEvent('popstate',{state:null}));
   }
  }
  function open(item){
@@ -56,13 +57,19 @@
   const top=el('div','','kTop');
   const exit=button('×',close);exit.setAttribute('aria-label',tr('Cerrar','Itxi'));
   const toggle=button(eu?'ES':'EU',()=>{
+   const pane=reader.querySelector('.kText');
+   const position=pane.scrollTop/Math.max(1,pane.scrollHeight-pane.clientHeight);
    const next=eu?'es':'eu';
    const state=history.state;
    document.querySelector('[data-lang="'+next+'"]').click();
    history.replaceState(state,'',location.href);
-   reader.querySelector('.kLang').focus();
+   reader.querySelector('.kLang').focus({preventScroll:true});
+   const translated=reader.querySelector('.kText');
+   translated.scrollTop=position*(translated.scrollHeight-translated.clientHeight);
   },'kLang');
-  top.append(el('strong',g.title[language]),Bookmarks.button('story/'+item.id,language,item.title[language],true),toggle,exit);
+  const key = cityStories.some(s=>s.id===item.id) ? 'street/' : 'story/';
+  top.append(el('strong',g.title[language]),Bookmarks.button(key+item.id,language,item.title[language],true),toggle,exit);
+  document.title=item.title[language]+' · Gasteiztoria';
   const main=el('article','','kText'),title=el('h2',item.title[language]);
   title.id='kTitle';
   const figure=el('figure'),photo=thumb(item,item.alt[language]);
