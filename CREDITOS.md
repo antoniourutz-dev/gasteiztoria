@@ -98,6 +98,18 @@
 | `tienda-34815.webp` | Alberto Schommer Koch · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.SCH.PC.20278-20280 · 01 | [Photo Araba 34815](https://photo.araba.eus/s/photoaraba/item/34815) |
 | `tienda-34813.webp` | Alberto Schommer Koch · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.SCH.PC.20270-20275 · 01 | [Photo Araba 34813](https://photo.araba.eus/s/photoaraba/item/34813) |
 | `tienda-34790.webp` | Alberto Schommer Koch · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.SCH.PC.20145-20152 · 01 | [Photo Araba 34790](https://photo.araba.eus/s/photoaraba/item/34790) |
+| `general-loma-1974-99462.webp` | Alberto Schommer Koch · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.SCH.PC.24016 | [Photo Araba 99462](https://photo.araba.eus/s/photoaraba/item/99462) |
+| `ihurre-retablo-coronacion-67888.webp` | López de Guereñu · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.GUE.CD.23582 | [Photo Araba 67888](https://photo.araba.eus/s/photoaraba/item/67888) |
+| `abetxuko-san-miguel-ventana-70265.webp` | López de Guereñu · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.GUE.CD.22411 | [Photo Araba 70265](https://photo.araba.eus/s/photoaraba/item/70265) |
+| `fournier-revisado-5063.webp` | Fondo Alfaro-Fournier (autor no indicado / egilea zehaztu gabe) · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.ALF.E01.P49.N02 | [Photo Araba 5063](https://photo.araba.eus/s/photoaraba/item/5063) |
+| `plaza-nueva-mercado-1970.webp` | Alberto Schommer Koch · Archivo del Territorio Histórico de Álava · ATHA-SCH-PC-23860 | [Photo Araba 99392](https://photo.araba.eus/s/photoaraba/item/99392) |
+| `santa-maria-mercado-navidad-1985.webp` | Luis Montoya Pérez / Pedro Elorza Rodríguez (L&P Fotógrafos) · Archivo del Territorio Histórico de Álava · ATHA-LYP-NP120-00208-01B-06 | [Photo Araba 426692](https://photo.araba.eus/s/photoaraba/item/426692) |
+| `armentia-casa-santo-58085.webp` | Gerardo López de Guereñu Galarraga · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.GUE.CD.12955 | [Photo Araba 58085](https://photo.araba.eus/s/photoaraba/item/58085) |
+| `armentia-monumento-san-prudencio-63377.webp` | Gerardo López de Guereñu Galarraga · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.GUE.CD.14325 | [Photo Araba 63377](https://photo.araba.eus/s/photoaraba/item/63377) |
+| `augustin-bellas-artes-1951-25385.webp` | Alberto Schommer Koch · Archivo del Territorio Histórico de Álava · ATHA-SCH-PC-25385 | [Photo Araba 159990](https://photo.araba.eus/s/photoaraba/item/159990) |
+| `otxanda-museo-1986-05313.webp` | Fondo Diputación, autor no indicado / egilea zehaztu gabe · Archivo del Territorio Histórico de Álava · ATHA-DIP-PP-05313 · toma exterior / kanpoko irudia | [Photo Araba 22967](https://photo.araba.eus/s/photoaraba/item/22967) |
+| `lasarte-portada-tardia-49302.webp` | Gerardo López de Guereñu Galarraga · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.GUE.CD.02033 | [Photo Araba 49302](https://photo.araba.eus/s/photoaraba/item/49302) |
+| `lasarte-anunciacion-montaje-56698.webp` | Gerardo López de Guereñu Galarraga · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.GUE.CD.23446 | [Photo Araba 56698](https://photo.araba.eus/s/photoaraba/item/56698) |
 
 ## Hemeroteca · Hemeroteka
 

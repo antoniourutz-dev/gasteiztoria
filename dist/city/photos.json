@@ -55,11 +55,20 @@
     "olarizu": {
       "es": "Olarizu",
       "eu": "Olarizu"
+    },
+    "ihurre": {
+      "es": "Ihurre",
+      "eu": "Ihurre"
+    },
+    "lasarte": {
+      "es": "Lasarte",
+      "eu": "Lasarte"
     }
   },
   "featurePhotos": {
     "plaza-santa-maria": [
-      "santa-maria"
+      "santa-maria",
+      "santa-maria-mercado-navidad-1985"
     ],
     "catedral-vieja": [
       "santa-maria"
@@ -80,7 +89,8 @@
       "florida-quiosco"
     ],
     "plaza-nueva": [
-      "plaza-nueva"
+      "plaza-nueva",
+      "plaza-nueva-mercado-1970"
     ],
     "virgen-blanca": [
       "virgen-blanca",
@@ -205,7 +215,8 @@
       "san-ignacio-adurtza-99543"
     ],
     "fabrica-fournier-san-cristobal-1948": [
-      "fabrica-fournier-san-cristobal-286785"
+      "fabrica-fournier-san-cristobal-286785",
+      "fournier-revisado-5063"
     ],
     "centro-social-adurtza-1960": [
       "centro-social-adurtza-obras-99578",
@@ -234,6 +245,31 @@
     ],
     "zapateria": [
       "tienda-34815"
+    ],
+    "plaza-general-loma": [
+      "general-loma-1974-99462"
+    ],
+    "santiago-ihurre-retablo": [
+      "ihurre-retablo-coronacion-67888"
+    ],
+    "san-miguel-santo-cristo-abetxuko": [
+      "abetxuko-san-miguel-ventana-70265"
+    ],
+    "palacio-casa-del-santo-armentia-1806": [
+      "armentia-casa-santo-58085"
+    ],
+    "monumento-san-prudencio-armentia-1940": [
+      "armentia-monumento-san-prudencio-63377"
+    ],
+    "augustin-zulueta": [
+      "augustin-bellas-artes-1951-25385"
+    ],
+    "otxanda": [
+      "otxanda-museo-1986-05313"
+    ],
+    "iglesia-asuncion-lasarte": [
+      "lasarte-portada-tardia-49302",
+      "lasarte-anunciacion-montaje-56698"
     ]
   },
   "photos": [
@@ -2949,6 +2985,385 @@
       "author": "Alberto Schommer Koch",
       "ref": "ES.01059.ATHA.SCH.PC.20145-20152",
       "group": "centro"
+    },
+    {
+      "id": "general-loma-1974-99462",
+      "archive": 99462,
+      "ref": "ES.01059.ATHA.SCH.PC.24016",
+      "anchor": [
+        0.4641601,
+        0.5698637
+      ],
+      "group": "centro",
+      "years": [
+        1974,
+        1974
+      ],
+      "date": {
+        "es": "25 de julio de 1974",
+        "eu": "1974ko uztailaren 25a"
+      },
+      "title": {
+        "es": "La plaza del General Loma en 1974",
+        "eu": "Loma Jeneralaren plaza 1974an"
+      },
+      "caption": {
+        "es": "La plaza con tráfico y aparcamiento. A la derecha se distingue el rótulo de la juguetería Kolkay. Copia optimizada; consulta el original en el archivo.",
+        "eu": "Plaza trafikoarekin eta aparkalekuarekin. Eskuinean Kolkay jostailu-dendaren errotulua antzematen da. Weberako kopia; ikusi jatorrizkoa artxiboan."
+      },
+      "precision": {
+        "es": "Plaza retratada · cámara sin localizar con precisión",
+        "eu": "Argazkiko plaza · kameraren kokapena zehaztu gabe"
+      },
+      "author": "Alberto Schommer Koch",
+      "locationSource": "https://www.openstreetmap.org/relation/6665910"
+    },
+    {
+      "id": "ihurre-retablo-coronacion-67888",
+      "archive": 67888,
+      "ref": "ES.01059.ATHA.GUE.CD.23582",
+      "anchor": [
+        0.2160617,
+        0.1810771
+      ],
+      "years": [
+        1940,
+        1960
+      ],
+      "date": {
+        "es": "1940–1960 (aprox.)",
+        "eu": "1940–1960 (gutxi gorabehera)"
+      },
+      "title": {
+        "es": "La Coronación de la Virgen · retablo de Ihurre",
+        "eu": "Ama Birjinaren Koroatzea · Ihurreko erretaula"
+      },
+      "caption": {
+        "es": "Detalle de uno de los paneles del retablo gótico de Santiago, fotografiado antes del estudio y restauración modernos.",
+        "eu": "Santiago elizako erretaula gotikoaren panel baten xehetasuna, gaur egungo azterketa eta zaharberritze lanen aurretik ateratakoa."
+      },
+      "precision": {
+        "es": "La marca sitúa el templo al que pertenece la pieza, no la cámara.",
+        "eu": "Markak artelanaren eliza kokatzen du, ez kamera."
+      },
+      "author": "López de Guereñu",
+      "locationSource": "https://www.openstreetmap.org/way/93623954",
+      "group": "ihurre"
+    },
+    {
+      "id": "abetxuko-san-miguel-ventana-70265",
+      "archive": 70265,
+      "ref": "ES.01059.ATHA.GUE.CD.22411",
+      "anchor": [
+        0.3680497,
+        0.1535363
+      ],
+      "years": [
+        1940,
+        1960
+      ],
+      "date": {
+        "es": "1940–1960 (aprox.)",
+        "eu": "1940–1960 (gutxi gorabehera)"
+      },
+      "title": {
+        "es": "Ventana románica de San Miguel · Abetxuko",
+        "eu": "San Migel elizako leiho erromanikoa · Abetxuko"
+      },
+      "caption": {
+        "es": "La fotografía de archivo muestra una ventana de arco de medio punto y el detalle vegetal de la imposta.",
+        "eu": "Artxiboko argazkian erdi-puntuko arkuko leihoa eta inpostako landare-apaindura ikusten dira."
+      },
+      "precision": {
+        "es": "Punto del templo fotografiado, no la posición exacta de la ventana ni de la cámara.",
+        "eu": "Argazkiko elizaren puntua; ez du leihoaren edo kameraren kokapen zehatza adierazten."
+      },
+      "author": "López de Guereñu",
+      "locationSource": "https://www.openstreetmap.org/way/117751205",
+      "group": "abetxuko"
+    },
+    {
+      "id": "fournier-revisado-5063",
+      "archive": 5063,
+      "ref": "ES.01059.ATHA.ALF.E01.P49.N02",
+      "anchor": [
+        0.546337,
+        0.659328
+      ],
+      "group": "san-cristobal",
+      "years": [
+        1950,
+        1970
+      ],
+      "date": {
+        "es": "1950–1970 (aprox.)",
+        "eu": "1950–1970 (gutxi gorabehera)"
+      },
+      "title": {
+        "es": "La sección de revisado · fábrica Fournier",
+        "eu": "Berrikuspen-atala · Fournier lantegia"
+      },
+      "caption": {
+        "es": "El archivo identifica la sección donde se revisaban los naipes en la antigua fábrica de San Cristóbal.",
+        "eu": "Artxiboak San Kristobalgo lantegi zaharreko karta-berrikuspen atala identifikatzen du."
+      },
+      "precision": {
+        "es": "El punto indica la antigua fábrica, no la sala ni el lugar de la cámara.",
+        "eu": "Puntuak lantegi zaharra adierazten du, ez aretoa edo kameraren kokapena."
+      },
+      "author": "Fondo Alfaro-Fournier (autor no indicado / egilea zehaztu gabe)"
+    },
+    {
+      "id": "plaza-nueva-mercado-1970",
+      "archive": 99392,
+      "ref": "ATHA-SCH-PC-23860",
+      "group": "centro",
+      "anchor": [
+        0.478243,
+        0.562703
+      ],
+      "years": [
+        1960,
+        1970
+      ],
+      "date": {
+        "es": "1960–1970 · titulada como 1970 en el catálogo",
+        "eu": "1960–1970 · katalogoko izenburuan, 1970"
+      },
+      "title": {
+        "es": "Mercado bajo los soportales de la Plaza Nueva",
+        "eu": "Azoka Plaza Berriko arkupeetan"
+      },
+      "caption": {
+        "es": "Cestos y puestos se arriman a las columnas: la imagen muestra cómo se usaban los soportales el día de mercado. Primer positivo de cuatro del reportaje de Photo Araba.",
+        "eu": "Saskiak eta postuak zutabeen ondoan daude: azokaren egunean arkupeak nola erabiltzen ziren erakusten du irudiak. Photo Arabako erreportajeko lau positiboetatik lehena."
+      },
+      "precision": {
+        "es": "Plaza retratada · cámara sin localizar",
+        "eu": "Argazkiko plaza · kameraren kokapena ezezaguna"
+      },
+      "author": "Alberto Schommer Koch",
+      "locationSource": "https://photo.araba.eus/s/photoaraba/item/99392"
+    },
+    {
+      "id": "santa-maria-mercado-navidad-1985",
+      "archive": 426692,
+      "ref": "ATHA-LYP-NP120-00208-01B-06",
+      "author": "Luis Montoya Pérez / Pedro Elorza Rodríguez (L&P Fotógrafos)",
+      "anchor": [
+        0.477467,
+        0.513437
+      ],
+      "group": "centro",
+      "years": [
+        1985,
+        1985
+      ],
+      "date": {
+        "es": "21 de diciembre de 1985",
+        "eu": "1985eko abenduaren 21a"
+      },
+      "title": {
+        "es": "Mercado de Navidad ante la Catedral Vieja",
+        "eu": "Gabonetako azoka Katedral Zaharraren aurrean"
+      },
+      "caption": {
+        "es": "Las hortalizas ocupan el primer plano, al pie del pórtico de Santa María. Es la toma 06 del reportaje, no la miniatura general de la ficha.",
+        "eu": "Barazkiak lehen planoan ageri dira, Santa Mariako atariaren oinean. Erreportajeko 06. irudia da, ez fitxako irudi txikia."
+      },
+      "precision": {
+        "es": "Plaza retratada · cámara sin localizar",
+        "eu": "Argazkiko plaza · kameraren kokapena ezezaguna"
+      },
+      "locationSource": "https://photo.araba.eus/s/photoaraba/item/426692"
+    },
+    {
+      "id": "armentia-casa-santo-58085",
+      "archive": 58085,
+      "ref": "ES.01059.ATHA.GUE.CD.12955",
+      "anchor": [
+        0.2255851,
+        0.7476288
+      ],
+      "years": [
+        1940,
+        1960
+      ],
+      "date": {
+        "es": "1940–1960 (aprox.)",
+        "eu": "1940–1960 (gutxi gorabehera)"
+      },
+      "title": {
+        "es": "Fachada de la Casa del Santo · Armentia",
+        "eu": "Santuaren etxeko fatxada · Armentia"
+      },
+      "caption": {
+        "es": "Las dos columnas encuadran la puerta, el escudo y el busto de la fachada neoclásica.",
+        "eu": "Bi zutabeek fatxada neoklasikoko atea, armarria eta bustoa inguratzen dituzte."
+      },
+      "precision": {
+        "es": "Lugar retratado; cámara sin localizar.",
+        "eu": "Argazkiko lekua; kameraren kokapena ezezaguna."
+      },
+      "author": "Gerardo López de Guereñu Galarraga",
+      "locationSource": "https://commons.wikimedia.org/wiki/Category:Palacio-Casa_de_San_Prudencio",
+      "group": "armentia"
+    },
+    {
+      "id": "armentia-monumento-san-prudencio-63377",
+      "archive": 63377,
+      "ref": "ES.01059.ATHA.GUE.CD.14325",
+      "anchor": [
+        0.2442491,
+        0.716093
+      ],
+      "years": [
+        1940,
+        1960
+      ],
+      "date": {
+        "es": "1940–1960 en los campos del catálogo; el texto no fija el final",
+        "eu": "1940–1960 katalogoko eremuetan; testuak ez du amaiera zehazten"
+      },
+      "title": {
+        "es": "Templete de San Prudencio y campanarios de Vitoria",
+        "eu": "San Prudentzioren tenpletea eta Gasteizko kanpandorreak"
+      },
+      "caption": {
+        "es": "Tras el monumento se distinguen los campanarios de la ciudad.",
+        "eu": "Monumentuaren atzean hiriko kanpandorreak bereizten dira."
+      },
+      "precision": {
+        "es": "Lugar retratado; cámara sin localizar.",
+        "eu": "Argazkiko lekua; kameraren kokapena ezezaguna."
+      },
+      "author": "Gerardo López de Guereñu Galarraga",
+      "locationSource": "https://commons.wikimedia.org/wiki/File:Vitoria_-_Alto_de_Armentia_-_San_Prudencio_02.jpg",
+      "group": "armentia"
+    },
+    {
+      "id": "augustin-bellas-artes-1951-25385",
+      "archive": 159990,
+      "ref": "ATHA-SCH-PC-25385",
+      "anchor": [
+        0.41215,
+        0.620497
+      ],
+      "years": [
+        1951,
+        1951
+      ],
+      "date": {
+        "es": "1951 (catálogo)",
+        "eu": "1951 (katalogoa)"
+      },
+      "title": {
+        "es": "Museo de Bellas Artes · vista desde el jardín",
+        "eu": "Arte Ederren Museoa · lorategitik ikusita"
+      },
+      "caption": {
+        "es": "La imagen de 1951 muestra el palacio ya convertido en museo y el jardín que lo rodea.",
+        "eu": "1951ko irudiak jauregia erakusten du, ordurako museo bihurtua, inguruko lorategiarekin batera."
+      },
+      "precision": {
+        "es": "Edificio retratado; cámara sin localizar.",
+        "eu": "Argazkiko eraikina; kameraren kokapena ezezaguna."
+      },
+      "author": "Alberto Schommer Koch",
+      "group": "centro"
+    },
+    {
+      "id": "otxanda-museo-1986-05313",
+      "archive": 22967,
+      "ref": "ATHA-DIP-PP-05313 · toma exterior / kanpoko irudia",
+      "anchor": [
+        0.459988,
+        0.514715
+      ],
+      "years": [
+        1986,
+        1986
+      ],
+      "date": {
+        "es": "18 de mayo de 1986",
+        "eu": "1986ko maiatzaren 18a"
+      },
+      "title": {
+        "es": "Torre de Otxanda al abrir el Museo de Ciencias",
+        "eu": "Otxanda dorrea, Natura Zientzien Museoa ireki zenean"
+      },
+      "caption": {
+        "es": "La torre vista desde la calle el día de la inauguración. Se distinguen el zócalo de piedra y el cuerpo alto de la torre.",
+        "eu": "Dorrea kaletik ikusia, inaugurazio egunean. Harrizko oinarria eta dorrearen goiko atala bereizten dira."
+      },
+      "precision": {
+        "es": "Edificio retratado; cámara sin localizar.",
+        "eu": "Argazkiko eraikina; kameraren kokapena ezezaguna."
+      },
+      "author": "Fondo Diputación, autor no indicado / egilea zehaztu gabe",
+      "group": "centro"
+    },
+    {
+      "id": "lasarte-portada-tardia-49302",
+      "archive": 49302,
+      "ref": "ES.01059.ATHA.GUE.CD.02033",
+      "anchor": [
+        0.3194638,
+        0.8993854
+      ],
+      "years": [
+        1940,
+        1960
+      ],
+      "date": {
+        "es": "1940–1960 (aprox.)",
+        "eu": "1940–1960 (gutxi gorabehera)"
+      },
+      "title": {
+        "es": "Portada de la Asunción · Lasarte",
+        "eu": "Jasokundearen elizako ataria · Lasarte"
+      },
+      "caption": {
+        "es": "La fotografía frontal permite ver el arco apuntado y las arquivoltas de la portada tardorrománica.",
+        "eu": "Aurrez aurreko argazkian erromaniko berantiarreko atariko arku zorrotza eta arkiboltak ikusten dira."
+      },
+      "precision": {
+        "es": "Punto de la iglesia, no de la cámara.",
+        "eu": "Elizaren puntua da, ez kamerarena."
+      },
+      "author": "Gerardo López de Guereñu Galarraga",
+      "group": "lasarte"
+    },
+    {
+      "id": "lasarte-anunciacion-montaje-56698",
+      "archive": 56698,
+      "ref": "ES.01059.ATHA.GUE.CD.23446",
+      "anchor": [
+        0.3194638,
+        0.8993854
+      ],
+      "years": [
+        1940,
+        1960
+      ],
+      "date": {
+        "es": "1940–1960 (aprox.)",
+        "eu": "1940–1960 (gutxi gorabehera)"
+      },
+      "title": {
+        "es": "La Anunciación de Lasarte · montaje de archivo",
+        "eu": "Lasarteko Deikundea · artxiboko muntaketa"
+      },
+      "caption": {
+        "es": "El archivo identifica la imagen como un montaje fotográfico que reúne dos esculturas. No reproduce su ubicación original ni muestra una vista intacta de la fachada.",
+        "eu": "Artxiboaren arabera, bi eskultura elkartzen dituen argazki-muntaketa da. Ez du haien jatorrizko kokapena erreproduzitzen, eta ez du fatxada bere horretan erakusten."
+      },
+      "precision": {
+        "es": "Punto de la iglesia, no de la cámara.",
+        "eu": "Elizaren puntua da, ez kamerarena."
+      },
+      "author": "Gerardo López de Guereñu Galarraga",
+      "group": "lasarte"
     }
   ]
 }
