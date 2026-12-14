@@ -679,7 +679,7 @@ function renderStories(){
 moreStories.onclick=()=>{
  const index=$('storyCards').childElementCount;
  shown+=8;renderStories();
- $('storyCards').children[index]?.focus();
+ $('storyCards').children[index]?.querySelector('a')?.focus();
 };
 for(const id of ['storyFilter','bookGroup','storyOrder']){
  $(id).addEventListener(id==='storyFilter'?'input':'change',()=>{shown=8;renderStories()});

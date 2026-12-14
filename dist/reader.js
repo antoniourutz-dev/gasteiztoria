@@ -6,6 +6,16 @@
   const sources = document.getElementById('sources');
   const params = new URLSearchParams(location.search);
   const figures = [...document.querySelectorAll('figure')];
+  const lang = document.documentElement.lang;
+  for (const figure of figures) {
+    const photo = figure.querySelector('img')?.getAttribute('src')?.match(/city\/photos\/([a-z0-9-]+)\.webp$/);
+    if (!photo) continue;
+    const link = document.createElement('a');
+    link.className = 'openPrint';
+    link.href = '../?lang='+lang+'#argazkia/'+photo[1];
+    link.textContent = lang==='eu' ? 'Ireki argazkitegian →' : 'Abrir en la fototeca →';
+    figure.append(link);
+  }
   let view = Number(params.get('photo')) || 0;
   if (!figures[view]) view = 0;
   sources.open = params.has('sources');

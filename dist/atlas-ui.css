@@ -93,3 +93,24 @@
 }
 #lab #yearLabels[hidden],#lab.quiet #yearLabels,#lab.picking #yearLabels{display:none}
 #lab #drawer #mobileLayers #explore[hidden]{display:none}
+
+/* Album entry points and the shared comparison handle. */
+#lab #grip{padding:0;width:46px;height:46px;border:2px solid var(--paper);box-shadow:0 1px 9px #0c211f80}
+#lab #grip:focus-visible{outline:3px solid var(--rust)}
+#lab #grip[aria-valuenow="0"]{left:23px}
+#lab #grip[aria-valuenow="100"]{left:-23px}
+#lab #yearLabels span:first-child,#lab #bar #left{background:#f6ead3}
+#lab #yearLabels span{font-variant-numeric:tabular-nums}
+#lab #viewer h2,#lab #mapTrips h3{font:500 27px/1.1 var(--serif);letter-spacing:-.03em}
+#lab #info p{font-size:15px}
+#mapTrips{margin:12px 0 6px;padding-top:12px;border-top:1px solid var(--line)}
+#lab #mapTrips h3{margin:2px 0 8px}
+#lab #mapTrips a{display:flex;align-items:center;gap:10px;min-height:44px;padding:5px 0;text-decoration:none}
+#mapTrips small{margin-left:auto;color:var(--rust);font-weight:600;white-space:nowrap}
+#mapTrips img{object-fit:cover;width:46px;height:36px;border-radius:4px}
+#lab #mapTrips a:hover{text-decoration:underline}
+#lab #mapTrips a:last-child{color:var(--rust)}
+#lab .photoActions{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;justify-content:space-between}
+#lab .photoActions .saveItem,#lab #viewer .saveItem{color:var(--rust);padding-inline:0 6px;background:transparent}
+#lab #viewer .saveItem{margin-left:14px}
+#lab #info .photoActions a{font-size:14px}

@@ -1,4 +1,5 @@
 """Street View smoke test against a running site. No Google request leaves the browser."""
+import os
 import sys
 from urllib.parse import parse_qs, urlparse
 from playwright.sync_api import sync_playwright
@@ -47,4 +48,4 @@ def run(browser, base):
 
 if __name__ == '__main__':
     with sync_playwright() as pw:
-        run(pw.chromium.launch(), sys.argv[1].rstrip('/'))
+        run(pw.chromium.launch(executable_path=os.getenv("CHROMIUM_PATH")), sys.argv[1].rstrip('/'))

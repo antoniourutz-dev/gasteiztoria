@@ -172,6 +172,7 @@ function photoReader(p){
  const [lng,lat]=ll(p.anchor);a.href=streetURL({lng,lat});a.target='_blank';a.rel='noopener noreferrer';
  if(p.raw.id.startsWith('dato-'))a.href+='&heading=184&pitch=0';
  dlg.append(close,tag('h2',nameOf(p)),pair,tag('p',txt(p.raw.caption)),tag('p',t('El círculo señala el entorno en la vista aérea de 2025. La fecha y el ángulo de Street View pueden variar.','Zirkuluak ingurua erakusten du 2025eko aireko irudian. Street View-ren data eta angelua bestelakoak izan daitezke.')),a);
+ dlg.append(Bookmarks.button('photo/'+p.raw.id,lang,nameOf(p)));
  dlg.showModal();
 }
 

@@ -32,6 +32,7 @@
   <script defer src="atlas-search.js"></script>
   <script defer src="bookmarks.js"></script>
   <script defer src="app.js"></script>
+  <script defer src="walks.js"></script>
   <script defer src="visits.js"></script>
   <script defer src="archive.js"></script>
 </head>
@@ -155,9 +156,8 @@
         <option value="old" data-es="Más antiguas primero">Zaharrenak lehenik</option>
         <option value="new" data-es="Más recientes primero">Berrienak lehenik</option>
       </select>
-      <button id="clearPhotos" data-es="Limpiar filtros">Garbitu iragazkiak</button>
     </div>
-    <p id="photoCount" role="status"></p><div id="photoGrid" class="tiles"></div>
+    <div class="photoStatus"><p id="photoCount" role="status"></p><button id="clearPhotos" data-es="Limpiar filtros">Garbitu iragazkiak</button></div><div id="photoGrid" class="tiles"></div>
     <button id="morePhotos" class="outline" hidden data-es="Ver más fotos">Ikusi argazki gehiago</button>
   </section>
   <section class="wrap library" data-page="saved" id="gordeak" hidden>
@@ -199,10 +199,14 @@
       <figcaption></figcaption>
     </figure>
   </section>
-    <section class="wrap localLinks">
-      <h2 data-es="Recorre la ciudad">Ezagutu hiria</h2>
+    <section class="wrap localLinks" id="ibilaldiak">
+      <div class="sectionLine">
+        <h2 data-es="Recorre la ciudad">Ezagutu hiria</h2>
+        <a data-view="walk=all" href="atlas-02?walk=all"><i data-icon="map"></i><span data-es="Ver paseos">Ibilaldiak</span></a>
+      </div>
+      <div id="walkList"></div>
       <div class="cityLinks">
-        <a data-view="walk=all" href="atlas-02?walk=all" data-es="Paseos históricos">Ibilaldi historikoak</a>
+        <a data-view="layer=photos" href="atlas-02?layer=photos" data-es="Fotos en el mapa">Argazkiak mapan</a>
         <a data-view="layer=district" href="atlas-02?layer=district" data-es="Barrios">Auzoak</a>
         <a data-view="layer=murals" href="atlas-02?layer=murals" data-es="Murales">Horma irudiak</a>
         <a data-view="layer=shops" href="atlas-02?layer=shops" data-es="Comercios">Dendak</a>
@@ -242,7 +246,7 @@
       <p data-t="lostNote">Desagertutako eta eraldatutako lekuak. Urteak irekierari, eraispenari edo beste aldaketa bati dagozkio. Mapako kokapen batzuk gutxi gorabeherakoak dira.</p>
       <div id="memoryList"></div>
     </details>
-    <div class="hundredGrid" id="storyCards"></div>
+    <div class="tiles" id="storyCards"></div>
     <button id="moreStories" type="button" aria-controls="storyCards" aria-expanded="false">+</button>
     <p role="status" id="noStories" hidden data-t="noStories">Ez dago emaitzarik. Saiatu beste izen batekin edo ireki atlasa.</p>
     <a href="#jauziak" data-t="jumpsEntry">Ikusi hiriaren 3 jauziak</a>
@@ -437,6 +441,7 @@
 <footer>
   <div class="wrap">
     <a href="#hasiera" class="footBrand">Gasteiztoria</a>
+    <a href="#ibilaldiak" data-es="Paseos">Ibilaldiak</a>
     <a href="#lehen" data-es="Antes y ahora">Lehen eta orain</a>
     <a href="#egunekoa" data-es="Historia del día">Eguneko istorioa</a>
     <a href="#ba-al" id="factJump">Bitxikeriak</a>

@@ -158,9 +158,13 @@
  document.addEventListener('click',ev=>{
   const a=ev.target.closest('a[href^="#kaleak/"]');
   if(!a||ev.defaultPrevented||ev.ctrlKey||ev.metaKey||ev.altKey||ev.shiftKey)return;
-  ev.preventDefault();returnFocus=a;
-  history.pushState({streetReader:true},'',a.hash);sync();
+  ev.preventDefault();openStreetReader(a.hash,a);
  });
+ function openStreetReader(hash,source){
+  returnFocus=source;
+  history.pushState({streetReader:true},'',hash);sync();
+ }
+ window.openStreetReader=openStreetReader;
  window.addEventListener('popstate',sync);
  window.addEventListener('hashchange',sync);
  window.renderKaleak=render;

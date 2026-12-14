@@ -35,7 +35,24 @@ const AtlasUI = (() => {
     ctx.fillStyle = '#fffaf1'; ctx.fillText(id.slice(6),38,47,59);
     m.addImage(id,ctx.getImageData(0,0,76,76),{pixelRatio:2});
   }
+  function collections() {
+    const root = $('mapTrips');
+    root.append(tag('h3',t('Antes y ahora','Lehen eta orain')));
+    for (const stop of TimeTrip.stops) {
+      const row = tag('a',''), img = tag('img','');
+      img.alt = ''; img.loading = 'lazy';
+      img.src = 'city/'+stop.id+'-'+stop.year+'.webp';
+      row.href = 'atlas-02?'+new URLSearchParams({lang,compare:1,left:stop.year,right:2025,v:stop.camera});
+      row.append(img,tag('span',stop[lang][0]),tag('small',stop.year+' / 2025'));
+      root.append(row);
+    }
+    const saved = tag('a',t('Mis guardados','Gordetakoak')+' →');
+    saved.href = './?lang='+lang+'#gordeak';
+    root.append(saved);
+  }
   function mount() {
+    collections();
+    $('grip').innerHTML = '<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5m8-10 5 5-5 5M3 12h18"/></svg>';
     const mobile = matchMedia('(max-width: 1050px), (max-height: 560px)');
     function layout() {
       if (mobile.matches) $('mobileLayers').append(dock,guide);
