@@ -97,3 +97,10 @@ body:has(.scan[open]){overflow:hidden}
  .reader header .shell{width:91%;gap:0}
  .reader header nav a,.reader header nav a[aria-current=true]{min-width:32px;padding:0 4px}
 }
+.reader .documents{scroll-margin-top:94px}
+.reader .documents a{display:grid;gap:6px;border-bottom:1px solid var(--line);padding:16px 0;text-decoration:none;font:470 16px/1.45 var(--sans)}
+.reader .documents strong{color:var(--rust)}
+.reader .documents a:hover strong,.reader .returnShow:hover{text-decoration:underline}
+.reader .documents small{color:var(--muted);overflow-wrap:anywhere}
+.reader .documents .returnShow{border:0;font-weight:650}
+@media(min-width:1051px) and (max-width:1220px){.reader .readingNav a{font-size:14px}.reader header .readingNav{gap:12px}.reader .wordmark{font-size:28px}}

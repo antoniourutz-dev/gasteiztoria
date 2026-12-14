@@ -25,8 +25,8 @@ def discoveries(page, base):
     expect(page.locator('#coverCaption')).to_contain_text('1920')
     page.locator('.panorama').evaluate("image => image.decode()")
     snapshot(page, 'portada')
-    expect(page.locator('#walkList a')).to_have_count(4)
-    for i, walk in enumerate(['muinoa','trena','arratsaldea','azoka']):
+    expect(page.locator('#walkList a')).to_have_count(6)
+    for i, walk in enumerate(['muinoa','trena','arratsaldea','azoka','senda','postas']):
         params = parse_qs(urlparse(page.locator('#walkList a').nth(i).get_attribute('href')).query)
         assert params['walk'] == [walk] and params['place'][0]
 
@@ -160,7 +160,7 @@ def collections(page, base, width):
     page.locator('#query').fill('cuadernos')
     expect(page.locator('#results a[href="#industria"]')).to_be_visible()
     page.locator('#query').fill('paseos')
-    expect(page.locator('#results a[href*="walk="]')).to_have_count(4)
+    expect(page.locator('#results a[href*="walk="]')).to_have_count(6)
     page.keyboard.press('Escape')
     page.goto(base+'/?lang=es&dia=dato19#egunez')
     page.locator('#egunez figure a').click()
@@ -327,6 +327,57 @@ def atlas(page,base,width):
     page.wait_for_function('map.readyForAtlas && !map.isMoving() && !map.getSource("live")')
 
 
+def museum(page,base,width):
+    page.goto(base+'/?lang=es#erakusketa',wait_until='domcontentloaded')
+    expect(page.locator('#contactSheet button')).to_have_count(12)
+    expect(page.locator('#showStories a')).to_have_count(7)
+    page.locator('#displayPrint').evaluate('e=>e.decode()')
+    snapshot(page,'exhibition')
+    page.locator('#inspectPrint').click()
+    expect(page.locator('#inspectButton')).to_have_attribute('aria-pressed','true')
+    page.locator('#nextPrint').click()
+    expect(page.locator('#wallLabel')).to_contain_text('Kolkay')
+    expect(page.locator('#inspectPrint')).to_have_attribute('aria-pressed','false')
+    page.locator('#nextPrint').press('ArrowRight')
+    expect(page.locator('#wallLabel')).to_contain_text('Francisco')
+    page.locator('#openPrint').click()
+    expect(page.locator('#frameCount')).to_contain_text('3 / 12')
+    page.keyboard.press('Escape')
+    expect(page.locator('#lightbox')).not_to_be_visible()
+    page.locator('#nextPrint').click()
+    expect(page.locator('#wallLabel')).to_contain_text('catedral')
+    page.locator('#printLinks .actionLink').click()
+    expect(page.locator('#view1')).to_be_visible()
+    expect(page.locator('#documents a[target]')).to_have_count(2)
+    page.locator('header a[lang="eu"]').click()
+    expect(page.locator('#view1')).to_be_visible()
+    page.locator('.returnShow').click()
+    expect(page.locator('#printNumber')).to_have_text('04 / 12')
+    page.locator('#erakusketa a[href="#bilduma"]').click()
+    expect(page.locator('#recordList details')).to_have_count(106)
+    expect(page.locator('#recordList section')).to_have_count(8)
+    page.locator('#recordText').fill('chocolates')
+    expect(page.locator('#recordList summary').first).to_contain_text('Ochoa')
+    page.locator('#recordList summary').first.click()
+    expect(page.locator('#recordList .references a').first).to_be_visible()
+    page.locator('[data-lang=es]').click()
+    expect(page.locator('#recordList .recordBody')).to_contain_text('Cima')
+    page.locator('#resetRecords').click()
+    page.locator('#recordScope').select_option('all')
+    expect(page.locator('#recordList details')).to_have_count(306)
+    page.locator('#recordGroup').select_option('0')
+    expect(page.locator('#recordList section')).to_have_count(1)
+    page.locator('#recordText').fill('mariturri')
+    page.locator('#recordList summary').first.click()
+    expect(page.locator('.recordActions a.actionLink').first).to_have_attribute('href','atlas-02?lang=es&place=mutatio-mariturri-armentum&layer=heritage')
+    assert page.evaluate('document.body.scrollWidth <= innerWidth+1')
+    page.locator('#openSearch').click()
+    page.locator('#query').fill('escogedora')
+    expect(page.locator('#results a[href*="#documents"]').first).to_be_visible()
+    page.keyboard.press('Escape')
+    expect(page.locator('#finder')).not_to_be_visible()
+
+
 def run(pw, engine, base):
     options = {}
     if engine == 'chromium':
@@ -340,6 +391,8 @@ def run(pw, engine, base):
         errors = []
         page.on('pageerror', lambda e: errors.append(str(e)))
         try:
+            museum(page,base,width)
+            print(engine,width,"museum OK",flush=True)
             collections(page,base,width)
             print(engine,width,"collections OK",flush=True)
             discoveries(page,base)

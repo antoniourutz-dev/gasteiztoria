@@ -611,5 +611,430 @@ const cityStories = [
     "cover": "city/photos/magisterio-villa-nieves-99573.webp",
     "featured": false,
     "credit": "Alberto Schommer Koch · Photo Araba"
+  },
+  {
+    "id": "naiperas",
+    "title": {
+      "es": "Cuando el dorso delata la carta",
+      "eu": "Karta bizkarraldetik ezagutuz gero"
+    },
+    "lead": {
+      "es": "Imagina que, antes de darle la vuelta, ya sabes qué carta te ha tocado. Bastaría una pequeña mancha en el dorso. Ahora mira la cantidad de mesas que hay en esta sala de San Cristóbal.",
+      "eu": "Imajinatu karta irauli aurretik badakizula zein egokitu zaizun. Atzealdeko orban txiki bat nahikoa litzateke. Begiratu orain zenbat mahai dauden San Kristobalgo areto honetan."
+    },
+    "places": [
+      "fournier-primer-taller-plaza-nueva",
+      "foto/fournier-revisado-5063"
+    ],
+    "name": {
+      "es": "Las naiperas de Fournier",
+      "eu": "Fournierren karta-langileak"
+    },
+    "period": "1950–1970",
+    "start": 1950,
+    "aliases": [
+      "baraja",
+      "naipes",
+      "escogedora",
+      "Adurza",
+      "Adurtza",
+      "San Cristóbal",
+      "karta sorta",
+      "Bendaña"
+    ],
+    "cover": "city/photos/fournier-revisado-5063.webp",
+    "featured": false,
+    "credit": "Fondo Alfaro-Fournier (autor no indicado / egilea zehaztu gabe) · Photo Araba",
+    "exhibit": [
+      "fournier-revisado-5063"
+    ],
+    "documents": [
+      {
+        "archive": 5061,
+        "ref": "ATHA-ALF-E01-P48-N01",
+        "title": {
+          "es": "La escogedora",
+          "eu": "Karta-hautatzailea"
+        },
+        "note": {
+          "es": "Acércate a la tarea que apenas se distingue al fondo de la sala.",
+          "eu": "Ikusi gertutik aretoaren hondoan apenas antzematen den lana."
+        }
+      },
+      {
+        "archive": 5074,
+        "ref": "ATHA-ALF-E23-P10-N03",
+        "title": {
+          "es": "La máquina de cortar",
+          "eu": "Ebakitzeko makina"
+        },
+        "note": {
+          "es": "Fíjate en cuánto espacio ocupa la máquina sobre la mesa de trabajo.",
+          "eu": "Erreparatu makinak lan-mahaian hartzen duen lekuari."
+        }
+      },
+      {
+        "archive": 5062,
+        "ref": "ATHA-ALF-E01-P49-N01",
+        "title": {
+          "es": "El empaquetado",
+          "eu": "Paketatzea"
+        },
+        "note": {
+          "es": "La baraja ya reunida pasa por las manos de otra trabajadora.",
+          "eu": "Karta sorta osatua beste langile baten eskuetatik igarotzen da."
+        }
+      }
+    ]
+  },
+  {
+    "id": "azoka",
+    "title": {
+      "es": "El puesto que cabía entre dos columnas",
+      "eu": "Bi zutaberen artean kabitzen zen postua"
+    },
+    "lead": {
+      "es": "En el cesto del primer plano se lee «Francisco». ¿Era el nombre del vendedor, del dueño del cesto o de alguien que lo había prestado? La foto nos deja la pregunta.",
+      "eu": "Lehen planoko saskian «Francisco» irakur daiteke. Saltzailearen izena ote zen, saskiaren jabearena ala hura maileguan utzi zuen norbaitena? Argazkiak galdera zabalik uzten du."
+    },
+    "places": [
+      "plaza-nueva",
+      "plaza-santa-maria",
+      "foto/plaza-nueva-mercado-1970",
+      "foto/santa-maria-mercado-navidad-1985"
+    ],
+    "name": {
+      "es": "Dos días de mercado",
+      "eu": "Bi azoka egun"
+    },
+    "period": "1960–1985",
+    "start": 1960,
+    "aliases": [
+      "Plaza de España",
+      "mercado de Navidad",
+      "Gabonetako azoka",
+      "Plaza Berria",
+      "Santa María"
+    ],
+    "cover": "city/photos/plaza-nueva-mercado-1970.webp",
+    "featured": false,
+    "credit": "Alberto Schommer Koch · Photo Araba",
+    "exhibit": [
+      "plaza-nueva-mercado-1970",
+      "santa-maria-mercado-navidad-1985"
+    ],
+    "documents": [
+      {
+        "archive": 58055,
+        "ref": "ATHA-GUE-CD-22117",
+        "title": {
+          "es": "Carros bajo la nieve",
+          "eu": "Gurdiak elurretan"
+        },
+        "note": {
+          "es": "Busca los soportales detrás de la fila de carros de la plaza de España.",
+          "eu": "Bilatu Espainia plazako arkupeak gurdi ilararen atzean."
+        }
+      },
+      {
+        "archive": 160253,
+        "ref": "ATHA-SCH-PC-25924–25926",
+        "title": {
+          "es": "El nuevo mercado de Santa Bárbara",
+          "eu": "Santa Barbarako azoka berria"
+        },
+        "note": {
+          "es": "Compara los puestos al aire libre con el edificio construido para la venta.",
+          "eu": "Alderatu kaleko postuak eta saltzeko eraikitako eraikina."
+        }
+      }
+    ]
+  },
+  {
+    "id": "loma",
+    "title": {
+      "es": "Cruzar entre los coches",
+      "eu": "Auto artean, beste aldera"
+    },
+    "lead": {
+      "es": "Por el borde inferior izquierdo asoma el capó de un coche. Si estuvieras detrás del volante, ¿a quién tendrías que dejar pasar?",
+      "eu": "Beheko ezker ertzean auto baten kapota ageri da. Bolantearen atzean egongo bazina, nori utziko zenioke pasatzen?"
+    },
+    "places": [
+      "plaza-general-loma",
+      "convento-san-antonio",
+      "foto/general-loma-1974-99462"
+    ],
+    "name": {
+      "es": "Plaza del General Loma",
+      "eu": "Loma Jeneralaren plaza"
+    },
+    "period": "1908–1974",
+    "start": 1908,
+    "aliases": [
+      "Kolkay",
+      "tráfico",
+      "autobuses",
+      "San Antonio",
+      "jostailuak"
+    ],
+    "cover": "city/photos/general-loma-1974-99462.webp",
+    "featured": false,
+    "credit": "Alberto Schommer Koch · Photo Araba",
+    "exhibit": [
+      "general-loma-1974-99462"
+    ],
+    "documents": [
+      {
+        "archive": 114935,
+        "ref": "AHPA-POS-00017",
+        "title": {
+          "es": "La postal de 1908",
+          "eu": "1908ko postala"
+        },
+        "note": {
+          "es": "Localiza la torre de San Miguel y busca la escritura en ambas caras.",
+          "eu": "Kokatu San Migel dorrea eta bilatu bi aldeetako idazkera."
+        }
+      },
+      {
+        "archive": 99464,
+        "ref": "ATHA-SCH-PC-24018",
+        "title": {
+          "es": "En la parada del autobús",
+          "eu": "Autobus geltokian"
+        },
+        "note": {
+          "es": "Otra forma de ocupar la plaza, esta vez esperando el autobús urbano.",
+          "eu": "Plazan egoteko beste modu bat, oraingoan hiriko autobusaren zain."
+        }
+      }
+    ]
+  },
+  {
+    "id": "lasarte",
+    "title": {
+      "es": "La raya que atraviesa la piedra",
+      "eu": "Harria zeharkatzen duen marra"
+    },
+    "lead": {
+      "es": "Entre las dos figuras hay una línea vertical. Síguela de arriba abajo. A mitad de camino, las juntas de la piedra dejan de coincidir. ¿Qué ha pasado en esa pared?",
+      "eu": "Bi irudien artean marra bertikal bat dago. Jarraitu goitik behera. Erdibidean, harrien arteko junturak ez datoz bat. Zer gertatu da horma horretan?"
+    },
+    "places": [
+      "iglesia-asuncion-lasarte",
+      "foto/lasarte-anunciacion-montaje-56698",
+      "foto/lasarte-portada-tardia-49302"
+    ],
+    "name": {
+      "es": "La Anunciación de Lasarte",
+      "eu": "Lasarteko Deikundea"
+    },
+    "period": "1940–1960",
+    "start": 1940,
+    "aliases": [
+      "fotomontaje",
+      "Apostolado",
+      "erromanikoa",
+      "románico"
+    ],
+    "cover": "city/photos/lasarte-anunciacion-montaje-56698.webp",
+    "featured": false,
+    "credit": "Gerardo López de Guereñu Galarraga · Photo Araba",
+    "exhibit": [
+      "lasarte-anunciacion-montaje-56698",
+      "lasarte-portada-tardia-49302"
+    ],
+    "documents": [
+      {
+        "archive": 27427,
+        "ref": "ATHA-BAC-CD-30749",
+        "title": {
+          "es": "Una ventana de Lasarte",
+          "eu": "Lasarteko leiho bat"
+        },
+        "note": {
+          "es": "Cambia de colección y compara el encuadre de la ventana con el montaje.",
+          "eu": "Aldatu bildumaz eta alderatu leihoaren enkoadraketa eta muntaketa."
+        }
+      }
+    ]
+  },
+  {
+    "id": "ihurre",
+    "title": {
+      "es": "Una palabra al pie del retablo",
+      "eu": "Hitz bat erretaularen oinean"
+    },
+    "lead": {
+      "es": "Antes de mirar las coronas, baja los ojos hasta la última línea de la imagen. Alguien dejó escrito el nombre de la escena. Todavía se lee, letra a letra, «Coronación».",
+      "eu": "Koroak aztertu aurretik, jaitsi begirada irudiaren azken lerroraino. Norbaitek eszenaren izena idatzita utzi zuen. Oraindik irakur daiteke, letraz letra, «Coronación»."
+    },
+    "places": [
+      "santiago-ihurre-retablo",
+      "san-miguel-santo-cristo-abetxuko",
+      "foto/ihurre-retablo-coronacion-67888",
+      "foto/abetxuko-san-miguel-ventana-70265"
+    ],
+    "name": {
+      "es": "De Ihurre a Abetxuko",
+      "eu": "Ihurretik Abetxukura"
+    },
+    "period": "1940–1960",
+    "start": 1940,
+    "aliases": [
+      "Yurre",
+      "Coronación",
+      "Santiago",
+      "retablo gótico",
+      "koroatzea"
+    ],
+    "cover": "city/photos/ihurre-retablo-coronacion-67888.webp",
+    "featured": false,
+    "credit": "López de Guereñu · Photo Araba",
+    "exhibit": [
+      "ihurre-retablo-coronacion-67888",
+      "abetxuko-san-miguel-ventana-70265"
+    ],
+    "documents": [
+      {
+        "archive": 66085,
+        "ref": "ATHA-GUE-CD-08565",
+        "title": {
+          "es": "La pila de Santiago de Ihurre",
+          "eu": "Ihurreko Santiagoko bataiarria"
+        },
+        "note": {
+          "es": "Compara la copa lisa con las molduras que ciñen el pie.",
+          "eu": "Alderatu ontzi leuna eta oinaren inguruko moldurak."
+        }
+      },
+      {
+        "archive": 69075,
+        "ref": "ATHA-GUE-CD-22413",
+        "title": {
+          "es": "Retablo de San Miguel de Abetxuko",
+          "eu": "Abetxukuko San Migelen erretaula"
+        },
+        "note": {
+          "es": "Entra en la iglesia de la segunda imagen y busca a San Miguel en lo alto.",
+          "eu": "Sartu bigarren argazkiko elizan eta bilatu San Migel goialdean."
+        }
+      }
+    ]
+  },
+  {
+    "id": "san-prudentzio",
+    "title": {
+      "es": "Un santo a dos alturas",
+      "eu": "Santu bera bi altueratan"
+    },
+    "lead": {
+      "es": "Al llegar a Armentia se ve a San Prudencio de cuerpo entero. Un poco más allá, para volver a encontrarlo, hay que alzar la vista por encima de una puerta.",
+      "eu": "Armentiara iristean, San Prudentzio gorputz osoz ageri da. Pixka bat aurrerago, berriz aurkitzeko, ate baten gainera jaso behar da begirada."
+    },
+    "places": [
+      "monumento-san-prudencio-armentia-1940",
+      "palacio-casa-del-santo-armentia-1806",
+      "basilica-san-prudencio-san-andres-armentia",
+      "foto/armentia-monumento-san-prudencio-63377",
+      "foto/armentia-casa-santo-58085"
+    ],
+    "name": {
+      "es": "San Prudencio en Armentia",
+      "eu": "San Prudentzio Armentian"
+    },
+    "period": "1806–1940",
+    "start": 1806,
+    "aliases": [
+      "San Prudencio",
+      "Olaguíbel",
+      "Casa del Santo",
+      "erromeria"
+    ],
+    "cover": "city/photos/armentia-monumento-san-prudencio-63377.webp",
+    "featured": false,
+    "credit": "Gerardo López de Guereñu Galarraga · Photo Araba",
+    "exhibit": [
+      "armentia-monumento-san-prudencio-63377",
+      "armentia-casa-santo-58085"
+    ],
+    "documents": [
+      {
+        "archive": 277816,
+        "ref": "ATHA-DIC-PP-02076…",
+        "title": {
+          "es": "La basílica y la casa",
+          "eu": "Basilika eta etxea"
+        },
+        "note": {
+          "es": "Cinco imágenes para distinguir los dos edificios que comparten el nombre del santo.",
+          "eu": "Santuaren izena daramaten bi eraikinak bereizteko bost irudi."
+        }
+      },
+      {
+        "archive": 149575,
+        "ref": "ATHA-LYP-NP120-01221-31",
+        "title": {
+          "es": "La romería de 1990",
+          "eu": "1990eko erromeria"
+        },
+        "note": {
+          "es": "Del monumento a la gente que se reunió en las campas en abril.",
+          "eu": "Monumentutik apirilean zelaietan elkartu zen jendearengana."
+        }
+      }
+    ]
+  },
+  {
+    "id": "museos",
+    "title": {
+      "es": "Del paso de cebra al jardín",
+      "eu": "Zebra-bidetik lorategira"
+    },
+    "lead": {
+      "es": "Para entrar en un museo hay que cruzar un paso de cebra. Para entrar en el otro, rodear un parterre. En las dos fotografías, el recorrido del visitante empieza antes de llegar a la puerta.",
+      "eu": "Museo batean sartzeko zebra-bidea gurutzatu behar da. Bestean, lore sail bat inguratu. Bi argazkietan, bisitariaren ibilbidea atera iritsi aurretik hasten da."
+    },
+    "places": [
+      "augustin-zulueta",
+      "otxanda",
+      "foto/otxanda-museo-1986-05313",
+      "foto/augustin-bellas-artes-1951-25385"
+    ],
+    "name": {
+      "es": "Dos museos de Álava",
+      "eu": "Arabako bi museo"
+    },
+    "period": "1951–1986",
+    "start": 1951,
+    "aliases": [
+      "Museo de Ciencias Naturales",
+      "Otxanda",
+      "Bellas Artes",
+      "Bendaña",
+      "Arte Ederrak"
+    ],
+    "cover": "city/photos/otxanda-museo-1986-05313.webp",
+    "featured": false,
+    "credit": "Fondo Diputación, autor no indicado / egilea zehaztu gabe · Photo Araba",
+    "exhibit": [
+      "otxanda-museo-1986-05313",
+      "augustin-bellas-artes-1951-25385"
+    ],
+    "documents": [
+      {
+        "archive": 159991,
+        "ref": "ATHA-SCH-PC-25389",
+        "title": {
+          "es": "Otra vista del palacio",
+          "eu": "Jauregiaren beste ikuspegi bat"
+        },
+        "note": {
+          "es": "Busca los balcones que te han servido de referencia desde el jardín.",
+          "eu": "Bilatu lorategitik erreferentzia gisa hartu dituzun balkoiak."
+        }
+      }
+    ]
   }
 ];

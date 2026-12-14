@@ -127,3 +127,23 @@ las colecciones guardadas y la posición de las paradas respecto al panel.
 Para generar capturas de control de los recorridos, define la variable
 `ARCHIVE_SNAPSHOTS` con un directorio de salida al ejecutar
 `scripts/test_archive.py`. Usa directorios distintos para cada navegador.
+
+## Exposición fotográfica y fichas
+
+La exposición «Vitoria de cerca» se abre en `#erakusketa`. Cada imagen
+admite una dirección permanente como `#erakusketa/fournier-revisado-5063`.
+Las coordenadas de detalle en `dist/museum.js` se expresan como porcentajes
+del ancho y alto de la imagen completa. La ampliación conserva el original.
+
+En `editorial/stories.json`, cada relato de esta serie tiene una lista de
+`documents`. Incluye el identificador de Photo Araba, la signatura, un título
+y una nota en cada lengua. Son enlaces a las fichas del archivo foral. Se
+muestran separados de las fotografías alojadas en el sitio. Al cambiar los
+relatos, ejecutar `python3 scripts/build_stories.py`. Al cambiar las fotos
+asociadas a lugares, ejecutar también `python3 scripts/build_ehun.py`.
+
+La ruta `#bilduma` agrupa la selección de 106 incorporaciones en ocho temas
+mediante los identificadores de `dist/accessions.js`. «Colección completa»
+utiliza todas las etapas de `dist/city/history-layers.json`. Ambas vistas
+comparten descripciones y fuentes con el atlas. Las pruebas incluyen
+`node scripts/test-museum.cjs` y el recorrido de `scripts/test_archive.py`.

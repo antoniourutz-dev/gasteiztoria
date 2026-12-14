@@ -67,7 +67,7 @@
   menu.id='readingNav';
   menu.setAttribute('aria-label',tr('Navegación','Nabigazioa'));
   for(const [path,es,eu] of [
-    ['','Inicio','Hasiera'],['atlas','Atlas','Atlasa'],['istorioak','Historias','Istorioak'],
+    ['','Inicio','Hasiera'],['atlas','Atlas','Atlasa'],['erakusketa','Exposición','Erakusketa'],['istorioak','Historias','Istorioak'],
     ['argazkiak','Fototeca','Argazkitegia'],['egunez','Hemeroteca','Hemeroteka'],['koadernoak','Cuadernos','Koadernoak']
   ]){
     const a=node('a',tr(es,eu));
@@ -126,7 +126,13 @@
     if (sources.open) url.searchParams.set('sources', '1');
     else url.searchParams.delete('sources');
     history.replaceState(null, '', url);
-    for (const link of links) link.search = url.search;
+    for (const link of links) {
+      link.search = url.search;
+      link.hash = url.hash;
+    }
+    const back = document.querySelector('.returnShow');
+    const original = figures[view]?.querySelector('.openPrint');
+    if(back && original)back.hash=original.hash.replace('#argazkia/','#erakusketa/');
   }
 
   function show(index) {

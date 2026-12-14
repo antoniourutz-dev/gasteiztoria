@@ -36,6 +36,9 @@
   <script defer src="walks.js"></script>
   <script defer src="visits.js"></script>
   <script defer src="notebooks.js"></script>
+  <link rel="stylesheet" href="museum.css">
+  <script defer src="accessions.js"></script>
+  <script defer src="museum.js"></script>
   <script defer src="archive.js"></script>
   <script defer src="reader.js"></script>
 </head>
@@ -47,10 +50,12 @@
     <nav id="navigation" aria-label="Nabigazioa" data-label="menu">
       <a href="#hasiera" data-es="Inicio">Hasiera</a>
       <a href="atlas-02" data-atlas data-t="navAtlas">Atlasa</a>
+      <a href="#erakusketa" data-es="Exposición">Erakusketa</a>
       <a href="#istorioak" data-es="Historias">Istorioak</a>
       <a href="#argazkiak" data-es="Fototeca">Argazkitegia</a>
       <a href="#egunez" data-es="Hemeroteca">Hemeroteka</a>
       <a href="#koadernoak" data-es="Cuadernos">Koadernoak</a>
+      <a class="compactLink" href="#bilduma" data-es="Fichas históricas">Historia fitxak</a>
       <a class="compactLink" href="#lehen" data-es="Antes y ahora">Lehen eta orain</a>
       <a class="compactLink" href="#ibilaldiak" data-es="Paseos">Ibilaldiak</a>
     </nav>
@@ -115,6 +120,17 @@
         </div>
       </div>
     </section>
+    <section class="wrap invitation" aria-labelledby="invitationTitle">
+      <a href="#erakusketa" class="opening">
+        <div class="openingPrint"><img src="city/photos/fournier-revisado-5063.webp" alt=""></div>
+        <div><p class="eyebrow" data-es="Exposición fotográfica">Argazki erakusketa</p>
+          <h2 id="invitationTitle" data-es="Vitoria de cerca">Gasteiz gertutik</h2>
+          <p data-es="Doce fotografías, siete historias. Empieza por una mesa vacía en la fábrica de naipes.">Hamabi argazki, zazpi istorio. Hasi karta lantegiko mahai huts batetik.</p>
+          <strong><span data-es="Entrar en la exposición">Sartu erakusketan</span><i data-icon="arrow"></i></strong>
+        </div>
+      </a>
+      <a class="openRecords" href="#bilduma"><span data-es="Nuevas incorporaciones">Gehitu berriak</span><strong data-es="106 fichas históricas">106 historia fitxa</strong><i data-icon="arrow"></i></a>
+    </section>
     <section class="wrap gateway">
       <div class="sectionLine">
         <h2 data-es="Explora el archivo">Arakatu artxiboa</h2>
@@ -151,6 +167,48 @@
       <small id="tripCredit"></small>
     </section>
   </div>
+  <section class="wrap exhibition" data-page="show" id="erakusketa" hidden>
+    <div class="museumHeading">
+      <div><p class="eyebrow" data-es="Exposición fotográfica">Argazki erakusketa</p>
+        <h2 data-es="Vitoria de cerca">Gasteiz gertutik</h2></div>
+      <a href="#bilduma"><span data-es="Fichas históricas">Historia fitxak</span><i data-icon="arrow"></i></a>
+    </div>
+    <div id="showcase">
+      <div class="printPanel">
+        <button id="inspectPrint" aria-pressed="false" aria-label="Xehetasuna ikusi" data-label-es="Ver detalle"><img id="displayPrint" alt=""></button>
+        <div class="printTools">
+          <button id="inspectButton" aria-pressed="false"><i data-icon="search"></i><span data-es="Ver detalle">Xehetasuna ikusi</span></button>
+          <a id="openPrint"><span data-es="Ficha y créditos">Fitxa eta kredituak</span><i data-icon="expand"></i></a>
+        </div>
+      </div>
+      <div class="wallText">
+        <div class="printNav">
+          <button class="iconBtn" id="prevPrint" data-icon="back" data-label-es="Foto anterior" aria-label="Aurreko argazkia"></button>
+          <span id="printNumber"></span>
+          <button class="iconBtn" id="nextPrint" data-icon="arrow" data-label-es="Foto siguiente" aria-label="Hurrengo argazkia"></button>
+        </div>
+        <div id="wallLabel" aria-live="polite"></div>
+        <div class="printLinks" id="printLinks"></div>
+      </div>
+    </div>
+    <div class="contactSheet" id="contactSheet" role="group" aria-label="Aukeratu argazkia" data-label-es="Elegir fotografía"></div>
+    <div class="museumHeading"><h3 data-es="Las historias de la exposición">Erakusketako istorioak</h3></div>
+    <div id="showStories"></div>
+  </section>
+  <section class="wrap exhibition" data-page="records" id="bilduma" hidden>
+    <div class="museumHeading">
+      <div><p class="eyebrow" data-es="Colección del atlas">Atlasaren bilduma</p>
+        <h2 data-es="Fichas históricas">Historia fitxak</h2></div>
+      <a href="#erakusketa"><span data-es="Exposición">Erakusketa</span><i data-icon="arrow"></i></a>
+    </div>
+    <div class="filters recordFilters">
+      <input id="recordText" type="search" data-label-es="Lugar, palabra o fecha" aria-label="Lekua, hitza edo data" placeholder="Lekua, hitza edo data">
+      <select id="recordScope" data-label-es="Colección" aria-label="Bilduma"></select>
+      <select id="recordGroup" data-label-es="Tema o etapa" aria-label="Gaia edo garaia"></select>
+    </div>
+    <div id="recordInfo" class="photoStatus"><p id="recordCount" role="status"></p><button id="resetRecords" data-es="Limpiar filtros">Garbitu iragazkiak</button></div>
+    <div id="recordList"></div>
+  </section>
   <section class="wrap library" data-page="photos" id="argazkiak" hidden>
     <div class="sectionLine"><h2 data-es="Fototeca">Argazkitegia</h2><a data-view="layer=photos" href="atlas-02?layer=photos"><i data-icon="map"></i><span data-es="Ver en el mapa">Ikusi mapan</span></a></div>
     <div id="eras" role="group" aria-label="Garaiaren arabera iragazi" data-label-es="Filtrar por época"></div>
@@ -197,7 +255,7 @@
       <p class="intro" id="dailyLead"></p>
       <div class="actions">
         <a class="primary" id="featuredStory" href="#istorioak" data-t="readStory">Irakurri istorioa →</a>
-        <a href="#istorioak" id="allJump">100 istorioak</a>
+        <a href="#istorioak" id="allJump">Istorio guztiak</a>
         <a href="#kaleak" id="kJump">Kale hauek hitz egingo balute ↓</a>
       </div>
     </div>
@@ -242,7 +300,7 @@
   <div data-page="stories" hidden>
   <section class="wrap stories" id="istorioak">
     <div class="collectionTop">
-      <h2 id="hundred">100 istorio</h2>
+      <h2 id="hundred">Istorioak</h2>
       <button class="surprise"><i data-icon="shuffle"></i><span data-es="Una historia al azar">Ausazko istorio bat</span></button>
     </div>
     <div class="storyFilters">
@@ -498,6 +556,8 @@
     <a href="#ba-al" id="factJump">Bitxikeriak</a>
     <a href="#prentsa" id="pressJump">Prentsa</a>
     <a href="#koadernoak" data-es="Cuadernos">Koadernoak</a>
+    <a href="#erakusketa" data-es="Exposición">Erakusketa</a>
+    <a href="#bilduma" data-es="Fichas históricas">Historia fitxak</a>
     <a href="#iturriak" data-es="Fuentes y créditos">Iturriak eta kredituak</a>
   </div>
 </footer>
