@@ -118,7 +118,7 @@ button:hover,select:hover,.glass>a:hover{background:#e5eee9}button[aria-pressed=
 <p id="sourceNote"></p><a id="classic" href="atlas-lab?lang=es">Atlas anterior</a></aside>
 <aside id="info" class="glass ui" tabindex="-1" hidden></aside>
 <div id="tools" class="glass ui"><button id="plus">+</button><button id="minus">−</button><button id="home">⌂</button><button id="north">↑</button><button id="pitch">3D</button></div>
-<div id="bar" class="glass ui"><div id="timeline"><span>1848</span><input id="timeRange" type="range" min="0" step="1"><span>2025</span><output id="timeValue"></output></div><small id="partial" hidden></small><button id="single">Explorar</button><button id="dual">Comparar</button><select id="left" hidden></select><button id="prev">‹</button><select id="right"></select><button id="next">›</button></div>
+<div id="bar" class="glass ui"><div id="timeline"><span>1848</span><input id="timeRange" name="timeRange" autocomplete="off" type="range" min="0" step="1"><span>2025</span><output id="timeValue"></output></div><small id="partial" hidden></small><button id="single">Explorar</button><button id="dual">Comparar</button><select id="left" name="left" autocomplete="off" hidden></select><button id="prev">‹</button><select id="right" name="right" autocomplete="off"></select><button id="next">›</button></div>
 <div id="copyStatus" role="status" hidden></div>
 <div id="credit">Eusko Jaurlaritza / Gobierno Vasco · GeoAraba · IGN · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a> · MapLibre</div>
 <div id="issue" role="status">Cargando · Kargatzen… <a href="atlas-lab">Atlas</a></div>
@@ -160,6 +160,8 @@ smallSearch.addEventListener('change',searchHint);searchHint();
 $('language').textContent=t('EU','ES');$('classic').href='atlas-lab?lang='+lang;
 const partial=new Set(['1848','1886','1888','1918','1928','1972','2003','2008-09']);
 const left=$('left'),right=$('right');
+// The permalink is authoritative, also on Back from a photo. History
+// restoration can otherwise match a year to an unrelated dynamic select.
 for(const select of [left,right]){
  for(const d of dates)select.add(new Option(d+(partial.has(d)?' *':''),d));
  const v=params.get(select.id);select.value=dates.includes(v)?v:select===left?'1932':'2025';

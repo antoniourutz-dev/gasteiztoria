@@ -306,6 +306,10 @@ def atlas(page,base,width):
     page.locator('#info .photoActions a').click()
     expect(page.locator('#shotDetail .saveItem')).to_have_attribute('aria-pressed','true')
     page.go_back(wait_until='domcontentloaded')
+    # Chromium can restore unrelated anonymous select fields on history traversal.
+    page.wait_for_function('map.readyForAtlas && !map.isMoving() && map.getZoom()>15')
+    expect(page.locator('#right')).to_have_value('2025')
+    assert page.evaluate('map.year') == '2025'
     expect(page.locator('#sourceNote')).to_contain_text('copia local')
     page.wait_for_function('!map.isMoving() && map.getZoom()>15 && !map.getSource("live")')
     page.locator('#find a').click()
