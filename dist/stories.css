@@ -49,7 +49,7 @@
 .stories{padding-block:46px}
 .collectionTop{margin-bottom:22px}
 .collectionTop h2{font-size:clamp(36px,4vw,56px)}
-.collectionTop input{font-size:16px;width:min(100%,320px);background:#fffdf8;border:1px solid #969e90;padding:12px 14px;border-radius:5px;color:inherit}
+.storyTools input{font-size:16px;width:min(100%,320px);background:#fffdf8;border:1px solid #969e90;padding:12px 14px;border-radius:5px;color:inherit}
 .storyGrid8{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 18px}
 .storyCard{text-decoration:none;display:block}
 .storyCard img{width:100%;aspect-ratio:1.56;object-fit:cover;display:block;background:var(--line)}
@@ -87,7 +87,7 @@
  .storyGrid8{gap:24px 12px}
  .storyCategory{font-size:11px}
  .storyCard h3{font-size:21px;overflow-wrap:anywhere}
- .collectionTop input{width:100%}
+ .storyTools input{width:100%}
 }
 @media(max-width:365px){.storyGrid8{grid-template-columns:1fr}}
 .storyTools{display:flex;flex-wrap:wrap;gap:8px;max-width:100%}

@@ -109,12 +109,13 @@ const Ehun=(()=>{
   byId('storyFilter').placeholder=eu?'Bilatu…':'Buscar…';
   const grid=byId('storyCards');grid.replaceChildren();
   for(const s of matches.slice(0,n)){
-   const a=link('',href(s,l));a.className='bookRow';
-   const copy=node('span'),img=node('img');
+   const card=node('article','','tile'),a=link('',href(s,l));
+   const frame=node('div','','tileImage'),img=node('img');
    img.loading='lazy';img.src=image(s);img.alt='';
    if(s.xy)img.style.objectPosition=s.xy.join('% ')+'%';
-   copy.append(node('small',s.name[l]),node('strong',s.title[l]));
-   a.append(img,copy,node('b','›'));grid.append(a);
+   frame.append(img);
+   a.append(frame,node('small',s.name[l]),node('h3',s.title[l]));
+   card.append(a,Bookmarks.button('story/'+s.id,l,s.title[l],true));grid.append(card);
   }
   const count=matches.length;
   byId('bookCount').textContent=Math.min(count,n)+' / '+count;

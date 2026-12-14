@@ -1,7 +1,7 @@
 @font-face{font-family:Newsreader;src:url(fonts/newsreader-latin-standard-normal.woff2) format('woff2');font-weight:200 800;font-display:swap}
 @font-face{font-family:Newsreader;src:url(fonts/newsreader-latin-standard-italic.woff2) format('woff2');font-style:italic;font-weight:200 800;font-display:swap}
 @font-face{font-family:'DM Sans';src:url(fonts/dm-sans-latin-wght-normal.woff2) format('woff2');font-weight:100 1000;font-display:swap}
-:root,.reader{--paper:#faf8f2;--green:#183d35;--deep:#112f2b;--gold:#edc381;--rust:#884327;--line:#d7d6ca;--muted:#52605b;--serif:'Newsreader',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif}
+:root,.reader{--paper:#fbf9f3;--green:#153f36;--deep:#112f2b;--gold:#edc381;--rust:#924126;--line:#dcd7ca;--muted:#52605b;--serif:'Newsreader',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif}
 body,.reader{font-family:var(--sans)}
 .saveItem{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;background:transparent;color:inherit;font:600 15px var(--sans);cursor:pointer;border:none}
 .saveItem[aria-pressed=true] svg,#shelf.active svg{fill:currentColor}
@@ -17,3 +17,23 @@ body,.reader{font-family:var(--sans)}
 .reader .copy p:not(.label){font:400 21px/1.58 var(--serif)}
 .reader .copy p.lead{font-size:clamp(23px,2.1vw,30px);line-height:1.32}
 @media(max-width:520px){.reader .wordmark{font-size:24px;gap:6px}.reader .wordmark:before{width:32px}.reader .crumb{gap:4px}.reader nav a{padding:9px}.reader .crumb>span{display:none}}
+/* Reading position for both the standalone articles and the in-page reader. */
+@supports (animation-timeline:scroll()){
+ @keyframes readAlong{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+ .reader:before,.kTop:before{content:'';position:fixed;inset:0 0 auto;height:3px;background:#b85432;z-index:5;pointer-events:none;transform-origin:left;transform:scaleX(0);animation:readAlong linear both;animation-timeline:scroll(root)}
+ #kReader{timeline-scope:--reading}
+ .kText{scroll-timeline:--reading}
+ .kTop{position:relative}
+ .kTop:before{position:absolute;inset:auto 0 0;animation-timeline:--reading}
+}
+.reader .frame{border-radius:6px;background:#eee8db;box-shadow:0 3px 15px #45301a1a}
+.reader .label,.reader #tabs button,.reader section,.reader a{font-family:var(--sans)}
+.reader .copy h1{font-weight:465}
+.reader .copy section{background:#f1ecde url(grain.svg);border-color:var(--rust)}
+.reader .copy .compare{border-radius:7px}
+.reader .copy summary{border-bottom:1px solid var(--line)}
+.reader .album a.openPrint{display:inline-flex;align-items:center;font-size:14px;font-weight:650;color:var(--rust);min-height:38px}
+.reader .album figcaption{margin-bottom:4px}
+.reader .crumb>.saveItem{color:var(--rust)}
+.reader .album #tabs{gap:6px}
+.reader #tabs button{border-radius:6px}

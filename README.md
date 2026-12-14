@@ -97,3 +97,22 @@ python3 scripts/test_street.py http://localhost:8000
 La prueba del archivo simula una interrupción de las fuentes externas
 para comprobar que la cartografía local sigue visible. No escribe en el
 catálogo editorial.
+
+## Postales, comparaciones y paseos
+
+La portada utiliza imágenes de la fototeca con sus identificadores originales.
+Al pulsar una postal se abre su ficha. Los relatos relacionados se determinan
+a partir de las fotos, lugares y asociaciones de `featurePhotos`. Las fotos
+cercanas se ordenan por distancia entre las referencias aproximadas del atlas
+dentro de la selección actual. Una fecha que abarca varias décadas aparece en
+todos los períodos que cruza. Las fotos sin intervalo figuran en «Todas las épocas».
+
+`#lehen` reúne las comparaciones de la Catedral Nueva, Santa María y el Trenico.
+Los encuadres de `dist/visits.js` se comparten con el menú Capas. El enlace al
+atlas conserva los dos años y la posición del separador. `#ibilaldiak` abre
+los paseos de `dist/walks.js` en la primera parada. Al añadir un paseo, incluir
+su fotografía de portada en `walkImages` en `dist/archive.js`.
+
+Para generar capturas de control de los recorridos, define la variable
+`ARCHIVE_SNAPSHOTS` con un directorio de salida al ejecutar
+`scripts/test_archive.py`. Usa directorios distintos para cada navegador.
