@@ -27,17 +27,17 @@ const es = {
   filterStories: 'Buscar entre las historias',
   noStories: 'Sin resultados. Prueba otro nombre o abre el atlas.',
   routeEntry: 'Hacer la ruta',
-  jumpsEntry: 'Ver los 3 saltos',
+  jumpsEntry: 'Los 3 saltos urbanos',
   heroPlace: 'El Ensanche y el ferrocarril · 1958',
   chaptersTag: 'ÍNDICE DE CUADERNOS',
   chaptersHint: 'Un atlas vivo organizado en cuadernos temáticos y recorridos.',
   atlasTag: 'ATLAS HISTÓRICO · CUADERNO 01',
-  atlasTitle: 'Gasteiz a través del tiempo',
+  atlasTitle: 'De La Florida a la estación',
   atlasIntro: 'La estación, La Florida y el Ensanche en el mismo encuadre. Elige un año y compáralo con la vista actual.',
   routeMode: 'Ruta guiada',
   freeMode: 'Atlas libre',
-  walkTag: 'CUADERNO 01 · RECORRIDO HISTÓRICO URBANO',
-  walkTitle: 'De La Florida a la estación',
+  walkTag: 'RECORRIDO GUIADO',
+  walkTitle: 'Elige una parada',
   then: 'Ver antes',
   zoom: 'Acercar a la parada',
   range: 'Mueve la línea divisoria',
@@ -51,7 +51,7 @@ const es = {
   archiveRecord: 'Ficha de archivo',
   openPhotoInMap: 'Ubicar en el atlas completo',
   geoNote: 'Las imágenes muestran la misma zona a la misma escala. El plano de 1888 puede presentar leves desajustes.',
-  jumpsTag: 'CUADERNO 02 · HILO Y MORFOLOGÍA',
+  jumpsTag: 'CUADERNO 02 · CRECIMIENTO URBANO',
   jumpsTitle: 'Los 3 grandes saltos urbanos',
   jumpsIntro: 'De la colina medieval de 1181 al Ensanche del siglo XIX y a la expansión industrial del XX: tres saltos explican la forma de Vitoria-Gasteiz.',
   storyTag: 'CUADERNO 03 · EDAD MEDIA',
@@ -371,14 +371,13 @@ function renderChapters() {
   const band = $('koadernoak');
   if (band) band.hidden = chapters.length === 0;
   for (const ch of chapters) {
-    const isPlanned = ch.status === 'planned';
     const href = withLang(ch.href);
-    const link = el('a', { className: 'chapterCard' + (isPlanned ? ' isPlanned' : ''), href }, [
+    const link = el('a', { className: 'chapterCard', href }, [
+      el('img', {src:ch.cover, alt:'', loading:'lazy'}),
       el('div', { className: 'chapterTop' }, [
         el('span', { className: 'chapterNum', textContent: ch.number }),
         el('span', { className: 'chapterPeriod', textContent: tVal(ch.period) })
       ]),
-      el('p', { className: 'chapterKind', textContent: tVal(ch.kind) }),
       el('h3', { className: 'chapterTitle', textContent: tVal(ch.title) }),
       el('p', { className: 'chapterSummary', textContent: tVal(ch.summary) })
     ]);
@@ -527,6 +526,7 @@ function renderJumps() {
     }
 
     grid.append(el('li', { className: 'jumpCard' }, [
+      el('img', {src: ['city/photos/portalon-1955.webp','1888.webp','city/photos/zaramaga-primera-piedra.webp'][grid.children.length],alt:'',loading:'lazy'}),
       el('div', { className: 'jumpHead' }, [
         el('span', { className: 'jumpNum', textContent: jump.number }),
         el('span', { className: 'jumpPeriod', textContent: tVal(jump.period) })
@@ -561,6 +561,7 @@ function renderStopPhoto(item) {
         onClick: () => {
           photoIdx = idx;
           renderStopPhoto(item);
+          tabs.children[idx]?.focus({preventScroll:true});
         }
       });
       tabs.append(btn);
@@ -675,7 +676,12 @@ function renderStories(){
  const filter=normalizeStory(storyFilter.value.trim());
  renderMemory(filter);
  Ehun.list(lang,filter,shown,normalizeStory);
+ $('clearStories').hidden=!filter && !$('bookGroup').value && $('storyOrder').value==='editorial';
 }
+$('clearStories').onclick=()=>{
+ storyFilter.value=$('bookGroup').value='';
+ $('storyOrder').value='editorial';shown=8;renderStories();storyFilter.focus();
+};
 moreStories.onclick=()=>{
  const index=$('storyCards').childElementCount;
  shown+=8;renderStories();
@@ -708,6 +714,10 @@ function render() {
     b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
   });
 
+  renderNotebookData();
+}
+
+function renderNotebookData() {
   syncMapaLinks();
   renderChapters();
   renderLayers();
@@ -768,6 +778,12 @@ function slide() {
   }
 }
 
+function updateSwitch() {
+  const showingPast = +$('ratio').value === 100;
+  $('thenNow').textContent = showingPast ? ui[lang].showNow : ui[lang].showPast;
+  $('thenNow').setAttribute('aria-pressed', String(showingPast));
+}
+
 function drawRoute() {
   const stops = data.route.stops;
   if (!stops || !stops.length) return;
@@ -787,9 +803,7 @@ function drawRoute() {
   $('mapPlane').style.setProperty('--fx', item.pos[0] + '%');
   $('mapPlane').style.setProperty('--fy', item.pos[1] + '%');
 
-  const showingPast = +$('ratio').value === 100;
-  $('thenNow').textContent = showingPast ? words.showNow : words.showPast;
-  $('thenNow').setAttribute('aria-pressed', String(showingPast));
+  updateSwitch();
 
   document.querySelectorAll('[data-mode]').forEach(x => {
     x.setAttribute('aria-pressed', String(x.dataset.mode === mode));
@@ -855,9 +869,25 @@ document.querySelectorAll('[data-lang]').forEach(b => {
   });
 });
 
+// The on-map divider and its keyboard-accessible range control stay in sync.
+const compareSurface = $('map');
+function moveSplit(e) {
+  const box = $('mapPlane').getBoundingClientRect();
+  const fraction = Math.max(0, Math.min(1, (e.clientX - box.left) / box.width));
+  $('ratio').value = Math.round(fraction * 100);
+  slide(); updateSwitch();
+}
+compareSurface.addEventListener('pointerdown', e=>{
+  if (!e.isPrimary || e.button!==0 || year==='2024' || e.target.closest('button')) return;
+  compareSurface.setPointerCapture(e.pointerId);
+  moveSplit(e);
+});
+compareSurface.addEventListener('pointermove', e=>{
+  if (compareSurface.hasPointerCapture(e.pointerId) && e.isPrimary && !e.target.closest('button')) moveSplit(e);
+});
 $('ratio').addEventListener('input', () => {
   slide();
-  drawRoute();
+  updateSwitch();
 });
 
 document.querySelectorAll('[data-stop]').forEach(x => {
@@ -898,11 +928,17 @@ drawRoute();
 fetch('cuadernos.json')
   .then(r => (r.ok ? r.json() : null))
   .then(loaded => {
-    if (!loaded || !loaded.route || !Array.isArray(loaded.route.stops)) return;
+    if (!loaded || !Array.isArray(loaded.route?.stops)) throw Error('cuadernos.json');
     data = loaded;
-    render();
-    slide();
-    drawRoute();
+    renderNotebookData(); slide(); drawRoute();
+    document.dispatchEvent(new Event('notebooksready'));
   })
-  .catch(() => {});
+  .catch(() => {
+    for (const id of ['koadernoak','jauziak']) {
+      const area = $(id);
+      area.hidden = false;
+      area.querySelector('.wrap').append(el('button',{className:'actionLink',
+        textContent:lang==='eu'?'Kargatu berriro':'Volver a cargar', onClick:()=>location.reload()}));
+    }
+  });
 

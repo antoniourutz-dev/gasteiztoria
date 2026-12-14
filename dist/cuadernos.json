@@ -21,7 +21,8 @@
       "summary": {
         "eu": "Hiru geldialdiko ibilbidea parke, Zabalgune eta trenbidearen artean.",
         "es": "Recorrido en tres paradas entre el parque, el Ensanche y el ferrocarril."
-      }
+      },
+      "cover": "city/photos/florida-quiosco-1909.webp"
     },
     {
       "id": "02",
@@ -29,8 +30,8 @@
       "status": "available",
       "href": "#jauziak",
       "kind": {
-        "eu": "Sintesi morfologikoa",
-        "es": "Síntesis morfológica"
+        "eu": "Hiriaren hazkundea",
+        "es": "Crecimiento urbano"
       },
       "title": {
         "eu": "Hiriaren 3 jauzi handiak",
@@ -43,7 +44,8 @@
       "summary": {
         "eu": "Muino mediebaletik lautadara eta garapen industrialera.",
         "es": "De la colina medieval al descenso al llano y la ciudad industrial."
-      }
+      },
+      "cover": "1888.webp"
     },
     {
       "id": "03",
@@ -65,16 +67,17 @@
       "summary": {
         "eu": "Foruaren data eta arkeologiak agerian utzitako aurreko herria.",
         "es": "La fecha del fuero frente al poblado anterior documentado por la arqueología."
-      }
+      },
+      "cover": "city/photos/santa-maria.webp"
     },
     {
       "id": "04",
       "number": "04",
-      "status": "planned",
-      "href": "mapa.html?fase=industrial",
+      "status": "available",
+      "href": "#industria",
       "kind": {
-        "eu": "Hurrengo koadernoa · Atlas osoan",
-        "es": "Próximo cuaderno · En el atlas"
+        "eu": "Aireko argazkiak",
+        "es": "Fotografía aérea"
       },
       "title": {
         "eu": "Hiri industriala eta auzo berriak",
@@ -85,10 +88,10 @@
         "es": "1958 – 1985"
       },
       "summary": {
-        "eu": "Laster koaderno gisa; jada esploragarri hiriaren atlas osoan.",
-        "es": "Próximamente como cuaderno; ya explorable en el atlas completo."
+        "eu": "Zaramaga, Ariznabarra eta Michelin, 1958tik 1985era airetik ikusita.",
+        "es": "Zaramaga, Ariznabarra y Michelin a vista de pájaro entre 1958 y 1985."
       },
-      "todo": "TODO: redactar el cuaderno monográfico 04 (Zaramaga, polígonos industriales y expansión 1958–1985) cuando se incorpore la capa recortada 1977-78 en portada."
+      "cover": "city/photos/zaramaga-primera-piedra.webp"
     }
   ],
   "atlasLayers": [
@@ -333,7 +336,10 @@
     "stops": [
       {
         "id": "florida",
-        "pos": [31.36, 48.13],
+        "pos": [
+          31.36,
+          48.13
+        ],
         "year": "1888",
         "name": {
           "eu": "Florida",
@@ -452,7 +458,10 @@
       },
       {
         "id": "zabalgunea",
-        "pos": [50.05, 52.15],
+        "pos": [
+          50.05,
+          52.15
+        ],
         "year": "1888",
         "name": {
           "eu": "Zabalgunea",
@@ -572,7 +581,10 @@
       },
       {
         "id": "geltokia",
-        "pos": [49.47, 70.59],
+        "pos": [
+          49.47,
+          70.59
+        ],
         "year": "1958",
         "name": {
           "eu": "Geltokia",

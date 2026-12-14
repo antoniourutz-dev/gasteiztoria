@@ -114,3 +114,73 @@
 #lab .photoActions .saveItem,#lab #viewer .saveItem{color:var(--rust);padding-inline:0 6px;background:transparent}
 #lab #viewer .saveItem{margin-left:14px}
 #lab #info .photoActions a{font-size:14px}
+
+/* Clear the map behind a guided walk and reserve room for its active step. */
+#lab button:focus-visible,#lab a:focus-visible,#lab select:focus-visible{outline:3px solid #c06a30;outline-offset:1px}
+#lab #info:focus{outline:none}
+#lab #info.story header{background:var(--paper);color:#4d625b;letter-spacing:.055em;font-weight:650}
+#lab #info.story header button{color:var(--green)}
+#lab #info.story header button:last-child{font-size:23px;width:42px}
+#lab #info .walkStart{display:grid;grid-template-columns:66px 1fr auto;gap:12px;padding:12px 4px;line-height:1.15}
+#info .walkStart img{height:61px;width:66px;object-fit:cover;border-radius:4px}
+#info .walkStart b{font:500 21px/1.1 var(--serif);letter-spacing:-.03em}
+#info .walkStart small{margin:0 0 6px;color:var(--rust)}
+#lab.walking #info h2{margin:15px 0 10px;font-size:32px}
+#lab .walk{border:none;background:none;padding:0 0 12px;border-bottom:1px solid var(--line);margin:0 0 14px}
+#lab .walk b{font-size:14px;color:var(--rust)}
+#lab .walk p{font:440 19px/1.35 var(--serif);margin:10px 0 12px}
+#lab .walkActions{display:flex;align-items:center;justify-content:space-between}
+#lab .walkActions button{min-height:44px;margin:0}
+#lab .walkProgress{display:flex;position:relative;justify-content:space-between;align-items:center;margin-top:3px;isolation:isolate}
+.walkProgress:before{content:'';position:absolute;inset:auto 18px;height:2px;background:#d6d5c7;z-index:-1}
+#lab .walkProgress button{padding:0;min-height:44px;width:44px;border-radius:50%;font-weight:650;background:radial-gradient(circle,#ece9dc 50%,transparent 52%)}
+#lab .walkProgress button:is([aria-current],:hover){color:white;background:radial-gradient(circle,var(--rust) 57%,transparent 59%)}
+#lab #photoCards .walkPin{width:37px;height:37px;font-size:15px;background:var(--green)}
+#lab #photoCards .walkPin[aria-current]{background:#aa4022;box-shadow:0 0 0 5px #fff9,0 4px 12px #0007;z-index:3}
+#lab #info .streetStory{background:#f2ecdd url(grain.svg);border-color:var(--rust);border-radius:0 6px 6px 0}
+#lab #info .streetStory a{font:520 22px/1.13 var(--serif);text-decoration:none;text-wrap:pretty}
+#lab #info .streetStory a:hover{text-decoration:underline}
+#lab #info .streetStory small{color:var(--rust);font-weight:650}
+#lab .atlasLinks{display:grid;grid-template-columns:1fr 1fr;border-block:1px solid var(--line);padding:6px 0}
+#lab #drawer .atlasLinks a{display:flex;align-items:center;text-decoration:none;color:var(--rust);min-height:44px}
+#lab #drawer .atlasLinks a:hover{text-decoration:underline}
+#lab #bar #prev,#lab #bar #next{padding:0;min-width:36px}
+#lab #bar button:disabled{opacity:.42}
+#lab #tools button{width:42px}
+#lab #options #full,#lab #copyMap{width:40px;padding-inline:0}
+#lab #options #language{min-width:38px}
+#lab #sourceNote{font-size:14px}
+#lab #issue{font:600 15px var(--sans)}
+@media(max-width:760px) and (min-height:561px){
+ #lab #options{right:8px;width:auto;justify-content:space-between}
+ #lab #options>:is(button,a){min-height:42px;padding-inline:7px}
+ #lab #drawer{top:122px}
+ #lab.walking #info.story:not(.expanded){height:49dvh}
+ #lab #info.story header{margin-bottom:10px}
+ #lab.walking #info.story h2{margin-top:8px;font-size:28px}
+ #lab #bar{gap:4px}
+ #lab #bar button,#lab #bar select{min-height:42px}
+ #lab #yearLabels{bottom:max(191px,calc(155px + env(safe-area-inset-bottom)))}
+ #lab:has(#partial:not([hidden])) #yearLabels{bottom:233px}
+ #lab .maplibregl-ctrl-bottom-left{bottom:190px}
+ #lab:has(#partial:not([hidden])) .maplibregl-ctrl-bottom-left{bottom:230px}
+ #lab.storyOpen .maplibregl-ctrl-bottom-left{display:none}
+}
+@media(max-height:560px){
+ #lab.storyOpen #info.story{top:60px;right:5px;bottom:auto;width:min(380px,55%);max-height:calc(100dvh - 65px);border-radius:10px}
+ #lab #options #full,#lab #copyMap,#lab #options #language{min-width:31px;width:31px}
+ #lab #drawer #mobileLayers #explore:not([hidden]){display:grid}
+ #lab.walking #info.story .grow{display:none}
+}
+@media(max-height:560px) and (max-width:620px){
+ #lab #options #full{display:none}
+ #lab #options>:is(button,a){padding-inline:4px;font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){#lab *{scroll-behavior:auto;transition:none}}
+
+/* Keep the WebGL canvas painted when a scrolling sheet covers part of it.
+   An opaque composited panel can also cull its mirror area on mobile GPUs. */
+#lab #info.story,#lab #drawer{background:rgb(252 250 244 / 99%)}
+#lab #bar,#lab #options,#lab #find,#lab #discover,#lab #explore{background:rgb(252 250 244 / 99%)}
+#lab #mobileLayers :is(#discover,#explore){background:transparent}
+@media(max-width:360px){#lab #find input{padding-inline:7px}#lab #find a{padding:3px}}

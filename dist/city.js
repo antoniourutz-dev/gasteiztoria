@@ -232,8 +232,10 @@ const maxZoom=()=>64;
 const focusZoom=2.2;
 function language(){
  document.documentElement.lang=lang;
+ document.querySelector('.citybrand').href='./?lang='+lang;
+ document.querySelector('[data-l="walk"]').href='./?lang='+lang+'#atlasa';
  document.title=lang==='es'?'Gasteiztoria · Evolución de la ciudad':'Gasteiztoria · Hiriaren bilakaera';
- $('placeQuery').placeholder=(lang==='es'?es:eu).searchLabel;
+ $('placeQuery').placeholder=lang==='es'?'Calle o lugar':'Kalea edo lekua';
  document.querySelectorAll('[data-l]').forEach(e=>{const v=(lang==='es'?es:eu)[e.dataset.l];if(v!==undefined)e.textContent=v;});
  document.querySelectorAll('[data-alt]').forEach(e=>{const v=(lang==='es'?es:eu)[e.dataset.alt];if(v!==undefined)e.alt=v;});
  $('storyGeo').href=lang==='es'?'https://www.geo.euskadi.eus/cartografia/DatosDescarga/Documentacion/Geocuriosidades/Castellano/01-01%20Ferrocarril%20Vasco-Navarro.pdf#page=2':'https://www.geo.euskadi.eus/cartografia/DatosDescarga/Documentacion/Geocuriosidades/Euskera/01-01%20Euskal%20Herriko%20trena.pdf#page=2';

@@ -29,12 +29,15 @@
   <script defer src="ehun.js"></script>
   <link rel="stylesheet" href="type.css">
   <link rel="stylesheet" href="archive.css">
+  <link rel="stylesheet" href="collections.css">
   <script defer src="atlas-search.js"></script>
   <script defer src="bookmarks.js"></script>
   <script defer src="app.js"></script>
   <script defer src="walks.js"></script>
   <script defer src="visits.js"></script>
+  <script defer src="notebooks.js"></script>
   <script defer src="archive.js"></script>
+  <script defer src="reader.js"></script>
 </head>
 <body>
 <a href="#main" class="skip" data-es="Saltar al contenido">Edukira joan</a>
@@ -47,6 +50,9 @@
       <a href="#istorioak" data-es="Historias">Istorioak</a>
       <a href="#argazkiak" data-es="Fototeca">Argazkitegia</a>
       <a href="#egunez" data-es="Hemeroteca">Hemeroteka</a>
+      <a href="#koadernoak" data-es="Cuadernos">Koadernoak</a>
+      <a class="compactLink" href="#lehen" data-es="Antes y ahora">Lehen eta orain</a>
+      <a class="compactLink" href="#ibilaldiak" data-es="Paseos">Ibilaldiak</a>
     </nav>
     <div class="utilities">
       <button class="iconBtn" id="openSearch" data-label-es="Buscar en el archivo" aria-label="Artxiboan bilatu" aria-haspopup="dialog"><i data-icon="search"></i><span data-es="Buscar">Bilatu</span><kbd>Ctrl K</kbd></button>
@@ -163,6 +169,7 @@
   <section class="wrap library" data-page="saved" id="gordeak" hidden>
     <h2 data-es="Guardados">Gordetakoak</h2>
     <p id="deviceNote" data-es="Tus historias y fotografías se guardan en este navegador.">Istorioak eta argazkiak nabigatzaile honetan gordetzen dira.</p>
+    <div id="savedFilters" class="viewChoices" hidden></div>
     <div id="savedGrid" class="tiles"></div>
   </section>
   <dialog id="finder" aria-labelledby="findTitle">
@@ -218,6 +225,13 @@
     </section>
   </div>
   <div data-page="press" hidden>
+    <div class="wrap sectionLine pressHead">
+      <h2 data-es="Hemeroteca">Hemeroteka</h2>
+      <div class="pageLinks">
+        <a href="#ba-al" data-es="Curiosidades">Bitxikeriak</a>
+        <a href="#prentsa" data-es="Prensa histórica">Prentsa historikoa</a>
+      </div>
+    </div>
   <section class="wrap" id="egunez"></section>
   <div class="wrap newspaper">
     <section id="ba-al"></section>
@@ -240,6 +254,7 @@
         </select>
       </div>
       <div class="bookTools"><select id="bookGroup"></select><output id="bookCount"></output></div>
+      <button id="clearStories" class="clearFilter" hidden data-es="Limpiar filtros">Garbitu iragazkiak</button>
     </div>
     <details id="memory">
       <summary><span data-t="lostPlaces">Gasteiz desagertua</span> <b>19</b></summary>
@@ -249,8 +264,10 @@
     <div class="tiles" id="storyCards"></div>
     <button id="moreStories" type="button" aria-controls="storyCards" aria-expanded="false">+</button>
     <p role="status" id="noStories" hidden data-t="noStories">Ez dago emaitzarik. Saiatu beste izen batekin edo ireki atlasa.</p>
-    <a href="#jauziak" data-t="jumpsEntry">Ikusi hiriaren 3 jauziak</a>
-    · <a href="#atlasa" data-t="routeEntry">Egin ibilbidea</a>
+    <div class="pageLinks">
+      <a href="#kaleak" data-es="Colecciones de calles">Kaleen bildumak</a>
+      <a href="#koadernoak" data-es="Cuadernos">Koadernoak</a>
+    </div>
   </section>
 
   <section class="wrap" id="kaleak"></section>
@@ -259,18 +276,22 @@
   <section class="chaptersBand" id="koadernoak" aria-label="Koadernoak" data-label="chaptersLabel">
     <div class="wrap">
       <div class="chaptersHead">
-        <p class="kicker" data-t="chaptersTag">KOADERNOEN AURKIBIDEA</p>
-        <p class="chaptersHint" data-t="chaptersHint">Atlas bizia, gaika eta ibilbideka antolatutako koadernoetan.</p>
+        <h2 data-es="Cuadernos">Koadernoak</h2>
+        <p class="chaptersHint" data-es="Cuatro recorridos para leer la ciudad en sus planos y fotografías.">Hiria planoen eta argazkien bidez ezagutzeko lau ibilbide.</p>
       </div>
       <ol class="chaptersGrid" id="chaptersList"></ol>
     </div>
   </section>
 
+  <div id="guideBar" class="wrap" hidden>
+    <a href="#koadernoak"><i data-icon="back"></i><span data-es="Cuadernos">Koadernoak</span></a>
+    <span id="guidePosition"></span>
+  </div>
   <section class="wrap atlas" id="atlasa">
     <div class="sectionLead">
       <div>
         <p class="kicker" data-t="atlasTag">ATLAS HISTORIKOA · 01. KOADERNOA</p>
-        <h2 data-t="atlasTitle">Gasteiz denboran</h2>
+        <h2 data-t="atlasTitle">Floridatik geltokira</h2>
       </div>
       <p data-t="atlasIntro">Geltokia, Florida parkea eta Zabalgunea, begirada berean. Aukeratu urte bat eta alderatu gaur egungo irudiarekin.</p>
     </div>
@@ -282,8 +303,8 @@
 
     <div class="routeTop" id="routeTop">
       <div>
-        <p class="kicker" data-t="walkTag">01. KOADERNOA · HIRI-IBILBIDE HISTORIKOA</p>
-        <h3 data-t="walkTitle">Floridatik geltokira</h3>
+        <p class="kicker" data-t="walkTag">IBILBIDE GIDATUA</p>
+        <h3 data-t="walkTitle">Aukeratu geldialdia</h3>
       </div>
       <div class="stops" id="stopButtons">
         <button type="button" data-stop="0">1 · Florida</button>
@@ -369,7 +390,7 @@
           <div class="photoTabs" id="stopPhotoTabs" role="tablist" aria-label="Geldialdiko argazkiak" data-label="photoTabsLabel"></div>
         </div>
         <div class="photoFrame">
-          <img id="stopImage" src="florida-archivo.webp" alt="" loading="lazy">
+          <img id="stopImage" src="florida-archivo.webp" alt="" loading="lazy" width="800" height="552">
         </div>
         <figcaption id="stopCaption">
           <p class="photoTitle" id="stopPhotoTitle"></p>
@@ -390,7 +411,7 @@
     <div class="wrap">
       <div class="sectionLead">
         <div>
-          <p class="kicker" data-t="jumpsTag">02. KOADERNOA · HARIA ETA MORFOLOGIA</p>
+          <p class="kicker" data-t="jumpsTag">02. KOADERNOA · HIRIAREN HAZKUNDEA</p>
           <h2 data-t="jumpsTitle">Hiriaren 3 jauzi handiak</h2>
         </div>
         <p data-t="jumpsIntro">1181eko muino mediebaletik XIX. mendeko Zabalgunera eta XX. mendeko industriara: hiru une nagusik azaltzen dute gaurko Gasteizen forma.</p>
@@ -425,6 +446,36 @@
     </div>
   </article>
 
+  <section class="wrap" id="industria">
+    <p class="kicker" data-es="Cuaderno 04 · 1958–1985">04. koadernoa · 1958–1985</p>
+    <h2 data-es="La ciudad industrial y los nuevos barrios">Hiri industriala eta auzo berriak</h2>
+    <p class="guideIntro" data-es="Busca las primeras manzanas de viviendas y las naves de las fábricas. Desliza la línea para ver cómo cambió cada lugar desde 1958.">Bilatu lehen etxebizitza multzoak eta lantegietako eraikinak. Mugitu marra 1958tik toki bakoitza nola aldatu zen ikusteko.</p>
+    <div class="viewChoices" id="industryPlaces" role="group" aria-label="Lekua aukeratu" data-label-es="Elegir lugar"></div>
+    <div id="industryPanel" hidden>
+      <div class="pair">
+        <div class="wipe">
+          <div class="aerialLayer" id="industryAfter"></div>
+          <div class="aerialLayer" id="industryBefore"></div>
+          <span aria-hidden="true">1958</span><span class="nowLabel" id="industryYear" aria-hidden="true"></span>
+          <div class="handle"><i data-icon="drag"></i></div>
+          <input type="range" min="0" max="100" value="50" id="industryReveal" aria-labelledby="industryTitle">
+        </div>
+        <div class="pairCopy">
+          <div id="industryYears" class="viewChoices" role="group" aria-label="Konparatzeko urtea" data-label-es="Año de comparación"></div>
+          <div aria-live="polite">
+            <h3 id="industryTitle"></h3>
+            <p id="industryText"></p>
+          </div>
+          <a id="industryMap" class="actionLink"><i data-icon="map"></i><span data-es="Comparar en el atlas">Alderatu atlasean</span></a>
+          <a id="industryStory" href="istorioak/zaramaga-eu.html" data-es="Leer la historia →">Irakurri istorioa →</a>
+        </div>
+      </div>
+      <small class="guideCredit">Ortofotoak / Ortofotos · Eusko Jaurlaritza / Gobierno Vasco, geoEuskadi</small>
+      <div class="pageLinks" id="industrySources"></div>
+    </div>
+    <p id="industryStatus" role="status"></p>
+  </section>
+  <div class="wrap" id="guideNext" hidden></div>
   <section class="wrap sources" id="iturriak">
     <p class="kicker" data-t="creditsTag">IRUDIEN JATORRIA</p>
     <h2 data-t="creditsTitle">Iturriak eta kredituak</h2>
@@ -440,7 +491,7 @@
 </main>
 <footer>
   <div class="wrap">
-    <a href="#hasiera" class="footBrand">Gasteiztoria</a>
+    <a href="#hasiera" class="footBrand"><img src="favicon.svg" loading="lazy" alt="" width="34" height="32">Gasteiztoria</a>
     <a href="#ibilaldiak" data-es="Paseos">Ibilaldiak</a>
     <a href="#lehen" data-es="Antes y ahora">Lehen eta orain</a>
     <a href="#egunekoa" data-es="Historia del día">Eguneko istorioa</a>

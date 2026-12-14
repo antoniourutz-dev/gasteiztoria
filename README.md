@@ -111,7 +111,18 @@ todos los períodos que cruza. Las fotos sin intervalo figuran en «Todas las é
 Los encuadres de `dist/visits.js` se comparten con el menú Capas. El enlace al
 atlas conserva los dos años y la posición del separador. `#ibilaldiak` abre
 los paseos de `dist/walks.js` en la primera parada. Al añadir un paseo, incluir
-su fotografía de portada en `walkImages` en `dist/archive.js`.
+el identificador de su fotografía de portada en la propiedad `cover` del paseo.
+La portada, el buscador y el selector del atlas leen esa misma lista.
+
+El índice `#koadernoak` enlaza los capítulos `#atlasa`, `#jauziak`, `#historia`
+y `#industria`. Las fuentes tienen su propia dirección, `#iturriak`.
+El último capítulo usa los puntos y las descripciones del atlas y sus
+teselas locales. `dist/notebooks.js` controla el encuadre y los años.
+Al abrir el atlas se mantienen el lugar, las fechas y el separador.
+
+El visor de recortes de `dist/reader.js` se comparte con las páginas de lectura.
+Las pruebas del archivo cubren la ampliación, la navegación con el teclado,
+las colecciones guardadas y la posición de las paradas respecto al panel.
 
 Para generar capturas de control de los recorridos, define la variable
 `ARCHIVE_SNAPSHOTS` con un directorio de salida al ejecutar

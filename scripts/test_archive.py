@@ -96,6 +96,93 @@ def discoveries(page, base):
     snapshot(page,'newspaper')
 
 
+def collections(page, base, width):
+    """Check links shared by the archive, notebooks, saved shelf and readers."""
+    page.goto(base + '/?lang=es#argazkia/virgen-blanca', wait_until='domcontentloaded')
+    expect(page.locator('#shotTitle')).to_contain_text('1920')
+    page.locator('#shotDetail .saveItem').click()
+    page.goto(base + '/?lang=es#gordeak')
+    expect(page.locator('#lightbox')).not_to_be_visible()
+    expect(page.locator('#savedGrid a')).to_be_visible()
+    # These three street stories were missing in the main anthology.
+    for story in ['pilota','geltokia','autobusa']:
+        page.goto(base+'/?lang=es#kaleak/'+story)
+        expect(page.locator('#kTitle')).to_be_visible()
+        page.locator('.kTop .saveItem').click()
+        page.go_back()
+        expect(page.locator('#savedGrid a[href="#kaleak/'+story+'"]')).to_be_visible()
+    page.locator('#savedFilters button').nth(1).click()
+    expect(page.locator('#savedGrid .tile')).to_have_count(3)
+    snapshot(page,'shelf')
+    page.locator('#savedFilters button').last.click()
+    expect(page.locator('#savedGrid .tile')).to_have_count(1)
+    page.locator('#savedFilters button').first.click()
+    for _ in range(4):
+        page.locator('#savedGrid button').first.click()
+    expect(page.locator('.shelfEmpty')).to_be_visible()
+    if width<=980:
+        page.locator('#menuToggle').click()
+        expect(page.locator('#navigation')).to_be_in_viewport()
+    page.locator('#navigation a[href="#koadernoak"]').click()
+    expect(page.locator('#chaptersList img')).to_have_count(4)
+    snapshot(page,'notebooks')
+    page.locator('#chaptersList a').first.click()
+    expect(page.locator('#atlasa')).to_be_visible()
+    expect(page.locator('#guideBar')).to_be_in_viewport()
+    page.locator('#stopButtons button').last.click()
+    expect(page.locator('#stepCounter')).to_contain_text('3')
+    page.locator('#stopImage').click()
+    expect(page.locator('.scan')).to_be_visible()
+    page.keyboard.press('Escape')
+    for section in ['jauziak','historia','industria']:
+        page.locator('#guideNext a').click()
+        expect(page.locator('#'+section)).to_be_visible()
+        expect(page.locator('#guideBar')).to_be_in_viewport()
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1')
+    expect(page.locator('#industryPanel')).to_be_visible()
+    snapshot(page,'industry')
+    for i in range(3):
+        page.locator('#industryPlaces button').nth(i).click()
+        for j, year in enumerate(['1977-78','1984-85']):
+            page.locator('#industryYears button').nth(j).click()
+            page.wait_for_function("""() => [...document.querySelectorAll('.aerialLayer img')]
+              .every(i=>i.complete && i.naturalWidth)""")
+            page.locator('#industryReveal').press('ArrowRight')
+            url = page.locator('#industryMap').get_attribute('href')
+            params = parse_qs(urlparse(url).query)
+            assert params['left']==['1958'] and params['right']==[year]
+            assert params['split']==[str(51+j)]
+    page.locator('[data-lang=eu]').click()
+    expect(page.locator('#industryTitle')).to_contain_text('Michelin')
+    expect(page.locator('#industryReveal')).to_have_value('52')
+    page.locator('[data-lang=es]').click()
+    page.locator('#openSearch').click()
+    page.locator('#query').fill('cuadernos')
+    expect(page.locator('#results a[href="#industria"]')).to_be_visible()
+    page.locator('#query').fill('paseos')
+    expect(page.locator('#results a[href*="walk="]')).to_have_count(4)
+    page.keyboard.press('Escape')
+    page.goto(base+'/?lang=es&dia=dato19#egunez')
+    page.locator('#egunez figure a').click()
+    page.locator('.scanBar button').first.click()
+    expect(page.locator('.scanPane')).to_have_class('scanPane magnified')
+    page.keyboard.press('Escape')
+    expect(page.locator('.egBar select')).to_have_value('dato19')
+    page.goto(base+'/istorioak/dato-es.html')
+    page.locator('.album .scanLink').first.click()
+    expect(page.locator('.scanPane img')).to_be_visible()
+    page.keyboard.press('Escape')
+    if width <= 1050:
+        page.locator('.readingToggle').click()
+    page.locator('#readingNav a[href*="#istorioak"]').click()
+    expect(page.locator('#hundred')).to_be_visible()
+    page.locator('#storyFilter').fill('zzzyyyxxx')
+    expect(page.locator('#noStories')).to_be_visible()
+    page.locator('#clearStories').click()
+    expect(page.locator('#storyCards .tile')).to_have_count(8)
+
+
+
 def archive(page, base, width):
     page.goto(base + '/?lang=es', wait_until='domcontentloaded')
     expect(page.locator('#coverTitle')).to_contain_text('Vitoria-Gasteiz')
@@ -225,6 +312,12 @@ def atlas(page,base,width):
     expect(page.locator('#coverTitle')).to_contain_text('Gasteiz')
     page.locator('#walkList a').first.click()
     expect(page.locator('#info .walk b')).to_contain_text('1/5')
+    page.wait_for_function('map.readyForAtlas && !map.isMoving() && map.loaded()')
+    pin = page.locator('.walkPin[aria-current="step"]').bounding_box()
+    info = page.locator('#info').bounding_box()
+    assert pin and (pin['y']+pin['height'] < info['y'] or pin['x']+pin['width'] < info['x'])
+    expect(page.locator('.walkProgress button')).to_have_count(5)
+    snapshot(page, 'walk-stop')
     page.locator('#info .walk button').last.click()
     expect(page.locator('#info .walk b')).to_contain_text('2/5')
     page.wait_for_function('map.readyForAtlas && !map.isMoving() && !map.getSource("live")')
@@ -243,6 +336,8 @@ def run(pw, engine, base):
         errors = []
         page.on('pageerror', lambda e: errors.append(str(e)))
         try:
+            collections(page,base,width)
+            print(engine,width,"collections OK",flush=True)
             discoveries(page,base)
             archive(page,base,width)
             print(engine,width,'archive OK',flush=True)
