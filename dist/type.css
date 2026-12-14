@@ -17,3 +17,4 @@ body,.reader{font-family:var(--sans)}
 .reader .copy p:not(.label){font:400 21px/1.58 var(--serif)}
 .reader .copy p.lead{font-size:clamp(23px,2.1vw,30px);line-height:1.32}
 @media(max-width:520px){.reader .wordmark{font-size:24px;gap:6px}.reader .wordmark:before{width:32px}.reader .crumb{gap:4px}.reader nav a{padding:9px}.reader .crumb>span{display:none}}
+:root,.reader{--paper:#fbf9f3;--green:#153f36;--deep:#112f2b;--rust:#924126;--line:#dcd7ca}

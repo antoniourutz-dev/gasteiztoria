@@ -19,6 +19,11 @@
   const photoSrc = id => 'city/photos/' + id + '.webp';
   const photoHash = id => '#argazkia/' + id;
   const paths = {
+    compass:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 1v3m0 16v3M1 12h3m16 0h3M17 7l-3 7-7 3 3-7zM10 10l4 4',
+    compare:'M9 4H4a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h5M15 4h5a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-5M12 2v20M6 9v6m12-6v6',
+    expand:'M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5',
+    drag:'M8 7l-5 5 5 5m8-10 5 5-5 5M3 12h18',
+    shuffle:'M3 6h2c5 0 7 12 12 12h4m-3-3 3 3-3 3M3 18h2q2 0 4-3m6-7q1-2 3-2h3m-3-3 3 3-3 3',
     menu:'M3 6h18M3 12h18M3 18h18',close:'M5 5l14 14M19 5 5 19',
     search:'M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0ZM16 16l5 5',
     bookmark:'M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z',
@@ -51,18 +56,56 @@
     ['florida-dato','Calle Florida','Florida kalea','1959–1960'],
     ['plaza-nueva','Plaza Nueva','Plaza Berria','1905']
   ];
+  // Preserve native vertical scrolling and pinch zoom on touch screens.
+  function swipe(node, move, enabled = () => true) {
+    let start;
+    node.addEventListener('touchstart', e => {
+      start = enabled() && e.touches.length === 1 ? e.touches[0] : null;
+    },{passive:true});
+    node.addEventListener('touchcancel', () => { start = null; });
+    node.addEventListener('touchend', e => {
+      if (!start || !enabled()) return;
+      const end = e.changedTouches[0], dx = end.clientX-start.clientX, dy = end.clientY-start.clientY;
+      start = null;
+      if (Math.abs(dx) > 46 && Math.abs(dx) > Math.abs(dy)*1.6) move(dx < 0 ? 1 : -1);
+    },{passive:true});
+  }
   let slideIndex = 0;
+  const stack = document.querySelector('.stack');
+  const dots = covers.map((_,i) => {
+    const b = make('button');
+    b.onclick = () => showCover(i-slideIndex);
+    by('coverDots').append(b);
+    return b;
+  });
   function showCover(step = 0) {
     slideIndex = (slideIndex + covers.length + step) % covers.length;
     const [id,es,eu,date] = covers[slideIndex];
     const image = document.querySelector('.panorama');
     if (image.getAttribute('src') !== photoSrc(id)) image.src = photoSrc(id);
     by('coverInfo').href = photoHash(id);
-    by('coverInfo').querySelector('span').textContent = tr(es,eu)+' · '+date;
-    by('position').textContent = String(slideIndex+1).padStart(2,'0');
-    by('totalSlides').textContent = String(covers.length).padStart(2,'0');
-    document.querySelector('.meter').style.setProperty('--progress', (slideIndex+1)/covers.length*100+'%');
+    by('coverCaption').textContent = tr(es,eu)+' · '+date;
+    by('postYear').textContent = date;
+    by('postYear').style.fontSize = date.length > 4 ? '12px' : '';
+    dots.forEach((b,i) => {
+      const [,es,eu,date] = covers[i];
+      b.setAttribute('aria-label', (i+1)+' / '+covers.length+' · '+tr(es,eu)+' · '+date);
+      b.setAttribute('aria-pressed', String(i===slideIndex));
+    });
+    if (step) {
+      stack.classList.remove('turn');
+      stack.style.setProperty('--turn',step>0?'6%':'-6%');
+      void stack.offsetWidth;
+      stack.classList.add('turn');
+    }
   }
+  document.querySelector('.folio').onkeydown = e => {
+    if (!['ArrowLeft','ArrowRight'].includes(e.key)) return;
+    e.preventDefault();
+    showCover(e.key === 'ArrowLeft' ? -1 : 1);
+    if (dots.includes(e.target)) dots[slideIndex].focus();
+  };
+  swipe(stack,showCover);
   by('backSlide').onclick = () => showCover(-1);
   by('nextSlide').onclick = () => showCover(1);
   const finder = by('finder'), query = by('query'), viewer = by('lightbox');
@@ -76,6 +119,41 @@
     (/^\d{4}$/.test(w) && p.years && +w >= p.years[0] && +w <= p.years[1]));
   const storyById = new Map(Ehun.ordered.map(s => [s.id,s]));
   const storyURL = s => s.cover ? 'istorioak/'+s.id+'-'+lang+'.html' : '#kaleak/'+s.id;
+  const renderTrip = TimeTrip.mount({by,tr,make,atlas,storyURL,storyById});
+  let surprises = [];
+  for (const button of all('.surprise')) {
+    button.onclick = () => {
+      if (!surprises.length) surprises = [...storyById.values()];
+      const [s] = surprises.splice(Math.floor(Math.random()*surprises.length),1);
+      const target = link(storyURL(s));
+      // Use the reader's existing delegated navigation and restore focus on close.
+      if (target.hash) {
+        target.hidden = true;
+        button.after(target);
+        by('kReader').addEventListener('close',() => {
+          target.remove();
+          if (!document.querySelector('dialog[open]')) button.focus({preventScroll:true});
+        },{once:true});
+        target.click();
+      } else location.assign(target.href);
+    };
+  }
+  // An interval belongs to every period it intersects. Never invent a date.
+  const eras = [
+    [null,null,'Todas las épocas','Garai guztiak'],
+    [0,1919,'Antes de 1920','1920 baino lehen'],
+    [1920,1949,'1920–1949','1920–1949'],
+    [1950,1959,'1950–1959','1950–1959'],
+    [1960,1969,'1960–1969','1960–1969'],
+    [1970,Infinity,'Desde 1970','1970etik aurrera']
+  ];
+  let period = 0;
+  const eraButtons = eras.map((_,i) => {
+    const button = make('button');
+    button.onclick = () => { period = i; limit = 12; showPhotos(); };
+    by('eras').append(button);
+    return button;
+  });
   function tile(id) {
     const isPhoto = id.startsWith('photo/');
     const item = (isPhoto ? photoById : storyById).get(id.split('/')[1]);
@@ -93,7 +171,13 @@
   }
   function showPhotos() {
     const terms = words(by('photoTerm').value), zone = by('photoZone').value, order = by('photoSort').value;
-    visible = photos.filter(p => (!zone || p.group === zone) && photoMatches(p,terms));
+    const [min,max] = eras[period];
+    eraButtons.forEach((b,i) => {
+      b.textContent = tr(eras[i][2],eras[i][3]);
+      b.setAttribute('aria-pressed',String(period===i));
+    });
+    visible = photos.filter(p => (!zone || p.group === zone) && photoMatches(p,terms) &&
+      (!period || (p.years && p.years[0] <= max && p.years[1] >= min)));
     if (order !== 'curated') {
       const direction = order === 'old' ? 1 : -1;
       visible.sort((a,b) => !a.years ? 1 : !b.years ? -1 : direction*(a.years[0]-b.years[0]));
@@ -111,7 +195,7 @@
   };
   by('clearPhotos').onclick = () => {
     by('photoZone').value = by('photoTerm').value = '';
-    by('photoSort').value = 'curated'; limit = 12; showPhotos();
+    period = 0; by('photoSort').value = 'curated'; limit = 12; showPhotos();
     by('photoTerm').focus();
   };
   function renderSaved() {
@@ -288,7 +372,8 @@
     openMenu(false); finder.showModal(); query.focus(); query.select();
     results(); loadPlaces();
   }
-  by('openSearch').onclick = by('findAll').onclick = openSearch;
+  by('openSearch').onclick = openSearch;
+  if (/Mac/.test(navigator.platform)) by('openSearch').querySelector('kbd').textContent = '⌘ K';
   query.oninput = results;
   query.form.onsubmit = e => {
     const first = by('results').querySelector('a');
@@ -367,7 +452,7 @@
     zone.replaceChildren(new Option(tr('Todas las zonas','Eremu guztiak'),''));
     Object.entries(areas).sort((a,b)=>a[1][lang].localeCompare(b[1][lang],lang)).forEach(([id,label])=>zone.add(new Option(label[lang],id)));
     zone.value = selected;
-    showCover();
+    showCover(); renderTrip();
     if (page === 'photos' && (photos.length || photoError)) showPhotos();
     renderSaved();
   }
