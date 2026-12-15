@@ -162,6 +162,26 @@ const Museum = (() => {
         const actions=make('div','','recordActions');
         const map=link(atlas({place:item.id,layer:'heritage'}),tr('Ver en el atlas','Ikusi atlasean')+' →');
         map.className='actionLink';actions.append(map);
+        const url=new URL('/',location.origin);
+        url.searchParams.set('lang',lang);
+        url.hash='bilduma/'+item.id;
+        const copy=make('button',tr('Copiar enlace','Kopiatu esteka'));
+        copy.onclick=async()=>{
+          try{await navigator.clipboard.writeText(url.href);copy.textContent=tr('Enlace copiado','Esteka kopiatuta')}
+          catch{
+            const field=make('input');field.value=url.href;field.readOnly=true;
+            field.setAttribute('aria-label',copy.textContent);copy.replaceWith(field);field.select();
+          }
+        };
+        actions.append(copy);
+        if(navigator.share){
+          const share=make('button',tr('Compartir','Partekatu'));
+          share.onclick=async()=>{
+            try{await navigator.share({url:url.href,title:item.name[lang]})}
+            catch(err){if(err.name!=='AbortError')copy.focus()}
+          };
+          actions.append(share);
+        }
         const reading=Ehun.ordered.find(s=>s.places?.includes(item.id)||s.place===item.id);
         if(reading)actions.append(link(storyURL(reading),tr('Leer la historia','Irakurri istorioa')+' →'));
         for(const walk of walks.filter(w=>w.stops.some(step=>step[0]===item.id))){
@@ -203,7 +223,10 @@ const Museum = (() => {
       list.replaceChildren(fragment);
       if(!count)list.append(make('p',tr('Sin coincidencias. Prueba con otra palabra o amplía la colección.','Ez dago emaitzarik. Saiatu beste hitz batekin edo zabaldu bilduma.')));
     }
-    async function records(){
+    function clearTarget(){
+      if(location.hash.startsWith('#bilduma/'))history.replaceState(history.state,'','#bilduma');
+    }
+    async function records(target){
       if(!data){
         by('recordCount').textContent=tr('Cargando…','Kargatzen…');
         try{
@@ -211,17 +234,30 @@ const Museum = (() => {
           entries=new Map(data.phases.flatMap(g=>g.features).map(e=>[e.id,{...e,
             text:GasteizSearch.clean([e.name,e.desc,e.period,e.context,e.look].flatMap(a=>[a.es,a.eu]).join(' '))}]));
         }catch{
-          const retry=make('button',tr('Reintentar','Saiatu berriro'));retry.onclick=records;
+          const retry=make('button',tr('Reintentar','Saiatu berriro'));retry.onclick=()=>records(target);
           by('recordCount').replaceChildren(tr('Fichas no disponibles. ','Fitxak ez daude eskuragarri. '),retry);
           return;
         }
       }
-      fill();
+      if(target&&location.hash==='#bilduma/'+target){
+        if(!entries.has(target)){
+          fill();by('recordCount').textContent=tr('Ficha no encontrada.','Ez da fitxa aurkitu.');return;
+        }
+        input.value=selectedGroup='';scopeId='all';fill(true);
+        const row=[...list.querySelectorAll('details')].find(d=>d.dataset.record===target);
+        row.open=true;
+        requestAnimationFrame(()=>{
+          if(location.hash!=='#bilduma/'+target)return;
+          const active=[...list.querySelectorAll('details')].find(d=>d.dataset.record===target);
+          active?.querySelector('summary').focus({preventScroll:true});
+          active?.scrollIntoView({block:'start'});
+        });
+      }else fill();
     }
-    scope.onchange=()=>{scopeId=scope.value;selectedGroup='';if(entries)fill(true)};
-    group.onchange=()=>{selectedGroup=group.value;if(entries)render(true)};
-    input.oninput=()=>{if(entries)render(true)};
-    by('resetRecords').onclick=()=>{selectedGroup=input.value='';if(entries)fill(true);input.focus()};
+    scope.onchange=()=>{clearTarget();scopeId=scope.value;selectedGroup='';if(entries)fill(true)};
+    group.onchange=()=>{clearTarget();selectedGroup=group.value;if(entries)render(true)};
+    input.oninput=()=>{clearTarget();if(entries)render(true)};
+    by('resetRecords').onclick=()=>{clearTarget();selectedGroup=input.value='';if(entries)fill(true);input.focus()};
     return {show,records,pictures};
   }
   return {mount,closeups};

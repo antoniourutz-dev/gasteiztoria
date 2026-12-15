@@ -285,12 +285,12 @@ const egunezData = [
     "story": "vg-teatro-principal",
     "key": "estreno",
     "title": {
-      "es": "La ciudad vuelve a levantar el telón",
-      "eu": "Gasteizek oihala altxatu zuen berriro"
+      "es": "La inauguración del Teatro Nuevo",
+      "eu": "Antzoki berriaren inaugurazioa"
     },
     "body": {
-      "es": "Tras el incendio del antiguo Principal, los vecinos contribuyeron a financiar otro escenario en San Prudencio. Aquella noche se estrenó con La corte de Napoleón. Quien busque el Principal en las carteleras de los años veinte tendrá más suerte si busca el Nuevo Teatro.",
-      "eu": "Principal zaharra erre ondoren, herritarrek dirua jarri zuten San Prudentzio kalean beste antzoki bat eraikitzeko. La corte de Napoleón lanarekin ireki zuten. Hogeiko hamarkadako karteldegietan Principal aurkitzeko, Nuevo Teatro izena bilatzea da onena."
+      "es": "Tras el incendio del antiguo Principal, los vecinos contribuyeron a financiar otro escenario en San Prudencio. La noche del 18 de diciembre se inauguró el Teatro Nuevo con «La corte de Napoleón». Es el actual Teatro Principal.",
+      "eu": "Principal zaharra erre ondoren, herritarrek dirua jarri zuten San Prudentzio kalean beste antzoki bat eraikitzeko. Abenduaren 18ko gauean inauguratu zuten gaur egungo Principal antzokia. Lehen emanaldian Napoleonen gorteari buruzko antzezlana eskaini zuten."
     },
     "name": "Gasteizko Udala",
     "url": "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=b864f49_1468923428a__7f96"

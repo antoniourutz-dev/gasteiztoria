@@ -561,11 +561,12 @@ function index(){
  if(phase)info.append(tag('strong',txt(phase.date)),tag('p',txt(phase.desc)));
  if(theme==='lost')info.append(tag('p',t('Las marcas identifican lugares de todas las épocas. Los volúmenes naranjas solo aparecen en años con evidencia.','Markek garai guztietako lekuak adierazten dituzte. Bolumen laranjak datuak dauden urteetan baino ez dira agertzen.')));
  const sorted=group().sort((a,b)=>nameOf(a).localeCompare(nameOf(b),lang));
+ const searchable=GasteizSearch.atlasIndex(sorted,lang);
  const query=tag('input'),results=tag('div'),count=tag('output');
  query.type='search';query.placeholder=t('Buscar en el índice','Bilatu aurkibidean');
  query.setAttribute('aria-label',query.placeholder);
  query.oninput=()=>{
-  const matches=sorted.filter(e=>[e.name.es,e.name.eu].some(s=>cleanName(s).includes(cleanName(query.value))));
+  const matches=cleanName(query.value)?GasteizSearch.findAtlas(searchable,query.value).map(r=>r.e):sorted;
   count.textContent=matches.length+' / '+sorted.length;
   results.replaceChildren(...matches.map(e=>action(nameOf(e),()=>openStory(e))));
  };

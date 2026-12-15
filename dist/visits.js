@@ -56,7 +56,7 @@ const TimeTrip = (() => {
         if (img.getAttribute('src') !== path) img.src = path;
         img.alt = place+' · '+date;
       }
-      const source = id === 'nueva' ? '1888 · Casañal, Biblioteca del Instituto Geográfico Nacional (CC BY 4.0, ign.es). ' :
+      const source = id === 'nueva' ? '1888 · Casañal, '+tr('Biblioteca del Instituto Geográfico Nacional','IGNko liburutegia')+' (CC BY 4.0, ign.es). ' :
         id === 'vieja' ? '1932 · Arabako Foru Aldundia / Diputación Foral de Álava. ' : '1958 / ';
       by('tripCredit').textContent = creditText(source+'2025 · Eusko Jaurlaritza / Gobierno Vasco, geoEuskadi. ',lang)+
         tr('Recortes con alineación aproximada.','Irudi zatiak gutxi gorabehera lerrokatuta daude.');

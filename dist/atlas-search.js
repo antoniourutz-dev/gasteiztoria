@@ -70,9 +70,14 @@ function atlasIndex(entries,lang){
   'imvg-no-hay-presente-ni-futuro-sin-memoria':['3 de marzo 1976','martxoaren 3a'],
   'machete':['Plaza del Machete','Matxete plaza']
  };
+ const categories={sitios:'lugar lugares lekua lekuak',barrios:'barrio barrios auzo auzoak',
+  iglesias:'iglesia iglesias eliza elizak',palacios:'palacio palacios jauregi jauregiak',
+  plazas:'plaza plazas enparantza',calles:'calle calles kalea kaleak'};
  return entries.map(e=>{
   const names=[e.name.es,e.name.eu,...(aliases[e.id]||[])].map(clean);
-  const fields=[...names,e.street?.es,e.street?.eu,e.zone,e.year,e.raw?.date.es,e.raw?.date.eu,e.raw?.author,
+  const factory=/(^| )(fabrica|fabrika|lantegi)/.test(clean([e.id,...names].join(' ')))||
+   ['azucarera-alavesa','planta-mercedes-ali','harinera-ancora-abetxuko'].includes(e.id);
+  const fields=[...names,categories[e.category],factory?'fabrica fabricas fabrika fabrikak lantegi lantegiak':'',e.street?.es,e.street?.eu,e.zone,e.year,e.raw?.date.es,e.raw?.date.eu,e.raw?.author,
    e.zone?'mural murales horma irudia hormairudia horma irudiak':'',
    e.raw?.id.startsWith('tienda-')?'comercios tiendas dendak':''].filter(Boolean);
   return {e,names,label:e.name[lang],all:clean(fields.join(' '))};

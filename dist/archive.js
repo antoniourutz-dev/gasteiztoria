@@ -222,10 +222,20 @@
   };
   let savedType = '';
   let previousFilter='';
+  const confirmation=by('confirmClear');
   by('clearSaved').onclick=()=>{
-    if(!confirm(tr('¿Borrar todos los guardados de este navegador?','Nabigatzaile honetan gordetako guztia ezabatu?')))return;
+    const n=Bookmarks.ids().length;
+    if(!n||confirmation.open)return;
+    by('clearDescription').textContent=tr('Se vaciará la colección de este navegador ('+n+'). Podrás deshacer la acción.',
+      'Nabigatzaile honetako bilduma hustuko da ('+n+'). Ekintza desegin ahal izango duzu.');
+    confirmation.showModal();
+  };
+  by('cancelClear').onclick=()=>confirmation.close();
+  by('acceptClear').onclick=()=>{
+    confirmation.close();
     previousFilter=savedType;Bookmarks.clear();by('undoSaved').focus();
   };
+  document.addEventListener('shelfchange',()=>{if(confirmation.open)confirmation.close()});
   by('undoSaved').onclick=()=>{
     savedType=previousFilter;Bookmarks.undo();
     by('savedFilters').querySelector('[aria-pressed=true]')?.focus();
@@ -575,6 +585,7 @@
   }
   let lastSection = '';
   function route() {
+    if(confirmation.open)confirmation.close();
     if (finder.open) finder.close();
     const hash = location.hash.slice(1);
     if (hash.startsWith('argazkia/')) {
@@ -599,7 +610,7 @@
       return;
     }
     if (hash === 'main' && page) return;
-    const dest = by(hash.startsWith('erakusketa/')?'erakusketa':hash);
+    const dest = by(hash.startsWith('bilduma/')?'bilduma':hash.startsWith('erakusketa/')?'erakusketa':hash);
     const name = dest?.closest('[data-page]')?.dataset.page || 'home';
     if (name==='guide') Notebooks.show(dest);
     updateTitle();
@@ -615,7 +626,7 @@
       if (changing) by('main').focus({preventScroll:true});
     }
     if (name==='show') museum.show(hash,photoError);
-    if (name==='records') museum.records();
+    if (name==='records') museum.records(hash.split('/')[1]);
     if (hash === 'memory') {
       by('storyFilter').value = by('bookGroup').value = '';
       renderStories(); by('memory').open = true;

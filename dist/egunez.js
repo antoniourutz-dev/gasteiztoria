@@ -94,7 +94,17 @@ const Egunez=(()=>{
   date.onchange=()=>{manual=true;show(entries.find(e=>e.key===date.value))};
   now.onclick=()=>{manual=false;show(pick(rows(),today),'today')};
   for(const [b,step] of [[before,-1],[after,1]])b.onclick=()=>{manual=true;const r=rows();show(r[(r.indexOf(selected)+step+r.length)%r.length])};
-  tools.append(filter,now);top.append(title,tools);bar.append(before,date,after);root.replaceChildren(top,summary,notice,bar,panel);show(selected);
+  const clippings=entries.filter(e=>['ajuria','aranza','dato19','dato20','dato22','comer','fiesta'].includes(e.key));
+  const cuts=el('button',tr('Comparar recortes','Alderatu pasarteak'));
+  cuts.onclick=()=>{
+   const match=clippings.find(e=>e===selected)||clippings.find(e=>!topic||topic===e.topic)||clippings[0];
+   if(topic&&topic!==match.topic)topic=filter.value='';
+   manual=true;show(match);
+   const comparison=panel.querySelector('details');
+   comparison.open=true;comparison.querySelector('summary').focus();
+   comparison.scrollIntoView({block:'center'});
+  };
+  tools.append(filter,now);top.append(title,tools);bar.append(before,date,after);root.replaceChildren(top,summary,notice,bar,cuts,panel);show(selected);
  }
  return {render,pick,entries};
 })();
