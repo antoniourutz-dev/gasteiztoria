@@ -30,7 +30,9 @@ def anniversaries(page,base):
             page.locator('.egTools button').press('Enter')
             notice = page.locator('#egunez [role=status]').inner_text()
             assert ('15' in notice) == (day == 15)
-            assert ('1918' in notice)
+            assert '1918' in notice
+            if day == 15:
+                assert ('abenduaren 15a' if lang == 'eu' else '15 de diciembre') in notice
             page.locator('.egTools select').select_option('ciudad')
             page.locator('.egTools button').press('Enter')
             expect(page.locator('.egTools select')).to_have_value('ciudad')

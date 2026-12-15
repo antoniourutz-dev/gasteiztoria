@@ -8,9 +8,9 @@ const Egunez=(()=>{
   const root=document.getElementById('egunez');
   const label=k=>topics[k][+eu];
   function display(d){
-   const [y,m,n]=d.split('-');
+   const [n,m,y]=d.split('-').reverse();
    const month=(eu?'urtarrilaren otsailaren martxoaren apirilaren maiatzaren ekainaren uztailaren abuztuaren irailaren urriaren azaroaren abenduaren':'enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre').split(' ')[+m-1];
-   return eu?y+'ko '+month+' '+Number(n)+'a':Number(n)+' de '+month+' de '+y;
+   return eu?(y?y+'ko ':'')+month+' '+Number(n)+'a':Number(n)+' de '+month+(y?' de '+y:'');
   }
   if(lastDay===undefined){
    selected=entries.find(e=>e.key===new URLSearchParams(location.search).get('dia'));
@@ -25,8 +25,8 @@ const Egunez=(()=>{
   notice.setAttribute('role','status');
   const years=entries.map(e=>Number(e.day.slice(0,4)));
   summary.textContent=entries.length+tr(' efemérides en el archivo',' efemeride artxiboan')+' · '+Math.min(...years)+'–'+Math.max(...years);
-  const [month,day]=today.split('-');
-  const dateLabel=new Intl.DateTimeFormat(eu?'eu-ES':'es-ES',{month:'long',day:'numeric',timeZone:'UTC'}).format(Date.UTC(2000,month-1,day));
+  // Use the same translated month names even on browsers without Basque ICU data.
+  const dateLabel=display(today);
   const top=el('div','','egTop'),tools=el('div','','egTools'),bar=el('div','','egBar');
   const filter=el('select'),date=el('select'),now=el('button',tr('Hoy','Gaur'));
   filter.setAttribute('aria-label',tr('Tema','Gaia'));date.setAttribute('aria-label',tr('Elegir efeméride','Aukeratu efemeridea'));
