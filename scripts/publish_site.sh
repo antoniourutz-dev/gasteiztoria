@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+python3 scripts/reference_edition.py
+python3 scripts/build_calendar.py
+python3 scripts/storage_photos.py
+python3 scripts/build_references.py
+python3 scripts/build_publication.py
+python3 scripts/build_album.py
+python3 scripts/build_press.py
