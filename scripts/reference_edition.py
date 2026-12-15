@@ -142,11 +142,13 @@ def linked_comparisons(root):
 
 def build_static(source,target):
     import shutil
+    from storage_photos import PHOTOS
+    remote={'city/photos/'+slug+'.webp' for slug in PHOTOS}
     files={p.relative_to(source).as_posix():p for p in source.rglob('*') if p.is_file()}
     excluded=exclude_media({k:{'bucket':'gasteiz-press' if k=='cronica-1880.jpg' or k.startswith('hemeroteka/') else ''} for k in files})
     target.mkdir(exist_ok=False)
     for name,p in files.items():
-        if name in excluded:continue
+        if name in excluded or name in remote:continue
         if p.is_symlink():raise ValueError('Unexpected symlink')
         dst=target/name
         dst.parent.mkdir(parents=True,exist_ok=True)
