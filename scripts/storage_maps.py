@@ -27,13 +27,28 @@ FILES = (
 ENDPOINT = 'https://gmwgwttwzkgyljevddul.supabase.co/functions/v1/gasteiz-build-maps'
 
 
-def download(slug):
-    if slug not in {str(i) for i in range(len(FILES))}:
+NEW_VERSION = 'atlas-ortho-02'
+FLIGHTS = {
+    '2023': (178, 'https://www.geo.euskadi.eus/ortofotografia-15cm-comunidad-autonoma-del-pais-vasco-ano-2023/webgeo00-catalog/es/',
+             'Instituto Geográfico Nacional (IGN)', '2023-08-11', '2023-08-21'),
+    '2024': (186, 'https://www.geo.euskadi.eus/ortofotografia-15cm-comunidad-autonoma-del-pais-vasco-ano-2024/webgeo00-dataset/es/',
+             'Servicio de Información Territorial', '2024-09-14', '2024-10-14'),
+}
+NEW_FILES = (
+    '2024.webp', 'city/2023.webp', 'city/2024.webp',
+    *(f'city/detail/{year}/{x}-{y}.webp' for year in FLIGHTS for x in range(5) for y in range(5)),
+)
+NEW_ENDPOINT = 'https://gmwgwttwzkgyljevddul.supabase.co/functions/v1/gasteiz-build-ortho-02'
+
+
+def download(slug, *, edition=VERSION):
+    endpoint, files = {VERSION: (ENDPOINT, FILES), NEW_VERSION: (NEW_ENDPOINT, NEW_FILES)}[edition]
+    if slug not in {str(i) for i in range(len(files))}:
         raise ValueError("Unreviewed map")
     token = os.environ.get("VERCEL_OIDC_TOKEN")
     if not token:
         raise RuntimeError("A Vercel build identity is required")
-    request = Request(ENDPOINT + "?map=" + slug, headers={"Authorization": "Bearer " + token})
+    request = Request(endpoint + "?map=" + slug, headers={"Authorization": "Bearer " + token})
     for attempt in range(3):
         try:
             with build_opener(NoRedirect).open(request, timeout=18) as response:
@@ -50,16 +65,26 @@ def download(slug):
 
 
 
-def materialize(out, rows, reader):
+def materialize(out, rows, reader, *, edition=VERSION):
+    files = {VERSION: FILES, NEW_VERSION: NEW_FILES}[edition]
     approved = {r['slug']:r['value'] for r in rows}
-    if len(approved) != len(FILES) or len(rows) != len(FILES):
+    if len(approved) != len(files) or len(rows) != len(files):
         raise ValueError('Incomplete cartography release')
-    for i, name in enumerate(FILES):
+    for i, name in enumerate(files):
         r = approved[str(i)]
-        year = '2025' if '2025' in name else '1958'
-        if (set(r) != {'path','year','source','credit','license','layer','format','bytes','sha256'}
+        fields = {'path','year','source','credit','license','layer','format','bytes','sha256'}
+        if edition == NEW_VERSION:
+            year = '2023' if '2023' in name else '2024'
+            fields.update(('flight','start','end'))
+            source = FLIGHTS[year][:2]
+            if (r.get('flight'), r.get('start'), r.get('end')) != FLIGHTS[year][2:]:
+                raise ValueError('Wrong flight or date: ' + name)
+        else:
+            year = '2025' if '2025' in name else '1958'
+            source = PRODUCTS[year]
+        if (set(r) != fields
                 or r['year'] != year or r['path'] != name or r['credit'] != CREDIT
-                or (r['layer'], r['source']) != PRODUCTS[year]
+                or (r['layer'], r['source']) != source
                 or r['license'] != 'CC BY 3.0' or r['format'] != 'WebP' or (out / name).exists()):
             raise ValueError('Unreviewed product, credit or local copy: ' + name)
 
@@ -69,17 +94,19 @@ def materialize(out, rows, reader):
         if (data[:4] != b'RIFF' or data[8:12] != b'WEBP' or len(data) != row['bytes']
                 or sha256(data).hexdigest() != row['sha256']):
             raise ValueError('Map no longer matches reviewed version')
-        path = out / FILES[i]
+        path = out / files[i]
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(data)
         return row
 
     with ThreadPoolExecutor(max_workers=5) as pool:
-        return list(pool.map(load, range(len(FILES))))
+        return list(pool.map(load, range(len(files))))
 
 
-def publish(out, rows, reader):
-    results = materialize(out, rows, reader)
+def publish(out, rows, reader, new_rows, new_reader):
+    original = materialize(out, rows, reader)
+    added = materialize(out, new_rows, new_reader, edition=NEW_VERSION)
+    results = original + added
     home = out / 'index.html'
     marker = '<li id="source2024">'
     attribution = f"""<li id="sourceOrtho"><strong>{CREDIT}</strong>.
@@ -88,7 +115,14 @@ def publish(out, rows, reader):
       <span data-es="y">eta</span>
       <a href="{PRODUCTS['2025'][1]}" data-es="Euskadi, vuelo de 2025 (15 cm)">Euskadi, 2025eko hegaldia (15 cm)</a>.
       <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</li>"""
-    home.write_text(replace_once(home.read_text(), marker, attribution + '\n      ' + marker))
+    flights = f"""<li id="sourceFlights"><strong>2023 · 2024</strong> · {CREDIT}.
+      <span data-es="Ortofotos de Euskadi de 15 cm adaptadas a WebP.">Euskadiko 15 cm-ko ortoargazkiak, WebP formatura egokituak.</span>
+      <a href="{FLIGHTS['2023'][1]}" data-es="Vuelo del 11 al 21 de agosto de 2023">2023ko abuztuaren 11tik 21era bitarteko hegaldia</a> · {FLIGHTS['2023'][2]}.
+      <a href="{FLIGHTS['2024'][1]}" data-es="Vuelo del 14 de septiembre al 14 de octubre de 2024">2024ko irailaren 14tik urriaren 14ra bitarteko hegaldia</a> · {FLIGHTS['2024'][2]}.
+      <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</li>"""
+    page = replace_once(home.read_text(), marker, attribution + '\n      ' + flights + '\n      ' + marker)
+    page = replace_once(page, 'Gobierno Vasco · Servicio técnico de cartografía', 'Gobierno Vasco · geoEuskadi')
+    home.write_text(replace_once(page, 'Eusko Jaurlaritza · Kartografia zerbitzu teknikoa', 'Eusko Jaurlaritza · geoEuskadi'))
     atlas = out / 'atlas-02.html'
     original = '<div id="credit">Eusko Jaurlaritza / Gobierno Vasco · IGN'
     code = replace_once(atlas.read_text(), original,
@@ -97,10 +131,13 @@ def publish(out, rows, reader):
     atlas.write_text(replace_once(code, lang, lang + "\ndocument.getElementById('orthoCredit').href='./?lang='+lang+'#iturriak';"))
     manifest = out / 'origen-publicacion.json'
     summary = json.loads(manifest.read_text())
-    summary['cartography'] = dict(edition=VERSION, files=results)
+    summary['cartography'] = dict(edition=NEW_VERSION, files=results,
+                                  batches={VERSION: len(original), NEW_VERSION: len(added)})
     manifest.write_text(json.dumps(summary, ensure_ascii=False, indent=2))
     print('Oposik Storage:', len(results), 'verified maps', sum(r['bytes'] for r in results), 'bytes')
 
 
 if __name__ == '__main__':
-    publish(Path('site-output'), fetch('gasteiz_publication_patch', VERSION), download)
+    publish(Path('site-output'), fetch('gasteiz_publication_patch', VERSION), download,
+            fetch('gasteiz_publication_patch', NEW_VERSION),
+            lambda slug: download(slug, edition=NEW_VERSION))
