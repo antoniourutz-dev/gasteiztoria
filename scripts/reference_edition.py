@@ -37,6 +37,19 @@ def references_only(out,excluded):
             if not event['url'].startswith('https://'):raise ValueError('Missing document')
             event.pop('image')
     p.write_text(prefix+'= '+json.dumps(events,ensure_ascii=False,indent=2)+';\n')
+    replace('egunez.js',"   if(!item.printed)text.append", """   if(item.release){
+    actions.lastElementChild.remove();
+    if(item.key==='juderia')actions.prepend(link(tr('Nueva Dentro · Judería','Barnekale Berria')+' →','#bilduma/juderia'));
+    if(item.key==='verde')actions.prepend(link('Green Capital 2012 →','#bilduma/capital-verde'));
+    if(item.key==='memoria'||item.key==='martxoak'){
+     const key=item.key==='memoria'?'martxoak':'memoria';
+     const other=entries.find(e=>e.key===key);
+     actions.append(link(other.title[lang]+' →','?lang='+lang+'&dia='+key+'#egunez'));
+    }
+   }
+   if(!item.printed)text.append""")
+    with (out/'egunez.css').open('a') as f:
+        f.write('\n#egunez .egRecord{padding:18px;border-block:3px double #847456;text-align:center}#egunez .egRecord strong{font:normal clamp(40px,7vw,88px)/1 var(--serif);letter-spacing:-.055em}#egunez .egRecord a{padding:10px 6px;background:transparent;color:inherit;font-weight:600;text-decoration:underline}#egunez .egRecord figcaption{overflow-wrap:anywhere;font-size:14px}@media(max-width:760px){#egunez .egRecord{padding:8px;display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}}\n')
     for p in (out/'istorioak').glob('*.html'):
         s=p.read_text()
         p.write_text(re.sub(r'<a href="[.][.]/(?:hemeroteka/[^"]+[.]jpg|cronica-1880.jpg)"><img [^>]*></a>','',s))
@@ -44,7 +57,11 @@ def references_only(out,excluded):
     with (out/'egunez.css').open('a') as f:
         f.write('\n.portals .pressStamp{position:absolute;z-index:-2;inset:0;background:#294942;color:#cfd5ae;text-align:right;padding:8px 16px;font:italic 600 clamp(30px,4vw,66px)/.98 Georgia,serif;letter-spacing:-.04em}#egunez figure p{margin:8px 0;font:italic 18px/1.35 var(--serif)}\n')
     section('egunez.js',"   const img=el('img');","   const text=el('div','','egText');","""   const fig=el('figure');
-   if(item.printed){
+   if(item.release){
+    fig.className='egRecord';
+    const year=item.day.slice(0,4);
+    fig.append(el('strong',year),el('figcaption',item.name),link(tr('Consultar la fuente','Iturria kontsultatu')+' ↗',item.url));
+   }else if(item.printed){
     fig.append(el('figcaption',item.name+' · '+display(item.printed)+(eu?' · '+item.page+'. or.':' · p. '+item.page)),
       el('p',tr('El recorte se consulta en el ejemplar original.','Jatorrizko alean irakur daiteke pasartea.')));
    }else{

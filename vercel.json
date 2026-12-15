@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "buildCommand": "python3 scripts/reference_edition.py",
+  "buildCommand": "python3 scripts/reference_edition.py && python3 scripts/build_calendar.py",
   "outputDirectory": "site-output",
   "cleanUrls": true,
   "headers": [
