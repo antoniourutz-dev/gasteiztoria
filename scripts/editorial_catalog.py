@@ -1,6 +1,6 @@
 """Extract the catalog into normalized, immutable draft editions. Run from the repository root."""
 from pathlib import Path
-import hashlib, json, math, re, subprocess, collections
+import hashlib, json, math, re, subprocess, collections, sys
 from psycopg.types.json import Jsonb
 from psycopg import sql
 from build_egunez import articles
@@ -317,3 +317,36 @@ def render_sources(db,release,output):
         accessions=list(data['exhibition'].values()),
         rural=[[name,r['uid'],*pair(r['description'])] for name,r in data['locality'].items()]))
     put('media-manifest.json',data['media'])
+
+def compile_inputs(root,media_root):
+    """Build pages from an empty, reconstructed catalog and an independent object cache."""
+    import shutil
+    root=Path(root)
+    if (root/'scripts').exists():raise ValueError('Not a fresh export')
+    manifest=load(root/'media-manifest.json')
+    for path,item in manifest.items():
+        parts=Path(path)
+        if parts.is_absolute() or '..' in parts.parts or parts.suffix not in ('.webp','.png','.jpg','.jpeg'):
+            raise ValueError('Invalid media path')
+        obj=Path(media_root)/parts
+        if hashlib.sha256(obj.read_bytes()).hexdigest()!=item['digest']:raise ValueError(path)
+        out=root/'dist'/parts
+        out.parent.mkdir(exist_ok=True,parents=True)
+        shutil.copyfile(obj,out)
+    (root/'scripts').mkdir()
+    (root/'dist/istorioak').mkdir()
+    for name in ('egunez','stories','kaleak','ehun'):
+        p=Path('scripts/build_'+name+'.py')
+        shutil.copyfile(p,root/p)
+    # Compile the six arrays from the edition, retaining only the UI template around them.
+    values=load(root/'consumer-inputs.json')
+    for file,name,key in [('ehun','questions','questions'),('ehun','press','press'),('walks','walks','walks'),('rural','places','rural'),('visits','stops','visits'),('accessions','accessions','accessions')]:
+        target=root/'dist'/(file+'.js')
+        raw=(target if target.exists() else Path('dist')/target.name).read_text()
+        value=json.dumps(values[key],ensure_ascii=True)
+        out,n=re.subn(r'const '+name+r'\s*=\s*\[.*?\];',lambda m:'const '+name+'='+value+';',raw,flags=re.S)
+        if n!=1:raise ValueError(name)
+        target.write_text(out)
+    for name in ('egunez','stories','kaleak','ehun'):
+        subprocess.run([sys.executable,'scripts/build_'+name+'.py'],check=True,cwd=root)
+    if len(list((root/'dist/istorioak').glob('*.html')))!=50:raise ValueError('Story count')

@@ -1,5 +1,5 @@
 """Rehearse exclusively in an empty, disposable local PostgreSQL cluster."""
-from editorial_catalog import Catalog, build_place_snapshot, render_sources, literal, load, hashlib, Path
+from editorial_catalog import Catalog, compile_inputs, build_place_snapshot, render_sources, literal, load, hashlib, Path
 import psycopg,os,shutil
 from tempfile import TemporaryDirectory
 
@@ -46,6 +46,10 @@ with connect() as db:
             js=load(root/'consumer-inputs.json')
             for file,name,key in [('ehun','questions','questions'),('ehun','press','press'),('walks','walks','walks'),('rural','places','rural'),('visits','stops','visits'),('accessions','accessions','accessions')]:
                 assert js[key]==literal(file,name),key
+            compile_inputs(root,'dist')
+            for article in Path('dist/istorioak').glob('*.html'):
+                assert (root/article).read_bytes()==article.read_bytes(),article
+            print('50 prerendered pages byte-identical')
             print('18 inputs and six embedded arrays rebuilt')
         db.execute('reset role')
         db.execute("""update gasteiz_editorial.translation set body='CONTROL'
