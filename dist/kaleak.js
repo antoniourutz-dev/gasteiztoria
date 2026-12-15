@@ -97,17 +97,14 @@
    figure.classList.add('kAerial');
   }
   const credit=el('figcaption',(item.aerial?tr('Vista aérea · ','Aireko ikuspegia · '):'')+item.date[language]+' · '+creditText(item.credit,language)+' · ');
-  if(item.aerial)credit.append(link('geoEuskadi ↗',item.original));
-  else credit.append(link('Photo Araba ↗',item.original),' · ',link('CC BY-NC-SA 4.0','https://creativecommons.org/licenses/by-nc-sa/4.0/'));
+  credit.append(item.aerial?'geoEuskadi':'Photo Araba · CC BY-NC-SA 4.0');
   const viewport=el('div','','kViewport');viewport.append(enlarge);figure.append(viewport,credit);
   const clue=el('aside',item.look[language]);
   const map=link(tr('Ver en el mapa','Ikusi mapan')+' ↗','atlas-02?'+new URLSearchParams({lang:language,place:item.place,layer:item.place.startsWith('foto/')?'photos':'heritage'}),'kMap');
   const sources=el('details');sources.append(el('summary',tr('Fuentes y fotografía','Iturriak eta argazkia')),link(item.aerial?'geoEuskadi ↗':'Photo Araba ↗',item.original));
   if(item.citation)sources.append(el('p',item.citation));
-  item.links.forEach(url=>{
-   const u=new URL(url),page=u.hash.match(/page=(\d+)/);
-   sources.append(link(u.hostname.replace(/^www\./,'')+(page?' · '+page[1]:'')+' ↗',url));
-  });
+  if(!item.aerial)sources.append(link('CC BY-NC-SA 4.0','https://creativecommons.org/licenses/by-nc-sa/4.0/'));
+  sources.append(link(tr('Fuentes del texto','Testuaren iturriak')+' →','?lang='+language+'&ref=s-'+item.id+'#bibliografia'));
   const share=button(tr('Copiar enlace','Kopiatu esteka'),async()=>{
    const address=new URL(location.href);
    address.searchParams.set('lang',language);
@@ -115,6 +112,7 @@
    catch{const input=el('input');input.value=address.href;input.readOnly=true;share.replaceWith(input);input.select()}
   });
   const actions=el('div','','kLinks');actions.append(map,share);
+  if(item.id==='vg-magdalena')actions.prepend(link(tr('Ficha de la Magdalena','Magdalenaren fitxa')+' →','#bilduma/convento-magdalena'));
   if(navigator.share)actions.append(button(tr('Compartir','Partekatu'),async()=>{
    const url=new URL(location.href);url.searchParams.set('lang',language);
    try{await navigator.share({title:item.title[language],url:url.href})}
@@ -134,16 +132,16 @@
     const full=link('',e.image,'kPaper');full.append(pic,el('span',tr('Ampliar recorte','Handitu irudia')+' ↗'));
     main.append(full);
    }
-   main.append(link(e.name+(e.printed?' · '+e.printed.split('-').reverse().join('.'):'')+' ↗',e.url));
+
   }
   if(item.end)main.append(el('p',item.end[language]));
   if(item.sections)item.sections.forEach((s,j)=>{
    const heading=[0,3,6].includes(j);
    main.append(el(heading?'h3':'p',(heading?(j/3+1)+' · ':'')+s[language]));
    if(j===1){
-    const paper=link('',item.links[0],'kPaper');
+    const paper=el('figure','','kPaper');
     const page=el('img');page.src='cronica-1880.jpg';page.alt='La Crónica Meridional · 17/04/1880';
-    paper.append(page,el('span',tr('Lee la portada original. Busca «Los procesos» en la columna de la derecha.','Irakurri jatorrizko azala. Bilatu «Los procesos» eskuineko zutabean.')+' ↗'));
+    paper.append(page,el('span',tr('Lee la portada original. Busca «Los procesos» en la columna de la derecha.','Irakurri jatorrizko azala. Bilatu «Los procesos» eskuineko zutabean.')));
     main.append(paper);
    }
   });

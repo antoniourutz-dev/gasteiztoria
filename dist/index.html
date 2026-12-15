@@ -338,6 +338,7 @@
       </div>
       <p id="bookBreakdown"></p>
       <div class="bookTools"><select id="bookGroup"></select><output id="bookCount"></output></div>
+      <p id="legendHint" hidden data-es="El filtro reúne las ocho leyendas. La colección añade crímenes y misterios. La búsqueda cuenta cada texto que menciona el término, en cualquiera de los dos idiomas.">Iragazkiak zortzi kondairak biltzen ditu. Bilduman krimenak eta misterioak ere badaude. Bilatzaileak hitza bi hizkuntzetako batean aipatzen duten testu guztiak zenbatzen ditu.</p>
       <button id="clearStories" class="clearFilter" hidden data-es="Limpiar filtros">Garbitu iragazkiak</button>
     </div>
     <details id="memory">
@@ -356,12 +357,19 @@
 
   <section class="wrap" id="kaleak"></section>
   </div>
+  <section class="wrap sources" data-page="references" id="bibliografia" hidden>
+    <h2 data-es="Fuentes de lectura">Irakurgaien iturriak</h2>
+    <label><span data-es="Ficha o historia">Fitxa edo istorioa</span>
+      <select id="referenceIndex" style="max-width:100%"></select>
+    </label>
+    <div id="referenceList" aria-live="polite"></div>
+  </section>
   <div data-page="guide" hidden>
   <section class="chaptersBand" id="koadernoak" aria-label="Koadernoak" data-label="chaptersLabel">
     <div class="wrap">
       <div class="chaptersHead">
         <h2 data-es="Cuadernos">Koadernoak</h2>
-        <p class="chaptersHint" data-es="Cuatro recorridos para leer la ciudad en sus planos y fotografías.">Hiria planoen eta argazkien bidez ezagutzeko lau ibilbide.</p>
+        <p class="chaptersHint" data-es="Siete recorridos para leer la ciudad en sus planos y fotografías.">Hiria planoen eta argazkien bidez ezagutzeko zazpi ibilbide.</p>
       </div>
       <p id="notebookProgress" role="status"></p>
       <ol class="chaptersGrid" id="chaptersList"></ol>
@@ -596,6 +604,7 @@
   <div class="wrap viewChoices" id="guideComplete" hidden></div>
   <div class="wrap" id="guideNext" hidden></div>
   <section class="wrap sources" id="iturriak">
+    <a href="#bibliografia" data-es="Fuentes de fichas e historias →">Fitxen eta istorioen iturriak →</a>
     <p class="kicker" data-t="creditsTag">IRUDIEN JATORRIA</p>
     <h2 data-t="creditsTitle">Iturriak eta kredituak</h2>
     <ul>

@@ -124,7 +124,7 @@
   const streetById = new Map(kaleakData.flatMap(g=>g.items).map(s=>[s.id,s]));
   const storyURL = s => s.cover ? 'istorioak/'+s.id+'-'+lang+'.html' : '#kaleak/'+s.id;
   let historyRequest;
-  const getHistory=()=>historyRequest??=read('city/history-layers.json?v=309').catch(error=>{historyRequest=null;throw error});
+  const getHistory=()=>historyRequest??=read('city/history-layers.json?v=310').catch(error=>{historyRequest=null;throw error});
   const museum=Museum.mount({by,make,link,icon,tr,atlas,storyURL,photoSrc,photoHash,
     getPhoto:id=>photoById.get(id),getFeature:id=>photoById.get(featurePhotos[id]?.[0]),getHistory,swipe});
   const renderTrip = TimeTrip.mount({by,tr,make,atlas,storyURL,storyById});
@@ -584,6 +584,45 @@
     if (name === 'photos' && (photos.length || photoError)) showPhotos();
     renderSaved();
   }
+  async function references(){
+    const list=by('referenceList'),index=by('referenceIndex');
+    const selected=index.value||new URLSearchParams(location.search).get('ref');
+    let data;
+    try{data=await getHistory()}catch{
+      list.textContent=tr('No se han podido cargar las fuentes.','Ezin izan dira iturriak kargatu.');return;
+    }
+    const catalog=new Map();
+    for(const f of data.phases.flatMap(g=>g.features)){
+      const refs=[f.source,f.source2,...(f.moreSources||[])].filter(Boolean).map(k=>{
+        const [url,name]=data.sources[k];return [url,name[lang]];
+      });
+      catalog.set(f.id,[f.name[lang],refs,'#bilduma/'+f.id,f.citation]);
+    }
+    for(const item of [...kaleakData,...ehunData].flatMap(g=>g.items)){
+      const refs=item.links.map(url=>[url,new URL(url).hostname]);
+      if(item.end)for(const e of egunezData.filter(e=>e.story===item.id&&e.key!=='estreno'))refs.push([e.url,e.name]);
+      catalog.set('s-'+item.id,[item.title[lang],refs,'#kaleak/'+item.id,item.citation]);
+    }
+    index.replaceChildren();
+    for(const [id,[title]] of [...catalog].sort((a,b)=>a[1][0].localeCompare(b[1][0],lang)))index.add(new Option(title,id));
+    if(catalog.has(selected))index.value=selected;
+    function show(){
+      const [name,refs,back,citation]=catalog.get(index.value),ul=make('ul');
+      const items=new Map();
+      for(const [url,title] of refs){
+        const base=url.split('#page=')[0],page=url.split('#page=')[1];
+        if(!items.has(base))items.set(base,{title,url,pages:new Set()});
+        if(page)items.get(base).pages.add(page);
+      }
+      for(const {title,url,pages} of items.values()){
+        const li=make('li'),suffix=pages.size?' · '+tr('pág. ','orr. ')+[...pages].join(', '):'';
+        li.append(link(url,title+suffix+' ↗'));ul.append(li);
+      }
+      list.replaceChildren(make('h3',name),...(citation?[make('p',citation)]:[]),ul,link(back,tr('Volver a la lectura','Itzuli irakurgaira')+' →'));
+    }
+    index.onchange=()=>{const u=new URL(location);u.searchParams.set('ref',index.value);history.replaceState(history.state,'',u);show()};
+    show();
+  }
   let lastSection = '';
   function route() {
     if(confirmation.open)confirmation.close();
@@ -613,6 +652,7 @@
     if (hash === 'main' && page) return;
     const dest = by(hash.startsWith('bilduma/')?'bilduma':hash.startsWith('erakusketa/')?'erakusketa':hash);
     const name = dest?.closest('[data-page]')?.dataset.page || 'home';
+    if (name==='references') references();
     if (name==='guide') Notebooks.show(dest);
     updateTitle();
     if (reading || leavingPhoto) {
@@ -647,6 +687,7 @@
       else n.title = value;
     });
     Rural.render(lang);
+    if(page==='references')references();
     query.form.elements.lang.value = lang;
     all('[data-atlas],[data-view]').forEach(a => a.href = atlas(Object.fromEntries(new URLSearchParams(a.dataset.view || ''))));
     const zone = by('photoZone'), selected = zone.value;
@@ -679,7 +720,7 @@
   });
   localize(); route();
   by('photoCount').textContent = tr('Cargando fotografías…','Argazkiak kargatzen…');
-  read('city/photos.json?v=116').then(data => {
+  read('city/photos.json?v=116b').then(data => {
     featurePhotos = data.featurePhotos || {};
     areas = {centro:{es:'Centro',eu:'Erdialdea'},...data.areas};
     photos = data.photos.map(p => ({...p,search:normal([both(p.title),both(p.caption),both(p.date),p.author,p.ref,both(areas[p.group])].join(' '))}));

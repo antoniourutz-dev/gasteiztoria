@@ -151,7 +151,11 @@ const Museum = (() => {
       const build=()=>{
         if(d.children.length>1)return;
         const body=make('div','','recordBody');
-        body.append(make('p',item.desc[lang]),make('p',item.context[lang]),make('p',item.look[lang],'tip'));
+        if(item.history){
+          for(const paragraph of item.history[lang])body.append(make('p',paragraph,'historyText'));
+          body.append(make('small',tr('Mapa y fotografía · ','Mapa eta argazkia · ')+item.note[lang],'mapNote'));
+        }else body.append(make('p',item.desc[lang]),make('p',item.context[lang]));
+        body.append(make('p',item.look[lang],'tip'));
         const photo=getFeature(item.id);
         if(photo){
           const a=link(photoHash(photo.id)),img=make('img');
@@ -195,9 +199,7 @@ const Museum = (() => {
         }
         body.append(actions);
         const refs=make('div','','references');
-        for(const ref of [item.source,item.source2].filter(Boolean)){
-          const [url,label]=data.sources[ref];refs.append(link(url,label[lang]+' ↗'));
-        }
+        refs.append(link('?lang='+lang+'&ref='+item.id+'#bibliografia',tr('Consultar fuentes','Kontsultatu iturriak')+' →'));
         body.append(refs);d.append(body);
       };
       d.ontoggle=()=>{if(d.open)build()};
@@ -238,7 +240,7 @@ const Museum = (() => {
         try{
           data=await getHistory();
           entries=new Map(data.phases.flatMap(g=>g.features).map(e=>[e.id,{...e,
-            text:GasteizSearch.clean([e.name,e.desc,e.period,e.context,e.look].flatMap(a=>[a.es,a.eu]).join(' '))}]));
+            text:GasteizSearch.clean([e.name,e.desc,e.period,e.context,e.look].flatMap(a=>[a.es,a.eu]).concat(...Object.values(e.history||{})).join(' '))}]));
         }catch{
           const retry=make('button',tr('Reintentar','Saiatu berriro'));retry.onclick=()=>records(target);
           by('recordCount').replaceChildren(tr('Fichas no disponibles. ','Fitxak ez daude eskuragarri. '),retry);

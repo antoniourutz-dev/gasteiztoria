@@ -169,7 +169,7 @@ for(const select of [left,right]){
  const v=params.get(select.id);select.value=dates.includes(v)?v:select===left?'1932':'2025';
 }
 let allPlaces=[],historyData,osmData,other,marker,lookup=()=>[],compare=false;
-const read=name=>fetch('city/'+name+'.json'+(name==='history-layers'?'?v=309':name==='photos'?'?v=116':'')).then(r=>r.json()).catch(()=>null);
+const read=name=>fetch('city/'+name+'.json'+(name==='history-layers'?'?v=310':name==='photos'?'?v=116b':'')).then(r=>r.json()).catch(()=>null);
 const lostIds=[
  ['convento-san-francisco-restos','1888'],
  ['plaza-fueros','1958'],
@@ -605,7 +605,10 @@ function openStory(e,fly=true,walk=null){
  selected=e;activeWalk=walk;paintAll();address();refreshPhotos();
  info.append(tag('h2',nameOf(e)));
  if(walk)walkNav(e);
- if(e.memory?.source)link(t('Fuente documental','Dokumentu iturria'),e.memory.source);
+ if(e.history){
+  for(const paragraph of e.history[lang])info.append(tag('p',paragraph,'historyText'));
+  info.append(tag('small',t('Mapa y fotografía · ','Mapa eta argazkia · ')+txt(e.note),'mapNote'));
+ }
  if(e.zone){
   muralCard(e);
   if(fly)map.easeTo({center:ll(e.anchor),zoom:17,pitch:0,offset:AtlasUI.cardOffset()});
@@ -644,7 +647,7 @@ function openStory(e,fly=true,walk=null){
   }
  }
  if(!photo&&!district){
-  info.append(tag('p',txt(!story?.exhibit&&story?.places[0]===e.id?story.lead:e.desc),'introLine'));
+  if(!e.history)info.append(tag('p',txt(!story?.exhibit&&story?.places[0]===e.id?story.lead:e.desc),'introLine'));
   if(e.id==='dato')photoPairButton();
   if(!photoLinks[e.id]?.length){
    const duo=tag('div','','eraPair');
@@ -652,7 +655,6 @@ function openStory(e,fly=true,walk=null){
   }
   if(!isLost)compareButton(e.anchor,'1958',16.5);
  }
- streetLink(lng,lat);
  if(e.period)info.append(tag('strong',txt(e.period)));
  if(isLost){
   const year=pilots.get(e.id);
@@ -684,18 +686,22 @@ function openStory(e,fly=true,walk=null){
   }else{
 
    if(e.kind==='approx')info.append(tag('small',t('Posición orientativa','Gutxi gorabeherako kokapena')));
-   info.append(tag('h3',t('La historia del lugar','Lekuaren historia')),tag('p',txt(e.context)));
+   if(!e.history)info.append(tag('h3',t('La historia del lugar','Lekuaren historia')),tag('p',txt(e.context)));
    extraReading(e);
    info.append(tag('h3',t('Fíjate en esto','Erreparatu honi')),tag('p',txt(e.look)));
-   for(const key of [e.source,e.source2]){
-    const src=historyData.sources[key];if(src)link(txt(src[1]),src[0]);
+   if(e.source){
+    const ref=tag('a',t('Consultar fuentes','Kontsultatu iturriak')+' →');
+    ref.href='./?lang='+lang+'&ref='+e.id+'#bibliografia';info.append(ref);
    }
+   if(e.memory?.source&&![e.source,e.source2].some(k=>historyData.sources[k]?.[0]===e.memory.source))
+    link(t('Fuente documental','Dokumentu iturria'),e.memory.source);
   }
   rows(associated.slice(1));
   for(const item of lookup.linked?.(e.id)||[])info.append(action('↗ '+item.label,item.pick,'row linkedDraft'));
  }
  if(!district)rows(districts.filter(d=>inside(e.anchor,d.ring)));
  info.append(action(t('Volver al índice','Itzuli aurkibidera'),index));
+ streetLink(lng,lat);
  if(fly)map.easeTo({center:ll(e.anchor),zoom:district?14.5:16.2,pitch:0,duration:450,offset:AtlasUI.cardOffset()});
 }
 function minimize(){

@@ -49,7 +49,23 @@
             "es": "La Catedral Vieja orienta la vista, pero los restos anteriores están debajo: la foto aérea no los muestra.",
             "eu": "Katedral Zaharrak lekua kokatzen laguntzen du, baina lehenagoko aztarnak azpian daude: aireko irudian ez dira ageri."
           },
-          "source2": "perfil"
+          "source2": "perfil",
+          "history": {
+            "es": [
+              "En 1181 Sancho VI de Navarra concedió un fuero a la población que ocupaba la cima de la colina. El documento da nombre a la nueva villa y conserva el anterior, Gasteiz. La pregunta sobre cómo habían vivido allí sus habitantes antes de aquella fecha encontró respuesta muchos siglos después, cuando hubo que estudiar por qué se movían los muros de la catedral.",
+              "Entre 1997 y 2007, las excavaciones de Santa María permitieron seguir la sucesión de construcciones bajo el templo y en la plaza. Las huellas que dejaron en el suelo los postes de las primeras cabañas permitieron reconocer viviendas incluso donde ya no quedaba madera. Sobre esos niveles aparecieron restos de edificios de piedra y de un recinto amurallado del siglo XI.",
+              "Las iglesias que se sucedieron en la parte alta modificaron ese espacio una y otra vez. Cada obra cortaba o cubría restos de la anterior. Al ordenar esas relaciones, el equipo de arqueología pudo reconstruir una secuencia que cambia el sentido del fuero. La villa de 1181 heredó una aldea que llevaba generaciones transformando la colina."
+            ],
+            "eu": [
+              "1181ean Nafarroako Antso VI.ak forua eman zien muinoaren gainean bizi zirenei. Agiriak izen berria eman zion hiribilduari eta lehengo izena ere jaso zuen, Gasteiz. Nolakoak ziren bertakoen etxeak erregeak forua eman aurretik? Galdera horri erantzuteko aukera mende asko geroago iritsi zen, Santa Maria katedraleko hormak zergatik mugitzen ziren aztertzen hasi zirenean.",
+              "1997tik 2007ra bitartean indusketak egin zituzten elizaren barruan eta plazan. Lehen etxolen zurezko zutoinak aspaldi deseginak ziren, baina haiek sartzeko lurrean egindako zuloak geratzen ziren. Zuloak elkarrekin nola lerrokatzen ziren ikusita, etxeak non zeuden jakin ahal izan zuten. Gaineko geruzetan harrizko eraikinen hondarrak eta XI. mendeko harresi baten aztarnak aurkitu zituzten.",
+              "Geroztik hainbat eliza eraiki zituzten muinoaren goialdean. Eraikin berri bakoitzaren zimenduek lehengo eraikinen zatiak moztu edo estali zituzten. Aztarna horien arteko harremanak banan-banan aztertuta, arkeologoek obrak zein ordenatan egin ziren argitu zuten. Horrela beste esanahi bat hartu zuen foruaren datak. Hiribildua sortu zutenerako, herritarrek belaunaldi ugari zeramatzaten toki berean etxeak egiten eta berritzen."
+            ]
+          },
+          "note": {
+            "es": "La zona sombreada indica el entorno de la excavación.",
+            "eu": "Itzalak indusketaren ingurua adierazten du."
+          }
         },
         {
           "id": "muralla",
@@ -80,7 +96,23 @@
             "es": "Busca el espacio interior de la manzana entre Correría y Fray Zacarías, no la calzada.",
             "eu": "Bilatu Hedegile eta Frai Zacarias arteko etxadiaren barrualdea, ez galtzada."
           },
-          "source2": "arqueo"
+          "source2": "arqueo",
+          "history": {
+            "es": [
+              "Antes de que Vitoria recibiera su fuero en 1181, construir una muralla ya había cambiado la vida de la aldea de Gasteiz. En el siglo XI hubo que obtener piedra, llevarla hasta lo alto de la colina y organizar el trabajo para rodear las viviendas. La magnitud de aquella obra obligó a revisar la imagen de un pequeño caserío abierto hasta la fundación de la villa.",
+              "Con el crecimiento de Vitoria por las laderas, el antiguo límite quedó dentro de la ciudad. Las casas de las nuevas calles se adosaron al desnivel y algunos tramos quedaron escondidos tras las viviendas. La misma construcción que había separado el interior del exterior pasó a formar parte de las traseras de una calle.",
+              "Las investigaciones en Santa María dieron una fecha a aquella primera defensa. En la ladera occidental, la recuperación del tramo situado tras los números 98 a 104 de Correría permitió entender su relación con las casas. El recorrido entre los cantones de las Carnicerías y de la Soledad muestra cuánto creció la ciudad más allá de esa línea."
+            ],
+            "eu": [
+              "1181eko forua jaso baino lehen ere, Gasteizko herrixkako bizimodua aldatu egin zen harresia eraiki zutenean. XI. mendean harria atera, muinoaren gainera eraman eta jende askoren lana antolatu behar izan zuten etxeak harri horma batez inguratzeko. Lan horren neurria ikusita, aldatu egin zen ordura arte herrixkaz zegoen irudia. Hiribildua sortu baino lehen bazuen herriak inguruko lurretatik bereizten zuen muga eraikia.",
+              "Hiria muinoaren magaletan behera hazi ahala, lehengo muga herri barruan geratu zen. Kale berrietan etxeak maldaren kontra eraiki zituzten. Harresiaren zenbait zati etxeen atzean ezkutatuta geratu ziren horrela. Garai batean kanpotik zetorrenak lehen begiratuan ikusten zuen horma auzokoen etxe atzean baino ezin zen ikusi gero.",
+              "Santa Maria katedralean egindako ikerketek lehen harresia noizkoa zen argitu zuten. Mendebaldeko magalean, Hedegile kaleko 98. zenbakitik 104.era bitarteko etxeen atzean, hormaren zati bat berreskuratu zuten. Harategien eta Bakardadearen kantoien artean ibiliz gero, ondo ulertzen da zer lotura zuten etxeek harresiarekin eta zenbat kale egin zituzten handik kanpora hurrengo mendeetan."
+            ]
+          },
+          "note": {
+            "es": "El punto indica el tramo recuperado en la ladera occidental.",
+            "eu": "Puntuak mendebaldeko magalean berreskuratutako zatia adierazten du."
+          }
         },
         {
           "id": "fray",
@@ -237,7 +269,23 @@
             "eu": "Kokatu Zadorraren meandroa eta begiratu nola nabarmentzen den muinoa lautadaren gainean. Aireko argazkiak erliebea eta hiriaren zabalkundea erakusten ditu, ez antzinako oinplanoa."
           },
           "source": "atxaArkeologiaCEA",
-          "source2": "atxaArkeologiaIbilbidea"
+          "source2": "atxaArkeologiaIbilbidea",
+          "history": {
+            "es": [
+              "Entre Yurre y Gobeo, en la margen izquierda del Zadorra, un cerro guarda las huellas de dos maneras muy distintas de habitar el valle. En los siglos IV y III antes de nuestra era hubo en Atxa un poblado de la Segunda Edad del Hierro. Para sus habitantes el río y los terrenos de la ribera formaban parte del paisaje cotidiano.",
+              "La siguiente ocupación que identifica el Ayuntamiento corresponde al siglo I de nuestra era. Esta vez se instaló un campamento romano de carácter temporal. Entre el poblado y el campamento median varios siglos. Que ambos grupos eligieran la misma elevación permite comparar las ventajas del emplazamiento, pero deja abierta la pregunta de qué ocurrió allí durante el intervalo.",
+              "La excavación concluyó en 1988. Al incorporarse este tramo del Zadorra al Anillo Verde, el cerro quedó al alcance de quienes recorren a pie la ribera desde Ibaiondo. El paseo permite relacionar los restos con el relieve que explica la elección del lugar mucho antes de que la ciudad creciera hacia el río."
+            ],
+            "eu": [
+              "Ihurre eta Gobeu artean, Zadorraren ezkerreko ertzean, muino bat nabarmentzen da ibaiaren ondoko lur lauen gainetik. Atxako muino horretan bi garaitako biztanleen aztarnak aurkitu zituzten. Gure aroaren aurreko IV. eta III. mendeetan herrixka bat zegoen han. Bigarren Burdin Aroko biztanle haiek ibaia eta ibai ondoko lurrak zituzten etxetik hurbil.",
+              "Udalak jaso duen bigarren okupazioa gure aroko I. mendekoa da. Orduan erromatarrek aldi baterako kanpalekua jarri zuten gain hartan. Herrixkaren eta kanpalekuaren artean hainbat mende igaro ziren. Bi taldeek toki bera aukeratu zutenez, alderatu egin daiteke muinoak batzuei eta besteei zer eskaintzen zien. Tarteko mendeetan bertan zer gertatu zen jakiteko, ordea, beste aztarna batzuk beharko lirateke.",
+              "Indusketa lanak 1988an amaitu zituzten. Zadorraren zati hori Eraztun Berdean sartu zutenean, Ibaiondotik ibai ertzera oinez hurbiltzen diren auzotarren ibilbidean geratu zen aztarnategia. Gaur ere, ibaiaren ondotik muinora igoz gero, ondo ikusten da zer alde dagoen ur bazterreko lurren eta antzinako biztanleek beren etxeetarako aukeratu zuten tokiaren artean."
+            ]
+          },
+          "note": {
+            "es": "La foto muestra el entorno del Zadorra.",
+            "eu": "Argazkian Zadorraren ingurua ikusten da."
+          }
         },
         {
           "id": "termas-romanas-arkaia",
@@ -268,7 +316,23 @@
             "eu": "Hurbildu egungo mapa Arkaiaren ertzera: kokatu induskatutako esparrua eta alderatu herrigunearekin. Bainuetxeko gelak bereizteko, ireki katalogo arkeologikoa."
           },
           "source": "arkaiaTermasAraba",
-          "source2": "arkaiaConcejoTermas"
+          "source2": "arkaiaConcejoTermas",
+          "history": {
+            "es": [
+              "A finales del siglo I de nuestra era, quienes vivían en el núcleo romano de Arkaia contaban con un edificio dedicado al baño. La población estaba cerca de la calzada que atravesaba la Llanada de oeste a este. Las termas daban a vecinos y viajeros una ocasión de encontrarse en un espacio compartido, con tiempo para conversar y hacer ejercicio.",
+              "La disposición de los muros aún permite seguir el recorrido de los bañistas. Las salas se sucedían en línea y el agua tenía distinta temperatura en cada una. Se podía pasar del ambiente frío al templado y después al caliente. Junto a esas dependencias, un patio abierto, la palestra, ofrecía espacio para la actividad física.",
+              "La ficha arqueológica de la Diputación sitúa el final del uso de los baños a comienzos del siglo II. Pasaron casi dos mil años hasta que Ramón Loza inició las excavaciones en 1976. Al identificar las salas se recuperó una parte de la vida social de la población romana que habría sido difícil conocer solo por el trazado de la calzada."
+            ],
+            "eu": [
+              "Gure aroko I. mendearen amaieran, Arkaiako erromatar garaiko herrigunean, bainua hartzeko eraikin bat egin zuten. Lautada mendebaldetik ekialdera zeharkatzen zuen galtzada handik gertu igarotzen zen. Herriko jendeak eta bidaiariek elkarrekin egoteko aukera zuten termetan. Bainua hartzera etorritakoek ariketa fisikoa egiteko eta beste lagun batzuekin hitz egiteko denbora ere izaten zuten han.",
+              "Gaur egun geratzen diren hormei jarraituz gero, bainulariek egiten zuten ibilbidea antzeman daiteke. Gelak bata bestearen segidan zeuden eta bakoitzean tenperatura desberdina zuen urak. Gela hotzetik epelera igaro zitekeen eta handik berora. Gelen ondoan patio ireki bat zegoen, palestra izenekoa. Han egiten zituzten aire zabaleko ariketak.",
+              "Aldundiaren arkeologia fitxaren arabera, II. mendearen hasieran utzi zioten bainuak erabiltzeari. Ia bi mila urte geroago, 1976an, Ramón Lozak indusketa lanak hasi zituen herrian. Gela bakoitza zertarako erabiltzen zuten argitzean, herritarren eguneroko harremanen berri ere jakin ahal izan zuten ikertzaileek. Galtzadak bidaiariak nondik zetozen erakusten du. Termek, berriz, bidaian atseden hartzeko zer aukera zuten azaltzen dute."
+            ]
+          },
+          "note": {
+            "es": "Se señala el recinto termal, solo una parte del asentamiento.",
+            "eu": "Bainuen esparrua markatuta dago, herrigunearen zati bat besterik ez."
+          }
         },
         {
           "id": "mutatio-mariturri-armentum",
@@ -299,7 +363,23 @@
             "eu": "Alderatu 1958 eta 2025, eremu irekia eta Zabalganako etxadiak bereizteko. Gaurko kaleek ez dute galtzada erromatarraren ibilbidea marrazten."
           },
           "source": "csic-mutatio-mariturri",
-          "source2": "ud-parque-mariturri"
+          "source2": "ud-parque-mariturri",
+          "history": {
+            "es": [
+              "La calzada que comunicaba Astorga con Burdeos pasaba por los terrenos que hoy ocupa el barrio de Zabalgana. En Mariturri, los arqueólogos localizaron parte de su trazado y varios edificios vinculados al tránsito por la Llanada. Uno de ellos ayudó a entender cómo se podía cubrir una distancia tan grande cuando la rapidez del viaje dependía del cansancio de los animales.",
+              "El equipo investigador interpretó el conjunto como una mutatio, una posta donde se podían cambiar las caballerías para proseguir el camino. Propuso que prestara servicio al cursus publicus, la red de transporte y comunicaciones de la administración romana. Esa vinculación es una hipótesis de los autores. La vía y las construcciones asociadas son hallazgos de la excavación.",
+              "Junto a la posta se reconocieron un recinto para ganado y un pequeño núcleo de población, un vicus. Al viaje de unos correspondía así el trabajo cotidiano de otros. La creación del parque arqueológico ha conservado en la ciudad nueva un lugar donde se puede leer aquella relación entre el camino y quienes vivían junto a él."
+            ],
+            "eu": [
+              "Astorga eta Bordele lotzen zituen galtzadak gaur egun Zabalgana auzoa dagoen lurrak zeharkatzen zituen. Mariturrin bide haren zati bat aurkitu zuten arkeologoek, eta ondoan hainbat eraikin zeudela ikusi zuten. Haietako batek lagundu zien ulertzen nola egiten zituzten halako bidaia luzeak garai hartan. Izan ere, animaliek atseden hartu behar izaten zuten bidean aurrera jarraitu ahal izateko.",
+              "Ikertzaileen arabera, han mutatio bat zegoen, alegia, bidaiariek zaldi nekatuak utzi eta beste batzuk hartzeko tokia. Litekeena da posta horrek erromatar administrazioaren garraio eta komunikazio sareari zerbitzua eman izana. Sare horrek cursus publicus zuen izena. Galtzada eta ondoko eraikinak indusketan aurkitu zituzten. Administrazioarekin zuten lotura, berriz, aztarnak aztertu zituzten egileek proposatutako azalpena da.",
+              "Postaren ondoan abereak edukitzeko esparru bat eta herrigune txiki bat ere baziren. Erromatarrek vicus esaten zioten halako herriguneari. Batzuek bidaia egiten zuten bitartean, beste batzuek hantxe zuten eguneroko bizibidea. Mariturriko parke arkeologikoak bidearen eta ondoko biztanleen arteko harreman hori ezagutzeko aukera ematen du gaur egun."
+            ]
+          },
+          "note": {
+            "es": "El punto sitúa el parque arqueológico.",
+            "eu": "Puntuak parke arkeologikoa kokatzen du."
+          }
         }
       ]
     },
@@ -797,8 +877,8 @@
             "eu": "Montehermoso jauregia"
           },
           "anchor": [
-            0.473708,
-            0.522759
+            0.47552807,
+            0.53612999
           ],
           "kind": "point",
           "category": "palacios",
@@ -819,7 +899,26 @@
             "eu": "Bilatu eraikina Alde Zaharraren goialdean, eta alderatu magaletako etxeekin."
           },
           "source": "montehermoso",
-          "source2": "montehermoso_mem"
+          "source2": "montehermoso_mem",
+          "history": {
+            "es": [
+              "En el primer tercio del siglo XVI, Ortuño Ibáñez de Aguirre y María de Esquivel eligieron la parte alta de la villa para levantar su casa. La posición de Aguirre en la corte ayuda a entender la escala de la obra. A las casas estrechas de las calles de la ladera se sumaba ahora una residencia señorial con espacio para recibir a la propia familia real.",
+              "Cuando los monarcas visitaban Vitoria, Montehermoso podía convertirse por unos días en alojamiento regio. Mucho después cambió de manos y de función. El nombre que le da una postal de 1925, Palacio Episcopal, conserva la memoria de la etapa en que fue sede del obispado.",
+              "Otra historia transcurría bajo el suelo del barrio. En 1885 se construyó un depósito para abastecer de agua a la ciudad. La transformación de Montehermoso en centro cultural reunió ambos edificios mediante una conexión subterránea. Quien baja hoy desde las salas del palacio hasta el antiguo depósito recorre en unos minutos el camino entre una vivienda de la corte, una infraestructura de uso colectivo y un espacio abierto al arte contemporáneo."
+            ],
+            "eu": [
+              "XVI. mendearen lehen herenean, Ortuño Ibáñez de Aguirrek eta María de Esquivelek hiribilduaren goialdea aukeratu zuten etxea egiteko. Aguirrek gortean zuen karguak laguntzen du ulertzen zergatik eraiki zuten hain etxe handia. Muinoaren magaleko kaleetan etxeak estuak ziren. Goian, berriz, errege familiari ere ostatu emateko moduko egoitza jaso zuten senar-emazteek.",
+              "Errege-erreginak Gasteizera etortzen zirenean, haien bizileku bihurtzen zen Montehermoso egun batzuetarako. Denborarekin beste jabe batzuk izan zituen etxeak eta beste erabilera bat eman zioten. 1925eko postal batean Gotzain Jauregia izena ageri da. Garai hartan Elizbarrutiak egoitza bertan zuela gogorarazten digu izen horrek.",
+              "Bien bitartean, auzoko lur azpian bestelako eraikin bat egin zuten. Hiriko etxeetara ura eramateko biltegia eraiki zuten 1885ean. Jauregia kulturune bihurtzean, lur azpiko pasabide batez lotu zituzten bi eraikinak. Gaur egun, jauregiko aretoetatik ur biltegira jaisten den bisitariak leku berean aurkituko ditu gorteko familia baten etxea eta herritar guztiei zerbitzua ematen zien azpiegitura. Garai batean ura gordetzen zuten tokian arte garaikideko lanak erakusten dituzte orain."
+            ]
+          },
+          "note": {
+            "es": "La marca sitúa el palacio representado, en Fray Zacarías Martínez, 2. Se desconoce desde dónde se tomó la fotografía.",
+            "eu": "Markak irudiko jauregia kokatzen du, Frai Zakarias Martinez kaleko 2an. Ez dakigu argazkia nondik atera zuten."
+          },
+          "moreSources": [
+            "centro-monte"
+          ]
         },
         {
           "id": "escoriaza",
@@ -943,7 +1042,26 @@
             "eu": "Kokatu dorrea Hedegile kaleko 110ean, eta alderatu Portaloiarekin, kalearen beste aldean. Ez nahastu egungo plaza Erdi Aroko sarbidearekin."
           },
           "source": "anda_gv",
-          "source2": "anda_udal"
+          "source2": "anda_udal",
+          "history": {
+            "es": [
+              "En la entrada norte de la villa, el camino de los mercaderes pasaba junto a la torre de los Hurtado de Anda. Cerca terminaba la calle Correría y se alzaba Santa María. Desde allí se podía dominar el acceso al caserío. Para un linaje urbano, disponer de una casa fuerte en ese paso significaba tener a la vez residencia y presencia pública.",
+              "La construcción gótica aún permite distinguir esas funciones. La parte baja ofrece hacia la calle un muro grueso de piedra irregular, con pocas aberturas. Arriba cambia la manera de construir. Las piezas de madera forman un entramado y entre ellas aparece el ladrillo. Al levantar la vista se pasa de la base cerrada de la torre a los pisos de vivienda.",
+              "En 1981 se restauró el edificio. Otra intervención posterior cambió la forma de verlo. La apertura de la plaza de las Burullerías a finales del siglo XX dejó espacio libre delante del conjunto. La perspectiva que hoy reúne la torre, la catedral y El Portalón cuenta también la historia reciente de la transformación del barrio."
+            ],
+            "eu": [
+              "Hiribilduaren iparraldeko sarreran, merkatarien bidea Hurtado de Andatarren dorrearen ondotik igarotzen zen. Han amaitzen zen Hedegile kalea eta handik gertu zegoen Santa Maria eliza. Goitik ondo ikusten zen nor zetorren hirira. Hiriko leinu batentzat igarobide hartan dorretxea edukitzeak bi gauza zekartzan. Bizitzeko tokia izateaz gain, etxera hurbiltzen zen edonork ikusten zuen familiak hirian zuen indarra.",
+              "Eraikin gotikoari behetik gora begiratuz gero, alde ederra dago solairu batetik bestera. Kale parean harri irregularrez egindako horma sendoa du dorreak, bao gutxirekin. Gora egin ahala, harria utzi eta zurezko habeak agertzen dira. Zurezko egituraren tarteak adreiluz bete zituzten etxebizitzako solairuak egiteko.",
+              "1981ean dorrea zaharberritu zuten. Geroago beste lan batzuek aldatu zuten eraikina kaletik ikusteko modua. XX. mendearen amaieran Buruileria plaza ireki zutenean espazio zabala geratu zen etxearen aurrean. Gaur plazaren beste muturretik begiratuz gero, dorrea, katedrala eta El Portalón ostatu zaharra batera ikus daitezke. Hiru eraikinak aspaldikoak izan arren, ikuspegi hori auzoan duela gutxi egindako lanen emaitza da."
+            ]
+          },
+          "note": {
+            "es": "La torre asoma a la derecha en la vista del cruce.",
+            "eu": "Bidegurutzearen irudian eskuinean ageri da dorrea."
+          },
+          "moreSources": [
+            "acceso-norte"
+          ]
         },
         {
           "id": "torreon-diputacion-6",
@@ -1902,7 +2020,25 @@
           "look": {
             "es": "Compara la parcela en el plano de 1888 con la planta de la catedral actual.",
             "eu": "Alderatu 1888ko planoko orubea egungo katedralaren oinplanoarekin."
-          }
+          },
+          "history": {
+            "es": [
+              "En los terrenos que hoy asociamos con la Catedral Nueva hubo un convento de carmelitas descalzas. En el siglo XVII, la comunidad de la Magdalena mantuvo un pleito con el Ayuntamiento por el destino de otro edificio religioso, el convento de San Antonio. Detrás de la disputa estaba la capacidad de las religiosas para decidir dónde continuar su vida en común.",
+              "El 3 de diciembre de 1650, según la investigación de Iñaki Bazán, dieciocho carmelitas salieron de madrugada en seis carros. Tomaron el camino de Logroño. La lluvia convirtió el barro en un obstáculo que les impidió seguir más allá de La Puebla de Arganzón. Las hicieron volver a Vitoria.",
+              "El regreso duró menos de lo que podía hacer pensar aquel fracaso. Al año siguiente pudieron marcharse de forma definitiva. La historia de la Magdalena se conserva así en dos registros diferentes. La sucesión de edificios explica cómo cambió el suelo situado junto a La Florida. El pleito permite recuperar, además, una decisión colectiva de las mujeres que habitaron este lugar."
+            ],
+            "eu": [
+              "Gaur egun Katedral Berriarekin lotzen ditugun lurretan karmeldar oinutsen komentu bat zegoen. XVII. mendean Magdalenako komunitateak auzi bat izan zuen Gasteizko Udalarekin, beste eraikin erlijioso bati zer erabilera eman erabakitzeko. San Antonio komentua zen eztabaidagai. Mojentzat, ordea, beste galdera bat ere bazegoen tartean. Nork erabakiko zuen aurrerantzean non bizi behar zuten elkarrekin?",
+              "Iñaki Bazánek jasotakoaren arabera, 1650eko abenduaren 3an hemezortzi karmeldar irten ziren Gasteiztik goizaldean. Sei gurditan abiatu ziren Logroñorantz. Euria ari zuen eta gurdiak ezin ziren lokatzetan aurrera joan. Argantzunera iritsi zirenean gelditu egin behar izan zuten. Handik Gasteizera itzularazi zituzten.",
+              "Itzulerak behin betikoa zirudien arren, handik urtebetera egoera bestelakoa zen. 1651n hiria behin betiko uzteko aukera izan zuten. Bi bide daude, beraz, Magdalenako historia ezagutzeko. Bata, Florida parkearen ondoan mendeetan zehar zer eraikin egin eta bota zituzten aztertzea da. Bestea, auziaren nondik norakoak irakurtzea. Azken horri esker jakin dezakegu komentu barruan bizi ziren emakumeek zer erabaki hartu zuten beren etorkizunari buruz."
+            ]
+          },
+          "note": {
+            "es": "Ubicación aproximada junto a la Catedral Nueva.",
+            "eu": "Gutxi gorabeherako kokapena, Katedral Berriaren ondoan."
+          },
+          "moreSources": [],
+          "citation": "Iñaki Bazán · Gaceta Municipal de Vitoria-Gasteiz 136 (1999), 20–21"
         }
       ]
     },
@@ -3375,16 +3511,16 @@
         {
           "id": "estacion",
           "name": {
-            "es": "Entorno de la estación",
-            "eu": "Geltokiaren ingurua"
+            "es": "Estación de tren · plazuela de la Estación",
+            "eu": "Tren geltokia · Geltokiko plazatxoa"
           },
           "anchor": [
-            0.477006,
-            0.620897
+            0.47688509,
+            0.62324125
           ],
           "desc": {
-            "es": "La marca señala la plazuela actual como referencia del extremo sur del ensanche, no la planta de la primera estación.",
-            "eu": "Markak gaurko plazatxoa kokatzen du, zabalgunearen hegoaldeko erreferentzia gisa; ez du lehen geltokiaren oinplanoa erakusten."
+            "es": "La marca señala el acceso de la estación actual en la plazuela de la Estación, 1.",
+            "eu": "Markak gaur egungo geltokiko sarrera adierazten du, Geltokiko plazatxoko 1ean."
           },
           "source": "ensanche",
           "kind": "point",
@@ -4846,7 +4982,27 @@
             "es": "Al comparar 1958 y 1977–78, fíjate en cómo se multiplican las manzanas residenciales.",
             "eu": "1958 eta 1977–78 alderatzean, begiratu nola ugaritzen diren bizitegi-etxadiak."
           },
-          "source2": "industrial2"
+          "source2": "industrial2",
+          "history": {
+            "es": [
+              "Al norte del casco, el crecimiento de la industria planteó un problema de vivienda. Llegaban familias a trabajar a Vitoria y hacía falta construir casas cerca de las fábricas. El planeamiento de 1956 dio paso a varias operaciones de vivienda social. Una de ellas fue el plan parcial de Zaramaga, que ordenaba a escala de barrio las nuevas calles y los bloques residenciales.",
+              "En 1960 una calle recibió el nombre de Zaramaga. Tres años después se prolongó hacia Arriaga. El callejero permite seguir así, a la escala de un trayecto cotidiano, la expansión que las vistas aéreas de los años cincuenta y setenta muestran de conjunto.",
+              "La historia del trabajo marcó también los espacios de reunión del barrio. El 3 de marzo de 1976 la Policía Armada desalojó una asamblea de trabajadores en la iglesia de San Francisco de Asís. Cinco trabajadores murieron a consecuencia de la actuación policial. Medio siglo después, en febrero de 2026, la declaración de la iglesia como lugar de memoria democrática reconoció el vínculo entre el edificio, las víctimas y la memoria colectiva de la ciudad."
+            ],
+            "eu": [
+              "Alde Zaharraren iparraldean industriaren hazkundeak etxebizitzaren arazoa ekarri zuen. Familiak Gasteizera iristen ziren lanera eta lantegietatik hurbil etxeak eraiki behar ziren. 1956ko hirigintza plangintzaren ondoren etxebizitza sozialak egiteko hainbat egitasmo abiarazi zituzten. Horietako bat Zaramagako plan partziala izan zen. Planak auzo osoa hartu zuen kontuan kale berriak nondik joango ziren eta etxe multzoak non egingo zituzten erabakitzeko.",
+              "1960an kale bati Zaramaga izena jarri zioten. Handik hiru urtera Arriagarantz luzatu zuten kalea. Beraz, berrogeita hamarreko eta hirurogeita hamarreko hamarkadetako aireko irudietan ikusten den hazkundea auzotarrek egunero egiten zuten bide batean ere antzeman daiteke.",
+              "Lanaren historiak arrasto sakona utzi zuen auzoko bilkura tokietan ere. 1976ko martxoaren 3an Polizia Armatuak Asisko San Frantzisko elizan batzarrean bildutako langileak kanporatu zituen. Poliziaren jardunaren ondorioz bost langile hil ziren. Mende erdi geroago, 2026ko otsailean, eliza memoria demokratikoko leku izendatu zuten. Izendapenak aitortu egin zuen auzoko eraikin horrek biktimekin eta Gasteizko herritarren oroimenarekin duen lotura, gertatutakoa belaunaldi berriei ere kontatzeko."
+            ]
+          },
+          "note": {
+            "es": "El punto es una referencia del barrio.",
+            "eu": "Puntua auzoaren erreferentzia da."
+          },
+          "moreSources": [
+            "zara-arriaga",
+            "zara-memoria"
+          ]
         },
         {
           "id": "ariznabarra",
@@ -9658,6 +9814,22 @@
           "look": {
             "es": "El punto señala Salburua como ejemplo. Sigue el borde del barrio hacia las balsas.",
             "eu": "Puntuak Salburua erakusten du adibide gisa. Jarraitu auzoaren ertzetik urmaeletaraino."
+          },
+          "history": {
+            "es": [
+              "Durante años se abrieron desagües en Salburua para dedicar las tierras al cultivo. Recuperar el humedal exigía invertir aquel proceso y permitir que el agua volviera a ocupar las balsas. Al este de Vitoria, la restauración de un paisaje que se había querido secar terminó por convertirse en uno de los ejemplos más visibles de la política ambiental de la ciudad.",
+              "Salburua forma parte del Anillo Verde. La conexión entre parques de la periferia y espacios verdes del interior permite llegar desde los barrios a entornos de gran valor natural. Esa relación entre el tejido urbano y la naturaleza fue uno de los rasgos que destacó la Comisión Europea al valorar la candidatura vitoriana.",
+              "El anuncio llegó el 21 de octubre de 2010. El turno de ejercer como Capital Verde Europea llegó en 2012, después de Hamburgo. La distinción dio ocasión a entidades locales para desarrollar proyectos ambientales, recogidos por el Centro de Estudios Ambientales. Un paseo desde las últimas casas hasta las balsas permite entender por qué una iniciativa de recuperación del agua acabó contando en un reconocimiento a toda la ciudad."
+            ],
+            "eu": [
+              "Urte luzez hustubideak ireki zituzten Salburuan lurra lantzeko. Hezegunea berreskuratzeko, aurreko belaunaldiek egindako bidea alderantziz egin behar izan zuten. Ura kanpora atera beharrean, berriro putzuetan biltzeko aukera eman zioten. Gasteizko ekialdean, garai batean lehortu nahi izan zuten paisaia hiriko ingurumen politikaren adibiderik ezagunenetako bat bihurtu zen horrela.",
+              "Salburua Eraztun Berdearen parte da. Kanpoaldeko parkeak eta hiri barruko berdeguneak elkarri lotuta daudenez, auzoetatik oinez irits daiteke naturaren aldetik balio handia duten lekuetara. Europako Batzordeak Gasteizen hautagaitza aztertu zuenean, bereziki nabarmendu zuen zer lotura dagoen hiriko kaleen eta naturagune horien artean.",
+              "2010eko urriaren 21ean eman zuten erabakiaren berri. Gasteizek 2012an hartu zion lekukoa Hamburgori Europako Hiriburu Berde gisa. Izendapenari esker, tokiko hainbat elkartek ingurumenari lotutako egitasmoak gauzatzeko aukera izan zuten. Ingurugiro Gaietarako Ikastegiak lan horien berri jaso zuen. Gaur egun auzoko azken etxeetatik urmaeletara egindako ibilaldi labur batek laguntzen du ulertzen zergatik hartu zuten kontuan ura berreskuratzeko lan hura hiri osoari saria emateko orduan."
+            ]
+          },
+          "note": {
+            "es": "Salburua ilustra el premio concedido al conjunto de la ciudad.",
+            "eu": "Salburua hiri osoak jasotako sariaren adibidea da."
           }
         },
         {
@@ -9690,6 +9862,37 @@
             "es": "La marca señala la Casa de la Dehesa. Busca los caminos que salen hacia las huertas y las campas.",
             "eu": "Markak Larreko Etxea adierazten du. Bilatu baratze eta zelaietara doazen bideak."
           }
+        },
+        {
+          "id": "iradier-arena",
+          "name": {
+            "es": "Iradier Arena",
+            "eu": "Iradier Arena"
+          },
+          "anchor": [
+            0.548,
+            0.62930591
+          ],
+          "kind": "point",
+          "category": "sitios",
+          "period": {
+            "es": "Desde 2006",
+            "eu": "2006tik"
+          },
+          "desc": {
+            "es": "El Iradier Arena abrió en 2006, al este de la plaza de toros de 1880. El punto señala el centro de la cubierta actual.",
+            "eu": "Iradier Arena 2006an ireki zuten, 1880ko zezen-plazaren ekialdean. Puntuak egungo estalkiaren erdigunea adierazten du."
+          },
+          "context": {
+            "es": "La plaza de toros que proyectó Pantaleón Iradier dejó su huella en la plaza del Renacimiento. El desplazamiento se aprecia al seguir el trazado de la vía del tren.",
+            "eu": "Pantaleon Iradierrek diseinatutako zezen-plazak Berpizkundearen plazan utzi zuen arrastoa. Trenbideari jarraituz ikus daiteke toki batetik bestera zer alde dagoen."
+          },
+          "look": {
+            "es": "Compara el ruedo de 2004 con la cubierta de 2025.",
+            "eu": "Alderatu 2004ko hondarra eta 2025eko estalkia."
+          },
+          "source": "iradier-edificio",
+          "source2": "cosos-memoria"
         }
       ]
     }
@@ -13309,7 +13512,10 @@
     ],
     "cea2012": [
       "https://cea.vitoria-gasteiz.org/portal/es/w/vitoria-gasteiz-european-green-capital-2012",
-      {"es": "Centro de Estudios Ambientales · Green Capital", "eu": "Ingurugiro Gaietarako Ikastegia · Green Capital"}
+      {
+        "es": "Centro de Estudios Ambientales · Green Capital",
+        "eu": "Ingurugiro Gaietarako Ikastegia · Green Capital"
+      }
     ],
     "capital": [
       "https://environment.ec.europa.eu/topics/urban-environment/european-green-capital-award/winning-cities/vitoria-gasteiz-2012_en",
@@ -13323,6 +13529,34 @@
       {
         "es": "Ayuntamiento · Las mujeres en Vitoria-Gasteiz",
         "eu": "Udala · Emakumeak Gasteizen"
+      }
+    ],
+    "centro-monte": [
+      "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=u_58a40580_1543202830a__7e38",
+      {
+        "es": "Ayuntamiento · depósito",
+        "eu": "Udala · ur biltegia"
+      }
+    ],
+    "zara-arriaga": [
+      "https://www.euskaltzaindia.eus/dok/iker_jagon_tegiak/72671-01.pdf#page=578",
+      {
+        "es": "Euskaltzaindia · Venancio del Val",
+        "eu": "Euskaltzaindia · Venancio del Val"
+      }
+    ],
+    "zara-memoria": [
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-4225",
+      {
+        "es": "BOE-A-2026-4225",
+        "eu": "BOE-A-2026-4225"
+      }
+    ],
+    "acceso-norte": [
+      "https://www.euskadi.eus/gobierno-vasco/-/es/patrimonio-cultural/el-portalon/",
+      {
+        "es": "Turismo · El Portalón",
+        "eu": "Turismoa · El Portalón"
       }
     ]
   }

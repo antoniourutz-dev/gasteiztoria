@@ -429,7 +429,7 @@ def museum(page,base,width):
     expect(page.locator('#recordList .recordBody')).to_contain_text('Cima')
     page.locator('#resetRecords').click()
     page.locator('#recordScope').select_option('all')
-    expect(page.locator('#recordList details')).to_have_count(309)
+    expect(page.locator('#recordList details')).to_have_count(310)
     page.locator('#recordGroup').select_option('0')
     expect(page.locator('#recordList section')).to_have_count(1)
     page.locator('#recordText').fill('mariturri')

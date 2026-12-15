@@ -105,9 +105,8 @@ const Ehun=(()=>{
    edition=n;
    [...tabs.children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)));
    const [id,date,paper,es,basque,numbers]=press[n],s=find(id);
-   const detail=node('div'),facsimile=link('',s.original);
+   const detail=node('div'),facsimile=node('div');
    const pic=node('img');pic.alt=n?s.alt[l]:paper+' · '+date;pic.loading='lazy';pic.src=n?image(s):'cronica-1880.jpg';
-   if(!n)facsimile.href=s.links[0];
    facsimile.append(pic);
    detail.append(node('small',date+' · '+paper),node('h3',eu?basque:es),link(tr('Leer el relato','Irakurri kontakizuna')+' →',href(s,l)));
    const links=node('div','','paperLinks');
@@ -152,6 +151,7 @@ const Ehun=(()=>{
    a.append(frame,node('small',s.name[l]+type),node('h3',s.title[l]));
    card.append(a,Bookmarks.button('story/'+s.id,l,s.title[l],true));grid.append(card);
   }
+  byId('legendHint').hidden=group!=='leyendas'&&!/leyenda|kondaira/.test(q);
   const count=matches.length;
   byId('bookCount').textContent=Math.min(count,n)+' / '+count;
   byId('moreStories').hidden=count<=n;

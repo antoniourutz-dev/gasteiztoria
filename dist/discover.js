@@ -232,13 +232,13 @@ function muralCard(e){
  info.append(tag('strong',txt(e.street)+' · '+e.year),tag('p',txt(e.desc)));
  if(lang==='eu'&&e.name.es!==e.name.eu)info.append(tag('small','IMVG · '+e.name.es));
  link(t('Ver fotografías del taller y la obra · IMVG','Ikusi tailerraren eta lanaren argazkiak · IMVG'),e.url);
- streetLink(...ll(e.anchor));
  if(e.id==='imvg-somos-agua-somos-arte')info.append(tag('small',t('La panorámica muestra el exterior del centro.','Kaleko irudian eraikinaren kanpoaldea ikusiko duzu.')));
  if(barrio)rows([barrio]);
  info.append(tag('h3',t('Continúa a pie','Jarraitu oinez')));
  for(const {e:item,d} of nearest(e.anchor,idx.filter(a=>a!==e),3,1800))
   info.append(action(nameOf(item)+' · '+d+' m',()=>openStory(item)));
  info.append(tag('small',t('Distancias en línea recta','Distantziak lerro zuzenean')),action(t('Todos los murales','Horma irudi guztiak'),()=>change('murals')));
+ streetLink(...ll(e.anchor));
 }
 function extraReading(e){
  const more={

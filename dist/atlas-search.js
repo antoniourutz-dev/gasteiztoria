@@ -43,10 +43,10 @@ function search({text,lang,scope,allPlaces,osmData,history,lostIds,locate,onHist
   const phases=history?.phases||[];
   for(const phase of phases)for(const f of phase.features){
    const lost=phase.id==='desaparecida';
-   if(!lost&&(!['iglesias','palacios'].includes(f.category)&&!buildingName.test(clean(f.name.es))||lostIds.some(([id])=>id===f.id)))continue;
+   if(!lost&&(f.id!=='iradier-arena'&&!['iglesias','palacios'].includes(f.category)&&!buildingName.test(clean(f.name.es))||lostIds.some(([id])=>id===f.id)))continue;
    const market=lost&&f.id==='plaza-fueros';
    const title=market?(es?'Antiguo Mercado de Abastos · Plaza de los Fueros':'Hornidura-merkatu zaharra · Foru plaza'):f.name[lang];
-   add([f.name.es,f.name.eu,title,...(market?['antiguo mercado de abastos plaza de los fueros','hornidura merkatu zaharra foru plaza']:[])],title,lost?(es?'Desaparecido':'Desagertua'):(es?'Patrimonio':'Ondarea'),()=>onHistory(phase,f));
+   add([f.name.es,f.name.eu,title,...(f.id==='estacion'?['estacion tren','tren geltokia','renfe']:[]),...(market?['antiguo mercado de abastos plaza de los fueros','hornidura merkatu zaharra foru plaza']:[])],title,lost?(es?'Desaparecido':'Desagertua'):(es?'Patrimonio':'Ondarea'),()=>onHistory(phase,f));
   }
   for(const p of osmData?.points||[]){
    const named=buildingName.test(clean(p[0]||p[1]));
@@ -61,6 +61,8 @@ function search({text,lang,scope,allPlaces,osmData,history,lostIds,locate,onHist
 // Search both languages together, retaining the original display names.
 function atlasIndex(entries,lang){
  const aliases={
+  'estacion':['Estación de tren','estación de ferrocarril','Renfe','tren geltokia','tren-geltokia'],
+  'iradier-arena':['Iradier','Iradier Arena'],
   'florida':['Florida','La Florida','Parque de La Florida','Florida parkea'],
   'catedral-vieja':['catedral vieja','katedral zaharra','Catedral Vieja Santa María','Santa Maria katedral zaharra'],
   'catedral-nueva':['Catedral Nueva María Inmaculada','Katedral berria'],
@@ -89,7 +91,7 @@ function findAtlas(index,text){
  if(!q)return [];
  if(!tokens.length)tokens.push(q);
  return index.filter(r=>r.names.includes(q)||tokens.every(w=>r.all.includes(w)))
- .map(r=>({...r,score:r.names.includes(q)||r.names.includes(tokens.join(' '))?-5:r.names.some(n=>n.startsWith(q))?(r.e.raw?4:-2):tokens.every(w=>r.all.split(' ').some(v=>v.startsWith(w)))?(r.e.raw?7:3):25}));
+ .map(r=>({...r,score:r.names.includes(q)||r.names.includes(tokens.join(' '))?-5:r.names.some(n=>n.startsWith(q))?(r.e.raw?4:-2):tokens.every(w=>r.all.split(' ').some(v=>v.startsWith(w)))?(r.e.raw?7:3):25})).sort((a,b)=>a.score-b.score);
 }
 const api=Object.freeze({search,clean,atlasIndex,findAtlas});
 if(typeof module!=='undefined'&&module.exports)module.exports=api;
