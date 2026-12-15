@@ -38,6 +38,7 @@ function nearMe(){
  if(!navigator.geolocation)return gpsError();
  gps.disabled=true;
  gps.textContent=t('Buscando…','Bilatzen…');
+ gps.title=t('Comprueba el permiso de ubicación','Egiaztatu kokapen-baimena');
  navigator.geolocation.getCurrentPosition(({coords})=>{
   gpsReset();
   const xy=photoXY(coords.longitude,coords.latitude);
@@ -45,9 +46,10 @@ function nearMe(){
   locate(xy,t('Mi entorno','Nire ingurua'),t('Precisión aproximada','Gutxi gorabeherako zehaztasuna')+' · '+Math.round(coords.accuracy)+' m');
  },()=>gpsError(),{timeout:10000,maximumAge:30000});
 }
-function gpsReset(){gps.disabled=false;gps.textContent=t('Cerca de mí','Nire inguruan')}
+function gpsReset(){gps.disabled=false;gps.title='';gps.textContent=t('Cerca de mí','Nire inguruan')}
 function gpsError(out=false){
  gpsReset();begin(t('Cerca de mí','Nire inguruan'));
+ if(!out)info.append(action(t('Reintentar ubicación','Saiatu berriro kokatzen'),nearMe));
  info.append(tag('p',out?t('Estás fuera de la zona del atlas. Busca una calle de Vitoria.','Atlasaren eremutik kanpo zaude. Bilatu Gasteizko kale bat.'):t('No hemos podido localizarte. Puedes buscar una calle o pulsar sobre el mapa.','Ezin izan zaitugu kokatu. Bilatu kale bat edo sakatu mapan.')));
 }
 function distance(a,b){
@@ -190,7 +192,7 @@ function photoReader(p){
  close.setAttribute('aria-label',t('Cerrar','Itxi'));
  const pair=tag('div','','pair'),image=tag('img','');
  image.src='city/photos/'+p.raw.id+'.webp';image.alt=txt(p.raw.caption);
- const old=tag('figure','');old.append(image,tag('figcaption',txt(p.raw.date)+' · '+p.raw.author+' · Photo Araba · '+p.raw.ref));
+ const old=tag('figure','');old.append(image,tag('figcaption',txt(p.raw.date)+' · '+creditText(p.raw.author,lang)+' · Photo Araba · '+p.raw.ref));
  const now=eraView(p,'2025');
  pair.append(old,now);
  const a=tag('a',t('Abrir la vista de calle más cercana ↗','Ireki hurbileneko kale ikuspegia ↗'),'on');
@@ -294,7 +296,7 @@ function photoPairButton(){
   bar.append(action('1911',()=>move(100),''),control,action('1958',()=>move(0),''));
   dlg.append(bar,tag('p',t('Arrastra la línea. Sigue los balcones hacia la estación y busca el espacio que ganaron los coches. Las dos cámaras miran en la misma dirección desde posiciones distintas.','Arrastatu lerroa. Jarraitu balkoiei geltokirantz eta bilatu autoek irabazitako tokia. Bi kamerek norabide berean begiratzen dute, toki desberdinetatik.')));
   for(const id of ['dato-1911','dato-1958']){
-   const p=findEntry('foto/'+id).raw,a=tag('a',txt(p.date)+' · '+p.author+' · Photo Araba ↗');
+   const p=findEntry('foto/'+id).raw,a=tag('a',txt(p.date)+' · '+creditText(p.author,lang)+' · Photo Araba ↗');
    a.href='https://photo.araba.eus/s/photoaraba/item/'+p.archive;a.target='_blank';a.rel='noopener noreferrer';dlg.append(a);
   }
   dlg.showModal();

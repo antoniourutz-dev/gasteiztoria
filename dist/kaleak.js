@@ -3,6 +3,14 @@
  const root=document.getElementById('kaleak'),reader=document.getElementById('kReader');
  const catalog=[...kaleakData,...ehunData];
  const items=catalog.flatMap(g=>g.items);
+ // Resolve legacy redirects before the archive reads the initial section.
+ const incoming=new URL(location.href);
+ const legacy=incoming.searchParams.get('relato');
+ if(legacy&&items.some(item=>item.id===legacy)){
+  incoming.searchParams.delete('relato');
+  incoming.hash='kaleak/'+legacy;
+  history.replaceState(history.state,'',incoming);
+ }
  const el=(tag,text='',cls='')=>{
   const n=document.createElement(tag);n.className=cls;n.textContent=text;return n;
  };
@@ -85,7 +93,7 @@
    spot.style.left=item.xy[0]+'%';spot.style.top=item.xy[1]+'%';enlarge.insertBefore(spot,enlarge.lastChild);
    figure.classList.add('kAerial');
   }
-  const credit=el('figcaption',item.date[language]+' · '+item.credit+' · ');
+  const credit=el('figcaption',(item.aerial?tr('Vista aérea · ','Aireko ikuspegia · '):'')+item.date[language]+' · '+creditText(item.credit,language)+' · ');
   if(item.aerial)credit.append(link('geoEuskadi ↗',item.original));
   else credit.append(link('Photo Araba ↗',item.original),' · ',link('CC BY-NC-SA 4.0','https://creativecommons.org/licenses/by-nc-sa/4.0/'));
   const viewport=el('div','','kViewport');viewport.append(enlarge);figure.append(viewport,credit);
@@ -97,10 +105,17 @@
    sources.append(link(u.hostname.replace(/^www\./,'')+(page?' · '+page[1]:'')+' ↗',url));
   });
   const share=button(tr('Copiar enlace','Kopiatu esteka'),async()=>{
-   try{await navigator.clipboard.writeText(location.href);share.textContent=tr('Copiado','Kopiatuta')}
-   catch{const input=el('input');input.value=location.href;input.readOnly=true;share.replaceWith(input);input.select()}
+   const address=new URL(location.href);
+   address.searchParams.set('lang',language);
+   try{await navigator.clipboard.writeText(address.href);share.textContent=tr('Copiado','Kopiatuta')}
+   catch{const input=el('input');input.value=address.href;input.readOnly=true;share.replaceWith(input);input.select()}
   });
   const actions=el('div','','kLinks');actions.append(map,share);
+  if(navigator.share)actions.append(button(tr('Compartir','Partekatu'),async()=>{
+   const url=new URL(location.href);url.searchParams.set('lang',language);
+   try{await navigator.share({title:item.title[language],url:url.href})}
+   catch(error){if(error.name!=='AbortError')share.focus()}
+  }));
   const contents=el('details','','kContents');
   contents.append(el('summary',tr('En esta colección','Bilduma honetan')));
   for(const entry of g.items){
@@ -119,7 +134,8 @@
   }
   if(item.end)main.append(el('p',item.end[language]));
   if(item.sections)item.sections.forEach((s,j)=>{
-   main.append(el([0,3,6].includes(j)?'h3':'p',s[language]));
+   const heading=[0,3,6].includes(j);
+   main.append(el(heading?'h3':'p',(heading?(j/3+1)+' · ':'')+s[language]));
    if(j===1){
     const paper=link('',item.links[0],'kPaper');
     const page=el('img');page.src='cronica-1880.jpg';page.alt='La Crónica Meridional · 17/04/1880';

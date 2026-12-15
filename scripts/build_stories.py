@@ -51,14 +51,16 @@ def article(s, lang, number):
     for i, pid in enumerate(s['photos']):
         if pid in photos:
             p = photos[pid]
-            credit = f"""{h(p['author'])} · <a href="https://photo.araba.eus/s/photoaraba/item/{p['archive']}">Photo Araba</a> · {h(p['ref'])}
+            author = p['author'].replace('autor no indicado / egilea zehaztu gabe', 'autor no indicado')
+            author = author.replace('autor no indicado', tr('egilea zehaztu gabe', 'autor no indicado'))
+            credit = f"""{h(author)} · <a href="https://photo.araba.eus/s/photoaraba/item/{p['archive']}">Photo Araba</a> · {h(p['ref'])}
             · <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>"""
             alt = h(p['caption'][lang])
             label = h(p['date'][lang])
             precision = h(p['precision'][lang])
         else:
             label = pid
-            credit = '<a href="https://www.geo.euskadi.eus/">geoEuskadi</a> · Eusko Jaurlaritza / Gobierno Vasco'
+            credit = '<a href="https://www.geo.euskadi.eus/">geoEuskadi</a> · ' + tr('Eusko Jaurlaritza', 'Gobierno Vasco')
             alt = tr('Gasteizko ekialdea airetik', 'Vista aérea del este de Vitoria') + ' · ' + pid
             precision = tr('Salburuko auzoaren ingurua · irudia moztuta.', 'Entorno del barrio de Salburua · recorte.')
         year_label = str(p['years'][0]) if pid in photos else pid

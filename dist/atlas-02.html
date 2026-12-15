@@ -115,16 +115,16 @@ button:hover,select:hover,.glass>a:hover{background:#e5eee9}button[aria-pressed=
 <label id="marksLabel" hidden><input type="checkbox" id="marks"> <span></span></label>
 <label><input type="checkbox" id="volume"> <span id="volLabel"></span></label>
 <label><input type="checkbox" id="hd" checked> <span id="hdLabel"></span></label>
-<p id="sourceNote"></p><a id="classic" href="atlas-lab?lang=es">Atlas anterior</a></aside>
+<p id="viewpointNote"></p><p id="sourceNote"></p><a id="classic" href="atlas-lab?lang=es">Atlas anterior</a></aside>
 <aside id="info" class="glass ui" tabindex="-1" hidden></aside>
 <div id="tools" class="glass ui"><button id="plus">+</button><button id="minus">−</button><button id="home">⌂</button><button id="north">↑</button><button id="pitch">3D</button></div>
-<div id="bar" class="glass ui"><div id="timeline"><span>1848</span><input id="timeRange" name="timeRange" autocomplete="off" type="range" min="0" step="1"><span>2025</span><output id="timeValue"></output></div><small id="partial" hidden></small><button id="single">Explorar</button><button id="dual">Comparar</button><select id="left" name="left" autocomplete="off" hidden></select><button id="prev">‹</button><select id="right" name="right" autocomplete="off"></select><button id="next">›</button></div>
+<div id="bar" class="glass ui"><button id="resumePlace" hidden></button><div id="timeline"><span>1848</span><input id="timeRange" name="timeRange" autocomplete="off" type="range" min="0" step="1"><span>2025</span><output id="timeValue"></output></div><small id="partial" hidden></small><button id="single">Explorar</button><button id="dual">Comparar</button><select id="left" name="left" autocomplete="off" hidden></select><button id="prev">‹</button><select id="right" name="right" autocomplete="off"></select><button id="next">›</button></div>
 <div id="copyStatus" role="status" hidden></div>
 <div id="credit">Eusko Jaurlaritza / Gobierno Vasco · GeoAraba · IGN · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a> · MapLibre</div>
 <div id="issue" role="status">Cargando · Kargatzen… <a href="atlas-lab">Atlas</a></div>
 </main>
 <script src="vendor/maplibre-5.15.0/maplibre-gl.js" integrity="sha384-YhF9vhIfvucb/wOyTQ2aaSCaHO3Tzp/lb74ZMq7t2VBHZfrW3+FojKSxIEVynxN8" crossorigin="anonymous"></script>
-<script src="bookmarks.js"></script><script src="visits.js"></script><script src="atlas-ui.js"></script><script src="egunez-data.js"></script><script src="ehun-data.js"></script><script src="kaleak-data.js"></script><script src="walks.js"></script><script src="discover.js"></script><script src="story-index.js"></script><script src="atlas-search.js"></script><script src="atlas-catalog.js?v=02b"></script><script>
+<script src="credits.js"></script><script src="coverage.js"></script><script src="atlas-raster.js"></script><script src="bookmarks.js"></script><script src="visits.js"></script><script src="atlas-ui.js"></script><script src="egunez-data.js"></script><script src="ehun-data.js"></script><script src="kaleak-data.js"></script><script src="walks.js"></script><script src="discover.js"></script><script src="story-index.js"></script><script src="atlas-search.js"></script><script src="atlas-catalog.js?v=02b"></script><script>
 const dates=["1848","1886","1888","1918","1928","1929-36","1932","1945-46","1956-57","1958","1968","1970","1972","1977-78","1984-85","1989","1991","1995","1997-98","1998","2001","2002","2003","2004","2005","2006","2007","2008","2008-09","2009","2010","2011","2012","2013","2014","2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"];
 const liveLayers={"1932":174,"1945-46":0,"1956-57":1,"1958":181,"1968":104,"1977-78":3,"1984-85":5,"1989":182,"1991":8,"1995":184,"1998":10,"2001":11,"2002":12,"2004":13,"2005":14,"2006":16,"2007":17,"2008":18,"2009":50,"2010":52,"2011":54,"2012":56,"2013":58,"2014":60,"2015":62,"2016":64,"2017":79,"2018":82,"2019":110,"2020":118,"2021":121,"2022":135,"2023":178,"2024":186,"2025":189,"2008-09":90};
 const b3857=[-303568.25139325694,5283233.975546054,-290877.8294428238,5295561.814012188];
@@ -158,7 +158,9 @@ const smallSearch=matchMedia('(max-width:380px), (max-height:560px)');
 function searchHint(){placeQuery.placeholder=smallSearch.matches?t('Buscar un lugar','Bilatu toki bat'):placeQuery.getAttribute('aria-label')}
 smallSearch.addEventListener('change',searchHint);searchHint();
 $('language').textContent=t('EU','ES');$('classic').href='atlas-lab?lang='+lang;
-const partial=new Set(['1848','1886','1888','1918','1928','1972','2003','2008-09']);
+$('credit').firstChild.textContent=creditText($('credit').firstChild.textContent,lang);
+$('viewpointNote').textContent=t('El catálogo aún no incluye una capa de miradores.','Katalogoak oraindik ez du begiratokien geruzarik.');
+const partial=new Set(Object.keys(coverage));
 const left=$('left'),right=$('right');
 // The permalink is authoritative, also on Back from a photo. History
 // restoration can otherwise match a year to an unrelated dynamic select.
@@ -221,7 +223,7 @@ function raster(m,id,source,before){
  m.addLayer({id,type:'raster',source:id,paint:{'raster-fade-duration':0}},before);
 }
 function sheet(url,a=0,b=0,c=1,d=1){
- return {type:'image',url:'city/'+url+'.webp',coordinates:[[a,b],[c,b],[c,d],[a,d]].map(ll)};
+ return {type:'image',url:atlasRasterURL(url),coordinates:[[a,b],[c,b],[c,d],[a,d]].map(ll)};
 }
 function detail(m){
  if(!m.year)return;
@@ -237,6 +239,7 @@ function detail(m){
  }
  for(const id of m.cells)if(!wanted.has(id))remove(m,id);
  m.cells=wanted;
+ if(m.getLayer('coverage'))m.moveLayer('coverage');
  if(m.getLayer("zones"))for(const id of overlayIds)m.moveLayer(id);
 }
 let buildings;
@@ -252,8 +255,17 @@ function volume(){
 function render(m,year){
  if(!m?.readyForAtlas)return;
  $('issue').hidden=true;
- for(const id of ['houses','live',...(m.cells||[]),'base'])remove(m,id);
+ for(const id of ['houses','live',...(m.cells||[]),'base','reference','coverage'])remove(m,id);
  m.year=year;m.cells=new Set();
+ if(partial.has(year)){
+  raster(m,'reference',sheet('2025'));
+  m.setPaintProperty('reference','raster-opacity',.66);
+  m.setPaintProperty('reference','raster-saturation',-.55);
+  m.addSource('coverage',{type:'geojson',data:{
+   type:'MultiLineString',coordinates:coverage[year].map(ring=>ring.map(ll))
+  }});
+  m.addLayer({id:'coverage',type:'line',source:'coverage',paint:{'line-color':'#ffbf38','line-width':3}});
+ }
  raster(m,'base',sheet(year));
  detail(m);
  if($('hd').checked&&year in liveLayers)raster(m,'live',{type:'raster',tiles:[exportUrl+liveLayers[year]],tileSize:512,minzoom:15,maxzoom:18});
@@ -290,7 +302,7 @@ function address(){
  q.set('pins',showPhotos?'1':'0');
  if(slider)syncTime();
  $('partial').hidden=!partial.has(right.value)&&!(compare&&partial.has(left.value));
- $('partial').textContent=t('* Cobertura parcial. Si no ves tu calle, prueba 1932.','* Eremu mugatua. Zure kalea ikusten ez baduzu, probatu 1932.');
+ $('partial').textContent=t('* Cobertura parcial en amarillo (aprox.). Fuera, referencia de 2025.','* Estaldura mugatua horiz (gutxi gorabehera). Kanpoan, 2025eko erreferentzia.');
  if(sharedCamera)q.set('v',params.get('v'));
  if(params.has('revision'))q.set('revision','1');
  history.replaceState(null,'','?'+q);q.set('lang',t('eu','es'));$('language').href='?'+q;
@@ -397,7 +409,8 @@ function search(){
   }
  }
  const more=GasteizSearch.search({text,lang,scope:'all',allPlaces,osmData,history:null,lostIds,locate:row=>locate(row.slice(2,4),row[lang==='es'?1:0])});
- hits.push(...more);
+ // The generic POI has no historical context. Use the catalog record instead.
+ hits.push(...more.filter(hit=>!(hit.kind===t('Lugar','Lekua')&&cleanName(hit.label)==='florida'&&findEntry('florida'))));
  hits.sort((a,b)=>(a.score??0)-(b.score??0));
  const seen=new Set();
  for(const hit of hits){
@@ -457,13 +470,13 @@ function group(){
 function toolbar(){
  guide.replaceChildren();
  const select=tag('select','');select.setAttribute('aria-label',t('Capa histórica','Historia-geruza'));
- for(const k of Object.keys(types))select.add(new Option(types[k],k));
+ for(const k of Object.keys(types))select.add(new Option(types[k]+(k==='shops'?' · '+pictures.filter(e=>e.raw.id.startsWith('tienda-')).length:''),k));
  select.value=theme in types?theme:'heritage';
  select.onchange=()=>change(select.value);
  const when=tag('select','');when.setAttribute('aria-label',t('Etapas urbanas','Hiriaren aldiak'));
  when.add(new Option(t('Épocas','Garaiak'),''));
  for(const p of phases.filter(p=>p.id!=='murals'))when.add(new Option(txt(p.name),p.id));
- when.value=theme in types?'':theme;when.onchange=()=>change(when.value||'heritage');
+ when.value=theme in types?'':theme;when.title=when.selectedOptions[0]?.text||'';when.onchange=()=>change(when.value||'heritage');
  guide.append(select,when,action(t('Índice','Aurkibidea')+' · '+group().length,index,''));
  guide.hidden=false;
 }
@@ -510,6 +523,7 @@ function drawStories(m){
 }
 function paintAll(){drawStories(map);drawStories(other)}
 function hideStory(){
+ $('resumePlace').hidden=true;
  stage.classList.remove('walking');info.removeAttribute('aria-label');
  info.classList.remove('story','expanded','modelOpen');stage.classList.remove('storyOpen');
  if(selected){selected=null;paintAll();address()}
@@ -546,13 +560,22 @@ function index(){
  if(theme==='shops')info.append(tag('p',t('Cuatro paradas entre 1955 y 1960. Abre una foto para descubrir qué se vendía tras el cristal.','Lau geldialdi 1955etik 1960ra. Ireki argazki bat kristalaren atzean zer saltzen zen ikusteko.')));
  if(phase)info.append(tag('strong',txt(phase.date)),tag('p',txt(phase.desc)));
  if(theme==='lost')info.append(tag('p',t('Las marcas identifican lugares de todas las épocas. Los volúmenes naranjas solo aparecen en años con evidencia.','Markek garai guztietako lekuak adierazten dituzte. Bolumen laranjak datuak dauden urteetan baino ez dira agertzen.')));
- rows(group().sort((a,b)=>nameOf(a).localeCompare(nameOf(b),lang)));
+ const sorted=group().sort((a,b)=>nameOf(a).localeCompare(nameOf(b),lang));
+ const query=tag('input'),results=tag('div'),count=tag('output');
+ query.type='search';query.placeholder=t('Buscar en el índice','Bilatu aurkibidean');
+ query.setAttribute('aria-label',query.placeholder);
+ query.oninput=()=>{
+  const matches=sorted.filter(e=>[e.name.es,e.name.eu].some(s=>cleanName(s).includes(cleanName(query.value))));
+  count.textContent=matches.length+' / '+sorted.length;
+  results.replaceChildren(...matches.map(e=>action(nameOf(e),()=>openStory(e))));
+ };
+ info.append(query,count,results);query.oninput();
 }
 function photoBlock(p,full){
  const img=tag('img','');img.src='city/photos/'+p.raw.id+'.webp';img.alt=txt(p.raw.caption);img.loading='lazy';
  const open=action('',()=>photoReader(p),'openPhoto');
  open.append(img,tag('span',t('Ampliar y comparar','Handitu eta alderatu')+' ↗'));
- img.onerror=()=>open.remove();info.append(open,tag('small',txt(p.raw.date)+' · '+p.raw.author+' · Photo Araba · '+p.raw.ref));
+ img.onerror=()=>open.remove();info.append(open,tag('small',txt(p.raw.date)+' · '+creditText(p.raw.author,lang)+' · Photo Araba · '+p.raw.ref));
  if(full){
   const actions=tag('div','','photoActions');
   const archive=tag('a',t('Ver en la fototeca','Ikusi argazkitegian')+' →');
@@ -567,7 +590,7 @@ function openStory(e,fly=true,walk=null){
  if(!e)return;
  if(walk && compare)mode(false);
  const isLost=pilots.has(e.id),district=e.ring,photo=e.raw;
- begin(district?types.district:photo?'Photo Araba':isLost?types.lost:txt(phases.find(p=>p.id===e.phase)?.name));
+ begin(district?types.district:photo?'Photo Araba':isLost?types.lost:t('Etapa · ','Garaia · ')+txt(phases.find(p=>p.id===e.phase)?.name));
  selected=e;activeWalk=walk;paintAll();address();refreshPhotos();
  info.append(tag('h2',nameOf(e)));
  if(walk)walkNav(e);
@@ -665,6 +688,13 @@ function openStory(e,fly=true,walk=null){
 }
 function minimize(){
  info.hidden=true;stage.classList.remove('storyOpen');
+ const resume=$('resumePlace');
+ resume.textContent=t('Volver a la ficha','Itzuli fitxara')+(selected?' · '+nameOf(selected):'');
+ resume.hidden=false;
+ resume.onclick=()=>{
+  resume.hidden=true;info.hidden=false;stage.classList.add('storyOpen');
+  info.querySelector('.compareHere,header button')?.focus({preventScroll:true});
+ };
 }
 function hitAt(ev){
  const m=compare&&ev.point.x<frame.clientWidth*Number(grip.getAttribute('aria-valuenow'))/100?other:map;

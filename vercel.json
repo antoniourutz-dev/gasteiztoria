@@ -7,22 +7,49 @@
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-        { "key": "X-Frame-Options", "value": "SAMEORIGIN" }
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        }
       ]
     },
     {
       "source": "/city/(detail|plans|photos)/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
       ]
     },
     {
       "source": "/city/(.*)\\.(webp|json)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=3600, stale-while-revalidate=86400" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, stale-while-revalidate=86400"
+        }
       ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/istorioak/:alias(sacamantecas|sakamantekas)-:language(es|eu)",
+      "destination": "/?lang=:language&relato=espetxea",
+      "permanent": false
+    },
+    {
+      "source": "/istorioak/:story(ochoa|alonso|retana|espetxea|armentia|gamarra|eskola|adurtza|napoli|pilota|geltokia|merkatua|zapatari|autobusa|vg-muralla|vg-atxa-poblado-yacimiento|vg-portalon|vg-montehermoso|vg-otxanda|vg-convento-santa-cruz|vg-torreon-diputacion-6|vg-palacio-maturana-verastegui|vg-convento-san-francisco-restos|vg-iglesia-san-martin-otazu|vg-plaza-nueva|vg-virgen-blanca|vg-florida|vg-hospital-santiago-olaguibel|vg-parque-el-prado|vg-fuente-parque-el-mineral|vg-capilla-cristo-san-ildefonso-1845|vg-crucero-otazu-1636|vg-molino-hidraulico-arkaia|vg-casa-dehesa-olarizu-1727|vg-fuente-andetxa-vit19-1778|vg-casa-juntas-hijosdalgo-elorriaga|vg-molino-panaderia-ihurre-vit251|vg-catedral-nueva|vg-teatro-principal|vg-instituto-ramiro-maeztu|vg-nevera-olave|vg-alhondiga-municipal-1904|vg-hospital-militar-izarduy|vg-estadio-mendizorrotza|vg-banco-espana-cuesta-teatro|vg-plaza-toros-resbaladero|vg-iglesia-san-cristobal-1935|vg-harinera-ancora-abetxuko|vg-deposito-aguas-campillo-1885|vg-corazonistas-fray-francisco-1912|vg-casa-taller-bonilla-1916|vg-fabrica-aranzabal|vg-azucarera-alavesa|vg-fabrica-ajuria|vg-fabrica-michelin|vg-planta-mercedes-ali|vg-parque-san-juan-arriaga|vg-aranbizkarra-expansion|vg-iparralde-antiguo-matadero|vg-lakua-actur-urbanizacion|vg-central-lechera-celasa-deba|vg-puente-ferroviario-portal-castilla|vg-gasolinera-echevarria-castilla|vg-lascaray-castilla-fabrica|vg-antigua-estacion-ferrocarril-otazu|vg-colegio-publico-judimendi-1967|vg-grupo-escolar-samaniego-1935|vg-san-ignacio-adurtza-1961|vg-mercado-de-adurtza|vg-hogar-san-jose-ariznabarra-1966|vg-cine-samaniego-1959|vg-gran-cinema-gasteiz-general-alava-1964|vg-astoria-palace-general-alava-1966|vg-casa-cultura-ignacio-aldecoa-florida|vg-fuente-lavadero-lopidana-vit160|vg-convento-carmelitas-betono-idarte|vg-escuela-jesus-obrero-francia|vg-asilo-las-nieves|vg-escuela-musica-luis-aramburu|vg-palacio-europa-centro-civico|vg-vivero-municipal-cocheras-tuvisa-zadorra|vg-tranvia-ibaiondo-landaberde-2008|vg-huertas-urarte-abetxuko-2007|vg-florida-wynton-marsalis-jazz-2006|vg-centro-civico-zabalgana-juan-gris)-:language(es|eu)",
+      "destination": "/?lang=:language&relato=:story",
+      "permanent": false
     }
   ]
 }

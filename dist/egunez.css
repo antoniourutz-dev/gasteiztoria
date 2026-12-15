@@ -19,6 +19,7 @@
 .egText p{font-size:18px;line-height:1.55;margin:12px 0}
 .egText summary,.egText a{font:650 15px system-ui;cursor:pointer;padding:12px 0}
 .egText details{border-block:1px solid #b5ab91}
+#egunez details a{display:block;max-width:100%;overflow-wrap:anywhere}
 #egunez details img{height:auto;max-height:430px;margin-bottom:10px}
 .egLinks a{display:inline-block}
 @media(max-width:680px){

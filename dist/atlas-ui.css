@@ -9,6 +9,10 @@
 #options>button:not(#street),#options>a{padding:7px 10px}
 #lab #tools button{min-height:40px}
 #lab #tools button:last-child{font-size:16px}
+#lab #resumePlace{grid-column:1/-1;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;flex-basis:100%}
+#lab #info input[type=search]{width:100%;min-height:44px;font-size:16px;padding:8px}
+#lab #info output{display:block;margin:8px 0}
+#lab #explore select{max-width:100%;min-width:0}
 #lab #bar{padding:7px 10px;width:min(560px,96%)}
 #lab #grip{top:48%;color:var(--ink);box-shadow:var(--shadow);border:1px solid #fff}
 #lab #grip:hover{background:#e8e0cd}

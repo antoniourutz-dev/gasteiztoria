@@ -61,6 +61,7 @@ function search({text,lang,scope,allPlaces,osmData,history,lostIds,locate,onHist
 // Search both languages together, retaining the original display names.
 function atlasIndex(entries,lang){
  const aliases={
+  'florida':['Florida','La Florida','Parque de La Florida','Florida parkea'],
   'catedral-vieja':['catedral vieja','katedral zaharra','Catedral Vieja Santa María','Santa Maria katedral zaharra'],
   'catedral-nueva':['Catedral Nueva María Inmaculada','Katedral berria'],
   'virgen-blanca':['virgen blanca','andre maria zuria','Monumento a la Batalla de Vitoria 1813','Gasteizko guduaren monumentua','Plaza Vieja'],

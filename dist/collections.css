@@ -116,6 +116,9 @@ footer .footBrand img{filter:brightness(0) invert(1);margin:-5px 8px 0 0}
 .chaptersGrid li{min-width:0}
 .chapterCard{border:0;background:none;border-radius:0;padding:0}
 .chapterCard:hover{background:none}
+.chapterCard .goal{grid-column:1/-1;line-height:1.45;margin-top:10px;color:var(--ink)}
+#guideComplete{margin:16px auto}
+#savedActions button:disabled,#savedFilters button:disabled{opacity:.55;cursor:default}
 .chapterCard img,.jumpCard img{width:100%;aspect-ratio:1.45;display:block;object-fit:cover;border-radius:7px;margin-bottom:17px}
 .chapterTop{margin-bottom:13px;align-items:center;justify-content:flex-start;gap:12px}
 .chapterNum,.jumpNum{font:550 italic 26px/1 var(--serif);color:var(--rust)}

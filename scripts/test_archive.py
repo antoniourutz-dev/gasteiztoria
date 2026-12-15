@@ -56,7 +56,7 @@ def discoveries(page, base):
         page.locator('#reveal').press('ArrowRight')
         href = page.locator('#tripMap').get_attribute('href')
         params = parse_qs(urlparse(href).query)
-        assert [params[k][0] for k in ['left','right','split','lang']] == [year,'2025','51','eu']
+        assert [params[k][0] for k in ['left','right','split','lang']] == [year,'2025',str(51+i),'eu']
         assert len(params['v'][0].split(',')) == 5
         for selector in ('#historic','#modern'):
             page.locator(selector).evaluate("img => img.decode()")
@@ -64,7 +64,7 @@ def discoveries(page, base):
             snapshot(page, 'compare')
     page.locator('[data-lang=es]').click()
     expect(page.locator('#tripHeading')).to_contain_text('tren')
-    expect(page.locator('#reveal')).to_have_value('51')
+    expect(page.locator('#reveal')).to_have_value('53')
     page.locator('footer a[href="#ibilaldiak"]').click()
     snapshot(page,'walks')
     page.locator('.portals [href="#argazkiak"]').click()
@@ -333,11 +333,14 @@ def museum(page,base,width):
     expect(page.locator('#showStories a')).to_have_count(7)
     page.locator('#displayPrint').evaluate('e=>e.decode()')
     snapshot(page,'exhibition')
-    page.locator('#inspectPrint').click()
+    expect(page.get_by_role('button', name='Ver detalle')).to_have_count(1)
+    width = page.locator('#displayPrint').bounding_box()['width']
+    page.locator('#inspectButton').click()
+    page.wait_for_function('width => document.querySelector("#displayPrint").getBoundingClientRect().width > width * 2',arg=width)
     expect(page.locator('#inspectButton')).to_have_attribute('aria-pressed','true')
     page.locator('#nextPrint').click()
     expect(page.locator('#wallLabel')).to_contain_text('Kolkay')
-    expect(page.locator('#inspectPrint')).to_have_attribute('aria-pressed','false')
+    expect(page.locator('#inspectButton')).to_have_attribute('aria-pressed','false')
     page.locator('#nextPrint').press('ArrowRight')
     expect(page.locator('#wallLabel')).to_contain_text('Francisco')
     page.locator('#openPrint').click()

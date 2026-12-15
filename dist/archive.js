@@ -126,7 +126,7 @@
   let historyRequest;
   const getHistory=()=>historyRequest??=read('city/history-layers.json?v=306').catch(error=>{historyRequest=null;throw error});
   const museum=Museum.mount({by,make,link,icon,tr,atlas,storyURL,photoSrc,photoHash,
-    getPhoto:id=>photoById.get(id),getHistory,swipe});
+    getPhoto:id=>photoById.get(id),getFeature:id=>photoById.get(featurePhotos[id]?.[0]),getHistory,swipe});
   const renderTrip = TimeTrip.mount({by,tr,make,atlas,storyURL,storyById});
   function renderWalks() {
     by('walkList').replaceChildren(...walks.map(walk => {
@@ -179,7 +179,7 @@
     img.src = isPhoto ? photoSrc(item.id) : item.cover || item.aerial || photoSrc(item.photo);
     const frame = make('div','','tileImage');
     frame.append(img);
-    const meta = isPhoto ? yearLabel(item)+' · '+areas[item.group][lang] : item.name[lang];
+    const meta = isPhoto ? yearLabel(item)+' · '+areas[item.group][lang] : item.name[lang]+(item.aerial?tr(' · Vista aérea',' · Aireko ikuspegia'):'');
     a.append(frame,make('small',meta),make('h3',item.title[lang]));
     n.append(a,Bookmarks.button(id,lang,item.title[lang],true));
     return n;
@@ -187,12 +187,19 @@
   function showPhotos() {
     const terms = words(by('photoTerm').value), zone = by('photoZone').value, order = by('photoSort').value;
     const [min,max] = eras[period];
+    const queried=photos.filter(p=>photoMatches(p,terms));
+    const inRange=(p,lo,hi)=>lo===null||p.years&&p.years[0]<=hi&&p.years[1]>=lo;
+    const byZone=queried.filter(p=>!zone||p.group===zone);
+    const byDate=queried.filter(p=>inRange(p,min,max));
+    for(const option of by('photoZone').options){
+      const name=option.value?areas[option.value][lang]:tr('Todas las zonas','Eremu guztiak');
+      option.textContent=name+' · '+byDate.filter(p=>!option.value||p.group===option.value).length;
+    }
     eraButtons.forEach((b,i) => {
-      b.textContent = tr(eras[i][2],eras[i][3]);
+      b.textContent = tr(eras[i][2],eras[i][3])+' · '+byZone.filter(p=>inRange(p,eras[i][0],eras[i][1])).length;
       b.setAttribute('aria-pressed',String(period===i));
     });
-    visible = photos.filter(p => (!zone || p.group === zone) && photoMatches(p,terms) &&
-      (!period || (p.years && p.years[0] <= max && p.years[1] >= min)));
+    visible = byZone.filter(p=>inRange(p,min,max));
     if (order !== 'curated') {
       const direction = order === 'old' ? 1 : -1;
       visible.sort((a,b) => !a.years ? 1 : !b.years ? -1 : direction*(a.years[0]-b.years[0]));
@@ -214,6 +221,18 @@
     by('photoTerm').focus();
   };
   let savedType = '';
+  let previousFilter='';
+  by('clearSaved').onclick=()=>{
+    if(!confirm(tr('¿Borrar todos los guardados de este navegador?','Nabigatzaile honetan gordetako guztia ezabatu?')))return;
+    previousFilter=savedType;Bookmarks.clear();by('undoSaved').focus();
+  };
+  by('undoSaved').onclick=()=>{
+    savedType=previousFilter;Bookmarks.undo();
+    by('savedFilters').querySelector('[aria-pressed=true]')?.focus();
+  };
+  by('savedGrid').addEventListener('click',e=>{
+    if(e.target.closest('[data-save]'))previousFilter=savedType;
+  },true);
   function renderSaved() {
     const ids = Bookmarks.ids();
     by('shelf').classList.toggle('active',!!ids.length);
@@ -224,12 +243,15 @@
     const index = [...grid.children].indexOf(focused);
     const filters = by('savedFilters');
     const n = ids.filter(k=>k.startsWith('photo/')).length;
-    filters.hidden = !n || n===ids.length;
-    if (filters.hidden) savedType = '';
+    filters.hidden = false;
+    by('clearSaved').disabled = !ids.length;
+    by('undoSaved').hidden = !Bookmarks.canUndo();
+    if ((savedType==='photo'&&!n)||(savedType==='story'&&n===ids.length)) savedType = '';
     const options = [['',tr('Todo','Dena'),ids.length],['story',tr('Historias','Istorioak'),ids.length-n],['photo',tr('Fotos','Argazkiak'),n]];
     const hadFocus = filters.contains(document.activeElement);
     filters.replaceChildren(...options.map(([kind,name,count])=>{
       const btn = make('button',name+' · '+count);
+      btn.disabled=kind!==''&&!count;
       btn.setAttribute('aria-pressed',String(kind===savedType));
       btn.onclick = () => { savedType=kind; renderSaved(); };
       return btn;
@@ -312,7 +334,10 @@
     by('previousPhoto').onclick = () => move(-1);
     by('nextPhoto').onclick = () => move(1);
     by('previousPhoto').disabled = by('nextPhoto').disabled = pool.length === 1;
-    by('frameCount').textContent = tr('Fototeca','Argazkitegia')+' · '+(index+1)+' / '+pool.length;
+    const context=pool===showPool?tr('Exposición','Erakusketa'):pool===saved?tr('Guardados','Gordetakoak'):
+      pool.length<photos.length?tr('Filtro','Iragazkia'):tr('Fototeca','Argazkitegia');
+    by('frameCount').textContent = context+' · '+(index+1)+' / '+pool.length+
+      (pool.length<photos.length?tr(' · Total ',' · Guztira ')+photos.length:'');
     const frame = by('shotImage'), img = frame.querySelector('img');
     frame.setAttribute('aria-expanded','false');
     img.src = photoSrc(p.id); img.alt = p.title[lang];
@@ -321,7 +346,7 @@
     const source = link('https://photo.araba.eus/s/photoaraba/item/'+p.archive,'Photo Araba ↗');
     const license = link('https://creativecommons.org/licenses/by-nc-sa/4.0/','CC BY-NC-SA 4.0');
     const credits = make('div','','credits');
-    credits.append(make('strong',p.author),make('div',p.ref),source,' · ',license);
+    credits.append(make('strong',creditText(p.author,lang)),make('div',p.ref),source,' · ',license);
     const mapLink = link(atlas({place:'foto/'+p.id,layer:'photos'}),tr('Situar en el atlas →','Ikusi atlasean →'));
     const share = make('button',tr('Copiar enlace','Kopiatu esteka'));
     share.onclick = async () => {

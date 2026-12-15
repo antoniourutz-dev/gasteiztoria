@@ -16,12 +16,17 @@ const Egunez=(()=>{
    selected=entries.find(e=>e.key===new URLSearchParams(location.search).get('dia'));
    manual=!!selected;
   }
-  if(lastDay!==today&&!manual)selected=pick(entries,today);
+  if(lastDay!==today&&!manual)selected=pick(entries.filter(e=>!topic||e.topic===topic),today);
   lastDay=today;
   const el=(tag,text='',cls='')=>{const n=document.createElement(tag);n.className=cls;n.textContent=text;return n};
   const link=(text,url)=>{const a=el('a',text);a.href=url;if(url.startsWith('https:')){a.target='_blank';a.rel='noopener noreferrer'}return a};
   const rows=()=>entries.filter(e=>!topic||e.topic===topic);
-  const title=el('h2',tr('Tal día como hoy en Vitoria','Gaurko egunez Gasteizen'));
+  const title=el('h2'),summary=el('p'),notice=el('p');
+  notice.setAttribute('role','status');
+  const years=entries.map(e=>Number(e.day.slice(0,4)));
+  summary.textContent=entries.length+tr(' efemérides en el archivo',' efemeride artxiboan')+' · '+Math.min(...years)+'–'+Math.max(...years);
+  const [month,day]=today.split('-');
+  const dateLabel=new Intl.DateTimeFormat(eu?'eu-ES':'es-ES',{month:'long',day:'numeric',timeZone:'UTC'}).format(Date.UTC(2000,month-1,day));
   const top=el('div','','egTop'),tools=el('div','','egTools'),bar=el('div','','egBar');
   const filter=el('select'),date=el('select'),now=el('button',tr('Hoy','Gaur'));
   filter.setAttribute('aria-label',tr('Tema','Gaia'));date.setAttribute('aria-label',tr('Elegir efeméride','Aukeratu efemeridea'));
@@ -31,7 +36,16 @@ const Egunez=(()=>{
   const before=el('button','←'),after=el('button','→');
   before.setAttribute('aria-label',tr('Anterior','Aurrekoa'));after.setAttribute('aria-label',tr('Siguiente','Hurrengoa'));
   const panel=el('article');panel.setAttribute('aria-live','polite');
-  function show(item){
+  function show(item,reason=''){
+   const same=item.day.slice(5)===today;
+   title.textContent=same?tr('Tal día como hoy en Vitoria','Gaurko egunez Gasteizen'):tr('Efemérides de Vitoria','Gasteizko efemerideak');
+   const scope=topic?tr(' en este tema',' gai honetan'):'';
+   let message='';
+   if(!manual&&!same)message=tr('Hoy, '+dateLabel+', no hay efemérides'+scope+'. La próxima es del '+display(item.day)+'.',
+     'Gaur ('+dateLabel+') ez dago efemeriderik'+scope+'. Hurrengoa, '+display(item.day)+'.');
+   if(reason==='today')message=tr('Hoy · ','Gaur · ')+(same?display(item.day):message);
+   if(reason==='filter')message=tr('El filtro ha cambiado la selección. ','Iragazkiak hautaketa aldatu du. ')+display(item.day);
+   notice.textContent=message;notice.hidden=!message;
    selected=item;
    if(location.hash==='#egunez'||location.hash===''&&location.search.includes('dia=')){
     const u=new URL(location.href);
@@ -45,7 +59,7 @@ const Egunez=(()=>{
    const img=el('img');img.loading='lazy';img.src=item.image||s.cover||s.aerial||'city/photos/'+s.photo+'.webp';
    img.alt=item.image?item.name+' · '+item.printed:s.alt[lang];
    const photo=link('',img.getAttribute('src'));photo.append(img,el('span',tr('Ampliar','Handitu')));
-   const fig=el('figure');fig.append(photo,el('figcaption',item.printed?item.name+' · '+item.printed.split('-').reverse().join('.')+(eu?' · '+item.page+'. or.':' · p. '+item.page):s.date[lang]+' · '+s.credit));
+   const fig=el('figure');fig.append(photo,el('figcaption',item.printed?item.name+' · '+item.printed.split('-').reverse().join('.')+(eu?' · '+item.page+'. or.':' · p. '+item.page):s.date[lang]+' · '+creditText(s.credit,lang)));
    const text=el('div','','egText');
    const stamp=item.day.slice(5)===today?tr('Tal día como hoy','Gaurko egunez'):manual?label(item.topic):tr('Próxima efeméride','Hurrengo efemeridea');
    text.append(el('small',stamp+' · '+display(item.day)),el('h3',item.title[lang]),el('p',item.body[lang]));
@@ -67,14 +81,20 @@ const Egunez=(()=>{
     try{await navigator.clipboard.writeText(direct.href);share.textContent=tr('Copiado','Kopiatuta')}
     catch{const input=el('input');input.value=direct.href;input.readOnly=true;input.setAttribute('aria-label',share.textContent);share.replaceWith(input);input.select()}
    };
+   if(!item.printed)text.append(el('small',tr('Sin ejemplar de prensa enlazado.','Ez dago egunkari-alerako estekarik.')));
    actions.append(share);
    text.append(actions);panel.replaceChildren(fig,text);
   }
-  filter.onchange=()=>{topic=filter.value;manual=true;show(pick(rows(),today))};
+  filter.onchange=()=>{
+   topic=filter.value;manual=true;
+   const list=rows();
+   if(list.includes(selected))show(selected);
+   else show(pick(list,today),'filter');
+  };
   date.onchange=()=>{manual=true;show(entries.find(e=>e.key===date.value))};
-  now.onclick=()=>{manual=false;topic=filter.value='';show(pick(entries,today))};
+  now.onclick=()=>{manual=false;show(pick(rows(),today),'today')};
   for(const [b,step] of [[before,-1],[after,1]])b.onclick=()=>{manual=true;const r=rows();show(r[(r.indexOf(selected)+step+r.length)%r.length])};
-  tools.append(filter,now);top.append(title,tools);bar.append(before,date,after);root.replaceChildren(top,bar,panel);show(selected);
+  tools.append(filter,now);top.append(title,tools);bar.append(before,date,after);root.replaceChildren(top,summary,notice,bar,panel);show(selected);
  }
  return {render,pick,entries};
 })();

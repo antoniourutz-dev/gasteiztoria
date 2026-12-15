@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="stories.css">
   <link rel="stylesheet" href="kaleak.css">
+  <script defer src="credits.js"></script>
   <script defer src="kaleak-data.js"></script>
   <link rel="stylesheet" href="ehun.css">
   <link rel="stylesheet" href="egunez.css">
@@ -175,9 +176,9 @@
     </div>
     <div id="showcase">
       <div class="printPanel">
-        <button id="inspectPrint" aria-pressed="false" aria-label="Xehetasuna ikusi" data-label-es="Ver detalle"><img id="displayPrint" alt=""></button>
+        <div id="inspectPrint"><img id="displayPrint" alt=""></div>
         <div class="printTools">
-          <button id="inspectButton" aria-pressed="false"><i data-icon="search"></i><span data-es="Ver detalle">Xehetasuna ikusi</span></button>
+          <button aria-controls="inspectPrint" id="inspectButton" aria-pressed="false"><i data-icon="search"></i><span data-es="Ver detalle">Xehetasuna ikusi</span></button>
           <a id="openPrint"><span data-es="Ficha y créditos">Fitxa eta kredituak</span><i data-icon="expand"></i></a>
         </div>
       </div>
@@ -221,6 +222,7 @@
         <option value="new" data-es="Más recientes primero">Berrienak lehenik</option>
       </select>
     </div>
+    <p data-es="Las fechas aproximadas incluyen todos los años del intervalo. El filtro muestra los intervalos que coinciden con la época y el orden usa el año inicial.">Gutxi gorabeherako datek tarteko urte guztiak hartzen dituzte. Iragazkiak garaiarekin bat datozen tarteak erakusten ditu eta hasierako urtea erabiltzen da ordenatzeko.</p>
     <div class="photoStatus"><p id="photoCount" role="status"></p><button id="clearPhotos" data-es="Limpiar filtros">Garbitu iragazkiak</button></div><div id="photoGrid" class="tiles"></div>
     <button id="morePhotos" class="outline" hidden data-es="Ver más fotos">Ikusi argazki gehiago</button>
   </section>
@@ -228,6 +230,10 @@
     <h2 data-es="Guardados">Gordetakoak</h2>
     <p id="deviceNote" data-es="Tus historias y fotografías se guardan en este navegador.">Istorioak eta argazkiak nabigatzaile honetan gordetzen dira.</p>
     <div id="savedFilters" class="viewChoices" hidden></div>
+    <div id="savedActions" class="viewChoices">
+      <button id="clearSaved" data-es="Borrar todo" disabled>Ezabatu dena</button>
+      <button id="undoSaved" data-es="Deshacer" hidden>Desegin</button>
+    </div>
     <div id="savedGrid" class="tiles"></div>
   </section>
   <dialog id="finder" aria-labelledby="findTitle">
@@ -302,6 +308,7 @@
     <div class="collectionTop">
       <h2 id="hundred">Istorioak</h2>
       <button class="surprise"><i data-icon="shuffle"></i><span data-es="Una historia al azar">Ausazko istorio bat</span></button>
+      <small data-es="Las historias ilustradas se abren en su propia página.">Istorio irudidunak beren orrialdean irekitzen dira.</small>
     </div>
     <div class="storyFilters">
       <div class="storyTools">
@@ -309,6 +316,8 @@
         <select id="storyOrder" aria-label="Istorioen hurrenkera" data-label="orderStories">
           <option value="editorial" data-t="editorialOrder">Gomendatuak</option>
           <option value="years" data-t="timelineOrder">Zaharrenak lehenik</option>
+          <option value="recent" data-es="Más recientes primero">Berrienak lehenik</option>
+          <option value="az" data-es="Título A–Z">Izenburua A–Z</option>
         </select>
       </div>
       <div class="bookTools"><select id="bookGroup"></select><output id="bookCount"></output></div>
@@ -337,6 +346,7 @@
         <h2 data-es="Cuadernos">Koadernoak</h2>
         <p class="chaptersHint" data-es="Cuatro recorridos para leer la ciudad en sus planos y fotografías.">Hiria planoen eta argazkien bidez ezagutzeko lau ibilbide.</p>
       </div>
+      <p id="notebookProgress" role="status"></p>
       <ol class="chaptersGrid" id="chaptersList"></ol>
     </div>
   </section>
@@ -528,11 +538,12 @@
           <a id="industryStory" href="istorioak/zaramaga-eu.html" data-es="Leer la historia →">Irakurri istorioa →</a>
         </div>
       </div>
-      <small class="guideCredit">Ortofotoak / Ortofotos · Eusko Jaurlaritza / Gobierno Vasco, geoEuskadi</small>
+      <small class="guideCredit"><span data-es="Ortofotos · Gobierno Vasco">Ortoargazkiak · Eusko Jaurlaritza</span>, geoEuskadi</small>
       <div class="pageLinks" id="industrySources"></div>
     </div>
     <p id="industryStatus" role="status"></p>
   </section>
+  <div class="wrap viewChoices" id="guideComplete" hidden></div>
   <div class="wrap" id="guideNext" hidden></div>
   <section class="wrap sources" id="iturriak">
     <p class="kicker" data-t="creditsTag">IRUDIEN JATORRIA</p>
@@ -540,9 +551,9 @@
     <ul>
       <li id="sourceFlorida"><a href="https://photo.araba.eus/s/photoaraba/item/94268" data-t="photoCredit">Floridako parkearen argazkia (1890–1900)</a>. Lorenzo Elorza · Photo Araba · ATHA-BAR-PV-006-064 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <span data-t="photoChange">Neurrira egokitua.</span></li>
       <li id="sourceRoutePhotos"><strong data-t="routePhotosTag">Ibilbideko artxibo-argazkiak</strong> <span data-t="routePhotosIntro">Photo Araba (<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, erabilera ez-komertzialerako):</span> <a href="https://photo.araba.eus/s/photoaraba/item/114938">Thomas-Barcelona (1909, ES.01059.AHPA.POS.00020)</a>; <a href="https://photo.araba.eus/s/photoaraba/item/117655">Pío Luis Larrañaga (1911, ES.01059.AHPA.POS.02768)</a>; <a href="https://photo.araba.eus/s/photoaraba/item/99248">Schommer Koch (1958, ES.01059.ATHA.SCH.PC.23479)</a>; <a href="https://photo.araba.eus/s/photoaraba/item/53698">López de Guereñu (1940–1960, ES.01059.ATHA.GUE.CD.04229)</a>; <a href="https://photo.araba.eus/s/photoaraba/item/100890">Vicente Martín López Martínez (1951–1959, ATHA-VIC-A01-H57-F05-N3)</a>.</li>
-      <li id="source1888"><strong>1888</strong> <a href="https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=10899618" data-t="source1888">Dionisio Casañalen planoa</a>. Obra derivada de Biblioteca del Instituto Geográfico Nacional CC-BY 4.0 ign.es. <a href="https://www.euskadi.eus/noticia/2018/cartografia-historica-en-geoeuskadi/web01-a2lurral/es/" data-t="geo">Geoerreferentzia: geoEuskadi</a>.</li>
-      <li id="source1958"><strong>1958</strong> <a href="https://www.euskadi.eus/gobierno-vasco/-/noticia/2025/alava-aire-1958-ventana-al-pasado-ahora-accesible-geoeuskadi/" data-t="source1958">Arabako 1958ko aireko ortoargazki historikoa</a>. Eusko Jaurlaritza / Gobierno Vasco (geoEuskadi).</li>
-      <li id="source2024"><strong>2024</strong> <a href="https://www.geo.euskadi.eus/geoeuskadi/rest/services/U11/ORTOARGAZKIAK/MapServer/186" data-t="source2024">Arabako ortoargazkia</a>. Eusko Jaurlaritza / Gobierno Vasco.</li>
+      <li id="source1888"><strong>1888</strong> <a href="https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=10899618" data-t="source1888">Dionisio Casañalen planoa</a>. <span data-es="Obra derivada de Biblioteca del Instituto Geográfico Nacional">Biblioteca del Instituto Geográfico Nacional erakundearen lanetik eratorria</span> · CC-BY 4.0 ign.es. <a href="https://www.euskadi.eus/noticia/2018/cartografia-historica-en-geoeuskadi/web01-a2lurral/es/" data-t="geo">Geoerreferentzia: geoEuskadi</a>.</li>
+      <li id="source1958"><strong>1958</strong> <a href="https://www.euskadi.eus/gobierno-vasco/-/noticia/2025/alava-aire-1958-ventana-al-pasado-ahora-accesible-geoeuskadi/" data-t="source1958">Arabako 1958ko aireko ortoargazki historikoa</a>. <span data-es="Gobierno Vasco">Eusko Jaurlaritza</span> (geoEuskadi). <a href="atlas-02?right=1958" data-view="right=1958" data-es="Ver en el atlas">Ikusi atlasean</a>.</li>
+      <li id="source2024"><strong>2024</strong> <a href="https://www.geo.euskadi.eus/geoeuskadi/rest/services/U11/ORTOARGAZKIAK/MapServer/186" data-t="source2024">Arabako ortoargazkia</a>. <span data-es="Gobierno Vasco · Servicio técnico de cartografía">Eusko Jaurlaritza · Kartografia zerbitzu teknikoa</span>. <a href="atlas-02?right=2024" data-view="right=2024" data-es="Ver en el atlas">Ikusi atlasean</a>.</li>
     </ul>
   </section>
   </div>

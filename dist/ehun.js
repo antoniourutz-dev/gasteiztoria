@@ -54,7 +54,13 @@ const Ehun=(()=>{
  function render(l){
   const now=new Date(),date=day(now);
   if(current===l&&previousDay===date)return;
-  if(previousDay!==date)question=((date%questions.length)+questions.length)%questions.length;
+  if(previousDay!==date){
+   question=((date%questions.length)+questions.length)%questions.length;
+   try{
+    const saved=JSON.parse(sessionStorage.getItem('gasteiz.fact'));
+    if(saved?.date===date&&questions[saved.index])question=saved.index;
+   }catch{}
+  }
   previousDay=date;current=l;
   const eu=l==='eu',tr=(a,b)=>eu?b:a;
   const item=daily(now);
@@ -69,7 +75,7 @@ const Ehun=(()=>{
   img.src=image(item);img.alt=item.alt?.[l]||item.name[l];
   img.style.objectPosition=item.xy?item.xy.join('% ')+'%':'50% 50%';
   const cap=document.querySelector('.heroImage figcaption');
-  cap.replaceChildren(item.date?item.date[l]+' · ':'',item.credit);
+  cap.replaceChildren(item.date?item.date[l]+' · ':'',creditText(item.credit,l));
   if(item.original)cap.append(' · ',link(item.aerial?'geoEuskadi':'Photo Araba',item.original));
   if(item.photo)cap.append(' · ',link('CC BY-NC-SA','https://creativecommons.org/licenses/by-nc-sa/4.0/'));
   byId('allJump').textContent=tr('Las '+ordered.length+' historias',ordered.length+' istorioak')+' ↓';
@@ -90,7 +96,7 @@ const Ehun=(()=>{
    questionText.textContent=q[eu?2:1];answer.textContent=q[eu?4:3];read.href=href(find(q[0]),l);
   }
   questionText.setAttribute('aria-live','polite');
-  advance.onclick=()=>{question=(question+1)%questions.length;flip()};
+  advance.onclick=()=>{question=(question+1)%questions.length;try{sessionStorage.setItem('gasteiz.fact',JSON.stringify({date,index:question}))}catch{}flip()};
   box.replaceChildren(counter,head,questionText,answer,row);flip();
   const archive=byId('prentsa'),tabs=node('div','','paperTabs'),panel=node('div','','issue');
   function selectPaper(n){
@@ -106,7 +112,7 @@ const Ehun=(()=>{
    if(n){
     for(const [number,issue] of numbers)links.append(link((eu?number+'. zk.':'N.º '+number)+' ↗','https://www.euskariana.euskadi.eus/euskadibib/es/serials/issue.do?publicationIssueId='+issue));
    }else links.append(link(tr('Portada original · PDF','Jatorrizko azala · PDF')+' ↗',s.links[0]));
-   detail.append(links,node('small',n?tr('Ejemplares de esas fechas · Euskariana','Garai hartako aleak · Euskariana')+' · '+s.credit+' / Photo Araba':tr('Archivo de la Diputación de Almería','Almeriako Diputazioaren artxiboa')));
+   detail.append(links,node('small',n?tr('Ejemplares de esas fechas · Euskariana','Garai hartako aleak · Euskariana')+' · '+creditText(s.credit,l)+' / Photo Araba':tr('Archivo de la Diputación de Almería','Almeriako Diputazioaren artxiboa')));
    panel.replaceChildren(facsimile,detail);
   }
   press.forEach((s,i)=>{const b=node('button',s[1].slice(-4));b.onclick=()=>selectPaper(i);tabs.append(b)});
@@ -116,6 +122,8 @@ const Ehun=(()=>{
   const eu=l==='eu',group=byId('bookGroup').value;
   const matches=ordered.filter(s=>(!group||group===s.group)&&(!q||[s.name,s.title,s.lead,s.body,s.end,...(s.documents||[]).flatMap(d=>[d.title,d.note]),...egunezData.filter(e=>e.story===s.id).flatMap(e=>[e.title,e.body]),...(s.sections||[])].filter(Boolean).some(v=>Object.values(v).some(x=>normalize(x).includes(q)))||normalize([s.period?.[l]||s.period,s.start,...(s.aliases||[])].join(' ')).includes(q)));
   if(byId('storyOrder').value==='years')matches.sort((a,b)=>(a.year??Infinity)-(b.year??Infinity));
+  if(byId('storyOrder').value==='recent')matches.sort((a,b)=>b.year-a.year);
+  if(byId('storyOrder').value==='az')matches.sort((a,b)=>a.title[l].localeCompare(b.title[l],l));
   byId('storyFilter').placeholder=eu?'Bilatu…':'Buscar…';
   const grid=byId('storyCards');grid.replaceChildren();
   for(const s of matches.slice(0,n)){
@@ -124,7 +132,8 @@ const Ehun=(()=>{
    img.loading='lazy';img.src=image(s);img.alt='';
    if(s.xy)img.style.objectPosition=s.xy.join('% ')+'%';
    frame.append(img);
-   a.append(frame,node('small',s.name[l]),node('h3',s.title[l]));
+   const type=s.aerial?(eu?' · Aireko ikuspegia':' · Vista aérea'):s.cover?(eu?' · Istorio irudiduna':' · Historia ilustrada'):'';
+   a.append(frame,node('small',s.name[l]+type),node('h3',s.title[l]));
    card.append(a,Bookmarks.button('story/'+s.id,l,s.title[l],true));grid.append(card);
   }
   const count=matches.length;

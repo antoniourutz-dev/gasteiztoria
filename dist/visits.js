@@ -26,7 +26,6 @@ const TimeTrip = (() => {
       button.onclick = () => {
         if (active === stop) return;
         active = stop;
-        input.value = 50;
         render();
       };
       strip.append(button);
@@ -48,7 +47,7 @@ const TimeTrip = (() => {
       });
       by('thenLabel').textContent = year;
       by('tripHeading').textContent = title;
-      by('tripDates').textContent = year+' — 2025';
+      by('tripDates').textContent = year+' — 2025'+(id==='nueva'?tr(' · Plano y vista aérea',' · Planoa eta aireko ikuspegia'):tr(' · Vistas aéreas',' · Aireko ikuspegiak'));
       by('tripHint').textContent = clue;
       by('tripStory').textContent = tr('Leer la historia','Irakurri istorioa')+' →';
       by('tripStory').href = storyURL(storyById.get(story));
@@ -59,7 +58,7 @@ const TimeTrip = (() => {
       }
       const source = id === 'nueva' ? '1888 · Casañal, Biblioteca del Instituto Geográfico Nacional (CC BY 4.0, ign.es). ' :
         id === 'vieja' ? '1932 · Arabako Foru Aldundia / Diputación Foral de Álava. ' : '1958 / ';
-      by('tripCredit').textContent = source+'2025 · Eusko Jaurlaritza / Gobierno Vasco, geoEuskadi. '+
+      by('tripCredit').textContent = creditText(source+'2025 · Eusko Jaurlaritza / Gobierno Vasco, geoEuskadi. ',lang)+
         tr('Recortes con alineación aproximada.','Irudi zatiak gutxi gorabehera lerrokatuta daude.');
       reveal();
     }

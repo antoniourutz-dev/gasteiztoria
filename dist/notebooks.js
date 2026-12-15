@@ -6,6 +6,43 @@ const Notebooks = (() => {
   const label = year => year.replace('-', '–');
   const tr = (es, eu) => lang === 'eu' ? eu : es;
   let current = '', selected = 0, date = years[0], records, request;
+  // Readers decide when an activity is finished. Opening it never marks it complete.
+  const goals={
+    atlasa:['Ruta · ~60 min · Compara el plano y las fotos de las tres paradas.','Ibilbidea · ~60 min · Alderatu plana eta hiru geldialdietako argazkiak.'],
+    jauziak:['Índice · ~15 min · Identifica tres cambios en la forma de la ciudad.','Aurkibidea · ~15 min · Identifikatu hiru aldaketa hiriaren forman.'],
+    historia:['Lectura · ~5 min · Descubre qué cambió con el fuero de 1181.','Irakurgaia · ~5 min · Ezagutu zer aldatu zen 1181eko foruarekin.'],
+    industria:['Comparador · ~10 min · Contrasta las tres vistas aéreas de cada lugar.','Konparatzailea · ~10 min · Alderatu leku bakoitzeko hiru aireko ikuspegiak.']
+  };
+  const storageKey='gasteiztoria.notebooks.v1';
+  let completed=new Set();
+  try{
+    const ids=JSON.parse(localStorage.getItem(storageKey)||'[]');
+    if(Array.isArray(ids))completed=new Set(ids.filter(id=>Object.hasOwn(goals,id)));
+  }catch{}
+  function progress(){
+    const count=completed.size+' / '+Object.keys(goals).length;
+    $('notebookProgress').textContent=tr('Cuadernos completados · ','Amaitutako koadernoak · ')+count;
+    for(const card of $('chaptersList').querySelectorAll('.chapterCard')){
+      const id=card.hash.slice(1);
+      if(!goals[id])continue;
+      card.querySelector('.goal')?.remove();
+      const note=el('small',{className:'goal',textContent:tr(...goals[id])});
+      if(completed.has(id))note.prepend(tr('✓ Completado · ','✓ Amaituta · '));
+      card.append(note);
+    }
+    const box=$('guideComplete');
+    box.hidden=!Object.hasOwn(goals,current);
+    if(box.hidden)return;
+    const done=completed.has(current);
+    const button=el('button',{type:'button','aria-pressed':String(done),
+      textContent:done?tr('✓ Completado · Deshacer','✓ Amaituta · Desegin'):tr('Marcar como completado','Markatu amaitutzat')});
+    button.onclick=()=>{
+      if(done)completed.delete(current);else completed.add(current);
+      try{localStorage.setItem(storageKey,JSON.stringify([...completed]))}catch{}
+      progress();box.querySelector('button').focus({preventScroll:true});
+    };
+    box.replaceChildren(el('p',{textContent:tr(...goals[current])+' · '+count}),button);
+  }
   const panel = $('industryPanel'), slider = $('industryReveal');
   const choices = (id,values,onSelect) => values.map((value,i) => {
     const button = el('button',{type:'button',onClick:()=>onSelect(value,i)});
@@ -81,7 +118,7 @@ const Notebooks = (() => {
     if (request) return;
     const status = $('industryStatus');
     status.textContent = tr('Cargando fotografías…','Argazkiak kargatzen…');
-    request = fetch('city/history-layers.json').then(r=>r.json()).then(d=>{
+    request = fetch('city/history-layers.json?v=306',{signal:AbortSignal.timeout(15000)}).then(r=>r.json()).then(d=>{
       const phase = d.phases.find(p=>p.id==='industrial');
       records = {places:places.map(id=>phase.features.find(e=>e.id===id)), sources:d.sources};
       draw();
@@ -107,6 +144,7 @@ const Notebooks = (() => {
         el('small',{textContent:action}), el('strong',{textContent:more+' →'})
       ]));
     }
+    progress();
     if (current==='industria') load();
     return section;
   }
