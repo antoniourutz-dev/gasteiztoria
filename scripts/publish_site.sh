@@ -7,3 +7,4 @@ python3 scripts/build_references.py
 python3 scripts/build_publication.py
 python3 scripts/build_album.py
 python3 scripts/build_press.py
+python3 scripts/storage_maps.py
