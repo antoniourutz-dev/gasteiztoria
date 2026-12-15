@@ -11,12 +11,13 @@ URL='https://gmwgwttwzkgyljevddul.supabase.co/rest/v1/rpc/gasteiz_calendar_relea
 class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self,*args):return None
 
-def fetch():
+def fetch(resource="gasteiz_calendar_release",version=VERSION):
+    if resource not in {"gasteiz_photo_references","gasteiz_calendar_release"}:raise ValueError("Unknown reader")
     # The browser's existing publishable identifier is sufficient. No service key.
     client=Path('dist/atlas-catalog.js').read_text()
     public_id=re.search(r"const apiKey='(sb_publishable_[A-Za-z0-9_-]+)'",client)
     if not public_id:raise ValueError('Missing public project configuration')
-    req=Request(URL,data=json.dumps({'version_id':VERSION}).encode(),
+    req=Request(URL.rsplit('/',1)[0]+'/'+resource,data=json.dumps({'version_id':version}).encode(),
                 headers={'content-type':'application/json','apikey':public_id[1]})
     for i in range(3):
         try:
@@ -24,7 +25,7 @@ def fetch():
                 if r.status!=200:raise ValueError('Calendar unavailable')
                 return json.loads(r.read(250000))
         except Exception:
-            if i==2:raise RuntimeError('Oposik calendar unavailable') from None
+            if i==2:raise RuntimeError('Oposik release unavailable') from None
             time.sleep(1+i)
 
 def apply_release(out,rows):
