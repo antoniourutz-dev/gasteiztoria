@@ -2,6 +2,7 @@
 import os
 import sys
 from urllib.parse import urlparse, parse_qs
+from datetime import datetime, timezone
 from playwright.sync_api import sync_playwright, expect
 
 
@@ -17,6 +18,22 @@ def snapshot(page, name):
             .every(i => i.complete && i.naturalWidth)''', timeout=5000)
         page.screenshot(path=os.path.join(output, f"{name}-{page.viewport_size['width']}.png"),
                         animations='disabled')
+
+
+def anniversaries(page,base):
+    for day in (15,18):
+        page.clock.set_fixed_time(datetime(2026,12,day,12,tzinfo=timezone.utc))
+        for lang in ('es','eu'):
+            page.goto(f'{base}/?lang={lang}&testDay={day}#egunez')
+            expect(page.locator('#egunez > p').first).to_contain_text('1880–1977')
+            expect(page.locator('#egunez article small').first).to_contain_text('18')
+            page.locator('.egTools button').press('Enter')
+            notice = page.locator('#egunez [role=status]').inner_text()
+            assert ('15' in notice) == (day == 15)
+            assert ('1918' in notice)
+            page.locator('.egTools select').select_option('ciudad')
+            page.locator('.egTools button').press('Enter')
+            expect(page.locator('.egTools select')).to_have_value('ciudad')
 
 
 def discoveries(page, base):
@@ -120,6 +137,15 @@ def collections(page, base, width):
     for _ in range(4):
         page.locator('#savedGrid button').first.click()
     expect(page.locator('.shelfEmpty')).to_be_visible()
+    expect(page.locator('#savedFilters button')).to_have_count(3)
+    page.locator('#undoSaved').press('Enter')
+    expect(page.locator('#savedGrid .tile')).to_have_count(1)
+    page.once('dialog',lambda dialog: dialog.accept())
+    page.locator('#clearSaved').click()
+    expect(page.locator('#clearSaved')).to_be_disabled()
+    page.locator('#undoSaved').click()
+    expect(page.locator('#clearSaved')).to_be_enabled()
+    page.locator('#savedGrid button').first.click()
     if width<=980:
         page.locator('#menuToggle').click()
         expect(page.locator('#navigation')).to_be_in_viewport()
@@ -265,6 +291,9 @@ def atlas(page,base,width):
     page.wait_for_selector('#explore select',state='attached')
     page.wait_for_function('map.readyForAtlas && other.readyForAtlas')
     expect(page.locator('#issue')).not_to_be_visible()
+    page.locator('#left').select_option('1972')
+    page.wait_for_function("other.loaded() && other.getLayer('coverage') && other.isSourceLoaded('reference')")
+    expect(page.locator('#partial')).to_contain_text('2025')
     snapshot(page,'atlas')
     page.locator('#left').select_option('1958')
     page.locator('#right').select_option('1989')
@@ -289,6 +318,15 @@ def atlas(page,base,width):
     page.locator('#restore').click()
     page.locator('#single').click()
     expect(page.locator('#before')).not_to_be_visible()
+    page.locator('#placeQuery').fill('Florida')
+    page.locator('#placeQuery').press('Enter')
+    expect(page.locator('#info h2').first).to_contain_text('Florida')
+    page.locator('.compareHere').first.click()
+    assert 'place=florida' in page.url and 'compare=1' in page.url
+    page.locator('#resumePlace').click()
+    expect(page.locator('#info h2').first).to_contain_text('Florida')
+    page.locator('#info header button').last.click()
+    page.locator('#single').click()
     page.locator('#placeQuery').fill('catedral vieja')
     page.locator('#placeResults button').first.click()
     expect(page.locator('#info h2').first).to_be_visible()
@@ -403,6 +441,7 @@ def run(pw, engine, base):
             print(engine,width,'archive OK',flush=True)
             atlas(page,base,width)
             print(engine,width,'atlas OK',flush=True)
+            anniversaries(page,base)
             assert not errors, errors
         finally:
             if errors: print(engine,width,errors)

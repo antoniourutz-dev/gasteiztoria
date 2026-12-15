@@ -18,6 +18,22 @@ python3 scripts/validate.py
 
 Comprueba sintaxis JavaScript, paridad de traducciones EU/ES, integridad de `history-layers.json` y `photos.json`, correspondencia con `CREDITOS.md` y existencia/peso de las imágenes.
 
+## Rutas y cobertura
+
+Las páginas ilustradas de `dist/istorioak` tienen prioridad. Para añadir las
+rutas heredadas de los relatos que se leen en diálogo, ejecutar
+`node scripts/story-routes.cjs --write` tras regenerar los catálogos y
+`node scripts/story-routes.cjs` para comprobarlas. Las reglas de Vercel
+conservan el idioma y llevan al lector de `#kaleak/<id>`. El servidor local
+básico no aplica redirecciones. Comprobar también un identificador desconocido
+en la vista previa (debe devolver HTTP 404).
+
+Los contornos amarillos del atlas son aproximados. Si cambia el mosaico de
+un año parcial, regenerar `dist/coverage.js` con
+`python scripts/atlas_coverage.py` (Pillow, NumPy, SciPy y contourpy) y
+revisar a varias escalas. La referencia atenuada exterior es de 2025. Los
+archivos históricos y las teselas de detalle conservan sus píxeles originales.
+
 ## Fuentes y reutilización
 
 Consulta [los créditos](CREDITOS.md) y el panel «Fuentes y créditos» del atlas. Las licencias de los materiales de terceros siguen siendo las de sus fuentes; que el repositorio sea público no convierte sus archivos en material de dominio público ni permite utilizar comercialmente las fotos con licencia no comercial.

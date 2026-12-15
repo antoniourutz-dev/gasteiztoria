@@ -43,7 +43,7 @@ const Egunez=(()=>{
    let message='';
    if(!manual&&!same)message=tr('Hoy, '+dateLabel+', no hay efemérides'+scope+'. La próxima es del '+display(item.day)+'.',
      'Gaur ('+dateLabel+') ez dago efemeriderik'+scope+'. Hurrengoa, '+display(item.day)+'.');
-   if(reason==='today')message=tr('Hoy · ','Gaur · ')+(same?display(item.day):message);
+   if(reason==='today')message=same?tr('Tal día como hoy · ','Gaurko egunez · ')+display(item.day):'✓ '+message;
    if(reason==='filter')message=tr('El filtro ha cambiado la selección. ','Iragazkiak hautaketa aldatu du. ')+display(item.day);
    notice.textContent=message;notice.hidden=!message;
    selected=item;
