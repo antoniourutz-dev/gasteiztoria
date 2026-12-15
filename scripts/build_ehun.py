@@ -20,12 +20,19 @@ def pair(es,eu):
     assert es.strip() and eu.strip()
     return dict(es=es,eu=eu)
 groups=[]
-for line in (root/'editorial/ehun.txt').read_text().splitlines():
+lines=(root/'editorial/ehun.txt').read_text().splitlines()
+lines.extend((root/'editorial/series.txt').read_text().splitlines())
+for line in lines:
     if line.startswith('#'):
         key,es,eu=line[1:].split('|')
         groups.append(dict(id=key,title=pair(es,eu),items=[]))
         continue
-    key,sort_year,ts,tu,ls,lu,es,eu=line.split('|')
+    fields=line.split('|')
+    extra=len(fields)>8
+    if extra:
+        slug,key,sort_year,ts,tu,ls,lu,bs,bu,es,eu,citation,*urls=fields
+    else:
+        key,sort_year,ts,tu,ls,lu,es,eu=fields
     f=places[key]
     refs=list(more.get(key,[]))
     for ref in [key]+connections.get(key,[]):
@@ -33,6 +40,11 @@ for line in (root/'editorial/ehun.txt').read_text().splitlines():
         refs.extend(data['sources'][e[field]][0] for field in ('source','source2') if e.get(field))
     assert refs and all(r.startswith('https://') for r in refs)
     item=dict(id='vg-'+key,place=key,sortYear=int(sort_year) if sort_year else None,name=f['name'],period=f['period'],title=pair(ts,tu),lead=pair(ls,lu),body=f['desc'],end=pair(es,eu),look=f['look'],links=list(dict.fromkeys(refs)))
+    if extra:
+        item.update(id='vg-'+slug,body=pair(bs,bu),citation=citation,links=urls+item['links'])
+        if groups[-1]['id']=='leyendas':
+            item.update(aliases=['leyenda','kondaira'],lead=pair('Tradición · '+ls,'Tradizioa · '+lu),
+                        body=pair('Hecho documentado · '+bs,'Dokumentatutako datua · '+bu))
     if key in photos['featurePhotos']:
         pid=photos['featurePhotos'][key][0]
         photo=pictures[pid]
@@ -44,7 +56,7 @@ for line in (root/'editorial/ehun.txt').read_text().splitlines():
         item.update(aerial=path,xy=[round((v-int(v))*100,2) for v in (x,y)],date=pair('Entorno en 2025','Ingurua 2025ean'),credit='geoEuskadi · Eusko Jaurlaritza / Gobierno Vasco',alt=pair('Vista aérea del entorno actual','Gaur egungo inguruaren aireko irudia'),original='https://www.geo.euskadi.eus/')
     groups[-1]['items'].append(item)
 items=[a for g in groups for a in g['items']]
-assert len(items)==len(set(a['id'] for a in items))==71
+assert len(items)==len(set(a['id'] for a in items))>=80
 for item in items:
     for key in ['name','title','lead','body','end','look','period']:
         assert all(item[key][l] for l in ['es','eu'])

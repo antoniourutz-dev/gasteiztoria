@@ -62,7 +62,12 @@
       "eu": "Gaztelako Ateko multzoak bulegoak eta alboetan bi pabiloi zituen. Bulegoen eraikinak fabrika desegin ondoren ere iraun du.",
       "es": "En Portal de Castilla dos pabellones flanqueaban el edificio de oficinas. Este último sobrevivió al desmantelamiento de la fábrica."
     },
-    "source": "https://www.eusko-ikaskuntza.eus/PDFAnlt/riev/58/58423443.pdf#page=15"
+    "source": "https://www.eusko-ikaskuntza.eus/PDFAnlt/riev/58/58423443.pdf#page=15",
+    "atlasId": "memoria-industrial-alavesa",
+    "anchor": [
+      0.4070175,
+      0.6110097
+    ]
   },
   {
     "group": 2,
@@ -75,7 +80,12 @@
       "eu": "Sute batek suntsitu zuen lehen antzokia. 1918an San Prudentzio kalean ireki zuten antzokia beste orube batean dago.",
       "es": "Un incendio destruyó el primer teatro. La sala que abrió en San Prudencio en 1918 está en otro solar, aunque acabó heredando su nombre."
     },
-    "source": "https://www.euskaltzaindia.eus/dok/iker_jagon_tegiak/72671-01.pdf#page=266"
+    "source": "https://www.euskaltzaindia.eus/dok/iker_jagon_tegiak/72671-01.pdf#page=266",
+    "atlasId": "memoria-primer-principal",
+    "anchor": [
+      0.47807,
+      0.570368
+    ]
   },
   {
     "group": 2,
@@ -127,7 +137,8 @@
       "eu": "1653tik aurrera Brigitarren komunitatea bizi izan zen hemen. Gaur Katedral Berria dagoen tokian zegoen komentua.",
       "es": "Desde 1653 acogió a las religiosas brígidas. Para situar el antiguo convento hay que mirar hacia el solar de la Catedral Nueva."
     },
-    "source": "https://www.vitoria-gasteiz.org/http/wb021/contenidosEstaticos/especial/20140605/48624_AYTO_Vitoria_Neoclasica_12-12.pdf#page=20"
+    "source": "https://www.vitoria-gasteiz.org/http/wb021/contenidosEstaticos/especial/20140605/48624_AYTO_Vitoria_Neoclasica_12-12.pdf#page=20",
+    "place": "convento-magdalena"
   },
   {
     "group": 3,
@@ -153,7 +164,12 @@
       "eu": "Komentua XIX. mendearen erdialdean desagertu zenean, Udala ingurua berrantolatzen hasi zen. Handik gertu eraiki zuten institutua, gaur Eusko Legebiltzarraren egoitza dena.",
       "es": "La desaparición del convento a mediados del siglo XIX permitió reorganizar el barrio. Cerca se proyectó el instituto que hoy alberga el Parlamento Vasco."
     },
-    "source": "https://www.euskaltzaindia.eus/dok/iker_jagon_tegiak/72671-01.pdf#page=543"
+    "source": "https://www.euskaltzaindia.eus/dok/iker_jagon_tegiak/72671-01.pdf#page=543",
+    "atlasId": "memoria-santa-clara",
+    "anchor": [
+      0.457895,
+      0.56421
+    ]
   },
   {
     "group": 3,
@@ -166,7 +182,12 @@
       "eu": "XX. mendearen hasieran eraitsi zuten. Eraikinaren itxura ezagutzeko arrastoak utzi zituzten garaiko marrazkiek eta argazkiek.",
       "es": "El convento se derribó a comienzos del siglo XX. Los dibujos y fotografías anteriores a la demolición permiten reconstruir su aspecto."
     },
-    "source": "https://www.catedralvitoria.com/pdfs/publicaciones/30_05_santodomingo.pdf#page=1"
+    "source": "https://www.catedralvitoria.com/pdfs/publicaciones/30_05_santodomingo.pdf#page=1",
+    "atlasId": "memoria-santo-domingo",
+    "anchor": [
+      0.468421,
+      0.512481
+    ]
   },
   {
     "group": 3,
@@ -179,7 +200,8 @@
       "eu": "Gaur plazan ikusten den eliza multzoaren zati bat zen. 1962ko argazkiek komentu zaharra eta ingurua nola aldatu ziren erakusten dute.",
       "es": "La iglesia de la plaza del General Loma formaba parte de un conjunto mayor. Las fotografías de 1962 permiten distinguir la parte conventual que desapareció del templo conservado."
     },
-    "source": "https://recordandovitoria.wordpress.com/page/7/"
+    "source": "https://recordandovitoria.wordpress.com/page/7/",
+    "place": "convento-san-antonio"
   },
   {
     "group": 3,
@@ -192,7 +214,8 @@
       "eu": "Karlistaldian eliza desegin eta harriak beste lan batzuetan erabili zituzten. Horrela, eraikin bateko materialak beste toki batzuetara joan ziren.",
       "es": "Durante la guerra carlista se desmontó la iglesia para aprovechar la piedra en otras obras. Los materiales tuvieron una segunda vida fuera del templo."
     },
-    "source": "https://addi.ehu.es/bitstream/handle/10810/70925/convento.pdf?isAllowed=y&sequence=1#page=33"
+    "source": "https://addi.ehu.es/bitstream/handle/10810/70925/convento.pdf?isAllowed=y&sequence=1#page=33",
+    "place": "capilla-cristo-san-ildefonso-1845"
   },
   {
     "group": 4,
@@ -205,7 +228,8 @@
       "eu": "Ekialdeko harresiaren eta sarreren ibilbidea ulertzeko, muinoaren forma hartu behar da kontuan. Hegoaldean San Bartolome atea zegoen.",
       "es": "Para leer el flanco oriental y los antiguos accesos hay que seguir la forma de la colina. En el extremo sur se encontraba la puerta de San Bartolomé."
     },
-    "source": "https://dialnet.unirioja.es/descarga/articulo/3600401.pdf#page=32"
+    "source": "https://dialnet.unirioja.es/descarga/articulo/3600401.pdf#page=32",
+    "place": "muralla"
   },
   {
     "group": 4,
@@ -218,7 +242,12 @@
       "eu": "Alaba Jeneralaren kalea Foru kaleraino luzatzeko bota zuten etxea. Kale berrian egin zen iturria 1959ko argazkietan ageri da.",
       "es": "La prolongación de General Álava hasta Fueros se llevó por delante la casa. Las fotos de 1959 muestran la fuente del nuevo cruce."
     },
-    "source": "https://vitoriaenfotos.blogspot.com/2019/01/chalet-de-don-pedro-ortiz.html?m=0"
+    "source": "https://vitoriaenfotos.blogspot.com/2019/01/chalet-de-don-pedro-ortiz.html?m=0",
+    "atlasId": "memoria-ortiz-zuniga",
+    "anchor": [
+      0.484211,
+      0.575294
+    ]
   },
   {
     "group": 4,
@@ -231,7 +260,12 @@
       "eu": "Aiztogile kalean zegoen, Kordoi Etxearen ondoan. Tomás Alfaroren kontakizunaren arabera, harlanduak Gipuzkoara eraman zituzten. Ez dago hemen eraispen data ziurrik.",
       "es": "Estaba en Cuchillería, junto a la Casa del Cordón. Según el relato de Tomás Alfaro, sus sillares viajaron a Gipuzkoa. La fecha precisa del desmontaje sigue abierta."
     },
-    "source": "https://vitoriaenfotos.blogspot.com/2017/03/casas-de-la-cuchilleria.html"
+    "source": "https://vitoriaenfotos.blogspot.com/2017/03/casas-de-la-cuchilleria.html",
+    "atlasId": "memoria-casa-cubos",
+    "anchor": [
+      0.488596,
+      0.540809
+    ]
   },
   {
     "group": 4,
@@ -243,6 +277,11 @@
     "text": {
       "eu": "Gure inbentarioak Foru eta Independentzia kaleen arteko izkinarekin lotzen du izen hau. Agiri gehiago behar dira izena eta datak ziurtatzeko. Ez dugu punturik jarri mapan.",
       "es": "El inventario de trabajo vincula este nombre a la esquina de Fueros e Independencia. La identificación y las fechas siguen pendientes de contraste documental. Por eso se omite el marcador."
-    }
+    },
+    "atlasId": "memoria-marquesas",
+    "anchor": [
+      0.487719,
+      0.578989
+    ]
   }
 ]

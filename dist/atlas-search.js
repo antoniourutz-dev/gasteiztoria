@@ -76,7 +76,7 @@ function atlasIndex(entries,lang){
  return entries.map(e=>{
   const names=[e.name.es,e.name.eu,...(aliases[e.id]||[])].map(clean);
   const factory=/(^| )(fabrica|fabrika|lantegi)/.test(clean([e.id,...names].join(' ')))||
-   ['azucarera-alavesa','planta-mercedes-ali','harinera-ancora-abetxuko'].includes(e.id);
+   ['memoria-industrial-alavesa','azucarera-alavesa','planta-mercedes-ali','harinera-ancora-abetxuko'].includes(e.id);
   const fields=[...names,categories[e.category],factory?'fabrica fabricas fabrika fabrikak lantegi lantegiak':'',e.street?.es,e.street?.eu,e.zone,e.year,e.raw?.date.es,e.raw?.date.eu,e.raw?.author,
    e.zone?'mural murales horma irudia hormairudia horma irudiak':'',
    e.raw?.id.startsWith('tienda-')?'comercios tiendas dendak':''].filter(Boolean);

@@ -1873,6 +1873,36 @@
           },
           "source": "uva-retablos-yurre-2021",
           "source2": "vitoria-concejo-ihurre"
+        },
+        {
+          "id": "convento-magdalena",
+          "name": {
+            "es": "Convento de la Magdalena",
+            "eu": "Magdalena komentua"
+          },
+          "anchor": [
+            0.434211,
+            0.567905
+          ],
+          "category": "sitios",
+          "kind": "approx",
+          "source": "magdalena",
+          "period": {
+            "es": "Antes de la Catedral Nueva",
+            "eu": "Katedral Berria egin aurretik"
+          },
+          "desc": {
+            "es": "Antes de la Catedral Nueva, el convento de la Magdalena ocupaba estos terrenos. En el siglo XVII fue escenario de una disputa sobre el destino de las religiosas.",
+            "eu": "Katedral Berria eraiki aurretik Magdalena komentua zegoen lur hauetan. XVII. mendean eztabaida sortu zen mojen etorkizunaren inguruan."
+          },
+          "context": {
+            "es": "En 1650 dieciocho carmelitas descalzas emprendieron el camino de Logroño. Aquel viaje acabó en un regreso forzoso.",
+            "eu": "1650ean hemezortzi karmeldar oinutsik Logroñorako bidea hartu zuten. Itzultzera behartu zituzten."
+          },
+          "look": {
+            "es": "Compara la parcela en el plano de 1888 con la planta de la catedral actual.",
+            "eu": "Alderatu 1888ko planoko orubea egungo katedralaren oinplanoarekin."
+          }
         }
       ]
     },
@@ -9598,6 +9628,68 @@
           },
           "source": "menores-lasarte-bolera",
           "source2": "osm-lasarte-bolera"
+        },
+        {
+          "id": "capital-verde",
+          "name": {
+            "es": "Capital Verde Europea 2012 · Green Capital",
+            "eu": "Europako Hiriburu Berdea 2012 · Green Capital"
+          },
+          "anchor": [
+            0.700678,
+            0.543953
+          ],
+          "category": "sitios",
+          "kind": "approx",
+          "source": "capital",
+          "source2": "cea2012",
+          "period": {
+            "es": "2012",
+            "eu": "2012"
+          },
+          "desc": {
+            "es": "En 2012 Vitoria-Gasteiz recogió el testigo de Hamburgo como Capital Verde Europea. La distinción correspondía a toda la ciudad.",
+            "eu": "2012an Gasteizek Hamburgoren lekukoa hartu zuen Europako Hiriburu Berde gisa. Hiri osoari eman zioten saria."
+          },
+          "context": {
+            "es": "La Comisión Europea destacó cómo se integran los espacios verdes en la trama urbana. El humedal de Salburua muestra ese cambio en terrenos que se habían drenado para cultivar.",
+            "eu": "Europako Batzordeak berdeguneak hirian nola txertatu diren nabarmendu zuen. Salburuko hezegunean ikus daiteke aldaketa, nekazaritzarako drainatu ziren lurretan."
+          },
+          "look": {
+            "es": "El punto señala Salburua como ejemplo. Sigue el borde del barrio hacia las balsas.",
+            "eu": "Puntuak Salburua erakusten du adibide gisa. Jarraitu auzoaren ertzetik urmaeletaraino."
+          }
+        },
+        {
+          "id": "anillo-verde",
+          "name": {
+            "es": "Anillo Verde · entorno de Olarizu",
+            "eu": "Eraztun Berdea · Olarizu ingurua"
+          },
+          "anchor": [
+            0.5818333,
+            0.8200119
+          ],
+          "category": "sitios",
+          "kind": "approx",
+          "source": "capital",
+          "source2": "cea2012",
+          "period": {
+            "es": "Desde los años noventa",
+            "eu": "Laurogeita hamarreko hamarkadatik"
+          },
+          "desc": {
+            "es": "Olarizu es una de las puertas del Anillo Verde. Una red de parques enlaza el borde de la ciudad con el campo.",
+            "eu": "Olarizu Eraztun Berdeko sarbideetako bat da. Parke sare batek hiriaren ertza eta landa eremua lotzen ditu."
+          },
+          "context": {
+            "es": "El bosque de Zabalgana y los humedales de Salburua muestran dos paisajes distintos que conecta el anillo. La recuperación de estos espacios precedió al premio de 2012.",
+            "eu": "Zabalganeko basoa eta Salburuko hezeguneak eraztunak lotzen dituen bi paisaia dira. Eremuok berreskuratzeko lanak 2012ko sariaren aurretik hasi ziren."
+          },
+          "look": {
+            "es": "La marca señala la Casa de la Dehesa. Busca los caminos que salen hacia las huertas y las campas.",
+            "eu": "Markak Larreko Etxea adierazten du. Bilatu baratze eta zelaietara doazen bideak."
+          }
         }
       ]
     }
@@ -13213,6 +13305,24 @@
       {
         "es": "OpenStreetMap · recinto de la bolera",
         "eu": "OpenStreetMap · bolatokiaren eremua"
+      }
+    ],
+    "cea2012": [
+      "https://cea.vitoria-gasteiz.org/portal/es/w/vitoria-gasteiz-european-green-capital-2012",
+      {"es": "Centro de Estudios Ambientales · Green Capital", "eu": "Ingurugiro Gaietarako Ikastegia · Green Capital"}
+    ],
+    "capital": [
+      "https://environment.ec.europa.eu/topics/urban-environment/european-green-capital-award/winning-cities/vitoria-gasteiz-2012_en",
+      {
+        "es": "Comisión Europea · Vitoria-Gasteiz 2012",
+        "eu": "Europako Batzordea · Gasteiz 2012"
+      }
+    ],
+    "magdalena": [
+      "https://www.vitoria-gasteiz.org/docs/wb021/contenidosEstaticos/adjuntos/es/29/90/62990.pdf#page=130",
+      {
+        "es": "Ayuntamiento · Las mujeres en Vitoria-Gasteiz",
+        "eu": "Udala · Emakumeak Gasteizen"
       }
     ]
   }

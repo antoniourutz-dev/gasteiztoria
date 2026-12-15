@@ -658,9 +658,21 @@ function renderMemory(filter) {
       const body = document.createElement('p');
       body.textContent = entry.text[lang];
       section.append(title,body);
-      if(entry.place || entry.source){
+      if(entry.place==='convento-magdalena'){
+        const story=document.createElement('a');
+        story.href='#kaleak/vg-magdalena';
+        story.textContent=eu?'Komentutik ihesi →':'La fuga de las monjas →';
+        section.append(story);
+      }
+      if(entry.place || entry.atlasId){
+        const map=document.createElement('a');
+        map.href='atlas-02?'+new URLSearchParams({lang,place:entry.place||entry.atlasId,layer:'lost'});
+        map.textContent=eu?'Ikusi atlasean →':'Situar en el atlas →';
+        section.append(map);
+      }
+      if(entry.source){
         const a = document.createElement('a');
-        a.href = entry.source || 'atlas-02?'+new URLSearchParams({lang,place:entry.place,layer:entry.place.startsWith('foto/')?'photos':'heritage'});
+        a.href = entry.source;
         a.textContent = entry.source ? (eu?'Iturria ↗':'Fuente ↗') : (eu?'Ikusi atlasean →':'Situar en el atlas →');
         section.append(a);
       }

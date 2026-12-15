@@ -63,6 +63,22 @@
     "lasarte": {
       "es": "Lasarte",
       "eu": "Lasarte"
+    },
+    "ariznabarra": {
+      "es": "Ariznabarra",
+      "eu": "Ariznabarra"
+    },
+    "lakua": {
+      "es": "Lakua",
+      "eu": "Lakua"
+    },
+    "salburua": {
+      "es": "Salburua",
+      "eu": "Salburua"
+    },
+    "zabalgana": {
+      "es": "Zabalgana",
+      "eu": "Zabalgana"
     }
   },
   "featurePhotos": {
@@ -121,7 +137,9 @@
       "general-alava-fuente"
     ],
     "zaramaga": [
-      "zaramaga-primera-piedra"
+      "zaramaga-primera-piedra",
+      "zaramaga-99737-0",
+      "zaramaga-99736-0"
     ],
     "iglesia-san-cristobal-1935": [
       "san-cristobal-jardines"
@@ -270,6 +288,50 @@
     "iglesia-asuncion-lasarte": [
       "lasarte-portada-tardia-49302",
       "lasarte-anunciacion-montaje-56698"
+    ],
+    "montehermoso": [
+      "centro-114973-0"
+    ],
+    "atxa-poblado-yacimiento": [
+      "gobeo-61257-0"
+    ],
+    "torre-anda": [
+      "centro-67193-0"
+    ],
+    "hallazgos": [
+      "santa-maria"
+    ],
+    "ariznabarra": [
+      "ariznabarra-160767-0",
+      "ariznabarra-99610-0",
+      "ariznabarra-99612-0"
+    ],
+    "lakua-actur-urbanizacion": [
+      "lakua-23170-0",
+      "lakua-23170-4",
+      "lakua-23170-7"
+    ],
+    "salburua": [
+      "salburua-249732-0",
+      "salburua-249732-4",
+      "salburua-249732-7"
+    ],
+    "zabalgana": [
+      "zabalgana-327972-0",
+      "zabalgana-327972-4",
+      "zabalgana-327972-9"
+    ],
+    "termas-romanas-arkaia": [
+      "arkaia-228495-0"
+    ],
+    "fray": [
+      "centro-57343-0"
+    ],
+    "muralla": [
+      "centro-57343-0"
+    ],
+    "mutatio-mariturri-armentum": [
+      "armentia-58656-0"
     ]
   },
   "photos": [
@@ -3364,6 +3426,626 @@
       },
       "author": "Gerardo López de Guereñu Galarraga",
       "group": "lasarte"
+    },
+    {
+      "id": "centro-114973-0",
+      "group": "centro",
+      "anchor": [
+        0.473708,
+        0.522759
+      ],
+      "years": [
+        1925,
+        1925
+      ],
+      "date": {
+        "es": "1925",
+        "eu": "1925"
+      },
+      "title": {
+        "es": "El Palacio Episcopal de Montehermoso",
+        "eu": "Montehermosoko Gotzain Jauregia"
+      },
+      "caption": {
+        "es": "Postal del palacio, actual centro cultural Montehermoso.",
+        "eu": "Jauregiaren postala, gaur egungo Montehermoso kulturunea."
+      },
+      "precision": {
+        "es": "Referencia del entorno. El punto de toma no está documentado.",
+        "eu": "Inguruaren erreferentzia. Argazkia nondik atera zen ez dago dokumentatuta."
+      },
+      "archive": 114973,
+      "author": "Galmes, Madrid",
+      "ref": "ES.01059.AHPA.POS.00056"
+    },
+    {
+      "id": "gobeo-61257-0",
+      "group": "gobeo",
+      "anchor": [
+        0.200535,
+        0.289168
+      ],
+      "years": [
+        1940,
+        1960
+      ],
+      "date": {
+        "es": "1940–1960 (aprox.)",
+        "eu": "1940–1960 (gutxi gorabehera)"
+      },
+      "title": {
+        "es": "Paisaje de Atxa",
+        "eu": "Atxako paisaia"
+      },
+      "caption": {
+        "es": "El cielo sobre Atxa, en Gobeo. Vista del entorno del yacimiento, anterior a las excavaciones.",
+        "eu": "Atxako zerua, Gobeun. Aztarnategiaren ingurua indusketak egin aurretik."
+      },
+      "precision": {
+        "es": "Referencia del entorno. El punto de toma no está documentado.",
+        "eu": "Inguruaren erreferentzia. Argazkia nondik atera zen ez dago dokumentatuta."
+      },
+      "archive": 61257,
+      "author": "López de Guereñu",
+      "ref": "ES.01059.ATHA.GUE.CD.21541"
+    },
+    {
+      "id": "centro-67193-0",
+      "group": "centro",
+      "anchor": [
+        0.4739298,
+        0.5044869
+      ],
+      "years": [
+        1940,
+        1960
+      ],
+      "date": {
+        "es": "1940–1960 (aprox.)",
+        "eu": "1940–1960 (gutxi gorabehera)"
+      },
+      "title": {
+        "es": "Nieve junto a la torre de los Anda",
+        "eu": "Elurra Andatarren dorrearen ondoan"
+      },
+      "caption": {
+        "es": "Cruce de Correría y Fray Zacarías Martínez. La torre asoma a la derecha y el palacio de Maturana Verástegui a la izquierda.",
+        "eu": "Hedegile kalearen eta Frai Zacarias Martinezen arteko bidegurutzea. Dorrea eskuinean dago eta Maturana Berastegi jauregia ezkerrean."
+      },
+      "precision": {
+        "es": "Referencia del entorno. El punto de toma no está documentado.",
+        "eu": "Inguruaren erreferentzia. Argazkia nondik atera zen ez dago dokumentatuta."
+      },
+      "archive": 67193,
+      "author": "López de Guereñu",
+      "ref": "ES.01059.ATHA.GUE.CD.21600"
+    },
+    {
+      "id": "zaramaga-99737-0",
+      "group": "zaramaga",
+      "anchor": [
+        0.511742,
+        0.432648
+      ],
+      "years": [
+        1961,
+        1961
+      ],
+      "date": {
+        "es": "Junio de 1961",
+        "eu": "1961eko ekaina"
+      },
+      "title": {
+        "es": "La fachada de un bloque de Zaramaga",
+        "eu": "Zaramagako etxebizitza bloke baten fatxada"
+      },
+      "caption": {
+        "es": "Las filas de ventanas se repiten a ambos lados de la escalera.",
+        "eu": "Leiho ilarak errepikatzen dira eskaileraren bi aldeetan."
+      },
+      "precision": {
+        "es": "Referencia del entorno. El punto de toma no está documentado.",
+        "eu": "Inguruaren erreferentzia. Argazkia nondik atera zen ez dago dokumentatuta."
+      },
+      "archive": 99737,
+      "author": "Schommer Koch",
+      "ref": "ES.01059.ATHA.SCH.PC.24691"
+    },
+    {
+      "id": "zaramaga-99736-0",
+      "group": "zaramaga",
+      "anchor": [
+        0.511742,
+        0.432648
+      ],
+      "years": [
+        1961,
+        1961
+      ],
+      "date": {
+        "es": "30.03.1961",
+        "eu": "30.03.1961"
+      },
+      "title": {
+        "es": "Entrega de viviendas en Zaramaga",
+        "eu": "Etxebizitzak emateko ekitaldia Zaramagan"
+      },
+      "caption": {
+        "es": "Asistentes reunidos junto a una mesa el día de la entrega.",
+        "eu": "Mahai baten inguruan bildutako parte hartzaileak etxebizitzak eman zituzten egunean."
+      },
+      "precision": {
+        "es": "Referencia del entorno. El punto de toma no está documentado.",
+        "eu": "Inguruaren erreferentzia. Argazkia nondik atera zen ez dago dokumentatuta."
+      },
+      "archive": 99736,
+      "author": "Schommer Koch",
+      "ref": "ES.01059.ATHA.SCH.PC.24679–24690 · 01"
+    },
+    {
+      "id": "ariznabarra-160767-0",
+      "group": "ariznabarra",
+      "anchor": [
+        0.328228,
+        0.61167
+      ],
+      "years": [
+        1960,
+        1969
+      ],
+      "date": {
+        "es": "Años sesenta (fecha incierta)",
+        "eu": "Hirurogeiko hamarkada (data zalantzazkoa)"
+      },
+      "title": {
+        "es": "Castillo de Ocio, 2",
+        "eu": "Ozioren Gaztelua kalea, 2"
+      },
+      "caption": {
+        "es": "Bloques de viviendas en Ariznabarra. La ficha propone 1963–1969, aunque sus notas mencionan también 1960.",
+        "eu": "Ariznabarreko etxebizitza blokeak. Fitxak 1963–1969 tartea ematen du, baina oharretan 1960 ere ageri da."
+      },
+      "precision": {
+        "es": "Referencia del entorno. El punto de toma no está documentado.",
+        "eu": "Inguruaren erreferentzia. Argazkia nondik atera zen ez dago dokumentatuta."
+      },
+      "archive": 160767,
+      "author": "Schommer Koch",
+      "ref": "ES.01059.ATHA.SCH.PC.28593"
+    },
+    {
+      "id": "lakua-23170-0",
+      "group": "lakua",
+      "anchor": [
+        0.426825,
+        0.322961
+      ],
+      "years": [
+        1987,
+        1991
+      ],
+      "date": {
+        "es": "1987–1991",
+        "eu": "1987–1991"
+      },
+      "title": {
+        "es": "Lakua · Dos bloques y un patio",
+        "eu": "Lakua · Bi bloke eta patio bat"
+      },
+      "caption": {
+        "es": "Calles y viviendas del polígono de Lakua.",
+        "eu": "Lakuako poligonoko kaleak eta etxeak."
+      },
+      "precision": {
+        "es": "Referencia del entorno. El punto de toma no está documentado.",
+        "eu": "Inguruaren erreferentzia. Argazkia nondik atera zen ez dago dokumentatuta."
+      },
+      "archive": 23170,
+      "author": "Arabako Foru Aldundia / Diputación Foral de Álava · autor no indicado",
+      "ref": "ES.01059.ATHA.DIP.PP.07544"
+    },
+    {
+      "id": "lakua-23170-4",
+      "group": "lakua",
+      "anchor": [
+        0.426825,
+        0.322961
+      ],
+      "years": [
+        1987,
+        1991
+      ],
+      "date": {
+        "es": "1987–1991",
+        "eu": "1987–1991"
+      },
+      "title": {
+        "es": "Lakua · La calle desde el soportal",
+        "eu": "Lakua · Kalea arkupetik"
+      },
+      "caption": {
+        "es": "Calles y viviendas del polígono de Lakua.",
+        "eu": "Lakuako poligonoko kaleak eta etxeak."
+      },
+      "precision": {
+        "es": "Referencia del entorno. El punto de toma no está documentado.",
+        "eu": "Inguruaren erreferentzia. Argazkia nondik atera zen ez dago dokumentatuta."
+      },
+      "archive": 23170,
+      "author": "Arabako Foru Aldundia / Diputación Foral de Álava · autor no indicado",
+      "ref": "ES.01059.ATHA.DIP.PP.07548"
+    },
+    {
+      "id": "lakua-23170-7",
+      "group": "lakua",
+      "anchor": [
+        0.426825,
+        0.322961
+      ],
+      "years": [
+        1987,
+        1991
+      ],
+      "date": {
+        "es": "1987–1991",
+        "eu": "1987–1991"
+      },
+      "title": {
+        "es": "Lakua · Entre edificios y solares",
+        "eu": "Lakua · Eraikinen eta orubeen artean"
+      },
+      "caption": {
+        "es": "Calles y viviendas del polígono de Lakua.",
+        "eu": "Lakuako poligonoko kaleak eta etxeak."
+      },
+      "precision": {
+        "es": "Referencia del entorno. El punto de toma no está documentado.",
+        "eu": "Inguruaren erreferentzia. Argazkia nondik atera zen ez dago dokumentatuta."
+      },
+      "archive": 23170,
+      "author": "Arabako Foru Aldundia / Diputación Foral de Álava · autor no indicado",
+      "ref": "ES.01059.ATHA.DIP.PP.07551"
+    },
+    {
+      "id": "salburua-249732-0",
+      "group": "salburua",
+      "anchor": [
+        0.700678,
+        0.543953
+      ],
+      "years": [
+        2006,
+        2006
+      ],
+      "date": {
+        "es": "09.07.2006",
+        "eu": "09.07.2006"
+      },
+      "title": {
+        "es": "Salburua · Preparativos entre la hierba",
+        "eu": "Salburua · Prestaketak belar artean"
+      },
+      "caption": {
+        "es": "Reportaje de la Diputación en Salburua.",
+        "eu": "Aldundiaren erreportajea Salburuan."
+      },
+      "precision": {
+        "es": "Referencia del entorno. El punto de toma no está documentado.",
+        "eu": "Inguruaren erreferentzia. Argazkia nondik atera zen ez dago dokumentatuta."
+      },
+      "archive": 249732,
+      "author": "Arabako Foru Aldundia / Diputación Foral de Álava · autor no indicado",
+      "ref": "ES.01059.ATHA.DIP.OD.10761"
+    },
+    {
+      "id": "salburua-249732-4",
+      "group": "salburua",
+      "anchor": [
+        0.700678,
+        0.543953
+      ],
+      "years": [
+        2006,
+        2006
+      ],
+      "date": {
+        "es": "09.07.2006",
+        "eu": "09.07.2006"
+      },
+      "title": {
+        "es": "Salburua · Una red junto a los árboles",
+        "eu": "Salburua · Sare bat zuhaitzen ondoan"
+      },
+      "caption": {
+        "es": "Reportaje de la Diputación en Salburua.",
+        "eu": "Aldundiaren erreportajea Salburuan."
+      },
+      "precision": {
+        "es": "Referencia del entorno. El punto de toma no está documentado.",
+        "eu": "Inguruaren erreferentzia. Argazkia nondik atera zen ez dago dokumentatuta."
+      },
+      "archive": 249732,
+      "author": "Arabako Foru Aldundia / Diputación Foral de Álava · autor no indicado",
+      "ref": "ES.01059.ATHA.DIP.OD.10765"
+    },
+    {
+      "id": "salburua-249732-7",
+      "group": "salburua",
+      "anchor": [
+        0.700678,
+        0.543953
+      ],
+      "years": [
+        2006,
+        2006
+      ],
+      "date": {
+        "es": "09.07.2006",
+        "eu": "09.07.2006"
+      },
+      "title": {
+        "es": "Salburua · Dos personas en el campo",
+        "eu": "Salburua · Bi lagun zelaian"
+      },
+      "caption": {
+        "es": "Reportaje de la Diputación en Salburua.",
+        "eu": "Aldundiaren erreportajea Salburuan."
+      },
+      "precision": {
+        "es": "Referencia del entorno. El punto de toma no está documentado.",
+        "eu": "Inguruaren erreferentzia. Argazkia nondik atera zen ez dago dokumentatuta."
+      },
+      "archive": 249732,
+      "author": "Arabako Foru Aldundia / Diputación Foral de Álava · autor no indicado",
+      "ref": "ES.01059.ATHA.DIP.OD.10768"
+    },
+    {
+      "id": "zabalgana-327972-0",
+      "group": "zabalgana",
+      "anchor": [
+        0.2138,
+        0.588786
+      ],
+      "years": [
+        2008,
+        2008
+      ],
+      "date": {
+        "es": "18.09.2008",
+        "eu": "18.09.2008"
+      },
+      "title": {
+        "es": "Zabalgana · Recibimiento en la calle",
+        "eu": "Zabalgana · Harrera kalean"
+      },
+      "caption": {
+        "es": "Acto por el 60.º aniversario de la Declaración Universal de los Derechos Humanos en Zabalgana.",
+        "eu": "Giza Eskubideen Adierazpen Unibertsalaren 60. urteurreneko ekitaldia Zabalganan."
+      },
+      "precision": {
+        "es": "Referencia del entorno. El punto de toma no está documentado.",
+        "eu": "Inguruaren erreferentzia. Argazkia nondik atera zen ez dago dokumentatuta."
+      },
+      "archive": 327972,
+      "author": "Arabako Foru Aldundia / Diputación Foral de Álava · autor no indicado",
+      "ref": "ES.01059.ATHA.DIP.OD.18354"
+    },
+    {
+      "id": "zabalgana-327972-4",
+      "group": "zabalgana",
+      "anchor": [
+        0.2138,
+        0.588786
+      ],
+      "years": [
+        2008,
+        2008
+      ],
+      "date": {
+        "es": "18.09.2008",
+        "eu": "18.09.2008"
+      },
+      "title": {
+        "es": "Zabalgana · El público bajo la carpa",
+        "eu": "Zabalgana · Ikusleak karparen azpian"
+      },
+      "caption": {
+        "es": "Acto por el 60.º aniversario de la Declaración Universal de los Derechos Humanos en Zabalgana.",
+        "eu": "Giza Eskubideen Adierazpen Unibertsalaren 60. urteurreneko ekitaldia Zabalganan."
+      },
+      "precision": {
+        "es": "Referencia del entorno. El punto de toma no está documentado.",
+        "eu": "Inguruaren erreferentzia. Argazkia nondik atera zen ez dago dokumentatuta."
+      },
+      "archive": 327972,
+      "author": "Arabako Foru Aldundia / Diputación Foral de Álava · autor no indicado",
+      "ref": "ES.01059.ATHA.DIP.OD.18358"
+    },
+    {
+      "id": "zabalgana-327972-9",
+      "group": "zabalgana",
+      "anchor": [
+        0.2138,
+        0.588786
+      ],
+      "years": [
+        2008,
+        2008
+      ],
+      "date": {
+        "es": "18.09.2008",
+        "eu": "18.09.2008"
+      },
+      "title": {
+        "es": "Zabalgana · Una intervención ante el micrófono",
+        "eu": "Zabalgana · Hitzaldia mikrofonoaren aurrean"
+      },
+      "caption": {
+        "es": "Acto por el 60.º aniversario de la Declaración Universal de los Derechos Humanos en Zabalgana.",
+        "eu": "Giza Eskubideen Adierazpen Unibertsalaren 60. urteurreneko ekitaldia Zabalganan."
+      },
+      "precision": {
+        "es": "Referencia del entorno. El punto de toma no está documentado.",
+        "eu": "Inguruaren erreferentzia. Argazkia nondik atera zen ez dago dokumentatuta."
+      },
+      "archive": 327972,
+      "author": "Arabako Foru Aldundia / Diputación Foral de Álava · autor no indicado",
+      "ref": "ES.01059.ATHA.DIP.OD.18363"
+    },
+    {
+      "id": "ariznabarra-99610-0",
+      "group": "ariznabarra",
+      "anchor": [
+        0.328228,
+        0.61167
+      ],
+      "years": [
+        1960,
+        1960
+      ],
+      "date": {
+        "es": "25.06.1960",
+        "eu": "25.06.1960"
+      },
+      "title": {
+        "es": "Ariznabarra bajo las nubes",
+        "eu": "Ariznabarra hodeipean"
+      },
+      "caption": {
+        "es": "Las casas se recortan contra un cielo de nubes.",
+        "eu": "Etxeak hodeiz betetako zeruaren kontra nabarmentzen dira."
+      },
+      "precision": {
+        "es": "Referencia del entorno. El punto de toma no está documentado.",
+        "eu": "Inguruaren erreferentzia. Argazkia nondik atera zen ez dago dokumentatuta."
+      },
+      "archive": 99610,
+      "author": "Schommer Koch",
+      "ref": "ES.01059.ATHA.SCH.PC.24353"
+    },
+    {
+      "id": "ariznabarra-99612-0",
+      "group": "ariznabarra",
+      "anchor": [
+        0.328228,
+        0.61167
+      ],
+      "years": [
+        1964,
+        1964
+      ],
+      "date": {
+        "es": "Junio de 1964",
+        "eu": "1964ko ekaina"
+      },
+      "title": {
+        "es": "Campos y viviendas en Ariznabarra",
+        "eu": "Soroak eta etxeak Ariznabarrean"
+      },
+      "caption": {
+        "es": "El campo ocupa el primer plano y los bloques forman una línea en el horizonte.",
+        "eu": "Soroa lehen planoan dago eta etxeek lerro bat osatzen dute zeruertzean."
+      },
+      "precision": {
+        "es": "Referencia del entorno. El punto de toma no está documentado.",
+        "eu": "Inguruaren erreferentzia. Argazkia nondik atera zen ez dago dokumentatuta."
+      },
+      "archive": 99612,
+      "author": "Schommer Koch",
+      "ref": "ES.01059.ATHA.SCH.PC.24356"
+    },
+    {
+      "id": "armentia-58656-0",
+      "group": "armentia",
+      "anchor": [
+        0.2186754,
+        0.7266544
+      ],
+      "years": [
+        1940,
+        1960
+      ],
+      "date": {
+        "es": "1940–1960 (aprox.)",
+        "eu": "1940–1960 (gutxi gorabehera)"
+      },
+      "title": {
+        "es": "Camino del manantial de Mariturri",
+        "eu": "Mariturriko iturrirako bidea"
+      },
+      "caption": {
+        "es": "Cruz de término en Armentia, en la bifurcación hacia el monte y el manantial. Vista de contexto. La posta romana no aparece en la foto.",
+        "eu": "Armentiako gurutzea, mendirako eta iturrirako bideen artean. Inguruaren ikuspegia. Erromatar posta ez da ageri."
+      },
+      "precision": {
+        "es": "Referencia del entorno. El punto de toma no está documentado.",
+        "eu": "Inguruaren erreferentzia. Argazkia nondik atera zen ez dago dokumentatuta."
+      },
+      "archive": 58656,
+      "author": "López de Guereñu",
+      "ref": "ES.01059.ATHA.GUE.CD.14069"
+    },
+    {
+      "id": "arkaia-228495-0",
+      "group": "arkaia",
+      "anchor": [
+        0.816285,
+        0.620634
+      ],
+      "years": [
+        1986,
+        1986
+      ],
+      "date": {
+        "es": "1986",
+        "eu": "1986"
+      },
+      "title": {
+        "es": "El caserío de Arkaia",
+        "eu": "Arkaiako etxeak"
+      },
+      "caption": {
+        "es": "Entorno de las termas. El catastro retrató una casa de Arkaia, no los restos de los baños.",
+        "eu": "Termen ingurua. Katastroko irudiak Arkaiako etxe bat erakusten du, ez bainuetxearen aztarnak."
+      },
+      "precision": {
+        "es": "Referencia del entorno. El punto de toma no está documentado.",
+        "eu": "Inguruaren erreferentzia. Argazkia nondik atera zen ez dago dokumentatuta."
+      },
+      "archive": 228495,
+      "author": "Arabako Foru Aldundia / Diputación Foral de Álava · autor no indicado",
+      "ref": "ES.01059.ATHA.CAT.PP.00251"
+    },
+    {
+      "id": "centro-57343-0",
+      "group": "centro",
+      "anchor": [
+        0.473899,
+        0.526763
+      ],
+      "years": [
+        1940,
+        1960
+      ],
+      "date": {
+        "es": "1940–1960 (aprox.)",
+        "eu": "1940–1960 (gutxi gorabehera)"
+      },
+      "title": {
+        "es": "El jardín de Montehermoso",
+        "eu": "Montehermosoko lorategia"
+      },
+      "caption": {
+        "es": "Entorno de la muralla en Fray Zacarías Martínez. La tapia del jardín que aparece en la foto no es el lienzo medieval.",
+        "eu": "Harresiaren ingurua Frai Zacarias Martinez kalean. Argazkiko lorategiko horma ez da Erdi Aroko harresia."
+      },
+      "precision": {
+        "es": "Referencia del entorno. El punto de toma no está documentado.",
+        "eu": "Inguruaren erreferentzia. Argazkia nondik atera zen ez dago dokumentatuta."
+      },
+      "archive": 57343,
+      "author": "López de Guereñu",
+      "ref": "ES.01059.ATHA.GUE.CD.21611"
     }
   ]
 }

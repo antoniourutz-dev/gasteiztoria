@@ -101,6 +101,8 @@ def article(s, lang, number):
     related = ids[s['related']]
     heading = t('title')
     memory = ''
+    if s['id']=='salburua':
+        memory = f'''<p><a href="../?lang={lang}#bilduma/capital-verde">{tr('Europako Hiriburu Berdea 2012','Capital Verde Europea 2012')} →</a></p>'''
     if 'memory' in s:
         memory = f'''<h2>{tr('Auzoaren memoria · 1976','Memoria del barrio · 1976')}</h2><p>{t('memory')}</p>'''
     return f"""<!doctype html>

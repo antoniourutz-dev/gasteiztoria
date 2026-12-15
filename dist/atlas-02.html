@@ -124,7 +124,7 @@ button:hover,select:hover,.glass>a:hover{background:#e5eee9}button[aria-pressed=
 <div id="issue" role="status">Cargando · Kargatzen… <a href="atlas-lab">Atlas</a></div>
 </main>
 <script src="vendor/maplibre-5.15.0/maplibre-gl.js" integrity="sha384-YhF9vhIfvucb/wOyTQ2aaSCaHO3Tzp/lb74ZMq7t2VBHZfrW3+FojKSxIEVynxN8" crossorigin="anonymous"></script>
-<script src="credits.js"></script><script src="coverage.js"></script><script src="atlas-raster.js"></script><script src="bookmarks.js"></script><script src="visits.js"></script><script src="atlas-ui.js"></script><script src="egunez-data.js"></script><script src="ehun-data.js"></script><script src="kaleak-data.js"></script><script src="walks.js"></script><script src="discover.js"></script><script src="story-index.js"></script><script src="atlas-search.js"></script><script src="atlas-catalog.js?v=02b"></script><script>
+<script src="memory.js"></script><script src="credits.js"></script><script src="coverage.js"></script><script src="atlas-raster.js"></script><script src="bookmarks.js"></script><script src="visits.js"></script><script src="atlas-ui.js"></script><script src="egunez-data.js"></script><script src="ehun-data.js"></script><script src="kaleak-data.js"></script><script src="walks.js"></script><script src="discover.js"></script><script src="story-index.js"></script><script src="atlas-search.js"></script><script src="atlas-catalog.js?v=02b"></script><script>
 const dates=["1848","1886","1888","1918","1928","1929-36","1932","1945-46","1956-57","1958","1968","1970","1972","1977-78","1984-85","1989","1991","1995","1997-98","1998","2001","2002","2003","2004","2005","2006","2007","2008","2008-09","2009","2010","2011","2012","2013","2014","2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"];
 const liveLayers={"1932":174,"1945-46":0,"1956-57":1,"1958":181,"1968":104,"1977-78":3,"1984-85":5,"1989":182,"1991":8,"1995":184,"1998":10,"2001":11,"2002":12,"2004":13,"2005":14,"2006":16,"2007":17,"2008":18,"2009":50,"2010":52,"2011":54,"2012":56,"2013":58,"2014":60,"2015":62,"2016":64,"2017":79,"2018":82,"2019":110,"2020":118,"2021":121,"2022":135,"2023":178,"2024":186,"2025":189,"2008-09":90};
 const b3857=[-303568.25139325694,5283233.975546054,-290877.8294428238,5295561.814012188];
@@ -169,7 +169,7 @@ for(const select of [left,right]){
  const v=params.get(select.id);select.value=dates.includes(v)?v:select===left?'1932':'2025';
 }
 let allPlaces=[],historyData,osmData,other,marker,lookup=()=>[],compare=false;
-const read=name=>fetch('city/'+name+'.json'+(name==='history-layers'?'?v=306':name==='photos'?'?v=96':'')).then(r=>r.json()).catch(()=>null);
+const read=name=>fetch('city/'+name+'.json'+(name==='history-layers'?'?v=309':name==='photos'?'?v=116':'')).then(r=>r.json()).catch(()=>null);
 const lostIds=[
  ['convento-san-francisco-restos','1888'],
  ['plaza-fueros','1958'],
@@ -179,11 +179,14 @@ const lostIds=[
 ];
 function lostPhase(data){
  const all=data.phases.flatMap(p=>p.features);
- return {id:'desaparecida',name:{es:'Gasteiz desaparecida · piloto',eu:'Gasteiz desagertua · pilotua'},
- date:{es:'5 ejemplos · siglos XIX–XX',eu:'5 adibide · XIX–XX. mendeak'},
- desc:{es:'Cinco emplazamientos para explorar la ciudad que ya no existe. Selecciona una marca y compara el antes y el después. Las marcas son referencias, no perímetros históricos; inventario piloto pendiente de revisión documental completa.',eu:'Jada existitzen ez den hiria aztertzeko bost kokaleku. Aukeratu marka bat eta alderatu lehen eta orain. Markak erreferentziak dira, ez perimetro historikoak; inbentario pilotuaren dokumentazioa osorik berrikusteko dago.'},
- center:[.445,.572],zoom:5.5,
- features:lostIds.map(([id,year])=>{const f=all.find(f=>f.id===id);return f&&{...f,compare:[year,'2025'],...(id==='plaza-fueros'?{name:{es:'Antigua Plaza de Abastos',eu:'Hornidura-merkatu zaharra'},kind:'approx'}:{})};}).filter(Boolean)};
+ const features=memoryPlaces.map(m=>{
+  const ref=all.find(e=>e.id===m.place);
+  return {...ref,id:m.place||m.atlasId,anchor:m.anchor||ref?.anchor,name:m.name,
+   kind:'approx',memory:m,desc:m.text,period:{es:m.year,eu:m.year},
+   context:ref?.context||{es:'La marca orienta sobre el entorno. La posición del edificio es aproximada.',eu:'Markak ingurua adierazten du. Eraikinaren kokapena gutxi gorabeherakoa da.'},
+   look:ref?.look||{es:'Sigue el trazado de las calles en dos planos para situar el antiguo solar.',eu:'Jarraitu kaleen ibilbideari bi planotan, antzinako orubea kokatzeko.'}};
+ });
+ return {id:'desaparecida',features};
 }
 const publicArt=fetch('murals.json').then(r=>r.json()).catch(()=>[]);
 const historyReady=Promise.all([read('history-layers'),publicArt]).then(([h,art])=>{
@@ -457,12 +460,13 @@ const roofs={
 const pilots=new Map(lostIds);
 const nameOf=e=>txt(e.name);
 const titleOf=id=>types[id]||txt(phases.find(p=>p.id===id)?.name);
-const findEntry=id=>entries.find(e=>e.id===id);
+let vanished=[];
+const findEntry=id=>(theme==='lost'&&vanished.find(e=>e.id===id))||entries.find(e=>e.id===id)||vanished.find(e=>e.id===id);
 function group(){
  if(theme==='district')return districts;
  if(theme==='photos')return pictures;
  if(theme==='shops')return pictures.filter(p=>p.raw.id.startsWith('tienda-'));
- if(theme==='lost')return entries.filter(e=>pilots.has(e.id));
+ if(theme==='lost')return [...vanished];
  if(theme==='off')return [];
  if(theme==='heritage')return entries.filter(e=>e.phase&&!['barrios','calles'].includes(e.category));
  return entries.filter(e=>e.phase===theme);
@@ -554,7 +558,7 @@ function index(){
   return;
  }
  if(theme==='lost'){
-  const collection=tag('a',t('Los 19 lugares de la colección →','Bildumako 19 lekuak →'));
+  const collection=tag('a',t('Los '+vanished.length+' lugares de la colección →','Bildumako '+vanished.length+' lekuak →'));
   collection.href='./?lang='+lang+'#memory';info.append(collection);
  }
  if(theme==='shops')info.append(tag('p',t('Cuatro paradas entre 1955 y 1960. Abre una foto para descubrir qué se vendía tras el cristal.','Lau geldialdi 1955etik 1960ra. Ireki argazki bat kristalaren atzean zer saltzen zen ikusteko.')));
@@ -591,10 +595,11 @@ function openStory(e,fly=true,walk=null){
  if(!e)return;
  if(walk && compare)mode(false);
  const isLost=pilots.has(e.id),district=e.ring,photo=e.raw;
- begin(district?types.district:photo?'Photo Araba':isLost?types.lost:t('Etapa · ','Garaia · ')+txt(phases.find(p=>p.id===e.phase)?.name));
+ begin(district?types.district:photo?'Photo Araba':isLost||e.memory?types.lost:t('Etapa · ','Garaia · ')+txt(phases.find(p=>p.id===e.phase)?.name));
  selected=e;activeWalk=walk;paintAll();address();refreshPhotos();
  info.append(tag('h2',nameOf(e)));
  if(walk)walkNav(e);
+ if(e.memory?.source)link(t('Fuente documental','Dokumentu iturria'),e.memory.source);
  if(e.zone){
   muralCard(e);
   if(fly)map.easeTo({center:ll(e.anchor),zoom:17,pitch:0,offset:AtlasUI.cardOffset()});
@@ -757,14 +762,18 @@ Promise.all([historyReady,placeReady,read('barrios'),read('photos'),districtRead
  pictures=d.photos.map(raw=>({raw,id:'foto/'+raw.id,name:raw.title,anchor:raw.anchor}));photoLinks=d.featurePhotos;
  entries=[...districts,...pictures,...phases.flatMap(p=>p.features.map(f=>({...f,phase:p.id})))];
  findEntry('plaza-fueros').name={es:'Antiguo Mercado de Abastos',eu:'Hornidura-merkatu zaharra'};
- atlasNames=GasteizSearch.atlasIndex(entries,lang);
+ vanished=h.phases.find(p=>p.id==='desaparecida').features.map(e=>{
+  const photo=pictures.find(p=>p.id===e.id);
+  return photo?{...photo,name:e.name,memory:e.memory}:e;
+ });
+ atlasNames=GasteizSearch.atlasIndex([...entries,...vanished.filter(e=>!entries.some(a=>a.id===e.id))],lang);
  ready=true;const wanted=params.get('layer');
  if(!params.has('pins')&&wanted&&wanted!=='photos'&&wanted!=='heritage')showPhotos=false;
  if(Object.hasOwn(types,wanted)||phases.some(p=>p.id===wanted))theme=wanted;
  toolbar();paintAll();address();refreshPhotos();
  const entry=findEntry(params.get('place'));
  if(params.has('walk')&&!entry)walkIndex();
- if(!entry&&['district','murals','shops'].includes(theme)&&!params.has('walk'))index();
+ if(!entry&&['district','murals','shops','lost'].includes(theme)&&!params.has('walk'))index();
  if(params.has('q')){placeQuery.value=params.get('q');search();osmReady.then(()=>{if(!placeResults.hidden)search()})}
  if(entry&&!params.has('revision')){
   const walk=walks.find(w=>w.id===params.get('walk')&&w.stops.some(s=>s[0]===entry.id))||null;

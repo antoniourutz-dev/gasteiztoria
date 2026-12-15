@@ -14,6 +14,26 @@
 
 | Archivo | Autoría y referencia de archivo | Catálogo |
 | --- | --- | --- |
+| `centro-114973-0.webp` | Galmes, Madrid · 1925 · ES.01059.AHPA.POS.00056 · CC BY-NC-SA 4.0 · WebP | [Photo Araba 114973](https://photo.araba.eus/s/photoaraba/item/114973) |
+| `gobeo-61257-0.webp` | López de Guereñu · 1940–1960 (aprox.) · ES.01059.ATHA.GUE.CD.21541 · CC BY-NC-SA 4.0 · WebP | [Photo Araba 61257](https://photo.araba.eus/s/photoaraba/item/61257) |
+| `centro-67193-0.webp` | López de Guereñu · 1940–1960 (aprox.) · ES.01059.ATHA.GUE.CD.21600 · CC BY-NC-SA 4.0 · WebP | [Photo Araba 67193](https://photo.araba.eus/s/photoaraba/item/67193) |
+| `zaramaga-99737-0.webp` | Schommer Koch · Junio de 1961 · ES.01059.ATHA.SCH.PC.24691 · CC BY-NC-SA 4.0 · WebP | [Photo Araba 99737](https://photo.araba.eus/s/photoaraba/item/99737) |
+| `zaramaga-99736-0.webp` | Schommer Koch · 30.03.1961 · ES.01059.ATHA.SCH.PC.24679–24690 · 01 · CC BY-NC-SA 4.0 · WebP | [Photo Araba 99736](https://photo.araba.eus/s/photoaraba/item/99736) |
+| `ariznabarra-160767-0.webp` | Schommer Koch · Años sesenta (fecha incierta) · ES.01059.ATHA.SCH.PC.28593 · CC BY-NC-SA 4.0 · WebP | [Photo Araba 160767](https://photo.araba.eus/s/photoaraba/item/160767) |
+| `lakua-23170-0.webp` | Arabako Foru Aldundia / Diputación Foral de Álava · 1987–1991 · ES.01059.ATHA.DIP.PP.07544 · CC BY-NC-SA 4.0 · WebP | [Photo Araba 23170](https://photo.araba.eus/s/photoaraba/item/23170) |
+| `lakua-23170-4.webp` | Arabako Foru Aldundia / Diputación Foral de Álava · 1987–1991 · ES.01059.ATHA.DIP.PP.07548 · CC BY-NC-SA 4.0 · WebP | [Photo Araba 23170](https://photo.araba.eus/s/photoaraba/item/23170) |
+| `lakua-23170-7.webp` | Arabako Foru Aldundia / Diputación Foral de Álava · 1987–1991 · ES.01059.ATHA.DIP.PP.07551 · CC BY-NC-SA 4.0 · WebP | [Photo Araba 23170](https://photo.araba.eus/s/photoaraba/item/23170) |
+| `salburua-249732-0.webp` | Arabako Foru Aldundia / Diputación Foral de Álava · 09.07.2006 · ES.01059.ATHA.DIP.OD.10761 · CC BY-NC-SA 4.0 · WebP | [Photo Araba 249732](https://photo.araba.eus/s/photoaraba/item/249732) |
+| `salburua-249732-4.webp` | Arabako Foru Aldundia / Diputación Foral de Álava · 09.07.2006 · ES.01059.ATHA.DIP.OD.10765 · CC BY-NC-SA 4.0 · WebP | [Photo Araba 249732](https://photo.araba.eus/s/photoaraba/item/249732) |
+| `salburua-249732-7.webp` | Arabako Foru Aldundia / Diputación Foral de Álava · 09.07.2006 · ES.01059.ATHA.DIP.OD.10768 · CC BY-NC-SA 4.0 · WebP | [Photo Araba 249732](https://photo.araba.eus/s/photoaraba/item/249732) |
+| `zabalgana-327972-0.webp` | Arabako Foru Aldundia / Diputación Foral de Álava · 18.09.2008 · ES.01059.ATHA.DIP.OD.18354 · CC BY-NC-SA 4.0 · WebP | [Photo Araba 327972](https://photo.araba.eus/s/photoaraba/item/327972) |
+| `zabalgana-327972-4.webp` | Arabako Foru Aldundia / Diputación Foral de Álava · 18.09.2008 · ES.01059.ATHA.DIP.OD.18358 · CC BY-NC-SA 4.0 · WebP | [Photo Araba 327972](https://photo.araba.eus/s/photoaraba/item/327972) |
+| `zabalgana-327972-9.webp` | Arabako Foru Aldundia / Diputación Foral de Álava · 18.09.2008 · ES.01059.ATHA.DIP.OD.18363 · CC BY-NC-SA 4.0 · WebP | [Photo Araba 327972](https://photo.araba.eus/s/photoaraba/item/327972) |
+| `ariznabarra-99610-0.webp` | Schommer Koch · 25.06.1960 · ES.01059.ATHA.SCH.PC.24353 · CC BY-NC-SA 4.0 · WebP | [Photo Araba 99610](https://photo.araba.eus/s/photoaraba/item/99610) |
+| `ariznabarra-99612-0.webp` | Schommer Koch · Junio de 1964 · ES.01059.ATHA.SCH.PC.24356 · CC BY-NC-SA 4.0 · WebP | [Photo Araba 99612](https://photo.araba.eus/s/photoaraba/item/99612) |
+| `armentia-58656-0.webp` | López de Guereñu · 1940–1960 (aprox.) · ES.01059.ATHA.GUE.CD.14069 · CC BY-NC-SA 4.0 · WebP | [Photo Araba 58656](https://photo.araba.eus/s/photoaraba/item/58656) |
+| `arkaia-228495-0.webp` | Arabako Foru Aldundia / Diputación Foral de Álava · autor no indicado · 1986 · ES.01059.ATHA.CAT.PP.00251 · CC BY-NC-SA 4.0 · WebP | [Photo Araba 228495](https://photo.araba.eus/s/photoaraba/item/228495) |
+| `centro-57343-0.webp` | López de Guereñu · 1940–1960 (aprox.) · ES.01059.ATHA.GUE.CD.21611 · CC BY-NC-SA 4.0 · WebP | [Photo Araba 57343](https://photo.araba.eus/s/photoaraba/item/57343) |
 | `santa-maria.webp` | López de Guereñu · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.GUE.CD.15981 | [Photo Araba 66283](https://photo.araba.eus/s/photoaraba/item/66283) |
 | `provincia-1925.webp` | Gonzalo Busto · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.GON.CD.0446 | [Photo Araba 25548](https://photo.araba.eus/s/photoaraba/item/25548) |
 | `portalon-1955.webp` | Schommer Koch · Archivo del Territorio Histórico de Álava · ES.01059.ATHA.SCH.PC.23323 | [Photo Araba 99164](https://photo.araba.eus/s/photoaraba/item/99164) |

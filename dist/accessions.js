@@ -207,7 +207,10 @@ const accessions = [
       "conservatorio-danza-valle-inclan-2004",
       "toki-eder-sede-lakuabizkarra",
       "adurtza-ikastola-severo-ochoa-iturritxu",
-      "bibat-arqueologia-mangado-2009"
+      "bibat-arqueologia-mangado-2009",
+      "convento-magdalena",
+      "anillo-verde",
+      "capital-verde"
     ]
   }
 ];

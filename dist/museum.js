@@ -158,6 +158,7 @@ const Museum = (() => {
           img.loading='lazy';img.src=photoSrc(photo.id);img.alt=photo.caption[lang];
           a.append(img,make('small',photo.title[lang]+' · '+photo.date[lang]+' · '+creditText(photo.author,lang)+' · Photo Araba · '+photo.ref+' · CC BY-NC-SA 4.0'));
           body.append(a);
+          if(['mutatio-mariturri-armentum','termas-romanas-arkaia','muralla','atxa-poblado-yacimiento','hallazgos'].includes(item.id))body.append(make('p',photo.caption[lang]));
         }else body.append(make('small',tr('Sin fotografía histórica vinculada a esta ficha.','Fitxa honek ez du lotutako argazki historikorik.')));
         const actions=make('div','','recordActions');
         const map=link(atlas({place:item.id,layer:'heritage'}),tr('Ver en el atlas','Ikusi atlasean')+' →');
@@ -181,6 +182,9 @@ const Museum = (() => {
             catch(err){if(err.name!=='AbortError')copy.focus()}
           };
           actions.append(share);
+        }
+        for(const id of ({salburua:['capital-verde'],'anillo-verde':['capital-verde'],'capital-verde':['salburua','anillo-verde']})[item.id]||[]){
+          actions.append(link('#bilduma/'+id,entries.get(id).name[lang]+' →'));
         }
         const reading=Ehun.ordered.find(s=>s.places?.includes(item.id)||s.place===item.id);
         if(reading)actions.append(link(storyURL(reading),tr('Leer la historia','Irakurri istorioa')+' →'));
@@ -219,7 +223,7 @@ const Museum = (() => {
         for(const e of rows){const row=record(e,q);row.open=open.has(e.id);items.append(row)}
         section.append(aside,items);fragment.append(section);
       });
-      by('recordCount').textContent=count+tr(' fichas',' fitxa');
+      by('recordCount').textContent=count+tr(count===1?' ficha':' fichas',' fitxa');
       list.replaceChildren(fragment);
       if(!count)list.append(make('p',tr('Sin coincidencias. Prueba con otra palabra o amplía la colección.','Ez dago emaitzarik. Saiatu beste hitz batekin edo zabaldu bilduma.')));
     }

@@ -124,7 +124,7 @@
   const streetById = new Map(kaleakData.flatMap(g=>g.items).map(s=>[s.id,s]));
   const storyURL = s => s.cover ? 'istorioak/'+s.id+'-'+lang+'.html' : '#kaleak/'+s.id;
   let historyRequest;
-  const getHistory=()=>historyRequest??=read('city/history-layers.json?v=306').catch(error=>{historyRequest=null;throw error});
+  const getHistory=()=>historyRequest??=read('city/history-layers.json?v=309').catch(error=>{historyRequest=null;throw error});
   const museum=Museum.mount({by,make,link,icon,tr,atlas,storyURL,photoSrc,photoHash,
     getPhoto:id=>photoById.get(id),getFeature:id=>photoById.get(featurePhotos[id]?.[0]),getHistory,swipe});
   const renderTrip = TimeTrip.mount({by,tr,make,atlas,storyURL,storyById});
@@ -158,7 +158,8 @@
     [1920,1949,'1920–1949','1920–1949'],
     [1950,1959,'1950–1959','1950–1959'],
     [1960,1969,'1960–1969','1960–1969'],
-    [1970,Infinity,'Desde 1970','1970etik aurrera']
+    [1970,Infinity,'Desde 1970','1970etik aurrera'],
+    [1995,Infinity,'Desde 1995','1995etik aurrera']
   ];
   let period = 0;
   const eraButtons = eras.map((_,i) => {
@@ -674,7 +675,7 @@
   });
   localize(); route();
   by('photoCount').textContent = tr('Cargando fotografías…','Argazkiak kargatzen…');
-  read('city/photos.json?v=96').then(data => {
+  read('city/photos.json?v=116').then(data => {
     featurePhotos = data.featurePhotos || {};
     areas = {centro:{es:'Centro',eu:'Erdialdea'},...data.areas};
     photos = data.photos.map(p => ({...p,search:normal([both(p.title),both(p.caption),both(p.date),p.author,p.ref,both(areas[p.group])].join(' '))}));

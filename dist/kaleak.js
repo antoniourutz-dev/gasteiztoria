@@ -1,7 +1,9 @@
 // The hash identifies the story independently of the language.
 (()=>{
  const root=document.getElementById('kaleak'),reader=document.getElementById('kReader');
- const catalog=[...kaleakData,...ehunData];
+ const collections=kaleakData.map(g=>g.id==='aztarnak'
+  ? {...g,items:[...g.items,...ehunData.find(a=>a.id==='leyendas').items]} : g);
+ const catalog=[...collections,...ehunData.filter(g=>g.id!=='leyendas')];
  const items=catalog.flatMap(g=>g.items);
  // Resolve legacy redirects before the archive reads the initial section.
  const incoming=new URL(location.href);
@@ -32,8 +34,9 @@
   const title=language==='eu'?'Kale hauek hitz egingo balute':'Si estas calles hablaran';
   document.querySelector('#kJump').textContent=title+' ↓';
   const grid=el('div','','kGrid');
-  root.replaceChildren(el('p',language==='eu'?'6 BILDUMA  ·  18 KONTAKIZUN':'6 COLECCIONES  ·  18 RELATOS','kEyebrow'),el('h2',title),grid);
-  for(const g of kaleakData){
+  const n=collections.length,total=collections.flatMap(g=>g.items).length;
+  root.replaceChildren(el('p',language==='eu'?n+' BILDUMA  ·  '+total+' KONTAKIZUN':n+' COLECCIONES  ·  '+total+' RELATOS','kEyebrow'),el('h2',title),grid);
+  for(const g of collections){
    const card=link('','#kaleak/'+g.items[0].id,'kCover');
    const img=thumb(g.items[0],'');img.loading='lazy';
    card.append(img,el('span',g.title[language]),el('small',g.items.length+(language==='eu'?' istorio →':' historias →')));
@@ -100,6 +103,7 @@
   const clue=el('aside',item.look[language]);
   const map=link(tr('Ver en el mapa','Ikusi mapan')+' ↗','atlas-02?'+new URLSearchParams({lang:language,place:item.place,layer:item.place.startsWith('foto/')?'photos':'heritage'}),'kMap');
   const sources=el('details');sources.append(el('summary',tr('Fuentes y fotografía','Iturriak eta argazkia')),link(item.aerial?'geoEuskadi ↗':'Photo Araba ↗',item.original));
+  if(item.citation)sources.append(el('p',item.citation));
   item.links.forEach(url=>{
    const u=new URL(url),page=u.hash.match(/page=(\d+)/);
    sources.append(link(u.hostname.replace(/^www\./,'')+(page?' · '+page[1]:'')+' ↗',url));

@@ -43,21 +43,17 @@ const ehunData = [
           "https://www.catedralvitoria.eus/es/actualidad/1447/visitas-a-la-antigua-muralla-medieval-s-xi-de-la-c",
           "https://www.catedralvitoria.eus/es/restauracion-patrimonio/14/excavacion-arqueologica-1997-2007/"
         ],
-        "aerial": "city/detail/2025/2-2.webp",
-        "xy": [
-          36.85,
-          61.1
-        ],
+        "photo": "centro-57343-0",
         "date": {
-          "es": "Entorno en 2025",
-          "eu": "Ingurua 2025ean"
+          "es": "1940–1960 (aprox.)",
+          "eu": "1940–1960 (gutxi gorabehera)"
         },
-        "credit": "geoEuskadi · Eusko Jaurlaritza / Gobierno Vasco",
+        "credit": "López de Guereñu",
         "alt": {
-          "es": "Vista aérea del entorno actual",
-          "eu": "Gaur egungo inguruaren aireko irudia"
+          "es": "Entorno de la muralla en Fray Zacarías Martínez. La tapia del jardín que aparece en la foto no es el lienzo medieval.",
+          "eu": "Harresiaren ingurua Frai Zacarias Martinez kalean. Argazkiko lorategiko horma ez da Erdi Aroko harresia."
         },
-        "original": "https://www.geo.euskadi.eus/"
+        "original": "https://photo.araba.eus/s/photoaraba/item/57343"
       },
       {
         "id": "vg-atxa-poblado-yacimiento",
@@ -95,21 +91,17 @@ const ehunData = [
           "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=u_14508e8c_12dbba3c544__7fdb",
           "https://www.vitoria-gasteiz.org/http/wb021/contenidosEstaticos/adjuntos/eu/84/29/58429.pdf#page=4"
         ],
-        "aerial": "city/detail/2025/1-1.webp",
-        "xy": [
-          0.27,
-          44.58
-        ],
+        "photo": "gobeo-61257-0",
         "date": {
-          "es": "Entorno en 2025",
-          "eu": "Ingurua 2025ean"
+          "es": "1940–1960 (aprox.)",
+          "eu": "1940–1960 (gutxi gorabehera)"
         },
-        "credit": "geoEuskadi · Eusko Jaurlaritza / Gobierno Vasco",
+        "credit": "López de Guereñu",
         "alt": {
-          "es": "Vista aérea del entorno actual",
-          "eu": "Gaur egungo inguruaren aireko irudia"
+          "es": "El cielo sobre Atxa, en Gobeo. Vista del entorno del yacimiento, anterior a las excavaciones.",
+          "eu": "Atxako zerua, Gobeun. Aztarnategiaren ingurua indusketak egin aurretik."
         },
-        "original": "https://www.geo.euskadi.eus/"
+        "original": "https://photo.araba.eus/s/photoaraba/item/61257"
       },
       {
         "id": "vg-portalon",
@@ -195,21 +187,17 @@ const ehunData = [
           "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=cb417c6_12910a684e0__7fd4",
           "https://www.vitoria-gasteiz.org/http/wb021/contenidosEstaticos/es/29/90/62990.pdf#page=42"
         ],
-        "aerial": "city/detail/2025/2-2.webp",
-        "xy": [
-          36.85,
-          61.38
-        ],
+        "photo": "centro-114973-0",
         "date": {
-          "es": "Entorno en 2025",
-          "eu": "Ingurua 2025ean"
+          "es": "1925",
+          "eu": "1925"
         },
-        "credit": "geoEuskadi · Eusko Jaurlaritza / Gobierno Vasco",
+        "credit": "Galmes, Madrid",
         "alt": {
-          "es": "Vista aérea del entorno actual",
-          "eu": "Gaur egungo inguruaren aireko irudia"
+          "es": "Postal del palacio, actual centro cultural Montehermoso.",
+          "eu": "Jauregiaren postala, gaur egungo Montehermoso kulturunea."
         },
-        "original": "https://www.geo.euskadi.eus/"
+        "original": "https://photo.araba.eus/s/photoaraba/item/114973"
       },
       {
         "id": "vg-otxanda",
@@ -2349,21 +2337,17 @@ const ehunData = [
           "https://www.vitoria-gasteiz.org/docs/wb021/contenidosEstaticos/adjuntos/es/71/99/37199.pdf#page=52",
           "https://www.vitoria-gasteiz.org/http/wb021/contenidosEstaticos/adjuntos/es/28/83/2883.pdf#page=143"
         ],
-        "aerial": "city/detail/2025/2-1.webp",
-        "xy": [
-          13.41,
-          61.48
-        ],
+        "photo": "lakua-23170-0",
         "date": {
-          "es": "Entorno en 2025",
-          "eu": "Ingurua 2025ean"
+          "es": "1987–1991",
+          "eu": "1987–1991"
         },
-        "credit": "geoEuskadi · Eusko Jaurlaritza / Gobierno Vasco",
+        "credit": "Arabako Foru Aldundia / Diputación Foral de Álava · autor no indicado",
         "alt": {
-          "es": "Vista aérea del entorno actual",
-          "eu": "Gaur egungo inguruaren aireko irudia"
+          "es": "Calles y viviendas del polígono de Lakua.",
+          "eu": "Lakuako poligonoko kaleak eta etxeak."
         },
-        "original": "https://www.geo.euskadi.eus/"
+        "original": "https://photo.araba.eus/s/photoaraba/item/23170"
       },
       {
         "id": "vg-central-lechera-celasa-deba",
@@ -3671,6 +3655,523 @@ const ehunData = [
         "xy": [
           98.33,
           86.48
+        ],
+        "date": {
+          "es": "Entorno en 2025",
+          "eu": "Ingurua 2025ean"
+        },
+        "credit": "geoEuskadi · Eusko Jaurlaritza / Gobierno Vasco",
+        "alt": {
+          "es": "Vista aérea del entorno actual",
+          "eu": "Gaur egungo inguruaren aireko irudia"
+        },
+        "original": "https://www.geo.euskadi.eus/"
+      }
+    ]
+  },
+  {
+    "id": "leyendas",
+    "title": {
+      "es": "Leyendas de Vitoria",
+      "eu": "Gasteizko kondairak"
+    },
+    "items": [
+      {
+        "id": "vg-celedon",
+        "place": "san-miguel",
+        "sortYear": null,
+        "name": {
+          "es": "Iglesia de San Miguel",
+          "eu": "San Migel eliza"
+        },
+        "period": {
+          "es": "Desde el siglo XIV",
+          "eu": "XIV. mendetik"
+        },
+        "title": {
+          "es": "¿Quién prestó su nombre a Celedón?",
+          "eu": "Nork eman zion izena Zeledoni?"
+        },
+        "lead": {
+          "es": "Tradición · Una versión señala a Celedonio Alzola, vecino de Zalduondo que venía a fiestas. Otra propone a Celedón Aguiluz, de Andagoia.",
+          "eu": "Tradizioa · Bertsio batek urtero jaietara etortzen zen Zalduondoko Zeledonio Alzola aipatzen du. Beste batek Andagoiako Zeledon Aguiluz."
+        },
+        "body": {
+          "es": "Hecho documentado · La primera bajada del muñeco desde San Miguel se celebró el 4 de agosto de 1957. José Luis Isasi encarnó al personaje.",
+          "eu": "Dokumentatutako datua · 1957ko abuztuaren 4an jaitsi zuten panpina lehen aldiz San Migeletik. Jose Luis Isasik egin zuen Zeledonen papera."
+        },
+        "end": {
+          "es": "El día de la bajada tiene fecha. La identidad de quien inspiró la canción sigue abierta.",
+          "eu": "Jaitsieraren eguna badakigu. Oraindik argitu gabe dago nork inspiratu zuen kantua."
+        },
+        "look": {
+          "es": "Fíjate en el borde sur de la almendra y en la escalera que baja hacia la plaza.",
+          "eu": "Begiratu almendraren hegoaldeko ertza eta plazarantz jaisten den eskailera."
+        },
+        "links": [
+          "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=u_63bbbc03_1648793fbea__7cf2",
+          "https://www.euskadi.eus/gobierno-vasco/-/conjunto-del-casco-historico-de-vitoria/vitoria/"
+        ],
+        "citation": "Ayuntamiento de Vitoria-Gasteiz · Fiestas de la Virgen Blanca / EITB · 1957",
+        "aliases": [
+          "leyenda",
+          "kondaira"
+        ],
+        "aerial": "city/detail/2025/2-2.webp",
+        "xy": [
+          37.47,
+          76.75
+        ],
+        "date": {
+          "es": "Entorno en 2025",
+          "eu": "Ingurua 2025ean"
+        },
+        "credit": "geoEuskadi · Eusko Jaurlaritza / Gobierno Vasco",
+        "alt": {
+          "es": "Vista aérea del entorno actual",
+          "eu": "Gaur egungo inguruaren aireko irudia"
+        },
+        "original": "https://www.geo.euskadi.eus/"
+      },
+      {
+        "id": "vg-juramento",
+        "place": "machete",
+        "sortYear": null,
+        "name": {
+          "es": "Plaza del Machete",
+          "eu": "Aihotz plaza"
+        },
+        "period": {
+          "es": "Límite medieval · conjunto neoclásico posterior",
+          "eu": "Erdi Aroko muga · ondorengo multzo neoklasikoa"
+        },
+        "title": {
+          "es": "El filo de una promesa",
+          "eu": "Zinaren aho zorrotza"
+        },
+        "lead": {
+          "es": "Tradición · La historia que se cuenta al pie del muro dice que el procurador podía perder la cabeza si faltaba a su palabra.",
+          "eu": "Tradizioa · Horma ondoan kontatzen denez, prokuradoreak burua gal zezakeen hitza jaten bazuen."
+        },
+        "body": {
+          "es": "Hecho documentado · La amenaza figura en la fórmula que emplearon los procuradores síndicos generales entre 1606 y 1841. Debían defender los fueros de la ciudad.",
+          "eu": "Dokumentatutako datua · 1606tik 1841era prokuradore sindiko nagusiek erabilitako zinaren testuan ageri da mehatxua. Hiriko foruak defendatu behar zituzten."
+        },
+        "end": {
+          "es": "La inscripción conserva las palabras. Según el Ayuntamiento, no consta que se llegara a cumplir la amenaza.",
+          "eu": "Inskripzioak hitzak gorde ditu. Udalaren arabera, ez dago mehatxua bete izanaren berririk."
+        },
+        "look": {
+          "es": "Relaciona la plaza con San Miguel, Villa Suso y la cuesta de San Vicente.",
+          "eu": "Lotu plaza San Migelekin, Villasusorekin eta San Bizenteko aldaparekin."
+        },
+        "links": [
+          "https://blogs.vitoria-gasteiz.org/medios/2020/10/28/la-corporacion-rememora-la-historia-del-procurador-general-sindico-en-el-centenario-de-la-decision-de-colocar-una-lapida-en-el-enrejado-del-machete-vitoriano/",
+          "https://www.vitoria-gasteiz.org/http/wb021/contenidosEstaticos/especial/peri/2025/PERI_CM_Inicial_1a_Memoria_informativa.pdf#page=20",
+          "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=a810c37_125fceffe0c__7fc7"
+        ],
+        "citation": "Ayuntamiento de Vitoria-Gasteiz · 28.10.2020",
+        "aliases": [
+          "leyenda",
+          "kondaira"
+        ],
+        "aerial": "city/detail/2025/2-2.webp",
+        "xy": [
+          41.76,
+          76.3
+        ],
+        "date": {
+          "es": "Entorno en 2025",
+          "eu": "Ingurua 2025ean"
+        },
+        "credit": "geoEuskadi · Eusko Jaurlaritza / Gobierno Vasco",
+        "alt": {
+          "es": "Vista aérea del entorno actual",
+          "eu": "Gaur egungo inguruaren aireko irudia"
+        },
+        "original": "https://www.geo.euskadi.eus/"
+      },
+      {
+        "id": "vg-pozo",
+        "place": "virgen-blanca",
+        "sortYear": null,
+        "name": {
+          "es": "Plaza de la Virgen Blanca",
+          "eu": "Andre Maria Zuriaren plaza"
+        },
+        "period": {
+          "es": "Antiguo mercado · transformación desde 1791",
+          "eu": "Antzinako merkatua · 1791tik aurrerako aldaketa"
+        },
+        "title": {
+          "es": "Un kilómetro bajo la plaza",
+          "eu": "Kilometro bat plaza azpian"
+        },
+        "lead": {
+          "es": "Tradición · ¿Qué hay de cierto en la historia del pozo de la Virgen Blanca? Bajo los pasos de los vecinos se buscaba agua para toda la ciudad.",
+          "eu": "Tradizioa · Zer da egia Andre Maria Zuriaren plazako putzuaren istorioan? Auzotarren oinen azpian hiri osorako ura bilatzen ari ziren."
+        },
+        "body": {
+          "es": "Hecho documentado · El proyecto de 1877 buscaba agua bajo la plaza Vieja. El ingeniero Alphonse F. Richard dirigió el sondeo. En enero de 1882 lo abandonaron a 1.021 metros.",
+          "eu": "Dokumentatutako datua · 1877ko proiektuak ura bilatzen zuen Plaza Zaharraren azpian. Alphonse F. Richard ingeniariak zuzendu zuen zundaketa. 1882ko urtarrilean lanak utzi zituzten, 1.021 metrora."
+        },
+        "end": {
+          "es": "El pozo existió. La medida es la profundidad de la perforación que fracasó, no la de una reserva de agua.",
+          "eu": "Putzua benetakoa zen. Neurriak huts egindako zulaketaren sakonera adierazten du, ez ur biltegi batena."
+        },
+        "look": {
+          "es": "En planta, compara su forma abierta con el trazado cuadrado y porticado de la Plaza Nueva.",
+          "eu": "Goitik, alderatu haren forma irekia Plaza Berriaren forma karratu eta arkupekoarekin."
+        },
+        "links": [
+          "https://www.vitoria-gasteiz.org/docs/wb021/contenidosEstaticos/adjuntos/es/54/17/95417.pdf#page=6",
+          "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=a810c37_125fceffe0c__7fc7"
+        ],
+        "citation": "Joaquín Cárcamo Martínez · Depósito de aguas / Ur-depositua",
+        "aliases": [
+          "leyenda",
+          "kondaira"
+        ],
+        "photo": "virgen-blanca",
+        "date": {
+          "es": "1920 (catálogo)",
+          "eu": "1920 (katalogoa)"
+        },
+        "credit": "Librería General (Vitoria)",
+        "alt": {
+          "es": "Desde la parte baja se ven el monumento a la Batalla de Vitoria y San Miguel al fondo.",
+          "eu": "Behealdetik Gasteizko Batailaren monumentua eta, atzean, San Migel eliza ikusten dira."
+        },
+        "original": "https://photo.araba.eus/s/photoaraba/item/117687"
+      },
+      {
+        "id": "vg-berenguela",
+        "place": "convento-san-francisco-restos",
+        "sortYear": null,
+        "name": {
+          "es": "Antiguo convento de San Francisco",
+          "eu": "San Frantzisko komentu zaharra"
+        },
+        "period": {
+          "es": "Edad Media–1930 · restos arqueológicos",
+          "eu": "Erdi Aroa–1930 · aztarna arkeologikoak"
+        },
+        "title": {
+          "es": "La maldición de Berenguela",
+          "eu": "Berengelaren madarikazioa"
+        },
+        "lead": {
+          "es": "Tradición · Al recordar el derribo de San Francisco en 1930, resulta tentador leerlo como desenlace de una antigua maldición.",
+          "eu": "Tradizioa · 1930ean San Frantzisko bota zutela gogoratzean, erraza da antzinako madarikazio baten ondorioa irudikatzea."
+        },
+        "body": {
+          "es": "Hecho documentado · El 17 de agosto de 1296 Berenguela López de Haro destinó bienes a la iglesia donde quería ser enterrada. Su testamento maldecía a quien desviase la donación.",
+          "eu": "Dokumentatutako datua · 1296ko abuztuaren 17an Berengela Lopez Harokoak ondasunak utzi zizkion lurperatua izan nahi zuen elizari. Dohaintza beste helburu baterako erabiliko zuena madarikatu zuen testamentuan."
+        },
+        "end": {
+          "es": "La cláusula habla del destino de los bienes. El derribo llegó más de seis siglos después, tras años de debate sobre el edificio.",
+          "eu": "Klausulak ondasunen erabilera du hizpide. Sei mende baino gehiago igaro ziren eraikina bota arte, urteetako eztabaidaren ondoren."
+        },
+        "look": {
+          "es": "Busca el edificio en el plano de Casañal de 1888 y compara con el espacio público actual, entre la cuesta de San Francisco y el Memorial.",
+          "eu": "Bilatu eraikina Casañalen 1888ko planoan, eta alderatu gaur egungo espazio publikoarekin, San Frantzisko aldaparen eta Memorialaren artean."
+        },
+        "links": [
+          "https://blogs.vitoria-gasteiz.org/medios/2021/01/18/",
+          "https://www.vitoria-gasteiz.org/http/wb021/contenidosEstaticos/especial/pgou/2025/Definitivo/EAE/06_Resolucion_Declaracion_Ambiental_Estratetica_PGOU.pdf#page=18"
+        ],
+        "citation": "Berenguela López de Haro · 17.08.1296",
+        "aliases": [
+          "leyenda",
+          "kondaira"
+        ],
+        "aerial": "city/detail/2025/2-2.webp",
+        "xy": [
+          46.93,
+          76.56
+        ],
+        "date": {
+          "es": "Entorno en 2025",
+          "eu": "Ingurua 2025ean"
+        },
+        "credit": "geoEuskadi · Eusko Jaurlaritza / Gobierno Vasco",
+        "alt": {
+          "es": "Vista aérea del entorno actual",
+          "eu": "Gaur egungo inguruaren aireko irudia"
+        },
+        "original": "https://www.geo.euskadi.eus/"
+      },
+      {
+        "id": "vg-hospital",
+        "place": "hospital-santiago-olaguibel",
+        "sortYear": null,
+        "name": {
+          "es": "Hospital de Santiago · sede de Olaguibel",
+          "eu": "Santiago ospitalea · Olagibeleko egoitza"
+        },
+        "period": {
+          "es": "1820–actualidad",
+          "eu": "1820tik gaur arte"
+        },
+        "title": {
+          "es": "El niño que desapareció",
+          "eu": "Desagertu zen haurra"
+        },
+        "lead": {
+          "es": "Tradición · Según la tradición, Fernán Pérez de Ayala recogió a un niño. Lo dejó solo un instante y desapareció. La familia interpretó el suceso como una señal para fundar un hospital.",
+          "eu": "Tradizioa · Kondairak dioenez, Fernan Perez Aiarakoak haur bat jaso zuen. Une batez bakarrik utzi eta desagertu egin zen. Familiak ospitale bat sortzeko seinaletzat hartu zuen gertatutakoa."
+        },
+        "body": {
+          "es": "Hecho documentado · Los condes de Ayala fundaron Santa María del Cabello en 1419. Los documentos de dotación llevan fecha de 25 de febrero de 1428.",
+          "eu": "Dokumentatutako datua · Aiarako kondeek Santa Maria del Cabello sortu zuten 1419an. Ondasunen dohaintza agiriek 1428ko otsailaren 25eko data dute."
+        },
+        "end": {
+          "es": "Para seguir la historia de Santiago hay que cambiar de calle. El primer hospital estaba junto al actual edificio de Correos.",
+          "eu": "Santiagoren historia jarraitzeko kalez aldatu behar da. Lehen ospitalea gaur egungo Postetxearen ondoan zegoen."
+        },
+        "look": {
+          "es": "Compara el plano de 1888 con una vista posterior a 1980 para seguir el crecimiento de la manzana hospitalaria.",
+          "eu": "Konparatu 1888ko planoa eta 1980 ondorengo ikuspegi bat ospitalearen etxadia nola handitu zen ikusteko."
+        },
+        "links": [
+          "https://osaraba.eus/es/breve-historia-del-hospital-santiago-apostol-de-vitoria-gasteiz/",
+          "https://www.vitoria-gasteiz.org/docs/wb021/contenidosEstaticos/adjuntos/es/29/02/52902.pdf#page=31",
+          "https://www.vitoria-gasteiz.org/docs/wb021/contenidosEstaticos/adjuntos/es/71/22/97122.pdf#page=6"
+        ],
+        "citation": "F. Grande-Gil · Hospital de Santiago",
+        "aliases": [
+          "leyenda",
+          "kondaira"
+        ],
+        "photo": "capilla-hospital-santiago-99490",
+        "date": {
+          "es": "16 de abril de 1963",
+          "eu": "1963ko apirilaren 16a"
+        },
+        "credit": "Alberto Schommer Koch",
+        "alt": {
+          "es": "El rosetón, los contrafuertes y las ventanas altas distinguen la capilla del conjunto hospitalario. El punto señala el recinto, no la entrada histórica ni el lugar de la cámara. Copia optimizada; el original está en la ficha del archivo.",
+          "eu": "Arrosa-leihoak, horma-bularrek eta leiho garaiek kapera ospitale-multzotik bereizten dute. Markak esparrua adierazten du, ez antzinako sarrera edo kameraren kokalekua. Weberako kopia; jatorrizkoa artxiboko fitxan dago."
+        },
+        "original": "https://photo.araba.eus/s/photoaraba/item/99490"
+      },
+      {
+        "id": "vg-nieve",
+        "place": "san-miguel",
+        "sortYear": null,
+        "name": {
+          "es": "Iglesia de San Miguel",
+          "eu": "San Migel eliza"
+        },
+        "period": {
+          "es": "Desde el siglo XIV",
+          "eu": "XIV. mendetik"
+        },
+        "title": {
+          "es": "¿Dónde nevó en agosto?",
+          "eu": "Non egin zuen elurra abuztuan?"
+        },
+        "lead": {
+          "es": "Tradición · La tradición de la Virgen de las Nieves sitúa una nevada de agosto en el Esquilino. La nieve dibujaba en el suelo dónde levantar una iglesia.",
+          "eu": "Tradizioa · Elurretako Ama Birjinaren kondairak Eskilino muinoan kokatzen du abuztuko elurtea. Elurrak eliza non eraiki behar zuten marraztu zuen lurrean."
+        },
+        "body": {
+          "es": "Hecho documentado · La basílica de Santa María la Mayor, en Roma, conserva ese relato. En Vitoria, el 5 de agosto es la fiesta de la Virgen Blanca.",
+          "eu": "Dokumentatutako datua · Erromako Santa Maria Nagusia basilikak gorde du kontakizuna. Gasteizen, abuztuaren 5a Andre Maria Zuriaren eguna da."
+        },
+        "end": {
+          "es": "La fecha enlaza dos ciudades. El relato romano no documenta una nevada en la plaza vitoriana.",
+          "eu": "Datak bi hiri lotzen ditu. Erromako kontakizunak ez du Gasteizko plazan elurra egin zuenik frogatzen."
+        },
+        "look": {
+          "es": "Fíjate en el borde sur de la almendra y en la escalera que baja hacia la plaza.",
+          "eu": "Begiratu almendraren hegoaldeko ertza eta plazarantz jaisten den eskailera."
+        },
+        "links": [
+          "https://press.vatican.va/various/basiliche/sm_maggiore/sp/storia/interno.htm",
+          "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=u_63bbbc03_1648793fbea__7cf2",
+          "https://www.euskadi.eus/gobierno-vasco/-/conjunto-del-casco-historico-de-vitoria/vitoria/"
+        ],
+        "citation": "Basilica Papale di Santa Maria Maggiore",
+        "aliases": [
+          "leyenda",
+          "kondaira"
+        ],
+        "aerial": "city/detail/2025/2-2.webp",
+        "xy": [
+          37.47,
+          76.75
+        ],
+        "date": {
+          "es": "Entorno en 2025",
+          "eu": "Ingurua 2025ean"
+        },
+        "credit": "geoEuskadi · Eusko Jaurlaritza / Gobierno Vasco",
+        "alt": {
+          "es": "Vista aérea del entorno actual",
+          "eu": "Gaur egungo inguruaren aireko irudia"
+        },
+        "original": "https://www.geo.euskadi.eus/"
+      },
+      {
+        "id": "vg-francisco",
+        "place": "convento-san-francisco-restos",
+        "sortYear": null,
+        "name": {
+          "es": "Antiguo convento de San Francisco",
+          "eu": "San Frantzisko komentu zaharra"
+        },
+        "period": {
+          "es": "Edad Media–1930 · restos arqueológicos",
+          "eu": "Erdi Aroa–1930 · aztarna arkeologikoak"
+        },
+        "title": {
+          "es": "¿Fundó Francisco su convento en 1214?",
+          "eu": "Frantziskok berak sortu al zuen komentua 1214an?"
+        },
+        "lead": {
+          "es": "Tradición · La tradición atribuye la fundación del convento al propio Francisco de Asís durante un viaje en 1214.",
+          "eu": "Tradizioa · Tradizioaren arabera, Asisko Frantziskok berak sortu zuen komentua 1214ko bidaia batean."
+        },
+        "body": {
+          "es": "Hecho documentado · Las referencias documentales al convento de Vitoria aparecen entre 1234 y 1236. La comunidad llegó a custodiar el Archivo de Juntas.",
+          "eu": "Dokumentatutako datua · Gasteizko komentuaren aipamen idatziak 1234 eta 1236 artean ageri dira. Komunitateak Batzarren artxiboa ere zaindu zuen."
+        },
+        "end": {
+          "es": "Esos documentos acreditan la presencia de la comunidad. Queda sin demostrar la intervención personal del santo.",
+          "eu": "Agiriek komunitatea bertan zegoela erakusten dute. Santuak berak parte hartu ote zuen ez dago frogatuta."
+        },
+        "look": {
+          "es": "Busca el edificio en el plano de Casañal de 1888 y compara con el espacio público actual, entre la cuesta de San Francisco y el Memorial.",
+          "eu": "Bilatu eraikina Casañalen 1888ko planoan, eta alderatu gaur egungo espazio publikoarekin, San Frantzisko aldaparen eta Memorialaren artean."
+        },
+        "links": [
+          "https://blogs.vitoria-gasteiz.org/medios/2021/01/18/",
+          "https://www.vitoria-gasteiz.org/http/wb021/contenidosEstaticos/especial/pgou/2025/Definitivo/EAE/06_Resolucion_Declaracion_Ambiental_Estratetica_PGOU.pdf#page=18"
+        ],
+        "citation": "San Francisco · Vitoria-Gasteiz · 1234–1236",
+        "aliases": [
+          "leyenda",
+          "kondaira"
+        ],
+        "aerial": "city/detail/2025/2-2.webp",
+        "xy": [
+          46.93,
+          76.56
+        ],
+        "date": {
+          "es": "Entorno en 2025",
+          "eu": "Ingurua 2025ean"
+        },
+        "credit": "geoEuskadi · Eusko Jaurlaritza / Gobierno Vasco",
+        "alt": {
+          "es": "Vista aérea del entorno actual",
+          "eu": "Gaur egungo inguruaren aireko irudia"
+        },
+        "original": "https://www.geo.euskadi.eus/"
+      },
+      {
+        "id": "vg-batalla-981",
+        "place": "muralla",
+        "sortYear": null,
+        "name": {
+          "es": "Entorno de la muralla",
+          "eu": "Harresiaren ingurua"
+        },
+        "period": {
+          "es": "Siglo XI · restos recuperados",
+          "eu": "XI. mendea · berreskuratutako aztarnak"
+        },
+        "title": {
+          "es": "La batalla sin crónica",
+          "eu": "Kronikarik gabeko gudua"
+        },
+        "lead": {
+          "es": "Tradición · Una tradición sitúa en Gasteiz una batalla de Sancho Garcés II Abarca en el año 981.",
+          "eu": "Tradizioa · Tradizio batek Antso Gartzez II.a Abarkaren gudu bat kokatzen du Gasteizen 981. urtean."
+        },
+        "body": {
+          "es": "Hecho documentado · La arqueología de la colina muestra cambios en el siglo X. Los investigadores de la UPV/EHU advierten de que falta un testimonio escrito de la época que confirme esa batalla.",
+          "eu": "Dokumentatutako datua · Muinoaren arkeologiak X. mendeko aldaketak erakusten ditu. EHUko ikertzaileek ohartarazi dute ez dagoela gudua baieztatzen duen garaiko idatzizko lekukotasunik."
+        },
+        "end": {
+          "es": "Una transformación del poblado admite varias explicaciones. Por eso 981 figura aquí como parte del relato.",
+          "eu": "Herrixkaren aldaketa hainbat modutan azal daiteke. Horregatik 981 urtea kontakizunaren barruan ageri da hemen."
+        },
+        "look": {
+          "es": "Busca el espacio interior de la manzana entre Correría y Fray Zacarías, no la calzada.",
+          "eu": "Bilatu Hedegile eta Frai Zacarias arteko etxadiaren barrualdea, ez galtzada."
+        },
+        "links": [
+          "https://www.catedralvitoria.eus/es/actualidad/1447/visitas-a-la-antigua-muralla-medieval-s-xi-de-la-c",
+          "https://www.catedralvitoria.eus/es/restauracion-patrimonio/14/excavacion-arqueologica-1997-2007/"
+        ],
+        "citation": "UPV/EHU · Los orígenes de Gasteiz II (2018)",
+        "aliases": [
+          "leyenda",
+          "kondaira"
+        ],
+        "photo": "centro-57343-0",
+        "date": {
+          "es": "1940–1960 (aprox.)",
+          "eu": "1940–1960 (gutxi gorabehera)"
+        },
+        "credit": "López de Guereñu",
+        "alt": {
+          "es": "Entorno de la muralla en Fray Zacarías Martínez. La tapia del jardín que aparece en la foto no es el lienzo medieval.",
+          "eu": "Harresiaren ingurua Frai Zacarias Martinez kalean. Argazkiko lorategiko horma ez da Erdi Aroko harresia."
+        },
+        "original": "https://photo.araba.eus/s/photoaraba/item/57343"
+      }
+    ]
+  },
+  {
+    "id": "archivo",
+    "title": {
+      "es": "Vidas de archivo",
+      "eu": "Artxiboko bizitzak"
+    },
+    "items": [
+      {
+        "id": "vg-magdalena",
+        "place": "convento-magdalena",
+        "sortYear": 1650,
+        "name": {
+          "es": "Convento de la Magdalena",
+          "eu": "Magdalena komentua"
+        },
+        "period": {
+          "es": "Antes de la Catedral Nueva",
+          "eu": "Katedral Berria egin aurretik"
+        },
+        "title": {
+          "es": "La fuga de las monjas de la Magdalena",
+          "eu": "Magdalenako mojen ihesa"
+        },
+        "lead": {
+          "es": "Seis carros salieron de Vitoria de madrugada. Dentro viajaban dieciocho carmelitas descalzas. Querían llegar a Logroño antes de que la ciudad pudiera hacerlas volver.",
+          "eu": "Sei gurdi irten ziren Gasteiztik goizaldean. Barruan hemezortzi karmeldar oinuts zihoazen. Hiriak itzularazi aurretik Logroñora iritsi nahi zuten."
+        },
+        "body": {
+          "es": "Iñaki Bazán sitúa la partida el 3 de diciembre de 1650. Las religiosas estaban enfrentadas con el Ayuntamiento por el destino del convento de San Antonio. La lluvia y el barro las detuvieron en La Puebla de Arganzón.",
+          "eu": "Iñaki Bazánek 1650eko abenduaren 3an kokatzen du irteera. Mojak Udalarekin auzitan zeuden San Antonio komentuaren erabileragatik. Euriak eta lokatzak Argantzunen geldiarazi zituzten."
+        },
+        "end": {
+          "es": "Las obligaron a regresar, pero el pleito cambió el desenlace. En 1651 pudieron marcharse definitivamente. El episodio está documentado en la historia del convento.",
+          "eu": "Itzultzera behartu zituzten, baina auziak amaiera aldatu zuen. 1651n behin betiko alde egin ahal izan zuten. Gertakaria komentuaren historian dokumentatuta dago."
+        },
+        "look": {
+          "es": "Compara la parcela en el plano de 1888 con la planta de la catedral actual.",
+          "eu": "Alderatu 1888ko planoko orubea egungo katedralaren oinplanoarekin."
+        },
+        "links": [
+          "https://www.vitoria-gasteiz.org/docs/wb021/contenidosEstaticos/adjuntos/es/29/90/62990.pdf#page=130"
+        ],
+        "citation": "Iñaki Bazán · Gaceta Municipal de Vitoria-Gasteiz 136 (1999), 20–21",
+        "aerial": "city/detail/2025/2-2.webp",
+        "xy": [
+          17.11,
+          83.95
         ],
         "date": {
           "es": "Entorno en 2025",

@@ -15,7 +15,7 @@ const Ehun=(()=>{
  const catalog=groups.flatMap(g=>g.items.map(s=>({...s,group:g.id,
   year:s.start??(s.end?s.sortYear:s.id==='espetxea'?1879:Number(s.date.es.match(/\d{4}/)?.[0]||0))})));
  const find=id=>catalog.find(s=>s.id===id);
- const featured=['espetxea','naiperas','lasarte','vg-estadio-mendizorrotza','azoka','loma','museos','san-prudentzio','ihurre','vg-teatro-principal','ochoa','vg-virgen-blanca','zaramaga','vg-portalon','vg-florida','vg-cine-samaniego-1959','vg-casa-dehesa-olarizu-1727','vg-muralla','vg-florida-wynton-marsalis-jazz-2006'];
+ const featured=['espetxea','vg-magdalena','naiperas','lasarte','vg-estadio-mendizorrotza','azoka','loma','museos','san-prudentzio','ihurre','vg-teatro-principal','ochoa','vg-virgen-blanca','zaramaga','vg-portalon','vg-florida','vg-cine-samaniego-1959','vg-casa-dehesa-olarizu-1727','vg-muralla','vg-florida-wynton-marsalis-jazz-2006'];
  const ordered=[...featured.map(find),...catalog.filter(s=>!featured.includes(s.id))];
  const href=(s,l)=>s.cover?'istorioak/'+s.id+'-'+l+'.html':'#kaleak/'+s.id;
  const image=s=>s.cover||s.aerial||'city/photos/'+s.photo+'.webp';

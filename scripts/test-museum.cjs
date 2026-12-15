@@ -9,7 +9,7 @@ const places=new Set(require('../dist/city/history-layers.json').phases.flatMap(
 const photos=require('../dist/city/photos.json').photos;
 const images=new Set(photos.map(p=>p.id));
 const section=groups.flatMap(g=>g.places);
-assert.equal(section.length,106);
+assert.equal(section.length,109);
 assert.equal(new Set(section).size,section.length);
 for(const id of section)assert(places.has(id),id);
 for(const g of groups){
