@@ -3,7 +3,14 @@ const run=vm.createContext({setInterval:()=>{}});
 for(const f of ['story-index','kaleak-data','ehun-data','ehun'])vm.runInContext(fs.readFileSync(__dirname+'/../dist/'+f+'.js','utf8'),run);
 const {ordered,daily,questions,press}=vm.runInContext('Ehun',run);
 const n=ordered.length;
-assert(n>=107);
+assert(n>=135);
+for(const [id,min] of [['leyendas',8],['personas',8],['calles-val',10]]){
+ const rows=ordered.filter(r=>r.group===id);
+ assert(rows.length>=min,id);
+ assert(rows.every(r=>r.citation&&r.links.length),id);
+ if(id==='leyendas')assert(rows.every(r=>r.lead.es.startsWith('Tradición')&&r.body.eu.startsWith('Dokumentatutako')));
+ if(id==='calles-val')assert.equal(new Set(rows.map(r=>r.place)).size,rows.length);
+}
 const ids=new Set(ordered.map(r=>r.id));
 assert.equal(ids.size,n);
 for(const [id] of [...questions,...press])assert(ids.has(id),id);

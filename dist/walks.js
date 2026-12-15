@@ -31,5 +31,19 @@ const walks=[
  ['plaza-general-loma','Abre la foto de 1974. Localiza las letras de Kolkay a la derecha y orienta la plaza con la torre de San Miguel.','Ireki 1974ko argazkia. Aurkitu Kolkay izena eskuinean eta kokatu plaza San Migel dorrearen laguntzaz.'],
  ['postas-del-arrabal','Sigue hacia el este por la antigua calle del Arrabal. En 1825 ya se escribía Postas en un documento.','Jarraitu ekialderantz, garai bateko Errebal kalean barrena. 1825eko agiri batean Postas izena ageri da dagoeneko.'],
  ['fournier-primer-taller-plaza-nueva','Entra en la Plaza Nueva y busca el número 5. Cerca de aquí empezó a imprimir Heraclio Fournier en 1870.','Sartu Plaza Berrian eta bilatu 5. zenbakia. Hemendik gertu hasi zen Heraclio Fournier inprimatzen 1870ean.'],
- ['edificio-correos-postas-1928','Terminamos en Postas, 9. Cuando la oficina de Correos abrió aquí en 1928, la calle llevaba más de un siglo con ese nombre.','Posta kaleko 9an amaituko dugu. 1928an posta bulegoa hemen zabaldu zenean, kaleak mende bat baino gehiago zeraman izen horrekin.']]}
+ ['edificio-correos-postas-1928','Terminamos en Postas, 9. Cuando la oficina de Correos abrió aquí en 1928, la calle llevaba más de un siglo con ese nombre.','Posta kaleko 9an amaituko dugu. 1928an posta bulegoa hemen zabaldu zenean, kaleak mende bat baino gehiago zeraman izen horrekin.']]},
+ {id:'zaramaga',cover:'zaramaga-99737-0',name:{es:'Zaramaga industrial',eu:'Zaramaga industriala'},stops:[
+ ['mercado-ganado-zaramaga-plaza-tres-marzo','Localiza el antiguo mercado y busca en la foto los bloques de viviendas.','Kokatu azoka zaharra eta bilatu etxebizitza blokeak argazkian.'],
+ ['forjas-alavesas-zaramaga','Compara el tamaño de las naves con el de las manzanas de viviendas.','Alderatu lantegien eta etxebizitza etxadien tamaina.'],
+ ['pabellones-portal-gamarra-27-2011','Termina en el Portal de Gamarra. ¿Qué trazado conserva el acceso a la zona industrial?','Amaitu Gamarrako Atean. Zer trazadura du industrialderako sarbideak?']]},
+ {id:'armentia-lasarte',cover:'armentia-basilica-portada-59892',name:{es:'De Armentia a Lasarte',eu:'Armentiatik Lasartera'},stops:[
+ ['palacio-casa-del-santo-armentia-1806','Empieza en la Casa del Santo y busca la fachada que da al camino.','Hasi Santuaren Etxean eta bilatu bidera ematen duen fatxada.'],
+ ['basilica-san-prudencio-san-andres-armentia','Rodea la basílica por las campas. Sigue caminos públicos señalizados hacia Lasarte.','Inguratu basilika zelaietatik. Jarraitu Lasarterako bide publiko seinaleztatuei.'],
+ ['iglesia-asuncion-lasarte','En Lasarte busca las figuras de la Anunciación en la ficha de la iglesia.','Lasarten bilatu Deikundeko irudiak elizaren fitxan.'],
+ ['bolera-concejil-lasarte','Termina en la bolera. ¿Qué actividad reunía aquí al vecindario?','Amaitu bolatokian. Zer jarduerak elkartzen zituen auzotarrak?']]},
+ {id:'judimendi-adurtza',cover:'judimendi-campa-1959',name:{es:'De Judimendi a Adurtza',eu:'Judimenditik Adurtzara'},stops:[
+ ['judimendi-parque-memoria','Compara la campa de 1959 con el parque y busca el monolito.','Alderatu 1959ko landa eta parkea, eta bilatu monolitoa.'],
+ ['puente-san-cristobal-1935','Sigue los pasos peatonales hacia el puente. Localiza la línea del tren.','Jarraitu oinezkoentzako bidea zubirantz. Bilatu trenbidea.'],
+ ['plazuela-de-los-naipes-adurtza','Encuentra en el nombre de la plazuela la huella de Fournier.','Bilatu Fournierren aztarna plazatxoaren izenean.'],
+ ['mercado-de-adurtza','Busca los locales a pie de calle. ¿Cómo se accedía al interior de la manzana?','Bilatu kaleko lokalak. Nondik sartzen zen jendea etxadi barrura?']]}
 ];

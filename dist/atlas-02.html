@@ -561,6 +561,12 @@ function index(){
   const collection=tag('a',t('Los '+vanished.length+' lugares de la colección →','Bildumako '+vanished.length+' lekuak →'));
   collection.href='./?lang='+lang+'#memory';info.append(collection);
  }
+ if(theme==='heritage'){
+  const all=entries.filter(e=>e.phase&&e.phase!=='murals');
+  const omitted=all.filter(e=>['barrios','calles'].includes(e.category)).length;
+  const art=entries.filter(e=>e.phase==='murals').length;
+  info.append(tag('p',t('Patrimonio reúne '+group().length+' puntos. De las '+all.length+' fichas se excluyen '+omitted+' calles y barrios y se añaden '+art+' murales.', 'Ondareak '+group().length+' puntu ditu. '+all.length+' fitxetatik kale eta auzoen '+omitted+' fitxa kendu eta '+art+' horma irudi gehitu dira.')));
+ }
  if(theme==='shops')info.append(tag('p',t('Cuatro paradas entre 1955 y 1960. Abre una foto para descubrir qué se vendía tras el cristal.','Lau geldialdi 1955etik 1960ra. Ireki argazki bat kristalaren atzean zer saltzen zen ikusteko.')));
  if(phase)info.append(tag('strong',txt(phase.date)),tag('p',txt(phase.desc)));
  if(theme==='lost')info.append(tag('p',t('Las marcas identifican lugares de todas las épocas. Los volúmenes naranjas solo aparecen en años con evidencia.','Markek garai guztietako lekuak adierazten dituzte. Bolumen laranjak datuak dauden urteetan baino ez dira agertzen.')));

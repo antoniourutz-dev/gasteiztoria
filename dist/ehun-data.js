@@ -4183,6 +4183,994 @@ const ehunData = [
           "eu": "Gaur egungo inguruaren aireko irudia"
         },
         "original": "https://www.geo.euskadi.eus/"
+      },
+      {
+        "id": "vg-guerra-civil",
+        "place": "salburua",
+        "sortYear": 1936,
+        "name": {
+          "es": "Salburua",
+          "eu": "Salburua"
+        },
+        "period": {
+          "es": "Desde comienzos del siglo XXI",
+          "eu": "XXI. mendearen hasieratik"
+        },
+        "title": {
+          "es": "Guerra Civil y posguerra en Vitoria, 1936–1939 y después",
+          "eu": "Gerra Zibila eta gerraostea Gasteizen, 1936–1939 eta ondoren"
+        },
+        "lead": {
+          "es": "Antes de los bloques y las balsas recuperadas, en Salburua hubo un aeródromo. El 26 de septiembre de 1936 llegaron allí aviadores y mecánicos de la Alemania nazi.",
+          "eu": "Etxeak eta urmael berreskuratuak baino lehen, aireportu bat egon zen Salburuan. 1936ko irailaren 26an Alemania naziko hegazkinlariak eta mekanikariak iritsi ziren bertara."
+        },
+        "body": {
+          "es": "En la ciudad, los sublevados requisaron parte del colegio de las Carmelitas del Sagrado Corazón. Mujeres contrarias a la sublevación fueron retenidas allí. El estudio municipal recoge testimonios orales sobre lo sucedido tras esas puertas.",
+          "eu": "Hirian, matxinatuek Bihotz Sakratuko Karmeldarren ikastetxearen zati bat hartu zuten. Altxamenduaren aurkako emakumeak atxiki zituzten han. Udal ikerketak ate haien atzean gertatutakoaren ahozko lekukotasunak bildu ditu."
+        },
+        "end": {
+          "es": "La represión continuó después de 1939. Los expedientes del Tribunal de Responsabilidades Políticas para Álava permiten seguir las sanciones económicas que pesaron sobre las familias. La foto muestra el barrio décadas después.",
+          "eu": "Errepresioak 1939tik aurrera ere iraun zuen. Arabako Erantzukizun Politikoen Auzitegiko espedienteetan familiei ezarritako diru zigorrak azter daitezke. Argazkiak auzoa hamarkada batzuk geroago erakusten du."
+        },
+        "look": {
+          "es": "Compara 2001 con 2025 y busca el encuentro entre las manzanas y el parque.",
+          "eu": "Alderatu 2001 eta 2025, eta bilatu etxadiak eta parkea non elkartzen diren."
+        },
+        "links": [
+          "https://www.vitoria-gasteiz.org/docs/wb021/contenidosEstaticos/adjuntos/es/45/62/84562.pdf#page=13",
+          "https://www.vitoria-gasteiz.org/docs/wb021/contenidosEstaticos/adjuntos/es/45/62/84562.pdf#page=41",
+          "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=7fe61a6b_1199d92f009__7ff4",
+          "https://ataria.vitoria-gasteiz.org/portal/es/importancia-ecologica-humedales-salburua"
+        ],
+        "citation": "Ayuntamiento de Vitoria-Gasteiz · 13, 41 / Iñaki Gil Basterra · Jurisdicción especial y represión franquista en Álava (1936–1942)",
+        "photo": "salburua-249732-0",
+        "date": {
+          "es": "09.07.2006",
+          "eu": "09.07.2006"
+        },
+        "credit": "Arabako Foru Aldundia / Diputación Foral de Álava · autor no indicado",
+        "alt": {
+          "es": "Reportaje de la Diputación en Salburua.",
+          "eu": "Aldundiaren erreportajea Salburuan."
+        },
+        "original": "https://photo.araba.eus/s/photoaraba/item/249732"
+      }
+    ]
+  },
+  {
+    "id": "personas",
+    "title": {
+      "es": "Personajes",
+      "eu": "Pertsonaiak"
+    },
+    "items": [
+      {
+        "id": "vg-julian-zulueta",
+        "place": "palacio-zulueta-senda",
+        "sortYear": 1814,
+        "name": {
+          "es": "Palacio Zulueta · Paseo de la Senda",
+          "eu": "Zulueta jauregia · Senda ibilbidea"
+        },
+        "period": {
+          "es": "1902–1903 · casa-hotel",
+          "eu": "1902–1903 · etxe-hotela"
+        },
+        "title": {
+          "es": "Julián de Zulueta y el dinero de Cuba",
+          "eu": "Julian Zulueta eta Kubako dirua"
+        },
+        "lead": {
+          "es": "El apellido de dos palacios vitorianos obliga a mirar al otro lado del Atlántico. Julián de Zulueta nació en Anúcita en 1814 y emigró a Cuba.",
+          "eu": "Gasteizko bi jauregitako abizenak Atlantikoaren beste aldera begiratzera garamatza. Julian Zulueta Anuntzetan jaio zen 1814an eta Kubara joan zen."
+        },
+        "body": {
+          "es": "Fue alcalde de La Habana y propietario de grandes explotaciones. La trata de personas esclavizadas formó parte de los negocios con los que reunió su fortuna.",
+          "eu": "Habanako alkatea eta lur sail handien jabea izan zen. Esklabo bihurtutako pertsonen salerosketaren bidez ere aberastu zen."
+        },
+        "end": {
+          "es": "Quien promovió el palacio de la Senda fue Alfredo de Zulueta. La casa es una entrada a la historia de la familia y a la procedencia de su riqueza.",
+          "eu": "Alfredo Zuluetak sustatu zuen Zidorreko jauregia. Etxeak familiaren historia eta aberastasunaren jatorria ezagutzeko aukera ematen du."
+        },
+        "look": {
+          "es": "Compara 1888 y 1932: localiza el jardín junto al paseo y distingue esta parcela de la del museo.",
+          "eu": "Alderatu 1888 eta 1932: kokatu lorategia pasealekuaren ondoan eta bereizi lursail hori museoarenetik."
+        },
+        "links": [
+          "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=a810c37_125fceffe0c__7fda",
+          "https://www.vitoria-gasteiz.org/wb004/docs/es/Acta-2818.pdf#page=24"
+        ],
+        "citation": "Museo de Bellas Artes de Álava · Julián de Zulueta",
+        "aerial": "city/detail/2025/2-3.webp",
+        "xy": [
+          17.44,
+          4.22
+        ],
+        "date": {
+          "es": "Entorno en 2025",
+          "eu": "Ingurua 2025ean"
+        },
+        "credit": "geoEuskadi · Eusko Jaurlaritza / Gobierno Vasco",
+        "alt": {
+          "es": "Vista aérea del entorno actual",
+          "eu": "Gaur egungo inguruaren aireko irudia"
+        },
+        "original": "https://www.geo.euskadi.eus/"
+      },
+      {
+        "id": "vg-elvira-zulueta",
+        "place": "augustin-zulueta",
+        "sortYear": 1912,
+        "name": {
+          "es": "Palacio Augustin Zulueta",
+          "eu": "Augustin Zulueta jauregia"
+        },
+        "period": {
+          "es": "1912 · residencia / 1942 · museo",
+          "eu": "1912 · bizilekua / 1942 · museoa"
+        },
+        "title": {
+          "es": "Elvira Zulueta, antes del museo",
+          "eu": "Elvira Zulueta, museoaren aurretik"
+        },
+        "lead": {
+          "es": "En las salas que hoy se recorren para ver pintura, Elvira Zulueta y Ricardo Augustin imaginaron su casa.",
+          "eu": "Gaur margolanak ikusteko zeharkatzen ditugun aretoetan etxea irudikatu zuten Elvira Zuluetak eta Ricardo Augustinek."
+        },
+        "body": {
+          "es": "El matrimonio encargó el palacio a Julián de Apraiz y Javier de Luque. La residencia data de 1912. Elvira murió en 1917.",
+          "eu": "Senar-emazteek Julian Apraizi eta Javier Lukeri agindu zieten jauregia egitea. Egoitza 1912koa da. Elvira 1917an hil zen."
+        },
+        "end": {
+          "es": "La Diputación adquirió el inmueble en 1941. En el recorrido entre el jardín y la entrada aún se lee el paso de casa particular a museo.",
+          "eu": "Aldundiak 1941ean erosi zuen eraikina. Lorategitik sarrerara etxe pribatua museo nola bihurtu zen igartzen da oraindik."
+        },
+        "look": {
+          "es": "Observa el jardín y las villas del paseo. Contrastan con las manzanas más densas de la calle Dato.",
+          "eu": "Begiratu pasealekuko lorategiari eta etxeei. Dato kaleko etxadi trinkoagoekin kontrastea egiten dute."
+        },
+        "links": [
+          "https://web.araba.eus/documents/d/araba/museos-divulgativo-2020-castellano-pdf#page=8"
+        ],
+        "citation": "Museo de Bellas Artes de Álava · Palacio Augustin-Zulueta",
+        "photo": "augustin-bellas-artes-1951-25385",
+        "date": {
+          "es": "1951 (catálogo)",
+          "eu": "1951 (katalogoa)"
+        },
+        "credit": "Alberto Schommer Koch",
+        "alt": {
+          "es": "La imagen de 1951 muestra el palacio ya convertido en museo y el jardín que lo rodea.",
+          "eu": "1951ko irudiak jauregia erakusten du, ordurako museo bihurtua, inguruko lorategiarekin batera."
+        },
+        "original": "https://photo.araba.eus/s/photoaraba/item/159990"
+      },
+      {
+        "id": "vg-heraclio",
+        "place": "fournier-primer-taller-plaza-nueva",
+        "sortYear": 1870,
+        "name": {
+          "es": "Primer taller de Fournier · Plaza Nueva",
+          "eu": "Fournierren lehen tailerra · Plaza Berria"
+        },
+        "period": {
+          "es": "1870 · inicio de la imprenta",
+          "eu": "1870 · inprentaren hasiera"
+        },
+        "title": {
+          "es": "Heraclio Fournier sale de la plaza",
+          "eu": "Heraclio Fournier plazatik irten zen"
+        },
+        "lead": {
+          "es": "Para encontrar el comienzo de la empresa de naipes conviene mirar los locales pequeños de la Plaza Nueva.",
+          "eu": "Karta enpresaren hasiera aurkitzeko Plaza Berriko lokal txikiei erreparatu behar zaie."
+        },
+        "body": {
+          "es": "Heraclio Fournier empezó a imprimir en Vitoria en 1870. En 1887 instaló vivienda y fábrica en Manuel Iradier.",
+          "eu": "Heraclio Fournier 1870ean hasi zen Gasteizen inprimatzen. 1887an etxea eta lantegia Manuel Iradier kalean jarri zituen."
+        },
+        "end": {
+          "es": "Hay una tercera dirección en la historia de la empresa. La fábrica de San Cristóbal abrió en 1948, ya en otra generación.",
+          "eu": "Enpresaren historian hirugarren helbide bat ere bada. San Kristobalgo lantegia 1948an ireki zen, beste belaunaldi batean."
+        },
+        "look": {
+          "es": "Bajo los soportales, distingue el local del centro de la plaza. Después localiza las dos sedes fabriles en el mapa.",
+          "eu": "Arkupeetan, bereizi lokala plazaren erdigunetik. Gero kokatu mapan bi lantegiak."
+        },
+        "links": [
+          "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=u_704bb4b8_154e61e7562__7d8e",
+          "https://historiasdevitoriagasteiz.eu/heraclio-fournier-gonzalez-y-la-fabrica-de-naipes-fournier-vitoria/"
+        ],
+        "citation": "Museo Fournier de Naipes de Álava",
+        "aerial": "city/detail/2025/2-2.webp",
+        "xy": [
+          41.65,
+          81.77
+        ],
+        "date": {
+          "es": "Entorno en 2025",
+          "eu": "Ingurua 2025ean"
+        },
+        "credit": "geoEuskadi · Eusko Jaurlaritza / Gobierno Vasco",
+        "alt": {
+          "es": "Vista aérea del entorno actual",
+          "eu": "Gaur egungo inguruaren aireko irudia"
+        },
+        "original": "https://www.geo.euskadi.eus/"
+      },
+      {
+        "id": "vg-escogedoras",
+        "place": "fabrica-fournier-san-cristobal-1948",
+        "sortYear": 1948,
+        "name": {
+          "es": "Fábrica de naipes Fournier · San Cristóbal",
+          "eu": "Fournier karta-fabrika · San Kristobal"
+        },
+        "period": {
+          "es": "1948–1993",
+          "eu": "1948–1993"
+        },
+        "title": {
+          "es": "Las naiperas y el oficio de escoger",
+          "eu": "Kartagileak eta aukeratzeko lanbidea"
+        },
+        "lead": {
+          "es": "¿Quién decidía si una carta estaba lista para entrar en la caja? Una palabra del archivo da una pista. Escogedora.",
+          "eu": "Nork erabakitzen zuen karta kutxan sartzeko prest zegoen? Artxiboko lanbide batek ematen du arrastoa. Aukeratzaileak."
+        },
+        "body": {
+          "es": "Las fotografías del fondo Alfaro-Fournier distinguen la revisión, el corte y el empaquetado. En la sección de revisado las mujeres trabajaban en largas filas de mesas.",
+          "eu": "Alfaro-Fournier funtsaren argazkiek berrikuspena, ebaketa eta paketatzea bereizten dituzte. Berrikuspen sailean mahai ilara luzeetan lan egiten zuten emakumeek."
+        },
+        "end": {
+          "es": "El museo reunió en 2021 imágenes y la investigación de Aritza Sáenz del Castillo. Busca también el reportaje ilustrado sobre las naiperas para ver esas mesas.",
+          "eu": "Museoak 2021ean irudiak eta Aritza Saenz del Castilloren ikerketa bildu zituen. Bilatu kartagileen erreportaje irudiduna ere, mahai horiek ikusteko."
+        },
+        "look": {
+          "es": "Compara 1991 y 1998 para seguir el paso de las naves a las viviendas. La fotografía de 1948 ayuda a reconocer el volumen curvo de la esquina y los patios entre naves.",
+          "eu": "Alderatu 1991 eta 1998, pabiloiak etxebizitzek nola ordezkatu zituzten ikusteko. 1948ko argazkian izkinako fatxada kurbatua eta pabiloien arteko patioak antzeman daitezke."
+        },
+        "links": [
+          "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=u_704bb4b8_154e61e7562__7d85",
+          "https://www.vitoria-gasteiz.org/wb021/was/we001Action.do?accionWe001=adjunto&idioma=en&nombre=70581.pdf"
+        ],
+        "citation": "Photo Araba · Alfaro-Fournier / Aritza Sáenz del Castillo (2021)",
+        "photo": "fabrica-fournier-san-cristobal-286785",
+        "date": {
+          "es": "1948",
+          "eu": "1948"
+        },
+        "credit": "Fondo Alfaro-Fournier (autor no indicado)",
+        "alt": {
+          "es": "Vista aérea oblicua del edificio de San Cristóbal: se distingue la esquina curva con el rótulo Fournier, las cubiertas y los patios de la fábrica.",
+          "eu": "San Kristobaleko eraikinaren aireko ikuspegi zeiharra: izkina kurbatua, Fournier errotulua, estalkiak eta fabrikako patioak bereizten dira."
+        },
+        "original": "https://photo.araba.eus/s/photoaraba/item/286785"
+      },
+      {
+        "id": "vg-celedones",
+        "place": "plaza-nueva",
+        "sortYear": 1957,
+        "name": {
+          "es": "Plaza Nueva",
+          "eu": "Plaza Berria"
+        },
+        "period": {
+          "es": "Finales del siglo XVIII",
+          "eu": "XVIII. mendearen amaiera"
+        },
+        "title": {
+          "es": "Los cinco Celedones de carne y hueso",
+          "eu": "Bost gizon Zeledonen azalean"
+        },
+        "lead": {
+          "es": "El muñeco baja una vez al año. Detrás del saludo desde la balconada hay relevos, incluido uno que duró una sola fiesta.",
+          "eu": "Panpina urtean behin jaisten da. Balkoiko agurraren atzean hainbat errelebo izan dira, tartean jai bakarra iraun zuen bat."
+        },
+        "body": {
+          "es": "José Luis Isasi fue el primero. Enrique Orive lo sustituyó en 1976. Después llegaron Iñaki Landa y Gorka Ortiz de Urbina.",
+          "eu": "Jose Luis Isasi izan zen lehena. 1976an Enrique Orivek ordezkatu zuen. Ondoren Iñaki Landa eta Gorka Ortiz de Urbina iritsi ziren."
+        },
+        "end": {
+          "es": "El 1 de agosto de 2024 Iñaki Kerejazu recibió el paraguas y la bota de vino de manos de la alcaldesa. Faltaban tres días para su primera bajada.",
+          "eu": "2024ko abuztuaren 1ean Iñaki Kerejazuk aterkia eta zahatoa jaso zituen alkatearen eskutik. Hiru egun falta ziren haren lehen jaitsierarako."
+        },
+        "look": {
+          "es": "En el plano de 1888 se distingue el cuadrado de la plaza junto al espacio abierto de la Virgen Blanca.",
+          "eu": "1888ko planoan, plazaren karratua Andre Maria Zuriaren gune irekiaren ondoan bereizten da."
+        },
+        "links": [
+          "https://blogs.vitoria-gasteiz.org/medios/2024/08/01/alkateak-aterkia-eta-zahatoa-eman-dizkio-zeledon-berriari/",
+          "https://datoeconomico.com/wp-content/uploads/2024/07/suplemento-LA-BLANCA-2024.pdf#page=4",
+          "https://www.vitoria-gasteiz.org/http/wb021/contenidosEstaticos/especial/peri/2025/PERI_CM_Inicial_1a_Memoria_informativa.pdf#page=20",
+          "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=a810c37_125fceffe0c__7fc7"
+        ],
+        "citation": "La Blanca 2024 · Dato Económico / Gasteizko Udala",
+        "photo": "plaza-nueva",
+        "date": {
+          "es": "1905 (catálogo)",
+          "eu": "1905 (katalogoa)"
+        },
+        "credit": "Pío Luis Larrañaga",
+        "alt": {
+          "es": "La postal muestra el quiosco en el centro, con los soportales y la fachada del Ayuntamiento al fondo.",
+          "eu": "Postalean erdiko kioskoa ageri da; atzean, arkupeak eta udaletxearen fatxada."
+        },
+        "original": "https://photo.araba.eus/s/photoaraba/item/117643"
+      },
+      {
+        "id": "vg-olaguibel",
+        "place": "arquillos",
+        "sortYear": null,
+        "name": {
+          "es": "Los Arquillos",
+          "eu": "Arkupeak"
+        },
+        "period": {
+          "es": "Transición de los siglos XVIII y XIX",
+          "eu": "XVIII. eta XIX. mendeen arteko aldaketa"
+        },
+        "title": {
+          "es": "Olaguíbel y el problema de la cuesta",
+          "eu": "Olagibel eta aldaparen arazoa"
+        },
+        "lead": {
+          "es": "¿Cómo prolongar una ciudad cuando se acaba la colina? Justo Antonio de Olaguíbel tuvo que pensar a dos alturas.",
+          "eu": "Nola zabaldu hiria muinoa amaitzen denean? Justo Antonio Olagibelek bi altueratan pentsatu behar izan zuen."
+        },
+        "body": {
+          "es": "En el borde sur de la villa, la Plaza Nueva y los Arquillos articularon la salida hacia el llano. Los soportales permiten caminar sobre el nivel de las calles inferiores.",
+          "eu": "Hiribilduaren hegoaldean, Plaza Berriak eta Arkupeek lautadarako irteera antolatu zuten. Arkupeetatik beheko kaleen gainetik ibil daiteke."
+        },
+        "end": {
+          "es": "Recorre primero la galería y vuelve por debajo. Desde la segunda posición se ve qué sostiene el paseo de arriba.",
+          "eu": "Ibili lehenik galerian eta itzuli behetik. Bigarren ikuspegitik goiko pasealekuari zerk eusten dion ikusiko duzu."
+        },
+        "look": {
+          "es": "Busca la franja estrecha entre las plazas de España y del Machete: ahí se entiende la conexión.",
+          "eu": "Bilatu Espainia eta Aihotz plazen arteko zerrenda estua: hor ulertzen da lotura."
+        },
+        "links": [
+          "https://www.vitoria-gasteiz.org/http/wb021/contenidosEstaticos/especial/peri/2025/PERI_CM_Inicial_1a_Memoria_informativa.pdf#page=20",
+          "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=a810c37_125fceffe0c__7fc7"
+        ],
+        "citation": "Ayuntamiento de Vitoria-Gasteiz · Los Arquillos",
+        "aerial": "city/detail/2025/2-2.webp",
+        "xy": [
+          42.28,
+          77.71
+        ],
+        "date": {
+          "es": "Entorno en 2025",
+          "eu": "Ingurua 2025ean"
+        },
+        "credit": "geoEuskadi · Eusko Jaurlaritza / Gobierno Vasco",
+        "alt": {
+          "es": "Vista aérea del entorno actual",
+          "eu": "Gaur egungo inguruaren aireko irudia"
+        },
+        "original": "https://www.geo.euskadi.eus/"
+      },
+      {
+        "id": "vg-salinas",
+        "place": "villasuso",
+        "sortYear": 1539,
+        "name": {
+          "es": "Palacio de Villa Suso",
+          "eu": "Villasuso jauregia"
+        },
+        "period": {
+          "es": "Siglo XVI · palacio renacentista",
+          "eu": "XVI. mendea · jauregi errenazentista"
+        },
+        "title": {
+          "es": "Martín de Salinas construye junto a la muralla",
+          "eu": "Martin Salinasek harresi ondoan eraiki zuen"
+        },
+        "lead": {
+          "es": "Un embajador eligió para su casa el borde de la vieja defensa de la ciudad.",
+          "eu": "Enbaxadore batek hiriko defentsa zaharraren ertza aukeratu zuen etxea eraikitzeko."
+        },
+        "body": {
+          "es": "Martín de Salinas, representante de Fernando de Habsburgo en la corte imperial, encargó hacia 1539 el palacio de Villa Suso.",
+          "eu": "Martin Salinasek, Fernando Habsburgokoaren ordezkariak enperadorearen gortean, 1539 inguruan agindu zuen Goiuri jauregia egitea."
+        },
+        "end": {
+          "es": "La relación entre el palacio y el desnivel se aprecia mejor si se buscan sus fachadas desde alturas distintas.",
+          "eu": "Jauregiaren eta maldaren arteko lotura hobeto ikusten da fatxadei altuera desberdinetatik begiratuta."
+        },
+        "look": {
+          "es": "Localiza el volumen sobre la Plaza del Machete y compáralo con la posición de San Miguel.",
+          "eu": "Kokatu eraikina Aihotz plazaren gainean, eta alderatu San Migelen kokapenarekin."
+        },
+        "links": [
+          "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=715b00df_124c7f20b68__7fa2",
+          "https://www.vitoria-gasteiz.org/docs/wb021/contenidosEstaticos/adjuntos/es/88/93/88893.pdf#page=10"
+        ],
+        "citation": "Gobierno Vasco · Patrimonio Cultural Vasco · Palacio Villasuso",
+        "aerial": "city/detail/2025/2-2.webp",
+        "xy": [
+          40.0,
+          74.37
+        ],
+        "date": {
+          "es": "Entorno en 2025",
+          "eu": "Ingurua 2025ean"
+        },
+        "credit": "geoEuskadi · Eusko Jaurlaritza / Gobierno Vasco",
+        "alt": {
+          "es": "Vista aérea del entorno actual",
+          "eu": "Gaur egungo inguruaren aireko irudia"
+        },
+        "original": "https://www.geo.euskadi.eus/"
+      },
+      {
+        "id": "vg-fernan",
+        "place": "escoriaza",
+        "sortYear": null,
+        "name": {
+          "es": "Palacio Escoriaza-Esquivel",
+          "eu": "Eskoriatza-Eskibel jauregia"
+        },
+        "period": {
+          "es": "Primera mitad del siglo XVI",
+          "eu": "XVI. mendearen lehen erdia"
+        },
+        "title": {
+          "es": "Fernán López de Escoriaza, médico de corte",
+          "eu": "Fernan Lopez Eskoriatza, gorteko sendagilea"
+        },
+        "lead": {
+          "es": "El nombre del palacio reúne dos apellidos. Para entenderlos hay que seguir una carrera médica por varias cortes europeas.",
+          "eu": "Jauregiaren izenak bi abizen biltzen ditu. Ulertzeko, sendagile baten ibilbideari jarraitu behar zaio Europako hainbat gortetan."
+        },
+        "body": {
+          "es": "Fernán López de Escoriaza ejerció en Inglaterra y al servicio de Carlos V. Junto con Victoria de Anda y Esquivel promovió en Vitoria el palacio renacentista.",
+          "eu": "Fernan Lopez Eskoriatzak Ingalaterran eta Karlos V.aren zerbitzuan lan egin zuen. Victoria Anda Eskibelekin batera Gasteizko jauregi errenazentista sustatu zuen."
+        },
+        "end": {
+          "es": "Al volver a la portada, recuerda a los dos promotores. El edificio conserva juntos sus nombres y la huella de aquel recorrido.",
+          "eu": "Itzuli atarira eta gogoratu bi sustatzaileak. Eraikinak bien izenak eta ibilbide haren aztarna gordetzen ditu."
+        },
+        "look": {
+          "es": "Sigue el borde occidental del cerro y busca su proximidad al tramo de muralla recuperado.",
+          "eu": "Jarraitu muinoaren mendebaldeko ertza, eta begiratu berreskuratutako harresi-atalarekiko hurbiltasuna."
+        },
+        "links": [
+          "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=u_5e05f27d_12fb93f3385__7fb9",
+          "https://www.vitoria-gasteiz.org/docs/wb021/contenidosEstaticos/adjuntos/es/07/98/90798.pdf#page=3"
+        ],
+        "citation": "Ayuntamiento de Vitoria-Gasteiz · Palacio Escoriaza-Esquivel",
+        "aerial": "city/detail/2025/2-2.webp",
+        "xy": [
+          35.87,
+          61.34
+        ],
+        "date": {
+          "es": "Entorno en 2025",
+          "eu": "Ingurua 2025ean"
+        },
+        "credit": "geoEuskadi · Eusko Jaurlaritza / Gobierno Vasco",
+        "alt": {
+          "es": "Vista aérea del entorno actual",
+          "eu": "Gaur egungo inguruaren aireko irudia"
+        },
+        "original": "https://www.geo.euskadi.eus/"
+      }
+    ]
+  },
+  {
+    "id": "calles-val",
+    "title": {
+      "es": "Diez calles con Venancio del Val",
+      "eu": "Hamar kale Venancio del Valekin"
+    },
+    "items": [
+      {
+        "id": "vg-adoberias",
+        "place": "hospital-cabello",
+        "sortYear": 1507,
+        "name": {
+          "es": "Hospital de Nuestra Señora del Cabello · emplazamiento aproximado",
+          "eu": "Nuestra Señora del Cabello ospitalea · gutxi gorabeherako kokalekua"
+        },
+        "period": {
+          "es": "Principios del siglo XV–1820",
+          "eu": "XV. mendearen hasiera–1820"
+        },
+        "title": {
+          "es": "Un refugio en el Portal de Barreras",
+          "eu": "Babeslekua Barreras atarian"
+        },
+        "lead": {
+          "es": "Un incendio dejó sin techo a los enfermos del antiguo hospital en 1507.",
+          "eu": "1507an sute batek ospitale zaharreko gaixoak aterperik gabe utzi zituen."
+        },
+        "body": {
+          "es": "Del Val sitúa la acogida en las Adoberías, en el tramo de la actual Independencia que llamaban Portal de Barreras.",
+          "eu": "Del Valen arabera, Adoberias eraikinean hartu zituzten, gaurko Independentzia kaleko Barreras atarian."
+        },
+        "end": {
+          "es": "Es una dirección pasajera en la larga historia del hospital.",
+          "eu": "Behin-behineko helbidea izan zen ospitalearen historia luzean."
+        },
+        "look": {
+          "es": "Localiza el paso de Nuestra Señora del Cabello, detrás de Correos: el nombre conserva la memoria del hospital.",
+          "eu": "Bilatu Nuestra Señora del Cabello kale estua Correosen atzean: izenak ospitalearen oroimena gordetzen du."
+        },
+        "links": [
+          "https://www.euskaltzaindia.eus/dok/iker_jagon_tegiak/72671-01.pdf#page=65",
+          "https://www.vitoria-gasteiz.org/docs/wb021/contenidosEstaticos/adjuntos/es/71/22/97122.pdf#page=6",
+          "https://osaraba.eus/es/breve-historia-del-hospital-santiago-apostol-de-vitoria-gasteiz/"
+        ],
+        "citation": "Venancio del Val · Calles vitorianas (1979), 400 · apud H. Knörr / E. Martínez de Madina, Toponimia de Vitoria I",
+        "aerial": "city/detail/2025/2-2.webp",
+        "xy": [
+          43.73,
+          81.8
+        ],
+        "date": {
+          "es": "Entorno en 2025",
+          "eu": "Ingurua 2025ean"
+        },
+        "credit": "geoEuskadi · Eusko Jaurlaritza / Gobierno Vasco",
+        "alt": {
+          "es": "Vista aérea del entorno actual",
+          "eu": "Gaur egungo inguruaren aireko irudia"
+        },
+        "original": "https://www.geo.euskadi.eus/"
+      },
+      {
+        "id": "vg-tendedero",
+        "place": "escuela-artes-actual",
+        "sortYear": null,
+        "name": {
+          "es": "Escuela de Artes y Oficios · sede de Peñaflorida",
+          "eu": "Arte eta Lanbide Eskola · Peñafloridako egoitza"
+        },
+        "period": {
+          "es": "1774 · fundación / 1923 · sede marcada",
+          "eu": "1774 · sorrera / 1923 · mapako egoitza"
+        },
+        "title": {
+          "es": "Las huertas de las lavanderas",
+          "eu": "Garbitzaileen baratzeak"
+        },
+        "lead": {
+          "es": "Entre la Escuela de Artes y Oficios y la actual calle Samaniego había ropa tendida.",
+          "eu": "Arte eta Lanbide Eskola eta gaurko Samaniego kalearen artean arropa zegoen esekita."
+        },
+        "body": {
+          "es": "Las lavanderas del lavadero cercano aprovechaban las huertas que rodeaban la escuela.",
+          "eu": "Inguruko garbitokiko emakumeek eskolaren inguruko baratzeak erabiltzen zituzten."
+        },
+        "end": {
+          "es": "El trabajo continuaba al salir del agua. Hacía falta suelo libre para secar la colada.",
+          "eu": "Lana ez zen uretatik ateratzean amaitzen. Arropa lehortzeko leku librea behar zen."
+        },
+        "look": {
+          "es": "Compara la plaza de Peñaflorida y Escoriaza-Esquivel para distinguir dos sedes de la misma institución.",
+          "eu": "Alderatu Peñaflorida plaza eta Eskoriatza-Eskibel jauregia erakunde beraren bi egoitzak bereizteko."
+        },
+        "links": [
+          "https://www.euskaltzaindia.eus/dok/iker_jagon_tegiak/72671-01.pdf#page=69",
+          "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&lang=es&locale=es&uid=u475240a4_14d949fbf6e__7f7d",
+          "https://blogs.vitoria-gasteiz.org/medios/2024/07/19/"
+        ],
+        "citation": "Venancio del Val · Calles vitorianas (1979), 218 · apud H. Knörr / E. Martínez de Madina, Toponimia de Vitoria I",
+        "photo": "artes-oficios-primera-piedra-1919",
+        "date": {
+          "es": "1919 (año atribuido por el archivo)",
+          "eu": "1919 (artxiboak esleitutako urtea)"
+        },
+        "credit": "Gonzalo Busto",
+        "alt": {
+          "es": "Se ve el altar levantado para la ceremonia y, a su izquierda, la tribuna adornada. El archivo vincula el acto con la colocación de la primera piedra de la futura sede.",
+          "eu": "Ekitaldirako prestatutako aldarea ikus daiteke eta, haren ezkerraldean, apaindutako tribuna. Artxiboak geroko egoitzaren lehen harria jartzeko ekitaldiarekin lotzen du argazkia."
+        },
+        "original": "https://photo.araba.eus/s/photoaraba/item/26118"
+      },
+      {
+        "id": "vg-alberca",
+        "place": "provincia",
+        "sortYear": null,
+        "name": {
+          "es": "Plaza de la Provincia",
+          "eu": "Probintzia plaza"
+        },
+        "period": {
+          "es": "Palacio iniciado en 1833",
+          "eu": "Jauregia 1833an hasita"
+        },
+        "title": {
+          "es": "Una alberca en el callejero",
+          "eu": "Uraska bat kale izenetan"
+        },
+        "lead": {
+          "es": "¿Dónde estaba la alberca que dio nombre al callejón de la Alberca Vieja?",
+          "eu": "Non zegoen Alberca Vieja kalexkari izena eman zion uraska?"
+        },
+        "body": {
+          "es": "Del Val la sitúa en las inmediaciones de la plaza de la Provincia y la calle Diputación.",
+          "eu": "Del Valek Probintzia plazaren eta Diputazio kalearen inguruan kokatzen du."
+        },
+        "end": {
+          "es": "El nombre siguió señalando el lugar cuando el servicio ya se había trasladado.",
+          "eu": "Zerbitzua lekuz aldatu ondoren ere izenak kokalekua gogorarazten zuen."
+        },
+        "look": {
+          "es": "Observa el espacio libre delante de la fachada y su cercanía al trazado medieval.",
+          "eu": "Begiratu fatxadaren aurreko eremu irekia eta Erdi Aroko trazadurarekiko hurbiltasuna."
+        },
+        "links": [
+          "https://www.euskaltzaindia.eus/dok/iker_jagon_tegiak/72671-01.pdf#page=70",
+          "https://www.vitoria-gasteiz.org/http/wb021/contenidosEstaticos/especial/20140605/48624_AYTO_Vitoria_Neoclasica_12-12.pdf#page=21"
+        ],
+        "citation": "Venancio del Val · Calles vitorianas (1979), 258 · apud H. Knörr / E. Martínez de Madina, Toponimia de Vitoria I",
+        "photo": "provincia-1925",
+        "date": {
+          "es": "8 de marzo de 1925",
+          "eu": "1925eko martxoaren 8a"
+        },
+        "credit": "Gonzalo Busto",
+        "alt": {
+          "es": "La plaza se llenó durante la visita de Alfonso XIII. Se ven la fachada de la Diputación y la estatua de Mateo Benigno de Moraza.",
+          "eu": "Alfontso XIII.aren bisitan plaza jendez bete zen. Aldundiaren fatxada eta Mateo Benigno Morazaren estatua ikusten dira."
+        },
+        "original": "https://photo.araba.eus/s/photoaraba/item/25548"
+      },
+      {
+        "id": "vg-almacen",
+        "place": "plaza-nueva",
+        "sortYear": 1827,
+        "name": {
+          "es": "Plaza Nueva",
+          "eu": "Plaza Berria"
+        },
+        "period": {
+          "es": "Finales del siglo XVIII",
+          "eu": "XVIII. mendearen amaiera"
+        },
+        "title": {
+          "es": "Un almacén bajo el Ayuntamiento",
+          "eu": "Biltegia udaletxearen azpian"
+        },
+        "lead": {
+          "es": "La alhóndiga tuvo varias direcciones antes de llegar a Manuel Iradier.",
+          "eu": "Alondegiak hainbat helbide izan zituen Manuel Iradier kalera iritsi aurretik."
+        },
+        "body": {
+          "es": "En 1827 pasó de Moraza a la planta baja de la casa consistorial.",
+          "eu": "1827an Moraza kaletik udaletxeko beheko solairura aldatu zuten."
+        },
+        "end": {
+          "es": "Después ocupó la planta baja y el sótano del teatro. Los edificios públicos compartían espacio con las mercancías.",
+          "eu": "Ondoren antzokiko beheko solairua eta sotoa hartu zituen. Salgaiek ere bazuten lekua eraikin publikoetan."
+        },
+        "look": {
+          "es": "En el plano de 1888 se distingue el cuadrado de la plaza junto al espacio abierto de la Virgen Blanca.",
+          "eu": "1888ko planoan, plazaren karratua Andre Maria Zuriaren gune irekiaren ondoan bereizten da."
+        },
+        "links": [
+          "https://www.euskaltzaindia.eus/dok/iker_jagon_tegiak/72671-01.pdf#page=71",
+          "https://www.vitoria-gasteiz.org/http/wb021/contenidosEstaticos/especial/peri/2025/PERI_CM_Inicial_1a_Memoria_informativa.pdf#page=20",
+          "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=a810c37_125fceffe0c__7fc7"
+        ],
+        "citation": "Venancio del Val · Calles vitorianas (1979), 347 · apud H. Knörr / E. Martínez de Madina, Toponimia de Vitoria I",
+        "photo": "plaza-nueva",
+        "date": {
+          "es": "1905 (catálogo)",
+          "eu": "1905 (katalogoa)"
+        },
+        "credit": "Pío Luis Larrañaga",
+        "alt": {
+          "es": "La postal muestra el quiosco en el centro, con los soportales y la fachada del Ayuntamiento al fondo.",
+          "eu": "Postalean erdiko kioskoa ageri da; atzean, arkupeak eta udaletxearen fatxada."
+        },
+        "original": "https://photo.araba.eus/s/photoaraba/item/117643"
+      },
+      {
+        "id": "vg-bastiturri",
+        "place": "fabrica-ajuria",
+        "sortYear": 1930,
+        "name": {
+          "es": "Antigua fábrica de Ajuria",
+          "eu": "Ajuriaren antzinako lantegia"
+        },
+        "period": {
+          "es": "1902 · maquinaria agrícola",
+          "eu": "1902 · nekazaritzako makineria"
+        },
+        "title": {
+          "es": "Los aprendices juegan en Bastiturri",
+          "eu": "Ikastunak Bastiturrin jolasean"
+        },
+        "lead": {
+          "es": "Cerca de Ajuria había un pequeño campo de fútbol hacia 1930.",
+          "eu": "Ajuria inguruan futbol zelai txiki bat zegoen 1930 inguruan."
+        },
+        "body": {
+          "es": "Los primeros equipos que recuerda Del Val estaban formados por aprendices de la fábrica.",
+          "eu": "Del Valek gogoratutako lehen taldeak lantegiko ikastunek osatzen zituzten."
+        },
+        "end": {
+          "es": "El nombre de Bastiturri circulaba entre los jugadores antes de figurar en la placa de la calle.",
+          "eu": "Bastiturri izena jokalarien artean zebilen kaleko plakan agertu aurretik."
+        },
+        "look": {
+          "es": "Acércate al plano de 1970 para leer «Ajuria S.A.» junto a las naves y compara el mismo lugar con la ciudad edificada en 2025.",
+          "eu": "Hurbildu 1970eko planoan «Ajuria S.A.» irakurtzeko nabeen ondoan, eta alderatu toki bera 2025eko hiriarekin."
+        },
+        "links": [
+          "https://www.euskaltzaindia.eus/dok/iker_jagon_tegiak/72671-01.pdf#page=88",
+          "https://www.euskaltzaindia.eus/dok/iker_jagon_tegiak/72671-01.pdf#page=207",
+          "https://web.araba.eus/es/-/cartografia-1-500-del-ano-1970-una-imagen-con-subtitulos"
+        ],
+        "citation": "Venancio del Val · Calles vitorianas (1979), 43 · apud H. Knörr / E. Martínez de Madina, Toponimia de Vitoria I",
+        "aerial": "city/detail/2025/1-2.webp",
+        "xy": [
+          86.98,
+          63.3
+        ],
+        "date": {
+          "es": "Entorno en 2025",
+          "eu": "Ingurua 2025ean"
+        },
+        "credit": "geoEuskadi · Eusko Jaurlaritza / Gobierno Vasco",
+        "alt": {
+          "es": "Vista aérea del entorno actual",
+          "eu": "Gaur egungo inguruaren aireko irudia"
+        },
+        "original": "https://www.geo.euskadi.eus/"
+      },
+      {
+        "id": "vg-batan",
+        "place": "hospicio-san-prudencio",
+        "sortYear": 1894,
+        "name": {
+          "es": "Antiguo Hospicio · Colegio de San Prudencio",
+          "eu": "Hospizio Zaharra · San Prudentzio ikastetxea"
+        },
+        "period": {
+          "es": "Último cuarto del siglo XVIII–siglo XX",
+          "eu": "XVIII. mendearen azken laurdena–XX. mendea"
+        },
+        "title": {
+          "es": "Del paseo del Batán al Hospicio",
+          "eu": "Batan pasealekutik Hospiziora"
+        },
+        "lead": {
+          "es": "El nombre del paseo guarda la memoria de la lana que se lavaba para fabricar paños.",
+          "eu": "Pasealekuaren izenak oihalak egiteko garbitzen zen artilearen oroimena gordetzen du."
+        },
+        "body": {
+          "es": "Los batanes trabajaban para la fábrica del Hospicio. En 1894 se acordó demoler el molino abandonado.",
+          "eu": "Boluek Hospizioko lantegirako lan egiten zuten. 1894an utzitako errota eraistea erabaki zuten."
+        },
+        "end": {
+          "es": "Su mal estado ponía en peligro a quienes pasaban del Prado a Lasarte.",
+          "eu": "Egoera txarrak arriskuan jartzen zituen Pradotik Lasartera zihoazenak."
+        },
+        "look": {
+          "es": "Busca la fachada antigua hacia San Vicente de Paúl y sigue la manzana hasta la calle Francia para entender su doble acceso.",
+          "eu": "Bilatu San Bizente Paul aldera ematen duen fatxada zaharra eta jarraitu etxadia Frantzia kaleraino, bi aldeetako sarbideak ulertzeko."
+        },
+        "links": [
+          "https://www.euskaltzaindia.eus/dok/iker_jagon_tegiak/72671-01.pdf#page=89",
+          "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=b5d0189_11936935db4__7fe7",
+          "https://www.euskaltzaindia.eus/dok/iker_jagon_tegiak/72671-01.pdf#page=175"
+        ],
+        "citation": "Venancio del Val · Calles vitorianas (1979), 376 · apud H. Knörr / E. Martínez de Madina, Toponimia de Vitoria I",
+        "photo": "san-vicente-paul-capilla-1940-60",
+        "date": {
+          "es": "1940–1960 (aprox., según catálogo)",
+          "eu": "1940–1960 (gutxi gorabehera, katalogoaren arabera)"
+        },
+        "credit": "Gerardo López de Guereñu Galarraga",
+        "alt": {
+          "es": "A la izquierda se distinguen la cruz de la capilla y el ala del Hospicio; enfrente, las fachadas de la calle. El catálogo no da un año exacto.",
+          "eu": "Ezkerrean kaperaren gurutzea eta babes-etxearen hegal bat antzematen dira; aurrean, kaleko fatxadak. Katalogoak ez du urte zehatzik ematen."
+        },
+        "original": "https://photo.araba.eus/s/photoaraba/item/57384"
+      },
+      {
+        "id": "vg-seminario",
+        "place": "plaza-santa-maria",
+        "sortYear": null,
+        "name": {
+          "es": "Plaza de Santa María",
+          "eu": "Santa Maria plaza"
+        },
+        "period": {
+          "es": "Entorno del núcleo alto",
+          "eu": "Goiko hirigunearen ingurua"
+        },
+        "title": {
+          "es": "Cuesta abajo hacia los Patos",
+          "eu": "Ahateen iturrirantz maldan behera"
+        },
+        "lead": {
+          "es": "El cantón del Seminario conecta dos pequeñas plazas.",
+          "eu": "Apaizgaitegiko kantoiak bi plaza txiki lotzen ditu."
+        },
+        "body": {
+          "es": "Del Val describe la bajada desde Santa María hasta la Fuente de los Patos.",
+          "eu": "Del Valek Santa Mariatik Ahateen iturrirako jaitsiera deskribatzen du."
+        },
+        "end": {
+          "es": "En el callejero antiguo aparece otro nombre para ese entorno, Campillo de los Chopos.",
+          "eu": "Kale izen zaharren artean inguru horretarako beste izen bat ageri da, Campillo de los Chopos."
+        },
+        "look": {
+          "es": "Usa la plaza como referencia para las tres calles primitivas y el emplazamiento de la catedral.",
+          "eu": "Erabili plaza hasierako hiru kaleak eta katedralaren kokapena aurkitzeko."
+        },
+        "links": [
+          "https://www.euskaltzaindia.eus/dok/iker_jagon_tegiak/72671-01.pdf#page=109",
+          "https://www.catedralvitoria.eus/es/restauracion-patrimonio/14/excavacion-arqueologica-1997-2007/"
+        ],
+        "citation": "Venancio del Val · Calles vitorianas (1979), 423 · apud H. Knörr / E. Martínez de Madina, Toponimia de Vitoria I",
+        "photo": "santa-maria",
+        "date": {
+          "es": "1940–1960 (aprox.)",
+          "eu": "1940–1960 (gutxi gorabehera)"
+        },
+        "credit": "López de Guereñu",
+        "alt": {
+          "es": "El pórtico de la catedral se ve a la derecha y el antiguo seminario de Aguirre al fondo.",
+          "eu": "Katedralaren ataria eskuinean ikusten da, eta Agirreren seminario zaharra, atzean."
+        },
+        "original": "https://photo.araba.eus/s/photoaraba/item/66283"
+      },
+      {
+        "id": "vg-alboka",
+        "place": "iglesia-san-cristobal-1935",
+        "sortYear": 1969,
+        "name": {
+          "es": "Iglesia de San Cristóbal y su plaza",
+          "eu": "San Kristobal eliza eta haren plaza"
+        },
+        "period": {
+          "es": "1935 · inauguración; 1936 · parroquia",
+          "eu": "1935 · inaugurazioa; 1936 · parrokia"
+        },
+        "title": {
+          "es": "Un instrumento en San Cristóbal",
+          "eu": "Musika tresna bat San Kristobalen"
+        },
+        "lead": {
+          "es": "La alboka se puede encontrar en el barrio sin entrar en una tienda de música.",
+          "eu": "Auzoan alboka aurki daiteke musika denda batean sartu gabe."
+        },
+        "body": {
+          "es": "El 7 de mayo de 1969 se eligió el nombre del instrumento para una calle próxima a Heraclio Fournier.",
+          "eu": "1969ko maiatzaren 7an musika tresnaren izena aukeratu zuten Heraclio Fournier inguruko kale baterako."
+        },
+        "end": {
+          "es": "En las vías cercanas también se recuerdan otros instrumentos.",
+          "eu": "Inguruko kaleetan beste musika tresna batzuk ere gogoratzen dira."
+        },
+        "look": {
+          "es": "Compara 1932 y 1956–57 y busca el frente de la iglesia entre el ferrocarril y el barrio. La foto de los jardines de 1964 muestra el lugar desde la calle.",
+          "eu": "Alderatu 1932 eta 1956–57, eta bilatu elizaren aurrealdea trenbidearen eta auzoaren artean. 1964ko lorategien argazkiak lekua kaletik erakusten du."
+        },
+        "links": [
+          "https://www.euskaltzaindia.eus/dok/iker_jagon_tegiak/72671-01.pdf#page=309",
+          "https://diocesisvitoria.org/fiesta-de-san-cristobal-eucaristia-y-bendicion-de-vehiculos/",
+          "https://www.euskaltzaindia.eus/dok/iker_jagon_tegiak/72671-01.pdf#page=529"
+        ],
+        "citation": "Venancio del Val · Calles vitorianas (1979), 368–369 · apud H. Knörr / E. Martínez de Madina, Toponimia de Vitoria I",
+        "photo": "san-cristobal-jardines",
+        "date": {
+          "es": "Junio de 1964",
+          "eu": "1964ko ekaina"
+        },
+        "credit": "Schommer Koch",
+        "alt": {
+          "es": "Un sendero y pequeños parterres ocupan el primer plano. Al fondo destaca la fachada de la iglesia de San Cristóbal.",
+          "eu": "Bide bat eta lore-sail txikiak ageri dira lehen planoan. Atzean, San Kristobal elizaren fatxada nabarmentzen da."
+        },
+        "original": "https://photo.araba.eus/s/photoaraba/item/99547"
+      },
+      {
+        "id": "vg-francia",
+        "place": "estacion-autobuses-calle-francia",
+        "sortYear": 1979,
+        "name": {
+          "es": "Antigua estación de autobuses de la calle Francia",
+          "eu": "Frantzia kaleko autobus-geltoki zaharra"
+        },
+        "period": {
+          "es": "En uso en 1960 · solar desafectado en 1999",
+          "eu": "1960an erabileran · oruboa 1999an zerbitzu publikotik kanpo"
+        },
+        "title": {
+          "es": "El regreso de la calle Francia",
+          "eu": "Frantzia kalearen itzulera"
+        },
+        "lead": {
+          "es": "A veces una placa nueva recupera un nombre anterior.",
+          "eu": "Batzuetan plaka berri batek izen zahar bat berreskuratzen du."
+        },
+        "body": {
+          "es": "La calle recibió el nombre de Francia en 1887. En julio de 1937 pasó a llamarse José Calvo Sotelo.",
+          "eu": "Kaleak Frantzia izena hartu zuen 1887an. 1937ko uztailean Jose Calvo Sotelo izena jarri zioten."
+        },
+        "end": {
+          "es": "El 31 de julio de 1979 volvió al callejero la denominación de Francia.",
+          "eu": "1979ko uztailaren 31n Frantzia izena itzuli zen kale izendegira."
+        },
+        "look": {
+          "es": "En 1968, busca la manzana entre Francia y Prudencio María de Verástegui. En 2025, el museo y su plaza ocupan el entorno.",
+          "eu": "1968an, bilatu Frantzia eta Prudencio Maria Berastegi kaleen arteko etxadia. 2025ean, museoa eta haren plaza daude inguruan."
+        },
+        "links": [
+          "https://www.euskaltzaindia.eus/dok/iker_jagon_tegiak/72671-01.pdf#page=407",
+          "https://www.vitoria-gasteiz.org/wb004/docs/es/Acta-2571.pdf#page=46",
+          "https://www.vitoria-gasteiz.org/http/wb021/contenidosEstaticos/adjuntos/es/53/45/5345.pdf#page=9"
+        ],
+        "citation": "Venancio del Val · Calles vitorianas (1979), 86 · apud H. Knörr / E. Martínez de Madina, Toponimia de Vitoria I",
+        "photo": "verastegui-estacion-nieve-1960",
+        "date": {
+          "es": "1959–1960 (catálogo; título fechado en 1960)",
+          "eu": "1959–1960 (katalogoa; izenburuan 1960)"
+        },
+        "credit": "Alberto Schommer Koch",
+        "alt": {
+          "es": "La nieve cubre la calle Prudencio María de Verástegui. A la derecha se ve el muro lateral de la antigua estación de autobuses de la calle Francia.",
+          "eu": "Elurrak Prudencio Maria Berastegi kalea estaltzen du. Eskuinean, Frantzia kaleko autobus-geltoki zaharraren alboko horma ageri da."
+        },
+        "original": "https://photo.araba.eus/s/photoaraba/item/99498"
+      },
+      {
+        "id": "vg-calle-zaramaga",
+        "place": "zaramaga",
+        "sortYear": 1960,
+        "name": {
+          "es": "Zaramaga",
+          "eu": "Zaramaga"
+        },
+        "period": {
+          "es": "1959 · primer desarrollo planificado",
+          "eu": "1959 · lehen garapen planifikatua"
+        },
+        "title": {
+          "es": "Una calle que creció hacia Arriaga",
+          "eu": "Arriagarantz luzatu zen kalea"
+        },
+        "lead": {
+          "es": "Zaramaga es también el nombre de una calle y de una plaza.",
+          "eu": "Zaramaga kale baten eta plaza baten izena ere bada."
+        },
+        "body": {
+          "es": "La calle recibió el nombre el 8 de junio de 1960 y se prolongó hasta el Portal de Arriaga el 2 de mayo de 1963.",
+          "eu": "Kaleari 1960ko ekainaren 8an eman zioten izena eta 1963ko maiatzaren 2an Arriagako Ateraino luzatu zen."
+        },
+        "end": {
+          "es": "Para buscar la plaza, Del Val propone otro acceso, el cruce de los portales de Gamarra y Betoño.",
+          "eu": "Plaza aurkitzeko beste sarbide bat proposatzen du Del Valek, Gamarrako eta Betoñuko ateen bidegurutzea."
+        },
+        "look": {
+          "es": "Al comparar 1958 y 1977–78, fíjate en cómo se multiplican las manzanas residenciales.",
+          "eu": "1958 eta 1977–78 alderatzean, begiratu nola ugaritzen diren bizitegi-etxadiak."
+        },
+        "links": [
+          "https://www.euskaltzaindia.eus/dok/iker_jagon_tegiak/72671-01.pdf#page=578",
+          "https://www.vitoria-gasteiz.org/docs/wb021/contenidosEstaticos/adjuntos/es/39/71/93971.pdf#page=29",
+          "https://www.vitoria-gasteiz.org/docs/wb021/contenidosEstaticos/adjuntos/es/71/99/37199.pdf#page=50"
+        ],
+        "citation": "Venancio del Val · Calles vitorianas (1979), 51 · apud H. Knörr / E. Martínez de Madina, Toponimia de Vitoria I",
+        "photo": "zaramaga-primera-piedra",
+        "date": {
+          "es": "Mayo de 1959",
+          "eu": "1959ko maiatza"
+        },
+        "credit": "Schommer Koch",
+        "alt": {
+          "es": "El reportaje documenta la ceremonia de la primera piedra de 138 viviendas. En esta toma se ve el público reunido en un terreno aún sin urbanizar.",
+          "eu": "Erreportajeak 138 etxebizitzen lehen harria jartzeko ekitaldia dokumentatzen du. Irudian jendea ikusten da, artean urbanizatu gabe zegoen lur batean bilduta."
+        },
+        "original": "https://photo.araba.eus/s/photoaraba/item/99724"
       }
     ]
   }

@@ -65,6 +65,7 @@ const Egunez=(()=>{
    text.append(el('small',stamp+' · '+display(item.day)),el('h3',item.title[lang]),el('p',item.body[lang]));
    const actions=el('div','','egLinks');
    actions.append(link(s.name[lang]+' →',s.cover?'istorioak/'+s.id+'-'+lang+'.html':'#kaleak/'+s.id),link((item.printed?tr('Ver periódico','Ikusi egunkaria'):item.name)+' ↗',item.url));
+   if(item.key==='verde')actions.prepend(link('Green Capital 2012 →','#bilduma/capital-verde'));
    if(item.key.startsWith('dato')||['ajuria','aranza','comer','fiesta'].includes(item.key)){
     const pair={ajuria:'aranza',aranza:'ajuria',dato19:'dato20',dato20:'dato22',dato22:'dato19',comer:'fiesta',fiesta:'comer'};
     const other=entries.find(x=>x.key===pair[item.key]);

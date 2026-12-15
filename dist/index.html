@@ -38,6 +38,7 @@
   <script defer src="visits.js"></script>
   <script defer src="notebooks.js"></script>
   <link rel="stylesheet" href="museum.css">
+  <script defer src="rural.js"></script>
   <script defer src="accessions.js"></script>
   <script defer src="museum.js"></script>
   <script defer src="archive.js"></script>
@@ -202,6 +203,13 @@
         <h2 data-es="Fichas históricas">Historia fitxak</h2></div>
       <a href="#erakusketa"><span data-es="Exposición">Erakusketa</span><i data-icon="arrow"></i></a>
     </div>
+    <details id="rural">
+      <summary id="ruralTotal"></summary>
+      <p data-es="Directorio municipal independiente de las fichas del atlas. Artatza-Foronda, Legarda y Mandojana comparten un concejo.">Atlasaren fitxetatik bereizitako udal aurkibidea. Artatza-Forondak, Legardak eta Mandojanak kontzeju bera dute.</p>
+      <a id="ruralSource" target="_blank" rel="noopener noreferrer" data-es="Directorio del Ayuntamiento ↗">Udalaren aurkibidea ↗</a>
+      <div class="filters"><input id="ruralFilter" type="search" aria-label="Bilatu herrigunea" data-label-es="Buscar núcleo rural" placeholder="Bilatu herrigunea"><output id="ruralCount"></output></div>
+      <div id="ruralList"></div>
+    </details>
     <div class="filters recordFilters">
       <input id="recordText" type="search" data-label-es="Lugar, palabra o fecha" aria-label="Lekua, hitza edo data" placeholder="Lekua, hitza edo data">
       <select id="recordScope" data-label-es="Colección" aria-label="Bilduma"></select>
@@ -328,6 +336,7 @@
           <option value="az" data-es="Título A–Z">Izenburua A–Z</option>
         </select>
       </div>
+      <p id="bookBreakdown"></p>
       <div class="bookTools"><select id="bookGroup"></select><output id="bookCount"></output></div>
       <button id="clearStories" class="clearFilter" hidden data-es="Limpiar filtros">Garbitu iragazkiak</button>
     </div>
@@ -550,6 +559,39 @@
       <div class="pageLinks" id="industrySources"></div>
     </div>
     <p id="industryStatus" role="status"></p>
+  </section>
+  <section class="wrap readingGuide" id="siglo-xix">
+    <p class="kicker">05 · 1813–1894</p>
+    <h2 data-es="El siglo XIX">XIX. mendea</h2>
+    <p data-es="Lectura · ~8 min · Ordena tres cambios en la ciudad.">Irakurketa · ~8 min · Ordenatu hiriko hiru aldaketa.</p>
+    <h3>1 · <a href="#kaleak/vg-virgen-blanca"><span data-es="Una batalla y un monumento">Gudu bat eta monumentu bat</span> ↗</a></h3>
+    <p data-es="Empieza en la Virgen Blanca. Apunta por separado el año de la batalla y el de la inauguración del monumento. ¿Cuál corresponde al siglo XIX?">Hasi Andre Maria Zuriaren plazan. Idatzi bereiz guduaren urtea eta monumentua inauguratu zutenekoa. Zein da XIX. mendekoa?</p>
+    <h3>2 · <a href="#kaleak/vg-almacen"><span data-es="Mercancías en la plaza">Salgaiak plazan</span> ↗</a></h3>
+    <p data-es="En 1827 la alhóndiga cambió de sede. Dibuja una flecha entre sus dos destinos sucesivos y señala qué actividad compartía el edificio.">1827an alondegiak egoitza aldatu zuen. Lotu hurrengo bi kokalekuak gezi batez eta adierazi zer beste jarduera zegoen eraikinean.</p>
+    <h3>3 · <a href="#kaleak/vg-batan"><span data-es="Del agua al paño">Uretatik oihalera</span> ↗</a></h3>
+    <p data-es="Sigue la pista de la lana hasta el Hospicio. Cierra la cronología con la decisión de 1894 y explica qué peligro se quería evitar.">Jarraitu artilearen arrastoari Hospizioraino. Amaitu kronologia 1894ko erabakiarekin eta azaldu zer arrisku saihestu nahi zuten.</p>
+  </section>
+  <section class="wrap readingGuide" id="guerra">
+    <p class="kicker">06 · 1936–1942</p>
+    <h2 data-es="Guerra Civil y posguerra">Gerra Zibila eta gerraostea</h2>
+    <p data-es="Fuentes · ~12 min · Distingue testimonio, documento e imagen posterior.">Iturriak · ~12 min · Bereizi lekukotasuna, agiria eta ondorengo irudia.</p>
+    <h3>1 · <a href="#kaleak/vg-guerra-civil"><span data-es="Antes de los humedales actuales">Gaurko hezeguneen aurretik</span> ↗</a></h3>
+    <p data-es="Compara las fechas de apertura del aeródromo y de llegada del personal alemán. La fotografía de Salburua es de 2006. Explica qué queda fuera de esa vista.">Alderatu aerodromoa ireki zuten eguna eta alemaniarrak iritsi zirenekoa. Salburuko argazkia 2006koa da. Azaldu zer geratzen den iruditik kanpo.</p>
+    <h3>2 · <a href="https://www.vitoria-gasteiz.org/docs/wb021/contenidosEstaticos/adjuntos/es/45/62/84562.pdf#page=13" target="_blank" rel="noopener noreferrer"><span data-es="El colegio requisado">Hartutako ikastetxea</span> ↗</a></h3>
+    <p data-es="Lee la ficha municipal sobre las Carmelitas. ¿Quiénes estuvieron retenidas allí? Señala qué parte se conoce por testimonios orales.">Irakurri Karmeldarrei buruzko udal fitxa. Nor atxiki zuten han? Adierazi zer dakigun ahozko lekukotasunen bidez.</p>
+    <h3>3 · <a href="https://www.vitoria-gasteiz.org/docs/wb021/contenidosEstaticos/adjuntos/es/45/62/84562.pdf#page=36" target="_blank" rel="noopener noreferrer"><span data-es="Después de 1939">1939tik aurrera</span> ↗</a></h3>
+    <p data-es="Lee la trayectoria de Luis Álava y vuelve al relato. Escribe una consecuencia de la represión que se prolongó tras la guerra y cita la fuente que usaste.">Irakurri Luis Alavaren ibilbidea eta itzuli kontakizunera. Idatzi gerra ondoren luzatu zen errepresioaren ondorio bat eta aipatu erabilitako iturria.</p>
+  </section>
+  <section class="wrap readingGuide" id="concejos">
+    <p class="kicker">07 · Arkaia · Legarda</p>
+    <h2 data-es="Concejos y Vitoria rural">Kontzejuak eta Gasteizko landa eremua</h2>
+    <p data-es="Investigación · ~10 min · Identifica un concejo compartido y dos usos del agua.">Ikerketa · ~10 min · Identifikatu kontzeju partekatu bat eta uraren bi erabilera.</p>
+    <h3>1 · <a href="#rural"><span data-es="Una junta para tres núcleos">Batzar bat hiru herrigunetarako</span> ↗</a></h3>
+    <p data-es="Busca Legarda en el directorio. Anota los otros dos núcleos con los que comparte concejo y explica por qué hay dos contadores.">Bilatu Legarda aurkibidean. Idatzi harekin kontzejua partekatzen duten beste bi herriguneak eta azaldu zergatik dauden bi zenbaketa.</p>
+    <h3>2 · <a href="#bilduma/termas-romanas-arkaia"><span data-es="El agua en las termas">Ura termetan</span> ↗</a></h3>
+    <p data-es="Localiza el recinto junto a Arkaia. Distingue la época de los baños de la fecha de la fotografía del caserío.">Kokatu esparrua Arkaiaren ondoan. Bereizi bainuen garaia eta herriko argazkiaren data.</p>
+    <h3>3 · <a href="#bilduma/molino-hidraulico-arkaia"><span data-es="El molino de Arkaia">Arkaiako errota</span> ↗</a></h3>
+    <p data-es="Identifica la función del molino. Resume los dos usos del agua y explica qué indica el mapa y qué supiste por la ficha.">Identifikatu errotaren zeregina. Laburtu uraren bi erabilerak eta azaldu zer erakusten duen mapak eta zer jakin duzun fitxaren bidez.</p>
   </section>
   <div class="wrap viewChoices" id="guideComplete" hidden></div>
   <div class="wrap" id="guideNext" hidden></div>

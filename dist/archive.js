@@ -627,12 +627,15 @@
       if (changing) by('main').focus({preventScroll:true});
     }
     if (name==='show') museum.show(hash,photoError);
-    if (name==='records') museum.records(hash.split('/')[1]);
+    if (name==='records') {
+      if(hash==='rural'||hash.startsWith('rural/'))Rural.render(lang);
+      museum.records(hash.startsWith('bilduma/')?hash.split('/')[1]:undefined);
+    }
     if (hash === 'memory') {
       by('storyFilter').value = by('bookGroup').value = '';
       renderStories(); by('memory').open = true;
     }
-    if (name==='show'||name==='records'||['', 'hasiera','istorioak','argazkiak','gordeak','egunez','koadernoak','atlasa','jauziak','historia','industria','iturriak'].includes(hash)) window.scrollTo(0,0);
+    if (name==='show'||name==='records'||['', 'hasiera','istorioak','argazkiak','gordeak','egunez','koadernoak','atlasa','jauziak','historia','industria','siglo-xix','guerra','concejos','iturriak'].includes(hash)) window.scrollTo(0,0);
     else dest?.scrollIntoView();
   }
   function localize() {
@@ -643,6 +646,7 @@
       if (n.tagName === 'INPUT') n.placeholder = value;
       else n.title = value;
     });
+    Rural.render(lang);
     query.form.elements.lang.value = lang;
     all('[data-atlas],[data-view]').forEach(a => a.href = atlas(Object.fromEntries(new URLSearchParams(a.dataset.view || ''))));
     const zone = by('photoZone'), selected = zone.value;

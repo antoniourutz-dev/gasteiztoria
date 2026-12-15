@@ -24,6 +24,19 @@
 .factRow{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:auto;flex-wrap:wrap}
 .factRow button{background:#143f36;color:#fff}
 #prentsa{background:#f4ead5}
+.pressShelf{margin-top:1em}
+.pressShelf summary{cursor:pointer;font-weight:700}
+.pressShelf a{display:block;padding:10px 0;border-bottom:1px solid #b1aa94}
+#rural{padding:16px;margin-block:12px;background:#f4f1e7;border-block:1px solid #c9c7ba}
+#rural summary{padding:10px 0;cursor:pointer;font-weight:600}
+#ruralList{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0 24px}
+#ruralList details{border-bottom:1px solid #c9c7ba;scroll-margin-top:100px}
+#ruralList a,#ruralList button{display:inline-block;margin:4px 12px 12px 0;font-size:14px}
+#rural .filters{display:flex;flex-wrap:wrap;align-items:center;margin-block:12px}
+#rural input{min-width:0;max-width:100%}
+.readingGuide{max-width:740px;line-height:1.6}
+.readingGuide h3{margin:24px 0 4px}
+.readingGuide p{margin:0 0 14px}
 .paperTabs{display:flex;gap:3px;margin:12px 0;border-block:1px solid #b1aa94;padding:3px 0}
 .paperTabs button{flex:1}
 .paperTabs [aria-pressed=true]{color:white;background:#824329}

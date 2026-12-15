@@ -1,6 +1,6 @@
 // The notebook uses the atlas's existing photographs, descriptions and grid.
 const Notebooks = (() => {
-  const sectionIds = ['koadernoak','atlasa','jauziak','historia','industria','iturriak'];
+  const sectionIds = ['koadernoak','atlasa','jauziak','historia','industria','siglo-xix','guerra','concejos','iturriak'];
   const places = ['zaramaga','ariznabarra','fabrica-michelin'];
   const years = ['1977-78','1984-85'];
   const label = year => year.replace('-', '–');
@@ -8,6 +8,9 @@ const Notebooks = (() => {
   let current = '', selected = 0, date = years[0], records, request;
   // Readers decide when an activity is finished. Opening it never marks it complete.
   const goals={
+    'siglo-xix':['Lectura · ~8 min · Ordena tres cambios en la ciudad.','Irakurketa · ~8 min · Ordenatu hiriko hiru aldaketa.'],
+    'guerra':['Fuentes · ~12 min · Distingue testimonio, documento e imagen posterior.','Iturriak · ~12 min · Bereizi lekukotasuna, agiria eta ondorengo irudia.'],
+    'concejos':['Investigación · ~10 min · Identifica un concejo compartido y dos usos del agua.','Ikerketa · ~10 min · Identifikatu kontzeju partekatu bat eta uraren bi erabilera.'],
     atlasa:['Ruta · ~60 min · Compara el plano y las fotos de las tres paradas.','Ibilbidea · ~60 min · Alderatu plana eta hiru geldialdietako argazkiak.'],
     jauziak:['Índice · ~15 min · Identifica tres cambios en la forma de la ciudad.','Aurkibidea · ~15 min · Identifikatu hiru aldaketa hiriaren forman.'],
     historia:['Lectura · ~5 min · Descubre qué cambió con el fuero de 1181.','Irakurgaia · ~5 min · Ezagutu zer aldatu zen 1181eko foruarekin.'],

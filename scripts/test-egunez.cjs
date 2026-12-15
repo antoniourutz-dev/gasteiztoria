@@ -3,6 +3,8 @@ const run=vm.createContext({setInterval:()=>{}});
 for(const f of ['story-index','kaleak-data','ehun-data','ehun','egunez-data','egunez'])vm.runInContext(fs.readFileSync(__dirname+'/../dist/'+f+'.js','utf8'),run);
 const {entries,pick}=vm.runInContext('Egunez',run);
 const stories=vm.runInContext('Ehun.ordered',run);
+assert(entries.length>30);
+assert.equal(new Set(entries.map(e=>e.day.slice(5,7))).size,12);
 assert.equal(new Set(entries.map(e=>e.topic)).size,6);
 assert.equal(pick(entries,'12-13').key,'lakua');
 assert.equal(pick(entries,'12-14').key,'estreno');

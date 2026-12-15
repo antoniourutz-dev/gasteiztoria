@@ -82,6 +82,8 @@ const Ehun=(()=>{
   byId('factJump').textContent=tr('Curiosidades','Bitxikeriak');
   byId('pressJump').textContent=tr('Prensa','Prentsa');
   byId('hundred').textContent=tr(ordered.length+' historias de Vitoria','Gasteizko '+ordered.length+' istorio');
+  const illustrated=cityStories.length,rest=ordered.length-illustrated;
+  byId('bookBreakdown').textContent=tr(illustrated+' historias ilustradas y '+rest+' relatos temáticos. Las colecciones pueden compartir títulos. Cada historia cuenta una vez.',illustrated+' istorio irudidun eta '+rest+' gai kontakizun. Izenburu bat hainbat bildumatan ager daiteke. Istorio bakoitza behin zenbatzen da.');
   const select=byId('bookGroup'),selected=select.value;
   select.replaceChildren(new Option(tr('Todos los temas','Gai guztiak'),''));
   for(const g of groups)select.add(new Option(g.title[l]+' · '+g.items.length,g.id));
@@ -116,7 +118,21 @@ const Ehun=(()=>{
    panel.replaceChildren(facsimile,detail);
   }
   press.forEach((s,i)=>{const b=node('button',s[1].slice(-4));b.onclick=()=>selectPaper(i);tabs.append(b)});
-  archive.replaceChildren(node('h2',tr('Prensa histórica','Prentsa historikoa')),tabs,panel);selectPaper(edition);
+  const shelf=node('details','','pressShelf');
+  shelf.append(node('summary',tr('Más ejemplares por década · Euskariana','Ale gehiago hamarkadaka · Euskariana')));
+  for(const [year,date,name,number,id] of [
+   [1895,"05.10","La Libertad",1661,35705],
+   [1905,"30.11","La Libertad",5346,47354],
+   [1935,"31.12","La Libertad",14033,108771],
+   [1946,"02.01","Pensamiento alavés",3927,93386],
+   [1959,"10.10","Pensamiento alavés",13066,99373],
+   [1967,"01.03","Norte exprés",1,117614],
+   [1976,"26.03","Norte exprés",2774,120883],
+   [1980,"11.10","Norte exprés",4095,122240]
+  ]){
+   shelf.append(link(date+'.'+year+' · '+name+' · '+number+' ↗','https://www.euskariana.euskadi.eus/euskadibib/'+l+'/serials/issue.do?publicationIssueId='+id));
+  }
+  archive.replaceChildren(node('h2',tr('Prensa histórica','Prentsa historikoa')),tabs,panel,shelf);selectPaper(edition);
  }
  function list(l,q,n,normalize){
   const eu=l==='eu',group=byId('bookGroup').value;

@@ -326,5 +326,213 @@ const egunezData = [
     },
     "name": "Eusko Ikaskuntza",
     "url": "https://www.eusko-ikaskuntza.eus/PDFAnlt/ikusgaiak/06/06159176.pdf#page=13"
+  },
+  {
+    "day": "2026-02-12",
+    "topic": "ciudad",
+    "story": "vg-calle-zaramaga",
+    "key": "memoria",
+    "title": {
+      "es": "Una iglesia y el derecho a recordar",
+      "eu": "Eliza bat eta gogoratzeko eskubidea"
+    },
+    "body": {
+      "es": "El acuerdo estatal de este día declaró lugar de memoria democrática la iglesia de San Francisco de Asís de Zaramaga por los sucesos del 3 de marzo de 1976.",
+      "eu": "Egun horretako estatu akordioak Zaramagako Asisko San Frantzisko eliza memoria demokratikoko leku izendatu zuen, 1976ko martxoaren 3ko gertaerengatik."
+    },
+    "name": "BOE-A-2026-4225",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-4225"
+  },
+  {
+    "day": "1976-03-03",
+    "topic": "casos",
+    "story": "vg-calle-zaramaga",
+    "key": "martxoak",
+    "title": {
+      "es": "La asamblea de Zaramaga",
+      "eu": "Zaramagako batzarra"
+    },
+    "body": {
+      "es": "La Policía Armada desalojó la asamblea de trabajadores reunida en la iglesia de San Francisco de Asís. Cinco trabajadores murieron a consecuencia de la actuación policial.",
+      "eu": "Polizia Armatuak Asisko San Frantzisko elizan bildutako langileen batzarra hustu zuen. Poliziaren jardunaren ondorioz bost langile hil ziren."
+    },
+    "name": "BOE-A-2026-4225",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-4225"
+  },
+  {
+    "day": "1963-05-02",
+    "topic": "ciudad",
+    "story": "vg-calle-zaramaga",
+    "key": "arriaga",
+    "title": {
+      "es": "La prolongación de Zaramaga",
+      "eu": "Zaramaga kalearen luzapena"
+    },
+    "body": {
+      "es": "El callejero permite seguir el crecimiento del barrio. Según Venancio del Val, la calle Zaramaga se extendió este día hasta el Portal de Arriaga.",
+      "eu": "Kale izendegiak auzoaren hazkundeari jarraitzeko aukera ematen du. Venancio del Valen arabera, Zaramaga kalea Arriagako Ateraino luzatu zen egun horretan."
+    },
+    "name": "Euskaltzaindia · Venancio del Val",
+    "url": "https://www.euskaltzaindia.eus/dok/iker_jagon_tegiak/72671-01.pdf#page=578"
+  },
+  {
+    "day": "1969-05-07",
+    "topic": "ciudad",
+    "story": "vg-alboka",
+    "key": "alboka",
+    "title": {
+      "es": "La música llega al callejero",
+      "eu": "Musika kale izendegian"
+    },
+    "body": {
+      "es": "Una vía de San Cristóbal recibió el nombre de Alboka, un instrumento de viento. Para localizarla hay que buscar el entorno de Heraclio Fournier.",
+      "eu": "San Kristobaleko kale batek Alboka izena hartu zuen, haize musika tresnaren omenez. Aurkitzeko Heraclio Fournier ingurura jo behar da."
+    },
+    "name": "Euskaltzaindia · Venancio del Val",
+    "url": "https://www.euskaltzaindia.eus/dok/iker_jagon_tegiak/72671-01.pdf#page=309"
+  },
+  {
+    "day": "1992-05-12",
+    "topic": "ciudad",
+    "story": "vg-colegio-publico-judimendi-1967",
+    "key": "juderia",
+    "title": {
+      "es": "Un nombre recuperado",
+      "eu": "Berreskuratutako izena"
+    },
+    "body": {
+      "es": "Al cumplirse cinco siglos de la expulsión de los judíos, el Ayuntamiento recuperó la denominación Judería junto a la de Nueva Dentro en el Casco Medieval.",
+      "eu": "Juduak kanporatu zituztenetik bost mende betetzean, Udalak Judutegia izena berreskuratu zuen, Erdi Aroko hiriguneko Barrenkale Berriaren izenarekin batera."
+    },
+    "name": "Gasteizko Udala",
+    "url": "https://www.vitoria-gasteiz.org/http/wb021/contenidosEstaticos/adjuntos/es/43/83/4383.pdf#page=178"
+  },
+  {
+    "day": "1960-06-08",
+    "topic": "ciudad",
+    "story": "vg-calle-zaramaga",
+    "key": "kalea",
+    "title": {
+      "es": "Una calle con nombre de barrio",
+      "eu": "Auzoaren izena duen kalea"
+    },
+    "body": {
+      "es": "Zaramaga entró en el callejero como nombre de una vía en el límite norte del polígono. Tres años más tarde se prolongó hacia Arriaga.",
+      "eu": "Zaramaga izena kale izendegian agertu zen, poligonoaren iparraldeko bide bati emanda. Hiru urte geroago Arriagarantz luzatu zen."
+    },
+    "name": "Euskaltzaindia · Venancio del Val",
+    "url": "https://www.euskaltzaindia.eus/dok/iker_jagon_tegiak/72671-01.pdf#page=578"
+  },
+  {
+    "day": "1813-06-21",
+    "topic": "casos",
+    "story": "vg-virgen-blanca",
+    "key": "batalla",
+    "title": {
+      "es": "La batalla que recuerda la plaza",
+      "eu": "Plazak gogoratzen duen gudua"
+    },
+    "body": {
+      "es": "Las tropas aliadas derrotaron al ejército napoleónico en la batalla de Vitoria. El monumento que se ve en la Virgen Blanca se inauguró en 1917, más de un siglo después.",
+      "eu": "Aliatuek Napoleonen armada garaitu zuten Gasteizko guduan. Andre Maria Zuriaren plazan ikusten den monumentua mende bat baino gehiago geroago inauguratu zuten, 1917an."
+    },
+    "name": "Gasteizko Udala",
+    "url": "https://www.vitoria-gasteiz.org/docs/wb021/contenidosEstaticos/adjuntos/es/54/17/95417.pdf#page=6"
+  },
+  {
+    "day": "2009-07-10",
+    "topic": "ciudad",
+    "story": "vg-tranvia-ibaiondo-landaberde-2008",
+    "key": "tranvia",
+    "title": {
+      "es": "El tranvía llega a Abetxuko",
+      "eu": "Tranbia Abetxukura iritsi zen"
+    },
+    "body": {
+      "es": "Se inauguró la línea Angulema–Abetxuko. Para interpretar el plano actual hay que añadir una segunda fecha. La prolongación hasta Araca se abrió en 2012.",
+      "eu": "Angulema eta Abetxuko arteko linea inauguratu zuten. Gaurko planoa ulertzeko beste data bat ere behar da. Araka kalerainoko luzapena 2012an ireki zuten."
+    },
+    "name": "Eusko Jaurlaritza",
+    "url": "https://www.euskadi.eus/contenidos/informacion/modi_puntual_salburua_norte_2f/es_def/adjuntos/memoria_anejos/RL5044-EI-AN-02-CARACTERISTICAS-PROYECTO-D01.pdf#page=6"
+  },
+  {
+    "day": "1979-07-31",
+    "topic": "ciudad",
+    "story": "vg-francia",
+    "key": "francia",
+    "title": {
+      "es": "Francia vuelve a las placas",
+      "eu": "Frantzia berriro plaketan"
+    },
+    "body": {
+      "es": "La calle de José Calvo Sotelo recuperó el nombre de Francia. El cambio permite situar las fotografías de la antigua estación de autobuses que llevan una dirección anterior.",
+      "eu": "Jose Calvo Sotelo kaleak Frantzia izena berreskuratu zuen. Aldaketak aurreko helbidea daramaten autobus geltoki zaharreko argazkiak kokatzen laguntzen du."
+    },
+    "name": "Euskaltzaindia · Venancio del Val",
+    "url": "https://www.euskaltzaindia.eus/dok/iker_jagon_tegiak/72671-01.pdf#page=407"
+  },
+  {
+    "day": "2024-08-01",
+    "topic": "fiestas",
+    "story": "vg-celedones",
+    "key": "relevo",
+    "title": {
+      "es": "Un paraguas para el nuevo Celedón",
+      "eu": "Aterkia Zeledon berriarentzat"
+    },
+    "body": {
+      "es": "La alcaldesa entregó a Iñaki Kerejazu la bota y el paraguas que iba a llevar el día 4. Recogió el testigo de Gorka Ortiz de Urbina.",
+      "eu": "Alkateak hilaren 4an eramango zituen zahatoa eta aterkia eman zizkion Iñaki Kerejazuri. Gorka Ortiz de Urbinaren lekukoa hartu zuen."
+    },
+    "name": "Gasteizko Udala",
+    "url": "https://blogs.vitoria-gasteiz.org/medios/2024/08/01/alkateak-aterkia-eta-zahatoa-eman-dizkio-zeledon-berriari/"
+  },
+  {
+    "day": "1935-09-29",
+    "topic": "ciudad",
+    "story": "vg-guerra-civil",
+    "key": "aerodromo",
+    "title": {
+      "es": "Antes de la guerra, el aeródromo",
+      "eu": "Gerra aurretik, aerodromoa"
+    },
+    "body": {
+      "es": "El nuevo aeródromo de Vitoria sustituyó al de Lakua. La pista se encontraba en los terrenos de Salburua, al este de la ciudad.",
+      "eu": "Gasteizko aerodromo berriak Lakuakoa ordezkatu zuen. Pista Salburuko lurretan zegoen, hiriaren ekialdean, gaur egungo auzoa eraiki aurretik."
+    },
+    "name": "Euskaltzaindia · Venancio del Val",
+    "url": "https://www.euskaltzaindia.eus/dok/iker_jagon_tegiak/72671-01.pdf#page=577"
+  },
+  {
+    "day": "2010-10-21",
+    "topic": "ciudad",
+    "story": "vg-palacio-europa-centro-civico",
+    "key": "verde",
+    "title": {
+      "es": "El premio de 2012 se anunció en 2010",
+      "eu": "2012ko saria 2010ean iragarri zuten"
+    },
+    "body": {
+      "es": "Vitoria-Gasteiz fue designada Capital Verde Europea para 2012. El año del anuncio explica por qué las crónicas del galardón manejan dos fechas.",
+      "eu": "Gasteiz 2012ko Europako Hiriburu Berde izendatu zuten. Iragarpenaren urteak azaltzen du zergatik ageri diren bi data sariaren kroniketan."
+    },
+    "name": "Gasteizko Udala",
+    "url": "https://www.vitoria-gasteiz.org/wb004/docs/es/Acta-4180.pdf#page=5"
+  },
+  {
+    "day": "2010-11-25",
+    "topic": "ciudad",
+    "story": "vg-muralla",
+    "key": "premio",
+    "title": {
+      "es": "Premio a la recuperación de las murallas",
+      "eu": "Harresiak berreskuratzeko sari bat"
+    },
+    "body": {
+      "es": "El Ayuntamiento anunció la entrega del premio europeo de patrimonio por recuperar las murallas. El reconocimiento ponía en valor un tramo oculto durante generaciones.",
+      "eu": "Udalak harresiak berreskuratzeagatik Europako ondare saria jaso zuela iragarri zuen. Sariak belaunaldiz belaunaldi ezkutuan egondako zatia nabarmendu zuen."
+    },
+    "name": "Gasteizko Udala",
+    "url": "https://blogs.vitoria-gasteiz.org/medios/2010/11/25/"
   }
 ];

@@ -92,6 +92,75 @@
         "es": "Zaramaga, Ariznabarra y Michelin a vista de pájaro entre 1958 y 1985."
       },
       "cover": "city/photos/zaramaga-primera-piedra.webp"
+    },
+    {
+      "id": "05",
+      "number": "05",
+      "status": "available",
+      "href": "#siglo-xix",
+      "kind": {
+        "es": "Cuaderno de lectura",
+        "eu": "Irakurketa koadernoa"
+      },
+      "title": {
+        "es": "El siglo XIX",
+        "eu": "XIX. mendea"
+      },
+      "period": {
+        "es": "1813–1894",
+        "eu": "1813–1894"
+      },
+      "summary": {
+        "es": "De la plaza al Prado, tres huellas del siglo XIX.",
+        "eu": "Plazatik Pradora, XIX. mendeko hiru arrasto."
+      },
+      "cover": "city/photos/florida-quiosco-1909.webp"
+    },
+    {
+      "id": "06",
+      "number": "06",
+      "status": "available",
+      "href": "#guerra",
+      "kind": {
+        "es": "Cuaderno de lectura",
+        "eu": "Irakurketa koadernoa"
+      },
+      "title": {
+        "es": "Guerra Civil y posguerra",
+        "eu": "Gerra Zibila eta gerraostea"
+      },
+      "period": {
+        "es": "1936–1942",
+        "eu": "1936–1942"
+      },
+      "summary": {
+        "es": "Salburua, la detención de mujeres y las sanciones de posguerra. Imagen de 2006.",
+        "eu": "Salburua, emakumeen atxiloketak eta gerraosteko zigorrak. 2006ko irudia."
+      },
+      "cover": "city/photos/salburua-249732-4.webp"
+    },
+    {
+      "id": "07",
+      "number": "07",
+      "status": "available",
+      "href": "#concejos",
+      "kind": {
+        "es": "Cuaderno de lectura",
+        "eu": "Irakurketa koadernoa"
+      },
+      "title": {
+        "es": "Concejos y Vitoria rural",
+        "eu": "Kontzejuak eta Gasteizko landa eremua"
+      },
+      "period": {
+        "es": "Arkaia · Legarda",
+        "eu": "Arkaia · Legarda"
+      },
+      "summary": {
+        "es": "Del caserío a las termas y el molino.",
+        "eu": "Etxeetatik termetara eta errotara."
+      },
+      "cover": "city/photos/armentia-basilica-romeria-149741.webp"
     }
   ],
   "atlasLayers": [

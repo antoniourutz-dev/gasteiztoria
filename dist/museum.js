@@ -103,11 +103,11 @@ const Museum = (() => {
     function recordGroups(){
       if(scopeId==='new')return accessions;
       if(scopeId==='all')return data.phases;
-      const labels={sitios:['Lugares','Lekuak'],iglesias:['Iglesias','Elizak'],palacios:['Palacios','Jauregiak'],
+      const labels={rural:['Patrimonio rural y concejos','Landa ondarea eta kontzejuak'],sitios:['Otros lugares','Beste lekuak'],iglesias:['Iglesias','Elizak'],palacios:['Palacios','Jauregiak'],
         plazas:['Plazas','Plazak'],calles:['Calles','Kaleak'],barrios:['Barrios','Auzoak']};
       const categories=new Map();
       for(const item of entries.values()){
-        const key=item.category;
+        const key=Rural.heritage.has(item.id)?'rural':item.category;
         if(!categories.has(key)){
           const [es,eu]=labels[key]||[key,key];
           categories.set(key,{name:{es,eu},desc:{es:'Todas las etapas',eu:'Garai guztiak'},places:[]});
@@ -186,8 +186,10 @@ const Museum = (() => {
         for(const id of ({salburua:['capital-verde'],'anillo-verde':['capital-verde'],'capital-verde':['salburua','anillo-verde']})[item.id]||[]){
           actions.append(link('#bilduma/'+id,entries.get(id).name[lang]+' →'));
         }
-        const reading=Ehun.ordered.find(s=>s.places?.includes(item.id)||s.place===item.id);
-        if(reading)actions.append(link(storyURL(reading),tr('Leer la historia','Irakurri istorioa')+' →'));
+        if(item.id==='iglesia-san-cristobal-1935')actions.append(link('#kaleak/vg-guerra-civil',
+          tr('Contexto de la ciudad en 1936','Hiria 1936an')+' →'));
+        const readings=Ehun.ordered.filter(s=>s.places?.includes(item.id)||s.place===item.id);
+        for(const reading of readings)actions.append(link(storyURL(reading),reading.title[lang]+' →'));
         for(const walk of walks.filter(w=>w.stops.some(step=>step[0]===item.id))){
           actions.append(link(atlas({place:item.id,walk:walk.id}),tr('Paseo','Ibilaldia')+' · '+walk.name[lang]+' →'));
         }

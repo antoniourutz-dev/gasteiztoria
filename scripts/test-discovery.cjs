@@ -13,7 +13,19 @@ for(const d of districts){
  for(const key of d.entries)assert(places.has(key)||key.startsWith('https://'),key);
 }
 const walks=vm.runInNewContext(fs.readFileSync(__dirname+'/../dist/walks.js','utf8')+';walks');
-assert(walks.length>=6);
+assert(walks.length>=9);
+const memory=vm.runInNewContext(fs.readFileSync(__dirname+'/../dist/memory.js','utf8')+';memoryPlaces');
+const refs=memory.map(m=>m.place||m.atlasId);
+assert.equal(refs.length,19);
+assert.equal(new Set(refs).size,19);
+const photos=require('../dist/city/photos.json').photos;
+for(const m of memory){
+ if(m.place)assert(places.has(m.place)||photos.some(p=>'foto/'+p.id===m.place));
+ else assert(m.atlasId&&m.anchor.length===2&&m.anchor.every(c=>c>0&&c<1));
+}
+for(const zone of ['zaramaga','ariznabarra','lakua','salburua','zabalgana'])
+ assert(photos.filter(p=>p.group===zone).length>=3,zone);
+assert(photos.filter(p=>p.years?.[0]>1994).length>=5);
 assert.equal(new Set(walks.map(w=>w.id)).size,walks.length);
 const pictures=new Set(require('../dist/city/photos.json').photos.map(p=>p.id));
 for(const w of walks){
