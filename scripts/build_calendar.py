@@ -12,7 +12,7 @@ class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self,*args):return None
 
 def fetch(resource="gasteiz_calendar_release",version=VERSION):
-    if resource not in {"gasteiz_photo_references","gasteiz_calendar_release"}:raise ValueError("Unknown reader")
+    if resource not in {"gasteiz_photo_references","gasteiz_calendar_release","gasteiz_publication_patch"}:raise ValueError("Unknown reader")
     # The browser's existing publishable identifier is sufficient. No service key.
     client=Path('dist/atlas-catalog.js').read_text()
     public_id=re.search(r"const apiKey='(sb_publishable_[A-Za-z0-9_-]+)'",client)
