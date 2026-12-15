@@ -1,4 +1,6 @@
 """Rehearse exclusively in an empty, disposable local PostgreSQL cluster."""
+from build_edition import assemble,fetch_media
+from editorial_quality import pending
 from editorial_catalog import Catalog, compile_inputs, build_place_snapshot, render_sources, literal, load, hashlib, Path
 import psycopg,os,shutil
 from tempfile import TemporaryDirectory
@@ -46,7 +48,18 @@ with connect() as db:
             js=load(root/'consumer-inputs.json')
             for file,name,key in [('ehun','questions','questions'),('ehun','press','press'),('walks','walks','walks'),('rural','places','rural'),('visits','stops','visits'),('accessions','accessions','accessions')]:
                 assert js[key]==literal(file,name),key
-            compile_inputs(root,'dist')
+            # Even a synthetic DB release must fail the independent quality gate.
+            print('Entries pending editorial review',len(pending(root)))
+            manifest=load(root/'media-manifest.json')
+            try: fetch_media(manifest,{},root/'cache')
+            except ValueError:pass
+            else:raise AssertionError('Missing signed URLs accepted')
+            assemble(root,'dist')
+            assert {f.relative_to(root) for f in (root/'dist').rglob('*') if f.is_file()}=={f for f in Path('dist').rglob('*') if f.is_file()}
+            for name in ['memory','egunez-data','ehun-data','story-index','kaleak-data']:
+                def data(path):return __import__('json').loads(path.read_text().split('=',1)[1].strip().rstrip(';'))
+                path=Path('dist')/(name+'.js')
+                assert data(path)==data(root/path),name
             for article in Path('dist/istorioak').glob('*.html'):
                 assert (root/article).read_bytes()==article.read_bytes(),article
             print('50 prerendered pages byte-identical')
