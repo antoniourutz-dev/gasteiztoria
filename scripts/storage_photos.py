@@ -16,27 +16,34 @@ PHOTOS = frozenset([
     "abetxuko-panorama",
     "abetxuko-san-miguel-ventana-70265",
     "adurtza-1962",
+    "andenes-estacion-norte-1951-59",
     "arana-trenico-barreras-1960",
     "arana-trenico-calle-1960",
     "arca",
     "ariznabarra-160767-0",
     "ariznabarra-99610-0",
     "ariznabarra-99612-0",
+    "arkaia-228495-0",
     "arkaia-capitel-romanico-1940-60",
     "arkaia-palacio-escudo-1940-60",
     "arkaia-portada-romanica-1940-60",
     "armentia-58656-0",
     "armentia-basilica-portada-59892",
+    "armentia-basilica-romeria-149741",
     "armentia-casa-santo-58085",
     "armentia-monumento-san-prudencio-63377",
+    "artes-oficios-primera-piedra-1919",
     "augustin-bellas-artes-1951-25385",
     "autobuses-francia-calle-160440",
     "autobuses-francia-darsenas-160442",
     "autobuses-francia-fachada-160443",
+    "calle-mercado-carcel-1909",
     "capilla-hospital-santiago-99490",
+    "casino-artista-1909",
     "casino-artista-derribo-1968",
     "castilla-inundacion-acceso-1960",
     "castilla-inundacion-bajo-puente-1960",
+    "centro-114973-0",
     "centro-57343-0",
     "centro-67193-0",
     "centro-social-adurtza-fachada-99542",
@@ -45,16 +52,21 @@ PHOTOS = frozenset([
     "correos-abastos",
     "correria-14",
     "cuartel-artilleria-la-paz-1963",
+    "dato-1911",
     "dato-1958",
     "el-mineral-fuente-1970",
     "errekaleor-1962",
     "estacion",
+    "fabrica-fournier-san-cristobal-286785",
     "florida-dato",
     "florida-quiosco",
+    "florida-quiosco-1909",
+    "fournier-revisado-5063",
     "francia-portal-rey-99491",
     "fronton-vitoriano-cubierta-1961",
     "fronton-vitoriano-renovado-1962",
     "gamarra-1964",
+    "gamarra-crucero-rural-25710",
     "general-alava-antes",
     "general-alava-fuente",
     "general-loma-1974-99462",
@@ -66,6 +78,9 @@ PHOTOS = frozenset([
     "judimendi-monolito-1959",
     "judimendi-polvorin-1972",
     "la-paz-olaguibel-99479",
+    "lakua-23170-0",
+    "lakua-23170-4",
+    "lakua-23170-7",
     "lasarte-anunciacion-montaje-56698",
     "lasarte-portada-tardia-49302",
     "lopidana-iglesia-exterior-1940-60",
@@ -73,29 +88,42 @@ PHOTOS = frozenset([
     "lovaina-desde-canciller-1962",
     "magisterio-villa-nieves-99573",
     "marianistas-luis-heintz-99674",
+    "mendizorrotza-grada-1950-59",
     "mendizorrotza-torreta-radio-1962",
     "mercado-santa-barbara-1973",
     "olarizu-dehesa-nieve-58081",
     "olarizu-romeria-campas-26360",
     "otazu-crucero-1940-60",
     "otazu-portada-san-martin-1940-60",
+    "otazu-vista-pueblo-1978",
+    "otxanda-museo-1986-05313",
+    "plaza-nueva",
     "plaza-nueva-mercado-1970",
     "portalon-1955",
     "prado",
     "prado-capilla-arboles-1940-60",
     "prado-capilla-casa-1940-60",
     "prision-provincial-la-paz-1963",
+    "provincia-1925",
+    "salburua-249732-0",
+    "salburua-249732-4",
+    "salburua-249732-7",
     "san-cristobal-jardines",
     "san-ignacio-adurtza-99543",
     "san-prudencio-entrada-vesa-160177",
     "san-prudencio-solar-vesa-160176",
     "san-vicente-paul-capilla-1940-60",
     "santa-maria",
+    "santa-maria-mercado-navidad-1985",
     "tienda-34790",
     "tienda-34813",
     "tienda-34815",
     "tienda-34816",
     "verastegui-estacion-nieve-1960",
+    "virgen-blanca",
+    "zabalgana-327972-0",
+    "zabalgana-327972-4",
+    "zabalgana-327972-9",
     "zaramaga-99736-0",
     "zaramaga-99737-0",
     "zaramaga-primera-piedra"
@@ -127,16 +155,31 @@ def download(slug):
 
 def materialize(out, rows, reader):
     reviewed = {row['slug']: row for row in rows if row['slug'] in PHOTOS}
-    if reviewed.keys() != PHOTOS:
+    if len(rows) != len(PHOTOS) or reviewed.keys() != PHOTOS:
         raise ValueError('Incomplete photo release')
-    photos = {p['id']: p for p in json.loads((out / 'city/photos.json').read_text())['photos']}
+    file = out / 'city/photos.json'
+    catalog = json.loads(file.read_text())
+    photos = {p['id']:p for p in catalog['photos']}
+    rows = fetch('gasteiz_publication_patch', 'archive-credits-01')
+    credits = {r['slug']:r['value'] for r in rows}
+    if len(rows) != len(PHOTOS) or credits.keys() != PHOTOS or photos.keys() != PHOTOS:
+        raise ValueError('Incomplete credit review')
+    for slug, item in credits.items():
+        row = reviewed[slug]
+        if photos[slug]['archive'] != row['archive'] or any(
+            item[k] != row[k] for k in ('archive','media','source')
+        ):
+            raise ValueError('Archive attribution mismatch')
+        if item['license'] != 'CC BY-NC-SA 4.0' or any(
+            not item[k].strip() or '<' in item[k] or '>' in item[k]
+            for k in ('credit','signature','fund')
+        ):
+            raise ValueError('Missing archive credit')
+        photos[slug]['author'] = item['credit']
+    file.write_text(json.dumps(catalog,ensure_ascii=False,indent=2)+'\n')
+
     def load(slug):
         row = reviewed[slug]
-        if photos[slug]['archive'] != row['archive']:
-            raise ValueError('Confirm attribution')
-        if not any(row['source'].startswith(code) and credit in photos[slug]['author']
-                   for code,credit in [('ATHA-SCH-PC-', 'Schommer Koch'), ('ATHA-GUE-CD-', 'López de Guereñu')]):
-            raise ValueError('Unexpected collection')
         data = reader(slug)
         if data[8:12] != b'WEBP' or sha256(data).hexdigest() != row['checksum']:
             raise ValueError("Photo no longer matches archive review")
@@ -145,7 +188,8 @@ def materialize(out, rows, reader):
         return dict(path=path, sha256=row['checksum'], bytes=len(data),
                     source='https://photo.araba.eus/s/photoaraba/item/'+str(row['archive']),
                     credit=photos[slug]['author'], reference=row['ref'], media=row['media'],
-                    license='CC BY-NC-SA 4.0', format='WebP')
+                    license=credits[slug]['license'], format='WebP',
+                    archiveReference=credits[slug]['signature'], collection=credits[slug]['fund'])
     with ThreadPoolExecutor(max_workers=5) as pool:
         return list(pool.map(load, sorted(PHOTOS)))
 
