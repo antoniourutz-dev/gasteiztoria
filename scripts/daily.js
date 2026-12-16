@@ -25,9 +25,15 @@
   let language,today,selected,result=''
   let missed=new Set()
   const tr=(es,eu)=>language==='es'?es:eu
-  const date=(iso,year=true)=>new Intl.DateTimeFormat(tr('es-ES','eu-ES'),{
-    day:'numeric',month:'long',year:year?'numeric':undefined,timeZone:'UTC'
-  }).format(new Date(iso+'T12:00:00Z'))
+  // Some browsers ship without Basque locale data and silently use English.
+  const months='urtarrilak otsailak martxoak apirilak maiatzak ekainak uztailak abuztuak irailak urriak azaroak abenduak'.split(' ')
+  function date(iso,year=true){
+    const [y,m,d]=iso.split('-')
+    if(language==='eu')return (year?y+' · ':'')+months[Number(m)-1]+' '+Number(d)
+    return new Intl.DateTimeFormat('es-ES',{
+      day:'numeric',month:'long',year:year?'numeric':undefined,timeZone:'UTC'
+    }).format(new Date(iso+'T12:00:00Z'))
+  }
 
   function showCalendar(){
     const md=today.slice(5)
@@ -131,7 +137,8 @@
   function refresh(){
     const lang=document.documentElement.lang
     const now=new Date()
-    const iso=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Madrid'}).format(now)
+    const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid'}).formatToParts(now)
+    const iso=['year','month','day'].map(type=>parts.find(p=>p.type===type).value).join('-')
     if(today===iso&&language===lang)return
     if(selected===today){
       selected=iso
