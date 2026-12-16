@@ -39,15 +39,17 @@
   all('[data-icon]').forEach(n => n.innerHTML = icon(n.dataset.icon));
   const translated = all('[data-es]').map(n => [n,n.textContent]);
   const labels = all('[data-label-es]').map(n => [n,n.getAttribute('aria-label')]);
+  if(window.GTRecords?.arrive(lang))return;
   const menu = by('menuToggle'), nav = by('navigation');
   function openMenu(on) {
     menu.setAttribute('aria-expanded', String(on));
     menu.innerHTML = icon(on ? 'close' : 'menu');
     nav.classList.toggle('visible',on);
-    if (on) (nav.querySelector('[aria-current]') || nav.firstElementChild).focus({preventScroll:true});
+    for(const group of nav.querySelectorAll('details'))group.open=on;
+    if(on){nav.scrollTop=0;nav.querySelector('summary').focus({preventScroll:true})}
   }
   menu.onclick = () => openMenu(menu.getAttribute('aria-expanded') !== 'true');
-  document.addEventListener('click',e => { if (nav.classList.contains('visible') && !e.composedPath().includes(menu)) openMenu(false); });
+  document.addEventListener('click',e => { if (nav.classList.contains('visible') && !e.composedPath().includes(menu) && (!nav.contains(e.target)||e.target.closest('a'))) openMenu(false); });
   document.addEventListener('focusin',e => { if (!e.target.closest('.mast')) openMenu(false); });
 
   const covers = [
@@ -577,7 +579,7 @@
     updateTitle();
     all('[data-page]').forEach(n => n.hidden = n.dataset.page !== page);
     const target = {home:'#hasiera',show:'#erakusketa',records:'#bilduma',stories:'#istorioak',press:'#egunez',photos:'#argazkiak',saved:'#gordeak',guide:'#koadernoak'}[page];
-    for (const a of [...nav.children,by('shelf')]) {
+    for (const a of [...nav.querySelectorAll("a"),by('shelf')]) {
       if (a.hash === target) a.setAttribute('aria-current','page');
       else a.removeAttribute('aria-current');
     }
@@ -686,6 +688,7 @@
       if (n.tagName === 'INPUT') n.placeholder = value;
       else n.title = value;
     });
+    if(by('recordsIndex')&&window.GTRecords)by('recordsIndex').href=GTRecords.path(lang);
     Rural.render(lang);
     if(page==='references')references();
     query.form.elements.lang.value = lang;

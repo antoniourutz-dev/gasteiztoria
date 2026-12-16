@@ -1,0 +1,208 @@
+"""Generate static catalogue pages only from the validated public build.
+
+ROUTES reserves future collections. Only the records family is emitted today.
+Never read raw editorial tables, draft objects or private media here.
+"""
+import json
+import re
+from html import escape as esc
+from pathlib import Path
+from urllib.parse import urlsplit
+
+ORIGIN = 'https://gasteiztoria.vercel.app'
+ROUTES = {
+    'records': {'es':'/es/fichas', 'eu':'/eu/fitxak'},
+    'stories': {'es':'/es/historias', 'eu':'/eu/istorioak'},
+    'photos': {'es':'/es/fototeca', 'eu':'/eu/argazkitegia'},
+    'events': {'es':'/es/efemerides', 'eu':'/eu/efemerideak'},
+    'villages': {'es':'/es/nucleos', 'eu':'/eu/herriguneak'},
+    'councils': {'es':'/es/concejos', 'eu':'/eu/kontzejuak'},
+    'notebooks': {'es':'/es/cuadernos', 'eu':'/eu/koadernoak'},
+    'walks': {'es':'/es/paseos', 'eu':'/eu/ibilaldiak'},
+}
+BASE = ROUTES['records']
+PILLARS = [
+    ('Atlas','Atlasa',[
+        ('atlas-02','Explorar el atlas','Arakatu atlasa'),
+        ('#lehen','Antes y ahora','Lehen eta orain')]),
+    ('Historias','Istorioak',[('#istorioak','Historias','Istorioak')]),
+    ('Archivo','Artxiboa',[
+        ('#bilduma','Fichas históricas','Historia fitxak'),
+        ('#erakusketa','Exposición','Erakusketa'),
+        ('#argazkiak','Fototeca','Argazkitegia'),
+        ('#egunez','Hemeroteca','Hemeroteka'),
+        ('#rural','Núcleos rurales','Herriguneak'),
+        ('#iturriak','Fuentes','Iturriak')]),
+    ('Cuadernos y paseos','Koadernoak eta ibilaldiak',[
+        ('#koadernoak','Cuadernos','Koadernoak'),('#ibilaldiak','Paseos','Ibilaldiak')])
+]
+
+
+def nav(lang=None):
+    def label(es,eu):
+        return esc(es if lang=='es' else eu) if lang else f'<span data-es="{esc(es)}">{esc(eu)}</span>'
+    parts=[]
+    for es,eu,items in PILLARS:
+        links=[]
+        for path,a,b in items:
+            atlas=path=='atlas-02'
+            href=path
+            if lang:
+                href=f'/atlas-02?lang={lang}' if atlas else f'/?lang={lang}{path}'
+            attr=' data-atlas' if atlas and not lang else ''
+            links.append(f'<a href="{href}"{attr}>{label(a,b)}</a>')
+        body=''.join(links)
+        if len(items)>1:
+            body=f'<details><summary>{label(es,eu)}</summary><div>{body}</div></details>'
+        parts.append(body)
+    return '\n'.join(parts)
+
+
+def frame(lang,slug,title,summary,body,image=''):
+    other='eu' if lang=='es' else 'es'
+    def t(a,b): return a if lang=='es' else b
+    urls={k:base+('/'+slug if slug else '') for k,base in BASE.items()}
+    canonical=ORIGIN+urls[lang]
+    alternates='\n'.join(f'<link rel="alternate" hreflang="{k}" href="{ORIGIN}{path}">' for k,path in urls.items())
+    meta=f'<meta property="og:image" content="{ORIGIN}/{image}">' if image else ''
+    title=esc(title)+' · Gasteiztoria'
+    summary=esc(summary)
+    return f"""<!doctype html>
+<html lang="{lang}"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{summary}">
+<link rel="canonical" href="{canonical}">
+{alternates}
+<meta property="og:title" content="{title}"><meta property="og:description" content="{summary}">
+<meta property="og:url" content="{canonical}"><meta property="og:type" content="{'article' if slug else 'website'}">{meta}
+<link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/toponimia.css">
+<link rel="stylesheet" href="/records.css"><script defer src="/pillars.js"></script>
+</head><body class="record-page">
+<a href="#content" class="jump">{t('Saltar al contenido','Edukira joan')}</a>
+<header><div class="record-bar"><a class="wordmark" href="/?lang={lang}#hasiera"><img src="/favicon.svg" width="38" height="38" alt="">Gasteiztoria</a>
+<nav id="navigation" aria-label="{t('Navegación','Nabigazioa')}">{nav(lang)}</nav>
+<a class="switch" hreflang="{other}" lang="{other}" href="{urls[other]}">{t('Euskara','Castellano')}</a></div></header>
+<main id="content">{body}</main></body></html>
+"""
+
+
+def record(lang,phase,row,sources,photo,names):
+    def t(a,b): return a if lang=='es' else b
+    def val(field): return esc(row[field][lang])
+    slug=row['id']
+    text=row['history'][lang]
+    if not text or not all(isinstance(p,str) and p.strip() for p in text):
+        raise ValueError('Missing history '+slug)
+    intro=' '.join(text[0].split())
+    if len(intro)>165: intro=intro[:162].rsplit(' ',1)[0]+'…'
+    shown=set()
+    refs=[]
+    for key in (row['source'],row.get('source2'),*row.get('moreSources',[])):
+        if not key: continue
+        url,label=sources[key]
+        if url in shown: continue
+        if urlsplit(url).scheme!='https' or not urlsplit(url).hostname:
+            raise ValueError('Review source '+key)
+        shown.add(url)
+        refs.append(f'<li><a href="{esc(url)}">{esc(label[lang])} ↗︎</a></li>')
+    if row.get('citation'): refs.append('<li>'+esc(row['citation'])+'</li>')
+    figure=image=''
+    if photo:
+        item,asset=photo
+        image=asset['path']
+        credit=asset['credit'].replace('autor no indicado',t('autor no indicado','egilea zehaztu gabe'))
+        figure=f"""<figure><a href="/?lang={lang}#argazkia/{item['id']}"><img src="/{image}" alt="{esc(item['title'][lang])}"></a>
+<figcaption>{esc(item['caption'][lang])} {esc(item['date'][lang])} · {esc(credit)} ·
+<a href="{esc(asset['source'])}">Photo Araba · {esc(asset['reference'])}</a> ·
+<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">{esc(asset['license'])}</a></figcaption></figure>"""
+    body=f"""<article><a class="return" href="{BASE[lang]}">← {t('Fichas históricas','Historia fitxak')}</a>
+<p class="era">{esc(phase['name'][lang])} · {val('period')}</p>
+<h1>{val('name')}</h1>
+<a class="atlas-btn" href="/atlas-02?lang={lang}&amp;place={slug}&amp;layer={phase['id']}">{t('Ver en el atlas','Ikusi atlasean')} ↗︎</a>
+{figure}
+{''.join('<p>'+esc(p)+'</p>' for p in text)}
+{names}
+<aside><strong>{t('En qué fijarse','Zeri erreparatu')}</strong><p>{val('look')}</p></aside>
+<p class="note">{t('Mapa y fotografía','Mapa eta argazkia')} · {val('note')}</p>
+<h2>{t('Fuentes','Iturriak')}</h2><ul>{''.join(refs)}</ul>
+<a class="return" href="/?lang={lang}&amp;ref={slug}#bibliografia">{t('Consultar bibliografía','Kontsultatu bibliografia')} →</a>
+</article>"""
+    return frame(lang,slug,row['name'][lang],intro,body,image)
+
+
+def publish_records(out,links,snippets):
+    def read(path): return (out/path).read_text()
+    def data(path): return json.loads(read(path))
+    def patch(path,old,new):
+        text=read(path)
+        if text.count(old)!=1: raise ValueError('Template changed: '+path)
+        (out/path).write_text(text.replace(old,new))
+    manifest=data('origen-publicacion.json')
+    atlas=data('city/history-layers.json')
+    photos=data('city/photos.json')
+    assets={p['path']:p for p in manifest['photos']}
+    pictures={p['id']:p for p in photos['photos']}
+    ids=[r['id'] for p in atlas['phases'] for r in p['features']]
+    if (len(ids)!=len(set(ids)) or len(ids)!=manifest['historicalRecords']['totalPublished']
+        or not all(re.fullmatch('[a-z0-9-]+',s) for s in ids)):
+        raise ValueError('Invalid public record routes')
+    count=0
+    for lang,base in BASE.items():
+        directory=out/base.lstrip('/')
+        directory.mkdir(parents=True,exist_ok=True)
+        title='Fichas históricas' if lang=='es' else 'Historia fitxak'
+        collection='Explorar la colección con filtros' if lang=='es' else 'Arakatu bilduma iragazkiekin'
+        intro=(f'{len(ids)} fichas de Vitoria-Gasteiz por época, con mapas y fuentes.' if lang=='es'
+               else f'Gasteizko {len(ids)} historia fitxa garaika, mapekin eta iturriekin.')
+        index=[f'<h1>{title}</h1><p>{intro}</p><a class="atlas-btn" href="/?lang={lang}#bilduma">{collection} →</a>']
+        for phase in atlas['phases']:
+            index.append('<h2>'+esc(phase['name'][lang])+'</h2><ul class="directory">')
+            for row in phase['features']:
+                slug=row['id']
+                index.append(f'<li><a href="{base}/{slug}">{esc(row["name"][lang])}</a></li>')
+                photo=None
+                photo_ids=photos['featurePhotos'].get(slug)
+                if photo_ids:
+                    p=pictures[photo_ids[0]]
+                    asset=assets['city/photos/'+p['id']+'.webp']
+                    if (asset['source']!='https://photo.araba.eus/s/photoaraba/item/'+str(p['archive'])
+                        or asset['license']!='CC BY-NC-SA 4.0' or not (out/asset['path']).is_file()):
+                        raise ValueError('Check photo '+slug)
+                    photo=(p,asset)
+                names=''.join(snippets[lang][key] for key in links.get(slug,[]))
+                html=record(lang,phase,row,atlas['sources'],photo,names)
+                (directory/(slug+'.html')).write_text(html)
+                count+=1
+            index.append('</ul>')
+        directory.with_suffix('.html').write_text(frame(lang,'',title,intro,''.join(index)))
+    # External hash arrivals change only this history entry. In-app filters,
+    # modal returns and old fragment navigation continue through the SPA.
+    route_js="""window.GTRecords = (()=>{
+ const bases=%s, ids=new Set(%s);
+ const path=(lang,id)=>bases[lang]+(id?'/'+id:'');
+ function arrive(lang){
+   if(performance.getEntriesByType('navigation')[0]?.type==='back_forward')return false;
+   const match=location.hash.match(/^#bilduma\\/([a-z0-9-]+)$/);
+   if(!match||!ids.has(match[1]))return false;
+   const url=new URL(location.href);
+   url.pathname=path(lang,match[1]);url.searchParams.delete('lang');url.hash='';
+   location.replace(url.href);
+   return true;
+ }
+ return {path,arrive};
+})();""" % (json.dumps(BASE),json.dumps(ids))
+    (out/'record-routes.js').write_text(route_js)
+    home=read('index.html')
+    start=home.index('>',home.index('<nav id="navigation"'))+1
+    end=home.index('</nav>',start)
+    patch('index.html',home[start:end],nav())
+    patch('index.html','</head>','<link rel="stylesheet" href="/records.css"><script defer src="/pillars.js"></script></head>')
+    marker='<script defer src="museum.js">'
+    patch('index.html',marker,'<script defer src="/record-routes.js"></script>'+marker)
+    patch('index.html','<noscript>',f'<noscript><p class="wrap"><a href="{BASE["es"]}">Fichas históricas</a> · <a href="{BASE["eu"]}">Historia fitxak</a></p>')
+    marker='<a class="gt-index-link" id="namesIndex"'
+    patch('index.html',marker,f'<a class="gt-index-link" id="recordsIndex" href="{BASE["eu"]}" data-es="Índice por épocas →">Aurkibidea garaika →</a> '+marker)
+    manifest['recordPages']=dict(paths=BASE,perLanguage=len(ids),pages=count,edition=manifest['texts']['edition'])
+    (out/'origen-publicacion.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2))
+    print('Static historical records:',count)

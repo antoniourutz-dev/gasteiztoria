@@ -167,9 +167,15 @@ const Museum = (() => {
         const actions=make('div','','recordActions');
         const map=link(atlas({place:item.id,layer:'heritage'}),tr('Ver en el atlas','Ikusi atlasean')+' →');
         map.className='actionLink';actions.append(map);
-        const url=new URL('/',location.origin);
-        url.searchParams.set('lang',lang);
-        url.hash='bilduma/'+item.id;
+        const url=new URL(window.GTRecords?.path(lang,item.id)||'/?lang='+lang+'#bilduma/'+item.id,location.origin);
+        const full=link(url.pathname+url.search+url.hash,tr('Abrir ficha completa','Ireki fitxa osoa')+' →');
+        full.addEventListener('click',event=>{
+          if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+          history.replaceState({...history.state,catalogueReturn:{
+            scopeId,selectedGroup,text:input.value,id:item.id
+          }},'');
+        });
+        actions.append(full);
         const copy=make('button',tr('Copiar enlace','Kopiatu esteka'));
         copy.onclick=async()=>{
           try{await navigator.clipboard.writeText(url.href);copy.textContent=tr('Enlace copiado','Esteka kopiatuta')}
@@ -260,6 +266,13 @@ const Museum = (() => {
           active?.querySelector('summary').focus({preventScroll:true});
           active?.scrollIntoView({block:'start'});
         });
+      }else if(location.hash==='#bilduma'&&history.state?.catalogueReturn){
+        const {catalogueReturn:saved,...rest}=history.state;
+        history.replaceState(rest,'');
+        scopeId=saved.scopeId;selectedGroup=saved.selectedGroup;input.value=saved.text;
+        fill(true);
+        const row=[...list.querySelectorAll('details')].find(d=>d.dataset.record===saved.id);
+        if(row){row.open=true;row.querySelector('summary').focus({preventScroll:true});row.scrollIntoView({block:'center'})}
       }else fill();
     }
     scope.onchange=()=>{clearTarget();scopeId=scope.value;selectedGroup='';if(entries)fill(true)};

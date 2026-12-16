@@ -166,6 +166,8 @@ def publish(out, rows):
     manifest = json.loads(read('origen-publicacion.json'))
     manifest['toponyms']=dict(edition=VERSION, counts=Counter(r['section'] for r in data.values()), sha256=DIGEST)
     (out/'origen-publicacion.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2))
+    from build_records import publish_records
+    publish_records(out,links,snippets)
     print('Oposik',VERSION,len(data),'names',len(links),'targets')
 
 
