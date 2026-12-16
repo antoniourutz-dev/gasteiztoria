@@ -11,3 +11,4 @@ python3 scripts/storage_maps.py
 python3 scripts/build_memory.py
 python3 scripts/build_texts.py
 python3 scripts/build_long_texts.py
+python3 scripts/build_toponyms.py
