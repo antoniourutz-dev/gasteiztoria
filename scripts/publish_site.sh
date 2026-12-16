@@ -14,3 +14,4 @@ python3 scripts/build_long_texts.py
 python3 scripts/build_toponyms.py
 python3 scripts/editorial_quality.py site-output
 python3 scripts/check_record_pages.py
+python3 scripts/build_collections.py

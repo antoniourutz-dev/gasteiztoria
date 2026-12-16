@@ -1,6 +1,6 @@
 """Generate static catalogue pages only from the validated public build.
 
-ROUTES reserves future collections. Only the records family is emitted today.
+ROUTES is shared with the static collection builder.
 Never read raw editorial tables, draft objects or private media here.
 """
 import json
@@ -58,10 +58,10 @@ def nav(lang=None):
     return '\n'.join(parts)
 
 
-def frame(lang,slug,title,summary,body,image=''):
+def frame(lang,slug,title,summary,body,image='',family='records'):
     other='eu' if lang=='es' else 'es'
     def t(a,b): return a if lang=='es' else b
-    urls={k:base+('/'+slug if slug else '') for k,base in BASE.items()}
+    urls={k:base+('/'+slug if slug else '') for k,base in ROUTES[family].items()}
     canonical=ORIGIN+urls[lang]
     alternates='\n'.join(f'<link rel="alternate" hreflang="{k}" href="{ORIGIN}{path}">' for k,path in urls.items())
     meta=f'<meta property="og:image" content="{ORIGIN}/{image}">' if image else ''
@@ -75,7 +75,7 @@ def frame(lang,slug,title,summary,body,image=''):
 <link rel="canonical" href="{canonical}">
 {alternates}
 <meta property="og:title" content="{title}"><meta property="og:description" content="{summary}">
-<meta property="og:url" content="{canonical}"><meta property="og:type" content="{'article' if slug else 'website'}">{meta}
+<meta property="og:url" content="{canonical}"><meta property="og:type" content="{'article' if slug and family not in ('walks','councils','notebooks') else 'website'}">{meta}
 <link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/toponimia.css">
 <link rel="stylesheet" href="/records.css"><script defer src="/pillars.js"></script>
 </head><body class="record-page">

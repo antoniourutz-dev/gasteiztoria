@@ -1,0 +1,283 @@
+"""Extend the public, bilingual static catalogue. No network access or draft readers."""
+import ast
+from collections import defaultdict
+from html import escape as h, unescape
+import json
+from pathlib import Path
+import re
+import unicodedata
+from urllib.parse import urlsplit
+import xml.etree.ElementTree as ET
+
+from build_records import ORIGIN, ROUTES, frame
+from check_record_pages import Document
+
+LANGS=('es','eu')
+LABELS={
+    'stories':('Historias','Istorioak'), 'events':('Efemérides','Efemerideak'),
+    'notebooks':('Cuadernos','Koadernoak'), 'walks':('Paseos','Ibilaldiak'),
+    'councils':('Concejos','Kontzejuak')}
+COUNTS={'stories':113,'events':31,'notebooks':7,'walks':9,'councils':61}
+
+
+def page(family,lang,slug=''):
+    if slug and not re.fullmatch('[a-z0-9-]+',slug):
+        raise ValueError('Invalid slug: '+slug)
+    return ROUTES[family][lang]+('/'+slug if slug else '')
+
+
+def a(url,text):
+    if not (url.startswith('/') or url.startswith('https://') or url.startswith('http://')):
+        raise ValueError('Unexpected link '+url)
+    return f'<a href="{h(url)}">{h(text)}</a>'
+
+
+def para(s):
+    if not isinstance(s,str) or not s.strip(): raise ValueError('Missing paragraph')
+    return '<p>'+h(s)+'</p>'
+
+
+def social(html,lang,path,title,intro,kind,image=''):
+    entity={'@context':'https://schema.org','@type':kind,'name':title,
+            'url':ORIGIN+path,'inLanguage':lang,'description':intro}
+    if kind=='Article': entity['headline']=title
+    if image: entity['image']=ORIGIN+'/'+image
+    raw=json.dumps(entity,ensure_ascii=False).replace('<',r'\u003c')
+    return html.replace('</head>',f'<script type="application/ld+json">{raw}</script>\n</head>')
+
+
+def sources(refs,lang):
+    if not refs: return ''
+    return '<h2>'+('Fuentes' if lang=='es' else 'Iturriak')+'</h2><ul>'+''.join(
+        '<li>'+a(url,label)+'</li>' for url,label in dict(refs).items())+'</ul>'
+
+
+def dive(data,lang):
+    body=para(data['socioHistorical'][lang])+para(data['cartographic'][lang])
+    for r in data.get('primaryExcerpts',[]):
+        if r.get('ready') is True:
+            body+='<blockquote>'+para(r['quote'][lang])+'<cite>'+h(r['citation'][lang])+'</cite></blockquote>'
+    body+=sources([(r['url'],r['label'][lang]) for r in data['sources']],lang)
+    for r in data.get('bibliography',[]):
+        if r.get('ready') is True:
+            body+='<p class="note">'+h(r['citation'][lang])+'</p>'
+    return body
+
+
+def notebook(book,chapter,lang,main,places):
+    target=chapter['href'][1:]
+    body=para(chapter['summary'][lang])
+    if target=='atlasa':
+        for s in book['route']['stops']:
+            body+='<h2>'+h(s['title'][lang])+'</h2>'+para(s['story'][lang])+para(s['look'][lang])
+            body+=a(s['source']['url'],s['source']['label'][lang])+dive(s['deepDive'],lang)
+    elif target=='jauziak':
+        for j in book['urbanJumps']:
+            body+='<h2>'+h(j['title'][lang])+'</h2>'+para(j['summary'][lang])
+            for link in j['links']:
+                href=link['href']
+                if href.startswith('#'): href='/?lang='+lang+href
+                else: href='/'+href.replace('mapa.html?', 'mapa?lang='+lang+'&')
+                body+=a(href,link['label'][lang])+' '
+    elif target=='historia':
+        body+=dive(book['story1181']['deepDive'],lang)
+    elif target=='industria':
+        for key in ('zaramaga','ariznabarra','fabrica-michelin'):
+            item=places[key]
+            body+='<h2>'+a(page('records',lang,key),item['name'][lang])+'</h2>'
+            body+=para(item['desc' if key=='fabrica-michelin' else 'context'][lang])
+    else:
+        section=main.split('class="wrap readingGuide" id="'+target+'">',1)[1].split('</section>',1)[0]
+        lines=re.findall(r'<p data-es="([^"]+)">([^<]+)</p>',section)
+        steps=re.findall(r'<h3>[^<]*<a href="([^"]+)"[^>]*><span data-es="([^"]+)">([^<]+)</span>',section)
+        if (len(lines),len(steps))!=(4,3): raise ValueError('Review notebook '+target)
+        body+=para(unescape(lines[0][lang=='eu']))
+        for step,words in zip(steps,lines[1:]):
+            href=unescape(step[0])
+            if href.startswith('#'): href='/?lang='+lang+href
+            body+='<h2>'+a(href,unescape(step[1+(lang=='eu')]))+'</h2>'+para(unescape(words[lang=='eu']))
+    return body
+
+
+def publish(out):
+    def read(path):return (out/path).read_text()
+    def rows(file):
+        return json.JSONDecoder().raw_decode(read(file).split('=',1)[1].lstrip())[0]
+    def file(path): return out/(path.lstrip('/')+'.html')
+    def put(path,html):
+        dest=file(path)
+        dest.parent.mkdir(exist_ok=True,parents=True)
+        dest.write_text(html)
+
+    main=read('index.html')
+    manifest=json.loads(read('origen-publicacion.json'))
+    approved={p['path']:p for p in manifest['photos']}
+    records={r['id']:r for ph in json.loads(read('city/history-layers.json'))['phases'] for r in ph['features']}
+    book=json.loads(read('cuadernos.json'))
+    album=rows('story-index.js')
+    events=rows('egunez-data.js')
+    # The seven shorter views of illustrated subjects stay in the original reader.
+    duplicate=set(ast.literal_eval(read('ehun.js').split('const duplicate=new Set(',1)[1].split(');',1)[0]))
+    stories=[r for family in ('kaleak','ehun') for g in rows(family+'-data.js') for r in g['items']
+             if family!='kaleak' or r['id'] not in duplicate]
+    if len(set(r['id'] for r in stories+album))!=138: raise ValueError('Story index drift')
+    # Parse literal arrays as data, without executing JS.
+    raw=read('walks.js').split('const walks=',1)[1].strip().rstrip(';')
+    walks=ast.literal_eval(re.sub(r'([{,])(id|cover|name|es|eu|stops):',r"\1'\2':",raw))
+    rural=read('rural.js')
+    villages=json.JSONDecoder().raw_decode(rural.split('const places=',1)[1].lstrip())[0]
+    shared=ast.literal_eval(rural.split('const shared=',1)[1].split(';',1)[0])
+    councils=defaultdict(list)
+    for village in villages:
+        name=village[0]
+        councils[' · '.join(shared) if name in shared else name].append(village)
+    if len(villages)!=63 or len(councils)!=61 or sum(len(w['stops']) for w in walks)!=37:
+        raise ValueError('Review public directory')
+    pairs=[{lang:page('records',lang,key) for lang in LANGS} for key in ['',*records]]
+    seen=set()
+    for lang in LANGS:
+        eu=lang=='eu'
+        def t(es,basque):return basque if eu else es
+        library=defaultdict(list)
+        def make(kind,key,title,intro,content,original,photo=None):
+            path=page(kind,lang,key)
+            if path in seen:raise ValueError('Duplicate page '+path)
+            seen.add(path)
+            heading=LABELS[kind][eu]
+            library[kind].append((path,title))
+            if not eu:pairs.append({l:page(kind,l,key) for l in LANGS})
+            image=''
+            figure=''
+            if photo:
+                candidate='city/photos/'+photo+'.webp'
+                meta=approved.get(candidate)
+                if meta and meta['license']=='CC BY-NC-SA 4.0' and (out/candidate).is_file():
+                    image=candidate
+                    figure=(f'<figure><a href="/?lang={lang}#argazkia/{photo}"><img src="/{image}" alt="{h(picture_titles[photo][lang])}"></a>'
+                            +'<figcaption>'+h(meta['credit'])+' · '+a(meta['source'],'Photo Araba · '+meta['reference'])
+                            +' · '+a('https://creativecommons.org/licenses/by-nc-sa/4.0/',meta['license'])+'</figcaption></figure>')
+            content=('<article>'+a(page(kind,lang),'← '+heading)+'<h1>'+h(title)+'</h1>'
+                     +a(original,t('Abrir en la aplicación','Ireki aplikazioan')+' →')+figure+content+'</article>')
+            intro=' '.join(intro.split())
+            if len(intro)>165:intro=intro[:162].rsplit(' ',1)[0]+'…'
+            html=frame(lang,key,title,intro,content,image,family=kind)
+            put(path,social(html,lang,path,title,intro,'Article' if kind in ('stories','events') else 'WebPage',image))
+        picture_titles={p['id']:p['title'] for p in json.loads(read('city/photos.json'))['photos']}
+        app='/?lang='+lang
+        for story in album:
+            paths={l:'/istorioak/'+story['id']+'-'+l for l in LANGS}
+            if not eu:pairs.append(paths)
+            path=paths[lang]
+            title=story['title'][lang]
+            library['stories'].append((path,title))
+            html=file(path).read_text()
+            meta=Document(html)
+            image=meta.select('meta',property='og:image')[0]['content'].removeprefix(ORIGIN+'/')
+            if image not in approved:
+                html=re.sub(r'<meta property="og:image"[^>]*>','',html)
+                image=''
+            html=re.sub(r'<link rel="alternate"[^>]*>','',html)
+            links=''.join(f'<link rel="alternate" hreflang="{l}" href="{ORIGIN}{url}">' for l,url in paths.items())
+            links+=f'<link rel="canonical" href="{ORIGIN}{path}"><meta property="og:url" content="{ORIGIN}{path}">'
+            html=html.replace('</head>',links+'</head>')
+            put(path,social(html,lang,path,title,meta.select('meta',name='description')[0]['content'],'Article',image))
+        for s in stories:
+            key=s['id']
+            body=para(s['lead'][lang])+para(s['body'][lang])
+            if s.get('end'):
+                for e in events:
+                    if e['story']==key and e['key']!='estreno':
+                        body+='<h2>'+a(page('events',lang,e['key']),e['title'][lang])+'</h2>'+para(e['body'][lang])
+                body+=para(s['end'][lang])
+            for i,section in enumerate(s.get('sections',[])):
+                body+=('<h2>'+h(section[lang])+'</h2>' if i in (0,3,6) else para(section[lang]))
+            body+='<aside>'+para(s['look'][lang])+'</aside>'
+            if s['place'] in records:
+                body+=a(page('records',lang,s['place']),records[s['place']]['name'][lang])
+            body+=sources([(u,urlsplit(u).hostname) for u in s['links']],lang)
+            if s.get('citation'): body+=para(s['citation'])
+            make('stories',key,s['title'][lang],s['lead'][lang],body,app+'#kaleak/'+key,s.get('photo'))
+        for event in events:
+            key=event['key']
+            date=event['day']
+            body=f'<p class="era"><time datetime="{date}">{date}</time></p>'+para(event['body'][lang])
+            label=event['name']
+            if event.get('printed'):
+                label+=' · '+event['printed']+' · '+t('p. '+str(event['page']),str(event['page'])+'. or.')
+            refs=[(event['url'],label)]
+            if event.get('second'):refs.append((event['second'],urlsplit(event['second']).hostname))
+            body+=sources(refs,lang)
+            make('events',key,event['title'][lang],event['body'][lang],body,app+'&dia='+key+'#egunez')
+        for c in book['chapters']:
+            if c['status']=='available':
+                make('notebooks',c['id'],c['title'][lang],c['summary'][lang],notebook(book,c,lang,main,records),app+c['href'])
+        for w in walks:
+            body='<ol>'
+            for stop in w['stops']:
+                key=stop[0]
+                body+='<li>'+a(page('records',lang,key),records[key]['name'][lang])+para(stop[1+eu])+'</li>'
+            make('walks',w['id'],w['name'][lang],w['stops'][0][1+eu],body+'</ol>',
+                 '/atlas-02?lang='+lang+'&walk='+w['id']+'&place='+w['stops'][0][0],w['cover'])
+        for name,localities in councils.items():
+            slug=re.sub('[^a-z0-9]+','-',unicodedata.normalize('NFKD',name).encode('ascii','ignore').decode().lower()).strip('-')
+            body=''
+            for local,uid,es,basque in localities:
+                if len(localities)>1:body+='<h2>'+h(local)+'</h2>'
+                label=t('Ficha municipal','Udal fitxa')
+                body+=para(t(es,basque))+a('https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma='+lang+'&uid='+uid,label+' · '+local)
+            make('councils',slug,name,name+' · '+localities[0][2+eu],body,app+'#rural/'+localities[0][1])
+        for kind,titles in LABELS.items():
+            title=titles[eu]
+            links=library[kind]
+            if len(links)!=COUNTS[kind]+(len(album) if kind=='stories' else 0):raise ValueError(kind)
+            if not eu:pairs.append({l:page(kind,l) for l in LANGS})
+            path=page(kind,lang)
+            intro=title+' · '+str(len(links))+' · Gasteiztoria'
+            body='<h1>'+title+'</h1><ul class="directory">'+''.join('<li>'+a(url,label)+'</li>' for url,label in links)+'</ul>'
+            put(path,social(frame(lang,'',title,intro,body,family=kind),lang,path,title,intro,'CollectionPage'))
+
+    # Native links work without JS and do not change the hash readers, saved
+    # positions, completed notebooks or walk navigation.
+    heading='<span data-es="Índices por colección">Bildumen aurkibideak</span>'
+    indexes=''
+    for lang in LANGS:
+        links=[a(page(kind,lang),labels[lang=='eu']) for kind,labels in LABELS.items()]
+        indexes+=f'<div class="wrap directory-{lang}" lang="{lang}">' + ' '.join(links)+'</div>'
+    if main.count('<footer>')!=1: raise ValueError('Review footer')
+    css='<style>html:lang(es) footer .directory-eu,html:lang(eu) footer .directory-es{display:none}footer .wrap[class*="directory-"]{flex-wrap:wrap;gap:1rem;padding-block:1rem}</style>'
+    main=main.replace('</head>',css+'</head>').replace('<footer>','<footer><div class="wrap">'+heading+'</div>'+indexes)
+    (out/'index.html').write_text(main)
+
+    namespace='http://www.sitemaps.org/schemas/sitemap/0.9'
+    xhtml='http://www.w3.org/1999/xhtml'
+    ET.register_namespace('',namespace)
+    ET.register_namespace('xhtml',xhtml)
+    root=ET.Element('{'+namespace+'}urlset')
+    locations=set()
+    for pair in pairs:
+        for lang,path in pair.items():
+            if path in locations or not file(path).is_file() or '?' in path or '#' in path: raise ValueError(path)
+            locations.add(path)
+            source=file(path).read_text()
+            html=Document(source)
+            if not html.select('html',lang=lang) or not html.select('h1'):raise ValueError(path)
+            canonical,=html.select('link',rel='canonical')
+            if canonical['href']!=ORIGIN+path:raise ValueError('Canonical '+path)
+            if path not in (page('records',lang),) and not path.startswith(page('records',lang)+'/'):
+                if not html.select('script',type='application/ld+json') or 'TODO:' in source:raise ValueError(path)
+            url=ET.SubElement(root,'{'+namespace+'}url')
+            ET.SubElement(url,'{'+namespace+'}loc').text=ORIGIN+path
+            for l,other in pair.items():
+                hreflang,=html.select('link',rel='alternate',hreflang=l)
+                if hreflang['href']!=ORIGIN+other:raise ValueError('Alternate '+path)
+                ET.SubElement(url,'{'+xhtml+'}link',rel='alternate',hreflang=l,href=ORIGIN+other)
+    ET.ElementTree(root).write(out/'sitemap.xml',encoding='utf-8',xml_declaration=True)
+    manifest['collectionPages']=dict(newEntriesPerLanguage=COUNTS,illustratedExisting=len(album),
+        indexesPerLanguage=len(LABELS),sitemapURLs=len(locations),walkStops=sum(len(w['stops']) for w in walks),
+        villages=len(villages))
+    (out/'origen-publicacion.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2))
+    print('Published routes',manifest['collectionPages'])
+
+
+if __name__=='__main__':
+    publish(Path('site-output'))
