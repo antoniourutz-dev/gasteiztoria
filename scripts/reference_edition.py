@@ -144,9 +144,11 @@ def build_static(source,target):
     import shutil
     from storage_photos import PHOTOS
     remote={'city/photos/'+slug+'.webp' for slug in PHOTOS}
-    from storage_maps import FILES, NEW_FILES
+    from storage_maps import FILES, NEW_FILES, FILES_2021, FILES_1932
     remote.update(FILES)
     remote.update(NEW_FILES)
+    remote.update(FILES_2021)
+    remote.update(FILES_1932)
     files={p.relative_to(source).as_posix():p for p in source.rglob('*') if p.is_file()}
     excluded=exclude_media({k:{'bucket':'gasteiz-press' if k=='cronica-1880.jpg' or k.startswith('hemeroteka/') else ''} for k in files})
     target.mkdir(exist_ok=False)
