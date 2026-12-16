@@ -16,3 +16,4 @@ python3 scripts/editorial_quality.py site-output
 python3 scripts/check_record_pages.py
 python3 scripts/build_collections.py
 python3 scripts/build_daily.py
+python3 scripts/build_evolution.py

@@ -236,6 +236,15 @@ def publish(out):
             body='<h1>'+title+'</h1><ul class="directory">'+''.join('<li>'+a(url,label)+'</li>' for url,label in links)+'</ul>'
             put(path,social(frame(lang,'',title,intro,body,family=kind),lang,path,title,intro,'CollectionPage'))
 
+    from build_timeline import timeline
+    pairs.append(ROUTES['timeline'])
+    for lang in LANGS:
+        title,intro,body=timeline(out,lang,stories,album,events)
+        path=page('timeline',lang)
+        html=frame(lang,'',title,intro,body,family='timeline')
+        html=html.replace('</head>','<script defer src="/chronology.js"></script></head>')
+        put(path,social(html,lang,path,title,intro,'CollectionPage'))
+
     # Native links work without JS and do not change the hash readers, saved
     # positions, completed notebooks or walk navigation.
     heading='<span data-es="Índices por colección">Bildumen aurkibideak</span>'

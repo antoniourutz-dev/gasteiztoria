@@ -11,6 +11,7 @@ from urllib.parse import urlsplit
 
 ORIGIN = 'https://gasteiztoria.vercel.app'
 ROUTES = {
+    'timeline': {'es':'/es/cronologia', 'eu':'/eu/denbora-lerroa'},
     'records': {'es':'/es/fichas', 'eu':'/eu/fitxak'},
     'stories': {'es':'/es/historias', 'eu':'/eu/istorioak'},
     'photos': {'es':'/es/fototeca', 'eu':'/eu/argazkitegia'},
@@ -55,6 +56,9 @@ def nav(lang=None):
         if len(items)>1:
             body=f'<details><summary>{label(es,eu)}</summary><div>{body}</div></details>'
         parts.append(body)
+    for code in ([lang] if lang else ['es','eu']):
+        title='Línea de tiempo' if code=='es' else 'Denbora-lerroa'
+        parts.append(f'<a class="time-{code}" href="{ROUTES["timeline"][code]}">{title}</a>')
     return '\n'.join(parts)
 
 
