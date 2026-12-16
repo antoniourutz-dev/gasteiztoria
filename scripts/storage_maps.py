@@ -107,6 +107,9 @@ def publish(out, rows, reader, new_rows, new_reader):
     original = materialize(out, rows, reader)
     added = materialize(out, new_rows, new_reader, edition=NEW_VERSION)
     results = original + added
+    batches = {VERSION: len(original), NEW_VERSION: len(added)}
+    if sum(batches.values()) != len(results) or len({r['path'] for r in results}) != len(results):
+        raise ValueError('Inconsistent cartography batches')
     home = out / 'index.html'
     marker = '<li id="source2024">'
     attribution = f"""<li id="sourceOrtho"><strong>{CREDIT}</strong>.
@@ -124,15 +127,15 @@ def publish(out, rows, reader, new_rows, new_reader):
     page = replace_once(page, 'Gobierno Vasco · Servicio técnico de cartografía', 'Gobierno Vasco · geoEuskadi')
     home.write_text(replace_once(page, 'Eusko Jaurlaritza · Kartografia zerbitzu teknikoa', 'Eusko Jaurlaritza · geoEuskadi'))
     atlas = out / 'atlas-02.html'
-    original = '<div id="credit">Eusko Jaurlaritza / Gobierno Vasco · IGN'
-    code = replace_once(atlas.read_text(), original,
+    credit_marker = '<div id="credit">Eusko Jaurlaritza / Gobierno Vasco · IGN'
+    code = replace_once(atlas.read_text(), credit_marker,
         '<div id="credit">Eusko Jaurlaritza / Gobierno Vasco · <a id="orthoCredit" href="./#iturriak">geoEuskadi</a> · IGN')
     lang = 'document.documentElement.lang=lang;'
     atlas.write_text(replace_once(code, lang, lang + "\ndocument.getElementById('orthoCredit').href='./?lang='+lang+'#iturriak';"))
     manifest = out / 'origen-publicacion.json'
     summary = json.loads(manifest.read_text())
     summary['cartography'] = dict(edition=NEW_VERSION, files=results,
-                                  batches={VERSION: len(original), NEW_VERSION: len(added)})
+                                  batches=batches)
     manifest.write_text(json.dumps(summary, ensure_ascii=False, indent=2))
     print('Oposik Storage:', len(results), 'verified maps', sum(r['bytes'] for r in results), 'bytes')
 
