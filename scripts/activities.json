@@ -1,0 +1,373 @@
+{
+  "atlasa": [
+    {
+      "ref": "records/florida",
+      "es": {
+        "title": "La Florida",
+        "question": "En 1855 el jardín ganó terreno. ¿Qué había antes en ese espacio?",
+        "answer": "Huertas de un convento",
+        "other": "Andenes del tren",
+        "why": "La ampliación aprovechó las huertas de Santa Clara. Buscad el contorno del jardín en el plano."
+      },
+      "eu": {
+        "title": "Florida",
+        "question": "1855ean lorategia handitu zuten. Zer zegoen lehen lur horietan?",
+        "answer": "Komentu bateko baratzeak",
+        "other": "Tren nasak",
+        "why": "Santa Klara komentuko baratzeak hartu zituen lorategiak. Bilatu lorategiaren ertza planoan."
+      }
+    },
+    {
+      "ref": "records/dato",
+      "es": {
+        "title": "El Ensanche",
+        "question": "Seguid la calle Dato desde la Plaza Nueva. ¿Qué nombre antiguo indicaba adónde llevaba?",
+        "answer": "Calle de la Estación",
+        "other": "Calle del Mercado",
+        "why": "La calle unía la plaza con los andenes. En 1916 recibió el nombre de Eduardo Dato."
+      },
+      "eu": {
+        "title": "Zabalgunea",
+        "question": "Jarraitu Dato kaleari Plaza Berritik. Zein izen zaharrek adierazten zuen nora zihoan?",
+        "answer": "Geltoki kalea",
+        "other": "Merkatu kalea",
+        "why": "Kaleak plaza eta nasak lotzen zituen. 1916an Eduardo Dato izena hartu zuen."
+      }
+    },
+    {
+      "ref": "reading/1934",
+      "es": {
+        "title": "La estación",
+        "question": "El tren llegó en 1862. ¿De qué año es el edificio actual?",
+        "answer": "1934",
+        "other": "1862",
+        "why": "El edificio que vemos es de 1934. ¿Cuántos años separan las dos fechas?"
+      },
+      "eu": {
+        "title": "Geltokia",
+        "question": "Trena 1862an iritsi zen. Zer urtetakoa da gaur egungo eraikina?",
+        "answer": "1934koa",
+        "other": "1862koa",
+        "why": "Ikusten dugun eraikina 1934koa da. Zenbat urte igaro ziren bi daten artean?"
+      }
+    }
+  ],
+  "jauziak": [
+    {
+      "ref": "records/muralla",
+      "es": {
+        "title": "La colina",
+        "question": "¿Dónde se concentraba la ciudad medieval?",
+        "answer": "En lo alto de la colina y sus laderas",
+        "other": "Alrededor de la estación",
+        "why": "El recinto amurallado se levantaba en la colina. Dibujad su forma con el dedo sobre el mapa."
+      },
+      "eu": {
+        "title": "Muinoa",
+        "question": "Non zegoen Erdi Aroko hirigunea?",
+        "answer": "Muinoaren gainean eta magaletan",
+        "other": "Geltokiaren inguruan",
+        "why": "Harresiz inguratutako esparrua muinoan zegoen. Marraztu haren forma hatzarekin mapan."
+      }
+    },
+    {
+      "ref": "records/arquillos",
+      "es": {
+        "title": "Los Arquillos",
+        "question": "Si camináis de la ciudad alta a la Plaza Nueva, ¿qué obstáculo resuelven Los Arquillos?",
+        "answer": "El desnivel",
+        "other": "El cruce del ferrocarril",
+        "why": "Olaguíbel conectó dos alturas de la ciudad. Señalad cuál queda arriba."
+      },
+      "eu": {
+        "title": "Arkupeak",
+        "question": "Goiko hiritik Plaza Berrira joateko, zer oztopo gainditzen laguntzen dute Arkupeek?",
+        "answer": "Garaiera aldea",
+        "other": "Trenbidea gurutzatzea",
+        "why": "Olagibelek hiriko bi maila lotu zituen. Adierazi zein dagoen gorago."
+      }
+    },
+    {
+      "ref": "records/ariznabarra",
+      "es": {
+        "title": "La expansión",
+        "question": "Al comparar 1958 con la ciudad actual, ¿qué cambio indica que llegaron más familias?",
+        "answer": "Nuevos barrios de viviendas",
+        "other": "Un cambio de nombre de una calle",
+        "why": "El crecimiento industrial impulsó barrios residenciales como Ariznabarra. Buscad varias manzanas juntas."
+      },
+      "eu": {
+        "title": "Hedapena",
+        "question": "1958ko irudia eta gaurko hiria alderatuta, zerk adierazten du familia gehiago iritsi zirela?",
+        "answer": "Etxebizitza auzo berriek",
+        "other": "Kale bati izena aldatzeak",
+        "why": "Industriaren hazkundeak Ariznabarra bezalako bizitegi auzoak bultzatu zituen. Bilatu elkarren ondoko etxadiak."
+      }
+    }
+  ],
+  "historia": [
+    {
+      "ref": "records/hallazgos",
+      "es": {
+        "title": "Antes del fuero",
+        "question": "¿Qué pista permite saber que ya vivía gente en la colina antes de 1181?",
+        "answer": "Restos de viviendas excavados",
+        "other": "Una fotografía aérea reciente",
+        "why": "Las excavaciones bajo Santa María documentan el poblado anterior. Explicad qué puede contar un suelo antiguo."
+      },
+      "eu": {
+        "title": "Forua baino lehen",
+        "question": "Zerk erakusten du 1181 baino lehen muinoan jendea bizi zela?",
+        "answer": "Indusketetan aurkitutako etxeen aztarnek",
+        "other": "Gaur egungo aireko argazki batek",
+        "why": "Santa Mariaren azpiko indusketek aurreko herrixkaren berri ematen dute. Azaldu zer konta dezakeen antzinako zoru batek."
+      }
+    },
+    {
+      "ref": "reading/antea vocabatur",
+      "es": {
+        "title": "El documento",
+        "question": "Buscad «antea vocabatur» en el texto del fuero. ¿Qué nombre aparece a continuación?",
+        "answer": "Gasteiz",
+        "other": "Victoria",
+        "why": "El documento de 1181 recoge Gasteiz como nombre anterior. Leed juntos la frase y localizad los dos nombres."
+      },
+      "eu": {
+        "title": "Agiria",
+        "question": "Bilatu «antea vocabatur» foruaren testuan. Zein izen dator ondoren?",
+        "answer": "Gasteiz",
+        "other": "Victoria",
+        "why": "1181eko agiriak Gasteiz jasotzen du aurreko izen gisa. Irakurri esaldia elkarrekin eta bilatu bi izenak."
+      }
+    },
+    {
+      "ref": "records/catedral-vieja",
+      "es": {
+        "title": "Las calles",
+        "question": "¿Cómo podemos investigar la forma de la villa sin un plano de 1181?",
+        "answer": "Combinando calles actuales y restos excavados",
+        "other": "Tomando el plano actual como copia exacta",
+        "why": "La forma de las calles aporta pistas. Las excavaciones ayudan a distinguir épocas."
+      },
+      "eu": {
+        "title": "Kaleak",
+        "question": "Nola azter dezakegu hiribilduaren forma 1181eko planorik gabe?",
+        "answer": "Gaurko kaleak eta indusketetako aztarnak alderatuz",
+        "other": "Gaurko planoa kopia zehatza dela onartuz",
+        "why": "Kaleen formak aztarnak ematen ditu. Indusketek garaiak bereizten laguntzen dute."
+      }
+    }
+  ],
+  "industria": [
+    {
+      "ref": "records/zaramaga",
+      "es": {
+        "title": "Zaramaga",
+        "question": "Localizad el casco antiguo. ¿Hacia dónde creció la ciudad con Zaramaga?",
+        "answer": "Hacia el norte",
+        "other": "Hacia el sur",
+        "why": "Zaramaga se desarrolló al norte del casco. Comparad la superficie edificada en las tres vistas."
+      },
+      "eu": {
+        "title": "Zaramaga",
+        "question": "Kokatu Alde Zaharra. Norantz hazi zen hiria Zaramagarekin?",
+        "answer": "Iparralderantz",
+        "other": "Hegoalderantz",
+        "why": "Zaramaga Alde Zaharraren iparraldean garatu zen. Alderatu eraikitako azalera hiru irudietan."
+      }
+    },
+    {
+      "ref": "records/ariznabarra",
+      "es": {
+        "title": "Ariznabarra",
+        "question": "¿Qué necesidad atendía el nuevo poblado de Ariznabarra?",
+        "answer": "Vivienda social",
+        "other": "Almacenamiento de mercancías",
+        "why": "El poblado aportó viviendas al oeste de la ciudad. Buscad los bloques en las imágenes."
+      },
+      "eu": {
+        "title": "Ariznabarra",
+        "question": "Zer beharri erantzuten zion Ariznabarrako bizitegi multzo berriak?",
+        "answer": "Etxebizitza sozialaren beharrari",
+        "other": "Salgaiak biltegiratzeko beharrari",
+        "why": "Bizitegi multzoak etxebizitzak ekarri zituen hiriaren mendebaldera. Bilatu etxebizitza blokeak irudietan."
+      }
+    },
+    {
+      "ref": "records/fabrica-michelin",
+      "es": {
+        "title": "Michelin",
+        "question": "¿Entre qué dos vistas se fabricó el primer neumático de esta fábrica?",
+        "answer": "1958 y 1977–1978",
+        "other": "1977–1978 y 1984–1985",
+        "why": "La primera cubierta se fabricó en 1966. Colocad esa fecha entre las dos imágenes."
+      },
+      "eu": {
+        "title": "Michelin",
+        "question": "Zein bi irudiren artean egin zuten lantegi honetako lehen pneumatikoa?",
+        "answer": "1958 eta 1977–1978",
+        "other": "1977–1978 eta 1984–1985",
+        "why": "Lehen pneumatikoa 1966an egin zuten. Kokatu urte hori bi irudien artean."
+      }
+    }
+  ],
+  "siglo-xix": [
+    {
+      "ref": "stories/vg-virgen-blanca",
+      "es": {
+        "title": "La Virgen Blanca",
+        "question": "La batalla fue en 1813 y el monumento se inauguró en 1917. ¿Qué ocurrió en el siglo XIX?",
+        "answer": "La batalla",
+        "other": "La inauguración",
+        "why": "La inauguración fue ya en el siglo XX. Trazad dos marcas distintas para el hecho y su recuerdo."
+      },
+      "eu": {
+        "title": "Andre Maria Zuriaren plaza",
+        "question": "Gudua 1813an izan zen eta monumentua 1917an inauguratu zuten. Zer gertatu zen XIX. mendean?",
+        "answer": "Gudua",
+        "other": "Inaugurazioa",
+        "why": "Inaugurazioa XX. mendean izan zen. Egin bi marka, bata gertaerarentzat eta bestea haren oroigarriarentzat."
+      }
+    },
+    {
+      "ref": "stories/vg-almacen",
+      "es": {
+        "title": "La alhóndiga",
+        "question": "En 1827, ¿adónde se trasladaron las mercancías desde la calle Moraza?",
+        "answer": "A los bajos del Ayuntamiento",
+        "other": "Al edificio de Manuel Iradier",
+        "why": "En la Plaza Nueva convivían la administración y el almacén. El edificio de Manuel Iradier llegó en 1904."
+      },
+      "eu": {
+        "title": "Alondegia",
+        "question": "1827an, nora eraman zituzten salgaiak Moraza kaletik?",
+        "answer": "Udaletxeko beheko solairura",
+        "other": "Manuel Iradier kaleko eraikinera",
+        "why": "Plaza Berrian administrazioa eta biltegia eraikin berean zeuden. Manuel Iradier kaleko eraikina 1904koa da."
+      }
+    },
+    {
+      "ref": "stories/vg-batan",
+      "es": {
+        "title": "El Batán",
+        "question": "El batán trabajaba la lana para el Hospicio. ¿Por qué se decidió derribarlo en 1894?",
+        "answer": "Estaba en ruinas y era peligroso para los caminantes",
+        "other": "Se necesitaba un almacén de grano",
+        "why": "El Ayuntamiento quiso proteger a quienes pasaban entre El Prado y Lasarte. Ordenad 1813, 1827 y 1894 con sus hechos."
+      },
+      "eu": {
+        "title": "Batan",
+        "question": "Bolategiak artilea lantzen zuen Hospiziorako. Zergatik erabaki zuten 1894an hura eraistea?",
+        "answer": "Hondatuta zegoen eta arriskutsua zen oinezkoentzat",
+        "other": "Alea gordetzeko biltegi bat behar zen",
+        "why": "Udalak Prado eta Lasarte artean zebiltzanak babestu nahi zituen. Lotu 1813, 1827 eta 1894 urteak gertaerekin."
+      }
+    }
+  ],
+  "guerra": [
+    {
+      "ref": "stories/vg-guerra-civil",
+      "es": {
+        "title": "Salburua",
+        "question": "¿Puede una fotografía de 2006 mostrar directamente la inauguración del aeródromo en 1935?",
+        "answer": "No, muestra el terreno años después",
+        "other": "Sí, porque es el mismo lugar",
+        "why": "La fecha de la toma limita lo que podemos afirmar. Buscad la fecha de apertura en el relato."
+      },
+      "eu": {
+        "title": "Salburua",
+        "question": "2006ko argazki batek zuzenean erakuts al dezake 1935eko aerodromoaren inaugurazioa?",
+        "answer": "Ez, urte batzuk geroagoko lurra erakusten du",
+        "other": "Bai, leku bera delako",
+        "why": "Argazkiaren datak mugatzen du zer baiezta dezakegun. Bilatu irekiera eguna kontakizunean."
+      }
+    },
+    {
+      "ref": "stories/vg-guerra-civil",
+      "es": {
+        "title": "El colegio de las Carmelitas",
+        "question": "¿Qué fuente recoge cómo vivieron la retención las mujeres que estuvieron en el colegio?",
+        "answer": "Testimonios orales",
+        "other": "Un plano del edificio",
+        "why": "El estudio municipal recoge sus testimonios. Un plano ayuda a situar el lugar, pero no recoge esas experiencias."
+      },
+      "eu": {
+        "title": "Karmeldarren ikastetxea",
+        "question": "Zein iturrik jasotzen du nola bizi izan zuten atxikialdia ikastetxean egondako emakumeek?",
+        "answer": "Ahozko lekukotasunek",
+        "other": "Eraikinaren plano batek",
+        "why": "Udal ikerketak haien lekukotasunak jaso ditu. Planoak lekua kokatzen laguntzen du, baina ez ditu bizipen horiek jasotzen."
+      }
+    },
+    {
+      "ref": "stories/vg-guerra-civil",
+      "es": {
+        "title": "Después de 1939",
+        "question": "¿Qué documentos permiten estudiar las sanciones económicas de la posguerra?",
+        "answer": "Los expedientes del tribunal",
+        "other": "Las fotografías del aeródromo",
+        "why": "Los expedientes documentan sanciones y embargos posteriores al fin de la guerra. Identificad en el relato el periodo estudiado."
+      },
+      "eu": {
+        "title": "1939tik aurrera",
+        "question": "Zein agirik ematen dute gerraosteko zigor ekonomikoak aztertzeko aukera?",
+        "answer": "Auzitegiko espedienteek",
+        "other": "Aerodromoko argazkiek",
+        "why": "Espedienteek gerra amaitu ondorengo zigorrak eta enbargoak jasotzen dituzte. Bilatu kontakizunean aztertutako aldia."
+      }
+    }
+  ],
+  "concejos": [
+    {
+      "ref": "councils/artatza-foronda-legarda-mandojana",
+      "es": {
+        "title": "Legarda",
+        "question": "Legarda comparte concejo con Artatza-Foronda y Mandojana. ¿Cuántos núcleos y concejos hay en este ejemplo?",
+        "answer": "Tres núcleos y un concejo",
+        "other": "Un núcleo y tres concejos",
+        "why": "Los tres núcleos comparten una junta. Por eso el directorio cuenta por separado lugares y concejos."
+      },
+      "eu": {
+        "title": "Legarda",
+        "question": "Legardak kontzejua partekatzen du Artatza-Forondarekin eta Mandojanarekin. Zenbat herrigune eta kontzeju daude adibide honetan?",
+        "answer": "Hiru herrigune eta kontzeju bat",
+        "other": "Herrigune bat eta hiru kontzeju",
+        "why": "Hiru herriguneek batzar bera dute. Horregatik zenbatzen ditu aurkibideak bereiz herriguneak eta kontzejuak."
+      }
+    },
+    {
+      "ref": "records/termas-romanas-arkaia",
+      "es": {
+        "title": "Las termas de Arkaia",
+        "question": "¿Qué uso tenía el agua en las termas romanas?",
+        "answer": "Servía para el baño",
+        "other": "Movía las ruedas del molino",
+        "why": "Las termas eran un lugar de baño y encuentro. Distinguid la fecha de los restos de la fecha de la foto."
+      },
+      "eu": {
+        "title": "Arkaiako termak",
+        "question": "Zertarako erabiltzen zen ura erromatarren termetan?",
+        "answer": "Bainatzeko",
+        "other": "Errotako gurpilak mugitzeko",
+        "why": "Termak bainatzeko eta elkartzeko lekua ziren. Bereizi aztarnen garaia eta argazkiaren data."
+      }
+    },
+    {
+      "ref": "records/molino-hidraulico-arkaia",
+      "es": {
+        "title": "El molino",
+        "question": "¿Qué producto obtenían en el molino con la fuerza del río Santo Tomás?",
+        "answer": "Harina",
+        "other": "Paño de lana",
+        "why": "El agua movía las ruedas para moler el grano. Explicad en qué se diferencia este uso del de las termas."
+      },
+      "eu": {
+        "title": "Errota",
+        "question": "Zer lortzen zuten errotan Santo Tomas ibaiaren indarraz?",
+        "answer": "Irina",
+        "other": "Artilezko oihala",
+        "why": "Urak gurpilak mugitzen zituen alea ehotzeko. Azaldu zertan bereizten den erabilera hori termetako erabileratik."
+      }
+    }
+  ]
+}

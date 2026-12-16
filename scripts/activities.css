@@ -1,0 +1,41 @@
+#allTasks,.record-page .directory .startTasks{display:inline-flex;align-items:center;min-height:44px;font:650 16px/1.4 var(--sans);text-decoration:underline;text-underline-offset:4px;color:#824022}
+#guideBar{flex-wrap:wrap;gap:4px 12px}
+#guideBar #chapterTasks{color:#874229}
+.record-page .directory small{display:block;margin:8px 0;color:#40564c}
+.learning{margin:20px 0;background:#e6ebdf;border:1px solid #b4c3b3;border-radius:10px;font:450 17px/1.5 var(--sans)}
+.learning summary{padding:16px;cursor:pointer;color:#174636;font-weight:700}
+.learning[open]>summary{border-bottom:1px solid #b4c3b3}
+.taskBody{padding:0 clamp(12px,3vw,24px) 18px}
+.taskGoal{color:#804027;font-weight:650}
+.taskActions:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.learning button,.learning a,.learning output{font:600 16px/1.42 var(--sans);color:#174636}
+.learning button{display:block;background:#fffcf5;border:1px solid #839889;border-radius:6px;min-height:44px;padding:10px 14px;cursor:pointer}
+.learning a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}
+.learning .task{padding:18px 0;margin:12px 0;border-top:1px solid #b4c3b3;break-inside:avoid}
+.task h3{font:550 27px/1.16 RecordSerif,Georgia,serif;letter-spacing:-.02em;margin:0 0 10px}
+.task fieldset{min-width:0;padding:0;margin:0;border:none}
+.task legend{padding:0;margin-bottom:6px}
+.task button{width:100%;margin:8px 0;text-align:left}
+.learning button:hover{border-color:#163c34;box-shadow:inset 0 0 0 1px #163c34}
+.task button[aria-pressed=true]{color:white;background:#873f25}
+.task[data-done=yes] button[aria-pressed=true]{background:#174636}
+.task [role=status]{color:#873f25;font-weight:650;margin:6px 0}
+.task[data-done=yes] [role=status]{color:#174636}
+.task [role=status]:empty{display:none}
+.task .reason{margin:4px 0}
+@media print{
+ .record-page:has(.learning[open]) :is(header,.jump,article>*:not(h1,.learning),.taskActions,.task a,.learning .reason,.task [role=status],.taskBody>p:last-of-type:has(a)){display:none!important}
+ .record-page:has(.learning[open]) main{margin:0;padding:0}
+ .record-page:has(.learning[open]) h1{font-size:20pt;margin:0}
+ .learning[open]{font-size:11pt;border:none;background:white;margin:0}
+ .learning[open] summary{padding:6px 0}
+ .learning[open] .taskBody{padding:0}
+ .learning[open] .task{padding:8px 0;margin:0}
+ .learning[open] .task h3{font-size:14pt;margin:0}
+ .learning[open] .task button[data-option]{color:black;background:white;box-shadow:none;border:none;text-align:left;padding:0;margin:0;min-height:auto;font:inherit}
+ .learning[open] .task button:before{content:'□  '}
+}
+
+.record-page .taskReturn{display:none}
+.record-page [id^=clue-]:target{background:#f7e6bc;scroll-margin-top:16px}
+.record-page [id^=clue-]:target+.taskReturn{display:inline-block;min-height:44px}

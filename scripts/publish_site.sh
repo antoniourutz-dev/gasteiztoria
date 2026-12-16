@@ -17,3 +17,4 @@ python3 scripts/check_record_pages.py
 python3 scripts/build_collections.py
 python3 scripts/build_daily.py
 python3 scripts/build_evolution.py
+python3 scripts/build_activities.py
