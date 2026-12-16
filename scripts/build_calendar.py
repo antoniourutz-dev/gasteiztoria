@@ -2,6 +2,7 @@
 import json,re,time
 from datetime import date
 from pathlib import Path
+from editorial_quality import minimum
 from urllib.request import Request,HTTPRedirectHandler,build_opener
 from urllib.parse import urlsplit
 
@@ -47,8 +48,8 @@ def apply_release(out,rows):
             raise ValueError('Review source origin')
         for field in ('title','body'):
             if set(r[field])!={'es','eu'}:raise ValueError('Incomplete translation')
-            for txt in r[field].values():
-                if not txt.strip() or any(sign in txt for sign in '<>') or field=='body' and len(txt.split())<65:
+            for lang, txt in r[field].items():
+                if not txt.strip() or any(sign in txt for sign in '<>') or field=='body' and len(txt.split())<minimum(65, lang):
                     raise ValueError('Editorial review required')
         catalog[by_key[r['key']]]=dict(r,release=VERSION)
     p.write_text(intro+'= '+json.dumps(catalog,ensure_ascii=False,indent=2)+';\n')

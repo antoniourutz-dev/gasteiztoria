@@ -2,6 +2,7 @@
 import hashlib
 import json
 from pathlib import Path
+from editorial_quality import minimum
 
 from build_calendar import fetch
 from build_publication import pair, replace_once
@@ -60,7 +61,7 @@ def publish(out, rows):
     for key, entry in zip(keys, items):
         value = pair(edits[key]['text'])
         scores = {lang: len(value[lang].split()) for lang in ('es', 'eu')}
-        if min(scores.values()) < 100 or value['es'] == value['eu']:
+        if any(n < minimum(100, lang) for lang, n in scores.items()) or value['es'] == value['eu']:
             raise ValueError('Incomplete memory text for ' + key)
         entry.update(text=value, source=urls[key][0], sources=urls[key])
         stats.append(dict(id=key, words=scores, references=len(urls[key])))

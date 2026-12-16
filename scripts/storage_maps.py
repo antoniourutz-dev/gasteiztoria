@@ -112,13 +112,13 @@ def publish(out, rows, reader, new_rows, new_reader):
         raise ValueError('Inconsistent cartography batches')
     home = out / 'index.html'
     marker = '<li id="source2024">'
-    attribution = f"""<li id="sourceOrtho"><strong>{CREDIT}</strong>.
+    attribution = f"""<li id="sourceOrtho"><strong>{CREDIT}</strong>
       <span data-es="Ortofotos adaptadas a WebP para el visor.">Bisorerako WebP formatura egokitutako ortoargazkiak.</span>
       <a href="{PRODUCTS['1958'][1]}" data-es="Álava, vuelo de 1957–1958 (25 cm)">Araba, 1957–1958ko hegaldia (25 cm)</a>
       <span data-es="y">eta</span>
       <a href="{PRODUCTS['2025'][1]}" data-es="Euskadi, vuelo de 2025 (15 cm)">Euskadi, 2025eko hegaldia (15 cm)</a>.
       <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</li>"""
-    flights = f"""<li id="sourceFlights"><strong>2023 · 2024</strong> · {CREDIT}.
+    flights = f"""<li id="sourceFlights"><strong>2023 · 2024</strong> {CREDIT}.
       <span data-es="Ortofotos de Euskadi de 15 cm adaptadas a WebP.">Euskadiko 15 cm-ko ortoargazkiak, WebP formatura egokituak.</span>
       <a href="{FLIGHTS['2023'][1]}" data-es="Vuelo del 11 al 21 de agosto de 2023">2023ko abuztuaren 11tik 21era bitarteko hegaldia</a> · {FLIGHTS['2023'][2]}.
       <a href="{FLIGHTS['2024'][1]}" data-es="Vuelo del 14 de septiembre al 14 de octubre de 2024">2024ko irailaren 14tik urriaren 14ra bitarteko hegaldia</a> · {FLIGHTS['2024'][2]}.

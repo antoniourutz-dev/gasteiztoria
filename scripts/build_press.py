@@ -2,6 +2,7 @@
 from html import escape
 import json
 from pathlib import Path
+from editorial_quality import minimum
 from build_calendar import fetch
 from build_publication import pair, replace_once
 
@@ -42,7 +43,7 @@ def apply_press(out, rows):
                 or item['day'] != EVENTS.get(key, item['printed'])):
             raise ValueError('Unreviewed newspaper reference: ' + key)
         pair(item['title'])
-        if min(len(t.split()) for t in pair(item['body']).values()) < 65:
+        if any(len(t.split()) < minimum(65, lang) for lang,t in pair(item['body']).items()):
             raise ValueError('Review both languages: ' + key)
         entries[index] = item
         if item['story'] in READERS:

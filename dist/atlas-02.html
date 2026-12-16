@@ -90,6 +90,12 @@ button:hover,select:hover,.glass>a:hover{background:#e5eee9}button[aria-pressed=
 #streetHelp{position:absolute;z-index:18;bottom:110px;left:50%;transform:translateX(-50%);width:max-content;max-width:94%;padding:10px 14px;background:#102e28;color:white;border-radius:12px;box-shadow:0 3px 14px #0003;font:500 14px/1.35 system-ui}
 #streetHelp button{color:#ffdc88;text-decoration:underline;padding:4px 8px}
 #streetHelp button:hover{background:#ffffff21}
+#twinPins{position:absolute;z-index:3;transform:translate(-50%,-50%);width:248px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+#twinPins[hidden],#lab.picking #twinPins{display:none}
+#twinPins:before{content:"";position:absolute;inset:50% 30% auto;border-top:2px solid #08584d;box-shadow:0 0 0 1px white;z-index:-1}
+#twinPins:after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:10px;height:10px;border:2px solid white;background:#08584d;border-radius:50%}
+#twinPins .twinPin{pointer-events:auto;width:104px;padding:4px;min-height:44px;font-size:12px;line-height:1.2;border:2px solid white;border-radius:22px;background:#08584d;color:white;box-shadow:0 1px 5px #0007}
+#twinPins .twinPin[aria-pressed=true],#twinPins .twinPin:hover{background:#9c3a10}
 #lab.picking #now canvas{cursor:crosshair!important}
 #lab.picking #explore,#lab.picking #tools,#lab.picking #bar,#lab.picking #find{display:none}
 #lab.picking #options{top:10px}
@@ -493,6 +499,38 @@ function area(e,ring){
  return {type:'Feature',properties:{key:e.id},geometry:{type:'Polygon',coordinates:[coords]}};
 }
 const overlayIds=['zones','edges','roofs','trace','dots','counts','focus'];
+// Keep the survey point intact. A single screen overlay serves both sides of the
+// synchronised comparator, including zoom levels where MapLibre clusters dots.
+const twinPins=document.createElement('div');
+twinPins.id='twinPins';twinPins.hidden=true;frame.append(twinPins);
+let sharedAnchor=null;
+function positionTwins(){
+ if(!sharedAnchor)return;
+ const {x,y}=map.project(ll(sharedAnchor));
+ twinPins.hidden=x<0||y<0||x>frame.clientWidth||y>frame.clientHeight;
+ twinPins.style.left=x+'px';twinPins.style.top=y+'px';
+}
+map.on('move',positionTwins);
+map.on('resize',positionTwins);
+function separateTwins(m,list){
+ const pair=list.filter(e=>e.id==='salburua'||e.id==='capital-verde');
+ const together=pair.length===2&&pair[0].anchor.every((v,i)=>v===pair[1].anchor[i]);
+ if(m===map){
+  sharedAnchor=together?pair[0].anchor:null;
+  if(!together){twinPins.hidden=true;twinPins.replaceChildren()}
+  else{
+   if(!twinPins.childElementCount)for(const e of pair){
+    const label=e.id==='salburua'?'Salburua':t('Capital Verde','Hiriburu Berdea');
+    const pin=action(label,()=>openStory(e),'twinPin');
+    pin.type='button';pin.dataset.place=e.id;pin.title=nameOf(e);
+    pin.setAttribute('aria-label',nameOf(e));twinPins.append(pin);
+   }
+   for(const pin of twinPins.children)pin.setAttribute('aria-pressed',String(pin.dataset.place===selected?.id));
+   positionTwins();
+  }
+ }
+ return together?list.filter(e=>!pair.includes(e)):list;
+}
 function drawStories(m){
  if(!ready||!m?.readyForAtlas)return;
  const uncluttered=compare&&!$('marks').checked;
@@ -519,7 +557,7 @@ function drawStories(m){
  layer('edges','line',zones,{'line-color':'#fff4c9','line-width':1.8});
  layer('roofs','fill-extrusion',footprints,{'fill-extrusion-height':10,'fill-extrusion-color':'#ec843c','fill-extrusion-opacity':.83});
  layer('trace','line',traces,{'line-width':4,'line-color':'#ffc449','line-dasharray':[2,1]});
- layer('dots','circle',list.map(point),{'circle-radius':['interpolate',['linear'],['zoom'],12,4,16,7],'circle-color':theme==='murals'?'#b32565':theme==='photos'?'#573987':theme==='lost'?'#a14310':'#08584d','circle-stroke-width':1.7,'circle-stroke-color':'#fff9e9'});
+ layer('dots','circle',separateTwins(m,list).map(point),{'circle-radius':['interpolate',['linear'],['zoom'],12,4,16,7],'circle-color':theme==='murals'?'#b32565':theme==='photos'?'#573987':theme==='lost'?'#a14310':'#08584d','circle-stroke-width':1.7,'circle-stroke-color':'#fff9e9'});
  if(!m.getLayer('counts'))m.addLayer({id:'counts',type:'symbol',source:'dots',filter:['has','point_count'],
   layout:{'icon-image':['concat','count-', ['to-string',['get','point_count']]],'icon-allow-overlap':true,'icon-ignore-placement':true}});
  else m.moveLayer('counts');

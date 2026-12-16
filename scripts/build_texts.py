@@ -123,7 +123,18 @@ def publish(out, rows):
         check(hashlib.sha256((out/name).read_bytes()).hexdigest() == OUTPUT[name])
     path = out/'origen-publicacion.json'
     report = json.loads(path.read_text())
-    report['texts'] = dict(edition=RELEASE, linkedStories=3, **counts)
+    # "places" is the legacy delta count, not the size of the public collection.
+    patched = {key.removeprefix('place/') for key in edits if key.startswith('place/')}
+    public = {f['id'] for ph in atlas['phases'] for f in ph['features']}
+    check(patched <= public and len(patched) == counts['places'])
+    report['texts'] = dict(edition=RELEASE, linkedStories=3, **counts,
+        placesScope='historicalRecordsUpdatedInThisEdition',
+        placesLabel={'es':'Fichas modificadas en este lote','eu':'Sorta honetan aldatutako fitxak'})
+    report['historicalRecords'] = dict(
+        totalPublished=len(public), updatedInTextEdition=len(patched),
+        unchangedInTextEdition=len(public-patched), textEdition=RELEASE,
+        label={'es':'Total de fichas históricas publicadas','eu':'Argitaratutako historia fitxak guztira'},
+        byPhase={ph['id']:len(ph['features']) for ph in atlas['phases']})
     path.write_text(json.dumps(report, ensure_ascii=False, indent=2))
     print('Oposik', RELEASE, counts)
 
