@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="/oleada10.css">
   <script defer src="/place-search.js"></script>
+  <script defer src="/digital-visit.js"></script>
   <link rel="stylesheet" href="stories.css">
   <link rel="stylesheet" href="kaleak.css">
   <script defer src="credits.js"></script>
@@ -90,7 +91,10 @@
             <section class="oleada-door oleada-primary">
               <h2 data-es="Vitoria en 10 minutos">Gasteiz 10 minutuan</h2>
               <p data-es="Cinco paradas para entender cómo cambió la ciudad. Puedes hacerlas desde aquí.">Bost geldialdi hiria nola aldatu den ulertzeko. Hemendik egin ditzakezu denak.</p>
-              <a class="oleada-cta" data-lang-es-href="/es/vitoria-en-10-minutos#santa-maria" href="/eu/gasteiz-10-minutuan#santa-maria"><span data-es="Empezar el recorrido">Hasi ibilbidea</span> <span aria-hidden="true">→</span></a>
+              <div class="oleada-visit-actions">
+                <a class="oleada-cta" data-visit-entry data-visit-es="/es/vitoria-en-10-minutos" data-visit-eu="/eu/gasteiz-10-minutuan" href="/eu/gasteiz-10-minutuan#santa-maria"><span data-visit-label>Hasi ibilbidea</span> <span aria-hidden="true">→</span></a>
+                <a data-visit-restart href="/eu/gasteiz-10-minutuan#santa-maria" hidden data-es="Empezar de nuevo">Hasi berriro</a>
+              </div>
             </section>
             <section class="oleada-door">
               <h2 data-es="Explorar el Atlas">Arakatu atlasa</h2>
