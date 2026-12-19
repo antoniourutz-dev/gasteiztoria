@@ -86,6 +86,36 @@ def check_visit(page,base,lang,touch):
     expect(page.locator('[data-continue]')).to_have_attribute('href','#'+STOPS[-1])
 
 
+def check_resume_home(page,base,lang,touch):
+    home=base+'/?lang='+lang
+    entry=page.locator('[data-visit-entry]')
+    restart=page.locator('[data-visit-restart]')
+    start={'es':'Empezar el recorrido','eu':'Hasi ibilbidea'}
+    resume={'es':'Continuar el recorrido','eu':'Jarraitu ibilbidearekin'}
+    page.goto(home,wait_until='domcontentloaded')
+    expect(entry).to_contain_text(start[lang])
+    expect(restart).to_be_hidden()
+    activate(entry,touch)
+    expect(page.locator('#santa-maria')).to_be_visible()
+    activate(page.locator('#santa-maria .stop-controls .visit-next'),touch)
+    expect(page.locator('#palacios h2')).to_be_focused()
+    activate(page.locator('#palacios .stop-controls .visit-next'),touch)
+    expect(page.locator('#arquillos')).to_be_visible()
+    activate(page.locator('.record-bar .wordmark'),touch)
+    expect(entry).to_contain_text(resume[lang])
+    expect(restart).to_be_visible()
+    assert urlsplit(entry.get_attribute('href')).fragment=='arquillos'
+    activate(entry,touch)
+    expect(page.locator('#arquillos')).to_be_visible()
+    activate(page.locator('.record-bar .wordmark'),touch)
+    activate(restart,touch)
+    expect(page.locator('#santa-maria')).to_be_visible()
+    page.goto(base+ROUTE[lang]+'#florida-tren',wait_until='domcontentloaded')
+    expect(page.locator('#florida-tren')).to_be_visible()
+    page.goto(home,wait_until='domcontentloaded')
+    assert urlsplit(entry.get_attribute('href')).fragment=='florida-tren'
+
+
 def check_return(page,base,lang,touch):
     other='eu' if lang=='es' else 'es'
     page.goto(base+'/?lang='+lang+'#ibilaldiak',wait_until='domcontentloaded')
@@ -114,7 +144,7 @@ def test():
         browser=pw.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH'),args=['--no-sandbox','--disable-dev-shm-usage','--no-proxy-server'])
         for lang in ROUTE:
             for width in (390,1366):
-                for case in (check_search,check_visit,check_return):
+                for case in (check_search,check_visit,check_return,check_resume_home):
                     touch=width==390
                     with browser.new_context(viewport={'width':width,'height':844},has_touch=touch,is_mobile=touch,
                                              geolocation=None,service_workers='block') as context:
