@@ -29,7 +29,8 @@
         "locator": {
           "es": "Muralla / Harresia",
           "eu": "Muralla / Harresia"
-        }
+        },
+        "urlEu": "https://www.catedralvitoria.eus/eu/erdi-aroko-harresia/"
       },
       "fuero": {
         "url": "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=u65682c63_18ad0d8aef6__67a1",
@@ -62,7 +63,8 @@
         "locator": {
           "es": "Historia",
           "eu": "Historia"
-        }
+        },
+        "urlEu": "https://www.catedralvitoria.eus/eu/historia-eu/"
       },
       "patrimonio-casco": {
         "url": "https://www.euskadi.eus/conjunto-del-casco-historico-de-vitoria/vitoria/web01-a4donjak/es/",
@@ -206,6 +208,40 @@
           "es": "2025",
           "eu": "2025"
         }
+      },
+      "plan-director": {
+        "url": "https://www.catedralvitoria.eus/es/actualidad/1208/el-vaticano-elogia-el-plan-de-restauracion",
+        "label": {
+          "es": "Equipo del Plan Director",
+          "eu": "Plan Zuzentzaileko lantaldea"
+        },
+        "locator": {
+          "es": "Fundación Catedral Santa María",
+          "eu": "Santa Maria Katedrala Fundazioa"
+        }
+      },
+      "cuaderno-fuero": {
+        "url": "https://gasteiztoria.vercel.app/es/cuadernos/03",
+        "urlEu": "https://gasteiztoria.vercel.app/eu/koadernoak/03",
+        "label": {
+          "es": "Cuaderno sobre el fuero",
+          "eu": "Foruari buruzko koadernoa"
+        },
+        "locator": {
+          "es": "Gasteiztoria · Cuaderno 03",
+          "eu": "Gasteiztoria · 03. koadernoa"
+        }
+      },
+      "burulleria": {
+        "url": "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=u493440c5_166141e1276__7ba3",
+        "label": {
+          "es": "Plaza de la Burullería · Ayuntamiento",
+          "eu": "Buruileria plaza · Udala"
+        },
+        "locator": {
+          "es": "Ficha municipal de la plaza",
+          "eu": "Plazaren udal-fitxa"
+        }
       }
     },
     "sections": {
@@ -296,10 +332,10 @@
           },
           "text": {
             "es": [
-              "La bula del 7 de octubre de 1496 dispuso el traslado de la colegiata de Armentia a Vitoria. El traslado se hizo efectivo el 14 de febrero de 1498: Santa María pasó entonces a ser colegiata."
+              "La bula de 1496 dispuso el traslado de la colegiata de Armentia a Vitoria. El traslado se hizo efectivo el 14 de febrero de 1498: Santa María pasó entonces a ser colegiata."
             ],
             "eu": [
-              "1496ko urriaren 7ko bulak Armentiako kolegiata Gasteizera lekualdatzea agindu zuen. Lekualdatzea 1498ko otsailaren 14an gauzatu zen; orduan bihurtu zen Santa Maria kolegiata."
+              "1496ko bulak Armentiako kolegiata Gasteizera lekualdatzea agindu zuen. Lekualdatzea 1498ko otsailaren 14an gauzatu zen; orduan bihurtu zen Santa Maria kolegiata."
             ]
           },
           "refs": [
@@ -571,6 +607,260 @@
         "pin-huella-osm",
         "pin-ortofoto-2025"
       ]
+    },
+    "narrative": {
+      "front": {
+        "id": "vista-santa-maria",
+        "kind": "documented",
+        "title": {
+          "es": "La catedral desde la plaza",
+          "eu": "Katedrala plazatik"
+        },
+        "text": {
+          "es": [
+            "Estás ante la Catedral Vieja: la mayor parte del templo gótico que ves tomó forma entre finales del siglo XIII y el XIV, y el campanario es posterior.",
+            "Desde la plaza, busca la torre y después mira dónde cae la ladera: el edificio creció junto a una muralla anterior al fuero de 1181.",
+            "Esa posición explica por qué Santa María cuenta a la vez la historia de una iglesia y la de una villa que necesitaba defenderse."
+          ],
+          "eu": [
+            "Katedral Zaharraren aurrean zaude: ikusten duzun eliza gotikoaren zatirik handiena XIII. mendearen amaieratik XIV. mendera eraiki zuten; kanpandorrea geroagokoa da.",
+            "Plazatik, bilatu dorrea eta begiratu non hasten den malda: 1181eko forua baino lehenagoko harresiaren ondoan hazi zen eliza.",
+            "Kokapenak argitzen du zergatik kontatzen dituen Santa Mariak bi historia batera: tenpluarena eta bere burua defendatu behar zuen hiribilduarena."
+          ]
+        },
+        "refs": [
+          "edificio",
+          "muralla",
+          "patrimonio-casco"
+        ]
+      },
+      "story": {
+        "id": "historia-santa-maria",
+        "kind": "documented",
+        "title": {
+          "es": "La iglesia que cambió de nombre",
+          "eu": "Izena aldatu zuen eliza"
+        },
+        "text": {
+          "es": [
+            "En 1181, un pergamino le dio otro nombre al lugar donde estás. Sancho VI de Navarra concedió el fuero a Gasteiz y la llamó Victoria. El documento cambió la condición de la villa, pero no levantó de la nada las casas ni la muralla. Esa distinción importa: si solo conserváramos el pergamino, podríamos confundir el nacimiento de un nombre con el comienzo de la vida en la colina. Las excavaciones bajo Santa María encontraron restos de casas de madera, una iglesia anterior y defensas que ya existían antes del fuero.",
+            "La iglesia gótica que ves no estaba allí en 1181. Sus primeras obras comenzaron en el XIII, y la mayor parte del edificio visible se levantó entre el final de ese siglo y el XIV. Para contar cómo se hizo, fíjate en el borde de la ladera. La cabecera se incorporó a la defensa de la villa. Un paso de ronda permitía recorrer ese borde. Los muros no estaban ahí solo para sostener las bóvedas: también formaban parte de la frontera entre la villa y lo que quedaba fuera.",
+            "Tres siglos después del fuero, otro papel volvió a cambiar el lugar. Una bula de 1496 dispuso que la colegiata de Armentia se trasladara a Vitoria. Se cumplió el 14 de febrero de 1498: Santa María pasó de parroquia a colegiata sin dejar de ser el edificio que conocían sus vecinos. En 1861, otra bula abrió el camino para que se erigiera en catedral en abril de 1862. La torre que ves no necesitó levantarse de nuevo cada vez que cambió el título.",
+            "En 1994 volvieron a cerrarse las puertas, esta vez por problemas de estabilidad. Los arquitectos Leandro Cámara y Pablo Latorre y el arqueólogo Agustín Azkarate trabajaron en el Plan Director coordinado por Juan Ignacio Lasagabaster. La obra abrió una forma distinta de visitar el templo: en vez de esperar a que estuviera reparado, el público pudo conocer cómo se estudiaba y se restauraba. Volvió a abrir al culto en 2014. Al levantar otra vez la vista hacia la torre, piensa que lo que faltaba por saber no estaba en lo más alto: estaba bajo el suelo que pisas."
+          ],
+          "eu": [
+            "1181ean, pergamino batek izena aldatu zion orain zauden lekuari. Nafarroako Antso VI.ak forua eman zion Gasteizi, eta Victoria izena jarri zion. Agiri hark hiribilduaren egoera aldatu zuen, baina ez zituen hutsetik sortu ez etxeak, ez harresia. Bereizketa horrek badu garrantzia: pergaminoa besterik ez bagenu, izen berriaren sorrera eta muinoko bizitzaren hasiera nahas genitzake. Santa Mariaren azpian, indusketetan, zurezko etxeen aztarnak, lehengo eliza baten hondarrak eta forua baino lehenagoko defentsak aurkitu zituzten.",
+            "1181ean ez zegoen gaur ikusten duzun eliza gotikoa. XIII. mendean hasi ziren eraikitzen, eta agerian dagoen zatirik handiena mende haren amaieratik XIV. mendera altxatu zuten. Nola eraiki zuten ulertzeko, begiratu muinoaren ertzari. Elizburua hiribilduaren defentsan txertatu zuten, eta ertza ibiltzeko erronda-bidea zegoen. Hormek ez zieten gangei eusten bakarrik: barrukoa eta kanpokoa bereizten zituen defentsaren parte ere baziren.",
+            "Forua eman eta hiru mendera, beste agiri batek berriz aldatu zuen Santa Maria. 1496ko bula batek Armentiako kolegiata Gasteizera lekualdatzea agindu zuen. Agindua 1498ko otsailaren 14an bete zen: Santa Maria parrokia izatetik kolegiata izatera igaro zen, auzokoek lehendik ezagutzen zuten eraikin berean. 1861eko beste bula batek bidea ireki zuen 1862ko apirilean katedral bihurtzeko. Dorreari begiratuta, ez dago izendapen bakoitzerako dorre berririk bilatu beharrik.",
+            "1994an ateak berriz itxi zituzten, oraingoan eraikinaren egonkortasun-arazoengatik. Leandro Cámara eta Pablo Latorre arkitektoek eta Agustín Azkarate arkeologoak Plan Zuzentzailean lan egin zuten, Juan Ignacio Lasagabasterren koordinaziopean. Obrak bestelako bisita bat ekarri zuen: konponketa bukatu zain egon ordez, bisitariek eraikina nola ikertzen eta zaharberritzen ari ziren ezagutu ahal izan zuten. 2014an berriz ireki zuten gurtzarako. Dorrera berriz begiratzean, gogoratu: jakiteko geratzen zenaren zati bat ez zegoen goian, zapaltzen duzun lurzoruaren azpian baizik."
+          ]
+        },
+        "refs": [
+          "fuero",
+          "excavaciones",
+          "colegiata",
+          "restauracion-pardo",
+          "plan-director",
+          "cronologia-fundacion"
+        ]
+      },
+      "visit": {
+        "parts": [
+          {
+            "id": "visita-plaza-capilla",
+            "kind": "documented",
+            "title": {
+              "es": "Plaza y antigua capilla de Santiago",
+              "eu": "Plaza eta lehengo Santiago kapera"
+            },
+            "text": {
+              "es": [
+                "Mírala desde fuera: su puerta no es el acceso a la visita."
+              ],
+              "eu": [
+                "Begiratu kanpotik: haren atea ez da bisitaren sarbidea."
+              ]
+            },
+            "refs": [
+              "visitas",
+              "edificio"
+            ]
+          },
+          {
+            "id": "visita-cripta",
+            "kind": "documented",
+            "title": {
+              "es": "Cimientos y cripta",
+              "eu": "Zimenduak eta kripta"
+            },
+            "text": {
+              "es": [
+                "Bajo el templo quedan las huellas de la ciudad anterior al fuero."
+              ],
+              "eu": [
+                "Tenpluaren azpian daude foruaren aurreko Gasteizen aztarnak."
+              ]
+            },
+            "refs": [
+              "visitas",
+              "excavaciones"
+            ]
+          },
+          {
+            "id": "visita-nave",
+            "kind": "documented",
+            "title": {
+              "es": "Nave",
+              "eu": "Nabea"
+            },
+            "text": {
+              "es": [
+                "Levanta la vista para apreciar la altura de la iglesia gótica."
+              ],
+              "eu": [
+                "Altxatu begirada eliza gotikoaren garaieraz jabetzeko."
+              ]
+            },
+            "refs": [
+              "visitas",
+              "edificio"
+            ]
+          },
+          {
+            "id": "visita-ronda",
+            "kind": "documented",
+            "title": {
+              "es": "Paso de ronda y triforio",
+              "eu": "Erronda-bidea eta triforioa"
+            },
+            "text": {
+              "es": [
+                "Distingue el paso defensivo del triforio, que pertenece a la arquitectura del templo."
+              ],
+              "eu": [
+                "Bereizi defentsarako erronda-bidea eta tenpluaren arkitekturaren parte den triforioa."
+              ]
+            },
+            "refs": [
+              "visitas",
+              "edificio",
+              "muralla"
+            ]
+          },
+          {
+            "id": "visita-portico",
+            "kind": "documented",
+            "title": {
+              "es": "Pórtico occidental",
+              "eu": "Mendebaldeko ataria"
+            },
+            "text": {
+              "es": [
+                "El pórtico reúne tres portadas. Fíjate en las huellas de policromía. La torre es una ampliación de la visita, según la modalidad."
+              ],
+              "eu": [
+                "Atarian hiru portada daude. Erreparatu polikromiaren aztarnei. Dorrea aukerakoa da, bisita motaren arabera."
+              ]
+            },
+            "refs": [
+              "visitas",
+              "edificio",
+              "policromia"
+            ]
+          }
+        ],
+        "people": [
+          {
+            "id": "persona-sancho-vi",
+            "kind": "documented",
+            "title": {
+              "es": "Sancho VI de Navarra",
+              "eu": "Nafarroako Antso VI.a"
+            },
+            "text": {
+              "es": [
+                "Concedió el fuero a Gasteiz en 1181 y dio a la villa el nombre de Victoria."
+              ],
+              "eu": [
+                "1181ean forua eman zion Gasteizi, eta Victoria izena jarri zion hiribilduari."
+              ]
+            },
+            "refs": [
+              "fuero"
+            ]
+          },
+          {
+            "id": "personas-plan",
+            "kind": "documented",
+            "title": {
+              "es": "El equipo del Plan Director",
+              "eu": "Plan Zuzentzaileko lantaldea"
+            },
+            "text": {
+              "es": [
+                "Leandro Cámara y Pablo Latorre, arquitectos, y Agustín Azkarate, arqueólogo, trabajaron en el Plan Director coordinado por Juan Ignacio Lasagabaster."
+              ],
+              "eu": [
+                "Leandro Cámara eta Pablo Latorre arkitektoek eta Agustín Azkarate arkeologoak Plan Zuzentzailean lan egin zuten, Juan Ignacio Lasagabasterren koordinaziopean."
+              ]
+            },
+            "refs": [
+              "plan-director"
+            ]
+          }
+        ],
+        "documents": [
+          "fuero",
+          "cuaderno-fuero",
+          "colegiata"
+        ]
+      },
+      "around": {
+        "places": [
+          {
+            "id": "burulleria",
+            "label": {
+              "es": "Plaza de la Burullería",
+              "eu": "Buruileria plaza"
+            },
+            "text": {
+              "es": "Asómate a la plaza de la Burullería. Busca la torre de los Hurtado de Anda y El Portalón: desde allí puedes volver a mirar la catedral desde otro lado.",
+              "eu": "Hurbildu Buruileria plazara. Bilatu Hurtado de Andatarren dorrea eta Portaloia: handik beste alde batetik ikus dezakezu katedrala."
+            },
+            "refs": [
+              "burulleria"
+            ]
+          },
+          {
+            "id": "casa-cordon",
+            "label": {
+              "es": "Casa del Cordón",
+              "eu": "Kordoi etxea"
+            },
+            "text": {
+              "es": "Si sigues la visita digital, la siguiente parada es la Casa del Cordón.",
+              "eu": "Bisita digitalean hurrengo geldialdia Kordoi etxea da."
+            },
+            "refs": [
+              "patrimonio-casco"
+            ]
+          },
+          {
+            "id": "montehermoso",
+            "label": {
+              "es": "Montehermoso",
+              "eu": "Montehermoso"
+            },
+            "text": {
+              "es": "Si estás preparando el paseo del Casco, el siguiente punto es Montehermoso.",
+              "eu": "Alde Zaharreko oinezko ibilbidea prestatzen ari bazara, hurrengo puntua Montehermoso da."
+            },
+            "refs": [
+              "patrimonio-casco"
+            ]
+          }
+        ]
+      }
     }
   },
   "casa-cordon": {
@@ -994,6 +1284,211 @@
         "huella-osm",
         "ortofoto-2025"
       ]
+    },
+    "narrative": {
+      "front": {
+        "id": "cordon-frente",
+        "kind": "documented",
+        "title": {
+          "es": "Delante de él",
+          "eu": "Haren aurrean"
+        },
+        "text": {
+          "es": [
+            "Estás ante la Casa del Cordón, en Cuchillería, 24: una residencia mercantil de finales del siglo XV.",
+            "Busca la cuerda labrada alrededor de uno de los arcos de entrada: es un cordón franciscano y da nombre a la casa.",
+            "Detrás de esta fachada se conserva una torre; la casa que ves desde la calle se construyó incorporándola."
+          ],
+          "eu": [
+            "Kordoi Etxearen aurrean zaude, Aiztogile kaleko 24an: XV. mendearen amaierako merkatari-etxea da.",
+            "Bilatu sarrerako arkuetako bat inguratzen duen harrizko soka: kordoi frantziskotarra da, eta hortik datorkio izena etxeari.",
+            "Fatxadaren atzean dorre bat dago; etxea eraiki zutenean, lehendik zegoen dorrea barruan hartu zuten."
+          ]
+        },
+        "refs": [
+          "ficha-municipal"
+        ]
+      },
+      "story": {
+        "id": "cordon-historia",
+        "kind": "documented",
+        "title": {
+          "es": "La historia",
+          "eu": "Istorioa"
+        },
+        "text": {
+          "es": [
+            "En 2008, una zanja obligó a mirar de nuevo la casa. Al leer el terreno junto a la torre, el equipo de la arqueóloga Felicitas Sáenz de Urturi vio que la zanja de los cimientos cortaba una capa de tierra depositada a finales del XIV o a comienzos del XV. La tierra estaba allí primero; la zanja vino después. En el informe de excavación, ese corte deparó una sorpresa: aunque una guía municipal situaba la torre en el XIII, los arqueólogos propusieron el XV para la que sigue en pie. No descubrieron un año escrito en una piedra. Descubrieron qué tuvo que ocurrir antes de qué.",
+            "Ahora vuelve a mirar la puerta. A finales del XV, los Sánchez de Bilbao hicieron aquí una residencia que incorporaba la torre. La memoria de la excavación y el Ayuntamiento señalan a Juan Sánchez de Bilbao; otra ficha institucional cita a Pedro. Lo que no cambia entre ambas es la familia y su vínculo con el comercio. La puerta daba a la calle, no a un recinto apartado: el cordón de piedra y las marcas de la fachada se podían leer sin cruzar el umbral.",
+            "En el interior, alza la vista, aunque sea en la visita virtual. En la sala noble de la torre, los nervios de la bóveda se abren en forma de estrella y el color acentúa el dibujo. Estamos dentro de una casa, no de una iglesia. Esa sala explica qué se ganó al incorporar la torre: junto a los muros robustos quedó espacio para recibir a otras personas y mostrarles una estancia cuidada hasta el techo.",
+            "La casa también aparece en una historia de papas. Sabemos que Adriano de Utrecht fue elegido en 1522; que se enterara precisamente aquí es tradición local, no un lugar demostrado. Hay otro episodio que sí podemos comprobar con una imagen: ya en el siglo XX, una foto del archivo muestra un comercio en el bajo. La cuerda de piedra seguía en su sitio. Si vuelves a mirarla ahora, verás el detalle que une esas vidas tan distintas del edificio."
+          ],
+          "eu": [
+            "2008an, zanga batek etxeari berriro begiratzera behartu zuen. Dorrearen ondoko lurra aztertzean, Felicitas Sáenz de Urturi arkeologoaren taldeak ikusi zuen zimenduetarako zangak XIV. mendearen bukaeran edo XV.aren hasieran botatako betelan bat ebakitzen zuela. Lehenik betelana zegoen; gero ireki zuten zanga. Indusketaren txostenak ustekabea zekarren: udal gida batek dorrea XIII. mendean kokatzen bazuen ere, arkeologoek XV. mendea proposatu zuten zutik dirauen dorrerako. Ez zuten urterik aurkitu harri batean idatzita; gertakarien hurrenkera argitu zuten.",
+            "Begiratu berriz ateari. XV. mendearen amaieran, Sánchez de Bilbao familiak bizilekua egin zuen hemen, dorrea barruan hartuta. Indusketa-memoriak eta udalak Juan Sánchez de Bilbao aipatzen dute; beste erakunde baten fitxak, Pedro. Bietan familia bera ageri da, merkataritzari lotua. Atea kalera ematen zuen, ez bazterreko barruti batera: harrizko kordoia eta fatxadako markak atalasea igaro gabe ikus zitezkeen.",
+            "Barruan, altxatu begirada, bisita birtualean bada ere. Dorreko areto nagusian gangako nerbioek izarra osatzen dute, eta koloreak marrazkia nabarmentzen du. Etxe baten barruan gaude, ez eliza batean. Aretoak erakusten du zertarako baliatu zuten dorrea: horma sendo haien artean jendea hartu eta sabairaino zaindutako gela bat erakuts zezaketen.",
+            "Aita santuen historian ere ageri da etxea. Badakigu Utrechteko Adriano 1522an hautatu zutela. Hemen bertan jakin zuela, ordea, tokiko tradizioak dio; ez dago lekua frogatuta. Beste pasarte bat irudi batekin egiazta dezakegu: XX. mendeko artxiboko argazki batean beheko solairuan saltoki bat ageri da. Harrizko kordoiak han jarraitzen zuen. Begiratu berriz: xehetasun berak lotzen ditu eraikinaren bizimodu hain desberdinak."
+          ]
+        },
+        "refs": [
+          "arqueoikuska",
+          "guia-municipal",
+          "ficha-municipal",
+          "patrimonio",
+          "vaticano",
+          "photo-araba"
+        ]
+      },
+      "visit": {
+        "parts": [
+          {
+            "id": "cordon-fachada",
+            "kind": "documented",
+            "title": {
+              "es": "Fachada",
+              "eu": "Fatxada"
+            },
+            "text": {
+              "es": [
+                "Busca el cordón de piedra, los dos arcos y las marcas de la fachada."
+              ],
+              "eu": [
+                "Bilatu harrizko kordoia, bi arkuak eta fatxadako markak."
+              ]
+            },
+            "refs": [
+              "ficha-municipal"
+            ]
+          },
+          {
+            "id": "cordon-torre",
+            "kind": "documented",
+            "title": {
+              "es": "Torre",
+              "eu": "Dorrea"
+            },
+            "text": {
+              "es": [
+                "La casa incorporó la torre. La excavación de 2008 explica por qué se ha discutido su fecha."
+              ],
+              "eu": [
+                "Etxeak lehendik zegoen dorrea barruan hartu zuen. 2008ko indusketak data zergatik eztabaidatu den azaltzen du."
+              ]
+            },
+            "refs": [
+              "arqueoikuska",
+              "guia-municipal"
+            ]
+          },
+          {
+            "id": "cordon-sala",
+            "kind": "documented",
+            "title": {
+              "es": "Sala noble",
+              "eu": "Areto nagusia"
+            },
+            "text": {
+              "es": [
+                "Dentro de la torre, busca los nervios de la bóveda estrellada, también visible en la visita virtual."
+              ],
+              "eu": [
+                "Dorre barruan, bilatu izar-gangaren nerbioak; bisita birtualean ere ikus ditzakezu."
+              ]
+            },
+            "refs": [
+              "visita-virtual",
+              "vital"
+            ]
+          }
+        ],
+        "people": [
+          {
+            "id": "cordon-familia",
+            "kind": "documented",
+            "title": {
+              "es": "Sánchez de Bilbao",
+              "eu": "Sánchez de Bilbao familia"
+            },
+            "text": {
+              "es": [
+                "El Ayuntamiento y la memoria de excavación citan a Juan; otra ficha institucional cita a Pedro."
+              ],
+              "eu": [
+                "Udalak eta indusketa-memoriak Juan aipatzen dute; beste erakunde baten fitxak, Pedro."
+              ]
+            },
+            "refs": [
+              "arqueoikuska",
+              "ficha-municipal",
+              "patrimonio"
+            ]
+          },
+          {
+            "id": "adriano-eleccion",
+            "kind": "documented",
+            "title": {
+              "es": "La elección de 1522",
+              "eu": "1522ko hautaketa"
+            },
+            "text": {
+              "es": [
+                "Adriano fue elegido papa en 1522 y tomó el nombre de Adriano VI."
+              ],
+              "eu": [
+                "Utrechteko Adriano 1522an hautatu zuten aita santu, eta Adriano VI.a izena hartu zuen."
+              ]
+            },
+            "refs": [
+              "vaticano"
+            ],
+            "date": {
+              "certainty": "exact",
+              "label": {
+                "es": "1522",
+                "eu": "1522"
+              }
+            }
+          }
+        ],
+        "documents": [
+          "arqueoikuska",
+          "photo-araba",
+          "vaticano"
+        ]
+      },
+      "around": {
+        "places": [
+          {
+            "id": "bendana",
+            "label": {
+              "es": "Palacio de Bendaña",
+              "eu": "Bendaña jauregia"
+            },
+            "text": {
+              "es": "En la misma calle puedes comparar los arcos de ambos edificios.",
+              "eu": "Kale berean bi eraikinetako arkuak aldera ditzakezu."
+            },
+            "refs": [
+              "ficha-municipal"
+            ]
+          },
+          {
+            "id": "arquillos",
+            "label": {
+              "es": "Los Arquillos",
+              "eu": "Arkupeak"
+            },
+            "text": {
+              "es": "Un siguiente punto posible si recorres el Casco.",
+              "eu": "Alde Zaharreko ibilbidean hurrengo geldialdia izan daiteke."
+            },
+            "refs": [
+              "ficha-municipal"
+            ]
+          }
+        ],
+        "next": "arquillos"
+      }
     }
   },
   "montehermoso": {
@@ -1225,6 +1720,17 @@
         "locator": {
           "es": "2025",
           "eu": "2025"
+        }
+      },
+      "tasacion-1808": {
+        "url": "https://web.araba.eus/documents/1247685/1249244/AHPA_Testigos%2Bde%2Bguerra%2B1808.pdf/9d69dc55-420c-7c50-4e31-3e937a2012e1?t=1615802804285#page=18",
+        "label": {
+          "es": "Archivo Histórico Provincial de Álava: tasación de Echanove",
+          "eu": "Arabako Probintziako Artxibo Historikoa: Echanoveren tasazioa"
+        },
+        "locator": {
+          "es": "17-10-1808; protocolo 10.189, ff. 463r–467r, documento 2",
+          "eu": "1808-10-17; 10.189 protokoloa, 463r–467r folioak, 2. agiria"
         }
       }
     },
@@ -1678,6 +2184,228 @@
       "caption": {
         "es": "Palacio Episcopal (actual Centro Cultural Montehermoso), 1925",
         "eu": "Gotzain-jauregia (egungo Montehermoso Kulturunea), 1925"
+      }
+    },
+    "narrative": {
+      "front": {
+        "id": "monte-frente",
+        "kind": "documented",
+        "title": {
+          "es": "Delante de él",
+          "eu": "Haren aurrean"
+        },
+        "text": {
+          "es": [
+            "Estás en lo más alto del Casco, ante un palacio renacentista disfrazado de gótico.",
+            "La fachada de arcos apuntados y cresterías es de 1887; detrás se esconde la casa de piedra de hacia 1520.",
+            "Y enfrente, casi invisible bajo el Campillo, duerme un depósito de agua de 1885, unido hoy al palacio por debajo de la calle."
+          ],
+          "eu": [
+            "Alde Zaharraren goialdean zaude, gotikoz jantzitako jauregi errenazentista baten aurrean.",
+            "Arku zorrotzen eta gandorren aurrealdea 1887koa da; atzean, 1520 inguruko harrizko etxea ezkutatzen da.",
+            "Eta parean, Landatxoaren azpian ia ikusezin, 1885eko ur-biltegi bat dago, gaur jauregiari lotua Santa Maria kalearen azpitik."
+          ]
+        },
+        "refs": [
+          "historia-centro",
+          "arquitectura-centro"
+        ]
+      },
+      "story": {
+        "id": "monte-historia",
+        "kind": "documented",
+        "title": {
+          "es": "La historia",
+          "eu": "Istorioa"
+        },
+        "text": {
+          "es": [
+            "Ortuño Ibáñez de Aguirre y María Esquivel mandaron construir la casa hacia 1520-1524, en torno a un claustro de arenisca. La historia del centro cuenta que se proyectó como convento de dominicas y que, hacia 1522, se decidió utilizarlo como residencia familiar.",
+            "La casa se volvió posada de reyes: Felipe V durmió aquí en 1701 camino del trono y María Luisa de Saboya en 1710. El palacio tomó el nombre del marquesado de Montehermoso. El título se concedió en 1708 y se despachó en 1714; esas fechas no dicen cuándo se empezó a llamar así a la casa.",
+            "Antes de que José Bonaparte comprara Montehermoso, Manuel de Echanove recibió el encargo de ponerle precio. El arquitecto anotó dos patios y un jardín con árboles, montículos artificiales y un puente. La escritura de compraventa recogió la tasación y, sin proponérselo, nos dejó un retrato del lugar en 1808.",
+            "En 1808 lo compró José I para sus estancias en Vitoria. El Obispado lo alquiló en 1862 y lo compró en 1887 como Palacio Episcopal, rehaciendo la fachada en neogótico. El arquitecto Fausto Íñiguez de Betolaza cambió el lugar de la entrada principal. La trasladó a la calle del Seminario, hoy Fray Zacarías Martínez. Por eso la puerta de la que partimos cuenta la obra del obispo, no la entrada original de los Aguirre.",
+            "Mientras, la ciudad sedienta traía el agua del Gorbea: la traída se inauguró en 1884 y el depósito del Campillo entró en servicio en 1885. El depósito cerró en 1986, se abrió a la cultura en 1991 y el Ayuntamiento compró el palacio en 1994. Tras rehabilitarlos y unirlos por un subterráneo bajo la calle Santa María, en 1997 nació el Centro Cultural Montehermoso.",
+            "El paso que los une permite leer los dos edificios seguidos. Vienes del patio porticado de la casa y llegas a las bóvedas de piedra del depósito. Esa unión reciente no borra para qué se construyó cada uno: uno para vivir, el otro para guardar el agua de la ciudad."
+          ],
+          "eu": [
+            "Ortuño Ibáñez de Aguirrek eta María Esquivelek 1520-1524 inguruan agindu zuten etxea eraikitzea, hareharrizko klaustro baten inguruan. Kulturunearen historiaren arabera, moja domingotarren komentua izateko proiektatu zuten, baina 1522 inguruan familia-etxe bihurtzea erabaki zuten.",
+            "Etxea erregeen ostatu bihurtu zen: Felipe V.ak hemen lo egin zuen 1701ean tronurako bidean, eta Maria Luisa Saboiakoa 1710ean. Jauregiak Montehermosoko markesgotik hartu zuen izena. Titulua 1708an eman zuten eta 1714an egin zuten errege-agiria; data horiek ez dute esaten noiz hasi ziren etxeari hala deitzen.",
+            "Jose Bonapartek Montehermoso erosi baino lehen, Manuel de Echanoveri eman zioten haren balioa zehazteko ardura. Arkitektoak bi patio aipatu zituen, baita zuhaitzak, muino artifizialak eta zubi bat zituen lorategia ere. Salerosketa-eskrituran tasazioa jaso zuten eta, oharkabean, 1808ko lekuaren irudi bat utzi ziguten.",
+            "1808an Jose I.ak erosi zuen Gasteizko egonaldietarako. Gotzaindegiak 1862an alokatu eta 1887an erosi zuen Gotzain Jauregi izateko, aurrealdea neogotikoan berrituz. Fausto Íñiguez de Betolaza arkitektoak sarrera nagusia lekuz aldatu zuen: Seminario kalera eraman zuen, gaurko Frai Zacarias Martinez kalera. Beraz, abiapuntuko ateak gotzaindegiaren berrikuntzaren berri ematen digu, ez Aguirretarren jatorrizko sarreraren berri.",
+            "Bitartean, egarri zen hiriak Gorbeiatik ekartzen zuen ura: ur-ekarpena 1884an inauguratu zuten eta Landatxoko biltegia 1885ean sartu zen zerbitzuan. Biltegia 1986an itxi zuten, 1991n kulturari ireki eta Udalak jauregia erosi zuen 1994an. Zaharberritu eta Santa Maria kalearen azpiko pasabide batez lotu ondoren, 1997an jaio zen Montehermoso Kulturunea.",
+            "Bien arteko pasabideak bi eraikinak jarraian irakurtzeko aukera ematen du. Etxeko arkupeko patiotik ur-biltegiaren harrizko gangetara iristen zara. Gaurko loturak ez du ezabatzen zertarako eraiki zuten bakoitza: bata bizitzeko, bestea hiriko ura gordetzeko."
+          ]
+        },
+        "refs": [
+          "historia-centro",
+          "ficha-municipal",
+          "filipe-v-1701",
+          "saboya-1710",
+          "marquesado-1708",
+          "despacho-1714",
+          "escritura-1808",
+          "tasacion-1808",
+          "patrimonio-industrial",
+          "proyecto-fachada",
+          "arquitectura-centro"
+        ]
+      },
+      "visit": {
+        "parts": [
+          {
+            "id": "fachada-neogotica",
+            "kind": "documented",
+            "title": {
+              "es": "Fachada",
+              "eu": "Aurrealdea"
+            },
+            "text": {
+              "es": [
+                "La fachada: busca lo neogótico y no lo confundas con el palacio renacentista de detrás."
+              ],
+              "eu": [
+                "Aurrealdea: bilatu neogotikoa, eta ez nahasi atzean dagoen jauregi errenazentistarekin."
+              ]
+            },
+            "refs": [
+              "historia-centro",
+              "vitoria-medieval"
+            ]
+          },
+          {
+            "id": "claustro-renacentista",
+            "kind": "documented",
+            "title": {
+              "es": "Claustro renacentista",
+              "eu": "Klaustro errenazentista"
+            },
+            "text": {
+              "es": [
+                "El claustro de dos plantas, con medallones, es el corazón de la casa original."
+              ],
+              "eu": [
+                "Bi solairuko klaustro medailoiduna jatorrizko etxearen bihotza da."
+              ]
+            },
+            "refs": [
+              "arquitectura-centro"
+            ]
+          },
+          {
+            "id": "deposito-campillo",
+            "kind": "documented",
+            "title": {
+              "es": "Depósito del Campillo",
+              "eu": "Landatxoko ur-biltegia"
+            },
+            "text": {
+              "es": [
+                "Sobre el depósito se ven la tierra y las claraboyas; debajo, la sala abovedada tiene hoy 1.365 m² de espacio expositivo."
+              ],
+              "eu": [
+                "Biltegiaren gainean lurra eta argizuloak ikus daitezke; azpiko ganga-aretoak 1.365 m² ditu gaur erakusketetarako."
+              ]
+            },
+            "refs": [
+              "arquitectura-centro",
+              "superficie-actual"
+            ]
+          }
+        ],
+        "people": [
+          {
+            "id": "monte-aguirre",
+            "kind": "documented",
+            "title": {
+              "es": "Ortuño Ibáñez de Aguirre y María Esquivel",
+              "eu": "Ortuño Ibáñez de Aguirre eta María Esquivel"
+            },
+            "text": {
+              "es": [
+                "Impulsaron la casa renacentista que queda detrás de la fachada de 1887."
+              ],
+              "eu": [
+                "1887ko fatxadaren atzean dagoen etxe errenazentista bultzatu zuten."
+              ]
+            },
+            "refs": [
+              "ficha-municipal",
+              "mujeres-construccion"
+            ]
+          },
+          {
+            "id": "monte-jose",
+            "kind": "documented",
+            "title": {
+              "es": "José I",
+              "eu": "Jose I.a"
+            },
+            "text": {
+              "es": [
+                "Compró la casa en 1808 para sus estancias en Vitoria."
+              ],
+              "eu": [
+                "1808an erosi zuen etxea, Gasteizko egonaldietarako."
+              ]
+            },
+            "refs": [
+              "escritura-1808",
+              "estancias-jose-i"
+            ]
+          }
+        ],
+        "documents": [
+          "tasacion-1808",
+          "escritura-1808",
+          "proyecto-fachada"
+        ]
+      },
+      "around": {
+        "places": [
+          {
+            "id": "catedral-vieja",
+            "label": {
+              "es": "Santa María",
+              "eu": "Santa Maria"
+            },
+            "text": {
+              "es": "En lo alto del Casco, Santa María y la muralla cuentan la ciudad medieval.",
+              "eu": "Alde Zaharraren goialdean, Santa Mariak eta harresiak Erdi Aroko hiria kontatzen dute."
+            },
+            "refs": [
+              "vitoria-medieval"
+            ]
+          },
+          {
+            "id": "casa-cordon",
+            "label": {
+              "es": "Casa del Cordón",
+              "eu": "Kordoi Etxea"
+            },
+            "text": {
+              "es": "Más abajo, el Cordón cuenta cómo vivían los mercaderes.",
+              "eu": "Beherago, Kordoi Etxeak merkatarien bizimodua erakusten du."
+            },
+            "refs": [
+              "vitoria-medieval"
+            ]
+          },
+          {
+            "id": "arquillos",
+            "label": {
+              "es": "Los Arquillos",
+              "eu": "Arkupeak"
+            },
+            "text": {
+              "es": "Desde los Arquillos puedes seguir hacia la Plaza Nueva.",
+              "eu": "Arkupeetatik Plaza Berrirantz jarrai dezakezu."
+            },
+            "refs": [
+              "vitoria-medieval"
+            ]
+          }
+        ],
+        "next": "catedral-vieja"
       }
     }
   }

@@ -142,7 +142,7 @@ def image_entry(image, out, where):
 def validate_guide(guide, slug, record_ids, out):
     if slug not in PILOT_IDS or slug not in record_ids:
         fail(slug, 'ID fuera del piloto o sin ficha pública')
-    object_keys(guide, ('summary', 'summaryRefs', 'sources', 'sections', 'pin'), ('image', 'access', 'viewpoint', 'related'), slug)
+    object_keys(guide, ('summary', 'summaryRefs', 'sources', 'sections', 'pin'), ('image', 'access', 'viewpoint', 'related', 'narrative'), slug)
     bilingual(guide['summary'], slug + '.summary')
     sources = guide['sources']
     if not isinstance(sources, dict) or not sources:
@@ -151,8 +151,10 @@ def validate_guide(guide, slug, record_ids, out):
         where = f'{slug}.sources.{key}'
         if not SLUG.fullmatch(key):
             fail(where, 'ID de fuente no válido')
-        object_keys(source, ('url', 'label', 'locator'), (), where)
+        object_keys(source, ('url', 'label', 'locator'), ('urlEu',), where)
         public_url(source['url'], where)
+        if 'urlEu' in source:
+            public_url(source['urlEu'], where)
         bilingual(source['label'], where)
         bilingual(source['locator'], where)
     refs_exist(guide['summaryRefs'], sources, slug + '.summaryRefs')
@@ -181,6 +183,8 @@ def validate_guide(guide, slug, record_ids, out):
             point(guide[key], sources, slug + '.' + key)
     if 'image' in guide:
         image_entry(guide['image'], out, slug + '.image')
+    if 'narrative' in guide:
+        validate_narrative(guide, slug, record_ids, out, used)
     links = guide.get('related', [])
     if not isinstance(links, list):
         fail(slug, 'related debe ser una lista')
@@ -213,6 +217,8 @@ def load_guides(out, ids, path=EDITION):
         return {}
     guides = json.loads(path.read_text(encoding='utf-8'), object_pairs_hook=unique_pairs)
     object_keys(guides, PILOT_IDS, (), str(path.name))
+    if any('narrative' in g for g in guides.values()) and not all('narrative' in g for g in guides.values()):
+        fail(str(path.name), 'la edición narrativa requiere las tres guías')
     for slug, guide in guides.items():
         validate_guide(guide, slug, set(ids), out)
     return guides
@@ -243,13 +249,19 @@ def apply_atlas_guides(out, atlas, guides):
             if slug not in guides:
                 continue
             guide = guides[slug]
-            row['history'] = {lang: [guide['summary'][lang]] for lang in LANGS}
+            row['history'] = (guide['narrative']['front']['text'] if 'narrative' in guide
+                              else {lang: [guide['summary'][lang]] for lang in LANGS})
             row['desc'] = guide['summary']
             row['anchor'] = atlas_anchor(guide['pin'], atlas_html, slug)
     (out / 'city/history-layers.json').write_text(json.dumps(atlas, ensure_ascii=False), encoding='utf-8')
 
 
 def render_summary(lang, guide):
+    if 'narrative' in guide:
+        front = guide['narrative']['front']
+        text = ''.join(f'<p>{esc(t)}</p>' for t in front['text'][lang])
+        refs = source_refs(lang, front['refs'], guide['sources'])
+        return layer('resumen', LAYERS[0][1][lang == 'eu'], text, refs)
     title = 'En 30 segundos' if lang == 'es' else '30 segundoan'
     return (
         f'<section aria-labelledby="resumen"><h2 id="resumen">{title}</h2>'
@@ -263,11 +275,11 @@ def source_refs(lang, refs, sources):
     return f'<p class="note">{label}: {links}</p>'
 
 
-def render_date(lang, date, sources):
+def render_date(lang, date, sources, compact=False):
     label = CERTAINTY[date['certainty']][lang == 'eu']
     if date['certainty'] == 'disputed':
         items = ''.join(
-            f'<li>{esc(v["label"][lang])}{source_refs(lang, v["refs"], sources)}</li>'
+            f'<li>{esc(v["label"][lang])}{variant_sources(lang, v["refs"], sources, compact)}</li>'
             for v in date['variants']
         )
         return f'<p><strong>{label}</strong></p><ul>{items}</ul>'
@@ -292,28 +304,48 @@ def render_image(lang, image):
 def render_sections(lang, guide):
     eu = lang == 'eu'
     sources = guide['sources']
+    if 'narrative' in guide:
+        return render_narrative(lang, guide)
     title = 'Gidaren atalak' if eu else 'En esta guía'
     toc = ''.join(f'<li><a href="#{sid}">{name[eu]}</a></li>' for sid, name in SECTIONS.items())
     parts = [f'<nav aria-labelledby="guia-indice"><p id="guia-indice"><strong>{title}</strong></p><ul>{toc}</ul></nav>']
+    parts.extend(render_detail_sections(lang, guide))
+    parts.extend(render_support(lang, guide))
+    return '\n'.join(parts)
+
+
+def render_detail_sections(lang, guide, compact=False):
+    eu = lang == 'eu'
+    sources = guide['sources']
+    parts = []
+    h, sub = ('h3', 'h4') if compact else ('h2', 'h3')
     for sid, heading in SECTIONS.items():
-        parts.append(f'<section aria-labelledby="{sid}"><h2 id="{sid}">{heading[eu]}</h2>')
+        parts.append(f'<section aria-labelledby="{sid}"><{h} id="{sid}">{heading[eu]}</{h}>')
         for block in guide['sections'][sid]:
             bid = block['id']
             kind = KINDS[block['kind']][eu]
             badge = f'<p class="note"><strong>{kind}</strong></p>'
-            date = render_date(lang, block['date'], sources) if 'date' in block else ''
+            date = render_date(lang, block['date'], sources, compact) if 'date' in block else ''
             txt = ''.join(f'<p>{esc(p)}</p>' for p in block['text'][lang])
-            refs = source_refs(lang, block['refs'], sources)
+            refs = '' if compact else source_refs(lang, block['refs'], sources)
             parts.append(
-                f'<section aria-labelledby="{bid}"><h3 id="{bid}">{esc(block["title"][lang])}</h3>'
+                f'<section aria-labelledby="{bid}"><{sub} id="{bid}">{esc(block["title"][lang])}</{sub}>'
                 f'{badge}{date}{txt}{refs}</section>'
             )
         parts.append('</section>')
+    return parts
+
+
+def render_support(lang, guide, compact=False):
+    eu = lang == 'eu'
+    sources = guide['sources']
+    h = 'h3' if compact else 'h2'
+    parts = []
     related = guide.get('related', [])
     if related:
         heading = 'Irakurgai lotuak' if eu else 'Lecturas relacionadas'
         links = ''.join(f'<li><a href="{esc(r["path"][lang])}">{esc(r["label"][lang])}</a></li>' for r in related)
-        parts.append(f'<h2>{heading}</h2><ul>{links}</ul>')
+        parts.append(f'<{h}>{heading}</{h}><ul>{links}</ul>')
     location = (
         ('pin', 'Punto del edificio', 'Eraikinaren kokalekua'),
         ('access', 'Acceso de visita', 'Bisitarien sarbidea'),
@@ -325,11 +357,186 @@ def render_sections(lang, guide):
             lat, lon = entry['lat'], entry['lon']
             label = eu_label if eu else es
             parts.append(f'<div class="note"><strong>{label}:</strong> {lat:.6f}, {lon:.6f}'
-                         + source_refs(lang, entry['refs'], sources) + '</div>')
+                         + ('' if compact else source_refs(lang, entry['refs'], sources)) + '</div>')
     label = 'Gidaren iturriak' if eu else 'Fuentes de la guía'
     bibliography = ''.join(
-        f'<li id="fuente-{key}"><a href="{esc(s["url"])}">{esc(s["label"][lang])}</a> · {esc(s["locator"][lang])}</li>'
+        f'<li id="fuente-{key}"><a href="{esc(source_url(lang, s))}">{esc(s["label"][lang])}</a> · {esc(s["locator"][lang])}</li>'
         for key, s in sources.items()
     )
-    parts.append(f'<h2 id="guia-fuentes">{label}</h2><ul>{bibliography}</ul>')
-    return '\n'.join(parts)
+    parts.append(f'<{h} id="guia-fuentes">{label}</{h}><ul>{bibliography}</ul>')
+    return parts
+
+
+
+LAYERS = (
+    ('resumen', ('Delante del edificio', 'Eraikinaren aurrean')),
+    ('guia-historia', ('La historia', 'Istorioa')),
+    ('guia-todo', ('Todos los detalles', 'Xehetasun guztiak')),
+    ('guia-alrededor', ('Alrededor', 'Inguruan')),
+)
+PRIVATE_URL = re.compile(r'https?://(?:docs|drive)\.google\.com(?:[/:?#]|$)', re.I)
+DURATION = re.compile(
+    r'\b(?:\d+|uno|una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|veinte|'
+    r'medio|media|un|bat|bi|hiru|lau|bost|sei|zazpi|zortzi|bederatzi|hamar|hogei|erdi)'
+    r'\s*(?:min(?:uto[sa]?|utu)?|horas?|ordu|segundo[sa]?)(?:ra|ko|an|z|etan)?\b', re.I)
+
+
+def validate_narrative(guide, slug, record_ids, out, reserved):
+    n = guide['narrative']
+    sources = guide['sources']
+    where = f'{slug}.narrative'
+    if PRIVATE_URL.search(json.dumps(guide, ensure_ascii=False)):
+        fail(where, 'los borradores privados no son destinos públicos')
+    object_keys(n, ('front', 'story', 'visit', 'around'), (), where)
+    used = set()
+    for part in ('front', 'story'):
+        block = n[part]
+        validate_narrative_block(block, sources, used, where + '.' + part)
+        if block['kind'] != 'documented' or (part == 'front' and 'date' in block):
+            fail(where + '.' + part, 'el relato principal solo admite hechos documentados')
+        if block['id'] in reserved or block['id'] in dict(LAYERS):
+            fail(where + '.' + part, 'ID reservado')
+        for lang, items in block['text'].items():
+            words = len(' '.join(items).split())
+            if part == 'front' and (len(items) != 3 or not 40 <= words <= 85):
+                fail(where, f'front.{lang}: tres frases y 40–85 palabras')
+            if part == 'story' and not (220 if lang == 'eu' else 270) <= words <= 490:
+                fail(where, f'story.{lang}: extensión fuera del margen narrativo')
+    visit = n['visit']
+    object_keys(visit, ('parts', 'people'), ('documents', 'sameAnglePhotos'), where + '.visit')
+    for key in ('parts', 'people'):
+        blocks = visit[key]
+        if not isinstance(blocks, list) or not blocks:
+            fail(where, f'visit.{key} requiere una lista de bloques')
+        for block in blocks:
+            validate_narrative_block(block, sources, used, where + '.visit.' + key)
+            if 'guia-visita-' + block['id'] in reserved:
+                fail(where, 'ID de visita reservado')
+    if 'documents' in visit:
+        refs_exist(visit['documents'], sources, where + '.visit.documents')
+    photos = visit.get('sameAnglePhotos', [])
+    if not isinstance(photos, list):
+        fail(where, 'sameAnglePhotos requiere una lista')
+    for item in photos:
+        object_keys(item, ('path', 'source', 'credit', 'ref', 'license', 'alt', 'caption', 'angle', 'refs'), ('changes',), where)
+        image_entry({k: v for k, v in item.items() if k not in ('angle', 'refs')}, out, where)
+        bilingual(item['angle'], where)
+        refs_exist(item['refs'], sources, where)
+    around = n['around']
+    object_keys(around, ('places',), ('next',), where + '.around')
+    if not isinstance(around['places'], list) or not around['places']:
+        fail(where, 'around.places requiere al menos una ficha cercana')
+    nearby = set()
+    for entry in around['places']:
+        object_keys(entry, ('id', 'label', 'text', 'refs'), (), where + '.around')
+        pid = entry['id']
+        if not isinstance(pid, str) or not SLUG.fullmatch(pid) or pid == slug or pid not in record_ids or pid in nearby:
+            fail(where, 'ficha cercana ausente, repetida o circular')
+        nearby.add(pid)
+        bilingual(entry['label'], where)
+        bilingual(entry['text'], where)
+        for text in (*entry['label'].values(), *entry['text'].values()):
+            if DURATION.search(text):
+                fail(where, 'no se admiten tiempos a pie sin medición')
+        refs_exist(entry['refs'], sources, where)
+    if 'next' in around and (not isinstance(around['next'], str) or around['next'] not in nearby):
+        fail(where, 'next debe ser una de las fichas cercanas')
+
+
+def validate_narrative_block(block, sources, used, where):
+    object_keys(block, ('id', 'kind', 'title', 'text', 'refs'), ('date',), where)
+    bid = block['id']
+    if not isinstance(bid, str) or not SLUG.fullmatch(bid) or bid.startswith('fuente-') or bid in used:
+        fail(where, 'ID narrativo repetido o reservado')
+    used.add(bid)
+    if not isinstance(block['kind'], str) or block['kind'] not in KINDS:
+        fail(where, 'tipo narrativo no reconocido')
+    bilingual(block['title'], where)
+    bilingual(block['text'], where, paragraphs=True)
+    refs_exist(block['refs'], sources, where)
+    if 'date' in block:
+        check_date(block['date'], sources, where)
+
+
+def source_url(lang, source):
+    return source.get('urlEu', source['url']) if lang == 'eu' else source['url']
+
+
+def variant_sources(lang, refs, sources, compact):
+    if not compact:
+        return source_refs(lang, refs, sources)
+    return ' (' + ', '.join(
+        f'<a href="#fuente-{ref}">{esc(sources[ref]["label"][lang])}</a>' for ref in refs
+    ) + ')'
+
+
+def layer(aid, heading, body, refs):
+    return f'<section aria-labelledby="{aid}"><h2 id="{aid}">{heading}</h2>{body}{refs}</section>'
+
+
+def render_narrative(lang, guide):
+    eu = lang == 'eu'
+    n, sources = guide['narrative'], guide['sources']
+    toc_title = 'Gidaren atalak' if eu else 'En esta guía'
+    toc = ''.join(f'<li><a href="#{sid}">{name[eu]}</a></li>' for sid, name in LAYERS)
+    nav = f'<nav aria-labelledby="guia-indice"><p id="guia-indice"><strong>{toc_title}</strong></p><ol>{toc}</ol></nav>'
+    story = n['story']
+    story_text = ''.join(f'<p>{esc(p)}</p>' for p in story['text'][lang])
+    if 'date' in story:
+        story_text = render_date(lang, story['date'], sources, True) + story_text
+    story_html = layer(LAYERS[1][0], LAYERS[1][1][eu], story_text, source_refs(lang, all_block_refs(story), sources))
+
+    visit = n['visit']
+    details = []
+    refs = []
+    for key, name in (('parts', ('El edificio, paso a paso', 'Eraikina, pausoz pauso')),
+                      ('people', ('Personajes', 'Pertsonaiak'))):
+        details.append(f'<h3>{name[eu]}</h3><{"ol" if key == "parts" else "ul"}>')
+        for block in visit[key]:
+            refs.extend(all_block_refs(block))
+            title = esc(block['title'][lang])
+            text = ''.join(f'<p>{esc(t)}</p>' for t in block['text'][lang])
+            kind = '' if block['kind'] == 'documented' else '<strong>' + KINDS[block['kind']][eu] + '</strong>'
+            date = render_date(lang, block['date'], sources, True) if 'date' in block else ''
+            details.append(f'<li id="guia-visita-{block["id"]}"><h4>{title}</h4>{kind}{date}{text}</li>')
+        details.append('</ol>' if key == 'parts' else '</ul>')
+    details.extend(render_detail_sections(lang, guide, compact=True))
+    for blocks in guide['sections'].values():
+        for block in blocks:
+            refs.extend(all_block_refs(block))
+    for key in ('pin', 'access', 'viewpoint'):
+        if key in guide:
+            refs.extend(guide[key]['refs'])
+    if visit.get('documents'):
+        refs.extend(visit['documents'])
+        docs = ''.join(f'<li><a href="{esc(source_url(lang, sources[r]))}">{esc(sources[r]["label"][lang])}</a></li>'
+                       for r in visit['documents'])
+        details.append(f'<h3>{"Agiriak" if eu else "Documentos"}</h3><ul>{docs}</ul>')
+    for item in visit.get('sameAnglePhotos', []):
+        markup, _ = render_image(lang, item)
+        refs.extend(item['refs'])
+        details.append(markup + '<p>' + esc(item['angle'][lang]) + '</p>')
+    details.extend(render_support(lang, guide, compact=True))
+    visit_html = layer(LAYERS[2][0], LAYERS[2][1][eu], ''.join(details), source_refs(lang, list(dict.fromkeys(refs)), sources))
+
+    around = n['around']
+    branch = '/eu/fitxak/' if eu else '/es/fichas/'
+    nearby = []
+    refs = []
+    for entry in around['places']:
+        refs.extend(entry['refs'])
+        next_label = ''
+        if around.get('next') == entry['id']:
+            next_label = '<strong>' + ('Hurrengo geldialdia: ' if eu else 'Siguiente parada: ') + '</strong>'
+        nearby.append(f'<li>{next_label}<a href="{branch}{entry["id"]}">{esc(entry["label"][lang])}</a>'
+                      f'<p>{esc(entry["text"][lang])}</p></li>')
+    nearby_html = layer(LAYERS[3][0], LAYERS[3][1][eu], '<ul>' + ''.join(nearby) + '</ul>',
+                        source_refs(lang, list(dict.fromkeys(refs)), sources))
+    return '\n'.join((nav, story_html, visit_html, nearby_html))
+
+
+def all_block_refs(block):
+    refs = list(block['refs'])
+    for variant in block.get('date', {}).get('variants', []):
+        refs.extend(variant['refs'])
+    return list(dict.fromkeys(refs))
