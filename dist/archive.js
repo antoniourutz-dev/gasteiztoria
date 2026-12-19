@@ -52,13 +52,6 @@
   document.addEventListener('click',e => { if (nav.classList.contains('visible') && !e.composedPath().includes(menu) && (!nav.contains(e.target)||e.target.closest('a'))) openMenu(false); });
   document.addEventListener('focusin',e => { if (!e.target.closest('.mast')) openMenu(false); });
 
-  const covers = [
-    ['virgen-blanca','Plaza de la Virgen Blanca','Andre Maria Zuriaren plaza','1920'],
-    ['abastos-fachada-1963','Mercado de Abastos','Hornidura merkatua','1963'],
-    ['andenes-estacion-norte-1951-59','Estación del Norte','Iparraldeko geltokia','1951–1959'],
-    ['florida-dato','Calle Florida','Florida kalea','1959–1960'],
-    ['plaza-nueva','Plaza Nueva','Plaza Berria','1905']
-  ];
   // Preserve native vertical scrolling and pinch zoom on touch screens.
   function swipe(node, move, enabled = () => true) {
     let start;
@@ -73,44 +66,12 @@
       if (Math.abs(dx) > 46 && Math.abs(dx) > Math.abs(dy)*1.6) move(dx < 0 ? 1 : -1);
     },{passive:true});
   }
-  let slideIndex = 0;
-  const stack = document.querySelector('.stack');
-  const dots = covers.map((_,i) => {
-    const b = make('button');
-    b.onclick = () => showCover(i-slideIndex);
-    by('coverDots').append(b);
-    return b;
-  });
-  function showCover(step = 0) {
-    slideIndex = (slideIndex + covers.length + step) % covers.length;
-    const [id,es,eu,date] = covers[slideIndex];
-    const image = document.querySelector('.panorama');
+  function showCover() {
+    const id='virgen-blanca', image = document.querySelector('.panorama');
     if (image.getAttribute('src') !== photoSrc(id)) image.src = photoSrc(id);
     by('coverInfo').href = photoHash(id);
-    by('coverCaption').textContent = tr(es,eu)+' · '+date;
-    by('postYear').textContent = date;
-    by('postYear').style.fontSize = date.length > 4 ? '12px' : '';
-    dots.forEach((b,i) => {
-      const [,es,eu,date] = covers[i];
-      b.setAttribute('aria-label', (i+1)+' / '+covers.length+' · '+tr(es,eu)+' · '+date);
-      b.setAttribute('aria-pressed', String(i===slideIndex));
-    });
-    if (step) {
-      stack.classList.remove('turn');
-      stack.style.setProperty('--turn',step>0?'6%':'-6%');
-      void stack.offsetWidth;
-      stack.classList.add('turn');
-    }
+    by('coverCaption').textContent = tr('Plaza de la Virgen Blanca','Andre Maria Zuriaren plaza')+' · 1920';
   }
-  document.querySelector('.folio').onkeydown = e => {
-    if (!['ArrowLeft','ArrowRight'].includes(e.key)) return;
-    e.preventDefault();
-    showCover(e.key === 'ArrowLeft' ? -1 : 1);
-    if (dots.includes(e.target)) dots[slideIndex].focus();
-  };
-  swipe(stack,showCover);
-  by('backSlide').onclick = () => showCover(-1);
-  by('nextSlide').onclick = () => showCover(1);
   const finder = by('finder'), query = by('query'), viewer = by('lightbox');
   const normal = GasteizSearch.clean;
   const words = s => normal(s).split(' ').filter(Boolean);
@@ -130,9 +91,10 @@
   const museum=Museum.mount({by,make,link,icon,tr,atlas,storyURL,photoSrc,photoHash,
     getPhoto:id=>photoById.get(id),getFeature:id=>photoById.get(featurePhotos[id]?.[0]),getHistory,swipe});
   const renderTrip = TimeTrip.mount({by,tr,make,atlas,storyURL,storyById});
+  const walkPage = id => (lang==='es' ? '/es/paseos/' : '/eu/ibilaldiak/') + id;
   function renderWalks() {
     by('walkList').replaceChildren(...walks.map(walk => {
-      const row = link(atlas({walk:walk.id,place:walk.stops[0][0]}));
+      const row = link(walkPage(walk.id));
       const cover = make('img'), copy = make('span'), arrow = make('i');
       cover.alt = ''; cover.loading = 'lazy'; cover.src = photoSrc(walk.cover);
       copy.append(make('small',walk.stops.length+tr(' paradas',' geldialdi')),make('strong',walk.name[lang]));
@@ -484,7 +446,7 @@
     for (const walk of walks) {
       const text = normal([both(walk.name),'paseos ibilaldiak',...walk.stops.flat()].join(' '));
       if (terms.every(t=>text.includes(t))) add('routes',tVal(walk.name),tr('Paseo','Ibilaldia')+' · '+walk.stops.length+' '+tr('paradas','geldialdi'),
-        atlas({walk:walk.id,place:walk.stops[0][0]}),3,photoSrc(walk.cover));
+        walkPage(walk.id),3,photoSrc(walk.cover));
     }
     if (placeIndex) {
       const idx = placeIndex[lang];

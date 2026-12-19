@@ -161,6 +161,8 @@ def publish(out):
             intro=' '.join(intro.split())
             if len(intro)>165:intro=intro[:162].rsplit(' ',1)[0]+'…'
             html=frame(lang,key,title,intro,content,image,family=kind)
+            if kind=='walks':
+                html=html.replace('</head>','<script defer src="/route-return.js"></script>\n</head>')
             put(path,social(html,lang,path,title,intro,'Article' if kind in ('stories','events') else 'WebPage',image))
         picture_titles={p['id']:p['title'] for p in json.loads(read('city/photos.json'))['photos']}
         app='/?lang='+lang
@@ -213,9 +215,11 @@ def publish(out):
                 make('notebooks',c['id'],c['title'][lang],c['summary'][lang],notebook(book,c,lang,main,records),app+c['href'])
         for w in walks:
             body='<ol>'
-            for stop in w['stops']:
+            from build_digital_visit import ref
+            for i, stop in enumerate(w['stops'],1):
                 key=stop[0]
-                body+='<li>'+a(page('records',lang,key),records[key]['name'][lang])+para(stop[1+eu])+'</li>'
+                anchor=f'parada-{i}'
+                body+=f'<li id="{anchor}">'+a(ref(page('records',lang,key),w['id'],anchor),records[key]['name'][lang])+para(stop[1+eu])+'</li>'
             make('walks',w['id'],w['name'][lang],w['stops'][0][1+eu],body+'</ol>',
                  '/atlas-02?lang='+lang+'&walk='+w['id']+'&place='+w['stops'][0][0],w['cover'])
         for name,localities in councils.items():
@@ -235,6 +239,9 @@ def publish(out):
             intro=title+' · '+str(len(links))+' · Gasteiztoria'
             body='<h1>'+title+'</h1><ul class="directory">'+''.join('<li>'+a(url,label)+'</li>' for url,label in links)+'</ul>'
             put(path,social(frame(lang,'',title,intro,body,family=kind),lang,path,title,intro,'CollectionPage'))
+
+    from build_digital_visit import generate
+    pairs.append(generate(out,records,walks,social))
 
     from build_timeline import timeline
     pairs.append(ROUTES['timeline'])
@@ -283,7 +290,7 @@ def publish(out):
     ET.ElementTree(root).write(out/'sitemap.xml',encoding='utf-8',xml_declaration=True)
     manifest['collectionPages']=dict(newEntriesPerLanguage=COUNTS,illustratedExisting=len(album),
         indexesPerLanguage=len(LABELS),sitemapURLs=len(locations),walkStops=sum(len(w['stops']) for w in walks),
-        villages=len(villages))
+        villages=len(villages),digitalVisitStops=5)
     (out/'origen-publicacion.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2))
     print('Published routes',manifest['collectionPages'])
 

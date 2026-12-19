@@ -15,6 +15,8 @@
   <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/newsreader-latin-standard-normal.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/newsreader-latin-standard-italic.woff2">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="/oleada10.css">
+  <script defer src="/place-search.js"></script>
   <link rel="stylesheet" href="stories.css">
   <link rel="stylesheet" href="kaleak.css">
   <script defer src="credits.js"></script>
@@ -77,16 +79,40 @@
     <p class="wrap"><a href="istorioak/dato-eu.html">Dato kalea</a> · <a href="istorioak/dato-es.html">Calle Dato</a></p>
   </noscript>
   <div data-page="home">
-    <section class="cover" id="hasiera" aria-labelledby="coverTitle">
+    <section class="cover oleada-cover" id="hasiera" aria-labelledby="coverTitle">
 
       <div class="wrap coverBody">
         <div class="coverCopy">
           <p class="eyebrow"><i data-icon="compass"></i><span data-es="Archivo histórico digital">Artxibo historiko digitala</span></p>
-          <h1 id="coverTitle"><span data-es="Vitoria-Gasteiz">Gasteiz</span> <em data-es="en el tiempo">denboran</em></h1>
-          <p class="subtitle" data-es="Recorre las calles de Vitoria a través de sus mapas, fotografías e historias.">Ibil zaitez Gasteizko kaleetan barrena mapen, argazkien eta istorioen bidez.</p>
-          <div class="coverLinks">
-            <a data-view="compare=1&amp;left=1932&amp;right=2025" href="atlas-02?compare=1"><i data-icon="map"></i><span data-es="Explorar el atlas">Arakatu atlasa</span></a>
-            <a href="#lehen"><i data-icon="compare"></i><span data-es="Antes y ahora">Lehen eta orain</span></a>
+          <h1 id="coverTitle" data-es="Vitoria-Gasteiz, calle a calle">Gasteiz, kalez kale</h1>
+          <p class="subtitle" data-es="Descubre qué había antes donde hoy vives, paseas o trabajas.">Ezagutu gaur bizi, ibili edo lan egiten duzun lekuan lehen zer zegoen.</p>
+          <div class="oleada-doors">
+            <section class="oleada-door oleada-primary">
+              <h2 data-es="Vitoria en 10 minutos">Gasteiz 10 minutuan</h2>
+              <p data-es="Cinco paradas para entender cómo cambió la ciudad. Puedes hacerlas desde aquí.">Bost geldialdi hiria nola aldatu den ulertzeko. Hemendik egin ditzakezu denak.</p>
+              <a class="oleada-cta" data-lang-es-href="/es/vitoria-en-10-minutos#santa-maria" href="/eu/gasteiz-10-minutuan#santa-maria"><span data-es="Empezar el recorrido">Hasi ibilbidea</span> <span aria-hidden="true">→</span></a>
+            </section>
+            <section class="oleada-door">
+              <h2 data-es="Explorar el Atlas">Arakatu atlasa</h2>
+              <p data-es="Compara mapas de distintas épocas o busca un lugar por su nombre.">Alderatu garai desberdinetako mapak edo bilatu leku bat izenaren bidez.</p>
+              <a data-atlas href="/atlas-02?lang=eu" data-es="Abrir el Atlas">Ireki atlasa</a>
+              <form id="buscar-ficha" action="/eu/fitxak" role="search">
+                <label for="place-lookup" data-es="¿Qué había aquí?">Zer zegoen hemen?</label>
+                <div class="oleada-search-row">
+                  <input id="place-lookup" type="search" name="q" maxlength="100" aria-describedby="place-help" placeholder="Olabe elur-zuloa">
+                  <button type="submit" data-es="Buscar">Bilatu</button>
+                </div>
+                <small id="place-help" data-es="Prueba con Nevera Olave.">Saiatu «Olabe elur-zuloa» idazten.</small>
+                <p id="place-status" role="status" hidden></p>
+                <ol id="place-hits" hidden></ol>
+                <a id="place-index" data-lang-es-href="/es/fichas" href="/eu/fitxak" data-es="Ver el índice de fichas">Ikusi fitxen aurkibidea</a>
+              </form>
+            </section>
+            <section class="oleada-door">
+              <h2 data-es="Archivo y cuadernos">Artxiboa eta koadernoak</h2>
+              <p data-es="Mira fotos antiguas, abre un cuaderno o sigue una historia con sus fuentes.">Ikusi argazki zaharrak, ireki koaderno bat edo irakurri istorio bat haren iturriekin.</p>
+              <div class="oleada-archive-links"><a href="#archivo-entradas" data-es="Ver el archivo">Ikusi artxiboa</a> <a href="#koadernoak" data-es="Cuadernos">Koadernoak</a> <a href="#lehen" data-es="Antes y ahora">Lehen eta orain</a></div>
+            </section>
           </div>
         </div>
         <div class="folio" role="group" aria-label="Artxiboko postala" data-label-es="Postal del archivo">
@@ -114,11 +140,7 @@
               <text id="postYear" x="110" y="68">1920</text>
             </svg>
           </div>
-          <div class="carousel">
-            <button type="button" id="backSlide" data-icon="back" class="iconBtn" data-label-es="Foto anterior" aria-label="Aurreko argazkia"></button>
-            <div id="coverDots"></div>
-            <button type="button" id="nextSlide" data-icon="arrow" class="iconBtn" data-label-es="Foto siguiente" aria-label="Hurrengo argazkia"></button>
-          </div>
+          <p class="cover-credit">Librería General (Vitoria) · <a href="https://photo.araba.eus/s/photoaraba/item/117687">Photo Araba</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></p>
         </div>
       </div>
     </section>
@@ -131,9 +153,9 @@
           <strong><span data-es="Entrar en la exposición">Sartu erakusketan</span><i data-icon="arrow"></i></strong>
         </div>
       </a>
-      <a class="openRecords" href="#bilduma"><span data-es="Nuevas incorporaciones">Gehitu berriak</span><strong data-es="109 fichas históricas">109 historia fitxa</strong><i data-icon="arrow"></i></a>
+      <a class="openRecords" href="#bilduma"><span data-es="Nuevas incorporaciones">Gehitu berriak</span><strong data-es="109 fichas nuevas">109 fitxa berri</strong><i data-icon="arrow"></i></a>
     </section>
-    <section class="wrap gateway">
+    <section class="wrap gateway" id="archivo-entradas">
       <div class="sectionLine">
         <h2 data-es="Explora el archivo">Arakatu artxiboa</h2>
         <button class="surprise"><i data-icon="shuffle"></i><span data-es="Sorpréndeme">Harritu nazazu</span></button>
@@ -143,6 +165,8 @@
         <a href="#argazkiak"><img src="city/photos/andenes-estacion-norte-1951-59.webp" alt=""><i data-icon="camera"></i><strong data-es="Fototeca">Argazkitegia</strong><i data-icon="diagonal"></i></a>
         <a href="#istorioak"><img src="city/photos/tienda-34815.webp" alt=""><i data-icon="book"></i><strong data-es="Historias">Istorioak</strong><i data-icon="diagonal"></i></a>
         <a href="#egunez"><img src="cronica-1880.jpg" alt=""><i data-icon="press"></i><strong data-es="Hemeroteca">Hemeroteka</strong><i data-icon="diagonal"></i></a>
+        <p data-es="Hemeroteca: efemérides con enlaces a los originales.">Hemeroteka: efemerideak, jatorrizko dokumentuetarako estekekin.</p>
+        <p><a href="#prentsa" data-es="Prensa histórica">Prentsa historikoa</a><br><span data-es="Portadas y archivos de periódicos.">Egunkarien azalak eta artxiboak.</span></p>
       </div>
     </section>
     <section class="wrap timeTrip" id="lehen" aria-labelledby="tripTitle">

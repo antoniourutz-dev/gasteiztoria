@@ -40,14 +40,15 @@ def anniversaries(page,base):
 
 def discoveries(page, base):
     page.goto(base + '/?lang=es', wait_until='domcontentloaded')
-    expect(page.locator('#coverDots button')).to_have_count(5)
+    expect(page.locator('.oleada-doors section')).to_have_count(3)
+    expect(page.locator('.oleada-cta')).to_be_visible()
+    expect(page.locator('#coverDots')).to_have_count(0)
     expect(page.locator('#coverCaption')).to_contain_text('1920')
     page.locator('.panorama').evaluate("image => image.decode()")
     snapshot(page, 'portada')
     expect(page.locator('#walkList a')).to_have_count(9)
     for i, walk in enumerate(['muinoa','trena','arratsaldea','azoka','senda','postas','zaramaga','armentia-lasarte','judimendi-adurtza']):
-        params = parse_qs(urlparse(page.locator('#walkList a').nth(i).get_attribute('href')).query)
-        assert params['walk'] == [walk] and params['place'][0]
+        assert urlparse(page.locator('#walkList a').nth(i).get_attribute('href')).path == '/es/paseos/' + walk
 
     page.locator('#coverInfo').click()
     expect(page.locator('.related a[href="#kaleak/vg-virgen-blanca"]')).to_be_visible()
@@ -64,11 +65,11 @@ def discoveries(page, base):
     expect(page.locator('#lightbox')).not_to_be_visible()
     page.locator('[data-lang=es]').click()
     page.locator('#coverInfo').press('ArrowRight')
-    expect(page.locator('#postYear')).to_have_text('1963')
+    expect(page.locator('#postYear')).to_have_text('1920')
     page.locator('[data-lang=eu]').click()
-    expect(page.locator('#coverCaption')).to_contain_text('Hornidura')
+    expect(page.locator('#coverCaption')).to_contain_text('Zuriaren')
     snapshot(page, 'hasiera')
-    page.locator('.coverLinks a[href="#lehen"]').click()
+    page.locator('.oleada-archive-links a[href="#lehen"]').click()
     for i, year in enumerate(['1888', '1932', '1958']):
         page.locator('#tripStops button').nth(i).click()
         expect(page.locator('#thenLabel')).to_have_text(year)
@@ -229,10 +230,9 @@ def collections(page, base, width):
 def archive(page, base, width):
     page.goto(base + '/?lang=es', wait_until='domcontentloaded')
     expect(page.locator('#coverTitle')).to_contain_text('Vitoria-Gasteiz')
-    page.locator('#nextSlide').click()
-    expect(page.locator('#coverInfo')).to_contain_text('1963')
+    expect(page.locator('#coverInfo')).to_contain_text('1920')
     page.locator('#coverInfo').click()
-    expect(page.locator('#shotTitle')).to_contain_text('mercado')
+    expect(page.locator('#shotTitle')).to_contain_text('1920')
     page.locator('#shotDetail .saveItem').click()
     page.keyboard.press('Escape')
     expect(page.locator('#lightbox')).not_to_be_visible()
@@ -370,6 +370,7 @@ def atlas(page,base,width):
     page.locator('#find a').click()
     expect(page.locator('#coverTitle')).to_contain_text('Gasteiz')
     page.locator('#walkList a').first.click()
+    page.locator('#content article > a[href*="walk=muinoa"]').click()
     expect(page.locator('#info .walk b')).to_contain_text('1/5')
     page.wait_for_function('map.readyForAtlas && !map.isMoving() && map.loaded()')
     pin = page.locator('.walkPin[aria-current="step"]').bounding_box()

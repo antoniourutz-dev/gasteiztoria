@@ -1,0 +1,207 @@
+{
+  "id": "gasteiz10",
+  "titles": {
+    "es": "Vitoria en 10 minutos",
+    "eu": "Gasteiz 10 minutuan"
+  },
+  "intro": {
+    "es": "Cinco paradas para entender cómo cambió la ciudad. Puedes hacerlas desde aquí.",
+    "eu": "Bost geldialdi hiria nola aldatu den ulertzeko. Hemendik egin ditzakezu denak."
+  },
+  "stops": [
+    {
+      "id": "santa-maria",
+      "title": {
+        "es": "Antes de 1181",
+        "eu": "1181 baino lehen"
+      },
+      "body": {
+        "es": "Si te dicen que Vitoria nació en 1181, mira primero la colina de Santa María. Cuando Sancho VI de Navarra concedió el fuero y el nombre de Victoria, aquí ya existía Gasteiz. También había defensas: las excavaciones bajo la Catedral Vieja revelaron restos de una muralla anterior al fuero de 1181. El templo empezó a crecer junto a ese muro. Por eso, aquí la historia de la catedral y la de la ciudad no se pueden separar.",
+        "eu": "Gasteiz 1181ean sortu zela esaten badizute, begiratu Santa Mariaren muinoari. Nafarroako Antso VI.ak forua eman eta Victoria izena ezarri zuenerako, Gasteiz bazegoen. Bazituen defentsak ere: Katedral Zaharraren azpiko indusketetan 1181eko foruaren aurreko harresi baten aztarnak aurkitu zituzten. Tenplua harresiaren ondoan hasi zen hazten. Horregatik, hemen katedralaren eta hiriaren historiak elkarri lotuta daude."
+      },
+      "links": [
+        {
+          "family": "records",
+          "id": "catedral-vieja",
+          "label": {
+            "es": "Abrir la guía de Santa María",
+            "eu": "Ireki Santa Mariaren gida"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "label": {
+            "es": "Fundación Catedral",
+            "eu": "Katedralaren Fundazioa"
+          },
+          "url": "https://www.catedralvitoria.eus/es/muralla/"
+        }
+      ]
+    },
+    {
+      "id": "palacios",
+      "title": {
+        "es": "Casas que cuentan quién vivía en ellas",
+        "eu": "Etxeak, bizilagunen lekuko"
+      },
+      "body": {
+        "es": "En la calle Cuchillería hay una pista tallada en la entrada: el cordón franciscano da nombre a la casa. Detrás de la fachada se conserva una torre. La guía municipal y la excavación no la fechan igual: la primera habla del XIII y el equipo arqueológico propone el XV para la torre conservada. Más arriba, Montehermoso cuenta otra transformación: el palacio y el antiguo depósito de aguas acabaron formando parte de un mismo centro cultural.",
+        "eu": "Aiztogile kalean, sarreran bertan dago pista: harrizko kordoi frantziskotarrak eman zion izena etxeari. Fatxadaren atzean dorre bat dago. Udal gidak XIII. mendean kokatzen du; indusketaren egileek, berriz, XV. mendea proposatu dute gaur arte iraun duen dorrerako. Gorago, Montehermoson, beste aldaketa baten berri dugu: jauregia eta antzinako ur-biltegia kulturune bereko atal bihurtu ziren."
+      },
+      "links": [
+        {
+          "family": "records",
+          "id": "casa-cordon",
+          "label": {
+            "es": "Abrir la guía de la Casa del Cordón",
+            "eu": "Ireki Kordoi Etxearen gida"
+          }
+        },
+        {
+          "family": "records",
+          "id": "montehermoso",
+          "label": {
+            "es": "Conocer Montehermoso",
+            "eu": "Ezagutu Montehermoso"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "label": {
+            "es": "Guía municipal (p. 14)",
+            "eu": "Udal gida (14. or.)"
+          },
+          "url": "https://www.vitoria-gasteiz.org/docs/wb021/contenidosEstaticos/adjuntos/es/88/93/88893.pdf#page=14"
+        },
+        {
+          "label": {
+            "es": "Arkeoikuska (p. 169)",
+            "eu": "Arkeoikuska (169. or.)"
+          },
+          "url": "https://www.euskadi.eus/contenidos/informacion/kultura_ondare_argitalpenak/eu_def/adjuntos/Arkeoikuska2008.pdf#page=169"
+        },
+        {
+          "label": {
+            "es": "Centro Cultural Montehermoso",
+            "eu": "Montehermoso kulturunea"
+          },
+          "url": "https://montehermoso.net/pagina.php?id_p=2394&m1=2&m2=31"
+        }
+      ]
+    },
+    {
+      "id": "arquillos",
+      "title": {
+        "es": "De la colina a la plaza",
+        "eu": "Muinotik plazara"
+      },
+      "body": {
+        "es": "¿Cómo unes una ciudad en cuesta con otra que crece en llano? Olaguibel no borró el desnivel: lo usó. En los Arquillos, las galerías porticadas conectan distintos niveles y encima hay viviendas. En la Plaza Nueva, que dirigió entre 1781 y 1790, los arcos ordenan un espacio regular. Prueba a imaginarlo en sección: primero el perfil de la ladera, después las galerías y, al pie, la plaza.",
+        "eu": "Nola lotu aldapan dagoen hiria eta lautadan hazten ari dena? Olagibelek ez zuen desnibela desagerrarazi: baliatu egin zuen. Arkupeetako galeriek maila desberdinak lotzen dituzte, eta gainean etxebizitzak daude. Plaza Berrian, 1781etik 1790era Olagibelek zuzendutako obran, arkuek espazio erregularra antolatzen dute. Irudikatu zeharka ebakita: malda, galeriak eta, behean, plaza."
+      },
+      "links": [
+        {
+          "family": "records",
+          "id": "arquillos",
+          "label": {
+            "es": "Ver los Arquillos",
+            "eu": "Ikusi Arkupeak"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "label": {
+            "es": "Los Arquillos",
+            "eu": "Arkupeak"
+          },
+          "url": "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=u4c4f3353_166382a955d__7e48"
+        },
+        {
+          "label": {
+            "es": "Plaza Nueva",
+            "eu": "Plaza Berria"
+          },
+          "url": "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=u4c4f3353_166382a955d__7d89"
+        }
+      ]
+    },
+    {
+      "id": "florida-tren",
+      "title": {
+        "es": "De La Florida al tren",
+        "eu": "Floridatik tren geltokira"
+      },
+      "body": {
+        "es": "En La Florida la ciudad invita a pasear; en la estación, a salir de ella. Entre esos dos extremos se lee el Ensanche del XIX: parques, calles rectas y nuevas formas de moverse. Mira la calle Dato. Al abrirse en 1864 se conocía como calle de la Estación, un nombre que decía adónde llevaba. Hoy sigue uniendo la Plaza Nueva con la estación y cruza la calle Florida. El propio nombre de la calle conserva la pista.",
+        "eu": "Floridak paseatzera gonbidatzen du; geltokiak, berriz, hiritik irtetera. Bi leku horien artean irakur daiteke XIX. mendeko zabalgunea: parkeak, kale zuzenak eta mugitzeko modu berriak. Begiratu Dato kaleari. 1864an ireki zutenean, Geltoki kalea esaten zioten; izenak berak adierazten zuen nora zeraman. Oraindik ere Plaza Berria eta geltokia lotzen ditu, Florida kalea zeharkatuta. Kalearen lehengo izenak berak ematen digu pista."
+      },
+      "links": [
+        {
+          "family": "notebooks",
+          "id": "01",
+          "label": {
+            "es": "Abrir el cuaderno de La Florida a la estación",
+            "eu": "Ireki Floridatik geltokirako koadernoa"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "label": {
+            "es": "Itinerario municipal",
+            "eu": "Udal ibilbidea"
+          },
+          "url": "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=app_l04_2772026"
+        },
+        {
+          "label": {
+            "es": "Historia de Dato",
+            "eu": "Dato kalearen historia"
+          },
+          "url": "https://blogs.vitoria-gasteiz.org/medios/2023/01/09/la-calle-eduardo-dato-arteria-principal-de-vitoria-gasteiz-en-el-cupon-de-la-once/"
+        }
+      ]
+    },
+    {
+      "id": "zaramaga-salburua",
+      "title": {
+        "es": "Dos maneras de transformar la ciudad",
+        "eu": "Hiria eraldatzeko bi modu"
+      },
+      "body": {
+        "es": "Zaramaga y Salburua no son dos paradas vecinas de un paseo: son dos historias de cómo cambió Gasteiz. Zaramaga se concibió como barrio obrero, cerca de las fábricas donde trabajaría parte de su vecindario. En Salburua, en cambio, recuperar lagunas desecadas devolvió espacio al agua. Las obras de recuperación empezaron en 1994; hoy las balsas también ayudan a contener crecidas. La ciudad cambia cuando construye vivienda, pero también cuando devuelve al agua sitio para extenderse. ¿Qué cambio buscarías ahora en tu propio barrio?",
+        "eu": "Zaramaga eta Salburua ez dira oinezko ibilbide bateko elkarren ondoko bi geraleku: Gasteiz nola aldatu den erakusten duten bi istorio dira. Zaramaga langile-auzo gisa sortu zen, auzoko askok lan egingo zuten lantegietatik gertu. Salburuan, aldiz, lehortutako urmaelak berreskuratzean toki egin zitzaion urari. Lanak 1994an hasi ziren; gaur egun, ur-baltsek uholdeak arintzen ere laguntzen dute. Hiria etxebizitzak eraikitzean aldatzen da, baina baita urari zabaltzeko tokia itzultzean ere. Eta zure auzoan, zer aldaketa bilatuko zenuke?"
+      },
+      "links": [
+        {
+          "family": "walks",
+          "id": "zaramaga",
+          "label": {
+            "es": "Ver Zaramaga industrial",
+            "eu": "Ikusi Zaramaga industriala"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "label": {
+            "es": "Origen de Zaramaga",
+            "eu": "Zaramagaren jatorria"
+          },
+          "url": "https://blogs.vitoria-gasteiz.org/medios/2017/03/03/el-ayuntamiento-prosigue-en-zaramaga-y-ariznabarra-la-radiografia-sociologica-y-urbana-de-los-barrios-de-oro/",
+          "urlEu": "https://blogs.vitoria-gasteiz.org/medios/2017/03/03/udalak-urrezko-auzoen-erradiografia-soziologiko-eta-urbanistikoa-egiten-jarraituko-du-zaramagan-eta-ariznabarrean/?lang=eu"
+        },
+        {
+          "label": {
+            "es": "Recuperación de Salburua",
+            "eu": "Salburua berreskuratzea"
+          },
+          "url": "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=u5aad0af1_12e4bd39f94__7fd6"
+        }
+      ]
+    }
+  ]
+}
