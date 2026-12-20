@@ -58,3 +58,11 @@
  .record-page .wordmark{font-size:25px}
  .record-page{font-size:1.06rem}
 }
+
+/* The monument guide opens on what the visitor can see, before map actions. */
+@media(max-width:600px){
+ .record-page .monument-guide>.era{margin:1rem 0 .45rem}
+ .record-page .monument-guide>h1{margin:.25em 0 .4em}
+ .record-page .monument-guide>section[aria-labelledby="resumen"]>h2{font-size:clamp(1.65rem,6.6vw,2.1rem);margin:.55em 0 .4em}
+ .record-page .monument-guide>section[aria-labelledby="resumen"]>p:first-of-type{margin-top:0}
+}
