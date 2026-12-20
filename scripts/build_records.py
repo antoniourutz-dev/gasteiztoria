@@ -8,6 +8,7 @@ import re
 from html import escape as esc
 from pathlib import Path
 from urllib.parse import urlsplit
+from build_monument_guides import apply_atlas_guides, load_guides, render_image, render_sections, render_summary
 
 ORIGIN = 'https://gasteiztoria.vercel.app'
 ROUTES = {
@@ -62,13 +63,14 @@ def nav(lang=None):
     return '\n'.join(parts)
 
 
-def frame(lang,slug,title,summary,body,image='',family='records'):
+def frame(lang,slug,title,summary,body,image='',family='records',route_return=False):
     other='eu' if lang=='es' else 'es'
     def t(a,b): return a if lang=='es' else b
     urls={k:base+('/'+slug if slug else '') for k,base in ROUTES[family].items()}
     canonical=ORIGIN+urls[lang]
     alternates='\n'.join(f'<link rel="alternate" hreflang="{k}" href="{ORIGIN}{path}">' for k,path in urls.items())
     meta=f'<meta property="og:image" content="{ORIGIN}/{image}">' if image else ''
+    return_script='<script defer src="/route-return.js"></script>' if route_return else ''
     title=esc(title)+' · Gasteiztoria'
     summary=esc(summary)
     return f"""<!doctype html>
@@ -81,7 +83,7 @@ def frame(lang,slug,title,summary,body,image='',family='records'):
 <meta property="og:title" content="{title}"><meta property="og:description" content="{summary}">
 <meta property="og:url" content="{canonical}"><meta property="og:type" content="{'article' if slug and family not in ('walks','councils','notebooks') else 'website'}">{meta}
 <link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/toponimia.css">
-<link rel="stylesheet" href="/records.css"><script defer src="/pillars.js"></script>
+<link rel="stylesheet" href="/records.css"><script defer src="/pillars.js"></script>{return_script}
 </head><body class="record-page">
 <a href="#content" class="jump">{t('Saltar al contenido','Edukira joan')}</a>
 <header><div class="record-bar"><a class="wordmark" href="/?lang={lang}#hasiera"><img src="/favicon.svg" width="38" height="38" alt="">Gasteiztoria</a>
@@ -91,7 +93,7 @@ def frame(lang,slug,title,summary,body,image='',family='records'):
 """
 
 
-def record(lang,phase,row,sources,photo,names):
+def record(lang,phase,row,sources,photo,names,guide=None,route_return=False):
     def t(a,b): return a if lang=='es' else b
     def val(field): return esc(row[field][lang])
     slug=row['id']
@@ -112,7 +114,9 @@ def record(lang,phase,row,sources,photo,names):
         refs.append(f'<li><a href="{esc(url)}">{esc(label[lang])} ↗︎</a></li>')
     if row.get('citation'): refs.append('<li>'+esc(row['citation'])+'</li>')
     figure=image=''
-    if photo:
+    if guide:
+        figure,image=render_image(lang,guide.get('image'))
+    elif photo:
         item,asset=photo
         image=asset['path']
         credit=asset['credit'].replace('autor no indicado',t('autor no indicado','egilea zehaztu gabe'))
@@ -120,19 +124,22 @@ def record(lang,phase,row,sources,photo,names):
 <figcaption>{esc(item['caption'][lang])} {esc(item['date'][lang])} · {esc(credit)} ·
 <a href="{esc(asset['source'])}">Photo Araba · {esc(asset['reference'])}</a> ·
 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">{esc(asset['license'])}</a></figcaption></figure>"""
-    body=f"""<article><a class="return" href="{BASE[lang]}">← {t('Fichas históricas','Historia fitxak')}</a>
+    guide_summary=render_summary(lang,guide) if guide else ''.join('<p>'+esc(p)+'</p>' for p in text)
+    guide_sections=render_sections(lang,guide) if guide else ''
+    body=f"""<article data-record-id="{slug}"><a class="return" data-record-back href="{BASE[lang]}">← {t('Fichas históricas','Historia fitxak')}</a>
 <p class="era">{esc(phase['name'][lang])} · {val('period')}</p>
 <h1>{val('name')}</h1>
 <a class="atlas-btn" href="/atlas-02?lang={lang}&amp;place={slug}&amp;layer={phase['id']}">{t('Ver en el atlas','Ikusi atlasean')} ↗︎</a>
-{figure}
-{''.join('<p>'+esc(p)+'</p>' for p in text)}
+{guide_summary if guide else figure}
+{figure if guide else guide_summary}
+{guide_sections}
 {names}
 <aside><strong>{t('En qué fijarse','Zeri erreparatu')}</strong><p>{val('look')}</p></aside>
 <p class="note">{t('Mapa y fotografía','Mapa eta argazkia')} · {val('note')}</p>
 <h2>{t('Fuentes','Iturriak')}</h2><ul>{''.join(refs)}</ul>
 <a class="return" href="/?lang={lang}&amp;ref={slug}#bibliografia">{t('Consultar bibliografía','Kontsultatu bibliografia')} →</a>
 </article>"""
-    return frame(lang,slug,row['name'][lang],intro,body,image)
+    return frame(lang,slug,row['name'][lang],intro,body,image,route_return=route_return)
 
 
 def publish_records(out,links,snippets):
@@ -151,6 +158,9 @@ def publish_records(out,links,snippets):
     if (len(ids)!=len(set(ids)) or len(ids)!=manifest['historicalRecords']['totalPublished']
         or not all(re.fullmatch('[a-z0-9-]+',s) for s in ids)):
         raise ValueError('Invalid public record routes')
+    guides=load_guides(out,ids)
+    apply_atlas_guides(out,atlas,guides)
+    route_return=(out/'route-return.js').is_file()
     count=0
     for lang,base in BASE.items():
         directory=out/base.lstrip('/')
@@ -175,7 +185,7 @@ def publish_records(out,links,snippets):
                         raise ValueError('Check photo '+slug)
                     photo=(p,asset)
                 names=''.join(snippets[lang][key] for key in links.get(slug,[]))
-                html=record(lang,phase,row,atlas['sources'],photo,names)
+                html=record(lang,phase,row,atlas['sources'],photo,names,guides.get(slug),route_return)
                 (directory/(slug+'.html')).write_text(html)
                 count+=1
             index.append('</ul>')
@@ -210,3 +220,5 @@ def publish_records(out,links,snippets):
     manifest['recordPages']=dict(paths=BASE,perLanguage=len(ids),pages=count,edition=manifest['texts']['edition'])
     (out/'origen-publicacion.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2))
     print('Static historical records:',count)
+    if guides:
+        print('Monument guides:',len(guides),'in both languages')
