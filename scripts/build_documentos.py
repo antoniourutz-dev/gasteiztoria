@@ -50,7 +50,8 @@ def generate(out):
             f'<a href="{ROUTES["documentos"][lang]}/{i["slug"]}">{h(i["title"][lang])}</a></li>'
             for i in items)
         body = (f'<h1>{h(title)}</h1><p>{h(intro)}</p>'
-                f'<ol class="directory">{rows}</ol>')
+                f'<ol class="directory">{rows}</ol>'
+                f'<p><a href="/3d">{"Verlo en 3D: de aldea a ciudad" if lang == "es" else "Ikusi 3Dn: herrixkatik hirira"}</a></p>')
         put(out, ROUTES['documentos'][lang],
             frame(lang, '', title, intro, body, family='documentos'))
         for pos, item in enumerate(items):
