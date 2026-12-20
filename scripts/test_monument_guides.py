@@ -128,6 +128,8 @@ class GuideBuildTest(unittest.TestCase):
                 self.assertTrue(doc.select('script', src='/route-return.js'))
                 self.assertEqual(bool(doc.select('h2', id='resumen')), slug in PILOT_IDS)
                 if slug in PILOT_IDS:
+                    self.assertTrue(doc.select('article', **{'class': 'monument-guide'}))
+                    self.assertLess(raw.index('id="resumen"'), raw.index('class="atlas-btn"'))
                     self.assertNotIn('<legible>', raw)
                     self.assertIn(escape(self.guides[slug]['summary'][lang]), raw)
                     self.assertTrue(doc.select('a', href='#fuente-archivo'))

@@ -127,12 +127,13 @@ def record(lang,phase,row,sources,photo,names,guide=None,route_return=False):
 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">{esc(asset['license'])}</a></figcaption></figure>"""
     guide_summary=render_summary(lang,guide) if guide else ''.join('<p>'+esc(p)+'</p>' for p in text)
     guide_sections=render_sections(lang,guide) if guide else ''
-    body=f"""<article data-record-id="{slug}"><a class="return" data-record-back href="{BASE[lang]}">← {t('Fichas históricas','Historia fitxak')}</a>
+    atlas_link=(f'<a class="atlas-btn" href="/atlas-02?lang={lang}&amp;place={slug}&amp;layer={phase["id"]}">'
+                f'{t("Ver en el atlas","Ikusi atlasean")} ↗︎</a>')
+    guide_class=' class="monument-guide"' if guide else ''
+    body=f"""<article data-record-id="{slug}"{guide_class}><a class="return" data-record-back href="{BASE[lang]}">← {t('Fichas históricas','Historia fitxak')}</a>
 <p class="era">{esc(phase['name'][lang])} · {val('period')}</p>
 <h1>{val('name')}</h1>
-<a class="atlas-btn" href="/atlas-02?lang={lang}&amp;place={slug}&amp;layer={phase['id']}">{t('Ver en el atlas','Ikusi atlasean')} ↗︎</a>
-{guide_summary if guide else figure}
-{figure if guide else guide_summary}
+{guide_summary + atlas_link + figure if guide else atlas_link + figure + guide_summary}
 {guide_sections}
 {names}
 <aside><strong>{t('En qué fijarse','Zeri erreparatu')}</strong><p>{val('look')}</p></aside>
