@@ -21,6 +21,7 @@ ROUTES = {
     'councils': {'es':'/es/concejos', 'eu':'/eu/kontzejuak'},
     'notebooks': {'es':'/es/cuadernos', 'eu':'/eu/koadernoak'},
     'walks': {'es':'/es/paseos', 'eu':'/eu/ibilaldiak'},
+    'documentos': {'es':'/es/documentos', 'eu':'/eu/dokumentuak'},
 }
 BASE = ROUTES['records']
 PILLARS = [

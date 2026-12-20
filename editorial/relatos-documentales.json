@@ -1,0 +1,622 @@
+{
+ "series": {
+  "title": {
+   "es": "Documentos que hicieron la ciudad",
+   "eu": "Hiriak egin zituzten dokumentuak"
+  },
+  "intro": {
+   "es": "Veinte documentos, veinte momentos en que un papel cambió la ciudad: del tributo de hierro de 1025 al año en que llegaron el tren y el obispo. Se leen como historias; el aparato crítico queda en las fichas documentales, citadas al pie de cada relato.",
+   "eu": "Hogei dokumentu, paper batek hiria aldatu zuen hogei une: 1025eko burdinazko zergatik trena eta apezpikua iritsi ziren urtera. Istorio gisa irakurtzen dira; aparatu kritikoa fitxa dokumentaletan geratzen da, kontakizun bakoitzaren oinean aipatuta."
+  }
+ },
+ "items": [
+  {
+   "ficha": 1,
+   "slug": "la-factura-que-nos-dio-nombre",
+   "years": "1025",
+   "title": {
+    "es": "La factura que nos dio nombre",
+    "eu": "Izena eman zigun faktura"
+   },
+   "paragraphs": {
+    "es": [
+     "En 1025, el nombre de Vitoria todavía no existía. En la colina había una aldea llamada Gastehiz, una de las 307 que cada año debían pagar su tributo al monasterio de San Millán de la Cogolla. Y no pagaban en monedas: pagaban en hierro. Gastehiz debía tres rejas de arado, lo mismo que Armentei, su vecina. Mendiola, Olárizu y Adurza debían tres entre las tres, pagaban juntas, como quien comparte la cuenta. Arriaga, una. Ali, una.",
+     "Alguien en el monasterio fue apuntando aldea por aldea lo que debía cada una, distrito a distrito, con una letra cuidadosa que hoy se lee en el Becerro Galicano. Aquella lista se escribió para cobrar, no para hacer historia. Pero sin querer se convirtió en el primer censo de Álava y en la primera vez que nuestro nombre aparece en un papel.",
+     "Nadie en Gastehiz podía imaginar que mil años después seguiríamos leyendo aquella factura. Ni que la aldea que debía tres rejas acabaría siendo la ciudad que hoy busca su nombre en la lista, línea a línea, hasta encontrarlo: «Gastehiz, III regas»."
+    ],
+    "eu": [
+     "1025ean, Vitoria izena ez zen oraindik existitzen. Muinoan Gastehiz izeneko herrixka bat zegoen, urtero San Millán de la Cogollako monasterioari zerga ordaindu behar zioten 307 herrixketako bat. Eta ez zuten txanponez ordaintzen: burdinaz ordaintzen zuten. Gastehizek hiru golde-bizar zor zituen, Armenteik, bere auzokoak, bezainbeste. Mendiolak, Olarizuk eta Adurtzak hiru zor zituzten hiruren artean, elkarrekin ordaintzen zuten, kontua partekatzen den bezala. Arriagak, bat. Eharik, bat.",
+     "Monasterioan norbait herrixkaz herrixka apuntatzen joan zen bakoitzak zer zor zuen, barrutiz barruti, gaur Becerro Galicanoan irakurtzen den letra zaindu batez. Zerrenda hura kobratzeko idatzi zen, ez historia egiteko. Baina nahi gabe Arabako lehen errolda bihurtu zen, eta gure izena paper batean agertzen den lehen aldia.",
+     "Gastehizen inork ezin zuen imajinatu mila urte geroago faktura hura irakurtzen jarraituko genuenik. Ezta hiru golde-bizar zor zituen herrixka gaur zerrendan bere izena lerroz lerro bilatzen duen hiria izango zenik ere, aurkitu arte: «Gastehiz, III regas»."
+    ]
+   },
+   "source": {
+    "es": "Fuente: Becerro Galicano de San Millán, documento 583, fol. 189v. Ficha documental 01.",
+    "eu": "Iturria: San Millángo Becerro Galicanoa, 583. dokumentua, 189v fol. 01 fitxa dokumentala."
+   },
+   "guides": [
+    {
+     "slug": "catedral-vieja",
+     "name": {
+      "es": "Santa María",
+      "eu": "Santa Maria"
+     }
+    }
+   ]
+  },
+  {
+   "ficha": 2,
+   "slug": "el-dia-en-que-gasteiz-se-llamo-vitoria",
+   "years": "1181",
+   "title": {
+    "es": "El día en que Gasteiz se llamó Vitoria",
+    "eu": "Gasteiz Vitoria deitu zen eguna"
+   },
+   "paragraphs": {
+    "es": [
+     "En septiembre de 1181, en Estella, el rey Sancho VI de Navarra firmó un pergamino que cambió el destino de la colina. La aldea amurallada de Gasteiz, con sus tres calles que hoy son Fray Zacarías Martínez, Santa María y Las Escuelas, recibía fuero de población y un nombre nuevo. Lo dice el propio documento, en latín: «os pueblo en la villa a la que impuse un nombre nuevo, a saber, Victoria, que antes se llamaba Gasteiz».",
+     "El fuero era una oferta para atraer pobladores: los mismos derechos que los de Logroño, sin indagación ni mañería, sin ir a la hueste salvo batalla campal, sin pagar lezda más que el día de mercado. Quien comprara una heredad con carta, fiador y testigos, la tenía segura. El alcalde saldría de entre los vecinos, y si no era «bueno y fiel», los vecinos podían quitarlo. Cada casa pagaría dos sueldos al año por San Miguel, y ningún otro servicio si no era voluntario.",
+     "Entre los testigos que firmaron estaba Rodrigo, obispo de Armentia, la sede que con el tiempo perdería su catedral en favor de la villa nueva. El pergamino original aún se conserva: es el documento más antiguo del Archivo Municipal. Todo lo que Vitoria fue después, las calles nuevas, las aldeas, el título de ciudad, cuelga de aquel septiembre en Estella."
+    ],
+    "eu": [
+     "1181eko irailean, Lizaran, Antso VI.a Nafarroako erregeak pergamino bat sinatu zuen, muinoaren patua aldatu zuena. Gasteizko herrixka harresituak, gaur Fray Zacarías Martínez, Santa María eta Las Escuelas diren hiru kaleekin, populazio-forua eta izen berria jaso zituen. Dokumentuak berak dio, latinez: «izen berria jarri nion hiribilduan populatzen zaituztet, alegia, Victoria, lehen Gasteiz deitzen zena».",
+     "Forua populatzaileak erakartzeko eskaintza bat zen: Logroñokoen eskubide berak, indagaziorik eta mañeriarik gabe, gudarostera joan beharrik gabe bataila kanpalekuan izan ezik, lezda ordaindu beharrik gabe merkatu-egunean izan ezik. Heredat bat kartarekin, fidatzailearekin eta lekukoekin erosten zuenak segurua zuen. Alkatea auzokideen artetik aterako zen, eta «ona eta leiala» ez bazen, auzokideek kendu ahal zuten. Etxe bakoitzak bi sueldo ordainduko zituen urtean San Migel egunez, eta beste zerbitzurik ez, borondatezkoa ez bazen.",
+     "Sinatu zuten lekukoen artean Rodrigo zegoen, Armentiako apezpikua, denborarekin bere katedrala hiribildu berriaren mesedetan galduko zuen egoitzakoa. Jatorrizko pergaminoa oraindik gordetzen da: Udal Artxiboko dokumenturik zaharrena da. Vitoria gero izan zen guztia, kale berriak, herrixkak, hiri-titulua, Lizarako iraila hartatik zintzilik dago."
+    ]
+   },
+   "source": {
+    "es": "Fuente: Fuero de Población de Vitoria, Archivo Municipal de Vitoria 8-6-1. Ficha documental 02.",
+    "eu": "Iturria: Vitoriako Populazio Forua, Vitoria-Gasteizko Udal Artxiboa 8-6-1. 02 fitxa dokumentala."
+   },
+   "guides": [
+    {
+     "slug": "catedral-vieja",
+     "name": {
+      "es": "Santa María",
+      "eu": "Santa Maria"
+     }
+    }
+   ]
+  },
+  {
+   "ficha": 13,
+   "slug": "el-pergamino-muneca-rusa",
+   "years": "1254",
+   "title": {
+    "es": "El pergamino muñeca rusa",
+    "eu": "Pergamino matrioska"
+   },
+   "paragraphs": {
+    "es": [
+     "El 27 de diciembre de 1254, dos días después de Navidad, la cancillería de Alfonso X en Burgos expidió una carta plomada para Vitoria. Dentro llevaba, copiado en versión castellana, el fuero que Sancho VI había dado a la villa en 1181. Era la manera medieval de renovar un título: el rey nuevo confirmaba el documento del rey viejo, insertándolo entero en el suyo, con su sello de plomo colgando.",
+     "Tres días antes, el 24 de diciembre, Alfonso ya había confirmado a Vitoria la exención de portazgo en todo el reino. Los procuradores vitorianos habían pasado la Navidad negociando en la corte, semanas después de la boda de la infanta Leonor con el príncipe Eduardo de Inglaterra, celebrada a comienzos de noviembre, y volvieron a casa con el patrimonio foral asegurado.",
+     "La cadena siguió creciendo como una muñeca rusa: Alfonso XI insertó la carta de 1254 en su privilegio de 1332, y Enrique II insertó ese en el suyo de 1367. Una copia acabó en el cartulario de Deba, porque las villas fundadas a fuero de Vitoria necesitaban el texto completo como escudo legal. Casi tres siglos de derecho, cosidos en un solo pergamino."
+    ],
+    "eu": [
+     "1254ko abenduaren 27an, Eguberri ondoren bi egunera, Alfontso X.aren kantzilergiak Burgosen berun-karta bat eman zuen Vitoriarako. Barruan zeraman, gaztelaniazko bertsioan kopiatuta, Antso VI.ak 1181ean hiribilduari eman zion forua. Titulu bat berritzeko Erdi Aroko modua zen: errege berriak errege zaharraren dokumentua berresten zuen, berean osorik txertatuta, berun-zigilua zintzilik zuela.",
+     "Hiru egun lehenago, abenduaren 24an, Alfontsok Vitoriari erreinu osoan portazgoa ez ordaintzeko salbuespena berretsi zion jada. Prokuradore vitoriarrek Eguberria gortean negoziatzen pasa zuten, Leonor infanta Eduardo Ingalaterrako printzearekin ezkondu eta aste batzuetara, azaroaren hasieran ospatu baitzen ezkontza, eta foru-ondarea segurtatuta itzuli ziren etxera.",
+     "Katea matrioska bat bezala hazten jarraitu zuen: Alfontso XI.ak 1254ko karta bere 1332ko pribilegioan txertatu zuen, eta Enrique II.ak hura bere 1367koan. Kopia bat Debako kartulariora iritsi zen, Vitoria forura sortutako hiribilduek testu osoa behar zutelako ezkutu juridiko gisa. Ia hiru mende zuzenbide, pergamino bakar batean josita."
+    ]
+   },
+   "source": {
+    "es": "Fuente: Carta plomada de Alfonso X, Burgos, 27 de diciembre de 1254. Ficha documental 13.",
+    "eu": "Iturria: Alfontso X.aren berun-karta, Burgos, 1254ko abenduaren 27a. 13 fitxa dokumentala."
+   },
+   "guides": [
+    {
+     "slug": "catedral-vieja",
+     "name": {
+      "es": "Santa María",
+      "eu": "Santa Maria"
+     }
+    }
+   ]
+  },
+  {
+   "ficha": 14,
+   "slug": "las-nueve-aldeas-viejas",
+   "years": "1258",
+   "title": {
+    "es": "Las nueve aldeas viejas",
+    "eu": "Bederatzi herrixka zaharrak"
+   },
+   "paragraphs": {
+    "es": [
+     "Cuando Alfonso X fundó Salvatierra en 1256, dándole el fuero de Vitoria, metió una villa realenga en pleno territorio de la Cofradía de Arriaga, y el conflicto fue inmediato: pastos, diezmos, campesinos que huían a las villas protegidas por el fuero. El 18 de agosto de 1258, en Segovia, el rey sentó a las partes y repartió: dieciséis aldeas de la Cofradía pasaban a las villas.",
+     "Nueve fueron para Vitoria y desde entonces se llamaron las aldeas viejas: Arriaga, donde se juntaba la Cofradía, Betoño, Adurza, Arechavaleta, Gardélegui, Olárizu, Mendiola, Ali y Castillo. Eran las mismas aldeas que en 1025 pagaban rejas a San Millán, ahora convertidas en el primer alfoz rural de la villa. Siete fueron para Salvatierra: Ula, Sallurtegui, Arrízala, Lequedara, Alangua, Opacua y Eguileor.",
+     "El documento de Segovia es, además, la primera vez que la Cofradía de Arriaga aparece en un papel conservado, actuando como corporación con portavoces y capacidad de pactar. Setenta y cuatro años después, aquella misma Cofradía se disolvería en el Pacto de Arriaga. Pero en 1258, Vitoria ya había empezado a crecer más allá de su colina."
+    ],
+    "eu": [
+     "Alfontso X.ak 1256an Agurain sortu zuenean, Vitoriako forua emanda, errege-hiribildu bat sartu zuen Arriagako Kofradiaren lurralde erdian, eta gatazka berehalakoa izan zen: larreak, hamarrenak, babestutako hiribilduetara ihes egiten zuten nekazariak. 1258ko abuztuaren 18an, Segovian, erregeak alderdiak eseri eta banatu zuen: Kofradiako hamasei herrixka hiribilduetara pasatu ziren.",
+     "Bederatzi Vitoriarentzat izan ziren eta harrezkero herrixka zaharrak deitu ziren: Arriaga, non Kofradia biltzen zen, Betoñu, Adurtza, Aretxabaleta, Gardelegi, Olarizu, Mendiola, Ehari eta Gaztelu. 1025ean San Milláni golde-bizarrak ordaintzen zizkioten herrixka berak ziren, orain hiribilduaren lehen landa-alfoz bihurtuta. Zazpi Aguraintentzat izan ziren: Ula, Sallurtegui, Arrízala, Lequedara, Alangua, Opacua eta Eguileor.",
+     "Segoviako dokumentua, gainera, Arriagako Kofradia gordetako paper batean agertzen den lehen aldia da, korporazio gisa jarduten, bozeramaileekin eta ituntzeko gaitasunarekin. Hirurogeita hamalau urte geroago, Kofradia berak bere burua desegingo zuen Arriagako Itunean. Baina 1258an, Vitoria bere muinotik harago hazten hasia zen jada."
+    ]
+   },
+   "source": {
+    "es": "Fuente: Concordia de Segovia, 18 de agosto de 1258. Ficha documental 14.",
+    "eu": "Iturria: Segoviako Konkordia, 1258ko abuztuaren 18a. 14 fitxa dokumentala."
+   },
+   "guides": []
+  },
+  {
+   "ficha": 3,
+   "slug": "la-entrega-voluntaria",
+   "years": "1332",
+   "title": {
+    "es": "La entrega voluntaria",
+    "eu": "Borondatezko entrega"
+   },
+   "paragraphs": {
+    "es": [
+     "Durante generaciones, la tierra llana de Álava no fue del rey. Era de la Cofradía de Arriaga, los hidalgos que se juntaban en el campo de Arriaga, junto a la ermita de San Juan, y elegían a su señor. Las villas de Vitoria y Salvatierra, en cambio, eran realengas, y entre unas y otros la pelea por las aldeas duró décadas.",
+     "En 1332 el pleito llegó ante Alfonso XI. El juez Juan Martínez de Leiva sentenció el 8 de febrero: de las 45 aldeas disputadas, 41 para Vitoria y cuatro que quedaban para los hidalgos, Zurbano, Aránguiz, Arroyabe y Betolaza. El rey confirmó la sentencia el 22 de febrero. Y entonces los cofrades tomaron la decisión que da nombre al documento: disolverse y entregar su señorío a la Corona. El 2 de abril de 1332, en Vitoria, se fechó el privilegio rodado con sello de plomo que recogía sus 21 peticiones: que Álava no se enajenara de la Corona, que los hidalgos guardaran sus monasterios y collazos, que no hubiera ferrerías reales «por que los montes non se yermen nin se astraguen».",
+     "No fue una conquista. Fue una negociación, con condiciones, y por eso se llama Voluntaria Entrega. Aquel día Álava entró en el realengo y Vitoria se convirtió, de golpe, en la capital de un territorio mucho mayor que sus murallas."
+    ],
+    "eu": [
+     "Belaunaldiz belaunaldi, Arabako lautada ez zen erregearena izan. Arriagako Kofradiarena zen, Arriagako zelaian, San Joan ermitaren ondoan, biltzen ziren kapareena, beren jauna aukeratzen zutenena. Vitoria eta Aguraingo hiribilduak, berriz, erregearenak ziren, eta batzuen eta besteen arteko herrixkengatiko borroka hamarkadak iraun zuen.",
+     "1332an auzia Alfontso XI.aren aurrera iritsi zen. Juan Martínez de Leiva epaileak otsailaren 8an eman zuen epaia: eztabaidan zeuden 45 herrixketatik, 41 Vitoriarentzat eta lau kapareentzat geratzen ziren, Zurbao, Arangiz, Arroiabe eta Betolatza. Erregeak otsailaren 22an berretsi zuen epaia. Eta orduan kofradeek dokumentuari izena ematen dion erabakia hartu zuten: desegin eta beren jaurerria Koroari entregatu. 1332ko apirilaren 2an, Vitorian, berun-zigiludun pribilegio biribildua datatu zen, haien 21 eskaerak jasotzen zituena: Araba Korotik ez besterendu, kapareek beren monasterioak eta collazoak gorde, errege-burdinolarik ez egon «mendiak ez daitezen hondatu eta galdu».",
+     "Ez zen konkista bat izan. Negoziazio bat izan zen, baldintzekin, eta horregatik deitzen da Borondatezko Entrega. Egun hartan Araba errege-lurraldean sartu zen eta Vitoria, bat-batean, bere harresiak baino askoz lurralde handiago baten hiriburu bihurtu zen."
+    ]
+   },
+   "source": {
+    "es": "Fuente: Privilegio de Alfonso XI, Vitoria, 2 de abril de 1332. Ficha documental 03.",
+    "eu": "Iturria: Alfontso XI.aren pribilegioa, Vitoria, 1332ko apirilaren 2a. 03 fitxa dokumentala."
+   },
+   "guides": []
+  },
+  {
+   "ficha": 4,
+   "slug": "la-ciudad-que-se-apuntaba-a-si-misma",
+   "years": "1428",
+   "title": {
+    "es": "La ciudad que se apuntaba a sí misma",
+    "eu": "Bere burua apuntatzen zuen hiria"
+   },
+   "paragraphs": {
+    "es": [
+     "En 1428, alguien en el concejo de Vitoria empezó un libro nuevo: el libro de cámara, donde se apuntaban las sesiones, los acuerdos, las cuentas y los pleitos de la villa. No era literatura. Era la memoria práctica de una ciudad que necesitaba recordar qué había decidido, cuánto había gastado y a quién le debía qué.",
+     "Ese libro es hoy el primero de una serie casi ininterrumpida que llega hasta nuestros días. Solo falta un tramo, de 1430 a 1478, medio siglo perdido. El resto está ahí: siglos de actas municipales que permiten escuchar a la ciudad hablar de sí misma, año a año, con sus obsesiones de siempre, el mercado, las murallas, el agua, los bandos.",
+     "El volumen de 1428-1429 se ha editado en la universidad y alimenta una base de datos de la vida urbana medieval. Pero su valor para nosotros es más sencillo: desde 1428, Vitoria se apunta a sí misma. Y lo que una ciudad se apunta, no se le olvida."
+    ],
+    "eu": [
+     "1428an, Vitoriako kontzejuko norbaitek liburu berri bat hasi zuen: ganbera-liburua, non saioak, erabakiak, kontuak eta hiribilduaren auziak apuntatzen ziren. Ez zen literatura. Zer erabaki zuen, zenbat gastatu zuen eta nori zer zor zion gogoratu behar zuen hiri baten memoria praktikoa zen.",
+     "Liburu hori gaur ia etenik gabe gure egunetara iristen den serie baten lehena da. Zati bat baino ez da falta, 1430etik 1478ra, mende erdi galdua. Gainerakoa hor dago: mendeetako udal-aktak, hiria bere buruaz hitz egiten entzuteko aukera ematen dutenak, urtez urte, bere betiko obsesioekin, merkatua, harresiak, ura, bandoak.",
+     "1428-1429ko liburukia unibertsitatean editatu da eta Erdi Aroko hiri-bizitzaren datu-base bat elikatzen du. Baina guretzat duen balioa sinpleagoa da: 1428tik, Vitoriak bere burua apuntatzen du. Eta hiri batek apuntatzen duena, ez zaio ahazten."
+    ]
+   },
+   "source": {
+    "es": "Fuente: Libros de Cámara del Concejo, actas de 1428-1429, Archivo Municipal de Vitoria. Ficha documental 04.",
+    "eu": "Iturria: Kontzejuko Ganbera Liburuak, 1428-1429ko aktak, Vitoria-Gasteizko Udal Artxiboa. 04 fitxa dokumentala."
+   },
+   "guides": []
+  },
+  {
+   "ficha": 5,
+   "slug": "de-villa-a-ciudad",
+   "years": "1431",
+   "title": {
+    "es": "De villa a ciudad",
+    "eu": "Hiribildutik hirira"
+   },
+   "paragraphs": {
+    "es": [
+     "El 20 de noviembre de 1431, en Medina del Campo, Juan II firmó una cédula breve que cambió el rango de Vitoria para siempre. La frase clave se conserva y merece leerse tal cual: «hago ciudad a la dicha villa de Vitoria y quiero que de aquí en adelante sea ciudad y sea llamada la ciudad de Vitoria y haya y goce en cuanto ciudad de todas las preminencias y prerrogativas y privilegios que cada una de las otras ciudades de los mis reinos».",
+     "No cambiaba ni una piedra. Cambiaba el nombre en los documentos, el trato en la corte, el orgullo de los vecinos. En diciembre, la nueva ciudad pidió que la cédula en papel se redujera a privilegio rodado solemne, confirmado por prelados y ricoshombres, como correspondía a su nueva dignidad.",
+     "Los títulos honoríficos vendrían después, a plazos: «leal» en 1466, «muy leal» en 1470, «Muy Noble Ciudad» en 1476. Pero el salto grande fue aquel noviembre de 1431, cuando la villa de Sancho VI, dos siglos y medio después, dejó de ser villa."
+    ],
+    "eu": [
+     "1431ko azaroaren 20an, Medina del Campon, Juan II.ak Vitoriaren maila betiko aldatu zuen zedula labur bat sinatu zuen. Esaldi giltzarria gordetzen da eta dagoen bezala irakurtzea merezi du: «hiri egiten dut aipatutako Vitoriako hiribildua eta nahi dut hemendik aurrera hiria izan dadin eta Vitoriako hiria deitua izan dadin eta hiri gisa izan eta goza ditzan nire erreinuetako beste hiri bakoitzaren preminentzia, prerrogatiba eta pribilegio guztiak».",
+     "Ez zuen harri bat ere aldatzen. Dokumentuetako izena aldatzen zuen, gorteko tratua, auzokideen harrotasuna. Abenduan, hiri berriak eskatu zuen paper-zedula pribilegio biribildu solemne bihurtzea, prelatu eta aberatsek berretsia, bere duintasun berriari zegokion bezala.",
+     "Ohorezko tituluak gero etorriko ziren, epeka: «leiala» 1466an, «oso leiala» 1470ean, «Hiri Oso Noblea» 1476an. Baina jauzi handia 1431ko azaro hura izan zen, Antso VI.aren hiribilduak, bi mende eta erdi geroago, hiribildu izateari utzi zionean."
+    ]
+   },
+   "source": {
+    "es": "Fuente: Cédula de Juan II, Medina del Campo, 20 de noviembre de 1431. Ficha documental 05.",
+    "eu": "Iturria: Juan II.aren zedula, Medina del Campo, 1431ko azaroaren 20a. 05 fitxa dokumentala."
+   },
+   "guides": []
+  },
+  {
+   "ficha": 6,
+   "slug": "el-machete-y-la-promesa",
+   "years": "1476",
+   "title": {
+    "es": "El machete y la promesa",
+    "eu": "Matxetea eta promesa"
+   },
+   "paragraphs": {
+    "es": [
+     "A mediados del siglo XV, Vitoria estaba partida en dos bandos, los Ayala y los Calleja, y la pelea por los oficios del concejo envenenaba la vida de la ciudad. En el verano de 1476, Fernando el Católico estuvo tres veces en Vitoria y dejó a dos doctores de su Consejo, Juan Díaz de Alcocer y Micer Azamar, para poner orden.",
+     "La solución fue radical y muy moderna: se acabaron los bandos y los apellidos como bandera. Los vecinos juraron en San Miguel y en San Pedro abandonar los linajes, «todos juntamente nos llamemos los Vitorianos», y los cargos empezaron a elegirse por insaculación, sacando nombres de un saco: un alcalde, dos regidores, un procurador, un merino, dos alcaldes de Hermandad y un escribano, cada día de San Miguel.",
+     "Fernando aprobó el capitulado en Burgos el 22 de octubre de 1476; Isabel lo ratificó en 1479. La tradición añade la escena que todos recuerdan: el alcalde jurando sobre el machete, «y si así no lo hiciere, con este machete me sea cortada la cabeza». Sea literal o no, la idea quedó: en Vitoria, el cargo se jura con la cabeza."
+    ],
+    "eu": [
+     "XV. mendearen erdialdean, Vitoria bi bandotan banatuta zegoen, Ayala eta Calleja, eta kontzejuko karguengatiko borrokak hiriaren bizitza pozoitzen zuen. 1476ko udan, Fernando Katolikoa hiru aldiz egon zen Vitorian eta bere Kontseiluko bi doktore utzi zituen, Juan Díaz de Alcocer eta Micer Azamar, ordena jartzeko.",
+     "Konponbidea erradikala eta oso modernoa izan zen: bandoak eta abizenak bandera gisa amaitu ziren. Auzokideek San Migelen eta San Pedron zin egin zuten leinuak uztea, «guztiok batera Vitoriarrak dei gaitezen», eta karguak insakulazioz aukeratzen hasi ziren, izenak zaku batetik aterata: alkate bat, bi errejidore, prokuradore bat, merino bat, Hermandadeko bi alkate eta eskribau bat, San Migel egunez.",
+     "Fernandok Burgosen onartu zuen kapitulatua 1476ko urriaren 22an; Isabelek 1479an berretsi zuen. Tradizioak denek gogoratzen duten eszena gehitzen du: alkatea matxetearen gainean zin egiten, «eta hala egingo ez banu, matxete honekin ebaki diezadatela burua». Hitzez hitz izan ala ez, ideia geratu zen: Vitorian, kargua buruarekin zin egiten da."
+    ]
+   },
+   "source": {
+    "es": "Fuente: Capitulado de Fernando el Católico, Burgos, 22 de octubre de 1476. Ficha documental 06.",
+    "eu": "Iturria: Fernando Katolikoaren kapitulatua, Burgos, 1476ko urriaren 22a. 06 fitxa dokumentala."
+   },
+   "guides": [
+    {
+     "slug": "casa-cordon",
+     "name": {
+      "es": "Casa del Cordón",
+      "eu": "Kordoi Etxea"
+     }
+    }
+   ]
+  },
+  {
+   "ficha": 7,
+   "slug": "el-pacto-que-guardo-una-colina",
+   "years": "1483-1492",
+   "title": {
+    "es": "El pacto que guardó una colina",
+    "eu": "Muino bat gorde zuen ituna"
+   },
+   "paragraphs": {
+    "es": [
+     "En 1483, Vitoria unificó las ordenanzas de sus vecindades, aquellas comunidades de calle que organizaban la vida diaria, con multa de 2.000 maravedíes para quien siguiera usando las viejas. Cuatro años después, el cuaderno de ordenanzas reunía ya 170 artículos: el reglamento completo de la ciudad, del mercado a la moral pública.",
+     "Pero el documento que más nos conmueve de aquellos años es otro. El miércoles 27 de junio de 1492, en la calle de la Judería, la comunidad judía de Vitoria, que debía abandonar la ciudad por el edicto de expulsión, firmó una escritura con el concejo: entregaban su cementerio, la colina de Judimendi, a cambio de que la ciudad lo guardara sin labrar ni edificar, para siempre. Firmaron el rabino Mosseh Balid, Ismael Moratán, Samuel Benjamín y otros, con Juan Martínez de Olave por la ciudad.",
+     "La ciudad cumplió. Judimendi siguió siendo un prado vacío durante siglos, y el 27 de junio de 1952, exactamente 460 años después, un convenio con la comunidad israelita de Bayona liberó el pacto. Hoy una escultura de granito de Jerusalén, un libro abierto con el versículo de Isaías en hebreo, castellano y euskera, recuerda que Vitoria guardó su palabra."
+    ],
+    "eu": [
+     "1483an, Vitoriak bere auzoetako ordenantzak bateratu zituen, eguneroko bizitza antolatzen zuten kale-komunitate haienak, zaharrak erabiltzen jarraitzen zuenarentzat 2.000 marabediko isunarekin. Lau urte geroago, ordenantzen koadernoak 170 artikulu biltzen zituen jada: hiriaren araudi osoa, merkatutik moral publikora.",
+     "Baina urte haietako dokumenturik hunkigarriena beste bat da. 1492ko ekainaren 27ko asteazkenean, Judería kalean, kanporatze-ediktuagatik hiria utzi behar zuen Vitoriako judu-komunitateak eskribau-akta bat sinatu zuen kontzejuarekin: beren hilerria entregatzen zuten, Judimendiko muinoa, hiriak landu eta eraiki gabe gorde zezan, betiko. Mosseh Balid errabinoak, Ismael Moratánek, Samuel Benjamínek eta beste batzuek sinatu zuten, Juan Martínez de Olaverekin hiriaren izenean.",
+     "Hiriak bete zuen. Judimendi hutsik dagoen belardi bat izaten jarraitu zuen mendeetan, eta 1952ko ekainaren 27an, zehazki 460 urte geroago, Baionako komunitate israeldarrarekin egindako hitzarmen batek ituna askatu zuen. Gaur Jerusalemgo harrobietako granitozko eskultura batek, hebreeraz, gaztelaniaz eta euskaraz Isaiasen bertseta duen liburu ireki batek, gogoratzen du Vitoriak bere hitza gorde zuela."
+    ]
+   },
+   "source": {
+    "es": "Fuente: Ordenanzas de 1483 y 1487; escritura de Judimendi, 27 de junio de 1492. Ficha documental 07.",
+    "eu": "Iturria: 1483 eta 1487ko ordenantzak; Judimendiko eskribau-akta, 1492ko ekainaren 27a. 07 fitxa dokumentala."
+   },
+   "guides": [
+    {
+     "slug": "casa-cordon",
+     "name": {
+      "es": "Casa del Cordón",
+      "eu": "Kordoi Etxea"
+     }
+    }
+   ]
+  },
+  {
+   "ficha": 15,
+   "slug": "cuando-armentia-perdio-su-corona",
+   "years": "1496-1498",
+   "title": {
+    "es": "Cuando Armentia perdió su corona",
+    "eu": "Armentiak bere koroa galdu zuenean"
+   },
+   "paragraphs": {
+    "es": [
+     "En 1025, Armentei y Gastehiz pagaban lo mismo a San Millán: tres rejas cada una. Pero Armentia era más: sede del antiguo obispado de Álava, con su colegiata de San Andrés y su cabildo. En 1181 fue su obispo, Rodrigo, quien firmó como testigo el fuero de la villa nueva. Cinco siglos después, los papeles se habían invertido: Vitoria era ciudad desde 1431, rica y ambiciosa, y Armentia un núcleo rural de unas veinte familias que conservaba, eso sí, la dignidad eclesiástica del territorio.",
+     "La oligarquía vitoriana lo consideraba una anomalía: la única ciudad de la provincia sin una institución eclesiástica de rango. Con el apoyo de los Reyes Católicos, pidieron a Roma el traslado. Alejandro VI lo concedió por bula de 25 de septiembre de 1496: Santa María se separaba de la Universidad de Parroquias y recibía el título, las canongías y las rentas de San Andrés de Armentia.",
+     "El traslado se hizo efectivo el 14 de febrero de 1498, con repique de campanas en Vitoria. Cuentan las crónicas que aquel día, mientras la ciudad celebraba, la pobre Armentia celebraba los funerales de su perdida grandeza. Santa María, colegiata desde entonces, sería catedral en 1862. El pulso de cinco siglos entre la aldea y la ciudad se había cerrado con un pergamino llegado de Roma."
+    ],
+    "eu": [
+     "1025ean, Armenteik eta Gastehizek gauza bera ordaintzen zioten San Milláni: hiru golde-bizar bakoitzak. Baina Armentia gehiago zen: Arabako antzinako apezpikutzaren egoitza, San Andres kolegiata eta kabildoarekin. 1181ean bere apezpikua, Rodrigo, izan zen hiribildu berriaren forua lekuko gisa sinatu zuena. Bost mende geroago, paperak alderantziz zeuden: Vitoria hiria zen 1431tik, aberatsa eta handinahia, eta Armentia hogei bat familiako landa-nukleo bat, lurraldearen eliz-duintasuna gordetzen zuena, hori bai.",
+     "Oligarkia vitoriarrak anomalia bat zela uste zuen: probintziako hiri bakarra mailako eliz-erakunderik gabe. Errege-erregina Katolikoen babesarekin, Erromari lekualdaketa eskatu zioten. Alexandro VI.ak 1496ko irailaren 25eko bulaz eman zuen: Santa Maria Parrokien Unibertsitatetik bereizi zen eta San Andres Armentiako titulua, kalongetzak eta errentak jaso zituen.",
+     "Lekualdaketa 1498ko otsailaren 14an egin zen eraginkor, Vitorian kanpaiak joz. Kronikek diote egun hartan, hiriak ospatzen zuen bitartean, Armentia pobreak bere handitasun galduaren hiletak ospatzen zituela. Santa Maria, harrezkero kolegiata, katedrala izango zen 1862an. Herrixkaren eta hiriaren arteko bost mendeko pultsua Erromatik iritsitako pergamino batekin itxi zen."
+    ]
+   },
+   "source": {
+    "es": "Fuente: Bula de Alejandro VI, Roma, 25 de septiembre de 1496, Archivo Municipal de Vitoria 3-10-44. Ficha documental 15.",
+    "eu": "Iturria: Alexandro VI.aren bula, Erroma, 1496ko irailaren 25a, Vitoria-Gasteizko Udal Artxiboa 3-10-44. 15 fitxa dokumentala."
+   },
+   "guides": [
+    {
+     "slug": "catedral-vieja",
+     "name": {
+      "es": "Santa María",
+      "eu": "Santa Maria"
+     }
+    }
+   ]
+  },
+  {
+   "ficha": 16,
+   "slug": "el-papa-que-se-entero-en-vitoria",
+   "years": "1520-1522",
+   "title": {
+    "es": "El papa que se enteró en Vitoria",
+    "eu": "Vitorian jakin zuen aita santua"
+   },
+   "paragraphs": {
+    "es": [
+     "En 1520, con Carlos I camino de su coronación imperial y Castilla en revuelta comunera, Pedro López de Ayala, conde de Salvatierra, se alzó en armas en Álava. La Hermandad, encabezada por el diputado general Diego Martínez de Álava, le salió al paso y lo derrotó el 19 de abril de 1521 junto a Miñano Mayor y el puente de Durana, cuatro días antes de Villalar. El conde huyó a Portugal y Vitoria quedó como la plaza fiel del norte.",
+     "A finales de aquel año se instaló en la ciudad el regente, el cardenal Adriano de Utrecht, antiguo tutor del emperador, alojado en la Casa del Cordón, en la calle Cuchillería. Desde allí gobernaba Castilla y preparaba la guerra contra Francia. Y el 22 de enero de 1522, un correo del obispo de Gerona llegó a Vitoria con una noticia increíble: el cónclave de Roma, tras la muerte de León X, había elegido papa al cardenal que dormía en la Cuchillería. Cuentan que Adriano leyó la carta sin inmutarse y dijo a los suyos: «Si esta nueva es cierta, doleos de mí los que bien me queréis».",
+     "El mensaje oficial llegó a principios de febrero; Adriano se trasladó al convento de San Francisco, aceptó el cargo como Adriano VI y durante semanas Vitoria fue, en palabras de un cronista, la capital espiritual del mundo católico. El 12 de marzo partió hacia Roma, donde fue coronado el 31 de agosto. Y todo aquello ocurrió entre las calles de Vitoria, en la calle Cuchillería."
+    ],
+    "eu": [
+     "1520an, Karlos I.a bere koroazio inperialerako bidean eta Gaztela komunerro matxinadan zela, Pedro López de Ayala, Aguraingo kondea, armetan altxatu zen Araban. Hermandadak, Diego Martínez de Álava ahaldun nagusia buru zuela, aurre egin zion eta 1521eko apirilaren 19an garaitu zuen Miñao Nagusi eta Duranako zubiaren ondoan, Villalar baino lau egun lehenago. Kondeak Portugalera ihes egin zuen eta Vitoria iparraldeko plaza leiala geratu zen.",
+     "Urte haren amaieran errejentea instalatu zen hirian, Adriano Utrechteko kardinala, enperadorearen antzinako tutorea, Kordoiaren Etxean ostatatua, Cuchillería kalean. Handik Gaztela gobernatzen zuen eta Frantziaren aurkako gerra prestatzen zuen. Eta 1522ko urtarrilaren 22an, Gironako apezpikuaren mezulari bat Vitoriara iritsi zen albiste sinestezin batekin: Erromako konklabeak, Leon X.a hil ondoren, Cuchillerían lo egiten zuen kardinala aukeratu zuen aita santu. Diotenez, Adrianok gutuna asaldatu gabe irakurri zuen eta bereei esan zien: «Albiste hau egia bada, erruki zaitezte nitaz maite nauzuenok».",
+     "Mezu ofiziala otsailaren hasieran iritsi zen; Adriano San Frantzisko komentura lekualdatu zen, kargua onartu zuen Adriano VI.a gisa eta asteetan Vitoria, kronikari baten hitzetan, mundu katolikoaren hiriburu espirituala izan zen. Martxoaren 12an Erromarantz abiatu zen, non abuztuaren 31n koroatu zuten. Eta hori guztia Vitoriako kaleetan gertatu zen, Cuchillería kalean."
+    ]
+   },
+   "source": {
+    "es": "Fuente: Blas Ortiz, Itinerarium Adriani sexti (1546); actas concejiles de 1521-1522. Ficha documental 16.",
+    "eu": "Iturria: Blas Ortiz, Itinerarium Adriani sexti (1546); 1521-1522ko kontzeju-aktak. 16 fitxa dokumentala."
+   },
+   "guides": [
+    {
+     "slug": "casa-cordon",
+     "name": {
+      "es": "Casa del Cordón",
+      "eu": "Kordoi Etxea"
+     }
+    }
+   ]
+  },
+  {
+   "ficha": 17,
+   "slug": "la-ciudad-se-da-un-reglamento",
+   "years": "1747",
+   "title": {
+    "es": "La ciudad se da un reglamento",
+    "eu": "Hiriak araudi bat ematen dio bere buruari"
+   },
+   "paragraphs": {
+    "es": [
+     "En 1747, Vitoria reunió en un libro impreso su capitulado, sus cédulas y sus ordenanzas: el reglamento completo con el que se gobernaba la ciudad, de las elecciones del concejo a las cuentas del mayordomo bolsero, que debía rendirlas en quince días tras su año. Era la heredera directa de aquellas ordenanzas de vecindades de 1483 y del cuaderno de 170 artículos de 1487, ahora con la sanción de Fernando VI y letra de imprenta.",
+     "El libro tuvo vida larga: en 1791, Baltasar de Manteli lo reimprimió en Vitoria, 169 páginas en folio con el escudo de la ciudad en portada. Una ciudad que se reimprime su reglamento casi medio siglo después es una ciudad que se reconoce en él.",
+     "Hoy el volumen de 1747 se puede consultar digitalizado y el facsímil de Manteli está en dominio público. Entre sus páginas no hay batallas ni reyes: hay la vida diaria de una ciudad que se administraba a sí misma, que es también una forma de historia."
+    ],
+    "eu": [
+     "1747an, Vitoriak liburu inprimatu batean bildu zituen bere kapitulatua, zedulak eta ordenantzak: hiria gobernatzen zen araudi osoa, kontzejuko hauteskundeetatik maiordomo bolseroaren kontuetara, bere urtearen ondoren hamabost egunetan eman behar zituenak. 1483ko auzo-ordenantza haien eta 1487ko 170 artikuluko koadernoaren oinordeko zuzena zen, orain Fernando VI.aren onespenarekin eta inprimategiko letrarekin.",
+     "Liburuak bizitza luzea izan zuen: 1791n, Baltasar de Mantelik Vitorian berrinprimatu zuen, 169 orrialde foliotan hiriaren armarriarekin azalean. Ia mende erdi geroago bere araudia berrinprimatzen duen hiria bertan bere burua ezagutzen duen hiria da.",
+     "Gaur 1747ko liburukia digitalizatuta kontsulta daiteke eta Manteliren faksimilea jabari publikoan dago. Bere orrialdeen artean ez dago batailarik ez erregerik: bere burua administratzen zuen hiri baten eguneroko bizitza dago, hori ere historia egiteko modu bat da."
+    ]
+   },
+   "source": {
+    "es": "Fuente: Capitulado, cédulas y ordenanzas de Vitoria (1747); reimpresión de Manteli, Vitoria, 1791. Ficha documental 17.",
+    "eu": "Iturria: Vitoriako kapitulatua, zedulak eta ordenantzak (1747); Manteliren berrinprimaketa, Vitoria, 1791. 17 fitxa dokumentala."
+   },
+   "guides": []
+  },
+  {
+   "ficha": 18,
+   "slug": "los-caballeritos-y-la-ilustracion",
+   "years": "1764-1765",
+   "title": {
+    "es": "Los caballeritos y la Ilustración",
+    "eu": "Zalduntxoak eta Ilustrazioa"
+   },
+   "paragraphs": {
+    "es": [
+     "El 24 de diciembre de 1764, en Azkoitia, un grupo de nobles ilustrados vascos constituyó la Sociedad Bascongada de los Amigos del País, la primera sociedad económica de España. Eran los «caballeritos de Azkoitia», con el conde de Peñaflorida al frente, y su programa era tan sencillo como revolucionario: cultivar las ciencias, las artes y la agricultura, y sacar al país de la rutina.",
+     "En 1765 llegaron la aprobación regia y los Estatutos impresos, y en 1768 el *Ensayo* de la Sociedad, su manifiesto. Vitoria fue una de sus sedes y de sus canteras de socios, con figuras como el marqués de Montehermoso. La Sociedad no tuvo una vida ininterrumpida: desapareció a comienzos del siglo XIX y resurgió en 1943-1944, pero su semilla, la idea de que el conocimiento compartido hace prosperar a un país, ya estaba plantada.",
+     "Para Vitoria, la Bascongada es el puente entre la ciudad de los bandos y la ciudad ilustrada que poco después levantaría la Plaza Nueva y Los Arquillos."
+    ],
+    "eu": [
+     "1764ko abenduaren 24an, Azkoitian, euskal noble ilustratu talde batek Euskalerriaren Adiskideen Elkartea eratu zuen, Espainiako lehen elkarte ekonomikoa. «Azkoitiko zalduntxoak» ziren, Peñafloridako kondea buru zutela, eta haien programa sinplea bezain iraultzailea zen: zientziak, arteak eta nekazaritza landu, eta herrialdea errutinatik atera.",
+     "1765ean errege-onarpena eta inprimatutako Estatutuak iritsi ziren, eta 1768an Elkartearen *Saiakera*, bere manifestua. Vitoria bere egoitzetako eta bazkide-harrobietako bat izan zen, Montehermosoko markesa bezalako figurekin. Elkarteak ez zuen etenik gabeko bizitzarik izan: XIX. mendearen hasieran desagertu zen eta 1943-1944an berpiztu zen, baina bere hazia, partekatutako ezagutzak herrialde bat aurrera egiten duen ideia, landatuta zegoen jada.",
+     "Vitoriarentzat, Bascongada bandoen hiriaren eta handik gutxira Plaza Berria eta Arkupeak altxatuko zituen hiri ilustratuaren arteko zubia da."
+    ]
+   },
+   "source": {
+    "es": "Fuente: Estatutos de la Real Sociedad Bascongada de los Amigos del País (1765). Ficha documental 18.",
+    "eu": "Iturria: Euskalerriaren Adiskideen Errege Elkartearen Estatutuak (1765). 18 fitxa dokumentala."
+   },
+   "guides": []
+  },
+  {
+   "ficha": 8,
+   "slug": "la-plaza-que-cosio-dos-ciudades",
+   "years": "1781-1802",
+   "title": {
+    "es": "La plaza que cosió dos ciudades",
+    "eu": "Bi hiri josi zituen plaza"
+   },
+   "paragraphs": {
+    "es": [
+     "La Vitoria del siglo XVIII tenía un problema de niveles: la ciudad vieja, en lo alto de la colina, y la ciudad nueva que crecía abajo, separadas por unos veinte metros de desnivel y unas cuestas imposibles para los carros. El arquitecto Justo Antonio de Olaguíbel propuso coserlas con una plaza.",
+     "La construcción de la Plaza Nueva comenzó el 17 de octubre de 1781, justo el sexto centenario del fuero de 1181. Sería un cuadrado perfecto de 61 metros de lado, los 220 pies del proyecto, con soportales uniformes y la casa consistorial presidiendo. Después vinieron Los Arquillos, esa escalera monumental disfrazada de calle porticada: los del Juicio, levantados entre 1787 y 1792 por iniciativa de José Nicolás de Segurola, y los del Ala, terminados en 1802 con proyecto de Eustaquio Díez de Güemes.",
+     "La plaza ha cambiado de nombre con cada régimen, Nueva, Constitución, Alfonso XIII, República o de Los Arcos, España, pero su función no ha cambiado nunca: es el salón de la ciudad, el lugar donde Vitoria se encuentra consigo misma. Y todo empezó como una solución de ingeniería para bajar una cuesta."
+    ],
+    "eu": [
+     "XVIII. mendeko Vitoriak maila-arazo bat zuen: hiri zaharra, muinoaren gainean, eta behean hazten zen hiri berria, hogei bat metroko desnibelak eta gurdientzako malda ezinezkoek bereizita. Justo Antonio de Olaguíbel arkitektoak plaza batez jostea proposatu zuen.",
+     "Plaza Berriaren eraikuntza 1781eko urriaren 17an hasi zen, zehazki 1181eko foruaren seigarren mendeurrenean. 61 metroko aldeko karratu perfektua izango zen, proiektuko 220 oinak, arkupe uniformeekin eta udaletxeak buru zuela. Gero Arkupeak etorri ziren, kale arkupedun mozorrotutako eskailera monumental hori: Juiziokoak, 1787 eta 1792 artean José Nicolás de Segurolaren ekimenez altxatuak, eta Alakoak, 1802an amaituak Eustaquio Díez de Güemesen proiektuarekin.",
+     "Plazak izena aldatu du erregimen bakoitzarekin, Berria, Konstituzioa, Alfonso XIII, Errepublika edo Arkupeetakoa, Espainia, baina bere funtzioa ez da inoiz aldatu: hiriaren egongela da, Vitoria bere buruarekin topo egiten duen lekua. Eta dena malda bat jaisteko ingeniaritza-konponbide gisa hasi zen."
+    ]
+   },
+   "source": {
+    "es": "Fuente: Planos de Olaguíbel (1794, G/M-15) y Díez de Güemes (1801, AG/M-14), Archivo Municipal. Ficha documental 08.",
+    "eu": "Iturria: Olaguíbel (1794, G/M-15) eta Díez de Güemesen (1801, AG/M-14) planoak, Udal Artxiboa. 08 fitxa dokumentala."
+   },
+   "guides": [
+    {
+     "slug": "plaza-nueva",
+     "name": {
+      "es": "Plaza Nueva y Los Arquillos",
+      "eu": "Plaza Berria eta Arkupeak"
+     }
+    }
+   ]
+  },
+  {
+   "ficha": 9,
+   "slug": "el-mapa-del-enemigo-y-la-batalla",
+   "years": "1812-1813",
+   "title": {
+    "es": "El mapa del enemigo y la batalla",
+    "eu": "Etsaiaren mapa eta bataila"
+   },
+   "paragraphs": {
+    "es": [
+     "En 1812, un capitán francés llamado André Maillart levantó el plano más detallado que existía de Vitoria y sus alrededores: unos 24 kilómetros cuadrados dibujados con precisión militar, con Arriaga, Betoño, Aretxabaleta, Gardelegi y Ali en su sitio, y una lista numerada de 52 nombres. Era un mapa para ocupar una ciudad. Un año después sirvió, sin querer, para perderla.",
+     "El 21 de junio de 1813, el ejército aliado de Wellington, unos 78.000 hombres, derrotó junto a Vitoria a los 58.000 o 60.000 franceses que escoltaban la huida de José I. Los franceses abandonaron 151 cañones y el equipaje del rey: más de 200 cuadros de las colecciones reales, de los que 165 catalogó William Seguier y 83 se conservan hoy en Apsley House, la casa londinense de Wellington. El general alavés Miguel Ricardo de Álava evitó que la ciudad fuera saqueada.",
+     "Beethoven compuso una sinfonía de la victoria que se estrenó en Viena aquel diciembre. Y el plano de Maillart, guardado hoy en Vincennes, sigue siendo la mejor fotografía de la Vitoria de 1812, dibujada por la mano del ocupante."
+    ],
+    "eu": [
+     "1812an, André Maillart izeneko kapitain frantses batek Vitoria eta inguruetako planorik zehatzena altxatu zuen: 24 kilometro karratu inguru zehaztasun militarrez marraztuta, Arriaga, Betoñu, Aretxabaleta, Gardelegi eta Ehari beren lekuan, eta 52 izenen zerrenda zenbakituarekin. Hiri bat okupatzeko mapa bat zen. Urtebete geroago, nahi gabe, galtzeko balio izan zuen.",
+     "1813ko ekainaren 21ean, Wellingtongo armada aliatuak, 78.000 gizon inguru, Jose I.aren ihesa eskoltatzen zuten 58.000 edo 60.000 frantsesak garaitu zituen Vitoria ondoan. Frantsesek 151 kanoi eta erregearen ekipajea utzi zituzten: errege-bildumetako 200 koadro baino gehiago, horietatik William Seguierek 165 katalogatu zituen eta 83 gaur Apsley Housen gordetzen dira, Wellingtongo Londresko etxean. Miguel Ricardo de Álava jeneral arabarrak hiria arpilatua izatea saihestu zuen.",
+     "Beethovenek garaipenaren sinfonia bat konposatu zuen, abendu hartan Vienan estreinatu zena. Eta Maillarten planoa, gaur Vincennesen gordeta, 1812ko Vitoriaren argazkirik onena izaten jarraitzen du, okupatzailearen eskuz marraztua."
+    ]
+   },
+   "source": {
+    "es": "Fuente: Plano de André Maillart, 1812, Service Historique de la Défense, Vincennes. Ficha documental 09.",
+    "eu": "Iturria: André Maillarten planoa, 1812, Service Historique de la Défense, Vincennes. 09 fitxa dokumentala."
+   },
+   "guides": [
+    {
+     "slug": "montehermoso",
+     "name": {
+      "es": "Montehermoso",
+      "eu": "Montehermoso"
+     }
+    }
+   ]
+  },
+  {
+   "ficha": 19,
+   "slug": "la-ciudad-dibujada-y-desamortizada",
+   "years": "1848",
+   "title": {
+    "es": "La ciudad dibujada y desamortizada",
+    "eu": "Hiria marraztuta eta desamortizatuta"
+   },
+   "paragraphs": {
+    "es": [
+     "En 1848, el plano de Álava de Francisco Coello incluyó un inserto de Vitoria a escala 1:10.000, trece por diecinueve centímetros con la ciudad entera. No era la primera representación impresa, ahí estaban los planos franceses de 1812 y el topográfico de Chávarri de 1825, pero sí el retrato de una ciudad en plena transformación.",
+     "El plano muestra la Vitoria que la desamortización estaba deshaciendo: San Francisco y Santo Domingo evacuados ya en 1833 y 1834, antes incluso de Mendizábal, convertidos en cuarteles; Santa Clara, que caería en 1853 para levantar el Instituto de Pantaleón Iradier, hoy sede del Parlamento Vasco. Y muestra también lo nuevo: La Florida, creado en 1820, y la primera plaza de toros fija, levantada en 1851 en el Resbaladero.",
+     "Coello dibujó, sin saberlo, el antes y el después en una sola hoja: la ciudad conventual que desaparecía y la ciudad burguesa que empezaba."
+    ],
+    "eu": [
+     "1848an, Francisco Coelloren Arabako planoak Vitoriaren txertatze bat sartu zuen 1:10.000 eskalan, hamahiru bider hemeretzi zentimetro hiri osoarekin. Ez zen lehen irudikapen inprimatua, hor zeuden 1812ko plano frantsesak eta 1825eko Chávarriren topografikoa, baina bai eraldaketa betean zegoen hiri baten erretratua.",
+     "Planoak desamortizazioak desegiten ari zen Vitoria erakusten du: San Frantzisko eta Santo Domingo 1833 eta 1834an hustuta jada, Mendizábal baino lehen ere, kuartel bihurtuta; Santa Clara, 1853an eroriko zena Pantaleón Iradierren Institutua altxatzeko, gaur Eusko Legebiltzarraren egoitza. Eta berria ere erakusten du: La Florida, 1820an sortua, eta lehen zezen-plaza finkoa, 1851n Resbaladeron altxatua.",
+     "Coellok, jakin gabe, lehena eta geroa marraztu zituen orri bakar batean: desagertzen ari zen komentu-hiria eta hasten ari zen hiri burgesa."
+    ]
+   },
+   "source": {
+    "es": "Fuente: Plano de Álava de Francisco Coello, inserto de Vitoria 1:10.000; IGN 913(map43). Ficha documental 19.",
+    "eu": "Iturria: Francisco Coelloren Arabako planoa, Vitoriaren txertatzea 1:10.000; IGN 913(map43). 19 fitxa dokumentala."
+   },
+   "guides": []
+  },
+  {
+   "ficha": 20,
+   "slug": "el-ano-en-que-llego-el-tren-y-el-obispo",
+   "years": "1862",
+   "title": {
+    "es": "El año en que llegó el tren y el obispo",
+    "eu": "Trena eta apezpikua iritsi ziren urtea"
+   },
+   "paragraphs": {
+    "es": [
+     "1862 fue el año en que Vitoria entró en la modernidad por dos puertas. El 6 de marzo, el viaje inaugural del ferrocarril salió de Vitoria hacia Olazti y, de vuelta, hasta Miranda de Ebro; el 13 de abril se abrió oficialmente el tramo Miranda-Olazagutía. La línea Madrid-Irún se completaría el 15 de agosto de 1864, y Vitoria quedó cosida a la capital y a la frontera.",
+     "Semanas después llegó la otra noticia: el 28 de abril de 1862 se ejecutó la bula *In celsissima* y se erigió la Diócesis de Vitoria, que abarcaba Álava, Bizkaia y Gipuzkoa. Al día siguiente hizo su entrada solemne el primer obispo, Diego Mariano Alguacil, y en 1863 Santa María fue consagrada catedral. Vitoria nunca había sido sede episcopal: el obispado de Armentia se había extinguido hacia 1087. En 1862 lo fue por primera vez, casi ocho siglos después de que Armentia perdiera su mitra y 364 años después de quedarse con su colegiata.",
+     "Tren y obispo el mismo año: la ciudad que en 1025 pagaba tres rejas de arado se había convertido en capital de provincia, de diócesis y de línea ferroviaria."
+    ],
+    "eu": [
+     "1862 Vitoria modernitatean bi atetatik sartu zen urtea izan zen. Martxoaren 6an, trenbidearen inaugurazio-bidaia Vitoriatik Olaztira atera zen eta, itzuleran, Miranda de Ebroraino; apirilaren 13an ofizialki ireki zen Miranda-Olazagutía tartea. Madril-Irun linea 1864ko abuztuaren 15ean osatuko zen, eta Vitoria hiriburuari eta mugari josita geratu zen.",
+     "Aste batzuk geroago beste albistea iritsi zen: 1862ko apirilaren 28an *In celsissima* bula gauzatu zen eta Gasteizko Elizbarrutia sortu zen, Araba, Bizkaia eta Gipuzkoa hartzen zituena. Hurrengo egunean lehen apezpikuak, Diego Mariano Alguacilek, sarrera solemnea egin zuen, eta 1863an Santa Maria katedral sagaratu zen. Vitoria ez zen inoiz apezpiku-egoitza izan: Armentiako apezpikutza 1087 inguruan iraungi zen. 1862an lehen aldiz izan zen, Armentiak bere mitra galdu eta ia zortzi mende geroago eta bere kolegiatarekin geratu eta 364 urte geroago.",
+     "Trena eta apezpikua urte berean: 1025ean hiru golde-bizar ordaintzen zituen hiria probintziako, elizbarrutiko eta trenbide-lineako hiriburu bihurtu zen."
+    ]
+   },
+   "source": {
+    "es": "Fuente: Bula In celsissima, 8 de septiembre de 1861, ejecutada el 28 de abril de 1862; apertura del tramo Miranda-Olazagutía, 13 de abril de 1862. Ficha documental 20.",
+    "eu": "Iturria: In celsissima bula, 1861eko irailaren 8a, 1862ko apirilaren 28an gauzatua; Miranda-Olazagutía tartearen irekiera, 1862ko apirilaren 13a. 20 fitxa dokumentala."
+   },
+   "guides": [
+    {
+     "slug": "catedral-vieja",
+     "name": {
+      "es": "Santa María",
+      "eu": "Santa Maria"
+     }
+    }
+   ]
+  },
+  {
+   "ficha": 10,
+   "slug": "la-ciudad-medida-al-metro",
+   "years": "1888",
+   "title": {
+    "es": "La ciudad medida al metro",
+    "eu": "Hiria metrora neurtuta"
+   },
+   "paragraphs": {
+    "es": [
+     "En 1888, Dionisio Casañal y Zapatero, topógrafo zaragozano que ya había medido Zaragoza, Pamplona y Córdoba, publicó el plano de Vitoria a escala 1:5.000. Era una hoja grande, 89 por 69 centímetros, litografiada en Zaragoza, con curvas de nivel cada metro: la ciudad entera, medida con una precisión que hasta entonces solo tenían los militares.",
+     "En el margen superior, donde otros planos ponen el norte, Casañal puso el escudo de la ciudad. Y dentro, todo lo que Vitoria era en 1888: las calles viejas y los ensanches, el convento de las Brígidas donde luego iría la Catedral Nueva, Santo Domingo todavía en pie, que caería en 1917, y los barrios que empezaban a salir de la colina.",
+     "El plano ganó premios en las exposiciones universales de Barcelona, París y Chicago. Hoy se conservan copias en el Instituto Geográfico Nacional y en el Archivo Municipal. Para nosotros es algo más que un plano: es el retrato exacto de la ciudad justo antes de convertirse en otra."
+    ],
+    "eu": [
+     "1888an, Dionisio Casañal y Zapaterok, Zaragoza, Iruñea eta Kordoba jada neurtu zituen Zaragozako topografoak, Vitoriako planoa argitaratu zuen 1:5.000 eskalan. Orri handi bat zen, 89 bider 69 zentimetro, Zaragozan litografiatua, metroko sestra-kurbekin: hiri osoa, ordura arte militarrek baino ez zuten zehaztasun batez neurtuta.",
+     "Goiko ertzean, beste plano batzuek iparraldea jartzen duten lekuan, Casañalek hiriaren armarria jarri zuen. Eta barruan, Vitoria 1888an zen guztia: kale zaharrak eta zabalguneak, Brigiden komentuan gero Katedral Berria joango zen lekua, Santo Domingo oraindik zutik, 1917an eroriko zena, eta muinotik ateratzen hasten ziren auzoak.",
+     "Planoak sariak irabazi zituen Bartzelona, Paris eta Chicagoko erakusketa unibertsaletan. Gaur kopiak gordetzen dira Institutu Geografiko Nazionalean eta Udal Artxiboan. Guretzat plano bat baino gehiago da: beste bat bihurtu aurreko hiriaren erretratu zehatza."
+    ]
+   },
+   "source": {
+    "es": "Fuente: Plano de Dionisio Casañal, 1888; copias IGN 31-G-5 y Archivo Municipal AG M-4. Ficha documental 10.",
+    "eu": "Iturria: Dionisio Casañalen planoa, 1888; IGN 31-G-5 eta Udal Artxiboa AG M-4 kopiak. 10 fitxa dokumentala."
+   },
+   "guides": []
+  },
+  {
+   "ficha": 11,
+   "slug": "la-catedral-de-dos-generaciones",
+   "years": "1906-1969",
+   "title": {
+    "es": "La catedral de dos generaciones",
+    "eu": "Bi belaunaldien katedrala"
+   },
+   "paragraphs": {
+    "es": [
+     "En 1906, el obispo José Cadena y Eleta convocó un concurso para construir una catedral nueva, porque la vieja Santa María se había quedado pequeña. Ganaron Julián Apraiz, que tenía 30 años, y Javier de Luque, con un proyecto neogótico de dos torres y chapiteles calados. La primera piedra se colocó el 4 de agosto de 1907, con los reyes Alfonso XIII y Victoria Eugenia, la reina madre María Cristina y el nuncio Rinaldi.",
+     "Las obras avanzaron a toda velocidad: en 1909 se creó una escuela de modelado y talla para formar a los artesanos, y el 17 de septiembre de 1911 se consagró la cripta, la parte más acabada del edificio, con sus vidrieras de la Casa Maumejean. Pero en marzo de 1914, agotados los cinco millones de pesetas del presupuesto y con cuatro quintas partes por levantar, las obras se pararon. Los muros a medio hacer se cubrieron de hiedra y Vitoria convivió 32 años con sus «ruinas».",
+     "En 1946, el obispo Carmelo Ballester reanudó la obra y la dirigió Miguel Apraiz, el hijo de Julián. Ya no había dinero para el sueño original: hormigón armado, piedra artificial, sin torres. Las gárgolas las talló Aurelio Rivas en 1964 y 1965. El templo, aún inconcluso, se consagró el 24 de septiembre de 1969, y las obras se dieron por terminadas en 1973. Padre e hijo, dos generaciones, una catedral. El archivo fotográfico de la familia, unas 2.500 imágenes donadas en 2017, guarda cada paso de aquella historia."
+    ],
+    "eu": [
+     "1906an, José Cadena y Eleta apezpikuak lehiaketa bat deitu zuen katedral berri bat eraikitzeko, Santa María zaharra txiki geratu zelako. Julián Apraizek, 30 urte zituela, eta Javier de Luquek irabazi zuten, bi dorre eta gailur zulatuekin egindako proiektu neogotiko batekin. Lehen harria 1907ko abuztuaren 4an jarri zen, Alfonso XIII eta Victoria Eugenia erregeekin, María Cristina erregina amarekin eta Rinaldi nuntzioarekin.",
+     "Lanen aurrerapena abiadura bizian joan zen: 1909an modelatu eta taila eskola bat sortu zen artisauak prestatzeko, eta 1911ko irailaren 17an kripta sagaratu zen, eraikinaren zatirik amaituena, Casa Maumejean beirateekin. Baina 1914ko martxoan, aurrekontuko bost milioi pezetak agortuta eta lau bosten altxatzeko, lanak gelditu ziren. Erdi egindako hormak huntzez estali ziren eta Vitoriak 32 urte bizi izan zituen bere «hondakinekin».",
+     "1946an, Carmelo Ballester apezpikuak lana berriro hasi zuen eta Miguel Apraizek, Juliánen semeak, zuzendu zuen. Jada ez zegoen jatorrizko ametsarako dirurik: hormigoi armatua, harri artifiziala, dorrerik gabe. Gargoilak Aurelio Rivasek tailatu zituen 1964 eta 1965ean. Tenplua, oraindik amaitu gabe, 1969ko irailaren 24an sagaratu zen, eta lanak 1973an amaitutzat eman ziren. Aita eta semea, bi belaunaldi, katedral bat. Familiaren argazki-artxiboak, 2017an emandako 2.500 irudi inguruk, historia haren urrats bakoitza gordetzen du."
+    ]
+   },
+   "source": {
+    "es": "Fuente: Colección Miguel Apraiz, ES.01059.ATHA.APR, Photo Araba. Ficha documental 11.",
+    "eu": "Iturria: Miguel Apraiz bilduma, ES.01059.ATHA.APR, Photo Araba. 11 fitxa dokumentala."
+   },
+   "guides": [
+    {
+     "slug": "catedral-nueva",
+     "name": {
+      "es": "Catedral Nueva",
+      "eu": "Katedral Berria"
+     }
+    }
+   ]
+  },
+  {
+   "ficha": 12,
+   "slug": "alava-desde-el-aire",
+   "years": "1932-1958",
+   "title": {
+    "es": "Álava desde el aire",
+    "eu": "Araba airetik"
+   },
+   "paragraphs": {
+    "es": [
+     "En 1932, la Diputación contrató a la CETFA, la compañía de trabajos fotogramétricos aéreos presidida por Julio Ruiz de Alda, el aviador del Plus Ultra, para fotografiar Álava desde el aire. Aquel vuelo es hoy la ortofoto continua más antigua del territorio: la Álava de antes de la guerra, de parcelas diminutas como un tablero de pañuelos, con Vitoria todavía compacta en su colina y la Catedral Nueva como un muñón sin terminar.",
+     "Veinticinco años después, entre 1957 y 1958, la misma compañía repitió el vuelo a escala 1:10.000: 3.839 fotogramas que hoy se pueden consultar en geoEuskadi con 25 centímetros de resolución. Entre una imagen y otra cabe un mundo: en 1958 aún se ven en pie edificios que caerían al año siguiente, y todavía no existen los polígonos industriales ni los barrios que harían crecer la ciudad hasta multiplicarla.",
+     "Ahora cualquiera puede abrir el visor y buscar su casa en 1932, su calle en 1958, el solar donde luego se levantó su barrio en Lakua, Zabalgana o Salburua. Es la máquina del tiempo más honesta que tenemos: no cuenta la historia, la muestra."
+    ],
+    "eu": [
+     "1932an, Aldundiak CETFAri, Julio Ruiz de Alda, Plus Ultrako hegazkinlariak, zuzendutako argazki fotogrametriko airekoen konpainiari, kontratatu zion Araba airetik argazkitzeko. Hegazkinaldi hori gaur lurraldeko ortofoto jarraiturik zaharrena da: gerra aurreko Araba, zapien taula bat bezalako lursail txikiena, Vitoria oraindik bere muinoan trinkoa eta Katedral Berria amaitu gabeko enbor gisa.",
+     "Hogeita bost urte geroago, 1957 eta 1958 artean, konpainia berak hegazkinaldia errepikatu zuen 1:10.000 eskalan: 3.839 fotograma, gaur geoEuskadin 25 zentimetroko bereizmenarekin kontsulta daitezkeenak. Irudi batetik bestera mundu bat sartzen da: 1958an oraindik zutik ikusten dira hurrengo urtean eroriko ziren eraikinak, eta oraindik ez daude hiria biderkatuko zuten industrialdeak eta auzoak.",
+     "Orain edonork ireki dezake bisorea eta bere etxea bilatu 1932an, bere kalea 1958an, gero Lakua, Zabalgana edo Salburuan bere auzoa altxatu zen orubea. Daukagun denbora-makinarik zintzoena da: ez du historia kontatzen, erakusten du."
+    ]
+   },
+   "source": {
+    "es": "Fuente: Ortofotos históricas de Álava 1932-1934 y 1957-1958, GeoAraba y geoEuskadi. Ficha documental 12.",
+    "eu": "Iturria: Arabako ortofoto historikoak 1932-1934 eta 1957-1958, GeoAraba eta geoEuskadi. 12 fitxa dokumentala."
+   },
+   "guides": []
+  }
+ ]
+}
