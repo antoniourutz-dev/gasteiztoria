@@ -58,7 +58,14 @@ def publish(output):
     tracks = (web/"src/voice.mjs").read_text()
     if [p["era_idx"] for p in stops["paradas"]] != [0,2,3,4,5,6,7,9,10,14]:
         raise ValueError("Secuencia de épocas incorrecta")
-    for step in [stops["presentacion"], *stops["paradas"]]:
+    sequence = [stops["presentacion"], *stops["paradas"]]
+    if [p["n"] for p in stops["paradas"]] != list(range(1,11)):
+        raise ValueError("Numeración de paradas incorrecta")
+    if len({s["audio"] for s in sequence}) != len(sequence):
+        raise ValueError("Pista repetida")
+    for step in sequence:
+        if not step.get("guion", "").strip():
+            raise ValueError("Falta la transcripción de " + step["nombre"])
         if "almendra/" + Path(step["audio"]).name not in tracks:
             raise ValueError(step["audio"])
     print(f"Gasteiztoria 3D · {len(seen)} recursos, {len(modules)} módulos, 10 paradas")
