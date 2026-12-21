@@ -43,7 +43,8 @@ function paintMap(c, x, z, s, layer = -1, small = false, point = null, selected 
     }
     if (epoch >= 10 && epoch <= 12) c.fillRect(198, 378, 36, 37);
     if (epoch < 2)
-      for (let i = 0; i < 6; i++) for (let d of [-1, 1]) c.fillRect(14 + d * 10, -162 + i * 10.67, 8, 6);
+      for (let i = 0; i < 6; i++)
+        for (let d of [-1, 1]) c.fillRect(14 + d * 10, -162 + i * 10.67, 8, 6);
     if (!small) {
       c.lineWidth = 3.5 / s;
       c.textAlign = "center";
@@ -69,6 +70,15 @@ function paintMap(c, x, z, s, layer = -1, small = false, point = null, selected 
         c.fillText(label, X, Z);
       }
     }
+  }
+  if (layer === -1 && !annex() && !inside) {
+    c.strokeStyle = small ? "#ffcd79" : "#9d4b28";
+    c.lineWidth = (small ? 2.45 : 3.2) / s;
+    for (const lane of lanes)
+      if (epoch >= lane.first) {
+        path(lane.points);
+        c.stroke();
+      }
   }
   if (layer === -2) {
     c.lineWidth = 1.65 / s;
@@ -252,6 +262,7 @@ function mapRoom(q = null, j = -1) {
 }
 function updateGuide() {
   rail();
+  laneHUD();
   if (inside) return;
   let c = $("locator");
   paintMap(c.getContext("2d"), cam.x, cam.z, 1.76, -1, true);
@@ -270,7 +281,10 @@ function updateGuide() {
   }
   front = selectedHome ?? id;
   let el = $("readFront");
-  if (epoch < 4 && hypot(cam.x - 18, cam.z + 134) > 66) {
+  if (laneHere && epoch < 4) {
+    front = -1;
+    el.textContent = "Abrir el plano ↗";
+  } else if (epoch < 4 && hypot(cam.x - 18, cam.z + 134) > 66) {
     front = -2;
     el.textContent = epoch < 2 ? "Ir a la aldea ↗" : "Volver a la colina ↗";
   } else if (front >= 0 && epoch >= 4) el.textContent = geo.U[front].a + "  ↗";

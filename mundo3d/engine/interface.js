@@ -82,6 +82,7 @@ function note(msg, ms = 3600) {
   noteID = setTimeout(() => (el.hidden = true), ms);
 }
 function modal(kicker, h, body) {
+  stopClimb();
   freeTour.pause();
   weatherShow(false);
   releaseMouse();
@@ -150,6 +151,7 @@ function holdFrame() {
   flash = true;
 }
 function stopTour() {
+  stopClimb();
   freeTour.exit();
   if (route >= 0 || pause >= 0) $("wNote").hidden = true;
   route = pause = -1;
@@ -247,6 +249,7 @@ function moveEra(d) {
   setEra(+dateRange.value + d);
 }
 function aerial() {
+  const here = alleyPosition();
   if (story) endListen();
   if (inside) leaveHall();
   if (wd.open) wd.close();
@@ -260,6 +263,8 @@ function aerial() {
   if (window.GT.split) comparison(false);
   resetAtlas();
   change(cutYear(epoch));
+  if (here && !guidedWalk())
+    window.dispatchEvent(new CustomEvent("gt-return-canton", { detail: here.lane.index }));
   $("airNote")?.remove();
   if (epoch == 10) {
     let b = document.createElement("span");

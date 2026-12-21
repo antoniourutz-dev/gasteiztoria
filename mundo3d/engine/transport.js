@@ -383,6 +383,13 @@ function canDrive(x, z, a, k) {
     c = cos(a);
   let test = (X, Z) => openAt(x + Z * s + X * c, z - Z * c + X * s);
   if (!test(0, 0)) return false;
+  const pass = alleyPosition(x, z);
+  if (
+    pass &&
+    ((k === 2 && pass.lane.key === "roque") ||
+      (pass.lane.key === "anorbin" && epoch >= 9 && pass.d < 12))
+  )
+    return false;
   for (let [lo, hi, w] of k == 1
     ? [[-0.85, 1.37, 0.32]]
     : [

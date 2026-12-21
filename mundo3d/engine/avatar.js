@@ -35,7 +35,7 @@ function drawPlayer(p, t) {
     p.z,
     PI - a.face,
     () => costume(a.clock, p),
-    grade(p.x, p.z) + 0.012 + a.air,
+    grade(p.x, p.z) + 0.012 + a.air + (onBelt(p.x, p.z) ? 0.14 : 0),
     a.persona % 2 ? 0.963 : a.persona == 4 ? 1.043 : 1.014,
   );
   engine.actor(
@@ -80,9 +80,11 @@ function costume(t, body) {
     hip = 0.914 + bob,
     sw = 0.024 * side + 0.009 * sin(t * 1.72) * (1 - w),
     headTurn = 0.128 * sin(t * 1.35) * (1 - w) + 0.324 * a.twist;
-  let legExt = 0.354 + 0.177 * r,
-    heelLift = 0.122 + 0.189 * r,
-    lean = 0.037 * w + 0.103 * r + 0.073 * jump,
+  const incline =
+    body.preview || body.mounted ? 0 : inclineAt(body.x, body.z, sin(a.face), -cos(a.face));
+  let legExt = (0.354 + 0.177 * r) * (1 - 0.42 * abs(incline)),
+    heelLift = 0.122 + 0.189 * r + 0.21 * max(0, incline),
+    lean = 0.037 * w + 0.103 * r + 0.073 * jump + 0.38 * incline * damp,
     turn = 0.103 * swing + 0.164 * a.twist;
   for (let s of [-1, 1]) {
     let u = (phase / ring + (s === 1 ? 0 : 0.5)) % 1,
@@ -331,7 +333,10 @@ function costume(t, body) {
         } else palm(D, s, wintry ? 0x52382a : skin, r > 0.5);
       }
       const cape = n < 6 || (wintry && !modern);
-      if (cape) mantle(t, w, swing, coat, red, ivory, n < 3 || body.mounted);
+      if (cape) {
+        mantle(t, w, swing, coat, red, ivory, n < 3 || body.mounted);
+        pilgrimCollar(t, w, swing, ivory, red);
+      }
       if (!modern) {
         if (mid) {
           // Center-back seam, stitched yoke and short walking vent.
@@ -456,6 +461,7 @@ function costume(t, body) {
           62,
         );
       if (skirt && n < 8) kerchief(0, coat, ivory, true);
+      if (n >= 4 && n < 10) brooch(0.052, 1.401, 0.144, 0.92, n < 7 ? 0x365f5b : 0x7d2827);
       at(
         0,
         0.015,
@@ -471,37 +477,8 @@ function costume(t, body) {
           skinLayer(m[2], 55 + ind, ind == 2 || ind === 3 ? 0xebd4bf : 0x806454, 0, pitch, 1, 0, true);
           eyesAndBrows(ind, pitch, 1, blink);
           let mane = [0x36241c, 0x543328, 0x716966, 0x9d8b7b, 0x211916, 0x282222][ind];
+          hairLocks(f, mane, t, w);
           if (!f) {
-            for (let j = 0; j < 42; j++) {
-              let a = 1.17 + (j * (ring - 2.34)) / 41;
-              let strand = [
-                0.088 * sin(a),
-                0.074 + 0.019 * cos(a * 3) + 0.009 * cos(j * 1.4),
-                0.102 * cos(a) - 0.014,
-              ];
-              beam(
-                strand,
-                [0.089 * sin(a - 0.09), 0.16, 0.109 * cos(a - 0.09) - 0.015],
-                0.004,
-                tone(mane, 1.17 + 0.28 * cos(j * 1.86)),
-                5,
-                0.01,
-              );
-            }
-            for (let j = 0; j < 28; j++) {
-              let a = 1.053 + (j * (ring - 2.106)) / 27,
-                k = 0.052 + 0.051 * (1 + cos(a)) * 0.83 + 0.006 * sin(j * 77);
-              let x = sin(a) * 0.087,
-                z = cos(a) * 0.097 - 0.009;
-              beam(
-                [x, k, z],
-                [x * 0.985, 0.168, z],
-                0.011 + 0.002 * sin(j * 7.9),
-                tone(mane, 1 + 0.18 * sin(12 * j)),
-                7,
-                0.018,
-              );
-            }
             form(
               0,
               -0.041,
@@ -594,8 +571,8 @@ function costume(t, body) {
                 [0.163, 0.1, 0.118],
                 [0.177, 0.113, 0.123],
                 [0.189, 0.127, 0.137, -0.002, -0.009],
-                [0.2, 0.132, 0.14, -0.014, -0.017],
-                [0.224, 0.134, 0.137, -0.026, -0.018],
+                [0.2, 0.136, 0.149, -0.007, -0.013],
+                [0.224, 0.135, 0.146, -0.017, -0.018],
                 [0.242, 0.119, 0.121, -0.037, -0.019],
                 [0.26, 0.083, 0.086, -0.043, -0.014],
                 [0.27, 0.033, 0.039, -0.04],
@@ -629,6 +606,7 @@ function costume(t, body) {
               40,
               0.008,
             );
+            if (n >= 5) brooch(-0.073, 0.193, 0.112, 0.55, 0x793329);
           } else if (!f && n <= 10) {
             feltHat(n < 9);
           } else if (n <= 11 && (f || n === 7 || n === 8)) {
@@ -677,7 +655,7 @@ function costume(t, body) {
             );
             beam([0, 0.243, 0], [0.008, 0.268, 0], 0.007, 0x28282c, 6);
           }
-          if (f && n >= 4 && n < 13) ball(0, 0.109, -0.106, 0.084, 0.066, 0.076, 0x62452f, 15);
+          if (f && n >= 4 && n < 13) gatheredHair(mane, red);
         },
         1.483 + inhale,
       );

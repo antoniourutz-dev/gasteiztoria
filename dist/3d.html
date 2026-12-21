@@ -547,7 +547,8 @@ function landscape(){
   }
  }
  if(era>=8){
-  seed=177;for(let i=0;i<130;i++){let a=range(0,6.28),d=sqrt(r());tree(-335+cos(a)*95*d,514+sin(a)*88*d,range(8,19))}
+  seed=177;for(let i=0;i<130;i++){let a=range(0,6.28),d=sqrt(r());let x=-335+cos(a)*95*d,z=514+sin(a)*88*d,h=range(8,19);
+   if(era<9||hypot(x+323,z-512)>15)tree(x,z,h)}
   for(let i=0;i<30;i++)for(let side of [-1,1])tree(-424-i*8+side*11,562+i*12,range(12,21),true)
  }
  if(era>=10){
@@ -642,6 +643,85 @@ function landmarks(){
   else church(-394,410,-.33,1.58,false,3)
  }
 }
+// Recreaciones a escala de la maqueta. Posiciones aproximadas y
+// siluetas inspiradas en las fotografías del catálogo municipal / foral.
+function lifeInSquares(){
+ function pavilion(x,z,y,dye){
+  disk(x,z,y,6.6,6.6,.38,0xcbbb98);
+  disk(x,z,y+.38,6.23,6.23,1.26,0xc1ac84);
+  for(let i=0;i<8;i++){
+   const a=PI*i/4,c=cos(a),s=sin(a),cx=x+5.73*c,cz=z+5.73*s;
+   const mid=a+PI/8;
+   disk(cx,cz,y+1.6,.158,.133,5.47,dye,6);
+   disk(cx,cz,y+6.45,.19,.38,.55,dye,6);
+   if(i!==2){
+    const place=pt(x+5.29*cos(mid),z+5.29*sin(mid),y+1.65,mid);
+    for(let k=1;k<=5;k++)box(...place(0,(k-3)*.74),.069,.093,1.19,dye,mid);
+    box(...place(0,0,1.15),.19,4.36,.147,dye,mid)
+   }
+  }
+  for(let i=0;i<6;i++)box(x-2.42-i*.25,z+5.73+i*.42,y,2.4,.455,(6-i)*.27,0xd4c19e,.17);
+  disk(x,z,y+6.92,7.13,7.13,.37,dye);
+  disk(x,z,y+7.28,7.1,1.09,2.23,0x44685e);
+  disk(x,z,y+9.47,1.19,.44,1.23,dye);
+  disk(x,z,y+10.66,.35,0,2.1,0xc3a165)
+ }
+ function crowd(m,u,v,i){
+  const c=[0x3f4540,0x914932,0xb9975d,0x30504c,0x564744,0xe3c996][i%6];
+  disk(...m(u,v),i%3===0?.45:.31,.215,1.42,c,5);
+  disk(...m(u,v,1.42),.173,.15,.32,0xc99973,5);
+  if(era<12)disk(...m(u,v,1.69),.29,.183,.16,0x433832,6)
+ }
+ if(era>=7){
+  const y=ground(-12,291)+.43;
+  // El quiosco está documentado en la postal de 1905. Se usa la fase más próxima.
+  if(era===9)pavilion(-12,291,y,0x394741);
+  for(let side=0;side<4;side++){
+   const a=.123+side*PI/2,m=pt(-12,291,y,a);
+   if(era<=11)for(let k of [-3,-2,2,3]){
+    let u=k*6.6,v=30.9;
+    box(...m(u,v),4.34,1.78,1.03,0x875531,a);
+    for(let j=-1;j<2;j++){
+     disk(...m(u+1.21*j,v,1.03),.403,.56,.47,0xad814d);
+     disk(...m(u+1.21*j,v,1.51),.52,.23,.18,[0xab5532,0x869145,0xd3a449][j+1])
+    }
+    crowd(m,u,32.5,k+side+6);crowd(m,u-1.6,29.3,k+side+5)
+   }
+   for(let j=0;j<7;j++)crowd(m,10*sin(j*77+side),12+11*abs(cos(j*35+7*side)),side*7+j);
+  }
+  // Campanario y reloj junto al cuerpo central del Ayuntamiento.
+  const [x,z]=pt(-12,291,y,.123)(0,-43);
+  disk(x,z,y+17,3.8,3.48,5,0xd7b98b,8);
+  disk(x,z,y+22,4.07,1.83,2.9,0x4d5650,8);
+  disk(x,z,y+24.9,1.45,1.28,3.1,0xd7bf99,8);
+  disk(x,z,y+28,1.71,0,4.2,0x444946,8);
+  box(x-.46,z+3.46,y+18.3,2.33,.151,2.3,0xf9ecd0,.123)
+ }
+ if(era<9)return;
+ pavilion(-323,512,ground(-323,512)+.41,0x48594d);
+ // Los coches siguen el trazado que ya utiliza el visor, incluida la cota de vía.
+ const a=Math.atan2(59,488);
+ function train(u,track,steam){
+  const x=-29+u,z=826+(x+228)*59/488+track;
+  const m=pt(x,z,ground(x,z)+1.55,a);
+  box(...m(0,0),16,2.9,.8,0x353934,a);
+  if(steam){
+   box(...m(-5,0,.79),4,3.6,3.74,0x2a413d,a);
+   box(...m(-5,0,4.5),4.56,4.13,.42,0x2e3332,a);
+   box(...m(2,0,.78),10.85,2.92,2.93,0x333632,a);
+   disk(...m(5,0,3.68),.61,.91,1.65,0x252421);
+   disk(...m(.13,0,3.5),1,.67,.95,0xaa7f52);
+  }else{
+   box(...m(0,0,.76),15.77,3.48,3.18,era<11?0x495641:era<13?0x52667a:0xe6e1d0,a);
+   box(...m(0,0,3.94),16.02,3.71,.32,era<12?0x88847b:0x646764,a);
+   for(let j=-3;j<=3;j++)for(let s of [-1,1])box(...m(j*2.02,s*1.754,2.11),1.52,.08,1.16,0x243b43,a)
+  }
+ }
+ for(let j=-3;j<=2;j++)train(j*16.5,4.5,j===2&&era<11);
+ if(era===11)for(let j=0;j<4;j++)train(5+j*16.5,-4.5,false);
+ const m=pt(-29,838,ground(-29,838)+1.47,a);
+ for(let j=0;j<30;j++)crowd(m,-41+2.7*j,13.13+1.16*sin(j*274),j)
+}
 function build(n){
  era=n;idx=0;seed=1;meadow();landscape();
  for(let b of G.B)footprint(b);
@@ -657,7 +737,7 @@ function build(n){
    }
   }
  }
- landmarks();
+ landmarks();lifeInSquares();
  if(idx>heap.length)throw Error('Escena demasiado grande '+idx/10);
  E.bake(idx/10,n<2?650:n<8?1060:n<11?2010:3310)
 }
@@ -810,7 +890,7 @@ function draw(high){
  }
  paint($('map'),year,high);
  if(cross)$('fade').animate([{opacity:1},{opacity:0}],{duration:380,easing:'ease-out'});
- displayed=year;pinLayout();$('needle').style.transform='rotate('+cam.angle+'rad)';$('load').hidden=true
+ displayed=year;pinLayout();window.GT?.onPaint?.();$('needle').style.transform='rotate('+cam.angle+'rad)';$('load').hidden=true
 }
 function refresh(quick=false){
  clearTimeout(settle);
@@ -1027,7 +1107,7 @@ function applyLang(next,push=true){
  document.title=u.pageTitle;
  pressed('langEu',lang==='eu');pressed('langEs',lang==='es');
  setAttr('map','aria-label',u.canvasLabel);setAttr('cut','aria-label',u.cutLabel);
- $('brandLink').href='/?lang='+lang;setAttr('brandLink','aria-label',u.brandAria);$('brandSub').textContent=u.brandSub;
+ $('brandLink').href='/?lang='+lang;setAttr('brandLink','aria-label',u.brandAria);$('brandSub').textContent='← '+u.navHome+' · Atlas 3D';
  $('navDocs').href=lang==='eu'?'/eu/dokumentuak':'/es/documentos';$('navDocs').textContent=u.navDocs;
  $('navAtlas').href='/atlas-02?lang='+lang;$('navAtlas').textContent=u.navAtlas;
  $('navHome').href='/?lang='+lang;$('navHome').textContent=u.navHome;

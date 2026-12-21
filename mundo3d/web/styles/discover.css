@@ -1,0 +1,430 @@
+#walk #wHome,
+#gtGuide #guideHome {
+  cursor: pointer;
+  pointer-events: auto;
+  color: #fff4d8;
+  text-decoration: none;
+}
+#walk #wHome #homeText {
+  display: block;
+  color: #ffdfa7;
+  letter-spacing: 0.11em;
+}
+#walk #wHome:hover #homeText,
+#gtGuide #guideHome:hover {
+  text-decoration: underline;
+}
+#gtGuide #guideHome {
+  position: absolute;
+  top: max(16px, calc(var(--pad) * 0.75));
+  right: var(--pad);
+  background: #142c26ee;
+  border: 1px solid #fff9;
+  border-radius: 22px;
+  padding: 10px 18px;
+  font: 700 14px DM;
+  z-index: 4;
+  box-shadow: var(--shadow);
+}
+#tools #modes3d #findCity:hover,
+#tools #modes3d #findCity[aria-expanded="true"] {
+  background: #e2d9bf;
+}
+#stage.discovering :is(#summary, #pins, #badge, #hint) {
+  display: none;
+}
+#discover {
+  position: absolute;
+  left: var(--pad);
+  top: 94px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 302px);
+  width: min(352px, 33vw);
+  padding: 12px 0;
+  background: #fffdf4f7;
+  color: var(--ink);
+  border: 1px solid #fffefa;
+  border-radius: 21px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(16px);
+  font: 500 14px/1.48 DM;
+}
+#dBody {
+  padding: 10px 17px 3px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+#discover :is(.picker, .dActions, .dhead),
+#photoLight .photoTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+#discover .dhead {
+  margin: 0 12px;
+}
+#discover button,
+#photoLight button {
+  font: 700 13px DM;
+  min-height: 34px;
+  border-radius: 18px;
+  padding: 4px 11px;
+  background: #eeeada;
+}
+#discover button:hover,
+#discover button[aria-pressed="true"] {
+  color: #fffdf3;
+  background: #17382e;
+}
+#discover #dClose,
+#discover .picker button,
+#photoLight button {
+  font: 500 25px/1 DM;
+  min-width: 34px;
+  padding: 0;
+}
+#discover #dClose {
+  margin-left: auto;
+  background: transparent;
+  color: inherit;
+}
+#discover .picker {
+  margin-inline: -6px;
+}
+#discover select {
+  min-width: 0;
+  flex: 1;
+  background: none;
+  color: inherit;
+  border: none;
+  text-align: center;
+  text-overflow: ellipsis;
+  font: 600 19px/1.28 var(--s);
+  letter-spacing: -0.02em;
+  cursor: pointer;
+  min-height: 37px;
+}
+#discover option,
+#discover optgroup {
+  font: 500 14px DM;
+}
+#discover .dActions {
+  margin: 9px 0 11px;
+}
+#dInfo {
+  color: #8f4329;
+  font: 700 13px DM;
+  letter-spacing: 0.035em;
+}
+#discover #dAction {
+  color: white;
+  background: #9c4527;
+  padding-inline: 16px;
+  white-space: nowrap;
+}
+#discover #dAction:hover {
+  background: #71371c;
+}
+#dStory b {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 12px;
+}
+#dNote,
+#photoLight small {
+  color: #525b4a;
+  font-size: 13px;
+  margin: 9px 0;
+}
+#dAtlas {
+  color: #854320;
+  font-weight: 700;
+  font-size: 13px;
+}
+#discover #dPhoto {
+  display: block;
+  width: 100%;
+  position: relative;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 11px;
+  margin-bottom: 12px;
+  background: #162822;
+}
+#dPhoto img {
+  display: block;
+  width: 100%;
+  height: min(19dvh, 165px);
+  object-fit: contain;
+}
+#dPhoto span {
+  position: absolute;
+  bottom: 6px;
+  right: 6px;
+  background: #0009;
+  color: white;
+  font-size: 22px;
+  width: 33px;
+  border-radius: 50%;
+}
+#photoLight {
+  width: min(94vw, 980px);
+  padding: 20px;
+  user-select: text;
+}
+#photoLight img {
+  display: block;
+  margin: 12px auto;
+  width: 100%;
+  height: min(57dvh, 720px);
+  object-fit: contain;
+  background: #162822;
+}
+#photoLight p {
+  margin: 8px 0;
+  font: 500 15px/1.4 DM;
+}
+#cityOverlay,
+#cityOverlay > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+}
+#cityOverlay {
+  z-index: 1;
+}
+#cityOverlay polyline {
+  fill: none;
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke: #fff9dd;
+}
+#cityOverlay polyline + polyline {
+  stroke: #194d42;
+  stroke-width: 3;
+}
+#cityOverlay g.current polyline {
+  stroke-width: 10;
+}
+#cityOverlay g.current polyline + polyline {
+  stroke-width: 6;
+  stroke: #bb481d;
+}
+#cityOverlay button {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: auto;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid #fff9dd;
+  background: #152f29;
+  color: #fff9dd;
+  font: 700 15px DM;
+  box-shadow: 0 3px 11px #1d10098c;
+  display: grid;
+  place-items: center;
+}
+#cityOverlay button.current,
+#cityOverlay button:hover,
+#cityOverlay button.lensPin {
+  width: 39px;
+  height: 39px;
+  z-index: 2;
+  background: #a3401e;
+  outline: 6px solid #fff9;
+}
+@media (max-width: 1060px) {
+  #tools #hint,
+  #tools #badge {
+    display: none;
+  }
+  #discover {
+    width: 322px;
+  }
+  #tools #modes3d button {
+    padding-inline: 13px;
+  }
+}
+@media (max-width: 700px) {
+  #walk #wHome #homeText {
+    font-size: 9px;
+    letter-spacing: 0.04em;
+  }
+  #tools #modes3d button {
+    font-size: 13px;
+    gap: 5px;
+    padding-inline: 10px;
+  }
+  #tools #modes3d svg {
+    width: 17px;
+  }
+  #discover {
+    width: calc(100vw - 24px);
+    top: 65px;
+    left: 12px;
+    max-height: min(31dvh, 276px);
+    padding: 6px 0;
+    border-radius: 16px;
+  }
+  #discover .dhead {
+    gap: 4px;
+  }
+  #discover .dActions {
+    margin: 4px 0 7px;
+  }
+  #dBody {
+    padding: 4px 14px;
+  }
+  #discover #dPhoto {
+    float: left;
+    width: 36%;
+    margin: 2px 12px 4px 0;
+  }
+  #discover #dPhoto img {
+    height: 92px;
+  }
+  #dStory {
+    font-size: 13px;
+  }
+  #cityOverlay button {
+    width: 27px;
+    height: 27px;
+    font-size: 13px;
+  }
+  #cityOverlay button.current {
+    width: 32px;
+    height: 32px;
+  }
+}
+@media (max-width: 364px) {
+  #tools #modes3d button {
+    padding-inline: 8px;
+  }
+  #tools #modes3d #findCity svg {
+    display: none;
+  }
+  #walk #wHome b {
+    font-size: 15px;
+  }
+  #walk #wHome #homeText {
+    font-size: 8px;
+  }
+}
+@media (max-height: 560px) and (orientation: landscape) {
+  #discover {
+    width: 294px;
+    max-height: calc(100dvh - 181px);
+    top: 53px;
+    left: 13px;
+    padding: 4px 0;
+  }
+  #dBody {
+    padding: 3px 12px;
+  }
+  #discover .dActions {
+    margin: 3px 0;
+  }
+  #tools #modes3d button {
+    padding-inline: 10px;
+  }
+}
+#stage.discovering :is(header, #tools, #timeline, .controls) {
+  z-index: 2;
+}
+#stage.discovering #tools {
+  justify-content: center;
+}
+#stage.discovering #veil {
+  background: linear-gradient(to bottom, #f8f6e8aa, transparent 23%, transparent 77%, #2933293d);
+}
+#discover #dVisit {
+  margin: 0 6px 6px 0;
+  background: #17382e;
+  color: #fff;
+}
+#cityOverlay button.lensPin {
+  width: 29px;
+  height: 29px;
+  outline-width: 3px;
+}
+#cityOverlay button.lensPin svg {
+  width: 15px;
+  height: 15px;
+}
+@media (min-width: 1061px) and (max-width: 1290px) {
+  #tools #hint {
+    display: none;
+  }
+  #tools #badge {
+    margin-left: auto;
+  }
+}
+@media (max-width: 459px) {
+  #tools #modes3d button {
+    padding-inline: 7px;
+    gap: 4px;
+  }
+  #tools #modes3d #findCity svg {
+    display: none;
+  }
+}
+@media (max-width: 389px) {
+  #tools #modes3d button {
+    font-size: 12px;
+    padding-inline: 6px;
+  }
+  #tools #modes3d button svg {
+    display: none;
+  }
+}
+#discover #dVisit {
+  margin: 0 0 0 auto;
+  white-space: nowrap;
+  padding-inline: 9px;
+}
+#discover #dVisit:not([hidden]) + #dAction {
+  background: #e8e2cf;
+  color: #17382e;
+  padding-inline: 10px;
+}
+#discover .dActions:has(#dVisit:not([hidden])) #dInfo {
+  font-size: 12px;
+  line-height: 1.26;
+}
+#stage.discovering #brandLink {
+  text-shadow:
+    0 0 5px #fff,
+    0 0 10px #fff;
+}
+#walk #wHome #homeText {
+  color: #ffe0a6;
+  font-weight: 750;
+}
+@media (min-width: 701px) and (max-width: 835px) {
+  #discover {
+    width: 298px;
+  }
+  #discover .dhead button {
+    font-size: 12px;
+    padding: 4px 8px;
+  }
+  #discover .dhead #dClose {
+    font-size: 23px;
+  }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  #discover {
+    max-height: calc(100dvh - 185px);
+    width: 280px;
+  }
+}

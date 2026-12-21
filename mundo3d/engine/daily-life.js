@@ -57,6 +57,7 @@ function villagers() {
       social.push(p);
     }
   }
+  populateAlleys();
 }
 function isAwake(p) {
   return env.hour >= p.agenda[5] && env.hour < p.agenda[6];
@@ -66,7 +67,8 @@ function actDay(p, t) {
     h = env.hour,
     stage = h < am + 2 ? 0 : h < 13 ? 1 : h < 15 ? 2 : h < pm - 1.6 ? 3 : 4;
   let base = p.len0 ?? (p.len0 = p.len),
-    s = base / p.pace / (env.weather == 2 ? 1.34 : 1),
+    speedFactor = env.weather === 2 ? 1.19 : env.weather === 3 ? 0.82 : 1,
+    s = base / p.pace / speedFactor,
     pause = [4, 7, 24, 9, 5][stage],
     l = (t + p.offset * 19 + stage * 5.7) % (2 * (s + pause)),
     returning = l >= s + pause,
@@ -77,10 +79,19 @@ function actDay(p, t) {
   let angle = atan2(p.toX - p.x, p.toZ - p.z) + (returning !== !!p.way ? PI : 0);
   p.len = wait ? 0 : base;
   p.role = wait ? [c, b, 6, b, c][stage] : stage == 2 || stage == 4 ? -1 : a;
+  if (epoch < 5 && p.role === 4) p.role = 6;
   p.activity = !isAwake(p)
     ? "En casa"
     : wait
-      ? { 2: "Atiende el puesto", 3: "Escoge la fruta", 4: "Lee", 6: "Conversa" }[p.role] || "Descansa"
+      ? {
+          2: "Atiende el puesto",
+          3: "Escoge la fruta",
+          4: "Lee",
+          5: "Entrega el encargo",
+          6: "Conversa",
+          7: "Descansa con el cántaro",
+          8: "Encuadra una foto",
+        }[p.role] || "Descansa"
       : stage == 4
         ? "Vuelve a casa"
         : stage == 2
@@ -90,6 +101,6 @@ function actDay(p, t) {
     mixAt(p.x, p.toX, f),
     mixAt(p.z, p.toZ, f),
     angle + PI * tween((v - s) / pause),
-    wait ? 0 : v * p.pace * 5.36,
+    wait ? 0 : v * p.pace * speedFactor * 5.36,
   ];
 }

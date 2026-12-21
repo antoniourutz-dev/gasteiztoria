@@ -495,6 +495,7 @@ function townGesture(p, s, t, b) {
     v = sin(g),
     u = cos(g),
     a = 0.5 + 0.5 * v;
+  if (p.role === 7 || p.role === 8) return jugAndLens(p.role, s, b);
   if (p.role == 2) {
     let y = 1.124 + 0.158 * a;
     if (s < 0) marketFruit(-0.143, y - 0.026, 0.411, 0xcc7120);

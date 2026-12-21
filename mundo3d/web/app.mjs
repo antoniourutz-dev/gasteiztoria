@@ -1,3 +1,4 @@
+import { installDiscovery } from "./src/discover.mjs";
 import { voiceURL } from "./src/voice.mjs";
 const atlas = window.GT,
   { $, icon, clamp } = atlas;
@@ -49,6 +50,13 @@ for (const [part, control] of [
 ])
   $("mini" + part).onclick = () => $("gt" + control).click();
 function translate() {
+  const home = tr("← Inicio", "← Hasiera");
+  $("homeText").textContent = home + " · Gasteiztoria";
+  $("guideHome").textContent = home;
+  for (const id of ["wHome", "guideHome"]) {
+    $(id).href = "/?lang=" + atlas.lang;
+    label(id, tr("Volver al inicio de Gasteiztoria", "Itzuli Gasteiztoriaren hasierara"));
+  }
   label("gtFold", tr("Minimizar el reproductor", "Minimizatu erreproduzigailua"));
   label(
     "miniExpand",
@@ -89,7 +97,8 @@ function toAir() {
     engine.aerial();
   }
 }
-async function toStreet(stop) {
+async function toStreet(stop, lane = null) {
+  discovery.close();
   const id = ++request;
   atlas.stop();
   if (atlas.split) atlas.comparison(false);
@@ -98,6 +107,8 @@ async function toStreet(stop) {
     engine = await (pending ??= import("./world.mjs"));
     if (request !== id) return;
     engine.enter(stop);
+    if (lane?.spot != null) engine.visitPhoto(lane.spot);
+    else if (lane !== null) engine.visitLane(lane);
     if (stop && guided()) display();
     if (stop) engine.pauseApproach(paused);
     notice("");
@@ -123,6 +134,7 @@ function pathOf(p) {
 }
 function start() {
   if (!items || guided()) return;
+  discovery.close();
   if (onStreet()) {
     engine.startGuide();
     engine.endApproach();
@@ -608,7 +620,8 @@ $("gtFoot").onclick = async () => {
   }
   if (guided()) display();
 };
-$("walkBack").onclick = () => toStreet();
+const discovery = installDiscovery(atlas, (i) => toStreet(null, i));
+$("walkBack").onclick = () => discovery.walk();
 $("almendra").onclick = start;
 window.addEventListener("gt-start", start);
 window.addEventListener("gt-lang", translate);
@@ -633,6 +646,7 @@ window.addEventListener("pagehide", () => {
 });
 translate();
 if (await atlas.ready) {
+  discovery.restore();
   $("tools").insertBefore($("modes3d"), $("badge"));
   $("modes3d").hidden = false;
   $("almendra").disabled = true;

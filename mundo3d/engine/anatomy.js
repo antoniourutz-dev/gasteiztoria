@@ -160,7 +160,10 @@ function detailedHead(p, t, f, old, mid, walk, aim) {
     m = models[ind],
     i = p.i,
     phase = i * 2.35 + p.offset * 6;
-  let pitch = 0.071 * sin(phase + t * 1.35) + (p.job ? 0.122 + 0.1 * cos(t * 1.52) : 0);
+  let pitch =
+    (p.role === 4 ? 0.168 : p.role === 8 ? 0.106 : 0) +
+    0.045 * sin(phase + t * 1.35) +
+    (p.job ? 0.122 + 0.1 * cos(t * 1.52) : 0);
   let width = 0.953 + 0.083 * p.offset;
   let blink = fraction(1 - abs(((t + phase) % 4.15) - 0.094) * 10);
   let tint = pickTint(p);

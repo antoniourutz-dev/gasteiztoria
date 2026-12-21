@@ -22,7 +22,22 @@ function tick(t) {
     else player.pitch = clamp(player.pitch + gb * 1.5 * dt, -1.12, 0.96);
   }
   if (approach && (input || drag || !document.body.classList.contains("guided"))) endApproach();
-  if (approach) dist = approachStep(dt);
+  if (
+    climbing &&
+    (input ||
+      drag ||
+      rideType ||
+      inside ||
+      route >= 0 ||
+      story ||
+      freeTour.active ||
+      player.air > 0 ||
+      document.pointerLockElement ||
+      guidedWalk())
+  )
+    stopClimb();
+  if (climbing) dist = guideStep(dt);
+  else if (approach) dist = approachStep(dt);
   else if (freeTour.active) {
     dist = freeTour.tick(dt);
   } else if (escorted && story) {
@@ -74,6 +89,7 @@ function tick(t) {
           dirHold,
           reduced,
         );
+    dist += advanceBelt(dt);
     if (ground > 0 && player.air === 0 && sound) step();
     if (input || dist > 0.001) {
       identify();

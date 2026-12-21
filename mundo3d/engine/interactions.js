@@ -51,6 +51,7 @@ function stepThrough() {
   else explore();
 }
 function clearTravel() {
+  stopClimb();
   freeTour.exit();
   if (!turningPage) wander();
   if (inside) leaveHall(false);
@@ -318,9 +319,15 @@ function explore() {
 }
 function neighborhood() {
   if (inside) leaveHall();
+  const distTo = (p) => {
+    const [x, z] = actDay(p, tm);
+    return hypot(cam.x - x, cam.z - z);
+  };
   let local = social
-    .filter((p) => hypot(cam.x - p.x, cam.z - p.z) < 31)
-    .sort((a, b) => hypot(a.x - cam.x, a.z - cam.z) - hypot(b.x - cam.x, b.z - cam.z));
+    .map((p) => ({ p, d: distTo(p) }))
+    .filter(({ d }) => d < 35)
+    .sort((a, b) => a.d - b.d)
+    .map(({ p }) => p);
   local = local.filter((p, j) => local.findIndex((q) => q.agenda === p.agenda) == j);
   let content = local
     .map((p, j) => {

@@ -114,6 +114,12 @@ function walkInput(p, dt, forward, strafe, axis, sprint, look, reduced = false) 
   let yaw = look ?? p.a;
   let vx = (sin(yaw) * forward + cos(yaw) * strafe) * speed,
     vz = (-cos(yaw) * forward + sin(yaw) * strafe) * speed;
+  if (forward || strafe) {
+    const slope = inclineAt(x, z, vx / speed, vz / speed);
+    const factor = 1 - min(0.34, max(0, slope) * 1.31 + max(0, -slope) * 0.53);
+    vx *= factor;
+    vz *= factor;
+  }
   if (a.air > 0.06) {
     vx = a.vx * 0.64 + vx * 0.36;
     vz = a.vz * 0.64 + vz * 0.36;

@@ -181,16 +181,19 @@ function nearestStreet(x, z) {
   if (epoch >= 4 && epoch <= 10 && x > 125 && x < 207 && z > 235 && z < 320)
     return "Convento de San Francisco";
   if (x > 182 && x < 250 && z > 351 && z < 435) return nameOf(7, epoch);
+  const hit = alleyPosition(x, z);
+  if (hit) return hit.lane.title;
   let d = 2800,
     title = "Llanada alavesa";
   for (let [name, l] of namedRoads)
-    for (let j = 1; j < l.length; j++) {
-      let v = distSegment(x, z, l[j - 1], l[j]);
-      if (v < d) {
-        d = v;
-        title = name;
+    if (!name.startsWith("Cantón") || lanes.some((l) => l.title === name && epoch >= l.first))
+      for (let j = 1; j < l.length; j++) {
+        let v = distSegment(x, z, l[j - 1], l[j]);
+        if (v < d) {
+          d = v;
+          title = name;
+        }
       }
-    }
   return title;
 }
 const shots = walks.map(([name, n, p]) => [n, ...p]);

@@ -215,7 +215,7 @@ function cast() {
   let ix = 0;
   for (let [name, l] of geo.R) {
     ix++;
-    if (!name) continue;
+    if (!name || lanes.some((l) => l.title === name && epoch < l.first)) continue;
     for (let k = 1; k < l.length; k++) {
       let p = l[k - 1],
         q = l[k],
@@ -248,7 +248,8 @@ function locationAt(p, t) {
   let { x, z, toX, toZ, len, dir, offset, speed } = p;
   if (p.job) return [x, z, dir, 0];
   if (!len) return [x, z, dir + 0.057 * sin(t + offset * 9), 0];
-  if (env.weather == 2) speed *= 1.24;
+  if (env.weather == 2) speed *= 1.19;
+  else if (env.weather === 3) speed *= 0.82;
   let l = (t * speed + (len + 0.72) * offset * 2) % (2 * len + 1.44),
     d = fraction(min(l, 2 * len + 0.72 - l) / len),
     step = PI * (fraction((l - len) / 0.72) + fraction((l - 2 * len - 0.72) / 0.72));
@@ -278,7 +279,7 @@ function human(p, t, g, near, medium) {
     for (let s of [-1, 1]) {
       let x = s * 0.09,
         off = s * sweep * (skirt ? 0.205 : 0.287),
-        up = walk ? max(0, s * cos(g)) * 0.126 : 0,
+        up = walk ? max(0, s * cos(g)) * (0.117 + 0.22 * abs(p.slope)) + p.slope * off : 0,
         foot = [x, 0.119 + up, off],
         knee = [x, 0.485 + up * 0.4, off * 0.52 + up * 1.12 + 0.016];
       beam([x, hip, 0], knee, 0.099, pant, N, 0.078);
@@ -515,6 +516,7 @@ function human(p, t, g, near, medium) {
         beam([s * 0.17, 1.399 + b, 0.114], [s * 0.143, 1.04 + b, 0.136], 0.02, 0x57432e, 6);
     }
   }
+  if (near) streetClothes(p, b, coat, old, mid, monk);
   if (!medium) {
     ball(0, 1.599 + b, 0.02, 0.1, 0.132, 0.107, skin, 7);
     ball(0, 1.692 + b, 0, 0.108, 0.073, 0.11, hair, 7);
@@ -523,7 +525,7 @@ function human(p, t, g, near, medium) {
   at(
     0,
     0.01,
-    walk ? 0.108 * sin(t * 1.33 + p.offset * 8) : 0.21 * sin(t * 0.92 + i),
+    (p.gaze || 0) + (walk ? 0.073 * sin(t * 1.33 + p.offset * 8) : 0.155 * sin(t * 0.92 + i)),
     () => {
       if (near) {
         detailedHead(p, t, f, old, mid, walk);
@@ -686,6 +688,7 @@ function animate(cam, t) {
     let [x, z, a, g] = locationAt(p, t),
       D = hypot(x - cam.x, z - cam.z),
       view = (x - cam.x) * sin(cam.a) - (z - cam.z) * cos(cam.a);
+    if (cam.actor && D < 13) [x, z] = giveWay(p, x, z, a, cam.actor, t);
     if (cam.actor) {
       let a = cam.actor,
         pd = hypot(a.x - x, a.z - z);
@@ -716,6 +719,7 @@ function animate(cam, t) {
   }
   for (let { x, z, a, g, p, D } of queue.sort((a, b) => a.D - b.D).slice(0, 22)) {
     if (ptr > 437000 * 17) break;
+    p.slope = D < 15 ? inclineAt(x, z, sin(a), cos(a)) : 0;
     at(
       x,
       z,

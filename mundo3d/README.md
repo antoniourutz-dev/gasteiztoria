@@ -8,7 +8,7 @@ Desde la raíz, para preparar una copia local del visor sin regenerar las otras 
 
 ```sh
 out=$(mktemp -d)
-cp -R dist/3d.html dist/3d-data-v1.js dist/3d-assets dist/fonts dist/tokens.css dist/global-search.js dist/evidence.js dist/sw.js "$out/"
+cp -R dist/city dist/3d.html dist/3d-data-v1.js dist/3d-assets dist/fonts dist/tokens.css dist/global-search.js dist/evidence.js dist/sw.js "$out/"
 python3 scripts/build_world.py "$out"
 python3 -m http.server 8080 --bind 127.0.0.1 --directory "$out"
 ```
@@ -41,3 +41,15 @@ El marcador representa a Martín en azul noche y usa ocho variantes de vestuario
 3. En cada parada, comprobar la vista a pie, la posibilidad de caminar y la continuidad de la voz. Al salir a pie se recupera el control libre. Al salir del mapa se recupera la época en curso.
 4. Escuchar un episodio de la audioguía y un paseo breve desde el mundo a pie. Regresar al atlas y comprobar que no sigue sonando la pista anterior.
 5. Con la red desactivada después de cargar la ruta, comprobar que el guion sigue accesible y que el reproductor permite reintentar la conexión.
+
+## Cantones y archivo sobre la maqueta
+
+El selector del mapa y el recorrido a pie comparten los trazados en `web/src/cantones.mjs`. Cada polilínea está ordenada de abajo arriba. Son tramos de paseo que siguen el callejero del modelo y evitan obstáculos. Las longitudes se calculan sobre esos tramos y los nombres son los de referencia actuales. La primera fase disponible en cada ladera describe la expansión de la maqueta. No fecha la apertura de cada cantón. La documentación se enlaza en la ficha peatonal.
+
+`engine/lanes.js` sitúa las obras de interpretación, comprueba los movimientos y ajusta la marcha al desnivel. `engine/neighbours.js` asigna trayectos y tareas de ficción a los vecinos. El paso por San Roque solo admite peatones y caballos. El tramo de escaleras de Anorbín queda reservado a peatones. El modelo representa el arco de la Soledad en 1812 y 1848 y las rampas en 2025.
+
+`web/src/discover.mjs` usa la matriz inversa de `city.json` para situar los recorridos. Al cambiar de plano, comprueba ambos sistemas de coordenadas. El catálogo de fotos se pide al abrir la pestaña. La cámara apunta al anclaje aproximado del archivo, no al punto exacto donde estuvo el fotógrafo. El año de la maqueta y el de la foto se muestran por separado. La lista `visits` enlaza fotos con zonas accesibles en la época seleccionada. No se descargan todas las imágenes de antemano.
+
+Las maquetas del quiosco de la Plaza Nueva, sus puestos, los andenes y el quiosco de La Florida se inspiran en las fichas `plaza-nueva`, `plaza-nueva-mercado-1970`, `andenes-estacion-norte-1951-59` y `florida-quiosco-1909` del catálogo local. Son interpretaciones de escala, geometría y fecha, no levantamientos.
+
+Para abrir una ficha directamente usa `/3d?lang=es&era=1812&canton=soledad` o `/3d?lang=es&foto=plaza-nueva`. Prueba la subida, la bajada, el control manual, la vuelta al mismo cantón, el selector de idioma y el enlace Inicio en las tres vistas. Con Playwright disponible, `node mundo3d/tools/cantones.cjs` comprueba la geometría y ambos sentidos en las fases del modelo peatonal del servidor de desarrollo.

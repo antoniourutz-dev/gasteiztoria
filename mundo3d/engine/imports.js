@@ -13,6 +13,7 @@ const {
   change,
   comparison,
 } = window.GT;
+import { lanes, closestLane, along, periodNote, sources } from "./src/cantones.mjs";
 import { voiceURL } from "./src/voice.mjs";
 
 import { world } from "./src/assets.mjs";

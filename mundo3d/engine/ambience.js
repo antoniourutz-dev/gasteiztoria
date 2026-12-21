@@ -59,6 +59,7 @@ let nextBird = 0,
   nextBell = 0;
 function nature(dt, dist) {
   if (!sound || !audio) return;
+  if (onBelt(cam.x, cam.z) && player.pace < 0.1) dist = 0;
   distance += dist;
   if (distance - prevFoot > 0.79 + 0.61 * player.run) {
     prevFoot = distance;
@@ -80,6 +81,7 @@ function nature(dt, dist) {
   }
 }
 function selectPlace() {
+  if (laneHere) return laneDetails(laneHere.lane);
   if (inside) leaveHall();
   directory();
 }
@@ -195,7 +197,11 @@ function archiveWalk(j) {
   click("showArchive", () => directory(3));
   click("photoPlan", () => mapRoom(q));
   click("photoHere", () =>
-    locate(focus == null ? [...q, 0.016, 0.18] : walks[focus][2], n, "Entorno de la foto · " + dates[n]),
+    locate(
+      focus == null ? [...q, 0.016, 0.18] : walks[focus][2],
+      n,
+      "Entorno de la foto · " + dates[n],
+    ),
   );
 }
 function proof() {

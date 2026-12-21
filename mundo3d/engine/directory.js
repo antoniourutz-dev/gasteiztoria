@@ -103,6 +103,7 @@ function directory(start = 0, query = "") {
     "Vitoria-Gasteiz · " + dates[epoch],
     "Explorar el casco",
     '<div class="pills"><button id="fullMap">Abrir plano</button>' +
+      button("wLanes", "Cantones") +
       button("wTourAll", "Paseo guiado") +
       button("how", "Fuentes") +
       '</div><input id="lookup" autocomplete="off" type="search" placeholder="Busca una calle, una dirección o un lugar…" aria-label="Buscar en el casco"><div id="kinds" class="pills"></div><div id="count" aria-live="polite"></div><div id="results"></div>',
@@ -112,6 +113,7 @@ function directory(start = 0, query = "") {
     beginTour();
   });
   click("fullMap", () => mapRoom());
+  click("wLanes", laneList);
   click("how", proof);
   let tabs = ["Lugares", "Calles", "Fachadas", "Fotografías"];
   let Q = $("lookup");

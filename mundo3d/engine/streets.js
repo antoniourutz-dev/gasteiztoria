@@ -421,7 +421,10 @@ function build(n, cam = { x: 173, z: 113 }) {
   if (annex()) active = polys = [];
   surface();
   if (annex()) ensanche();
-  else surroundings();
+  else {
+    surroundings();
+    alleyScenery();
+  }
   cast();
   if (!annex()) villagers();
   let workAt = ptr / 17;

@@ -213,3 +213,104 @@ function feltHat(tall) {
     0.005,
   );
 }
+// Mechones curvos de grosor decreciente siguiendo el contorno de la nuca.
+function hairLocks(f, mane, t, pace) {
+  const count = f ? 72 : 62;
+  for (let j = 0; j < count; j++) {
+    const u = j / (count - 1),
+      a = 1.09 + u * (ring - 2.18),
+      shade = tone(mane, 1.14 + 0.24 * sin(j * 19.7) + 0.095 * cos(a * 3));
+    const sway = sin(j * 3.47) * 0.003 + 0.003 * pace * cos(t * 5 + j * 0.13);
+    const end = (f ? 0.015 : 0.048) + 0.038 * (1 + cos(a)) + 0.008 * cos(j * 4.28);
+    const strand = (k) => {
+      const v = a + 0.113 * (1 - k) + 0.039 * sin(PI * k + a * 2.35);
+      const w = 0.096 + 0.004 * cos(j * 1.1) + 0.004 * sin(PI * k) - 0.014 * k * k;
+      return [
+        sin(v) * w + k * k * sway,
+        0.179 + 0.007 * sin(j * 3.01) * (1 - k) - (0.179 - end) * k,
+        (0.111 + 0.009 * sin(PI * k) - 0.008 * k * k) * cos(v) - 0.015 - k * (f ? 0.027 : 0.01),
+      ];
+    };
+    let head = strand(0);
+    for (let k = 1; k <= 4; k++) {
+      let next = strand(k / 4);
+      beam(head, next, 0.011 - (k - 1) * 0.0017, shade, 5, k === 4 ? 0.001 : 0.011 - k * 0.0017);
+      head = next;
+    }
+  }
+}
+function gatheredHair(mane, ribbon) {
+  ball(0, 0.098, -0.128, 0.074, 0.065, 0.067, tone(mane, 0.85), 16);
+  for (let j = 0; j < 20; j++) {
+    const u = (j * ring) / 20;
+    const path = (k) => [
+      0.077 * sin(u + k * 0.61) * sin(PI * k),
+      0.099 + 0.066 * cos(u + k * 0.61) * sin(PI * k),
+      -0.131 + 0.067 * cos(PI * k),
+    ];
+    for (let k = 0; k < 6; k++)
+      beam(path(k / 6), path((k + 1) / 6), 0.008, tone(mane, 1.21 + 0.26 * cos(j * 3)), 5);
+  }
+  beam([-0.076, 0.042, -0.13], [0.067, 0.151, -0.122], 0.006, 0xd4a35a, 7);
+  ball(0.069, 0.153, -0.125, 0.013, 0.012, 0.014, ribbon, 8);
+}
+function brooch(x, y, z, scale, gem) {
+  at(
+    x,
+    z,
+    0,
+    () => {
+      const metal = 0xd4aa68;
+      ball(0, 0, 0, 0.026, 0.026, 0.008, 0x966531, 10);
+      for (let j = 0; j < 12; j++) {
+        let a = (ring * j) / 12;
+        ball(0.022 * sin(a), 0.022 * cos(a), 0.008, 0.004, 0.004, 0.004, metal, 6);
+      }
+      ball(0, 0, 0.009, 0.014, 0.014, 0.011, gem, 10);
+      ball(-0.005, 0.007, 0.019, 0.003, 0.003, 0.002, 0xffeed4, 5);
+    },
+    y,
+    scale,
+  );
+}
+function pilgrimCollar(t, pace, swing, trim, dye) {
+  // Trenzado sobre el cuello del manto y borla en movimiento.
+  for (let i = 0; i < 34; i++) {
+    const q = (j, s) => {
+      let a = (j / 34) * 2.62 - 1.31;
+      return [
+        0.15 * sin(a),
+        1.417 + 0.009 * cos(a * 3) + 0.003 * s * sin(4 * j),
+        -0.156 * cos(a) - 0.024 + 0.003 * s * cos(4 * j),
+      ];
+    };
+    for (let s of [-1, 1]) beam(q(i, s), q(i + 1, s), 0.0028, s === 1 ? trim : dye, 4);
+  }
+  let x = 0.014 * sin(t * 2.35) + swing * 0.031,
+    y = 1.066 + 0.014 * abs(swing),
+    z = -0.304 - 0.021 * pace;
+  beam([0, 1.206, -0.305], [x, y + 0.061, z], 0.005, tone(trim, 0.77), 6);
+  ball(x, y + 0.059, z, 0.013, 0.014, 0.014, 0xbb8b55, 8);
+  form(
+    x,
+    z,
+    [
+      [y, 0.022, 0.021],
+      [y + 0.033, 0.012, 0.014],
+      [y + 0.051, 0.008, 0.007],
+    ],
+    dye,
+    10,
+    62,
+  );
+  for (let i = 0; i < 12; i++) {
+    const a = (i / 12) * ring;
+    beam(
+      [x + 0.01 * sin(a), y + 0.033, z + 0.01 * cos(a)],
+      [x + 0.022 * sin(a), y - 0.006 * cos(a * 5), z + 0.023 * cos(a)],
+      0.0024,
+      i % 3 ? dye : trim,
+      4,
+    );
+  }
+}
