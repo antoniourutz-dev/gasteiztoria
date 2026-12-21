@@ -224,7 +224,7 @@ function building(b, D) {
   if (a == 578911086 && epoch >= 6) H = 15.3;
   let top = y + max(H, 3.9),
     col = church ? stone : pick([0xd7cec0, 0xcebba8, 0xcfc8b2, 0xdfc79c, 0xbeb9ac]),
-    mat = church ? 9 : epoch < 6 ? 7 : 16;
+    mat = church || (a===553556829&&epoch>=7) ? 9 : epoch < 6 ? 7 : 16;
   let apex = [b.x, top + (church ? 4.7 : 2.1), b.z];
   for (let k = 0; k < q.length; k++) {
     let A = q[k],

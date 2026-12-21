@@ -191,8 +191,13 @@ function travelLane(index, year = epoch, auto = false, down = false) {
 export function visitLane(index) {
   travelLane(index, epoch);
 }
-export function visitPhoto(spot) {
-  if (spot === "dato") locate([-23.5, 731.7, PI, 0.03], 9);
+export function visitPhoto(spot, when = epoch) {
+  if (spot === "corcuera" || spot === "ochoa") {
+    const house = spot === "corcuera";
+    if (house) locate([-41.72, 200.24, 0.645, 0.24], when, "Casa de los Corcuera", [-36.44, 193.55]);
+    else locate([-61.97, 81.92, -2.03, 0.095], 12, "Ochoa · Esquina aproximada", [-66.05, 83.80]);
+    player.pitch = house ? 0.221 : 0.063;
+  } else if (spot === "dato") locate([-23.5, 731.7, PI, 0.03], 9);
   else if (station(spot, epoch)) jump(spot);
 }
 function guideStep(dt) {
@@ -207,7 +212,7 @@ function guideStep(dt) {
     note("El paso está ocupado. Puedes continuar a pie.");
     return 0;
   }
-  const dist = actorStep(player, dt, x - cam.x, z - cam.z, false);
+  const dist = actorStep(player, dt, x - cam.x, z - cam.z, gradeNow);
   cam.a += lineAngle(cam.a, atan2(tx - x, z - tz)) * (1 - Math.exp(-4.7 * dt));
   cam.x = x;
   cam.z = z;

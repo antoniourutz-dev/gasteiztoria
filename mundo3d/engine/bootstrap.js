@@ -28,7 +28,7 @@ async function boot() {
       }),
     );
     extras(create);
-    artisanal(create);
+    void artisanal(create);
     applySurvey();
     realYear = fromYear(window.GT.year);
     spot = realYear < 2 ? 0 : realYear < 7 ? 1 : 6;

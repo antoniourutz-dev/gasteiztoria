@@ -76,7 +76,7 @@ function moveAvatar(p, dx, dz) {
     else if (openAt(p.x, Z)) p.z = Z;
   }
 }
-function actorStep(a, dt, dx, dz, run) {
+function actorStep(a, dt, dx, dz, slope) {
   const d = hypot(dx, dz),
     v = d / max(0.0001, dt),
     fall = a.air > 0;
@@ -97,7 +97,9 @@ function actorStep(a, dt, dx, dz, run) {
       a.impact = 1;
     }
   }
-  a.phase += ((d * ring) / (1.59 + a.run * 1.23)) * (1 - 0.73 * fraction(a.air * 5));
+  a.phase +=
+    ((d * ring) / (strideLength(a.run, slope) * actorScale(a.persona))) *
+    (1 - 0.73 * fraction(a.air * 5));
   if (a.phase > ring) a.phase -= ring;
   a.dist += d;
   a.clock += dt;
@@ -135,7 +137,7 @@ function walkInput(p, dt, forward, strafe, axis, sprint, look, reduced = false) 
     let X = p.x,
       Z = p.z;
     if (a.vx || a.vz) moveAvatar(p, a.vx * d, a.vz * d);
-    actorStep(a, d, p.x - X, p.z - Z, sprint);
+    actorStep(a, d, p.x - X, p.z - Z, inclineAt(p.x, p.z, sin(a.face), -cos(a.face)));
   }
   p.y = 1.64 + (reduced ? 0 : 0.021 * cos(a.phase * 2) * a.pace);
   return hypot(p.x - x, p.z - z);

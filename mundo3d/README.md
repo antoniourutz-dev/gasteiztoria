@@ -26,9 +26,22 @@ Abre `http://127.0.0.1:8080/3d.html?lang=es`. Para probar la navegación general
 
 Hay 817 fichas PERI de 2006. En 805 se cuenta con foto y alzado. La localización está propuesta para 778 portales sobre 566 contornos, con 12 correspondencias dudosas y 39 fichas adicionales sin ubicar. La galería permite observar todos los modelos por separado. Los contornos, las alturas, las fases de ocupación y el mapa de 1848 orientan la reconstrucción. Las fotos recientes no prueban el aspecto de la casa medieval.
 
-Se conservan 50 composiciones individualizadas de la primera versión. Las cien nuevas lecturas están en `tools/alzados.tsv`, desde la primera planta alta hasta la cubierta, con una columna independiente para la planta baja. Para actualizar `web/data/survey.json`, ejecutar `python3 mundo3d/tools/survey.py` con Pillow y NumPy instalados. Las estimaciones de color, zócalo, líneas horizontales y posibles vanos se guardan por separado de las lecturas manuales. Un dato detectado puede descartarse por geometría incompatible. Los materiales, relieves, carpinterías, comercio, ropa y personajes son interpretaciones.
+Se conservan 50 composiciones individualizadas de la primera versión. Otras cien lecturas están en `tools/alzados.tsv`. Las 667 fichas restantes se desglosan en `tools/lecturas.tsv` por dirección, altura, tipos de hueco y acabado. En este último grupo hay 591 lecturas de ambas fuentes, 34 interpretaciones ambiguas, 30 lecturas parciales, 10 fotos sin dibujo y 2 dibujos sin foto. Un guion indica información ausente. Si no se distingue el frente, el visor muestra una aproximación por analogía. La forma de la casa en el visor y su ajuste al contorno de calle pueden diferir. Para actualizar `web/data/survey.json`, ejecutar `python3 mundo3d/tools/survey.py` con Pillow y NumPy instalados. Las estimaciones de color, zócalo, líneas horizontales y posibles vanos se guardan por separado de las lecturas manuales. Un dato detectado puede descartarse por geometría incompatible. Los materiales, relieves, carpinterías, comercio, ropa y personajes son interpretaciones.
 
 En `web/app.mjs`, `archiveStops` relaciona las paradas con imágenes del catálogo de la ciudad. Cada foto conserva la fecha de la toma y la signatura, aunque la escena corresponda a otro siglo. Santa María, el frente principal de la Plaza Nueva y los miradores de la calle de la Estación se inspiran en las vistas ES.01059.ATHA.GUE.CD.15981, ES.01059.AHPA.POS.02756 y ES.01059.AHPA.POS.02768.
+
+### Desde el archivo hasta la calle
+
+En cada ficha situada se pueden comparar dos de siete documentos con el mismo encuadre. El perfil actual y el punto de referencia se dibujan encima de los originales. Su posición es orientativa. Los planos y vuelos ayudan a interpretar la calle y la manzana. La sucesión de huecos procede del alzado, cuando es legible. Las escenas anteriores a 1812 usan soluciones de época y monumentos específicos.
+
+- `/3d?lang=es&foto=correria-14` muestra la casa de los Corcuera. La vista lateral se interpreta a partir de ES.01059.ATHA.SCH.PC.23326 del 28 de marzo de 1959. Las cotas del escudo, escalinata y huecos son aproximadas.
+- `/3d?lang=es&foto=tienda-34816` abre Ultramarinos Ochoa. La esquina es conocida, la asociación con el frente del 57 es una propuesta. En la escena de 1956 se reutilizan dos recortes de los cristales de ES.01059.ATHA.SCH.PC.20281-20283 del 3 de octubre de 1955. Proceden del mismo recurso local y conservan la licencia CC BY-NC-SA 4.0 de Photo Araba. La ficha de archivo incluye autor y enlace al original.
+
+### Movimiento
+
+El panel Personaje ofrece una prueba de paso, carrera y saludo. El paseo comparte los cálculos de apoyo, rodilla y codo con los vecinos. El paso depende de la distancia y la talla. Los seis retratos usan pesos faciales calculados localmente. Los gestos son animaciones de interpretación y no están sincronizados con grabaciones.
+
+Con el servidor de desarrollo abierto en el puerto 8080, ejecutar `node mundo3d/tools/reconstruccion.cjs` con Playwright y Chromium para comprobar las mallas, las 96 combinaciones de personaje y época, los planos y los controles. Usar `node mundo3d/tools/cantones.cjs` para comprobar los recorridos. Se pueden indicar `PORT` y `CHROMIUM_PATH`.
 
 ### Guía del atlas
 

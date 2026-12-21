@@ -1,5 +1,5 @@
 const reportMap = new Map(geo.B.map((b) => [b.i, b]));
-function artisanal(create) {
+async function artisanal(create) {
   let a = create(512, 512),
     c = a.getContext("2d");
   c.fillStyle = "#153544";
@@ -22,6 +22,7 @@ function artisanal(create) {
   c.fillStyle = c.strokeStyle = "#ffedc5";
   c.textAlign = "center";
   c.lineWidth = 2;
+  c.scale(1, 0.5);
   [
     "CUCHILLERÍA",
     "HERRERÍA",
@@ -36,7 +37,31 @@ function artisanal(create) {
     c.font = "bold 43px Georgia";
     c.fillText(n, 256, j * 64 + 49, 488);
   });
+  c.resetTransform();
+  c.fillStyle = "#413026";
+  c.fillRect(0, 256, 512, 256);
+  c.fillStyle = "#eddbb6";
+  c.font = "bold 29px Georgia";
+  c.fillText("ULTRAMARINOS", 368, 285, 254);
+  c.font = "bold 36px Georgia";
+  c.fillText("O C H O A", 368, 319, 253);
+  c.font = "bold 26px Georgia";
+  c.fillText("CIMA", 108, 385);
   upload(71, a);
+  const art = refs.find((r) => r.id === "tienda-34816");
+  if (art) {
+    const im = new Image();
+    im.src = art.src;
+    try {
+      await im.decode();
+      c.drawImage(im, 33, 144, 332, 791, 3, 262, 103, 244);
+      c.drawImage(im, 386, 167, 297, 732, 111, 262, 103, 244);
+      upload(71, a);
+      need = true;
+    } catch {
+      /* El comercio conserva su rótulo si la foto no está disponible. */
+    }
+  }
 }
 function plaque(u, w, base) {
   let num = parseInt(u.a.split(",")[1]);
@@ -78,12 +103,12 @@ function plaque(u, w, base) {
     "Las Escuelas",
   ].indexOf(u.a.split(",")[0]);
   if (i >= 0 && (num < 3 || num % 12 === 0 || u.id == 66779) && w > 3.1)
-    sign(2.09, 0.285, 0, base + 0.051, 71, 0.002, (64 * i + 1) / 512, 0.996, 0.121);
+    sign(2.09, 0.285, 0, base + 0.051, 71, 0.002, (64 * i + 1) / 1024, 0.996, 0.0605);
 }
 function availableShape(u, n = epoch) {
   let year = u.d[0];
   return (
-    (!!u.manual && (year ? +dates[n] >= year : n >= 8)) ||
+    ((!!u.manual || !!u.study?.lower) && (year ? +dates[n] >= year : n >= 8)) ||
     (!!u.relief && u.s != "revisar" && (year ? +dates[n] >= year : n >= 8))
   );
 }
@@ -96,7 +121,9 @@ function planOf(u, w, h, use = true) {
   const foot = use && geo.survey[u.id]?.p;
   const measured = foot ? clamp(1 - foot * 0.001, 0.18, 0.35) * h : 3.47;
   const base = min(h * 0.49, max(2.65, min(4.43, scan ? scan.g * h * 0.8 + measured * 0.2 : measured))),
-    step = (h - base - 0.28) / n;
+    usable = h - base - 0.28;
+  if (manual && usable / n < 1.92) n = max(1, floor(usable / 1.92));
+  const step = usable / n;
   let rows = [];
   for (let j = 0; j < n; j++) {
     const spec = manual && manual[0][j],
@@ -121,6 +148,7 @@ function planOf(u, w, h, use = true) {
         : std && use
           ? A.length
           : max(1, Math.round(w / (use ? 2.91 : 2.55)));
+    if (w / count < 1.06) count = max(1, floor(w / 1.06));
     let row = [];
     for (let k = 0; k < count; k++) {
       let match = trust && located.length === count ? located[k] : null;
@@ -152,9 +180,11 @@ function planOf(u, w, h, use = true) {
     }
     rows.push(row);
   }
+  if (use && manual) readStoreys(u, rows, w, base, step);
   return { rows, base, n, step };
 }
 function inset(X, y, W, H, kind, trim, shut, detail, variant) {
+  joinery(X, y, W, H, kind, trim, detail);
   if (kind == "M") {
     let z = 0.88,
       w = W + 0.28;
@@ -245,6 +275,10 @@ function modelFront(u, w, h, D, force = false) {
     scan = use && u.relief,
     manual = use && u.manual;
   if (!force && (D > 46 || w < 2.46 || h < 5 || epoch < 7 || u.s === "revisar")) return false;
+  if (force && u.id === 67843) {
+    corcuera(w, h, false, true, true);
+    return true;
+  }
   if (force && u.id === 66886) {
     cordonFront(w, h, true);
     return true;
@@ -262,6 +296,20 @@ function modelFront(u, w, h, D, force = false) {
     shut = pick([0x854d38, 0x3f5846, 0x453636, 0x6f5842, 0xcebb95]);
   if (use) ({ wall, trim, shut } = facadeMaterials(u, wall, trim, shut));
   let plaster = pick([64, 16, 19, 66, 64, 65]);
+  if (use && u.study) {
+    if (u.study.finish === "s") {
+      plaster = 9;
+      wall = blendPaint(wall, stone, 0.34);
+    }
+    if (u.study.finish === "b") plaster = 10;
+  }
+  const lowOnly = use && u.study?.lower && !u.study.top.length && u.study.quality !== "i";
+  if (lowOnly && h < 6.85) {
+    panel(0, -1.3, 0.051, w, h + 1.31, wall, plaster);
+    box(0, h - 0.19, 0.226, w + 0.18, 0.202, 0.673, wood, 18);
+    insetPortal(u, w, min(h - 0.16, 4.32), trim, close);
+    return true;
+  }
   panel(0, -1.3, 0.051, w, base + 1.31, stone, u.id % 4 ? 9 : 7);
   panel(0, base, 0.058, w, h - base, wall, plaster);
   box(0, base - 0.155, 0.113, w, 0.168, 0.294, stone, 9);
@@ -284,10 +332,15 @@ function modelFront(u, w, h, D, force = false) {
   }
   if (close && ptr < 276000 * 17) stoneworkDetail(w, h, base, u.id, trim);
   if (use && detail) mouldings(u, w, h, base, rows, close, trim);
+  if (!force && epoch === 12 && u.id === 67724 && w > 4.5 && base > 2.7) {
+    ochoa(w, base);
+    return true;
+  }
+  if (use && detail && insetPortal(u, w, base, trim, close)) return true;
   if (use && detail && surveyedShops(u, w, base, trim)) return true;
   if (
     manual &&
-    (force || geo.survey[u.id]?.lower || u.id === 66779 || u.id === 66778) &&
+    (force || u.study?.lower || geo.survey[u.id]?.lower || u.id === 66779 || u.id === 66778) &&
     catalogueDoor(u, w, base, trim)
   )
     return true;
@@ -342,7 +395,15 @@ function prepareFront(u, draw = true) {
       u.d[2] || (u.d[1] || u.manual?.[0]?.length || u.relief?.rows?.length - 1 || 3) * 3.05 + 3.46,
     ),
   );
+  if (u.study?.lower && !u.study.top.length && u.study.quality !== "i") h = 4.02;
   let w = max(2.94, min(44, u.d[3] || u.relief?.w || max(2, u.d[5]?.length || 3) * 2.65));
+  if (u.manual) {
+    const steps = u.manual[0].length;
+    if ((h - 3.1) / steps < 2.1 || (h - 3.1) / steps > 4.61) h = 3.48 + 3.03 * steps;
+    const bays = max(...u.manual[0].map((r) => r.length));
+    if (!u.d[3] && !u.relief?.w) w = clamp(bays * 2.91, 3.8, 43);
+    w = max(w, 1.16 * bays);
+  }
   box(0, 0, -1.301, w, h, 2.6, stone, 9);
   modelFront(u, w, h, 0, true);
   box(0, h, -0.989, w + 0.23, 0.156, 3.21, 0x774e36, 11);

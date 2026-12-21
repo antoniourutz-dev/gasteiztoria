@@ -26,6 +26,9 @@ function playerCostume(n) {
     "Chaqueta urbana",
   ][n];
 }
+function actorScale(id) {
+  return id % 2 ? 0.963 : id === 4 ? 1.043 : 1.014;
+}
 let contactFeet = [];
 function drawPlayer(p, t) {
   contactFeet = [];
@@ -35,8 +38,8 @@ function drawPlayer(p, t) {
     p.z,
     PI - a.face,
     () => costume(a.clock, p),
-    grade(p.x, p.z) + 0.012 + a.air + (onBelt(p.x, p.z) ? 0.14 : 0),
-    a.persona % 2 ? 0.963 : a.persona == 4 ? 1.043 : 1.014,
+    pavementAt(p.x, p.z) + 0.012 + a.air + (onBelt(p.x, p.z) ? 0.14 : 0),
+    actorScale(a.persona),
   );
   engine.actor(
     p.x,
@@ -69,8 +72,8 @@ function costume(t, body) {
     air = tween(a.air * 2.7),
     damp = w * (1 - air),
     jump = air * (a.vel > 0 ? 1 : 0.72),
-    swing = sin(phase) * damp,
-    side = cos(phase) * damp,
+    swing = cos(phase - 0.135) * damp,
+    side = sin(phase) * damp,
     inhale = 0.0055 * sin(t * 2.65),
     bob =
       (-0.016 * cos(2 * phase) - 0.004) * damp * (1 + r * 0.51) -
@@ -82,33 +85,24 @@ function costume(t, body) {
     headTurn = 0.128 * sin(t * 1.35) * (1 - w) + 0.324 * a.twist;
   const incline =
     body.preview || body.mounted ? 0 : inclineAt(body.x, body.z, sin(a.face), -cos(a.face));
-  let legExt = (0.354 + 0.177 * r) * (1 - 0.42 * abs(incline)),
-    heelLift = 0.122 + 0.189 * r + 0.21 * max(0, incline),
+  let cycleLength = strideLength(r, incline),
     lean = 0.037 * w + 0.103 * r + 0.073 * jump + 0.38 * incline * damp,
     turn = 0.103 * swing + 0.164 * a.twist;
   for (let s of [-1, 1]) {
-    let u = (phase / ring + (s === 1 ? 0 : 0.5)) % 1,
-      push = 0.5 - 0.11 * r,
-      swinging = u >= push,
-      q = swinging ? (u - push) / (1 - push) : u / push;
-    let flight = (swinging ? sin(PI * q) : 0) * damp,
-      stepZ = (swinging ? -cos(PI * q) : 1 - 2 * q) * legExt * damp + s * (0.194 * air);
-    let lateral = s * (0.096 - 0.019 * w),
-      up = flight * heelLift + jump * (s > 0 ? 0.054 : 0.185);
-    let X = body.x - lateral * cos(a.face) + stepZ * sin(a.face),
-      Z = body.z - lateral * sin(a.face) - stepZ * cos(a.face);
+    const { flight, z, lift, roll } = footCycle(phase, s, cycleLength, damp, r, incline);
+    let stepZ = z + s * 0.194 * air,
+      lateral = s * (0.096 - 0.019 * w),
+      up = lift + jump * (s > 0 ? 0.054 : 0.185);
+    const scale = actorScale(persona);
+    let X = body.x + scale * (-lateral * cos(a.face) + stepZ * sin(a.face)),
+      Z = body.z - scale * (lateral * sin(a.face) + stepZ * cos(a.face));
     if (!body.preview) contactFeet.push([X, Z, fraction(1 - up * 5)]);
-    let gradeDiff = body.preview ? 0 : max(-0.086, min(0.086, grade(X, Z) - grade(body.x, body.z)));
+    let gradeDiff = body.preview
+      ? 0
+      : clamp((pavementAt(X, Z) - pavementAt(body.x, body.z)) / scale, -0.144, 0.144);
     let foot = [lateral, 0.097 + up + gradeDiff, stepZ],
       thigh = [sw + s * 0.094, hip + 0.013 * s * side, -0.016],
-      h = thigh[1] - foot[1],
-      L = hypot(h, stepZ + 0.016),
-      bend = mixAt(0.025, sqrt(max(0.002, 0.441 * 0.441 - 0.25 * L * L)), max(w, air)),
-      K = [
-        (lateral + thigh[0]) * 0.5,
-        (thigh[1] + foot[1]) * 0.5 + ((stepZ + 0.016) * bend) / L,
-        (stepZ - 0.016) * 0.5 + (h * bend) / L,
-      ];
+      K = hingePoint(thigh, foot, [s * 0.102, 0, 1], 0.418 + 0.012 * damp, 0.402 + 0.011 * damp);
     if (body.mounted) {
       let q = body.mounted == 2;
       lateral = s * (q ? 0.138 : 0.354);
@@ -121,9 +115,7 @@ function costume(t, body) {
       }
     }
     if (!skirt || flight > 0) {
-      beam(thigh, K, old ? 0.11 : 0.101, pants, 13, 0.077, 62);
-      ball(K[0], K[1], K[2], 0.077, 0.081, 0.079, pants, 11);
-      beam(K, foot, 0.078, pants, 13, modern ? 0.065 : 0.059, 62);
+      trouserLeg(thigh, K, foot, pants, old ? 0.107 : 0.098, modern ? 0.065 : 0.059, 11);
       if (mid || modern)
         for (let k of [0.1, 0.24, 0.68, 0.84]) {
           let A = foot.map((v, j) => mixAt(v, K[j], k)),
@@ -137,7 +129,7 @@ function costume(t, body) {
       stepZ,
       s * 0.057,
       () => {
-        let rise = flight * (0.11 + 0.28 * r) + jump * 0.19,
+        let rise = body.mounted ? 0 : roll + jump * 0.19 - incline,
           id = ptr;
         form(
           0,
@@ -172,16 +164,7 @@ function costume(t, body) {
             modern ? white : 0xb68b60,
             4,
           );
-        if (rise > 0.01) {
-          for (let i = id; i < ptr; i += 17)
-            for (let j of [i, i + 5, i + 10]) {
-              let m = transform,
-                dx = arr[j] - m[0],
-                dz = arr[j + 2] - m[1],
-                loc = (dx * m[3] + dz * m[2]) / (m[5] * m[5]);
-              arr[j + 1] -= loc * rise;
-            }
-        }
+        rollShoe(id, rise);
       },
       foot[1],
     );
@@ -295,42 +278,32 @@ function costume(t, body) {
         let wave = a.wave > 0 && s == -1 ? tween(min(a.wave, 1.9 - a.wave) * 3.1) : 0;
         let b = -s * swing,
           handZ = b * (0.226 + 0.15 * r) + 0.06 + 0.18 * r,
-          elZ = b * 0.13 - 0.058 - 0.057 * r,
-          handH = 0.873 + abs(b) * 0.064 + r * (0.214 + 0.139 * b);
+          handH = 0.844 + abs(b) * 0.077 + r * (0.214 + 0.139 * b);
         let A = [s * 0.201, 1.363, -0.036 * s * swing],
-          B = [s * (0.246 + 0.052 * jump + 0.019 * r), 1.095 + 0.069 * r + 0.06 * abs(swing), elZ],
           D = [s * (0.229 + 0.03 * w + 0.059 * r), handH, handZ];
         if (air > 0) {
-          B[1] += jump * 0.175;
           D[1] += jump * 0.286;
-          B[2] += s * 0.1 * jump;
+
           D[2] += s * 0.113 * jump;
         }
         if (body.mounted) {
-          B = [s * 0.233, 1.116, 0.01];
           D = [s * 0.164, 1.142, 0.403];
         }
         if (wave > 0) {
-          B = [mixAt(B[0], -0.432, wave), mixAt(B[1], 1.319, wave), 0.112];
-          D = [mixAt(D[0], -0.415 + 0.079 * sin(a.wave * 15), wave), mixAt(D[1], 1.58, wave), 0.185];
+          D = [
+            mixAt(D[0], -0.415 + 0.079 * sin(a.wave * 15), wave),
+            mixAt(D[1], 1.646, wave),
+            mixAt(D[2], 0.185, wave),
+          ];
         }
+        const B = elbowPoint(A, D, s, wave);
         let arm = n < 3 ? tone(ivory, 0.84) : coat;
         ball(A[0], 1.349, A[2], 0.081, 0.087, 0.104, arm, 14);
         sleeves(A, B, 0.084, 0.073, arm);
         sleeves(B, D, 0.077, 0.055, arm, true);
         let cuff = D.map((v, j) => mixAt(v, B[j], 0.161));
         beam(cuff, D, 0.061, tone(coat, 0.71), 11, 0.056, 62);
-        if (wave > 0.42) {
-          ball(D[0], D[1] + 0.045, D[2], 0.041, 0.066, 0.029, skin, 9);
-          for (let j = 0; j < 4; j++)
-            beam(
-              [D[0] + (j - 1.5) * 0.017, D[1] + 0.08, D[2]],
-              [D[0] + (j - 1.5) * 0.025, D[1] + 0.15 - 0.01 * abs(j - 1), D[2] + 0.01],
-              0.008,
-              skin,
-              6,
-            );
-        } else palm(D, s, wintry ? 0x52382a : skin, r > 0.5);
+        handPose(B, D, s, wintry ? 0x52382a : skin, body.mounted || r > 0.5, wave);
       }
       const cape = n < 6 || (wintry && !modern);
       if (cape) {
@@ -469,13 +442,21 @@ function costume(t, body) {
         () => {
           let ind = persona,
             m = models[ind],
-            blink = fraction(1 - abs(((t + 1.24) % 4.27) - 0.097) * 10),
             tint = 0xc1ada0,
             pitch = 0.031 * sin(t * 1.41) + 0.039 * r;
-          skinLayer(m[0], 49 + ind, tint, 0, pitch, 1, blink);
-          skinLayer(m[1], 61, 0xd7d3ce, 0, pitch, 1, blink);
+          portraitMotion(
+            ind,
+            t,
+            1.24,
+            tint,
+            pitch,
+            1,
+            tween(min(a.wave, 1.9 - a.wave) * 3),
+            false,
+            w > 0.23,
+          );
           skinLayer(m[2], 55 + ind, ind == 2 || ind === 3 ? 0xebd4bf : 0x806454, 0, pitch, 1, 0, true);
-          eyesAndBrows(ind, pitch, 1, blink);
+
           let mane = [0x36241c, 0x543328, 0x716966, 0x9d8b7b, 0x211916, 0x282222][ind];
           hairLocks(f, mane, t, w);
           if (!f) {
@@ -551,17 +532,7 @@ function costume(t, body) {
               38,
               0.012,
             );
-            for (let s of [-1, 1]) {
-              let k = 0;
-              for (let [x, y, z] of [
-                [0.096, 0.125, 0.061],
-                [0.099, 0.088, 0.06],
-                [0.093, 0.055, 0.05],
-                [0.086, 0.034, 0.036],
-              ]) {
-                ball(x * s, y, z, 0.022, 0.028, 0.022, tone(mane, 0.85 + 0.15 * (k++ % 2)), 10);
-              }
-            }
+            braidTemples(mane, t, w);
           } else if (n < 7) {
             // Gorro de paño con la copa caída y una vuelta de terciopelo.
             drape(
@@ -657,7 +628,7 @@ function costume(t, body) {
           }
           if (f && n >= 4 && n < 13) gatheredHair(mane, red);
         },
-        1.483 + inhale,
+        1.497 + inhale,
       );
     },
     bob,

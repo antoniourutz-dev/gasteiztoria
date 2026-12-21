@@ -270,34 +270,57 @@ function human(p, t, g, near, medium) {
     mid = epoch >= 7 && epoch <= 12,
     skirt = monk || (f && epoch < 13),
     coat = monk ? 0x705038 : col;
-  let sweep = sin(g),
+  let amount = p.lastFoot?.amount ?? (p.len ? 1 : 0),
+    sweep = cos(g - 0.135) * amount,
     walk = !!p.len,
-    hip = 0.899 + (walk ? 0.023 * cos(2 * g) : 0),
+    stride = (1.34 + 0.1 * p.offset) * (1 - min(0.27, 0.63 * abs(p.slope))),
+    hip = 0.899 - 0.018 * amount * cos(2 * g),
     b = hip - 0.89 + 0.003 * sin(t * 3 + i),
     pant = epoch >= 13 ? 0x38485a : old ? 0x554330 : 0x343338;
   if (!skirt || medium)
     for (let s of [-1, 1]) {
-      let x = s * 0.09,
-        off = s * sweep * (skirt ? 0.205 : 0.287),
-        up = walk ? max(0, s * cos(g)) * (0.117 + 0.22 * abs(p.slope)) + p.slope * off : 0,
+      const { z: off, lift, roll } = footCycle(g, s, stride, amount, 0, p.slope);
+      const x = s * (0.09 - 0.016 * amount),
+        up = lift + p.slope * off,
         foot = [x, 0.119 + up, off],
-        knee = [x, 0.485 + up * 0.4, off * 0.52 + up * 1.12 + 0.016];
-      beam([x, hip, 0], knee, 0.099, pant, N, 0.078);
-      beam(knee, foot, 0.079, pant, N, 0.051);
-      form(
+        thigh = [s * 0.09 + 0.016 * sin(g) * amount, hip, 0],
+        knee = hingePoint(
+          thigh,
+          foot,
+          [s * 0.13, 0, 1],
+          0.401 + 0.012 * amount,
+          0.383 + 0.014 * amount,
+        );
+      if (near && !skirt) trouserLeg(thigh, knee, foot, pant, 0.096, 0.056, 8);
+      else {
+        beam(thigh, knee, 0.099, pant, N, 0.078);
+        beam(knee, foot, 0.079, pant, N, 0.051);
+      }
+      at(
         x,
         off,
-        [
-          [0.015 + up, 0.073, 0.136, 0.047],
-          [0.075 + up, 0.074, 0.142, 0.051],
-          [0.127 + up, 0.064, 0.076],
-          [0.176 + up, 0.055, 0.064],
-        ],
-        0x362a23,
-        N,
+        0,
+        () => {
+          const shoeStart = ptr;
+          form(
+            0,
+            0,
+            [
+              [0.015 - 0.119, 0.073, 0.136, 0.047],
+              [0.075 - 0.119, 0.074, 0.142, 0.051],
+              [0.127 - 0.119, 0.064, 0.076],
+              [0.176 - 0.119, 0.055, 0.064],
+            ],
+            0x362a23,
+            N,
+          );
+          if (medium) rollShoe(shoeStart, roll - p.slope);
+        },
+        foot[1],
       );
     }
   if (skirt) {
+    const skirtStart = ptr;
     if (!near && medium)
       for (let k = 0; k < 6; k++) {
         let a = (k * ring) / 6,
@@ -316,10 +339,10 @@ function human(p, t, g, near, medium) {
       0,
       0,
       [
-        [0.112 + b, 0.33, 0.338, 0.043 * sweep, 0.012 * sweep],
-        [0.157 + b, 0.331, 0.337, 0.044 * sweep, 0.012 * sweep],
-        [0.33 + b, 0.296, 0.298, 0.039 * sweep],
-        [0.53 + b, 0.261, 0.234, 0.019 * sweep],
+        [0.112 + b, 0.33, 0.338 + 0.114 * amount, 0.043 * sweep, 0.012 * sweep],
+        [0.157 + b, 0.331, 0.337 + 0.107 * amount, 0.044 * sweep, 0.012 * sweep],
+        [0.33 + b, 0.296, 0.298 + 0.084 * amount, 0.039 * sweep],
+        [0.53 + b, 0.261, 0.234 + 0.067 * amount, 0.019 * sweep],
         [0.83 + b, 0.208, 0.169],
         [0.94 + b, 0.175, 0.135],
         [1.074 + b, 0.157, 0.128],
@@ -328,17 +351,27 @@ function human(p, t, g, near, medium) {
       near ? 40 : N + 3,
       0.107,
     );
-    if (f && !monk && epoch < 13) {
-      for (let j = 0; j < 6; j++) {
-        let a = (j - 3) * 0.33,
-          d = a + 0.33;
-        quad(
-          [sin(a) * 0.292, 0.29 + b, 0.282 * cos(a) + 0.045 * sweep],
-          [sin(d) * 0.292, 0.29 + b, 0.282 * cos(d) + 0.045 * sweep],
-          [sin(d) * 0.16, 1.03 + b, 0.161 * cos(d)],
-          [sin(a) * 0.16, 1.03 + b, 0.161 * cos(a)],
-          shirt,
-        );
+    // El delantal se corta sobre la misma falda. Copiamos la sección frontal
+    // con sus pliegues y un margen mínimo para que no atraviese el tejido.
+    if (f && !monk && near && epoch < 13) {
+      const end = ptr,
+        m = transform;
+      for (let j = skirtStart; j < end; j += 17) {
+        const x = arr[j] - m[0],
+          z = arr[j + 2] - m[1];
+        const angle = atan2(x * m[2] - z * m[3], x * m[3] + z * m[2]);
+        if (abs(angle) > 0.94) continue;
+        const low = min(arr[j + 1], arr[j + 6], arr[j + 11]);
+        if (low < m[4] + (0.32 + b) * m[5]) continue;
+        for (let k = j; k < j + 15; k += 5) {
+          arr[ptr++] = m[0] + (arr[k] - m[0]) * 1.038;
+          arr[ptr++] = arr[k + 1];
+          arr[ptr++] = m[1] + (arr[k + 2] - m[1]) * 1.038;
+          arr[ptr++] = arr[k + 3];
+          arr[ptr++] = arr[k + 4];
+        }
+        buf[ptr++] = shirt;
+        buf[ptr++] = 62;
       }
     }
   }
@@ -410,7 +443,7 @@ function human(p, t, g, near, medium) {
       load = (!p.job && p.role < 2 && !walk && f && s == 1 && epoch < 13) || monk,
       arm = old && !monk ? shirt : coat,
       A = [s * 0.2, 1.373 + b, walk ? -0.038 * s * sweep : 0],
-      B = [s * 0.245, 1.096 + b, swing * 0.51 - 0.043],
+      wave = 0,
       D = [
         s * (load ? 0.13 : 0.234),
         load ? 1.09 + b : 0.849 + b + abs(swing) * 0.24,
@@ -419,19 +452,22 @@ function human(p, t, g, near, medium) {
     if (s < 0 && p.response != null && t > p.response && t < p.response + 1.6) {
       let u = t - p.response,
         c = tween(min(u, 1.6 - u) * 3);
-      B = [mixAt(B[0], -0.426, c), mixAt(B[1], 1.389, c), 0.113];
-      D = [mixAt(D[0], -0.424 + 0.093 * sin(u * 13), c), mixAt(D[1], 1.746, c), 0.167];
+      wave = c;
+      D = [
+        mixAt(D[0], -0.424 + 0.093 * sin(u * 13), c),
+        mixAt(D[1], 1.711 + b, c),
+        mixAt(D[2], 0.167, c),
+      ];
     } else if (p.role >= 2) {
       D = townGesture(p, s, t, b);
-      B = [s * 0.263, 1.065 + (D[1] - 0.94) * 0.31, 0.119];
     } else if (p.job || (s == 1 && walk && env.weather == 2 && epoch >= 8)) {
       if (p.job) D = working(s, t, b);
       else {
         umbrella(p);
         D = [0.175, 1.153, 0.14];
       }
-      B = [0.286 * s, 1.092 + max(0, D[1] - 1.12) * 0.38, 0.144];
     }
+    const B = elbowPoint(A, D, s, wave);
     if (near) {
       if (!monk)
         for (let k of [0.126, 0.158]) {
@@ -451,7 +487,7 @@ function human(p, t, g, near, medium) {
 
       ball(A[0], A[1] - 0.027, A[2], 0.085, 0.081, 0.09, arm, 9);
     }
-    if (near) palm(D, s, skin, load || p.job);
+    if (near) handPose(B, D, s, skin, load || p.job || p.role >= 2, wave);
     else ball(D[0], D[1] - 0.044, D[2], 0.043, 0.069, 0.049, skin, N);
     if (load && !monk && epoch < 13) {
       form(
@@ -720,12 +756,13 @@ function animate(cam, t) {
   for (let { x, z, a, g, p, D } of queue.sort((a, b) => a.D - b.D).slice(0, 22)) {
     if (ptr > 437000 * 17) break;
     p.slope = D < 15 ? inclineAt(x, z, sin(a), cos(a)) : 0;
+    g = paceCitizen(p, x, z, t, g);
     at(
       x,
       z,
-      a + (p.job ? 0 : p.len ? 0.065 * sin(g) : 0.018 * sin(t * 2 + p.i)),
+      a + (p.job ? 0 : p.len ? 0.059 * cos(g) * p.lastFoot.amount : 0.018 * sin(t * 2 + p.i)),
       () => human(p, t, g, D < 10.5 && ptr < 395000 * 17, D < 19),
-      grade(x, z) + 0.023,
+      pavementAt(x, z) + 0.023,
       p.scale,
     );
   }

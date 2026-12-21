@@ -66,6 +66,18 @@ def publish(output):
             if (not row["upper"] or any(not r or set(r)-set("BVM") for r in row["upper"])
                     or not row.get("lower") or set(row["lower"])-set("DWSAG")):
                 raise ValueError(f"Composición inválida en {unit['id']}")
+    # The gallery and the street use the same portal inventory.
+    for unit in units:
+        row=survey[str(unit["id"])]
+        reading=row.get("reading")
+        if sum(map(bool,[reading, row.get("upper"), unit.get("manual")])) != 1:
+            raise ValueError(f"Lectura ausente o duplicada en {unit['id']}")
+        if reading:
+            rows, ground, paint, finish, status=reading
+            if (any(not r or set(r)-set("BVM") for r in rows) or set(ground)-set("DWSAG")
+                or (not row.get("photo"))!=(status=="d") or (not row.get("drawing"))!=(status=="f")
+                or status not in {"d","f","i","p","l"} or not 0<=paint<=0xffffff):
+                raise ValueError(f"Ficha incompleta o incoherente {unit['id']}")
     stops = json.loads((web/"data/almendra.json").read_text(encoding="utf-8"))
     tracks = (web/"src/voice.mjs").read_text()
     if [p["era_idx"] for p in stops["paradas"]] != [0,2,3,4,5,6,7,9,10,14]:

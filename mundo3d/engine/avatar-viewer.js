@@ -22,7 +22,8 @@ function gameLabels() {
     v = views[idx],
     next = views[(idx + 1) % 3];
   $("viewKey").innerHTML = viewGlyphs[idx] + "<span>" + v + "</span><kbd>V</kbd>";
-  $("viewKey").ariaLabel = $("viewKey").title = v + " · Siguiente vista, " + next.toLowerCase() + " (V)";
+  $("viewKey").ariaLabel = $("viewKey").title =
+    v + " · Siguiente vista, " + next.toLowerCase() + " (V)";
   $("roleKey").innerHTML = personIcon + "<span>Personaje</span>";
   $("roleKey").title = $("roleKey").ariaLabel = "Personalizar a " + travellers[player.persona] + " (C)";
   $("dash").setAttribute("aria-pressed", String(fastToggle));
@@ -203,7 +204,7 @@ function closeLook() {
   need = true;
   gameLabels();
 }
-function styleScene(az, faceOnly = false) {
+function styleScene(az, faceOnly = false, motion = 0, t = 0.2) {
   let el = $("rolePhoto"),
     w = el.width,
     h = el.height;
@@ -212,7 +213,19 @@ function styleScene(az, faceOnly = false) {
   blocks = [];
   bulbList = [];
   let saved = { ...player };
-  Object.assign(player, { twist: 0, run: 0, pace: 0, air: 0, impact: 0, wave: 0, phase: 0 });
+  const run = motion === 2 ? 1 : 0,
+    walking = motion === 1 || motion === 2;
+  const phase = walking ? ((t * (run ? 4.25 : 1.55) * ring) / strideLength(run, 0)) % ring : 0;
+  Object.assign(player, {
+    twist: 0,
+    run,
+    pace: walking ? 1 : 0,
+    air: 0,
+    impact: 0,
+    vel: 0,
+    wave: motion === 3 ? max(0, 1.9 - (t % 3.2)) : 0,
+    phase,
+  });
   // Neutral studio, with a solid backdrop and a lit stone floor.
   floorQ(0, 0, -0.01, 65, 65, 0x787981, 2);
   panel(0, -1, -2.14, 25, 11, 0x455b60, 0);
@@ -232,15 +245,18 @@ function styleScene(az, faceOnly = false) {
   engine.climate(-0.51, 1.26, 0, 1, 0.13, 0.57, 0, 0, 0, 1, 0, 1300);
   engine.lightSource(0, 0, 0, 0);
   engine.bake(baseCount, 0, 0);
-  at(0, 0, az, () => costume(0.2, { x: 0, z: 0, preview: true }), 0.039);
-  Object.assign(player, saved);
+  try {
+    at(0, 0, az, () => costume(t, { x: 0, z: 0, preview: true }), 0.039);
+  } finally {
+    Object.assign(player, saved);
+  }
   engine.draw(
     ptr / 17,
     w,
     h,
     0,
     faceOnly ? 1.619 : 1.027,
-    faceOnly ? 0.752 : 2.41,
+    faceOnly ? 0.752 : motion ? 2.87 : 2.53,
     1,
     0,
     1,
@@ -260,7 +276,11 @@ function character() {
   stopTour();
   let old = { ...player },
     ang = -0.29,
-    head = false;
+    head = false,
+    motion = 0,
+    clock = 0.2,
+    frame = 0,
+    lastPaint = 0;
   modal(
     "Vitoria-Gasteiz · " + dates[epoch],
     "Tu personaje",
@@ -268,6 +288,8 @@ function character() {
       button("turnLeft", "↶") +
       button("closer", "Ver rostro") +
       button("turnRight", "↷") +
+      '</div><div class="turns previewMoves" role="group" aria-label="Probar una animación">' +
+      ["Parar", "Andar", "Correr", "Saludar"].map((name, k) => button("pose" + k, name)).join("") +
       '</div></div><div class="tailor">' +
       '<h3>Protagonista</h3><div id="facesGrid">' +
       travellers.map((x, j) => '<button data-hero="' + j + '">' + x + "</button>").join("") +
@@ -312,8 +334,27 @@ function character() {
           String(j === (k === "hero" ? player.persona : k === "dye" ? player.palette : player.mode)),
         );
       });
-    styleScene(ang, head);
+    styleScene(ang, head, motion, clock);
   }
+  function demo(now) {
+    if (!wardrobe || !wd.open || !el.isConnected || !motion) return;
+    if (!document.hidden && now - lastPaint > 41) {
+      clock += min(0.085, (now - lastPaint) * 0.001);
+      lastPaint = now;
+      styleScene(ang, head, motion, clock);
+    }
+    frame = requestAnimationFrame(demo);
+  }
+  function showPose(k) {
+    cancelAnimationFrame(frame);
+    motion = k;
+    clock = k === 3 ? 0.6 : 0.18;
+    lastPaint = performance.now();
+    for (let i = 0; i < 4; i++) $("pose" + i).setAttribute("aria-pressed", String(k === i));
+    repaint();
+    if (k) frame = requestAnimationFrame(demo);
+  }
+  for (let i = 0; i < 4; i++) click("pose" + i, () => showPose(i));
   wd.querySelectorAll("[data-hero]").forEach(
     (b, j) =>
       (b.onclick = () => {
@@ -342,7 +383,7 @@ function character() {
   el.onpointermove = (e) => {
     if (start) {
       ang = start[0] + ((e.clientX - start[1]) * 5) / el.clientWidth;
-      styleScene(ang, head);
+      styleScene(ang, head, motion, clock);
     }
   };
   el.onlostpointercapture = el.onpointercancel = el.onpointerup = () => (start = null);
@@ -366,13 +407,13 @@ function character() {
     ang = -0.29;
     head = false;
     $("closer").textContent = "Ver rostro";
-    repaint();
+    showPose(0);
   });
   click("goPlay", () => {
     wd.close();
     cvs.focus({ preventScroll: true });
   });
-  repaint();
+  showPose(0);
 }
 let padFlags = 0;
 function gamepadInput(dt) {

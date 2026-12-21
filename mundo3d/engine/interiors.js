@@ -324,6 +324,7 @@ function roomBuild() {
       role,
       i,
       offset: i * 0.27,
+      slope: 0,
       dir: i == 0 ? 0.79 : -1.35,
       x: [-3.29, 1.79, 3.61][i],
       z: [-3.227, -0.27, 3.42][i],

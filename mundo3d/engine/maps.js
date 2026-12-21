@@ -304,3 +304,157 @@ function readBuilding() {
 }
 click("readFront", readBuilding);
 click("navCircle", () => mapRoom());
+
+// Misma transformación por hoja que el plano del paseo, a la misma escala
+// a ambos lados. El contorno de referencia siempre pertenece al modelo actual.
+function plotHistory(j, back) {
+  const u = geo.U[j],
+    b = reportMap.get(u.i);
+  const [x, z] = u.q || [b.x, b.z];
+  const options = docs
+    .map((d, i) => '<option value="' + i + '">' + d[1] + " · " + d[2] + "</option>")
+    .join("");
+  modal(
+    "Archivo cartográfico · Manzana " + u.m,
+    u.a,
+    '<div class="pills"><select id="oldSheet" aria-label="Plano a la izquierda">' +
+      options +
+      '</select><select id="newSheet" aria-label="Plano a la derecha">' +
+      options +
+      "</select></div>" +
+      '<canvas id="sheets" width="1000" height="510" style="display:block;width:100%;margin:12px auto 0;border-radius:12px;touch-action:pan-y" aria-label="Comparación de la manzana"></canvas>' +
+      '<input aria-label="Deslizar la comparación" id="sheetsSplit" type="range" min="0" max="100" value="50" style="width:100%;margin:9px 0;accent-color:#934528">' +
+      '<div class="wrap">' +
+      button("layersOut", "Alejar") +
+      button("layersIn", "Acercar") +
+      button("traceBuilding", "Ocultar contorno") +
+      button("plotBack", "Volver a la ficha", true) +
+      "</div>" +
+      '<p class="foot" id="sheetSource" aria-live="polite"></p><p class="foot">Desliza la línea para comparar. El punto indica la dirección aproximada y el borde dibuja el edificio del modelo actual. Puede reunir varias casas. Los planos antiguos tienen desajustes de escala y posición. Permiten interpretar la manzana, pero no determinan el alzado de un portal.</p>',
+  );
+  const canvas = $("sheets"),
+    ctx = canvas.getContext("2d"),
+    split = $("sheetsSplit"),
+    fields = [$("oldSheet"), $("newSheet")],
+    source = $("sheetSource");
+  fields[1].value = "3";
+  let scale = 4.2,
+    outline = true,
+    serial = 0;
+  const sheets = fields.map(() => {
+    const el = document.createElement("canvas");
+    el.width = 1000;
+    el.height = 510;
+    return el;
+  });
+  function paint() {
+    const boundary = 10 * split.value;
+    for (let k = 0; k < 2; k++) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(k ? boundary : 0, 0, k ? 1000 - boundary : boundary, 510);
+      ctx.clip();
+      ctx.drawImage(sheets[k], 0, 0);
+      if (outline && b) {
+        ctx.beginPath();
+        for (const [a, d] of b.p) ctx.lineTo(500 + (a - x) * scale, 255 + (d - z) * scale);
+        ctx.closePath();
+        ctx.fillStyle = "#a44c242e";
+        ctx.fill();
+        ctx.strokeStyle = "#fff6d8";
+        ctx.lineWidth = 5;
+        ctx.stroke();
+        ctx.strokeStyle = "#963b1b";
+        ctx.lineWidth = 2.7;
+        ctx.stroke();
+      }
+      const left = k ? 848 : 18;
+      ctx.fillStyle = "#102e2bee";
+      ctx.fillRect(left, 18, 134, 46);
+      ctx.fillStyle = "#fff9ee";
+      ctx.font = "bold 25px Georgia";
+      ctx.textAlign = "center";
+      ctx.fillText(docs[+fields[k].value][1], left + 67, 49);
+      ctx.restore();
+    }
+    ctx.fillStyle = "#fffbee";
+    ctx.fillRect(boundary - 2, 0, 4, 510);
+    ctx.strokeStyle = "#204840";
+    ctx.strokeRect(boundary - 2, 0, 4, 510);
+    ctx.beginPath();
+    ctx.arc(500, 255, 7, 0, ring);
+    ctx.fillStyle = "#963b1b";
+    ctx.fill();
+    ctx.strokeStyle = "#fff9ef";
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    ctx.fillStyle = "#102e2bee";
+    ctx.fillRect(22, 451, scale * 20 + 26, 45);
+    ctx.fillStyle = "#fff9ee";
+    ctx.fillRect(35, 483, scale * 20, 3);
+    ctx.font = "20px sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("20 m", 35 + scale * 10, 476);
+  }
+  async function refresh() {
+    const id = ++serial;
+    const layers = fields.map((f) => +f.value);
+    source.textContent = "Cargando cartografía…";
+    for (const a of sheets) {
+      const c = a.getContext("2d");
+      c.fillStyle = "#eee6d4";
+      c.fillRect(0, 0, 1000, 510);
+    }
+    paint();
+    await Promise.all(layers.map((i) => loadMap(i).catch(() => null)));
+    if (id !== serial || !canvas.isConnected) return;
+    const credits = [];
+    for (const [k, i] of layers.entries()) {
+      const c = sheets[k].getContext("2d");
+      if (!maps[i]) {
+        credits.push(docs[i][1] + " sin imagen disponible");
+        continue;
+      }
+      const [a, d, e] = geo.warp[i] || geo.matrix;
+      c.save();
+      c.translate(500, 255);
+      c.scale(scale, scale);
+      c.translate(-x, -z);
+      c.transform(...a, ...d, ...e);
+      drawLayers(c, i);
+      c.restore();
+      credits.push(docs[i][1] + " · " + docs[i][3]);
+    }
+    source.textContent = credits.join("  /  ");
+    paint();
+  }
+  for (const field of fields) field.onchange = refresh;
+  split.oninput = paint;
+  function slide(e) {
+    const bounds = canvas.getBoundingClientRect();
+    split.value = String(100 * fraction((e.clientX - bounds.left) / bounds.width));
+    paint();
+  }
+  canvas.onpointerdown = (e) => {
+    canvas.setPointerCapture(e.pointerId);
+    slide(e);
+  };
+  canvas.onpointermove = (e) => {
+    if (canvas.hasPointerCapture(e.pointerId)) slide(e);
+  };
+  click("layersIn", () => {
+    scale = min(17, scale * 1.5);
+    refresh();
+  });
+  click("layersOut", () => {
+    scale = max(2.4, scale / 1.5);
+    refresh();
+  });
+  click("traceBuilding", () => {
+    outline = !outline;
+    $("traceBuilding").textContent = outline ? "Ocultar contorno" : "Ver contorno";
+    paint();
+  });
+  click("plotBack", () => property(j, back));
+  refresh();
+}

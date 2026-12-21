@@ -3,6 +3,12 @@ function applySurvey() {
   for (const unit of geo.U) {
     const record = geo.survey[unit.id];
     if (!record) continue;
+    if (record.reading) {
+      const [top, lower, paint, finish, quality] = record.reading;
+      unit.study = { top, lower, paint, finish, quality };
+      if (top.length) unit.manual = [top, paint, 0, 0];
+      if (lower) lowerLevel[unit.id] = lower;
+    }
     if (record.upper && !unit.manual) {
       unit.manual = [record.upper, record.paint, 0, 0];
       lowerLevel[unit.id] = record.lower;

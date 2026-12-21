@@ -125,19 +125,7 @@ function extras(create) {
     s.addColorStop(1, j == 1 ? "#543e2d" : "#181f25");
     c.fillStyle = s;
     c.fillRect(0, 0, 512, 512);
-    c.fillStyle = "#1b172089";
-    c.beginPath();
-    c.moveTo(0, 180);
-    c.lineTo(112, 97);
-    c.lineTo(390, 161);
-    c.lineTo(512, 91);
-    c.lineTo(512, 512);
-    c.lineTo(0, 512);
-    c.fill();
-    for (let i = 0; i < 32; i++) {
-      c.fillStyle = i % 4 ? "#d8cc9520" : "#221d1828";
-      c.fillRect(0, i * 16, 512, 3);
-    }
+    if(j!==3)glassPatina(c,j);
     if (j == 3) {
       for (let y = -1; y < 11; y++)
         for (let x = -1; x < 10; x++) {

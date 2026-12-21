@@ -41,20 +41,27 @@ const facialDetails = models.map(([skin, eyes], id) => {
   });
   return { eye, brow };
 });
-function eyesAndBrows(id, pitch, width, blink) {
+function eyesAndBrows(id, pitch, width, blink, expression) {
   const { eye, brow } = facialDetails[id],
     color = [0x56352a, 0x563729, 0x726057, 0x7d6757, 0x30201c, 0x37221c][id];
   const co = cos(pitch),
     si = sin(pitch);
   for (const side of [-1, 1]) {
-    const pos = ([x, y, z]) => [x * side * width, y * co - z * si, z * co + y * si];
+    const pos = ([x, y, z]) => {
+      if (y > 0.122) y += expression.brow;
+      return [x * side * width, y * co - z * si, z * co + y * si];
+    };
     for (let i = 1; i < brow.length; i++) {
       let l = brow[i - 1],
         r = brow[i];
       beam(pos(l), pos(r), l[3], tone(color, 1 + i * 0.019), 4, r[3]);
     }
     if (blink < 0.4) {
-      let [x, y, z] = pos([eye[0] - 0.0019 * side, eye[1] + 0.0017, eye[2] + 0.00026]);
+      let [x, y, z] = pos([
+        eye[0] + (0.013 * expression.yaw - 0.0019) * side,
+        eye[1] + 0.0017 + 0.013 * expression.up,
+        eye[2] + 0.00026,
+      ]);
       ball(x, y, z, 0.00098, 0.00098, 0.0008, 0xffecd4, 4);
     }
   }
@@ -89,14 +96,35 @@ function prepareHead(mesh, id) {
             0.153 * orbit -
             0.092 * falloff(0, 0.072, 0.02, 0.008) -
             0.09 * beard -
-            0.09 * fraction((y - 0.14) * 28));
+            0.09 * fraction((y - 0.14) * 28) -
+            0.11 * falloff(0.025, 0.147, 0.079, 0.018) -
+            0.069 * falloff(0.022, 0.048, 0.015, 0.006) +
+            0.042 * falloff(0.009, 0.082, 0.01, 0.018));
     }
   }
-  const data = { light, points: new Float32Array(v.length) };
+  // Los pesos se calculan una sola vez por retrato, antes de rotar la cabeza.
+  const shapes = id >= 49 && id < 55 ? new Float32Array(v.length) : null;
+  if (shapes) {
+    const [ex, ey] = facialDetails[id - 49].eye;
+    for (let i = 0; i < v.length; i += 5) {
+      const x = abs(v[i] / 20000),
+        y = v[i + 1] / 20000,
+        z = v[i + 2] / 20000;
+      if (z < 0.037) continue;
+      const front = tween((z - 0.037) / 0.034);
+      const weight = (a, b, w, h) => front * Math.exp(-(((x - a) / w) ** 2 + ((y - b) / h) ** 2));
+      shapes[i] = front * tween((0.023 - abs(x - ex)) / 0.009) * tween((0.019 - abs(y - ey)) / 0.012);
+      shapes[i + 1] = weight(0.021, 0.048, 0.014, 0.011);
+      shapes[i + 2] = weight(0.047, 0.079, 0.023, 0.021);
+      shapes[i + 3] = front * tween((0.049 - y) / 0.011) * tween((0.067 - x) / 0.035);
+      shapes[i + 4] = weight(ex, 0.133, 0.035, 0.01);
+    }
+  }
+  const data = { light, shapes, points: new Float32Array(v.length) };
   headCache.set(mesh, data);
   return data;
 }
-function skinLayer(mesh, id, tint, yaw, pitch, fit = 1, blink = 0, hair = false) {
+function skinLayer(mesh, id, tint, yaw, pitch, fit = 1, blink = 0, hair = false, expression = null) {
   let [v, f] = mesh,
     m = transform,
     n = v.length / 5;
@@ -104,13 +132,36 @@ function skinLayer(mesh, id, tint, yaw, pitch, fit = 1, blink = 0, hair = false)
     si = sin(pitch),
     A = cos(yaw) * m[2] - sin(yaw) * m[3],
     B = cos(yaw) * m[3] + sin(yaw) * m[2];
-  let { points: P, light } = headCache.get(mesh) || prepareHead(mesh, id);
+  let { points: P, light, shapes } = headCache.get(mesh) || prepareHead(mesh, id);
   for (let i = 0; i < v.length; i += 5) {
     let x = v[i] * 0.00005 * fit,
       y = v[i + 1] * 0.00005,
       z = v[i + 2] * 0.00005;
-    if (blink > 0 && z > 0.065 && abs(y - 0.114) < 0.022 && abs(x) > 0.012 && abs(x) < 0.055)
-      y += blink * (0.112 - y) * 0.83;
+    if (expression && shapes) {
+      const w = shapes[i],
+        corner = shapes[i + 1],
+        cheek = shapes[i + 2],
+        jaw = shapes[i + 3],
+        brow = shapes[i + 4];
+      const { smile, open } = expression;
+      y +=
+        w * (0.1118 - y) * blink +
+        smile * (0.0038 * corner + 0.0019 * cheek) -
+        open * 0.0039 * jaw +
+        expression.brow * brow;
+      x += smile * corner * 0.0027 * (x > 0 ? 1 : -1);
+      z += 0.0016 * smile * (cheek - corner) - open * 0.0009 * jaw + 0.0011 * w * blink;
+    } else if (expression && id === 61) {
+      // Rotate the eyeball around its own centre without flattening the iris.
+      const pivot = (x > 0 ? 1 : -1) * expression.center,
+        dx = x - pivot,
+        dz = z - 0.077,
+        dy = y - 0.114;
+      x = pivot + dx * expression.c + dz * expression.s;
+      const depth = dz * expression.c - dx * expression.s;
+      y = 0.114 + dy * expression.cu + depth * expression.su;
+      z = 0.077 + depth * expression.cu - dy * expression.su - 0.0045 * blink;
+    }
     if (hair && z > 0.048 && y > 0.038 && y < 0.218) {
       let push = fraction((z - 0.048) * 20) * fraction((0.218 - y) * 16);
       x += (x < 0 ? -1 : 1) * 0.055 * push * fraction((0.085 - abs(x)) / 0.06);
@@ -147,6 +198,34 @@ function skinLayer(mesh, id, tint, yaw, pitch, fit = 1, blink = 0, hair = false)
     buf[ptr++] = id;
   }
 }
+function portraitMotion(ind, t, phase, tint, pitch, width, smile, talking, moving) {
+  const time = t + phase,
+    period = 3.63 + 0.59 * sin(phase * 4.2);
+  const dt = (time + period) % period;
+  const blink = dt < 0.072 ? tween(dt / 0.072) : tween((0.207 - dt) / 0.135);
+  // Salto breve de mirada y fijación prolongada entre dos puntos de atención.
+  const n = floor(time / 1.82),
+    s = tween((time / 1.82 - n) * 24);
+  const yaw =
+    mixAt(sin(n * 2.7 + phase), sin((n + 1) * 2.7 + phase), s) * (moving ? 0.068 : 0.14) * (1 - smile);
+  const up = 0.045 * sin(n + phase) * (1 - smile);
+  const expression = {
+    center: facialDetails[ind].eye[0] * width,
+    yaw,
+    up,
+    c: cos(yaw),
+    s: sin(yaw),
+    cu: cos(up),
+    su: sin(up),
+    smile,
+    brow: 0.0025 * smile + 0.0008 * sin(time * 1.72) - 0.0018 * blink,
+    open: talking ? 0.5 + 0.33 * sin(time * 17) + 0.17 * sin(time * 26) : smile * 0.35,
+  };
+  const m = models[ind];
+  skinLayer(m[0], 49 + ind, tint, 0, pitch, width, blink, false, expression);
+  skinLayer(m[1], 61, 0xd7d3ce, 0, pitch, width, blink, false, expression);
+  eyesAndBrows(ind, pitch, width, blink, expression);
+}
 function faceId(p) {
   let index = p.female ? 1 : 0;
   if (p.role == 1) return 2;
@@ -165,11 +244,11 @@ function detailedHead(p, t, f, old, mid, walk, aim) {
     0.045 * sin(phase + t * 1.35) +
     (p.job ? 0.122 + 0.1 * cos(t * 1.52) : 0);
   let width = 0.953 + 0.083 * p.offset;
-  let blink = fraction(1 - abs(((t + phase) % 4.15) - 0.094) * 10);
-  let tint = pickTint(p);
-  skinLayer(m[0], 49 + ind, tint, 0, pitch, width, blink);
-  skinLayer(m[1], 61, 0xd7d3ce, 0, pitch, width, blink);
-  eyesAndBrows(ind, pitch, width, blink);
+  const greet = p.response == null ? 0 : t - p.response;
+  const smile = tween(min(greet, 1.9 - greet) * 3.1);
+  const talking = !walk && p.role === 6 && sin(t * 1.6 + phase) > 0.12;
+  pitch += smile * 0.036 * sin(6.7 * greet);
+  portraitMotion(ind, t, phase, pickTint(p), pitch, width, smile, talking, walk);
   let gray = ind == 2 || ind === 3;
   skinLayer(
     m[2],
@@ -305,31 +384,6 @@ function detailedHead(p, t, f, old, mid, walk, aim) {
 }
 function pickTint(p) {
   return tone(0xc9b7ac, 0.95 + p.offset * 0.12);
-}
-function palm(D, s, skin, pose) {
-  let [x, y, z] = D;
-  ball(x, y - 0.039, z, 0.035, 0.057, 0.044, skin, 9);
-  let i = 0;
-  for (; i < 4; i++) {
-    let b = z - 0.025 + i * 0.016,
-      pt = [x - s * 0.008, y - 0.078, b];
-    beam(
-      pt,
-      [x - s * (pose ? 0.036 : 0.021), y - 0.113 + abs(1 - i) * 0.006, b + 0.008],
-      0.009,
-      skin,
-      6,
-      0.007,
-    );
-  }
-  beam(
-    [x - s * 0.019, y - 0.029, z + 0.025],
-    [x - s * 0.046, y - 0.071, z + 0.035],
-    0.015,
-    skin,
-    6,
-    0.011,
-  );
 }
 function drape(x, z, rows, color, N = 16, folds = 0, t = 62) {
   let p;

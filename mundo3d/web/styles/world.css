@@ -1430,6 +1430,18 @@
   padding: 9px 13px;
   font-size: 13px;
 }
+#wd .previewMoves {
+  flex-wrap: wrap;
+}
+#wd .previewMoves button {
+  padding: 8px 9px;
+  font-size: 12px;
+}
+#wd .previewMoves button[aria-pressed="true"] {
+  color: #fff8e6;
+  background: #163931;
+  border-color: #163931;
+}
 #wd #turnLeft,
 #wd #turnRight {
   font-size: 19px;

@@ -91,7 +91,9 @@ function tripHome(j) {
   let r = geo.U[j];
   if (!r.at) return;
   let present = active.some((b) => b.i === r.i);
-  locate(r.at, epoch, r.a + (present ? "" : " · Emplazamiento actual"));
+  if (r.id === 67843 && epoch >= 7) visitPhoto("corcuera");
+  else if (r.id === 67724 && epoch === 12) visitPhoto("ochoa");
+  else locate(r.at, epoch, r.a + (present ? "" : " · Emplazamiento actual"));
   selectedHome = j;
   updateGuide();
 }
@@ -274,6 +276,12 @@ function property(j, back = false) {
         ? button("homeGo", present ? "Ver en la calle" : "Ir a este punto", true)
         : button("aroundGo", "Visitar la manzana", true)) +
       button("inspectSingle", "Girar fachada 3D", true) +
+      (located ? button("plotSheets", "Comparar planos") : "") +
+      (u.id === 67843
+        ? button("periodSource", "Foto de 1959")
+        : u.id === 67724
+          ? button("periodSource", "Ochoa · 1955")
+          : "") +
       button("homeBack", back ? "Volver a resultados" : "Buscar otra fachada") +
       '</div><h3>Lectura de la ficha municipal</h3><p class="foot">' +
       modelType(u) +
@@ -299,6 +307,11 @@ function property(j, back = false) {
       "</div>",
   );
   click("inspectSingle", () => singleModel(j));
+  if (located) click("plotSheets", () => plotHistory(j, back));
+  if ($("periodSource"))
+    click("periodSource", () =>
+      archiveWalk(refs.findIndex((r) => r.id === (u.id === 67843 ? "correria-14" : "tienda-34816"))),
+    );
   if (located) {
     click("homeGo", () => tripHome(j));
     click("homeMap", () => mapRoom(u.q, j));

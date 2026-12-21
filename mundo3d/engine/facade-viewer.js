@@ -1,5 +1,25 @@
 function modelType(u) {
   const s = geo.survey[u.id];
+  if (u.id === 67843)
+    return "Frente de Correría interpretado con la ficha. En la calle se recrea también el lateral fotografiado en 1959";
+  if (u.study) {
+    const { top, lower, quality } = u.study;
+    const label = {
+      l: "Foto y alzado cotejados",
+      p: "Lectura parcial de planta o frente",
+      i: "Vista ambigua · composición interpretada",
+      f: "Solo foto · composición aproximada",
+      d: "Solo dibujo · composición aproximada",
+    }[quality];
+    if (!top.length && !lower) return label + " · Sin huecos legibles, modelo por analogía";
+    return (
+      label +
+      (top.length
+        ? " · " + top.length + " plantas altas interpretadas · " + top.join("").length + " huecos altos"
+        : " · Sin lectura de plantas altas") +
+      (lower ? " · " + lower.length + " huecos a ras de calle" : " · Planta baja sin documentar")
+    );
+  }
   if (s?.upper)
     return (
       "Alzado revisado individualmente · " +

@@ -84,6 +84,32 @@ def main():
         record=rows[int(ident)]
         assert "upper" not in record and record.get('drawing') and record.get('photo'),ident
         record.update(upper=upper.split('/'),lower=lower,paint=int(paint,16))
+    # New readings keep the part actually visible separate from missing storeys.
+    # Combine the observed finish with the individual highlight and dark values.
+    palette = dict(a="d4a36a", c="e7d2ab", r="b86650", s="c6b499", p="daa48d",
+                   w="e7decb", t="be805f", g="a7a49b", b="b4745e", m="ab8b6a")
+    done = {u['id'] for u in city['U'] if u.get("manual") or rows[u['id']].get("upper")}
+    for line in (ROOT/'tools/lecturas.tsv').read_text().splitlines():
+        if line.startswith('#') or not line: continue
+        key, top, lower, finish, quality = line.split()
+        key=int(key)
+        assert key not in done and quality in ('l','p','i','f','d'), key
+        done.add(key)
+        record=rows[key]
+        assert bool(record.get('photo'))==(quality!='d'), key
+        assert bool(record.get('drawing'))==(quality!='f'), key
+        top=[] if top=='-' else top.split('/')
+        lower='' if lower=='-' else lower
+        assert all(r and not set(r)-set("VBM") for r in top) and not set(lower)-set("DWASG"),key
+        rgb = int(palette[finish],16)
+        light = record.get("light",rgb)
+        def shade(k):
+            source = (rgb >> k)&255
+            value = (light >> k)&255
+            return round(.81*source + .19*min(250,max(source-62,value+30)))
+        paint = (shade(16)<<16) + (shade(8)<<8) + shade(0)
+        record.update(reading=[top,lower,paint,finish,quality])
+    assert done == set(rows)
     for k in ['photo','drawing','light','g','upper']:
         print(k,sum(bool(v.get(k)) for v in rows.values()))
     print('both',sum(bool(v.get('photo') and v.get('drawing')) for v in rows.values()))
