@@ -63,6 +63,23 @@ const AtlasUI = (() => {
   function mount() {
     collections();
     const paths = tag('div','','atlasLinks');
+    const go3d = tag('a',t('Ver este punto en 3D','Ikusi puntu hau 3Dn')+' ↗');
+    go3d.href = '/3d?lang='+lang;
+    go3d.addEventListener('click', () => {
+      const c = camera();
+      const [u,v] = photoXY(c.center.lng, c.center.lat);
+      const yr = parseInt(right.value, 10) || 2025;
+      const era = yr <= 1848 ? '1848' : yr <= 1900 ? '1888' : yr <= 1945 ? '1932' : yr <= 1965 ? '1956' : yr <= 1983 ? '1977' : yr <= 1998 ? '1991' : '2025';
+      go3d.href = '/3d?'+new URLSearchParams({lang,era,u:u.toFixed(5),v:v.toFixed(5)});
+    });
+    const goCorner = tag('a',t('Biografía de esta esquina','Izkina honen biografia')+' →');
+    goCorner.href = '/esquina?lang='+lang;
+    goCorner.addEventListener('click', () => {
+      const c = camera();
+      const [u,v] = photoXY(c.center.lng, c.center.lat);
+      goCorner.href = '/esquina?'+new URLSearchParams({lang,u:u.toFixed(5),v:v.toFixed(5)});
+    });
+    paths.append(go3d, goCorner);
     for (const [hash,es,eu] of [['istorioak','Historias','Istorioak'],['argazkiak','Fototeca','Argazkitegia'],
       ['erakusketa','Exposición','Erakusketa'],['bilduma','Fichas','Fitxak'],
       ['egunez','Hemeroteca','Hemeroteka'],['koadernoak','Cuadernos','Koadernoak']]) {

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="eu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zure izkinaren biografia · La biografía de tu esquina · Gasteiztoria</title>
+<meta name="description" content="Descubre qué había en cualquier calle, plaza o esquina de Vitoria-Gasteiz en 1888, 1932, 1958, 1977 y hoy, con fuentes históricas y postal descargable.">
+<link rel="canonical" href="https://gasteiztoria.vercel.app/esquina">
+<meta property="og:type" content="website">
+<meta property="og:title" content="La biografía de tu esquina · Vitoria-Gasteiz | Gasteiztoria">
+<meta property="og:description" content="Compara tu calle en 1932, 1958, 1977 y 2025, consulta los hitos y fotos de archivo a pocos metros y descarga tu postal histórica.">
+<meta property="og:url" content="https://gasteiztoria.vercel.app/esquina">
+<meta property="og:image" content="https://gasteiztoria.vercel.app/city/photos/virgen-blanca.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f8f6ef">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/records.css">
+<link rel="stylesheet" href="/esquina.css">
+<script defer src="/global-search.js"></script>
+<script defer src="/evidence.js"></script>
+<script defer src="/esquina.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"La biografía de tu esquina · Gasteiztoria","url":"https://gasteiztoria.vercel.app/esquina","applicationCategory":"EducationalApplication","inLanguage":["es","eu"],"description":"Herramienta interactiva para explorar la evolución histórica de cualquier calle o esquina de Vitoria-Gasteiz entre 1888 y 2025 con fotografía aérea y fuentes documentales."}</script>
+</head>
+<body class="record-page esquina-page">
+<a href="#content" class="jump">Edukira joan / Saltar al contenido</a>
+<header>
+  <div class="record-bar">
+    <a class="wordmark" id="esqHomeLogo" href="/?lang=eu#hasiera"><img src="/favicon.svg" width="38" height="38" alt="">Gasteiztoria</a>
+    <nav id="navigation" aria-label="Gasteiztoria">
+      <a id="esqNavAtlas" href="/atlas-02?lang=eu">2D Atlasa</a>
+      <a id="esqNav3d" href="/3d?lang=eu">3D Atlasa</a>
+      <a id="esqNavDocs" href="/eu/dokumentuak">Dokumentuak</a>
+      <a id="esqNavRecords" href="/eu/fitxak">Fitxak</a>
+      <a id="esqNavHome" href="/?lang=eu">Hasiera</a>
+    </nav>
+    <div class="record-actions">
+      <button type="button" class="gt-search-trigger" data-global-search aria-label="Buscar en Gasteiztoria" aria-haspopup="dialog">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+        <span>Buscar</span><kbd>Ctrl K</kbd>
+      </button>
+      <div class="esq-lang-bar" role="group" aria-label="Hizkuntza / Idioma">
+        <button type="button" id="langEuBtn" aria-pressed="true" lang="eu">EU</button>
+        <button type="button" id="langEsBtn" aria-pressed="false" lang="es">ES</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="content">
+  <section class="esq-hero" aria-labelledby="esqH1">
+    <p class="esq-eyebrow" id="esqEyebrow">Denboraren makina kalez kale</p>
+    <h1 id="esqH1">Zure izkinaren biografia</h1>
+    <p class="esq-lead" id="esqLead"></p>
+
+    <div class="esq-search-bar">
+      <div class="esq-input-wrap">
+        <input id="esqInput" type="search" autocomplete="off" spellcheck="false" aria-autocomplete="list" aria-controls="esqDropdown">
+        <button type="button" id="esqClearBtn" class="esq-clear-btn" aria-label="Limpiar / Garbitu" hidden>×</button>
+        <ul id="esqDropdown" class="esq-dropdown" role="listbox" hidden></ul>
+      </div>
+      <button type="button" id="esqGpsBtn" class="esq-gps-btn">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/><circle cx="12" cy="12" r="7"/></svg>
+        <span id="esqGpsText">Hemen nago</span>
+      </button>
+    </div>
+
+    <p id="esqStatus" class="esq-status" role="status" aria-live="polite"></p>
+
+    <div class="esq-picks" id="esqPicks">
+      <span class="esq-picks-label" id="esqPicksLabel">Probatu izkina bat:</span>
+    </div>
+  </section>
+
+  <section class="esq-dossier" id="esqDossier" hidden aria-live="polite">
+    <div class="esq-corner-head">
+      <div class="esq-corner-title">
+        <h2 id="esqCornerName"></h2>
+        <div class="esq-corner-meta" id="esqCornerMeta"></div>
+        <p class="esq-street-hist" id="esqStreetHist" hidden></p>
+      </div>
+      <div class="esq-corner-actions">
+        <a id="esqOpenAtlas" class="esq-btn primary" href="/atlas-02">Abrir en Atlas 2D</a>
+        <a id="esqOpen3d" class="esq-btn" href="/3d">Ver en 3D</a>
+      </div>
+    </div>
+
+    <div class="esq-comparator-card">
+      <div class="esq-comp-controls">
+        <div class="esq-year-tabs" id="esqYearTabs" role="group" aria-label="Año histórico / Urte historikoa"></div>
+        <div class="esq-zoom-tabs" role="group" aria-label="Escala / Eskala">
+          <button type="button" id="esqZoomClose" aria-pressed="true">Izkina (~460 m)</button>
+          <button type="button" id="esqZoomWide" aria-pressed="false">Auzoa (~920 m)</button>
+        </div>
+      </div>
+
+      <div class="esq-stage" id="esqStage">
+        <canvas id="esqCanvasNow" aria-hidden="true"></canvas>
+        <canvas id="esqCanvasPast" aria-hidden="true"></canvas>
+        <span class="esq-badge-year left" id="esqPastBadge">1958</span>
+        <span class="esq-badge-year right" id="esqNowBadge">2025</span>
+        <span class="esq-scale-bar" id="esqScale">100 m</span>
+        <div class="esq-divider" id="esqDivider"><span class="esq-handle" aria-hidden="true">‹ ›</span></div>
+        <input type="range" id="esqRange" class="esq-range" min="5" max="95" value="50" aria-valuemin="5" aria-valuemax="95" aria-valuenow="50" aria-label="Iraganaren eta 2025aren arteko banatzailea">
+      </div>
+
+      <div class="esq-comp-foot">
+        <p class="esq-credit" id="esqCredit"></p>
+        <div class="esq-share-row">
+          <button type="button" id="esqMakePostcard" class="esq-btn primary">Sortu PNG postala (1200×630)</button>
+          <button type="button" id="esqCopyLink" class="esq-btn">Kopiatu esteka</button>
+          <span class="esq-share-status" id="esqShareStatus" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <div class="esq-postcard-box" id="esqPostcardBox" hidden>
+        <img id="esqPostcardImg" alt="">
+        <div class="esq-postcard-actions">
+          <button type="button" id="esqSavePng" class="esq-btn primary">Deskargatu PNGa</button>
+          <button type="button" id="esqSharePng" class="esq-btn" hidden>Partekatu postala</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="esq-grid">
+      <section aria-labelledby="esqNearbyTitle">
+        <h2 class="esq-section-title" id="esqNearbyTitle"></h2>
+        <div class="esq-cards" id="esqNearbyList"></div>
+      </section>
+      <section aria-labelledby="esqPhotosTitle">
+        <h2 class="esq-section-title" id="esqPhotosTitle"></h2>
+        <div class="esq-cards" id="esqPhotoList"></div>
+      </section>
+    </div>
+
+    <section class="esq-3d-strip" aria-labelledby="esq3dStripTitle">
+      <h2 class="esq-section-title" id="esq3dStripTitle"></h2>
+      <p id="esq3dStripDesc"></p>
+      <div class="esq-era-chips" id="esqEraChips"></div>
+    </section>
+  </section>
+</main>
+</body>
+</html>

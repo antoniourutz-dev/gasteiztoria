@@ -20,6 +20,29 @@ VISIT = {'es': ('es/vitoria-en-10-minutos', 'Documentos que hicieron la ciudad',
          'eu': ('eu/gasteiz-10-minutuan', 'Hiriak egin zituzten dokumentuak',
                 'Hiria aldatu zuten hogei dokumentu, istorio gisa kontatuta.')}
 
+DOC_3D_ERA = {
+    'la-factura-que-nos-dio-nombre': ('1025', None),
+    'el-dia-en-que-gasteiz-se-llamo-vitoria': ('1181', 'muralla'),
+    'el-pergamino-muneca-rusa': ('1256', None),
+    'las-nueve-aldeas-viejas': ('1256', None),
+    'la-entrega-voluntaria': ('1431', None),
+    'la-ciudad-que-se-apuntaba-a-si-misma': ('1431', None),
+    'de-villa-a-ciudad': ('1431', 'catedral-vieja'),
+    'el-machete-y-la-promesa': ('1431', 'san-miguel'),
+    'el-pacto-que-guardo-una-colina': ('1431', 'juderia'),
+    'cuando-armentia-perdio-su-corona': ('1600', 'catedral-vieja'),
+    'el-papa-que-se-entero-en-vitoria': ('1600', None),
+    'la-ciudad-se-da-un-reglamento': ('1600', None),
+    'los-caballeritos-y-la-ilustracion': ('1600', None),
+    'la-plaza-que-cosio-dos-ciudades': ('1812', 'plaza-nueva'),
+    'el-mapa-del-enemigo-y-la-batalla': ('1812', 'virgen-blanca'),
+    'la-ciudad-dibujada-y-desamortizada': ('1848', 'florida'),
+    'el-ano-en-que-llego-el-tren-y-el-obispo': ('1888', 'estacion'),
+    'la-ciudad-medida-al-metro': ('1888', 'dato'),
+    'la-catedral-de-dos-generaciones': ('1932', 'catedral-nueva'),
+    'alava-desde-el-aire': ('1956', None),
+}
+
 
 def load():
     data = json.loads(DATA.read_text())
@@ -65,7 +88,7 @@ def extend_sitemap(out, items):
                 ET.SubElement(url, f'{{{xhtml}}}link', rel='alternate',
                               hreflang=alt_lang, href=ORIGIN + alt_path)
             added += 1
-    for standalone in ('/atlas-02', '/3d'):
+    for standalone in ('/atlas-02', '/3d', '/esquina'):
         if not (out / (standalone.lstrip('/') + '.html')).is_file():
             continue
         loc = ORIGIN + standalone
@@ -89,6 +112,7 @@ def extend_sitemap(out, items):
 def generate(out):
     data = load()
     items = data['items']
+    total = len(items)
     for lang in ('es', 'eu'):
         title = data['series']['title'][lang]
         intro = data['series']['intro'][lang]
@@ -97,8 +121,11 @@ def generate(out):
             f'<a href="{ROUTES["documentos"][lang]}/{i["slug"]}">{h(i["title"][lang])}</a></li>'
             for i in items)
         body = (f'<h1>{h(title)}</h1><p>{h(intro)}</p>'
-                f'<ol class="directory">{rows}</ol>'
-                f'<p><a href="/3d?lang={lang}">{"Verlo en 3D: de aldea a ciudad" if lang == "es" else "Ikusi 3Dn: herrixkatik hirira"}</a></p>')
+                f'<div class="gt-record-actions">'
+                f'<a class="atlas-btn" href="/3d?lang={lang}">{"Verlo en 3D: de aldea a ciudad" if lang == "es" else "Ikusi 3Dn: herrixkatik hirira"} ↗︎</a>'
+                f'<a class="gt-action-btn" href="/esquina?lang={lang}">{"La biografía de tu esquina" if lang == "es" else "Zure izkinaren biografia"} →</a>'
+                f'</div>'
+                f'<ol class="directory">{rows}</ol>')
         index_ld = {'@context': 'https://schema.org', '@type': 'CollectionPage',
                     'name': title, 'url': ORIGIN + ROUTES['documentos'][lang],
                     'inLanguage': lang, 'description': intro}
@@ -106,31 +133,91 @@ def generate(out):
             frame(lang, '', title, intro, body, family='documentos', ld_json=index_ld))
         for pos, item in enumerate(items):
             paras = ''.join(f'<p>{h(p)}</p>' for p in item['paragraphs'][lang])
+            era3d, place3d = DOC_3D_ERA.get(item['slug'], ('1431', None))
+            url_3d = f'/3d?lang={lang}&amp;era={era3d}' + (f'&amp;place={place3d}' if place3d else '')
+            guide_slug = item['guides'][0]['slug'] if item.get('guides') else None
+            if guide_slug:
+                url_atlas = f'/atlas-02?lang={lang}&amp;place={guide_slug}'
+            elif era3d in ('1848', '1888', '1932', '1956'):
+                atlas_yr = '1958' if era3d == '1956' else era3d
+                url_atlas = f'/atlas-02?lang={lang}&amp;right={atlas_yr}'
+            else:
+                url_atlas = f'/atlas-02?lang={lang}'
+            step_label = (f'Crónica {pos + 1} de {total}' if lang == 'es' else f'{pos + 1} / {total} kronika')
+            badge_label = ('Documento de archivo' if lang == 'es' else 'Artxiboko dokumentua')
+            chronicle_bar = (
+                f'<div class="gt-chronicle-bar">'
+                f'<span class="gt-chronicle-step">{h(step_label)} · {h(item["years"])}</span>'
+                f'<span class="gt-traffic is-documented"><i aria-hidden="true"></i>{h(badge_label)}</span>'
+                f'</div>'
+            )
+            actions_bar = (
+                f'<div class="gt-record-actions">'
+                f'<a class="atlas-btn" href="{url_3d}">'
+                f'{"Ver este momento en 3D" if lang == "es" else "Ikusi une hau 3Dn"} ({h(era3d)}) ↗︎</a>'
+                f'<a class="gt-action-btn" href="{url_atlas}">'
+                f'{"Explorar en el Atlas 2D" if lang == "es" else "Arakatu 2D Atlasean"} ↗︎</a>'
+                f'</div>'
+            )
             guides = ''
             if item['guides']:
                 links = ' · '.join(
                     f'<a href="{GUIDES[lang]}{g["slug"]}">{h(g["name"][lang])}</a>'
                     for g in item['guides'])
                 label = 'Delante del edificio' if lang == 'es' else 'Eraikinaren aurrean'
-                guides = f'<p>{label}: {links}</p>'
-            nav = []
+                guides = f'<p><strong>{label}:</strong> {links}</p>'
+            item_url = ORIGIN + ROUTES['documentos'][lang] + '/' + item['slug']
+            cite_text = (
+                f"Gasteiztoria, «{item['title'][lang]}» ({item['years']}), en {title}. "
+                f"{item['source'][lang]}. Disponible en {item_url}"
+                if lang == 'es' else
+                f"Gasteiztoria, «{item['title'][lang]}» ({item['years']}), hemen: {title}. "
+                f"{item['source'][lang]}. Eskuragarri hemen: {item_url}"
+            )
+            evidence_box = (
+                f'<details class="gt-evidence"><summary>{"Cómo sabemos esto" if lang == "es" else "Nola dakigu hau?"}</summary>'
+                f'<div class="gt-evidence-body">'
+                f'<p><strong>{"Fuente archivística" if lang == "es" else "Artxibo-iturria"}:</strong> {h(item["source"][lang])}</p>'
+                f'{guides}'
+                f'<button type="button" class="gt-cite-btn" data-copy-cite="{h(cite_text)}" '
+                f'data-copied-label="{"Cita copiada" if lang == "es" else "Aipua kopiatuta"}">'
+                f'{"Copiar cita académica" if lang == "es" else "Kopiatu aipu akademikoa"}</button>'
+                f'</div></details>'
+            )
+            nav_cards = []
             if pos:
                 prev = items[pos - 1]
-                nav.append(f'<a href="{ROUTES["documentos"][lang]}/{prev["slug"]}">'
-                           f'← {h(prev["title"][lang])} ({h(prev["years"])})</a>')
-            nav.append(f'<a href="{ROUTES["documentos"][lang]}">{h(title)}</a>')
-            if pos + 1 < len(items):
+                nav_cards.append(
+                    f'<a href="{ROUTES["documentos"][lang]}/{prev["slug"]}">'
+                    f'<small>← {"Anterior" if lang == "es" else "Aurrekoa"} · {h(prev["years"])}</small>'
+                    f'<span>{h(prev["title"][lang])}</span></a>'
+                )
+            else:
+                nav_cards.append('<span></span>')
+            nav_cards.append(
+                f'<a class="is-center" href="{ROUTES["documentos"][lang]}">'
+                f'<small>{"Índice de la serie" if lang == "es" else "Sailaren aurkibidea"}</small>'
+                f'<span>{h(title)}</span></a>'
+            )
+            if pos + 1 < total:
                 nxt = items[pos + 1]
-                nav.append(f'<a href="{ROUTES["documentos"][lang]}/{nxt["slug"]}">'
-                           f'{h(nxt["title"][lang])} ({h(nxt["years"])}) →</a>')
-            body = (f'<p class="era">{h(item["years"])}</p>'
-                    f'<h1>{h(item["title"][lang])}</h1>{paras}'
+                nav_cards.append(
+                    f'<a class="is-next" href="{ROUTES["documentos"][lang]}/{nxt["slug"]}">'
+                    f'<small>{"Siguiente" if lang == "es" else "Hurrengoa"} · {h(nxt["years"])} →</small>'
+                    f'<span>{h(nxt["title"][lang])}</span></a>'
+                )
+            else:
+                nav_cards.append('<span></span>')
+            body = (f'<article><a class="return" href="{ROUTES["documentos"][lang]}">← {h(title)}</a>'
+                    f'{chronicle_bar}'
+                    f'<h1>{h(item["title"][lang])}</h1>'
+                    f'{actions_bar}{paras}'
+                    f'{evidence_box}'
                     f'<p><small>{h(item["source"][lang])}</small></p>{guides}'
-                    f'<nav aria-label="{h(title)}">{" · ".join(nav)}</nav>')
+                    f'<nav class="gt-chronicle-nav" aria-label="{h(title)}">{"".join(nav_cards)}</nav></article>')
             summary = item['paragraphs'][lang][0]
             if len(summary) > 165:
                 summary = summary[:162].rsplit(' ', 1)[0] + '…'
-            item_url = ORIGIN + ROUTES['documentos'][lang] + '/' + item['slug']
             item_ld = {'@context': 'https://schema.org', '@graph': [
                 {'@type': 'Article', 'headline': item['title'][lang], 'name': item['title'][lang],
                  'url': item_url, 'inLanguage': lang, 'description': summary,

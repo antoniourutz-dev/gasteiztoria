@@ -8,6 +8,7 @@
 <meta property="og:image" content="https://gasteiztoria.vercel.app/1888.webp">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#fcfaf4">
+<link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/tokens.css">
 <link rel="stylesheet" href="vendor/maplibre-5.15.0/maplibre-gl.css" integrity="sha384-mnM9NG1099tBMNxdDQNDKIxYcn/fmqQXFJvbT5l1MsrWvzfxBEffceBsw75/cW2R" crossorigin="anonymous">
 <style>#lab #catalogPanel{display:block;position:absolute;z-index:5;right:14px;top:82px;width:min(368px,43vw);max-height:calc(100% - 112px);box-sizing:border-box;overflow:auto;overscroll-behavior:contain;padding:0 16px 16px;font:15px/1.45 system-ui;overflow-wrap:anywhere}
@@ -750,6 +751,15 @@ function openStory(e,fly=true,walk=null){
   for(const item of lookup.linked?.(e.id)||[])info.append(action('↗ '+item.label,item.pick,'row linkedDraft'));
  }
  if(!district)rows(districts.filter(d=>inside(e.anchor,d.ring)));
+ if(Array.isArray(e.anchor)&&e.anchor.length===2){
+  const phaseEra={origenes:'1025',medieval:'1431',neoclasica:'1812',ensanche:'1888',industrial:'1977',reciente:'2025'};
+  const era3d=phaseEra[e.phase]||(parseInt(right.value,10)<=1848?'1848':parseInt(right.value,10)<=1900?'1888':parseInt(right.value,10)<=1965?'1956':'2025');
+  const go3d=tag('a',t('Ver este punto en 3D','Ikusi puntu hau 3Dn')+' ↗');
+  go3d.href='/3d?'+new URLSearchParams({lang,era:era3d,u:e.anchor[0].toFixed(5),v:e.anchor[1].toFixed(5)});
+  const goCorner=tag('a',t('Biografía de esta esquina','Izkina honen biografia')+' →');
+  goCorner.href=!district&&!photo?'/esquina?'+new URLSearchParams({lang,place:e.id}):'/esquina?'+new URLSearchParams({lang,u:e.anchor[0].toFixed(5),v:e.anchor[1].toFixed(5),name:nameOf(e)});
+  info.append(go3d,goCorner);
+ }
  info.append(action(t('Volver al índice','Itzuli aurkibidera'),index));
  streetLink(lng,lat);
  if(fly)map.easeTo({center:ll(e.anchor),zoom:district?14.5:16.2,pitch:0,duration:450,offset:AtlasUI.cardOffset()});

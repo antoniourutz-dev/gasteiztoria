@@ -31,6 +31,7 @@ PILLARS = [
     ('Atlas','Atlasa',[
         ('atlas-02','Explorar el atlas','Arakatu atlasa'),
         ('/3d','De aldea a ciudad en 3D','Herrixkatik hirira 3Dn'),
+        ('/esquina','La biografía de tu esquina','Zure izkinaren biografia'),
         ('#lehen','Antes y ahora','Lehen eta orain')]),
     ('Historias','Istorioak',[
         ('#istorioak','Historias','Istorioak'),
@@ -45,6 +46,24 @@ PILLARS = [
     ('Cuadernos y paseos','Koadernoak eta ibilaldiak',[
         ('#koadernoak','Cuadernos','Koadernoak'),('#ibilaldiak','Paseos','Ibilaldiak')])
 ]
+
+PHASE_3D_ERA = {
+    'origenes': '1025',
+    'medieval': '1431',
+    'neoclasica': '1812',
+    'ensanche': '1888',
+    'industrial': '1977',
+    'reciente': '2025',
+}
+
+LANDMARKS_3D = {
+    'hallazgos', 'muralla', 'fray', 'santa', 'escuelas', 'correria', 'zapateria',
+    'herreria', 'cuchilleria', 'pintoreria', 'juderia', 'catedral-vieja', 'san-miguel',
+    'san-pedro', 'san-vicente', 'convento-san-francisco-restos', 'plaza-nueva',
+    'arquillos', 'virgen-blanca', 'florida', 'provincia', 'dato', 'estacion',
+    'catedral-nueva', 'zaramaga', 'ariznabarra', 'abetxuko', 'plaza-fueros',
+    'fabrica-michelin', 'salburua', 'zabalgana', 'ataria', 'artium',
+}
 
 
 def anchor_to_wgs84(anchor):
@@ -78,6 +97,9 @@ def nav(lang=None):
             elif path=='/3d':
                 href=f'/3d?lang={lang}' if lang else '/3d?lang=eu'
                 attr='' if lang else ' data-lang-es-href="/3d?lang=es"'
+            elif path=='/esquina':
+                href=f'/esquina?lang={lang}' if lang else '/esquina?lang=eu'
+                attr='' if lang else ' data-lang-es-href="/esquina?lang=es"'
             elif path=='documentos':
                 href=ROUTES['documentos'][lang] if lang else ROUTES['documentos']['eu']
                 attr='' if lang else f' data-lang-es-href="{ROUTES["documentos"]["es"]}"'
@@ -117,8 +139,8 @@ def frame(lang,slug,title,summary,body,image='',family='records',route_return=Fa
 <meta property="og:title" content="{title}"><meta property="og:description" content="{summary}">
 <meta property="og:url" content="{canonical}"><meta property="og:locale" content="{locale}"><meta property="og:type" content="{'article' if slug and family not in ('walks','councils','notebooks') else 'website'}">{meta}
 <meta name="twitter:card" content="{tw_card}">
-<link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/tokens.css"><link rel="stylesheet" href="/toponimia.css">
-<link rel="stylesheet" href="/records.css"><script defer src="/pillars.js"></script><script defer src="/global-search.js"></script>{return_script}{jsonld_tag(ld_json)}
+<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/tokens.css"><link rel="stylesheet" href="/toponimia.css">
+<link rel="stylesheet" href="/records.css"><script defer src="/pillars.js"></script><script defer src="/global-search.js"></script><script defer src="/evidence.js"></script>{return_script}{jsonld_tag(ld_json)}
 </head><body class="record-page">
 <a href="#content" class="jump">{t('Saltar al contenido','Edukira joan')}</a>
 <header><div class="record-bar"><a class="wordmark" href="/?lang={lang}#hasiera"><img src="/favicon.svg" width="38" height="38" alt="">Gasteiztoria</a>
@@ -139,6 +161,7 @@ def record(lang,phase,row,sources,photo,names,guide=None,route_return=False):
     if len(intro)>165: intro=intro[:162].rsplit(' ',1)[0]+'…'
     shown=set()
     refs=[]
+    ref_labels=[]
     for key in (row['source'],row.get('source2'),*row.get('moreSources',[])):
         if not key: continue
         url,label=sources[key]
@@ -146,6 +169,7 @@ def record(lang,phase,row,sources,photo,names,guide=None,route_return=False):
         if urlsplit(url).scheme!='https' or not urlsplit(url).hostname:
             raise ValueError('Review source '+key)
         shown.add(url)
+        ref_labels.append(label[lang])
         refs.append(f'<li><a href="{esc(url)}">{esc(label[lang])} ↗︎</a></li>')
     if row.get('citation'): refs.append('<li>'+esc(row['citation'])+'</li>')
     figure=image=''
@@ -161,21 +185,60 @@ def record(lang,phase,row,sources,photo,names,guide=None,route_return=False):
 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">{esc(asset['license'])}</a></figcaption></figure>"""
     guide_summary=render_summary(lang,guide) if guide else ''.join('<p>'+esc(p)+'</p>' for p in text)
     guide_sections=render_sections(lang,guide) if guide else ''
-    atlas_link=(f'<a class="atlas-btn" href="/atlas-02?lang={lang}&amp;place={slug}&amp;layer={phase["id"]}">'
-                f'{t("Ver en el atlas","Ikusi atlasean")} ↗︎</a>')
+    era3d=PHASE_3D_ERA.get(phase['id'],'1888')
+    anchor=row.get('anchor')
+    if slug in LANDMARKS_3D:
+        url_3d=f'/3d?lang={lang}&amp;era={era3d}&amp;place={slug}'
+    elif isinstance(anchor,(list,tuple)) and len(anchor)==2:
+        url_3d=f'/3d?lang={lang}&amp;era={era3d}&amp;u={anchor[0]:.5f}&amp;v={anchor[1]:.5f}'
+    else:
+        url_3d=f'/3d?lang={lang}&amp;era={era3d}'
+    atlas_link=(
+        f'<div class="gt-record-actions">'
+        f'<a class="atlas-btn" href="/atlas-02?lang={lang}&amp;place={slug}&amp;layer={phase["id"]}">'
+        f'{t("Ver en el atlas","Ikusi atlasean")} ↗︎</a>'
+        f'<a class="gt-action-btn" href="{url_3d}">{t("Ver en 3D","Ikusi 3Dn")} ↗︎</a>'
+        f'<a class="gt-action-btn" href="/esquina?lang={lang}&amp;place={slug}">{t("Biografía de esta esquina","Izkina honen biografia")} →</a>'
+        f'</div>'
+    )
+    traffic_pills=[f'<span class="gt-traffic is-documented"><i aria-hidden="true"></i>{t("Hecho documentado","Dokumentatutako gertakaria")}</span>']
+    if row.get('kind')=='approx':
+        traffic_pills.append(f'<span class="gt-traffic is-interpretation"><i aria-hidden="true"></i>{t("Posición orientativa","Gutxi gorabeherako kokapena")}</span>')
+    traffic_html=f'<div class="gt-traffic-row">{"".join(traffic_pills)}</div>'
+    url=ORIGIN+BASE[lang]+'/'+slug
+    primary_src='; '.join(ref_labels[:2])
+    cite_extra=(' '+row['citation']+'.') if row.get('citation') else ''
+    cite_text=(
+        f"Gasteiztoria, «{row['name'][lang]}» ({row['period'][lang]}). Fuente: {primary_src}.{cite_extra} Disponible en {url}"
+        if lang=='es' else
+        f"Gasteiztoria, «{row['name'][lang]}» ({row['period'][lang]}). Iturria: {primary_src}.{cite_extra} Eskuragarri hemen: {url}"
+    )
+    src_count=len(shown)
+    evidence_summary=t(
+        f'Esta ficha cruza {src_count} {"fuente pública verificada" if src_count==1 else "fuentes públicas verificadas"} y cartografía histórica georreferenciada.',
+        f'Fitxa honek egiaztatutako {src_count} iturri publiko eta georreferentziatutako kartografia historikoa gurutzatzen ditu.'
+    )
+    evidence_box=(
+        f'<details class="gt-evidence"><summary>{t("Cómo sabemos esto","Nola dakigu hau?")}</summary>'
+        f'<div class="gt-evidence-body"><p>{esc(evidence_summary)}</p>'
+        f'<p><strong>{t("Criterio cartográfico","Kartografia-irizpidea")}:</strong> {val("note")}</p>'
+        f'<button type="button" class="gt-cite-btn" data-copy-cite="{esc(cite_text)}" '
+        f'data-copied-label="{t("Cita copiada","Aipua kopiatuta")}">{t("Copiar cita académica","Kopiatu aipu akademikoa")}</button>'
+        f'</div></details>'
+    )
     guide_class=' class="monument-guide"' if guide else ''
     body=f"""<article data-record-id="{slug}"{guide_class}><a class="return" data-record-back href="{BASE[lang]}">← {t('Fichas históricas','Historia fitxak')}</a>
 <p class="era">{esc(phase['name'][lang])} · {val('period')}</p>
+{traffic_html}
 <h1>{val('name')}</h1>
 {guide_summary + atlas_link + figure if guide else atlas_link + figure + guide_summary}
 {guide_sections}
 {names}
 <aside><strong>{t('En qué fijarse','Zeri erreparatu')}</strong><p>{val('look')}</p></aside>
 <p class="note">{t('Mapa y fotografía','Mapa eta argazkia')} · {val('note')}</p>
-<h2>{t('Fuentes','Iturriak')}</h2><ul>{''.join(refs)}</ul>
+<h2>{t('Fuentes','Iturriak')}</h2>{evidence_box}<ul>{''.join(refs)}</ul>
 <a class="return" href="/?lang={lang}&amp;ref={slug}#bibliografia">{t('Consultar bibliografía','Kontsultatu bibliografia')} →</a>
 </article>"""
-    url=ORIGIN+BASE[lang]+'/'+slug
     entity={'@type':'LandmarksOrHistoricalBuildings','name':row['name'][lang],'url':url,
             'inLanguage':lang,'description':intro,
             'isPartOf':{'@type':'CollectionPage','name':t('Fichas históricas','Historia fitxak'),'url':ORIGIN+BASE[lang]}}

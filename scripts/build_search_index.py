@@ -54,6 +54,10 @@ def build_index(out: Path) -> dict:
         items.append([kind, slug, es.strip(), eu.strip(), es_sub.strip(), eu_sub.strip(), es_url, eu_url, tags.strip()])
 
     # 1. Core platform portals
+    add('route', 'esquina', 'La biografía de tu esquina', 'Zure izkinaren biografia',
+        'Escribe tu calle o usa tu ubicación y compara 1932, 1958, 1977 y hoy',
+        'Idatzi zure kalea edo kokapena eta alderatu 1932, 1958, 1977 eta gaur',
+        '/esquina?lang=es', '/esquina?lang=eu', 'esquina izkina mi calle nire kalea gps postal antes ahora')
     add('route', 'atlas-3d', 'De aldea a ciudad en 3D', 'Herrixkatik hirira 3Dn',
         'Maqueta histórica en 15 etapas (siglo IX–2025)', 'Hiru dimentsioko maketa 15 etapatan (IX. m.–2025)',
         '/3d?lang=es', '/3d?lang=eu', '3d maqueta relieve eras etapas')

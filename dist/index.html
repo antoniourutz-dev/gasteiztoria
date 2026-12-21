@@ -9,6 +9,7 @@
   <meta property="og:description" content="Gasteizko atlas historiko elebiduna eta koadernoak: 1848tik 2025era bitarteko planoak, aireko argazkiak, mugarriak eta garaiko argazkiak.">
   <meta property="og:image" content="https://gasteiztoria.vercel.app/city/photos/virgen-blanca.webp">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="/manifest.webmanifest">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <title>Gasteiztoria · Gasteiz denboran</title>
   <meta name="theme-color" content="#faf8f2">
@@ -19,6 +20,7 @@
   <link rel="stylesheet" href="/oleada10.css">
   <script defer src="/place-search.js"></script>
   <script defer src="/digital-visit.js"></script>
+  <script defer src="/evidence.js"></script>
   <link rel="stylesheet" href="stories.css">
   <link rel="stylesheet" href="kaleak.css">
   <script defer src="credits.js"></script>
@@ -100,7 +102,7 @@
             <section class="oleada-door">
               <h2 data-es="Explorar el Atlas">Arakatu atlasa</h2>
               <p data-es="Compara mapas de distintas épocas o busca un lugar por su nombre.">Alderatu garai desberdinetako mapak edo bilatu leku bat izenaren bidez.</p>
-              <a data-atlas href="/atlas-02?lang=eu" data-es="Abrir el Atlas">Ireki atlasa</a>
+              <a data-atlas href="/atlas-02?lang=eu" data-es="Abrir el Atlas">Ireki atlasa</a> · <a data-lang-es-href="/esquina?lang=es" href="/esquina?lang=eu" data-es="La biografía de tu esquina">Zure izkinaren biografia</a>
               <form id="buscar-ficha" action="/eu/fitxak" role="search">
                 <label for="place-lookup" data-es="¿Qué había aquí?">Zer zegoen hemen?</label>
                 <div class="oleada-search-row">

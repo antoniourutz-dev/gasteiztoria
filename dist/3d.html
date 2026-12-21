@@ -12,12 +12,14 @@
 <meta property="og:image" content="https://gasteiztoria.vercel.app/1888.webp">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#faf8f2">
+<link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Vitoria-Gasteiz · De aldea a ciudad en 3D","url":"https://gasteiztoria.vercel.app/3d","inLanguage":"es","applicationCategory":"EducationalApplication","description":"Maqueta histórica interactiva en 3D de Vitoria-Gasteiz en 15 etapas (siglo IX–2025) con comparador de épocas y archivo cartográfico.","isPartOf":{"@type":"WebSite","name":"Gasteiztoria","url":"https://gasteiztoria.vercel.app/"}}</script>
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/dm-sans-latin-wght-normal.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/newsreader-latin-standard-normal.woff2">
 <link rel="stylesheet" href="/tokens.css">
 <script defer src="/global-search.js"></script>
+<script defer src="/evidence.js"></script>
 <style>
 @font-face{font-family:DM;src:url(/fonts/dm-sans-latin-wght-normal.woff2) format("woff2");font-weight:100 1000;font-display:swap}
 @font-face{font-family:SerifVG;src:url(/fonts/newsreader-latin-standard-normal.woff2) format("woff2");font-weight:200 900;font-display:swap}
@@ -910,13 +912,33 @@ document.querySelectorAll('dialog').forEach(el=>{
  el.querySelector('.close').onclick=()=>el.close();el.addEventListener('click',e=>{if(e.target===el){let q=el.getBoundingClientRect();if(e.clientX<q.left||e.clientX>q.right||e.clientY<q.top||e.clientY>q.bottom)el.close()}})
 });
 $('modal').addEventListener('close',()=>{activeModal=null});
+const B3857=[-303568.25139325694,5283233.975546054,-290877.8294428238,5295561.814012188];
+const ERA_TO_ATLAS=['1848','1848','1848','1848','1848','1848','1848','1848','1848','1888','1932','1958','1977-78','1991','2025'];
+function xzToUv(x,z){return [clamp(0.48+x/9300,0.01,0.99),clamp(0.53+z/9040,0.01,0.99)]}
+function uvToXz(u,v){return [(u-0.48)*9300,(v-0.53)*9040]}
+function xzToAtlasUrl(x,z,span=cam.span||900){
+ let [u,v]=xzToUv(x,z),[x0,y0,x1,y1]=B3857;
+ let lon=(x0+u*(x1-x0))*180/PI/6378137;
+ let lat=Math.atan(Math.sinh((y1-v*(y1-y0))/6378137))*180/PI;
+ let z2d=clamp(16.6-Math.log2(max(span,250)/480),12.8,17.8);
+ let q=new URLSearchParams({lang,right:ERA_TO_ATLAS[year]||'2025',v:lon.toFixed(6)+','+lat.toFixed(6)+','+z2d.toFixed(3)+',0.00,0.00'});
+ return '/atlas-02?'+q.toString();
+}
+function xzToEsquinaUrl(x,z,placeId=null){
+ let q=new URLSearchParams({lang});
+ if(placeId)q.set('place',placeId);
+ else{let [u,v]=xzToUv(x,z);q.set('u',u.toFixed(5));q.set('v',v.toFixed(5))}
+ return '/esquina?'+q.toString();
+}
+window.G3D_BRIDGE={xzToUv,uvToXz,xzToAtlasUrl,xzToEsquinaUrl};
 function place(id){
  let [name,x,z,desc,src,date]=placeInfo(id),u=T();
  let recordUrl=(lang==='eu'?'/eu/fitxak/':'/es/fichas/')+encodeURIComponent(id);
  let atlasUrl='/atlas-02?lang='+lang+'&place='+encodeURIComponent(id);
+ let esquinaUrl=xzToEsquinaUrl(x,z,id);
  popup(u.placeTag+date,name,
   '<p>'+desc+'</p><p>'+u.placeDisclaimer+'</p>'+
-  '<div class="eco-links"><a class="primary" href="'+recordUrl+'">'+u.placeRecordLink+'</a><a href="'+atlasUrl+'">'+u.placeAtlasLink+'</a></div>'+
+  '<div class="eco-links"><a class="primary" href="'+recordUrl+'">'+u.placeRecordLink+'</a><a href="'+atlasUrl+'">'+u.placeAtlasLink+'</a><a href="'+esquinaUrl+'">'+(lang==='eu'?'Izkina honen biografia →':'Biografía de esta esquina →')+'</a></div>'+
   link(src)+
   '<div class="wrap"><button id="focus" class="chip">'+u.placeFocus+'</button><button class="chip" id="back">'+u.placeBack+'</button></div>',
   {type:'place',id});
@@ -927,8 +949,12 @@ function detail(){
  let a=eras[year],t=eraText(year),u=T(),ids=a[5].split(' ');
  let stories=I18N.eraDocs[String(year)]||[];
  let storyHtml=stories.length?('<h3>'+u.detailStories+'</h3><div class="story-list">'+stories.map(([slug,esT,euT,yr])=>'<a class="story-link" href="'+(lang==='eu'?'/eu/dokumentuak/':'/es/documentos/')+encodeURIComponent(slug)+'"><span>'+(lang==='eu'?euT:esT)+'</span><small>'+yr+'</small></a>').join('')+'</div>'):'';
+ let atlasHere=xzToAtlasUrl(cam.x||0,cam.z||0,cam.span||900);
+ let esquinaHere=xzToEsquinaUrl(cam.x||0,cam.z||0);
  popup(u.detailOver+t[0],t[1],
-  '<p>'+t[2]+'</p><p>'+t[3]+'</p><h3>'+u.detailPlaces+'</h3><div class="wrap" id="places"></div>'+
+  '<p>'+t[2]+'</p><p>'+t[3]+'</p>'+
+  '<div class="eco-links"><a class="primary" href="'+atlasHere+'">'+(lang==='eu'?'Ireki enkoadraketa hau 2D Atlasean →':'Abrir este punto en Atlas 2D →')+'</a><a href="'+esquinaHere+'">'+(lang==='eu'?'Zure izkinaren biografia →':'Biografía de esta esquina →')+'</a></div>'+
+  '<h3>'+u.detailPlaces+'</h3><div class="wrap" id="places"></div>'+
   storyHtml+
   '<h3>'+u.detailDocs+'</h3>'+link(a[4])+(year===0?link('tipologia'):year===2?link('muralla'):'')+
   (year>=8?'<button id="openDoc" class="chip">'+(year<10?u.openPlanPrefix:u.openAerialPrefix)+docs[year-8][1]+'</button>':'')+
@@ -941,9 +967,10 @@ function sources(){
  let u=T(),docsUrl=lang==='eu'?'/eu/dokumentuak':'/es/documentos',recsUrl=lang==='eu'?'/eu/fitxak':'/es/fichas';
  popup(u.sourcesOver,u.sourcesTitleModal,
   '<p>'+u.sourcesIntro+'</p><h3>'+u.sourcesExploreH+'</h3>'+
+  '<a href="'+xzToAtlasUrl(cam.x||0,cam.z||0,cam.span||900)+'">'+(lang==='eu'?'Ireki puntu hau 2D Atlasean →':'Abrir este punto en el Atlas 2D →')+'</a>'+
+  '<a href="'+xzToEsquinaUrl(cam.x||0,cam.z||0)+'">'+(lang==='eu'?'Zure izkinaren biografia →':'La biografía de tu esquina →')+'</a>'+
   '<a href="'+docsUrl+'">'+u.sourcesExploreDocs+'</a>'+
   '<a href="'+recsUrl+'">'+u.sourcesExploreRecords+'</a>'+
-  '<a href="/atlas-02?lang='+lang+'">'+u.sourcesExploreAtlas+'</a>'+
   '<a href="/?lang='+lang+'">'+u.sourcesExploreHome+'</a>'+
   '<h3>'+u.sourcesDocH+'</h3><p>'+u.sourcesDocP+'</p>'+
   '<h3>'+u.sourcesInterpH+'</h3><p>'+u.sourcesInterpP1+'</p><p>'+u.sourcesInterpP2+'</p>'+
@@ -988,6 +1015,8 @@ click('docs',()=>archive(max(year-8,0)));click('docplus',()=>dz(.7));click('docm
 click('go',()=>{$('archive').close();if(split)comparison(false);auto=true;change(docs[di][0])});
 function setAttr(id,attr,val){let el=$(id);if(el)el.setAttribute(attr,val)}
 function setTip(id,val){let el=$(id);if(el){el.title=val;el.setAttribute('aria-label',val)}}
+$('navAtlas').addEventListener('pointerenter',()=>{$('navAtlas').href=xzToAtlasUrl(cam.x||0,cam.z||0,cam.span||900)});
+$('navAtlas').addEventListener('click',()=>{$('navAtlas').href=xzToAtlasUrl(cam.x||0,cam.z||0,cam.span||900)});
 function applyLang(next,push=true){
  lang=next==='eu'?'eu':'es';
  let u=T();
@@ -1033,7 +1062,22 @@ function applyLang(next,push=true){
 click('langEu',()=>applyLang('eu'));click('langEs',()=>applyLang('es'));
 window.addEventListener('resize',()=>{if(auto)fit(split?max(left,year):year);if(E)refresh();if($('archive').open)chart()});
 applyLang(lang,false);
-initEngine().then(()=>{fit();ux();refresh()}).catch(e=>{$('load').textContent=T().loadFail;console.error(e)});
+function applyInitialFocus(){
+ let pid=params.get('place');
+ if(pid&&G.F[pid]){
+  let [,x,z]=G.F[pid];
+  auto=false;
+  Object.assign(cam,{x,z,span:year>11&&abs(x)+abs(z)>1500?1150:420,py:.48});
+  return;
+ }
+ let u=parseFloat(params.get('u')),v=parseFloat(params.get('v'));
+ if(Number.isFinite(u)&&Number.isFinite(v)&&u>=0&&u<=1&&v>=0&&v<=1){
+  let [x,z]=uvToXz(u,v);
+  auto=false;
+  Object.assign(cam,{x:clamp(x,-3900,3900),z:clamp(z,-3700,3700),span:520,py:.48});
+ }
+}
+initEngine().then(()=>{fit();applyInitialFocus();ux();refresh()}).catch(e=>{$('load').textContent=T().loadFail;console.error(e)});
 
 </script>
 </body></html>

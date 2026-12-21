@@ -42,3 +42,4 @@ jobs:
           python3 scripts/test_phase0.py
           python3 scripts/test_phase1.py
           python3 scripts/test_phase2.py
+          python3 scripts/test_phase3.py

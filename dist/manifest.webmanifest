@@ -1,0 +1,43 @@
+{
+  "name": "Gasteiztoria · Vitoria-Gasteiz en el tiempo",
+  "short_name": "Gasteiztoria",
+  "description": "Atlas histórico interactivo 2D y 3D de Vitoria-Gasteiz (siglo IX–2025), 310 fichas documentadas, paseos sin conexión y La biografía de tu esquina.",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f8f6ef",
+  "theme_color": "#122722",
+  "lang": "eu",
+  "categories": ["education", "books", "navigation"],
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "La biografía de tu esquina",
+      "short_name": "Tu esquina",
+      "url": "/esquina?lang=es"
+    },
+    {
+      "name": "Atlas histórico 3D",
+      "short_name": "Atlas 3D",
+      "url": "/3d?lang=es"
+    },
+    {
+      "name": "Atlas histórico 2D",
+      "short_name": "Atlas 2D",
+      "url": "/atlas-02?lang=es"
+    },
+    {
+      "name": "Documentos que hicieron la ciudad",
+      "short_name": "Documentos",
+      "url": "/es/documentos"
+    }
+  ]
+}

@@ -214,13 +214,31 @@ def publish(out, *, story_total=138):
             if c['status']=='available':
                 make('notebooks',c['id'],c['title'][lang],c['summary'][lang],notebook(book,c,lang,main,records),app+c['href'])
         for w in walks:
-            body='<ol>'
             from build_digital_visit import ref
+            offline_urls=[page('walks',lang,w['id']),'/tokens.css','/records.css','/evidence.js','/global-search.js']
+            body='<ol>'
             for i, stop in enumerate(w['stops'],1):
                 key=stop[0]
                 anchor=f'parada-{i}'
-                body+=f'<li id="{anchor}">'+a(ref(page('records',lang,key),w['id'],anchor),records[key]['name'][lang])+para(stop[1+eu])+'</li>'
-            make('walks',w['id'],w['name'][lang],w['stops'][0][1+eu],body+'</ol>',
+                stop_url=page('records',lang,key)
+                offline_urls.append(stop_url)
+                body+=f'<li id="{anchor}">'+a(ref(stop_url,w['id'],anchor),records[key]['name'][lang])+para(stop[1+eu])+'</li>'
+            body+='</ol>'
+            stops_n=len(w['stops'])
+            idle_label=t(f'Guardar este paseo sin conexión ({stops_n} paradas)',f'Gorde ibilaldi hau konexiorik gabe ({stops_n} geldialdi)')
+            saved_label=t(f'Paseo guardado sin conexión ({stops_n} paradas) ✓',f'Ibilaldia gordeta konexiorik gabe ({stops_n} geldialdi) ✓')
+            offline_desc=t('Descarga esta ruta y todas sus fichas en tu móvil para consultarla caminando por la calle sin gastar datos.',
+                           'Deskargatu ibilbide hau eta haren fitxa guztiak mugikorrean, kalean zehar daturik gastatu gabe kontsultatzeko.')
+            offline_card=(
+                f'<section class="gt-offline-card" aria-label="{h(t("Modo sin conexión","Konexiorik gabeko modua"))}">'
+                f'<p>{h(offline_desc)}</p>'
+                f'<button type="button" class="gt-offline-btn" data-offline-walk aria-pressed="false" '
+                f'data-offline-urls="{h(json.dumps(offline_urls))}" '
+                f'data-idle-label="{h(idle_label)}" data-saved-label="{h(saved_label)}">{h(idle_label)}</button>'
+                f'<span class="gt-offline-status" role="status" aria-live="polite"></span>'
+                f'</section>'
+            )
+            make('walks',w['id'],w['name'][lang],w['stops'][0][1+eu],offline_card+body,
                  '/atlas-02?lang='+lang+'&walk='+w['id']+'&place='+w['stops'][0][0],w['cover'])
         for name,localities in councils.items():
             slug=re.sub('[^a-z0-9]+','-',unicodedata.normalize('NFKD',name).encode('ascii','ignore').decode().lower()).strip('-')

@@ -6,6 +6,7 @@
 <title>404 · Orria ez da aurkitu / Página no encontrada · Gasteiztoria</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#f8f6ef">
+<link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="stylesheet" href="/tokens.css">
 <link rel="stylesheet" href="/records.css">
@@ -18,6 +19,7 @@
 .not-found-search{margin:0 0 1.4rem}
 .not-found-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:1.5rem 0 2rem}
 .not-found-grid a{display:flex;flex-direction:column;gap:4px;padding:15px 16px;background:var(--gt-surface);border:1px solid var(--gt-line);border-radius:var(--gt-r-md);text-decoration:none;color:var(--gt-ink)}
+.not-found-grid a.is-wide{grid-column:1/-1;border-color:var(--gt-rust)}
 .not-found-grid a:hover{border-color:var(--gt-rust);background:#fff}
 .not-found-grid strong{font:600 1.05rem/1.25 var(--sans);color:var(--gt-ink)}
 .not-found-grid span{font-size:.9rem;line-height:1.4;color:var(--gt-muted)}
@@ -46,6 +48,7 @@
   <p data-es="Puede que el enlace sea antiguo o que la página haya cambiado de ruta. Puedes buscar directamente en todo el archivo o abrir cualquiera de las puertas de Gasteiztoria.">Baliteke esteka zaharra izatea edo orria beste helbide batera aldatu izana. Artxibo osoan zuzenean bila dezakezu edo Gasteiztoriako ate nagusietako bat ireki.</p>
   <div class="not-found-search"><button type="button" class="gt-search-trigger" data-global-search aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><span data-es="Buscar en todo el archivo">Bilatu artxibo osoan</span><kbd>Ctrl K</kbd></button></div>
   <div class="not-found-grid">
+    <a class="is-wide" data-es-href="/esquina?lang=es" href="/esquina?lang=eu"><strong data-es="La biografía de tu esquina">Zure izkinaren biografia</strong><span data-es="Escribe tu calle y descubre qué había en 1932, 1958, 1977 y hoy con postal descargable.">Idatzi zure kalea eta ezagutu 1932an, 1958an, 1977an eta gaur zer zegoen, postal deskargagarriarekin.</span></a>
     <a data-es-href="/?lang=es" href="/?lang=eu"><strong data-es="Portada · Gasteiztoria">Hasiera · Gasteiztoria</strong><span data-es="Vitoria en 10 minutos, exposición y archivo.">Gasteiz 10 minutuan, erakusketa eta artxiboa.</span></a>
     <a data-es-href="/atlas-02?lang=es" href="/atlas-02?lang=eu"><strong data-es="Atlas histórico 2D">Atlas historikoa 2Dn</strong><span data-es="Compara mapas y vuelos de 1848 a 2025.">Alderatu 1848tik 2025era bitarteko mapak.</span></a>
     <a data-es-href="/3d?lang=es" href="/3d?lang=eu"><strong data-es="De aldea a ciudad en 3D">Herrixkatik hirira 3Dn</strong><span data-es="Maqueta tridimensional en 15 etapas.">Hiru dimentsioko maketa 15 etapatan.</span></a>
