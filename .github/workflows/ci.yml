@@ -41,3 +41,4 @@ jobs:
           python3 scripts/test_monument_narrative.py
           python3 scripts/test_phase0.py
           python3 scripts/test_phase1.py
+          python3 scripts/test_phase2.py

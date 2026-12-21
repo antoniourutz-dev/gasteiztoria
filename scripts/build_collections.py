@@ -99,7 +99,7 @@ def notebook(book,chapter,lang,main,places):
     return body
 
 
-def publish(out):
+def publish(out, *, story_total=138):
     def read(path):return (out/path).read_text()
     def rows(file):
         return json.JSONDecoder().raw_decode(read(file).split('=',1)[1].lstrip())[0]
@@ -120,7 +120,7 @@ def publish(out):
     duplicate=set(ast.literal_eval(read('ehun.js').split('const duplicate=new Set(',1)[1].split(');',1)[0]))
     stories=[r for family in ('kaleak','ehun') for g in rows(family+'-data.js') for r in g['items']
              if family!='kaleak' or r['id'] not in duplicate]
-    if len(set(r['id'] for r in stories+album))!=138: raise ValueError('Story index drift')
+    if len(set(r['id'] for r in stories+album))!=story_total: raise ValueError('Story index drift')
     # Parse literal arrays as data, without executing JS.
     raw=read('walks.js').split('const walks=',1)[1].strip().rstrip(';')
     walks=ast.literal_eval(re.sub(r'([{,])(id|cover|name|es|eu|stops):',r"\1'\2':",raw))
@@ -233,7 +233,8 @@ def publish(out):
         for kind,titles in LABELS.items():
             title=titles[eu]
             links=library[kind]
-            if len(links)!=COUNTS[kind]+(len(album) if kind=='stories' else 0):raise ValueError(kind)
+            expected=story_total if kind=='stories' else COUNTS[kind]
+            if len(links)!=expected:raise ValueError(kind)
             if not eu:pairs.append({l:page(kind,l) for l in LANGS})
             path=page(kind,lang)
             intro=title+' · '+str(len(links))+' · Gasteiztoria'

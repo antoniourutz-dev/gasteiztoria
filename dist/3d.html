@@ -16,10 +16,12 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Vitoria-Gasteiz · De aldea a ciudad en 3D","url":"https://gasteiztoria.vercel.app/3d","inLanguage":"es","applicationCategory":"EducationalApplication","description":"Maqueta histórica interactiva en 3D de Vitoria-Gasteiz en 15 etapas (siglo IX–2025) con comparador de épocas y archivo cartográfico.","isPartOf":{"@type":"WebSite","name":"Gasteiztoria","url":"https://gasteiztoria.vercel.app/"}}</script>
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/dm-sans-latin-wght-normal.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/newsreader-latin-standard-normal.woff2">
+<link rel="stylesheet" href="/tokens.css">
+<script defer src="/global-search.js"></script>
 <style>
 @font-face{font-family:DM;src:url(/fonts/dm-sans-latin-wght-normal.woff2) format("woff2");font-weight:100 1000;font-display:swap}
 @font-face{font-family:SerifVG;src:url(/fonts/newsreader-latin-standard-normal.woff2) format("woff2");font-weight:200 900;font-display:swap}
-:root{--ink:#172f2a;--sub:#43534a;--accent:#a94223;--paper:#fffdf5;--line:#d5d5c7;--shadow:0 6px 26px #15261723,0 1px 3px #1527191f;--s:SerifVG,Georgia,serif;--pad:clamp(20px,3vw,60px)}
+:root{--ink:var(--gt-ink,#122722);--sub:var(--gt-muted,#44544b);--accent:var(--gt-clay,#9b3f22);--paper:var(--gt-surface,#fffdf5);--line:var(--gt-line,#d6d5c8);--shadow:var(--gt-shadow-md,0 6px 26px #15261723,0 1px 3px #1527191f);--s:SerifVG,var(--gt-serif,Georgia,serif);--pad:clamp(20px,3vw,60px)}
 *{box-sizing:border-box}
 body{margin:0;color:var(--ink);font:16px DM,Arial,sans-serif;background:#d9d7bb;overflow:hidden;-webkit-tap-highlight-color:transparent}
 button,a,select,input{font:inherit;color:inherit;touch-action:manipulation}
@@ -243,6 +245,7 @@ a.brand:hover{opacity:.86}
 @media(max-width:700px) and (orientation:portrait){
  .lang-switch{padding:2px;margin-left:1px}
  .lang-switch button{min-height:30px;min-width:29px;padding:0 6px;font-size:11.5px}
+ #searchBtn{display:none}
 }
 </style>
 </head>
@@ -257,6 +260,7 @@ a.brand:hover{opacity:.86}
 <a id="brandLink" class="brand" href="/?lang=es" aria-label="Volver a Gasteiztoria"><svg viewBox="0 0 52 52" aria-hidden="true"><path d="M2 42h48M5 38V24l5-4 5 4v14m0-14 8-5 8 5m-8-5v-6l4-7 4 7v25m-8-25h8m-4-7V2m-2 2h4M7 46h38M31 22l7-3 5 4v5l5 3v7M3 38h46M19 38v-6a4 4 0 0 1 8 0v6m8 0v-8a2 2 0 0 1 4 0v8M10 28v3m17-15v3"/></svg><div>Vitoria-Gasteiz<small id="brandSub">Gasteiztoria · Atlas 3D</small></div></a>
 <nav class="site-nav" aria-label="Gasteiztoria"><a id="navDocs" href="/es/documentos">Documentos que hicieron la ciudad</a><a id="navAtlas" href="/atlas-02?lang=es">Atlas 2D</a><a id="navHome" href="/?lang=es">Inicio</a></nav>
 <nav id="toolsNav" aria-label="Herramientas del atlas">
+<button id="searchBtn" class="tool" type="button" data-global-search aria-haspopup="dialog" aria-label="Buscar en Gasteiztoria (Ctrl K)" title="Buscar en Gasteiztoria (Ctrl K)"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></button>
 <button id="compare" data-icon="compare" aria-pressed="false" aria-label="Comparar épocas" title="Comparar épocas"><span id="compareTxt" class="navtext">Comparar</span></button>
 <button id="docs" data-icon="map" title="Planos y vuelos históricos" aria-label="Planos y vuelos históricos"><span id="docsTxt" class="navtext">Archivo</span></button>
 <button id="sources" data-icon="book" title="Fuentes y método" aria-label="Fuentes y método"><span id="sourcesTxt" class="navtext">Fuentes</span></button>
@@ -275,7 +279,7 @@ a.brand:hover{opacity:.86}
 </aside>
 <div id="tools">
 <div id="hint"><span id="dragHint" data-icon="rotate"><span class="htxt">Arrastra para girar</span></span><span id="shiftHint" data-icon="move"><span class="htxt">Mayús para mover</span></span><button id="instructions">Controles</button></div>
-<button id="badge" data-icon="info"><span id="status"></span></button>
+<button id="badge" data-icon="info" aria-label="Fuentes y método"><span id="status"></span></button>
 </div>
 <section id="timeline" aria-label="Línea de tiempo">
 <div class="controls"><button id="prev" class="tool" data-icon="prev" aria-label="Época anterior" title="Época anterior"></button><button id="play" data-icon="play" title="Reproducir desde la aldea" aria-label="Reproducir desde la aldea"></button><button id="next" class="tool" data-icon="next" title="Época siguiente" aria-label="Época siguiente"></button></div>
@@ -996,9 +1000,10 @@ function applyLang(next,push=true){
  $('navAtlas').href='/atlas-02?lang='+lang;$('navAtlas').textContent=u.navAtlas;
  $('navHome').href='/?lang='+lang;$('navHome').textContent=u.navHome;
  setAttr('toolsNav','aria-label',u.toolsAria);setAttr('langSwitch','aria-label',u.langAria);
+ setTip('searchBtn',lang==='eu'?'Bilatu Gasteiztorian (Ctrl K)':'Buscar en Gasteiztoria (Ctrl K)');
  $('compareTxt').textContent=u.compareBtn;setTip('compare',u.compareTitle);
  $('docsTxt').textContent=u.docsBtn;setTip('docs',u.docsTitle);
- $('sourcesTxt').textContent=u.sourcesBtn;setTip('sources',u.sourcesTitle);
+ $('sourcesTxt').textContent=u.sourcesBtn;setTip('sources',u.sourcesTitle);setAttr('badge','aria-label',u.sourcesTitle);
  setTip('full',u.fullTitle);
  $('detailTxt').textContent=u.detailBtn;setAttr('leftYear','aria-label',u.leftYearAria);$('vsTxt').textContent=u.vs;
  setAttr('right','aria-label',u.viewAria);

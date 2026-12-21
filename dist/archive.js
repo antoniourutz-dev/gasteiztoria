@@ -382,14 +382,21 @@
   const stories = Ehun.ordered.map(s => ({s, head:normal([both(s.name),both(s.title),both(s.period),s.start,...(s.aliases||[])].join(' ')),
     body:normal([s.lead,s.body,s.end,...(s.sections||[])].map(both).join(' '))}));
   const read = path => fetch(path).then(r => { if (!r.ok) throw Error(path); return r.json(); });
+  let globalExtras = [];
   function loadPlaces() {
     if (placesPromise) return placesPromise;
-    placesPromise = Promise.all([getHistory(),read('murals.json'),read('city/barrios.json'),read('city/places.json')])
-      .then(([history,murals,districts,streets]) => {
+    placesPromise = Promise.all([getHistory(),read('murals.json'),read('city/barrios.json'),read('city/places.json'),read('/global-search-index.json').catch(() => null)])
+      .then(([history,murals,districts,streets,gidx]) => {
         const points = history.phases.flatMap(p => p.features).map(e => ({...e,layer:'heritage'}));
         const sites = [...points,...murals.map(e=>({...e,layer:'murals'})),
           ...districts.map(([eu,es]) => ({id:'barrio/'+es,name:{eu,es},layer:'district'}))];
         placeIndex = {streets,es:GasteizSearch.atlasIndex(sites,'es'),eu:GasteizSearch.atlasIndex(sites,'eu')};
+        if (gidx && Array.isArray(gidx.items)) {
+          globalExtras = gidx.items
+            .filter(r => r[0] === 'doc' || r[0] === 'era3d')
+            .map(r => ({kind:r[0],es:r[2],eu:r[3],esSub:r[4],euSub:r[5],esUrl:r[6],euUrl:r[7],
+              head:normal(r[2]+' '+r[3]),body:normal(r[2]+' '+r[3]+' '+r[4]+' '+r[5]+' '+(r[8]||''))}));
+        }
         if (finder.open) results();
       }).catch(() => { placesPromise=null; });
     return placesPromise;
@@ -413,6 +420,12 @@
     }
     const hits = [];
     function add(group,label,kind,url,score,img) { hits.push({group,label,kind,url,score,img}); }
+    for (const item of globalExtras) {
+      if (!terms.every(t => item.body.includes(t))) continue;
+      const isDoc = item.kind === 'doc';
+      add(isDoc ? 'docs' : '3d', lang==='eu' ? item.eu : item.es, lang==='eu' ? item.euSub : item.esSub,
+        lang==='eu' ? item.euUrl : item.esUrl, terms.every(t => item.head.includes(t)) ? 1 : 5);
+    }
     for (const {s,head,body} of stories) {
       if (!terms.every(t => head.includes(t) || body.includes(t))) continue;
       add('stories',s.title[lang],tr('Historia','Istorioa')+' · '+s.name[lang],storyURL(s),
@@ -458,8 +471,8 @@
       }
     }
     const groups = [
-      ['',tr('Todo','Dena')],['stories',tr('Historias','Istorioak')],['photos',tr('Fotos','Argazkiak')],
-      ['press',tr('Prensa','Prentsa')],['docs',tr('Documentos','Dokumentuak')],['routes',tr('Recorridos','Ibilbideak')],['atlas',tr('Atlas','Atlasa')]
+      ['',tr('Todo','Dena')],['stories',tr('Historias','Istorioak')],['docs',tr('Documentos','Dokumentuak')],['3d',tr('Atlas 3D','3D Atlasa')],
+      ['photos',tr('Fotos','Argazkiak')],['press',tr('Prensa','Prentsa')],['routes',tr('Recorridos','Ibilbideak')],['atlas',tr('Atlas','Atlasa')]
     ];
     if (new Set(hits.map(h => h.group)).size > 1) {
       for (const [id,label] of groups) {

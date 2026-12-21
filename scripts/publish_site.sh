@@ -19,4 +19,5 @@ python3 scripts/build_documentos.py
 python3 scripts/build_daily.py
 python3 scripts/build_evolution.py
 python3 scripts/build_activities.py
+python3 scripts/build_search_index.py
 python3 scripts/sanitize_public_output.py

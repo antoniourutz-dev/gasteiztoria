@@ -1,6 +1,6 @@
-#lab{--ink:#163c34;--paper:#fcfaf4;--shadow:0 3px 14px #061e2036,0 1px 2px #091a1a1f}
+#lab{--ink:var(--gt-ink,#122722);--paper:var(--gt-surface,#fffdf5);--shadow:var(--gt-shadow-md,0 3px 14px #061e2036,0 1px 2px #091a1a1f)}
 #lab button,#lab input,#lab select,#lab a,#lab .glass{font-family:var(--sans)}
-#lab .glass,#restore,#issue{border-radius:11px;box-shadow:var(--shadow)}
+#lab .glass,#restore,#issue{border-radius:var(--gt-r-md,12px);box-shadow:var(--shadow)}
 #lab #find a{font:550 24px/1 var(--serif);letter-spacing:-.05em;gap:6px;padding:4px 8px}
 #find span{padding-top:6px}
 #lab #find input{font-size:16px}

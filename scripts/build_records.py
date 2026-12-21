@@ -30,8 +30,11 @@ BASE = ROUTES['records']
 PILLARS = [
     ('Atlas','Atlasa',[
         ('atlas-02','Explorar el atlas','Arakatu atlasa'),
+        ('/3d','De aldea a ciudad en 3D','Herrixkatik hirira 3Dn'),
         ('#lehen','Antes y ahora','Lehen eta orain')]),
-    ('Historias','Istorioak',[('#istorioak','Historias','Istorioak')]),
+    ('Historias','Istorioak',[
+        ('#istorioak','Historias','Istorioak'),
+        ('documentos','Documentos que hicieron la ciudad','Hiriak egin zituzten dokumentuak')]),
     ('Archivo','Artxiboa',[
         ('#bilduma','Fichas históricas','Historia fitxak'),
         ('#erakusketa','Exposición','Erakusketa'),
@@ -69,11 +72,18 @@ def nav(lang=None):
     for es,eu,items in PILLARS:
         links=[]
         for path,a,b in items:
-            atlas=path=='atlas-02'
-            href=path
-            if lang:
-                href=f'/atlas-02?lang={lang}' if atlas else f'/?lang={lang}{path}'
-            attr=' data-atlas' if atlas and not lang else ''
+            if path=='atlas-02':
+                href=f'/atlas-02?lang={lang}' if lang else 'atlas-02'
+                attr='' if lang else ' data-atlas'
+            elif path=='/3d':
+                href=f'/3d?lang={lang}' if lang else '/3d?lang=eu'
+                attr='' if lang else ' data-lang-es-href="/3d?lang=es"'
+            elif path=='documentos':
+                href=ROUTES['documentos'][lang] if lang else ROUTES['documentos']['eu']
+                attr='' if lang else f' data-lang-es-href="{ROUTES["documentos"]["es"]}"'
+            else:
+                href=f'/?lang={lang}{path}' if lang else path
+                attr=''
             links.append(f'<a href="{href}"{attr}>{label(a,b)}</a>')
         body=''.join(links)
         if len(items)>1:
@@ -107,13 +117,13 @@ def frame(lang,slug,title,summary,body,image='',family='records',route_return=Fa
 <meta property="og:title" content="{title}"><meta property="og:description" content="{summary}">
 <meta property="og:url" content="{canonical}"><meta property="og:locale" content="{locale}"><meta property="og:type" content="{'article' if slug and family not in ('walks','councils','notebooks') else 'website'}">{meta}
 <meta name="twitter:card" content="{tw_card}">
-<link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/toponimia.css">
-<link rel="stylesheet" href="/records.css"><script defer src="/pillars.js"></script>{return_script}{jsonld_tag(ld_json)}
+<link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/tokens.css"><link rel="stylesheet" href="/toponimia.css">
+<link rel="stylesheet" href="/records.css"><script defer src="/pillars.js"></script><script defer src="/global-search.js"></script>{return_script}{jsonld_tag(ld_json)}
 </head><body class="record-page">
 <a href="#content" class="jump">{t('Saltar al contenido','Edukira joan')}</a>
 <header><div class="record-bar"><a class="wordmark" href="/?lang={lang}#hasiera"><img src="/favicon.svg" width="38" height="38" alt="">Gasteiztoria</a>
 <nav id="navigation" aria-label="{t('Navegación','Nabigazioa')}">{nav(lang)}</nav>
-<a class="switch" hreflang="{other}" lang="{other}" href="{urls[other]}">{t('Euskara','Castellano')}</a></div></header>
+<div class="record-actions"><button type="button" class="gt-search-trigger" data-global-search aria-label="{t('Buscar en Gasteiztoria','Bilatu Gasteiztorian')}" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><span>{t('Buscar','Bilatu')}</span><kbd>Ctrl K</kbd></button><a class="switch" hreflang="{other}" lang="{other}" href="{urls[other]}">{t('Euskara','Castellano')}</a></div></div></header>
 <main id="content">{body}</main></body></html>
 """
 

@@ -7,20 +7,23 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#f8f6ef">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/tokens.css">
 <link rel="stylesheet" href="/records.css">
+<script defer src="/global-search.js"></script>
 <style>
 .not-found{max-width:700px;margin:clamp(2.5rem,7vw,5.5rem) auto;padding:0 5% 5rem}
-.not-found .code{margin:0;color:var(--rust);font:700 .88rem/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase}
-.not-found h1{font:520 clamp(2.1rem,5.5vw,3.8rem)/1.05 RecordSerif,Georgia,serif;letter-spacing:-.04em;margin:.35em 0 .45em}
-.not-found p{max-width:54ch;margin:0 0 1.35rem;color:#364a44}
-.not-found-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:1.75rem 0 2rem}
-.not-found-grid a{display:flex;flex-direction:column;gap:4px;padding:15px 16px;background:#fffdfa;border:1px solid #15362e26;border-radius:8px;text-decoration:none;color:var(--ink)}
-.not-found-grid a:hover{border-color:var(--rust);background:#fff}
-.not-found-grid strong{font:600 1.05rem/1.25 var(--sans);color:var(--ink)}
-.not-found-grid span{font-size:.9rem;line-height:1.4;color:#47574f}
-.not-found .lang-bar{display:flex;gap:8px;align-items:center}
-.not-found .lang-bar button{border:1px solid #15362e33;background:transparent;color:var(--ink);border-radius:6px;padding:6px 11px;min-height:38px;font:650 .88rem var(--sans);cursor:pointer}
-.not-found .lang-bar button[aria-pressed="true"]{background:#174636;color:#fff;border-color:#174636}
+.not-found .code{margin:0;color:var(--gt-rust);font:700 .88rem/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase}
+.not-found h1{font:520 clamp(2.1rem,5.5vw,3.8rem)/1.05 RecordSerif,var(--gt-serif);letter-spacing:-.04em;margin:.35em 0 .45em}
+.not-found p{max-width:54ch;margin:0 0 1.35rem;color:var(--gt-muted)}
+.not-found-search{margin:0 0 1.4rem}
+.not-found-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:1.5rem 0 2rem}
+.not-found-grid a{display:flex;flex-direction:column;gap:4px;padding:15px 16px;background:var(--gt-surface);border:1px solid var(--gt-line);border-radius:var(--gt-r-md);text-decoration:none;color:var(--gt-ink)}
+.not-found-grid a:hover{border-color:var(--gt-rust);background:#fff}
+.not-found-grid strong{font:600 1.05rem/1.25 var(--sans);color:var(--gt-ink)}
+.not-found-grid span{font-size:.9rem;line-height:1.4;color:var(--gt-muted)}
+.not-found-page .lang-bar{display:flex;gap:8px;align-items:center}
+.not-found-page .lang-bar button{border:1px solid var(--gt-line);background:transparent;color:var(--gt-ink);border-radius:var(--gt-r-sm);padding:6px 11px;min-height:38px;font:650 .88rem var(--sans);cursor:pointer}
+.not-found-page .lang-bar button[aria-pressed="true"]{background:var(--gt-accent-btn);color:#fff;border-color:var(--gt-accent-btn)}
 @media(max-width:600px){.not-found-grid{grid-template-columns:1fr}}
 </style>
 </head>
@@ -28,16 +31,20 @@
 <header>
   <div class="record-bar">
     <a class="wordmark" id="homeLogo" href="/"><img src="/favicon.svg" width="38" height="38" alt="">Gasteiztoria</a>
-    <div class="lang-bar" role="group" aria-label="Hizkuntza / Idioma">
-      <button type="button" data-pick="eu" aria-pressed="true" lang="eu">EU</button>
-      <button type="button" data-pick="es" aria-pressed="false" lang="es">ES</button>
+    <div class="record-actions">
+      <button type="button" class="gt-search-trigger" data-global-search aria-label="Bilatu Gasteiztorian" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><span data-es="Buscar">Bilatu</span><kbd>Ctrl K</kbd></button>
+      <div class="lang-bar" role="group" aria-label="Hizkuntza / Idioma">
+        <button type="button" data-pick="eu" aria-pressed="true" lang="eu">EU</button>
+        <button type="button" data-pick="es" aria-pressed="false" lang="es">ES</button>
+      </div>
     </div>
   </div>
 </header>
 <main class="not-found" id="content">
   <p class="code">HTTP 404</p>
   <h1 data-es="No encontramos esta dirección">Ez dugu helbide hau aurkitu</h1>
-  <p data-es="Puede que el enlace sea antiguo o que la página haya cambiado de ruta. Puedes volver a la portada o abrir directamente cualquiera de las puertas de Gasteiztoria.">Baliteke esteka zaharra izatea edo orria beste helbide batera aldatu izana. Hasierara itzul zaitezke edo Gasteiztoriako ate nagusietako bat zuzenean ireki.</p>
+  <p data-es="Puede que el enlace sea antiguo o que la página haya cambiado de ruta. Puedes buscar directamente en todo el archivo o abrir cualquiera de las puertas de Gasteiztoria.">Baliteke esteka zaharra izatea edo orria beste helbide batera aldatu izana. Artxibo osoan zuzenean bila dezakezu edo Gasteiztoriako ate nagusietako bat ireki.</p>
+  <div class="not-found-search"><button type="button" class="gt-search-trigger" data-global-search aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><span data-es="Buscar en todo el archivo">Bilatu artxibo osoan</span><kbd>Ctrl K</kbd></button></div>
   <div class="not-found-grid">
     <a data-es-href="/?lang=es" href="/?lang=eu"><strong data-es="Portada · Gasteiztoria">Hasiera · Gasteiztoria</strong><span data-es="Vitoria en 10 minutos, exposición y archivo.">Gasteiz 10 minutuan, erakusketa eta artxiboa.</span></a>
     <a data-es-href="/atlas-02?lang=es" href="/atlas-02?lang=eu"><strong data-es="Atlas histórico 2D">Atlas historikoa 2Dn</strong><span data-es="Compara mapas y vuelos de 1848 a 2025.">Alderatu 1848tik 2025era bitarteko mapak.</span></a>
