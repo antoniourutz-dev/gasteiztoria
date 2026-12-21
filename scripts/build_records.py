@@ -4,13 +4,16 @@ ROUTES is shared with the static collection builder.
 Never read raw editorial tables, draft objects or private media here.
 """
 import json
+from math import atan, pi, sinh
+import os
 import re
 from html import escape as esc
 from pathlib import Path
 from urllib.parse import urlsplit
 from build_monument_guides import apply_atlas_guides, load_guides, render_image, render_sections, render_summary
 
-ORIGIN = 'https://gasteiztoria.vercel.app'
+ORIGIN = os.environ.get('SITE_ORIGIN', 'https://gasteiztoria.vercel.app').rstrip('/')
+ATLAS_B3857 = (-303568.25139325694, 5283233.975546054, -290877.8294428238, 5295561.814012188)
 ROUTES = {
     'timeline': {'es':'/es/cronologia', 'eu':'/eu/denbora-lerroa'},
     'records': {'es':'/es/fichas', 'eu':'/eu/fitxak'},
@@ -41,6 +44,24 @@ PILLARS = [
 ]
 
 
+def anchor_to_wgs84(anchor):
+    """Convert normalized EPSG:3857 Atlas anchor [u, v] to (lat, lon) in WGS84."""
+    if not isinstance(anchor, (list, tuple)) or len(anchor) != 2:
+        return None
+    u, v = anchor
+    x0, y0, x1, y1 = ATLAS_B3857
+    lon = (x0 + u * (x1 - x0)) * 180.0 / pi / 6378137.0
+    lat = atan(sinh((y1 - v * (y1 - y0)) / 6378137.0)) * 180.0 / pi
+    return round(lat, 6), round(lon, 6)
+
+
+def jsonld_tag(payload):
+    if not payload:
+        return ''
+    raw = json.dumps(payload, ensure_ascii=False).replace('<', r'\u003c')
+    return f'\n<script type="application/ld+json">{raw}</script>'
+
+
 def nav(lang=None):
     def label(es,eu):
         return esc(es if lang=='es' else eu) if lang else f'<span data-es="{esc(es)}">{esc(eu)}</span>'
@@ -64,13 +85,15 @@ def nav(lang=None):
     return '\n'.join(parts)
 
 
-def frame(lang,slug,title,summary,body,image='',family='records',route_return=False):
+def frame(lang,slug,title,summary,body,image='',family='records',route_return=False,ld_json=None):
     other='eu' if lang=='es' else 'es'
     def t(a,b): return a if lang=='es' else b
     urls={k:base+('/'+slug if slug else '') for k,base in ROUTES[family].items()}
     canonical=ORIGIN+urls[lang]
     alternates='\n'.join(f'<link rel="alternate" hreflang="{k}" href="{ORIGIN}{path}">' for k,path in urls.items())
     meta=f'<meta property="og:image" content="{ORIGIN}/{image}">' if image else ''
+    tw_card='summary_large_image' if image else 'summary'
+    locale='es_ES' if lang=='es' else 'eu_ES'
     return_script='<script defer src="/route-return.js"></script>' if route_return else ''
     title=esc(title)+' · Gasteiztoria'
     summary=esc(summary)
@@ -82,9 +105,10 @@ def frame(lang,slug,title,summary,body,image='',family='records',route_return=Fa
 <link rel="canonical" href="{canonical}">
 {alternates}
 <meta property="og:title" content="{title}"><meta property="og:description" content="{summary}">
-<meta property="og:url" content="{canonical}"><meta property="og:type" content="{'article' if slug and family not in ('walks','councils','notebooks') else 'website'}">{meta}
+<meta property="og:url" content="{canonical}"><meta property="og:locale" content="{locale}"><meta property="og:type" content="{'article' if slug and family not in ('walks','councils','notebooks') else 'website'}">{meta}
+<meta name="twitter:card" content="{tw_card}">
 <link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/toponimia.css">
-<link rel="stylesheet" href="/records.css"><script defer src="/pillars.js"></script>{return_script}
+<link rel="stylesheet" href="/records.css"><script defer src="/pillars.js"></script>{return_script}{jsonld_tag(ld_json)}
 </head><body class="record-page">
 <a href="#content" class="jump">{t('Saltar al contenido','Edukira joan')}</a>
 <header><div class="record-bar"><a class="wordmark" href="/?lang={lang}#hasiera"><img src="/favicon.svg" width="38" height="38" alt="">Gasteiztoria</a>
@@ -141,7 +165,21 @@ def record(lang,phase,row,sources,photo,names,guide=None,route_return=False):
 <h2>{t('Fuentes','Iturriak')}</h2><ul>{''.join(refs)}</ul>
 <a class="return" href="/?lang={lang}&amp;ref={slug}#bibliografia">{t('Consultar bibliografía','Kontsultatu bibliografia')} →</a>
 </article>"""
-    return frame(lang,slug,row['name'][lang],intro,body,image,route_return=route_return)
+    url=ORIGIN+BASE[lang]+'/'+slug
+    entity={'@type':'LandmarksOrHistoricalBuildings','name':row['name'][lang],'url':url,
+            'inLanguage':lang,'description':intro,
+            'isPartOf':{'@type':'CollectionPage','name':t('Fichas históricas','Historia fitxak'),'url':ORIGIN+BASE[lang]}}
+    if image: entity['image']=ORIGIN+'/'+image
+    coords=anchor_to_wgs84(row.get('anchor'))
+    if coords:
+        entity['geo']={'@type':'GeoCoordinates','latitude':coords[0],'longitude':coords[1]}
+    breadcrumbs={'@type':'BreadcrumbList','itemListElement':[
+        {'@type':'ListItem','position':1,'name':'Gasteiztoria','item':ORIGIN+'/'},
+        {'@type':'ListItem','position':2,'name':t('Fichas históricas','Historia fitxak'),'item':ORIGIN+BASE[lang]},
+        {'@type':'ListItem','position':3,'name':row['name'][lang],'item':url},
+    ]}
+    ld={'@context':'https://schema.org','@graph':[entity,breadcrumbs]}
+    return frame(lang,slug,row['name'][lang],intro,body,image,route_return=route_return,ld_json=ld)
 
 
 def publish_records(out,links,snippets):
@@ -191,7 +229,9 @@ def publish_records(out,links,snippets):
                 (directory/(slug+'.html')).write_text(html)
                 count+=1
             index.append('</ul>')
-        directory.with_suffix('.html').write_text(frame(lang,'',title,intro,''.join(index)))
+        index_ld={'@context':'https://schema.org','@type':'CollectionPage','name':title,
+                  'url':ORIGIN+base,'inLanguage':lang,'description':intro}
+        directory.with_suffix('.html').write_text(frame(lang,'',title,intro,''.join(index),ld_json=index_ld))
     # External hash arrivals change only this history entry. In-app filters,
     # modal returns and old fragment navigation continue through the SPA.
     route_js="""window.GTRecords = (()=>{

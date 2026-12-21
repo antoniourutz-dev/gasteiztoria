@@ -25,6 +25,7 @@
 .record-page{--sans:RecordSans,system-ui,sans-serif;--ink:#122722;--rust:#8b462f;--paper:#f8f6ef;background:var(--paper);color:var(--ink);margin:0;font:400 1.16rem/1.68 var(--sans)}
 .record-page *{box-sizing:border-box}
 .record-page a{color:#245447;text-underline-offset:.2em}
+.record-page a[href*="creativecommons.org"]{white-space:nowrap}
 .record-page .jump{position:absolute;left:10px;top:-100px;background:white;padding:.6em}
 .record-page .jump:focus{top:0;z-index:40}
 .record-page header{border-bottom:1px solid #15362e26}

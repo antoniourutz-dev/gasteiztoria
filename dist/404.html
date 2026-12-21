@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="eu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>404 · Orria ez da aurkitu / Página no encontrada · Gasteiztoria</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f8f6ef">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/records.css">
+<style>
+.not-found{max-width:700px;margin:clamp(2.5rem,7vw,5.5rem) auto;padding:0 5% 5rem}
+.not-found .code{margin:0;color:var(--rust);font:700 .88rem/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase}
+.not-found h1{font:520 clamp(2.1rem,5.5vw,3.8rem)/1.05 RecordSerif,Georgia,serif;letter-spacing:-.04em;margin:.35em 0 .45em}
+.not-found p{max-width:54ch;margin:0 0 1.35rem;color:#364a44}
+.not-found-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:1.75rem 0 2rem}
+.not-found-grid a{display:flex;flex-direction:column;gap:4px;padding:15px 16px;background:#fffdfa;border:1px solid #15362e26;border-radius:8px;text-decoration:none;color:var(--ink)}
+.not-found-grid a:hover{border-color:var(--rust);background:#fff}
+.not-found-grid strong{font:600 1.05rem/1.25 var(--sans);color:var(--ink)}
+.not-found-grid span{font-size:.9rem;line-height:1.4;color:#47574f}
+.not-found .lang-bar{display:flex;gap:8px;align-items:center}
+.not-found .lang-bar button{border:1px solid #15362e33;background:transparent;color:var(--ink);border-radius:6px;padding:6px 11px;min-height:38px;font:650 .88rem var(--sans);cursor:pointer}
+.not-found .lang-bar button[aria-pressed="true"]{background:#174636;color:#fff;border-color:#174636}
+@media(max-width:600px){.not-found-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="record-page not-found-page">
+<header>
+  <div class="record-bar">
+    <a class="wordmark" id="homeLogo" href="/"><img src="/favicon.svg" width="38" height="38" alt="">Gasteiztoria</a>
+    <div class="lang-bar" role="group" aria-label="Hizkuntza / Idioma">
+      <button type="button" data-pick="eu" aria-pressed="true" lang="eu">EU</button>
+      <button type="button" data-pick="es" aria-pressed="false" lang="es">ES</button>
+    </div>
+  </div>
+</header>
+<main class="not-found" id="content">
+  <p class="code">HTTP 404</p>
+  <h1 data-es="No encontramos esta dirección">Ez dugu helbide hau aurkitu</h1>
+  <p data-es="Puede que el enlace sea antiguo o que la página haya cambiado de ruta. Puedes volver a la portada o abrir directamente cualquiera de las puertas de Gasteiztoria.">Baliteke esteka zaharra izatea edo orria beste helbide batera aldatu izana. Hasierara itzul zaitezke edo Gasteiztoriako ate nagusietako bat zuzenean ireki.</p>
+  <div class="not-found-grid">
+    <a data-es-href="/?lang=es" href="/?lang=eu"><strong data-es="Portada · Gasteiztoria">Hasiera · Gasteiztoria</strong><span data-es="Vitoria en 10 minutos, exposición y archivo.">Gasteiz 10 minutuan, erakusketa eta artxiboa.</span></a>
+    <a data-es-href="/atlas-02?lang=es" href="/atlas-02?lang=eu"><strong data-es="Atlas histórico 2D">Atlas historikoa 2Dn</strong><span data-es="Compara mapas y vuelos de 1848 a 2025.">Alderatu 1848tik 2025era bitarteko mapak.</span></a>
+    <a href="/3d"><strong data-es="De aldea a ciudad en 3D">Herrixkatik hirira 3Dn</strong><span data-es="Maqueta tridimensional en 15 etapas.">Hiru dimentsioko maketa 15 etapatan.</span></a>
+    <a data-es-href="/es/fichas" href="/eu/fitxak"><strong data-es="Fichas históricas">Historia fitxak</strong><span data-es="310 lugares documentados con fuentes.">Iturriekin dokumentatutako 310 leku.</span></a>
+    <a data-es-href="/es/documentos" href="/eu/dokumentuak"><strong data-es="Documentos que hicieron la ciudad">Hiriak egin zituzten dokumentuak</strong><span data-es="Veinte documentos contados como historias.">Hogei dokumentu, istorio gisa kontatuta.</span></a>
+    <a data-es-href="/es/cronologia" href="/eu/denbora-lerroa"><strong data-es="Línea de tiempo">Denbora-lerroa</strong><span data-es="Diez siglos de Vitoria-Gasteiz (1025–2025).">Gasteizko hamar mende (1025–2025).</span></a>
+  </div>
+</main>
+<script>
+(() => {
+  const buttons = [...document.querySelectorAll('[data-pick]')];
+  const texts = [...document.querySelectorAll('[data-es]')].map(el => [el, el.textContent]);
+  const links = [...document.querySelectorAll('[data-es-href]')].map(el => [el, el.getAttribute('href')]);
+  const path = location.pathname;
+  const qs = new URLSearchParams(location.search);
+  const initial = qs.get('lang') === 'es' || path.startsWith('/es/') || path.endsWith('-es') ? 'es' : 'eu';
+  function apply(lang) {
+    document.documentElement.lang = lang;
+    document.title = (lang === 'es' ? '404 · Página no encontrada' : '404 · Orria ez da aurkitu') + ' · Gasteiztoria';
+    document.getElementById('homeLogo').href = '/?lang=' + lang;
+    for (const [el, eu] of texts) el.textContent = lang === 'es' ? el.dataset.es : eu;
+    for (const [el, euHref] of links) el.href = lang === 'es' ? el.dataset.esHref : euHref;
+    for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.pick === lang));
+  }
+  buttons.forEach(b => b.addEventListener('click', () => apply(b.dataset.pick)));
+  apply(initial);
+})();
+</script>
+</body>
+</html>

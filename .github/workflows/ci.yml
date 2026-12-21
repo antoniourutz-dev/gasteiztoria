@@ -1,0 +1,42 @@
+name: CI · Validación y pruebas de Gasteiztoria
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Validate repository integrity and bilingual parity
+        run: python3 scripts/validate.py
+
+      - name: Verify story routes
+        run: node scripts/story-routes.cjs
+
+      - name: Run Node test suite
+        run: |
+          for t in scripts/test-*.cjs; do
+            echo ">>> $t"
+            node "$t"
+          done
+
+      - name: Run Python unit & pipeline regression tests
+        run: |
+          python3 scripts/test_monument_guides.py
+          python3 scripts/test_monument_narrative.py
+          python3 scripts/test_phase0.py

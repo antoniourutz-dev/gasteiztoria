@@ -96,19 +96,22 @@ button,select{font-family:inherit;color:inherit}
 .sectionLine :is(a,button):hover{text-decoration:underline}
 .sectionLine svg{width:19px;height:19px}
 .portals,.tiles,.cityLinks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-.portals a{position:relative;isolation:isolate;overflow:hidden;border-radius:8px;min-height:192px;aspect-ratio:1.45;display:flex;align-items:flex-end;justify-content:space-between;gap:4px;padding:20px 21px;background:var(--deep);color:#fffdf8;text-decoration:none}
-.portals a:before,.portals img{position:absolute;inset:0;width:100%;height:100%}
-.portals img{object-fit:cover;z-index:-2;filter:sepia(.23)}
-.portals a:before{content:'';z-index:-1;background:linear-gradient(0deg,#081b19ef,transparent 62%),#1a201415}
-.portals a:last-child img{object-position:center 2%;filter:sepia(.55)}
-.portals a:first-child img{filter:saturate(.9)}
-.portals a>i:first-of-type{position:absolute;left:19px;top:18px;width:42px;height:42px;border-radius:50%;background:#faf8f2f5;color:var(--green)}
-.portals strong{font:500 clamp(25px,2.05vw,33px)/1 var(--serif);letter-spacing:-.034em;overflow-wrap:anywhere}
-.portals a>i:last-of-type{align-self:flex-end;margin-bottom:4px}
+.portals>a{position:relative;isolation:isolate;overflow:hidden;border-radius:8px;min-height:192px;aspect-ratio:1.45;display:flex;align-items:flex-end;justify-content:space-between;gap:4px;padding:20px 21px;background:var(--deep);color:#fffdf8;text-decoration:none}
+.portals>a:before,.portals>a img{position:absolute;inset:0;width:100%;height:100%}
+.portals>a img{object-fit:cover;z-index:-2;filter:sepia(.23)}
+.portals>a:before{content:'';z-index:-1;background:linear-gradient(0deg,#081b19ef,transparent 62%),#1a201415}
+.portals>a:last-child img{object-position:center 2%;filter:sepia(.55)}
+.portals>a:first-child img{filter:saturate(.9)}
+.portals>a>i:first-of-type{position:absolute;left:19px;top:18px;width:42px;height:42px;border-radius:50%;background:#faf8f2f5;color:var(--green)}
+.portals>a strong{font:500 clamp(25px,2.05vw,33px)/1 var(--serif);letter-spacing:-.034em;overflow-wrap:anywhere}
+.portals>a>i:last-of-type{align-self:flex-end;margin-bottom:4px}
+.portalsNotes{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:14px;line-height:1.45;color:var(--muted)}
+.portalsNotes p{margin:0}
+.portalsNotes a{color:var(--rust);font-weight:650;text-decoration:underline;text-underline-offset:.18em}
+a[href*="creativecommons.org"]{white-space:nowrap}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
- .portals img,.tile img{transition:transform .4s ease}
- .portals a:hover img,.tile a:hover img{transform:scale(1.05)}
-
+ .portals>a img,.tile img{transition:transform .4s ease}
+ .portals>a:hover img,.tile a:hover img{transform:scale(1.05)}
 }
 .hero.featured.wrap{border-radius:8px;overflow:hidden;background:var(--deep);grid-template-columns:1fr 1fr}
 .featured .heroContent{padding:clamp(24px,3.8vw,60px)}
@@ -381,9 +384,12 @@ body:has(dialog[open]){overflow:hidden}
 
 /* Common controls and album layout for the two collections. */
 .storyFilters,.bookTools,.photoStatus{display:flex;align-items:center;gap:12px}
-.storyFilters{margin-bottom:20px}
-.storyTools{flex:1;gap:12px}
+.storyFilters{flex-wrap:wrap;gap:10px 12px;margin-bottom:20px}
+.storyTools{display:flex;align-items:center;flex:1 1 380px;gap:10px;order:1}
 .storyTools input{flex:1;min-width:0}
+.bookTools{order:2}
+.storyFilters .clearFilter{order:3}
+#bookBreakdown,#legendHint{order:4;flex:1 0 100%;margin:2px 0 0;font-size:14px;line-height:1.45;color:var(--muted)}
 .storyTools input,.storyTools select,.bookTools select{color:var(--deep);font:500 16px var(--sans);min-height:48px;padding:12px;border:1px solid #c9cabb;border-radius:6px;background:#fffefb}
 .bookTools select{max-width:min(32vw,315px);margin:0}
 #bookCount,.photoStatus{font-size:15px;color:var(--muted)}
@@ -436,6 +442,7 @@ body:has(dialog[open]){overflow:hidden}
 }
 @media(max-width:980px){
  .storyFilters{display:grid;gap:9px}
+ .storyTools,.bookTools,.storyFilters .clearFilter,#bookBreakdown,#legendHint{order:0}
  .bookTools{justify-content:space-between}
  .bookTools select{flex:1;max-width:none}
  .storyTools input,.storyTools select{width:auto}
@@ -471,14 +478,18 @@ body:has(dialog[open]){overflow:hidden}
 }
 
 /* Each walk opens at its first documented stop. */
-#walkList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 20px}
-#walkList a{display:flex;align-items:center;gap:20px;text-decoration:none;padding:12px 20px 12px 12px;border:1px solid var(--line);border-radius:8px;background:#fffdf7}
-#walkList img{width:26%;aspect-ratio:1.55;border-radius:4px;object-fit:cover;filter:sepia(.14)}
-#walkList small{display:block;color:var(--rust);font:650 13px var(--sans);margin-bottom:7px}
-#walkList strong{display:block;font:480 clamp(23px,2.1vw,30px)/1.07 var(--serif);letter-spacing:-.03em;text-wrap:balance;overflow-wrap:anywhere}
-#walkList i{margin-left:auto;display:flex}
-#walkList svg{width:22px}
+#walkList{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px 18px}
+#walkList a{display:flex;align-items:center;gap:14px;text-decoration:none;padding:11px 15px 11px 11px;border:1px solid var(--line);border-radius:8px;background:#fffdf7}
+#walkList img{width:28%;min-width:74px;aspect-ratio:1.35;border-radius:4px;object-fit:cover;filter:sepia(.14)}
+#walkList small{display:block;color:var(--rust);font:650 13px var(--sans);margin-bottom:5px}
+#walkList strong{display:block;font:480 clamp(19px,1.55vw,24px)/1.1 var(--serif);letter-spacing:-.025em;text-wrap:balance;overflow-wrap:anywhere}
+#walkList i{margin-left:auto;display:flex;flex-shrink:0}
+#walkList svg{width:20px}
 #walkList a:hover{border-color:var(--green);background:#f5f0e2}
+@media(max-width:1100px){
+ #walkList{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #walkList strong{font-size:clamp(21px,2.1vw,26px)}
+}
 @media(max-width:850px){
  #walkList{grid-template-columns:1fr;gap:10px}
  #walkList a{gap:14px;padding:9px 13px 9px 9px}

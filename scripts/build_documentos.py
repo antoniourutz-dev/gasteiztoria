@@ -8,6 +8,7 @@ Orden de David 2026-12-20: directo a producción.
 import json
 from html import escape as h
 from pathlib import Path
+import xml.etree.ElementTree as ET
 
 from build_records import ORIGIN, ROUTES, frame
 
@@ -38,11 +39,57 @@ def put(out, path, html):
     file.write_text(html)
 
 
+def extend_sitemap(out, items):
+    sitemap = out / 'sitemap.xml'
+    if not sitemap.is_file():
+        return 0
+    ns = 'http://www.sitemaps.org/schemas/sitemap/0.9'
+    xhtml = 'http://www.w3.org/1999/xhtml'
+    ET.register_namespace('', ns)
+    ET.register_namespace('xhtml', xhtml)
+    tree = ET.parse(sitemap)
+    root = tree.getroot()
+    existing = {el.text for el in root.findall(f'{{{ns}}}url/{{{ns}}}loc') if el.text}
+    pairs = [{l: ROUTES['documentos'][l] for l in ('es', 'eu')}]
+    pairs.extend({l: ROUTES['documentos'][l] + '/' + i['slug'] for l in ('es', 'eu')} for i in items)
+    added = 0
+    for pair in pairs:
+        for lang, path in pair.items():
+            loc = ORIGIN + path
+            if loc in existing:
+                continue
+            existing.add(loc)
+            url = ET.SubElement(root, f'{{{ns}}}url')
+            ET.SubElement(url, f'{{{ns}}}loc').text = loc
+            for alt_lang, alt_path in pair.items():
+                ET.SubElement(url, f'{{{xhtml}}}link', rel='alternate',
+                              hreflang=alt_lang, href=ORIGIN + alt_path)
+            added += 1
+    for standalone in ('/atlas-02', '/3d'):
+        if not (out / (standalone.lstrip('/') + '.html')).is_file():
+            continue
+        loc = ORIGIN + standalone
+        if loc in existing:
+            continue
+        existing.add(loc)
+        url = ET.SubElement(root, f'{{{ns}}}url')
+        ET.SubElement(url, f'{{{ns}}}loc').text = loc
+        added += 1
+    tree.write(sitemap, encoding='utf-8', xml_declaration=True)
+    manifest_path = out / 'origen-publicacion.json'
+    if manifest_path.is_file():
+        manifest = json.loads(manifest_path.read_text())
+        if isinstance(manifest.get('collectionPages'), dict):
+            manifest['collectionPages']['sitemapURLs'] = len(existing)
+            manifest['collectionPages']['documentosPages'] = 2 * (1 + len(items))
+            manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2))
+    return added
+
+
 def generate(out):
     data = load()
     items = data['items']
     for lang in ('es', 'eu'):
-        other = 'eu' if lang == 'es' else 'es'
         title = data['series']['title'][lang]
         intro = data['series']['intro'][lang]
         rows = ''.join(
@@ -52,8 +99,11 @@ def generate(out):
         body = (f'<h1>{h(title)}</h1><p>{h(intro)}</p>'
                 f'<ol class="directory">{rows}</ol>'
                 f'<p><a href="/3d">{"Verlo en 3D: de aldea a ciudad" if lang == "es" else "Ikusi 3Dn: herrixkatik hirira"}</a></p>')
+        index_ld = {'@context': 'https://schema.org', '@type': 'CollectionPage',
+                    'name': title, 'url': ORIGIN + ROUTES['documentos'][lang],
+                    'inLanguage': lang, 'description': intro}
         put(out, ROUTES['documentos'][lang],
-            frame(lang, '', title, intro, body, family='documentos'))
+            frame(lang, '', title, intro, body, family='documentos', ld_json=index_ld))
         for pos, item in enumerate(items):
             paras = ''.join(f'<p>{h(p)}</p>' for p in item['paragraphs'][lang])
             guides = ''
@@ -80,20 +130,34 @@ def generate(out):
             summary = item['paragraphs'][lang][0]
             if len(summary) > 165:
                 summary = summary[:162].rsplit(' ', 1)[0] + '…'
+            item_url = ORIGIN + ROUTES['documentos'][lang] + '/' + item['slug']
+            item_ld = {'@context': 'https://schema.org', '@graph': [
+                {'@type': 'Article', 'headline': item['title'][lang], 'name': item['title'][lang],
+                 'url': item_url, 'inLanguage': lang, 'description': summary,
+                 'isPartOf': {'@type': 'CollectionPage', 'name': title,
+                              'url': ORIGIN + ROUTES['documentos'][lang]}},
+                {'@type': 'BreadcrumbList', 'itemListElement': [
+                    {'@type': 'ListItem', 'position': 1, 'name': 'Gasteiztoria', 'item': ORIGIN + '/'},
+                    {'@type': 'ListItem', 'position': 2, 'name': title, 'item': ORIGIN + ROUTES['documentos'][lang]},
+                    {'@type': 'ListItem', 'position': 3, 'name': item['title'][lang], 'item': item_url},
+                ]}
+            ]}
             put(out, ROUTES['documentos'][lang] + '/' + item['slug'],
                 frame(lang, item['slug'], item['title'][lang], summary, body,
-                      family='documentos'))
+                      family='documentos', ld_json=item_ld))
         # Entrada desde «Vitoria en 10 minutos» / «Gasteiz 10 minutuan».
         rel, label, text = VISIT[lang]
         page = out / (rel + '.html')
-        html = page.read_text()
-        if ROUTES['documentos'][lang] not in html:
-            block = (f'<section><h2>{h(label)}</h2><p>{h(text)}</p>'
-                     f'<p><a href="{ROUTES["documentos"][lang]}">{h(label)} →</a></p></section>')
-            if html.count('</main>') != 1:
-                raise ValueError('Plantilla de visita sin </main> único')
-            page.write_text(html.replace('</main>', block + '</main>'))
-    print('Documentos que hicieron la ciudad:', len(items), 'relatos ES/EU')
+        if page.is_file():
+            html = page.read_text()
+            if ROUTES['documentos'][lang] not in html:
+                block = (f'<section><h2>{h(label)}</h2><p>{h(text)}</p>'
+                         f'<p><a href="{ROUTES["documentos"][lang]}">{h(label)} →</a></p></section>')
+                if html.count('</main>') != 1:
+                    raise ValueError('Plantilla de visita sin </main> único')
+                page.write_text(html.replace('</main>', block + '</main>'))
+    added = extend_sitemap(out, items)
+    print('Documentos que hicieron la ciudad:', len(items), 'relatos ES/EU', f'(+{added} sitemap URLs)')
 
 
 if __name__ == '__main__':

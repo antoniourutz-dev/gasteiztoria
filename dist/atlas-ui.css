@@ -36,6 +36,8 @@
 #lab #mobileLayers #explore button{grid-column:span 2;background:var(--ink);color:white}
 #lab #drawer:not([hidden])~#tools{display:none}
 #lab:has(#drawer:not([hidden])) #bar{visibility:hidden}
+#lab:has(#drawer:not([hidden])) #issue,#lab:has(#info:not([hidden])) #issue{display:none}
+#lab #issue{z-index:12}
 #lab #find a{display:inline-flex}
 #lab #timeline input{height:30px}
 #lab #drawer #shut{width:40px;font-size:24px;padding:0}

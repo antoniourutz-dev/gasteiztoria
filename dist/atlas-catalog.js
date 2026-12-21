@@ -19,7 +19,13 @@ function mountCatalog({stage,panel,clean,projection}) {
   heading.textContent=pass?t('Revisión privada','Berrikuspen pribatua'):t('Catálogo','Katalogoa');
   close.setAttribute('aria-label',t('Cerrar','Itxi'));
  }
- function show(){panel(false);card.hidden=false;markers.hidden=false;stage.classList.add('reviewOpen');if(!content.childElementCount)list();else if(active)detail(active)}
+ let catalogLoaded=false;
+ function loadPublicCatalog(){
+  if(catalogLoaded)return;
+  catalogLoaded=true;
+  rpc('gasteiz_catalog',{}).then(data=>{published=data;if(!pass&&!active&&!term&&!card.hidden&&ticket<=1)list()}).catch(e=>{catalogLoaded=false;if(!pass&&!active)fail(e)});
+ }
+ function show(){panel(false);card.hidden=false;markers.hidden=false;stage.classList.add('reviewOpen');loadPublicCatalog();if(!content.childElementCount)list();else if(active)detail(active)}
 
  // The original layers handler captures the click; observe its state too.
  new MutationObserver(()=>{if(!$('drawer').hidden)hide()}).observe($('drawer'),{attributes:true,attributeFilter:['hidden']});
@@ -172,7 +178,6 @@ function mountCatalog({stage,panel,clean,projection}) {
  document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{labels();if(active&&pass)detail(active);else list()}));
  window.addEventListener('pagehide',logout);
  if(new URLSearchParams(location.search).has('revision'))show();
- rpc('gasteiz_catalog',{}).then(data=>{published=data;if(!pass&&!active&&!term&&!card.hidden&&ticket<=1)list()}).catch(e=>{if(!pass&&!active)fail(e)});
  const lookup=q=>available().filter(r=>matches(r,q)).slice(0,5).map(r=>({label:r.title,kind:pass?t('Borrador','Zirriborroa'):t('Ficha','Fitxa'),pick:()=>detail(r)}));
  lookup.linked=id=>available().filter(r=>r.atlas===id).map(r=>({label:r.title,pick:()=>detail(r)}));
  return lookup;
