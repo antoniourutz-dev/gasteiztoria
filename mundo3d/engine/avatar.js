@@ -1,6 +1,6 @@
 const travellers = ["Martín", "Ane", "Joxe", "Maite", "Jon", "Nora"];
 const colors = [
-  ["Azul noche", 0x304656, 0x9c3d25, 0xe5cc9b],
+  ["Azul noche", 0x263e48, 0x732f24, 0xe5cc9b],
   ["Granate", 0x703738, 0x293f4c, 0xeed6aa],
   ["Verde bosque", 0x24574d, 0xc08137, 0xf9dfaa],
   ["Ocre", 0xa86527, 0x25445d, 0xeac88b],
@@ -61,7 +61,7 @@ function costume(t, body) {
     [, color, red, ivory] = colors[a.palette],
     coat = tone(color, (old ? 1.18 : 1.09) * (wintry ? 0.88 : 1)),
     skin = persona == 4 ? 0x86513a : persona === 2 || persona == 3 ? 0xaf7859 : 0xcf9873,
-    leather = modern ? 0x46342d : 0x78442b,
+    leather = modern ? 0x46342d : 0x623923,
     pants = modern ? 0x475873 : n < 6 ? 0x634f3f : n === 6 ? 0x64382d : 0x44464c;
   let w = a.pace,
     r = a.run,
@@ -330,63 +330,8 @@ function costume(t, body) {
             );
         } else palm(D, s, wintry ? 0x52382a : skin, r > 0.5);
       }
-      if (n < 6 || (wintry && !modern)) {
-        let long = n < 3 ? 0.714 : 0.911,
-          tail = -0.087 * w - 0.038 * sin(t * 3.1) * w;
-        // Split mantle hanging from the shoulders, with a wind-driven edge.
-        let last = null;
-        for (let k = 0; k < 10; k++) {
-          let h = k / 9,
-            y = 1.433 - (1.433 - long) * h,
-            points = [];
-          for (let j = 0; j <= 32; j++) {
-            let u = j / 32 - 0.5,
-              flutter = 0.032 * sin(u * 8.46 + t * 4.8) * w * h * h;
-            let X = u * (0.422 + 0.31 * h) + 0.031 * sin(t * 3.28) * h * h * w,
-              Y = y + 0.036 * u * sin(phase) * h + 0.031 * cos(13 * u) * h * h;
-            let Z =
-              -0.197 - 0.107 * h + u * u * 0.42 + 0.042 * cos(32 * u) * (0.4 + h) + tail * h + flutter;
-            points.push([X, Y, Z]);
-            if (last && j)
-              quad(
-                last[j - 1],
-                last[j],
-                points[j],
-                points[j - 1],
-                k === 9 ? ivory : k === 8 ? red : tone(coat, 1.41),
-                62,
-              );
-          }
-          last = points;
-        }
-        drape(
-          0,
-          0,
-          [
-            [1.31, 0.299, 0.185, -0.051],
-            [1.343, 0.297, 0.191, -0.038],
-            [1.412, 0.228, 0.151, -0.032],
-            [1.477, 0.121, 0.121, -0.029],
-          ],
-          tone(coat, 1.15),
-          28,
-          0.08,
-        );
-        drape(
-          0,
-          -0.116,
-          [
-            [1.203, 0.053, 0.041, -0.052],
-            [1.318, 0.16, 0.122, -0.02],
-            [1.369, 0.154, 0.118],
-            [1.45, 0.114, 0.091],
-            [1.506, 0.081, 0.044],
-          ],
-          red,
-          22,
-          0.079,
-        );
-      }
+      const cape = n < 6 || (wintry && !modern);
+      if (cape) mantle(t, w, swing, coat, red, ivory, n < 3 || body.mounted);
       if (!modern) {
         if (mid) {
           // Center-back seam, stitched yoke and short walking vent.
@@ -402,32 +347,10 @@ function costume(t, body) {
             );
           }
         }
-        for (let side of [-1, 1]) {
-          let points = [
-            [-0.169, 1.402, 0.104],
-            [-0.137, 1.468, 0],
-            [-0.139, 1.393, -0.126],
-            [-0.063, 1.278, -0.18],
-            [0.006, 1.181, -0.178],
-            [0.095, 1.057, -0.174],
-            [0.161, 0.973, -0.151],
-            [0.191, 0.909, -0.12],
-          ];
-          let last;
-          for (let j = 0; j < points.length; j++) {
-            let [x, y, z] = points[j],
-              v = [x, y, (side == 1 ? z : -z) + (side == 1 && n < 6 ? -0.083 : 0)];
-            if (last) {
-              beam(last, v, 0.027, leather, 8, 0.029, 20);
-              let off = (p) => [p[0] - 0.013, p[1], p[2] - 0.023 * side];
-              beam(off(last), off(v), 0.0025, 0xc79552, 4);
-            }
-            last = v;
-          }
-        }
-        let bx = 0.103 + 0.017 * sin(t * 5) * w,
-          bz = n < 6 ? -0.383 : -0.206,
-          by = 0.769 + 0.031 * abs(swing);
+        baldric(leather, cape, swing);
+        let bx = 0.194 + 0.014 * swing,
+          bz = cape ? -0.321 - w * 0.018 : -0.183,
+          by = 0.728 + 0.021 * abs(swing);
         at(
           bx,
           bz,
@@ -436,6 +359,7 @@ function costume(t, body) {
             travellerBag(leather, ivory);
           },
           by,
+          0.79,
         );
       } else {
         drape(
@@ -487,37 +411,38 @@ function costume(t, body) {
         0.042,
         62,
       );
-      for (let i = 0; i < 2; i++) {
-        let x = 0.043 + i * 0.044 + sin(t * 3 + i) * 0.009;
-        let y = 1.173 + i * 0.061;
-        let u = 0.033 + i * 0.042;
-        let scarf = tone(red, i ? 1.13 : 1.28);
-        quad(
-          [x - 0.033, y, 0.172],
-          [x + 0.033, y, 0.171],
-          [u + 0.034, 1.332, 0.189],
-          [u - 0.034, 1.332, 0.192],
-          scarf,
-          62,
-        );
-        quad(
-          [u - 0.034, 1.332, 0.192],
-          [u + 0.034, 1.332, 0.189],
-          [0.095 + i * 0.032, 1.427, 0.126],
-          [0.021 + i * 0.032, 1.427, 0.154],
-          scarf,
-          62,
-        );
-        for (let q = 0; q < 7; q++)
-          beam(
-            [x - 0.028 + 0.009 * q, y, 0.172],
-            [x - 0.025 + 0.009 * q, y - 0.02 - 0.005 * cos(q), 0.176],
-            0.0025,
-            ivory,
-            4,
+      if (modern)
+        for (let i = 0; i < 2; i++) {
+          let x = 0.043 + i * 0.044 + sin(t * 3 + i) * 0.009;
+          let y = 1.173 + i * 0.061;
+          let u = 0.033 + i * 0.042;
+          let scarf = tone(red, i ? 1.13 : 1.28);
+          quad(
+            [x - 0.033, y, 0.172],
+            [x + 0.033, y, 0.171],
+            [u + 0.034, 1.332, 0.189],
+            [u - 0.034, 1.332, 0.192],
+            scarf,
+            62,
           );
-      }
-      wovenScarf(t, w, swing, red, ivory, n < 6 || (wintry && !modern));
+          quad(
+            [u - 0.034, 1.332, 0.192],
+            [u + 0.034, 1.332, 0.189],
+            [0.095 + i * 0.032, 1.427, 0.126],
+            [0.021 + i * 0.032, 1.427, 0.154],
+            scarf,
+            62,
+          );
+          for (let q = 0; q < 7; q++)
+            beam(
+              [x - 0.028 + 0.009 * q, y, 0.172],
+              [x - 0.025 + 0.009 * q, y - 0.02 - 0.005 * cos(q), 0.176],
+              0.0025,
+              ivory,
+              4,
+            );
+        }
+      if (modern) wovenScarf(t, w, swing, red, ivory, false);
       if (n === 6 || n === 7)
         form(
           0,
@@ -539,24 +464,24 @@ function costume(t, body) {
           let ind = persona,
             m = models[ind],
             blink = fraction(1 - abs(((t + 1.24) % 4.27) - 0.097) * 10),
-            tint = 0xc6b4a7,
+            tint = 0xc1ada0,
             pitch = 0.031 * sin(t * 1.41) + 0.039 * r;
           skinLayer(m[0], 49 + ind, tint, 0, pitch, 1, blink);
           skinLayer(m[1], 61, 0xd7d3ce, 0, pitch, 1, blink);
           skinLayer(m[2], 55 + ind, ind == 2 || ind === 3 ? 0xebd4bf : 0x806454, 0, pitch, 1, 0, true);
           eyesAndBrows(ind, pitch, 1, blink);
-          let mane = [0x36241c, 0x543328, 0x969084, 0x9d8b7b, 0x211916, 0x282222][ind];
+          let mane = [0x36241c, 0x543328, 0x716966, 0x9d8b7b, 0x211916, 0x282222][ind];
           if (!f) {
             for (let j = 0; j < 42; j++) {
-              let a = 1.21 + (j * (ring - 2.42)) / 41;
+              let a = 1.17 + (j * (ring - 2.34)) / 41;
               let strand = [
                 0.088 * sin(a),
-                0.073 + 0.019 * cos(a * 3) + 0.007 * cos(j * 1.4),
+                0.074 + 0.019 * cos(a * 3) + 0.009 * cos(j * 1.4),
                 0.102 * cos(a) - 0.014,
               ];
               beam(
                 strand,
-                [0.092 * sin(a - 0.09), 0.14, 0.109 * cos(a - 0.09) - 0.015],
+                [0.089 * sin(a - 0.09), 0.16, 0.109 * cos(a - 0.09) - 0.015],
                 0.004,
                 tone(mane, 1.17 + 0.28 * cos(j * 1.86)),
                 5,
@@ -570,7 +495,7 @@ function costume(t, body) {
                 z = cos(a) * 0.097 - 0.009;
               beam(
                 [x, k, z],
-                [x * 1.03, 0.185, z],
+                [x * 0.985, 0.168, z],
                 0.011 + 0.002 * sin(j * 7.9),
                 tone(mane, 1 + 0.18 * sin(12 * j)),
                 7,
@@ -609,32 +534,103 @@ function costume(t, body) {
               62,
             );
             if (f) ball(0, 0.118, -0.132, 0.099, 0.098, 0.077, ivory, 13);
+          } else if (f && n < 7) {
+            drape(
+              0,
+              0,
+              [
+                [0.088, 0.072, 0.054, -0.082],
+                [0.137, 0.113, 0.104, -0.03],
+                [0.153, 0.111, 0.132, -0.003],
+                [0.189, 0.122, 0.136, -0.005],
+                [0.224, 0.12, 0.128, -0.02],
+                [0.265, 0.082, 0.107, -0.024],
+                [0.288, 0, 0, -0.045],
+              ],
+              tone(ivory, 0.88),
+              38,
+              0.026,
+            );
+            drape(
+              0,
+              0,
+              [
+                [0.149, 0.113, 0.133],
+                [0.164, 0.12, 0.14],
+                [0.181, 0.123, 0.14],
+              ],
+              ivory,
+              40,
+              0.02,
+            );
+            drape(
+              0,
+              0,
+              [
+                [0.165, 0.121, 0.142],
+                [0.17, 0.122, 0.142],
+              ],
+              tone(red, 0.73),
+              38,
+              0.012,
+            );
+            for (let s of [-1, 1]) {
+              let k = 0;
+              for (let [x, y, z] of [
+                [0.096, 0.125, 0.061],
+                [0.099, 0.088, 0.06],
+                [0.093, 0.055, 0.05],
+                [0.086, 0.034, 0.036],
+              ]) {
+                ball(x * s, y, z, 0.022, 0.028, 0.022, tone(mane, 0.85 + 0.15 * (k++ % 2)), 10);
+              }
+            }
           } else if (n < 7) {
-            form(
+            // Gorro de paño con la copa caída y una vuelta de terciopelo.
+            drape(
               0,
               0,
               [
-                [0.165, 0.108, 0.122],
-                [0.189, 0.137, 0.136],
-                [0.253, 0.128, 0.116, -0.024],
-                [0.318, 0.071, 0.067, -0.076],
-                [0.345, 0, 0, -0.128],
+                [0.163, 0.1, 0.118],
+                [0.177, 0.113, 0.123],
+                [0.189, 0.127, 0.137, -0.002, -0.009],
+                [0.2, 0.132, 0.14, -0.014, -0.017],
+                [0.224, 0.134, 0.137, -0.026, -0.018],
+                [0.242, 0.119, 0.121, -0.037, -0.019],
+                [0.26, 0.083, 0.086, -0.043, -0.014],
+                [0.27, 0.033, 0.039, -0.04],
+                [0.273, 0, 0, -0.04],
               ],
-              tone(coat, 1.51),
-              20,
-              62,
+              tone(coat, 0.85),
+              42,
+              0.024,
             );
-            form(
+            drape(
               0,
               0,
               [
-                [0.16, 0.116, 0.127],
-                [0.185, 0.14, 0.138],
+                [0.157, 0.104, 0.123],
+                [0.161, 0.11, 0.125],
+                [0.183, 0.117, 0.127],
+                [0.187, 0.111, 0.126],
               ],
-              red,
-              22,
-              62,
+              tone(red, 0.72),
+              40,
+              0.012,
             );
+            drape(
+              0,
+              0,
+              [
+                [0.177, 0.117, 0.13],
+                [0.18, 0.118, 0.131],
+              ],
+              tone(ivory, 0.74),
+              40,
+              0.008,
+            );
+          } else if (!f && n <= 10) {
+            feltHat(n < 9);
           } else if (n <= 11 && (f || n === 7 || n === 8)) {
             form(
               0,

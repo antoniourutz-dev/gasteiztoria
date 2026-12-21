@@ -54,6 +54,18 @@ def publish(output):
                 asset = target / "assets" / key
                 asset.parent.mkdir(exist_ok=True, parents=True)
                 asset.write_bytes(pack.read(info))
+    units = json.loads((web/"data/city.json").read_text(encoding="utf-8"))["U"]
+    survey = json.loads((web/"data/survey.json").read_text(encoding="utf-8"))
+    if set(survey) != {str(u["id"]) for u in units} or len(survey) != len(units):
+        raise ValueError("El inventario no coincide con las fichas del casco")
+    for unit in units:
+        row = survey[str(unit["id"])]
+        if "upper" in row:
+            if unit.get("manual") or not (row.get("drawing") and row.get("photo")):
+                raise ValueError(f"Lectura repetida o sin fuentes en {unit['id']}")
+            if (not row["upper"] or any(not r or set(r)-set("BVM") for r in row["upper"])
+                    or not row.get("lower") or set(row["lower"])-set("DWSAG")):
+                raise ValueError(f"Composición inválida en {unit['id']}")
     stops = json.loads((web/"data/almendra.json").read_text(encoding="utf-8"))
     tracks = (web/"src/voice.mjs").read_text()
     if [p["era_idx"] for p in stops["paradas"]] != [0,2,3,4,5,6,7,9,10,14]:

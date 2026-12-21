@@ -33,7 +33,28 @@ function label(id, title, im) {
   el.title = title;
   if (im) el.innerHTML = icon(im);
 }
+function fold(value, focus = false) {
+  $("miniExpand").setAttribute("aria-expanded", String(!value));
+  $("gtPanel").hidden = value;
+  $("gtMini").hidden = !value;
+  if (focus) $(value ? "miniExpand" : "gtFold").focus({ preventScroll: true });
+}
+$("miniExpand").onclick = () => fold(false, true);
+$("gtFold").onclick = () => fold(true, true);
+for (const [part, control] of [
+  ["Play", "Play"],
+  ["Mode", "Foot"],
+  ["Next", "Next"],
+  ["Exit", "Exit"],
+])
+  $("mini" + part).onclick = () => $("gt" + control).click();
 function translate() {
+  label("gtFold", tr("Minimizar el reproductor", "Minimizatu erreproduzigailua"));
+  label(
+    "miniExpand",
+    tr("Ampliar el reproductor y ver las paradas", "Zabaldu erreproduzigailua eta ikusi geldialdiak"),
+  );
+  label("miniExit", tr("Salir del recorrido", "Ibilbidetik irten"), "x");
   $("walkBack").lastElementChild.textContent = tr("A pie", "Oinez");
   label("walkBack", tr("Recorrer la ciudad a pie", "Hiria oinez ezagutu"));
   label("almendra", tr("Freetour · La almendra, 10 paradas", "Freetour · Almendra, 10 geldialdi"));
@@ -56,13 +77,17 @@ function notice(msg, delay = 0) {
   if (delay) noticeID = setTimeout(() => notice(""), delay);
 }
 function message(s = "") {
+  if (s) fold(false);
   $("gtMessage").hidden = !s;
   $("gtMessage").textContent = s;
 }
 function toAir() {
   ++request;
   notice("");
-  if (onStreet()) engine.aerial();
+  if (onStreet()) {
+    engine.endApproach();
+    engine.aerial();
+  }
 }
 async function toStreet(stop) {
   const id = ++request;
@@ -73,6 +98,8 @@ async function toStreet(stop) {
     engine = await (pending ??= import("./world.mjs"));
     if (request !== id) return;
     engine.enter(stop);
+    if (stop && guided()) display();
+    if (stop) engine.pauseApproach(paused);
     notice("");
     if (guided()) {
       $("gtFoot").textContent = tr("Mapa 3D", "3D mapa");
@@ -96,14 +123,17 @@ function pathOf(p) {
 }
 function start() {
   if (!items || guided()) return;
-  toAir();
+  if (onStreet()) {
+    engine.startGuide();
+    engine.endApproach();
+  }
   atlas.stop();
   if (atlas.split) atlas.comparison(false);
   document.body.classList.add("guided");
   guide.hidden = false;
   $("stage").inert = true;
-  $("gtPanel").focus({ preventScroll: true });
-  wantsStreet = false;
+  fold(true, true);
+  wantsStreet = onStreet();
   select(0);
 }
 function finish() {
@@ -121,6 +151,7 @@ function finish() {
   document.body.classList.remove("guided");
   guide.hidden = true;
   if (onStreet()) {
+    engine.endApproach();
     engine.restoreSound();
     $("street").focus({ preventScroll: true });
     return;
@@ -166,8 +197,29 @@ function intro() {
   if (atlas.year !== n) atlas.change(n, false);
   $("gtYear").textContent = atlas.eras[n][0];
   const u = small.matches ? 1 - n / 14 : f * f * (3 - 2 * f);
-  focus(-8 * u, -193 * u, 1580 - 1298 * u, -0.37 - 0.34 * u, false, 0.78 - 0.124 * u);
+  focus(
+    -8.2 * u,
+    -193.3 * u,
+    1580 - 1298 * u,
+    -0.37 - 0.34 * u,
+    !paused && !audio.paused && !small.matches,
+    0.78 - 0.124 * u,
+  );
 }
+let flight = 0;
+function drift(now) {
+  if (step || phase !== "audio" || onStreet() || paused || audio.paused || small.matches) return;
+  if (now - flight > 45) {
+    intro();
+    flight = now;
+  }
+  introFrame = requestAnimationFrame(drift);
+}
+let introFrame;
+audio.onplaying = () => {
+  cancelAnimationFrame(introFrame);
+  if (!step) introFrame = requestAnimationFrame(drift);
+};
 function display() {
   const p = items[step],
     moving = phase === "moving",
@@ -186,10 +238,10 @@ function display() {
     "Freetour  ·  " + status + (step ? "  ·  " + p.era : "  ·  12:57") + "  ·  ES";
   $("gtTitle").textContent =
     done || closing ? "Vitoria-Gasteiz" : step ? p.nombre : "La almendra · De Gasteiz a ciudad";
-  $("gtYear").textContent = p.era || "2025";
+  $("gtYear").textContent = p.era || (onStreet() ? items[1].era : atlas.eras[atlas.year][0]);
   $("gtBack").disabled = !step;
   $("gtNext").disabled = closing || done;
-  $("gtFoot").hidden = !step || moving || closing;
+  $("gtFoot").hidden = moving || closing;
   $("gtFoot").textContent = onStreet() ? tr("Mapa 3D", "3D mapa") : tr("A pie", "Oinez");
   $("gtScript").disabled = moving || closing;
   seek.disabled = phase !== "audio" || loading;
@@ -210,14 +262,28 @@ function display() {
   label(
     "gtNext",
     step === 10
-      ? tr("Ver panorámica final", "Azken panoramika ikusi")
+      ? onStreet()
+        ? tr("Terminar el recorrido", "Ibilbidea amaitu")
+        : tr("Ver panorámica final", "Azken panoramika ikusi")
       : tr("Parada siguiente", "Hurrengo geldialdia"),
   );
+  label("miniPlay", $("gtPlay").title, done || paused ? "play" : "pause");
+  label("miniMode", onStreet() ? tr("Mapa 3D", "3D mapa") : tr("A pie", "Oinez"));
+  $("miniMode").innerHTML = onStreet() ? icon("layers") : $("walkBack").querySelector("svg").outerHTML;
+  $("miniMode").hidden = $("gtFoot").hidden;
+  label("miniNext", moving ? tr("Llegar ahora", "Iritsi orain") : $("gtNext").title, "next");
+  $("miniNext").disabled = $("gtNext").disabled;
+  $("miniLabel").textContent = step
+    ? status +
+      (onStreet() && (step === 8 || step === 9) ? tr(" · Recreación", " · Berreraikuntza") : "")
+    : "Freetour · " + status;
+  $("miniTitle").textContent = $("gtTitle").textContent;
   if (onStreet() && (step === 8 || step === 9))
     $("gtKicker").textContent += " · " + tr("Recreación", "Berreraikuntza");
 }
 function progress(t, d) {
   if (!(d > 0)) d = 1;
+  $("miniPlay").style.setProperty("--listened", Math.min(100, (t / d) * 100) + "%");
   seek.max = d;
   seek.value = t;
   seek.style.setProperty("--progress", Math.round((100 * t) / d) + "%");
@@ -252,10 +318,12 @@ async function select(i, retry = false) {
   const id = ++rev;
   if ($("gtRead").open) $("gtRead").close();
   if (journey) cancelAnimationFrame(journey.raf);
-  toAir();
+  ++request;
+  notice("");
   journey = null;
   message();
   audio.pause();
+  const lastStep = step;
   step = i;
   phase = "audio";
   paused = false;
@@ -266,16 +334,17 @@ async function select(i, retry = false) {
   person.hidden = !i;
   line.style.display = "none";
   $("stage").inert = true;
-  atlas.change(i ? p.era_idx : 14, false);
-  if (i) atStop();
-  else focus(0, 0, 1580, -0.37, false, 0.78);
+  if (onStreet()) {
+    person.hidden = true;
+    if (!retry && (i !== 1 || lastStep !== 0)) engine.arrive(i ? p : items[1]);
+  } else {
+    atlas.change(i ? p.era_idx : 14, false);
+    if (i) atStop();
+    else focus(0, 0, 1580, -0.37, false, 0.78);
+  }
   display();
   progress(0, 0);
   $("gtTime").textContent = tr("Cargando…", "Kargatzen…");
-  if (wantsStreet && i)
-    toStreet(p).then(() => {
-      if (rev === id) display();
-    });
   try {
     const url = await voiceURL(pathOf(p), retry);
     if (id !== rev || phase !== "audio") return;
@@ -293,11 +362,33 @@ function animate(now) {
   if (j.last) j.time += now - j.last;
   j.last = now;
   const f = Math.min(1, j.time / j.duration),
-    u = f * f * (3 - 2 * f);
+    u = f * f * f * (10 + f * (-15 + 6 * f));
   const lerp = (k) => j.a[k] + (j.b[k] - j.a[k]) * u;
   const x = lerp("x"),
     z = lerp("z");
-  focus(x, z, lerp("cam"), -0.71 + u * (j.final ? 0.29 : 0), f < 1, 0.656 + (j.final ? 0.26 * u : 0));
+  const arc = Math.sin(Math.PI * u),
+    span = lerp("cam") + arc * Math.min(540, Math.hypot(j.a.x - j.b.x, j.a.z - j.b.z) * 0.81);
+  if (!j.final && !j.changed && f >= 0.5) {
+    j.changed = true;
+    const canvas = $("map"),
+      old = $("fade");
+    if (!small.matches) {
+      old.width = canvas.width;
+      old.height = canvas.height;
+      old.getContext("2d").drawImage(canvas, 0, 0);
+      old.animate([{ opacity: 0.9 }, { opacity: 0 }], { duration: 480, easing: "ease-out" });
+    }
+    atlas.change(j.b.era_idx, false, true);
+    $("gtYear").textContent = j.b.era;
+  }
+  focus(
+    x,
+    z,
+    span,
+    -0.71 + (j.final ? 0.29 * u : 0.135 * arc),
+    f < 1,
+    0.656 + (j.final ? 0.26 * u : 0.132 * arc),
+  );
   if (!j.final) mark(x, z, j.b);
   progress(Math.min(j.time, j.duration) / 1000, j.duration / 1000);
   if (f < 1) {
@@ -318,20 +409,56 @@ function animate(now) {
     ),
   );
 }
-function advance() {
+// En el atlas, un salto manual también recorre el trayecto. Un segundo toque
+// durante el vuelo permite llegar de inmediato sin encadenar animaciones.
+function goTo(i) {
+  if (
+    onStreet() ||
+    !step ||
+    !i ||
+    phase === "moving" ||
+    phase === "closing" ||
+    phase === "done" ||
+    i === step
+  )
+    return select(i);
+  advance(i);
+}
+function advance(target = step + 1) {
+  if (onStreet()) {
+    if (step === 10) {
+      ++rev;
+      audio.pause();
+      engine.endApproach();
+      phase = "done";
+      paused = false;
+      display();
+      message(
+        tr(
+          "Fin del recorrido. Cierra la visita para seguir a pie en la Virgen Blanca.",
+          "Ibilbidearen amaiera. Itxi bisita Andre Maria Zuriaren plazan jarraitzeko.",
+        ),
+      );
+      return;
+    }
+    select(step + 1);
+    return;
+  }
   if (!step || phase === "moving") {
     select(step || 1);
     return;
   }
   ++rev;
   audio.pause();
-  toAir();
+  ++request;
+  notice("");
   $("stage").inert = true;
   if ($("gtRead").open) $("gtRead").close();
   const a = items[step],
-    final = step === 10,
-    b = final ? { x: 0, z: 0, cam: atlas.eras[14][6] } : items[++step];
-  const duration = final ? 5100 : clamp(2000 + Math.hypot(a.x - b.x, a.z - b.z) * 14, 2500, 9000);
+    final = target > 10,
+    b = final ? { x: 0, z: 0, cam: atlas.eras[14][6] } : items[target];
+  if (!final) step = target;
+  const duration = final ? 4500 : clamp(1850 + Math.hypot(a.x - b.x, a.z - b.z) * 8, 2500, 7100);
   phase = final ? "closing" : "moving";
   paused = false;
   person.hidden = final;
@@ -339,6 +466,7 @@ function advance() {
   message();
   journey = { a, b, time: 0, duration: small.matches ? 1 : duration, final };
   display();
+  $("gtYear").textContent = a.era;
   animate(performance.now());
 }
 function toggle() {
@@ -351,6 +479,7 @@ function toggle() {
     return;
   }
   paused = !paused;
+  if (onStreet()) engine.pauseApproach(paused);
   message();
   if (journey) {
     cancelAnimationFrame(journey.raf);
@@ -372,7 +501,7 @@ audio.onloadedmetadata = () => {
 audio.ontimeupdate = () => {
   if (phase !== "audio" || loading) return;
   progress(audio.currentTime, audio.duration);
-  if (!step) intro();
+  if (!step && !onStreet()) intro();
 };
 audio.onerror = () => {
   if (audio.error && audio.hasAttribute("src")) problem();
@@ -389,30 +518,81 @@ $("gtKicker").onclick = () => {
 };
 $("gtDismiss").onclick = () => $("gtList").close();
 $("gtPlay").onclick = toggle;
-$("gtBack").onclick = () => select(Math.max(0, step - 1));
-$("gtNext").onclick = () => (step === 10 ? advance() : select(step + 1));
+$("gtBack").onclick = () => goTo(Math.max(0, step - 1));
+$("gtNext").onclick = () =>
+  phase === "moving" ? select(step) : step === 10 ? advance() : goTo(step + 1);
 $("gtExit").onclick = finish;
+// Las fechas de las fotografías son independientes de la época de la escena.
+const archiveStops = {
+  3: "correria-14",
+  5: "santa-maria",
+  6: "portalon-1955",
+  7: "plaza-nueva",
+  8: "dato-1911",
+  10: "virgen-blanca",
+};
+async function showArchive(el, index) {
+  el.querySelector("figure")?.remove();
+  if (!archiveStops[index]) return;
+  try {
+    const { assets } = await import("./src/assets.mjs");
+    if (index !== step || !el.open) return;
+    const photo = assets.refs.find((x) => x.id === archiveStops[index]);
+    if (!photo) return;
+    const fig = document.createElement("figure"),
+      img = new Image(),
+      caption = document.createElement("figcaption"),
+      heading = document.createElement("strong"),
+      lang = atlas.lang === "eu" ? "eu" : "es";
+    heading.textContent = photo.title[lang] + " · " + photo.date[lang];
+    img.alt = photo.caption[lang];
+    img.onload = () => {
+      if (index === step && el.open && !el.querySelector("figure")) el.querySelector("p").before(fig);
+    };
+    img.src = photo.src;
+    caption.append(
+      heading,
+      [tr("Vista histórica relacionada", "Lotutako ikuspegi historikoa"), photo.author, photo.ref]
+        .filter(Boolean)
+        .join(" · "),
+    );
+    fig.append(img, caption);
+  } catch {
+    /* La transcripción también funciona sin conexión al archivo. */
+  }
+}
 $("gtScript").onclick = () => {
   const el = $("gtRead"),
     p = items[step];
   el.querySelector("h2").textContent = p.nombre;
   el.querySelector("p").textContent = p.guion;
+  showArchive(el, step);
   el.showModal();
   el.scrollTop = 0;
 };
 $("gtClose").onclick = () => $("gtRead").close();
 $("gtFoot").onclick = async () => {
   if (phase === "done") {
+    if (onStreet()) {
+      finish();
+      toAir();
+      return;
+    }
     finish();
     await toStreet(items[step]);
     return;
   }
   wantsStreet = !onStreet();
-  if (wantsStreet) await toStreet(items[step]);
+  if (wantsStreet) await toStreet(items[step || 1]);
   else {
     toAir();
     $("stage").inert = true;
-    atStop();
+    if (step) atStop();
+    else {
+      intro();
+      cancelAnimationFrame(introFrame);
+      introFrame = requestAnimationFrame(drift);
+    }
   }
   if (guided()) display();
 };
@@ -451,13 +631,13 @@ if (await atlas.ready) {
     items.forEach((p, i) => {
       const b = document.createElement("button");
       b.title = b.ariaLabel = (i ? number(i) + " · " + p.era + " · " : "") + p.nombre;
-      b.onclick = () => select(i);
+      b.onclick = () => goTo(i);
       $("gtStops").append(b);
       const choice = document.createElement("button");
       choice.textContent = b.title;
       choice.onclick = () => {
         $("gtList").close();
-        select(i);
+        goTo(i);
       };
       $("gtRoute").append(choice);
     });

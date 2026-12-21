@@ -7,7 +7,7 @@ export const bytes = async (p) => new Uint8Array(await (await resource(p)).array
 export const data = async (name) => (await resource("/3d-assets/paseo/data/" + name + ".json")).json();
 export const assets = await data("assets");
 export async function world() {
-  const [geo, heads, faces, binary, books, tours, h, land] = await Promise.all([
+  const [geo, heads, faces, binary, books, tours, h, land, survey] = await Promise.all([
     data("city"),
     data("heads"),
     data("meshes").then((meshes) =>
@@ -20,6 +20,7 @@ export async function world() {
     data("tours"),
     bytes("/3d-assets/paseo/assets/h.bin"),
     bytes("/3d-assets/paseo/assets/land.bin"),
+    data("survey"),
   ]);
-  return { ...assets, geo: { ...geo, h, land }, heads, faces, binary, books, tours };
+  return { ...assets, geo: { ...geo, h, land, survey }, heads, faces, binary, books, tours };
 }

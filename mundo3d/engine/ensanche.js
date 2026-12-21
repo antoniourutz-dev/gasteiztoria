@@ -5,6 +5,45 @@ function annex() {
   if (epoch === 11 && baseX < -289 && baseZ > 325) return 9;
   return 0;
 }
+// Calle de la Estación. Miradores y toldos interpretados a partir de la
+// postal de 1911, ES.01059.AHPA.POS.02768. La escena representa 1888.
+function shopCanopy(x, w, j) {
+  const color = [0x6a6e53, 0x985938, 0xad8750, 0x506365][j % 4];
+  for (let i = 0; i < 15; i++) {
+    let l = x - w * 0.5 + (w * i) / 15,
+      r = l + w / 15;
+    const fabric = i % 2 ? color : 0xe9d8b8;
+    quad([l, 3.54, 5.25], [r, 3.54, 5.25], [r, 2.77, 6.91], [l, 2.77, 6.91], fabric, 62);
+    panel((l + r) * 0.5, 2.6, 6.91, r - l, 0.171, fabric, 62);
+    tr([l, 2.604, 6.91], [r, 2.604, 6.91], [(l + r) / 2, 2.54, 6.91], fabric, 62);
+  }
+  for (let s of [-1, 1]) {
+    const X = x + s * (w * 0.5 - 0.043);
+    beam([X, 2.03, 5.2], [X, 2.74, 6.88], 0.026, iron, 6);
+  }
+}
+function oriel(x, h, color) {
+  for (let q = 4; q < h - 1; q += 3) {
+    box(x, q - 0.21, 5.51, 2.08, 0.23, 1.05, color, 6);
+    box(x, q + 0.01, 5.53, 1.96, 0.52, 0.96, color, 6);
+    for (let i = -1; i <= 1; i++) {
+      let k = x + i * 0.612;
+      panel(k, q + 0.53, 6.006, 0.572, 2.06, white, i === 1 ? 41 : 40, true);
+      for (let y of [0.46, 2.02, 2.59]) box(k, q + y, 6.02, 0.62, 0.067, 0.088, color, 6);
+      for (let d of [-1, 1]) box(k + d * 0.295, q + 0.029, 6.021, 0.052, 2.63, 0.068, color, 6);
+      panel(k, q + 0.118, 6.013, 0.456, 0.241, tone(color, 1.25), 6);
+    }
+    for (const s of [-1, 1]) {
+      at(x + s * 0.954, 5.54, s * half, () => {
+        panel(0, q + 0.53, 0.011, 0.83, 2.06, white, 40, true);
+        for (let d of [-1, 0, 1]) box(d * 0.44, q + 0.49, 0.02, 0.062, 2.19, 0.075, color, 6);
+        box(0, q + 2.02, 0.02, 0.89, 0.059, 0.068, color, 6);
+      });
+    }
+    box(x, q + 2.64, 5.53, 2.147, 0.17, 1.18, color, 6);
+  }
+  for (let s of [-1, 1]) beam([x + s * 0.74, 3.27, 5.08], [x + s * 0.74, 3.81, 5.93], 0.086, color, 6);
+}
 function tenement(x, z, a, j) {
   const plaster = [0xd5be98, 0xb49675, 0xe5d7b4, 0xc0ad9a, 0xd7b588][j % 5];
   const trim = [0x4c4940, 0x474f4c, 0x764331][j % 3];
@@ -19,8 +58,16 @@ function tenement(x, z, a, j) {
       panel(i, 0.04, 5.13, 2.06, 2.49, trim, 6);
       arch(i, 2.4, 5.21, 2.09, 0.93, 0.19, 0xe1d7bc, 9, false, 0x413730);
       if (i !== 1.45) windowF(i, 0.44, 5.19, 1.72, 1.82, trim, plaster, 1);
+      if (epoch === 9 && j % 3 !== 0 && i === (j % 2 ? 4.3 : -4.3)) {
+        oriel(i, h, j % 2 ? 0xd4c4a3 : trim);
+        continue;
+      }
       for (let q = 4; q < h - 1; q += 3)
         windowF(i, q, 5.09, 1.3, 1.98, trim, plaster, 2, q === 4 || (j % 2 === 1 && abs(i) < 2));
+    }
+    if (epoch === 9 && j % 4) {
+      shopCanopy(-2.87, 5.46, j);
+      if (j % 2) shopCanopy(2.87, 5.46, j);
     }
   });
 }

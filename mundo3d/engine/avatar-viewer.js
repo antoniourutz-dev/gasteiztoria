@@ -215,7 +215,7 @@ function styleScene(az, faceOnly = false) {
   Object.assign(player, { twist: 0, run: 0, pace: 0, air: 0, impact: 0, wave: 0, phase: 0 });
   // Neutral studio, with a solid backdrop and a lit stone floor.
   floorQ(0, 0, -0.01, 65, 65, 0x787981, 2);
-  panel(0, -1, -2.14, 25, 11, 0x597274, 64);
+  panel(0, -1, -2.14, 25, 11, 0x455b60, 0);
   form(
     0,
     0,
@@ -239,8 +239,8 @@ function styleScene(az, faceOnly = false) {
     w,
     h,
     0,
-    faceOnly ? 1.556 : 1.027,
-    faceOnly ? 0.98 : 2.41,
+    faceOnly ? 1.619 : 1.027,
+    faceOnly ? 0.752 : 2.41,
     1,
     0,
     1,
@@ -264,7 +264,7 @@ function character() {
   modal(
     "Vitoria-Gasteiz · " + dates[epoch],
     "Tu personaje",
-    '<div class="dress"><div><canvas id="rolePhoto" width="424" height="578" aria-label="Personaje en tres dimensiones. Arrastra para girar."></canvas><div class="turns">' +
+    '<div class="dress"><div><canvas id="rolePhoto" width="636" height="867" aria-label="Personaje en tres dimensiones. Arrastra para girar."></canvas><div class="turns">' +
       button("turnLeft", "↶") +
       button("closer", "Ver rostro") +
       button("turnRight", "↷") +

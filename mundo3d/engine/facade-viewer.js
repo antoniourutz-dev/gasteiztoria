@@ -1,4 +1,15 @@
 function modelType(u) {
+  const s = geo.survey[u.id];
+  if (s?.upper)
+    return (
+      "Alzado revisado individualmente · " +
+      s.upper.length +
+      " plantas altas · " +
+      s.upper.join("").length +
+      " huecos altos · " +
+      s.lower.length +
+      " huecos de planta baja"
+    );
   return u.manual
     ? "Composición revisada individualmente"
     : u.relief

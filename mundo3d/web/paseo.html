@@ -77,6 +77,7 @@
           <button id="ftList" title="Otros recorridos">
             <small id="ftMeta"></small><b id="ftTitle" aria-live="polite"></b>
           </button>
+          <button id="ftFold" aria-controls="ftCaption" aria-label="Ampliar el reproductor" aria-expanded="false">⌃</button>
           <button id="ftExit" aria-label="Terminar freetour" title="Volver a caminar libremente">
             ×
           </button>
@@ -265,9 +266,17 @@
    </g>
   </svg>
  </div>
+ <div id="gtMini" hidden>
+   <button id="miniPlay"></button>
+   <button id="miniExpand" aria-controls="gtPanel" aria-expanded="false">
+     <span id="miniLabel"></span><strong id="miniTitle" lang="es" aria-live="polite"></strong>
+     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>
+   </button>
+   <button id="miniMode"></button><button id="miniNext"></button><button id="miniExit"></button>
+ </div>
  <section id="gtPanel" aria-label="Freetour" tabindex="-1">
   <div class="gtHeading"><div><button id="gtKicker" type="button" aria-haspopup="dialog"></button><h2 lang="es" id="gtTitle" aria-live="polite"></h2></div>
-   <button id="gtFoot" class="gtChip"></button><button id="gtExit"></button>
+   <button id="gtFoot" class="gtChip"></button><button id="gtFold" aria-controls="gtPanel" aria-expanded="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></button><button id="gtExit"></button>
   </div>
   <div id="gtStops"></div>
   <div id="gtActions">

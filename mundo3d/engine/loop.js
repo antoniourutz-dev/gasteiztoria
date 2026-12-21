@@ -21,7 +21,9 @@ function tick(t) {
     if (player.mode == 2) cam.p = clamp(cam.p + gb * 1.65 * dt, -1.08, 1.27);
     else player.pitch = clamp(player.pitch + gb * 1.5 * dt, -1.12, 0.96);
   }
-  if (freeTour.active) {
+  if (approach && (input || drag || !document.body.classList.contains("guided"))) endApproach();
+  if (approach) dist = approachStep(dt);
+  else if (freeTour.active) {
     dist = freeTour.tick(dt);
   } else if (escorted && story) {
     dist = sceneGuide(dt);
@@ -131,10 +133,10 @@ function tick(t) {
       : moving
         ? coarse
           ? 315000
-          : 553000
+          : 740000
         : coarse
           ? 650000
-          : 1300000;
+          : 1620000;
   let height = min(Math.round(innerHeight * min(devicePixelRatio, 1.67)), Math.floor(sqrt(pixels / r))),
     width = max(2, floor(height * r));
   height = max(2, height);
@@ -155,7 +157,18 @@ function tick(t) {
   painted = t;
   need = false;
   if (flash) {
-    $("ghost").animate([{ opacity: 1 }, { opacity: 0 }], { duration: 420, easing: "ease-out" });
+    const ghost = $("ghost");
+    ghost.getAnimations().forEach((x) => x.cancel());
+    if (document.body.classList.contains("guided"))
+      ghost.animate(
+        [
+          { opacity: 1, transform: "scale(1)" },
+          { opacity: 0.91, offset: 0.21 },
+          { opacity: 0, transform: "scale(1.055)" },
+        ],
+        { duration: 1120, easing: "cubic-bezier(.36,.03,.19,1)" },
+      );
+    else ghost.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 420, easing: "ease-out" });
     flash = false;
   }
   if (!$("wBoot").hidden) {

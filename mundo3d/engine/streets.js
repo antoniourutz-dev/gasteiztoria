@@ -108,6 +108,10 @@ function decorate(b, w, h, D, u, k) {
         hh = step * (balc ? 0.72 : 0.54),
         y = base + j * step + step * (balc ? 0.09 : 0.23),
         ww = min(1.29, gap * 0.47, 2 * (w * 0.5 - abs(x)) - 0.28);
+      if (epoch < 6 && !stonework) {
+        workshopBay(x, y, ww, hh, (b.i + l + j * 7) >>> 0, detailed);
+        continue;
+      }
       if (framed && l == 0 && j < n - 1 && mid) {
         box(x, y - 0.27, 0.3, ww + 0.64, step, 0.55, trim, 6);
         panel(x, y - 0.07, 0.605, ww + 0.44, step - 0.41, white, 42, true);
@@ -129,6 +133,7 @@ function decorate(b, w, h, D, u, k) {
         );
       else panel(x, y, 0.114, ww, hh, white, modern ? 42 : 40, true);
     }
+  if (early && !stonework) earlyProjection(w, h, base, step, n, keys, D);
   if (!mid) {
     panel(0, 0.015, 0.07, 1.34, 2.52, wood, 6);
     return;
@@ -149,6 +154,18 @@ function decorate(b, w, h, D, u, k) {
     for (let ax of keys) {
       let x = (ax - 0.5) * w;
       if (abs(x - w * X) < 1.57) continue;
+      if (epoch < 6 && !stonework) {
+        workshopBay(
+          x,
+          0.931,
+          min(gap * 0.68, 1.93),
+          min(1.58, base - 1.22),
+          (b.i + floor(ax * 137)) >>> 0,
+          detailed && ptr < 265000 * 17,
+          true,
+        );
+        continue;
+      }
       windowF(
         x,
         0.83,

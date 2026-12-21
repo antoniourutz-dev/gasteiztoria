@@ -93,7 +93,9 @@ function planOf(u, w, h, use = true) {
     A = u.d[5] || [],
     n = manual?.[0]?.length || (use && u.d[1]) || max(1, min(6, Math.round((h - 3.52) / 3.12)));
   if (!manual && ((h - 3) / n < 2.09 || (h - 3) / n > 4.91)) n = max(1, Math.round((h - 3.35) / 3.11));
-  const base = min(h * 0.49, max(2.65, min(4.43, scan ? scan.g * h : 3.47))),
+  const foot = use && geo.survey[u.id]?.p;
+  const measured = foot ? clamp(1 - foot * 0.001, 0.18, 0.35) * h : 3.47;
+  const base = min(h * 0.49, max(2.65, min(4.43, scan ? scan.g * h * 0.8 + measured * 0.2 : measured))),
     step = (h - base - 0.28) / n;
   let rows = [];
   for (let j = 0; j < n; j++) {
@@ -124,7 +126,7 @@ function planOf(u, w, h, use = true) {
       let match = trust && located.length === count ? located[k] : null;
       let a = std && use && A.length == count ? A[k] : (k + 0.5) / count;
       if (match) a = a * 0.34 + match[0] * 0.66;
-      if (manual) a = u.offsets?.length == count ? u.offsets[k] : (k + 0.5) / count;
+      if (manual && u.offsets?.length === count) a = u.offsets[k];
       let wd = match ? match[1] * w : (w / count) * 0.495;
       let kind = spec
         ? spec[k]
@@ -143,7 +145,8 @@ function planOf(u, w, h, use = true) {
         max(0.79, min(kind == "M" ? 2.15 : 1.55, wd)),
       );
       let high =
-        step * (kind == "V" ? (match ? min(0.64, match[2] * 0.8) : 0.555) : kind == "M" ? 0.896 : 0.734);
+        step *
+        (kind == "V" ? (match ? min(0.64, match[2] * 0.8) : 0.555) : kind == "M" ? 0.896 : 0.734);
       let y = base + step * j + (kind == "V" ? 0.235 : kind == "M" ? 0.025 : 0.081) * step;
       row.push([k, (a - 0.5) * w, y, width, high, kind]);
     }
@@ -257,6 +260,7 @@ function modelFront(u, w, h, D, force = false) {
       : pick([0xd1bb93, 0xe6c398, 0xc58a63, 0xe8c892, 0xcfb695]);
   let trim = pick([0x52382b, 0x77523e, 0x364b44, 0xd4c4a6, 0x704438]),
     shut = pick([0x854d38, 0x3f5846, 0x453636, 0x6f5842, 0xcebb95]);
+  if (use) ({ wall, trim, shut } = facadeMaterials(u, wall, trim, shut));
   let plaster = pick([64, 16, 19, 66, 64, 65]);
   panel(0, -1.3, 0.051, w, base + 1.31, stone, u.id % 4 ? 9 : 7);
   panel(0, base, 0.058, w, h - base, wall, plaster);
@@ -279,7 +283,13 @@ function modelFront(u, w, h, D, force = false) {
     plaque(u, w, base);
   }
   if (close && ptr < 276000 * 17) stoneworkDetail(w, h, base, u.id, trim);
-  if (manual && (force || u.id === 66779 || u.id === 66778) && catalogueDoor(u, w, base, trim))
+  if (use && detail) mouldings(u, w, h, base, rows, close, trim);
+  if (use && detail && surveyedShops(u, w, base, trim)) return true;
+  if (
+    manual &&
+    (force || geo.survey[u.id]?.lower || u.id === 66779 || u.id === 66778) &&
+    catalogueDoor(u, w, base, trim)
+  )
     return true;
   let retail =
     !force &&

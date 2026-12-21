@@ -275,6 +275,10 @@ function property(j, back = false) {
       button("homeBack", back ? "Volver a resultados" : "Buscar otra fachada") +
       '</div><h3>Lectura de la ficha municipal</h3><p class="foot">' +
       modelType(u) +
+      " · " +
+      (geo.survey[u.id]?.photo ? "Foto disponible" : "Sin foto") +
+      " · " +
+      (geo.survey[u.id]?.drawing ? "Alzado disponible" : "Sin alzado") +
       '</p><div class="dataRow">' +
       [
         [h ? h.toLocaleString("es-ES") + " m" : "—", "Cornisa"],

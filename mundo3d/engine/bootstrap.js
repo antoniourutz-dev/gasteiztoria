@@ -29,8 +29,10 @@ async function boot() {
     );
     extras(create);
     artisanal(create);
+    applySurvey();
     realYear = fromYear(window.GT.year);
-    cam = position(walks[realYear < 2 ? 0 : realYear < 7 ? 1 : 6][2]);
+    spot = realYear < 2 ? 0 : realYear < 7 ? 1 : 6;
+    cam = position(walks[spot][2]);
     build(realYear, cam);
     safe(cam);
     spawnAt(cam);

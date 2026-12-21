@@ -8,7 +8,7 @@ const arrivals = [
   [266.97, 113.31, -0.209, 0.09],
   [25, -132, -0.49, 0.282],
   [80, 129, 2.37, 0.22],
-  [57, 275, -2.37, 0.1],
+  [50, 304, -0.164, 0.096],
   [-23.5, 731.7, 3.14, 0.03],
   [-331.5, 389.5, 0, 0.15],
   [-53, 307, 0.51, 0.157],
@@ -17,13 +17,63 @@ await boot();
 export function enter(stop) {
   if (!ready) throw Error("No se pudo cargar la ciudad");
   walking();
-  if (stop) {
-    locate(arrivals[stop.n], fromYear(stop.era_idx));
-    player.pitch = [5, 6, 9].includes(stop.n) ? 0.075 : -0.095;
-    hint.hidden = true;
-  }
+  if (stop) arrive(stop, false);
 }
 export { aerial };
 export function restoreSound() {
   if (sound && audio) audio.resume();
+}
+
+// El cambio de siglo ocurre en el motor peatonal. Solo avanzamos por suelo
+// comprobado en la escena de destino. El visitante puede tomar el control.
+let approach = null;
+export function endApproach() {
+  approach = null;
+}
+export function pauseApproach(on) {
+  if (approach) approach.paused = on;
+}
+export function startGuide() {
+  if (wd.open) wd.close();
+  if (story) endListen();
+  stopTour();
+  releaseMouse();
+  reset();
+  if (sound && audio) audio.suspend();
+  if (compact) toggleHUD();
+}
+export function arrive(stop, walkIn = true) {
+  endApproach();
+  locate(arrivals[stop.n], fromYear(stop.era_idx));
+  player.pitch = [5, 6, 7, 9].includes(stop.n) ? 0.075 : -0.095;
+  hint.hidden = true;
+  if (!walkIn || reduced) {
+    flash = false;
+    return;
+  }
+  if (player.mode === 2) return;
+  const ax = sin(cam.a),
+    az = -cos(cam.a);
+  let metres = 0;
+  for (let d = 0.12; d < 2.8; d += 0.12) {
+    if (!openAt(cam.x - ax * d, cam.z - az * d)) break;
+    metres = d;
+  }
+  if (metres < 0.59) return;
+  approach = { x: cam.x, z: cam.z, ax, az, metres, t: 0, paused: false };
+  cam.x -= ax * metres;
+  cam.z -= az * metres;
+}
+function approachStep(dt) {
+  const a = approach;
+  if (a.paused) return 0;
+  a.t += dt;
+  const u = fraction((a.t - 0.22) / (a.metres / 1.26 + 0.5)),
+    left = a.metres * (1 - u * u * (3 - 2 * u));
+  const vx = a.x - a.ax * left - cam.x,
+    vz = a.z - a.az * left - cam.z;
+  cam.x += vx;
+  cam.z += vz;
+  if (u === 1) endApproach();
+  return actorStep(player, dt, vx, vz, false);
 }

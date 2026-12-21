@@ -277,3 +277,45 @@
     display: none;
   }
 }
+
+#walk #ft.folded {
+  padding: 9px 13px;
+  border-radius: 26px;
+}
+#walk #ft.folded .ftline {
+  display: contents;
+}
+#walk #ft.folded:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+#walk #ft.folded #ftPlay {
+  order: -1;
+  flex: none;
+  margin-right: 5px;
+}
+#walk #ft.folded #ftNext {
+  order: 1;
+}
+#walk #ft.folded #ftExit {
+  order: 2;
+}
+#walk #ft.folded #ftList {
+  min-width: 0;
+}
+#walk #ft.folded #ftMeta,
+#walk #ft.folded #ftTitle {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#walk #ft.folded #ftTitle {
+  font-size: 16px;
+}
+#walk #ft.folded #ftCaption,
+#walk #ft.folded #ftBack,
+#walk #ft.folded #ftTime,
+#walk #ft.folded #ftBar {
+  display: none;
+}

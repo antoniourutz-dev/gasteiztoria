@@ -19,13 +19,21 @@ Abre `http://127.0.0.1:8080/3d.html?lang=es`. Para probar la navegación general
 
 - `web/data/almendra.json` conserva la presentación, los guiones y los diez destinos del recorrido. Las coordenadas y los encuadres son los del atlas. En `web/app.mjs`, cada pista avanza cuando se recibe el evento de fin de audio. El reproductor usa la duración real del archivo. Los desplazamientos de cámara se calculan aparte.
 - `engine/start.js` define las posiciones transitables y la orientación de la cámara. El modelo de calle tiene una geometría distinta. La línea del tiempo peatonal incluye 1911 entre 1888 y 1932.
-- `engine/ensanche.js` contiene dos escenas interpretativas acotadas para la calle de la Estación y la Catedral Nueva. Se accede a ellas por la ruta. Los traslados entre paradas se muestran sobre el atlas.
+- `engine/ensanche.js` contiene dos escenas interpretativas acotadas para la calle de la Estación y la Catedral Nueva. Se accede a ellas por la ruta. La visita respeta el modo elegido. En el atlas la cámara se eleva, cambia de época y se aproxima al destino. En la calle se encadenan las dos escenas mediante un fundido. La cámara de seguimiento recorre unos metros solo si hay paso libre y se detiene al recibir entrada manual. La vista en primera persona conserva el control del visitante. El modo de movimiento reducido desactiva estas animaciones. El traslado entre áreas aisladas no simula un paseo continuo.
 - `web/src/voice.mjs` resuelve nombres de pista contra copias de escucha autorizadas en Supabase Storage. Utiliza una clave publicable y solicita enlaces de duración limitada. Las pistas de distribución se pueden escuchar públicamente. Los originales permanecen en rutas privadas. Para incorporar otra pista hay que subir y verificar su copia, permitir su nombre exacto en la política de lectura y registrar el nombre aquí. No se incluyen originales, claves de servicio ni enlaces firmados en Git.
+
+## Fichas y épocas
+
+Hay 817 fichas PERI de 2006. En 805 se cuenta con foto y alzado. La localización está propuesta para 778 portales sobre 566 contornos, con 12 correspondencias dudosas y 39 fichas adicionales sin ubicar. La galería permite observar todos los modelos por separado. Los contornos, las alturas, las fases de ocupación y el mapa de 1848 orientan la reconstrucción. Las fotos recientes no prueban el aspecto de la casa medieval.
+
+Se conservan 50 composiciones individualizadas de la primera versión. Las cien nuevas lecturas están en `tools/alzados.tsv`, desde la primera planta alta hasta la cubierta, con una columna independiente para la planta baja. Para actualizar `web/data/survey.json`, ejecutar `python3 mundo3d/tools/survey.py` con Pillow y NumPy instalados. Las estimaciones de color, zócalo, líneas horizontales y posibles vanos se guardan por separado de las lecturas manuales. Un dato detectado puede descartarse por geometría incompatible. Los materiales, relieves, carpinterías, comercio, ropa y personajes son interpretaciones.
+
+En `web/app.mjs`, `archiveStops` relaciona las paradas con imágenes del catálogo de la ciudad. Cada foto conserva la fecha de la toma y la signatura, aunque la escena corresponda a otro siglo. Santa María, el frente principal de la Plaza Nueva y los miradores de la calle de la Estación se inspiran en las vistas ES.01059.ATHA.GUE.CD.15981, ES.01059.AHPA.POS.02756 y ES.01059.AHPA.POS.02768.
 
 ## Comprobar un cambio
 
 1. Abrir la portada en los dos idiomas, entrar en 3D y comprobar que el visor sigue permitiendo comparar épocas y consultar las fuentes.
-2. Iniciar el freetour, avanzar y retroceder en el audio, abrir el índice de paradas y leer la transcripción. La presentación empieza sobre la ciudad de 2025 y desemboca en el siglo IX.
+2. Iniciar el freetour, avanzar y retroceder en el audio, abrir el índice de paradas y leer la transcripción. La presentación aérea empieza en 2025 y desemboca en el siglo IX. Si se empieza a pie, la presentación se escucha en la aldea. Probar también el reproductor plegado y las vistas de archivo del botón Leer.
 3. En cada parada, comprobar la vista a pie, la posibilidad de caminar y la continuidad de la voz. Al salir a pie se recupera el control libre. Al salir del mapa se recupera la época en curso.
 4. Escuchar un episodio de la audioguía y un paseo breve desde el mundo a pie. Regresar al atlas y comprobar que no sigue sonando la pista anterior.
 5. Con la red desactivada después de cargar la ruta, comprobar que el guion sigue accesible y que el reproductor permite reintentar la conexión.

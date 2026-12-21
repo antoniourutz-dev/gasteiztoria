@@ -60,6 +60,42 @@ function eyesAndBrows(id, pitch, width, blink) {
   }
 }
 
+// En el espacio local de la cabeza las sombras suaves no parpadean al girar.
+// La malla y los UV proceden de cada uno de los seis retratos.
+const headCache = new WeakMap();
+function prepareHead(mesh, id) {
+  const [v, f] = mesh,
+    light = new Float32Array(f.length / 3).fill(1);
+  if (id >= 49 && id < 55) {
+    const male = (id - 49) % 2 === 0;
+    for (let i = 0; i < f.length; i += 3) {
+      const center = (k) => (v[5 * f[i] + k] + v[5 * f[i + 1] + k] + v[5 * f[i + 2] + k]) / 60000;
+      let x = abs(center(0)),
+        y = center(1),
+        z = center(2);
+      const front = fraction((z - 0.025) * 22);
+      const falloff = (a, b, w, h) => Math.exp(-(((x - a) / w) ** 2 + ((y - b) / h) ** 2));
+      const orbit = falloff(0.034, 0.12, 0.028, 0.016),
+        cheek = falloff(0.05, 0.085, 0.025, 0.023);
+      const beard = male
+        ? fraction((0.055 + x * 0.36 - y) * 56) * (1 - falloff(0.002, 0.047, 0.03, 0.013))
+        : 0;
+      light[i / 3] =
+        1 -
+        0.195 * fraction((0.039 - y) * 27) -
+        0.082 * fraction((x - 0.055) * 35) +
+        front *
+          (0.047 * cheek -
+            0.153 * orbit -
+            0.092 * falloff(0, 0.072, 0.02, 0.008) -
+            0.09 * beard -
+            0.09 * fraction((y - 0.14) * 28));
+    }
+  }
+  const data = { light, points: new Float32Array(v.length) };
+  headCache.set(mesh, data);
+  return data;
+}
 function skinLayer(mesh, id, tint, yaw, pitch, fit = 1, blink = 0, hair = false) {
   let [v, f] = mesh,
     m = transform,
@@ -68,7 +104,7 @@ function skinLayer(mesh, id, tint, yaw, pitch, fit = 1, blink = 0, hair = false)
     si = sin(pitch),
     A = cos(yaw) * m[2] - sin(yaw) * m[3],
     B = cos(yaw) * m[3] + sin(yaw) * m[2];
-  let P = new Float32Array(v.length);
+  let { points: P, light } = headCache.get(mesh) || prepareHead(mesh, id);
   for (let i = 0; i < v.length; i += 5) {
     let x = v[i] * 0.00005 * fit,
       y = v[i + 1] * 0.00005,
@@ -83,6 +119,12 @@ function skinLayer(mesh, id, tint, yaw, pitch, fit = 1, blink = 0, hair = false)
     if (hair) {
       if (y > 0.164) y = 0.164 + (y - 0.164) * 0.78;
       if (z > 0.073 && y > 0.067) y += 0.026 * fraction((z - 0.073) * 36) * fraction((0.205 - y) * 18);
+    }
+    if (hair && epoch < 11 && y > 0.141) {
+      const underHat = fraction((y - 0.141) * 28);
+      x *= 1 - 0.15 * underHat;
+      z *= 1 - 0.16 * underHat;
+      y -= 0.016 * underHat;
     }
     let h = y * co - z * si,
       l = z * co + y * si;
@@ -101,7 +143,7 @@ function skinLayer(mesh, id, tint, yaw, pitch, fit = 1, blink = 0, hair = false)
       arr[ptr++] = P[k + 3];
       arr[ptr++] = P[k + 4];
     }
-    buf[ptr++] = tint;
+    buf[ptr++] = light[i / 3] === 1 ? tint : tone(tint, light[i / 3]);
     buf[ptr++] = id;
   }
 }
@@ -324,20 +366,67 @@ function drape(x, z, rows, color, N = 16, folds = 0, t = 62) {
   }
 }
 function sleeves(a, b, r1, r2, c, second = false) {
-  let u = second
-      ? [0, 0.09, 0.16, 0.28, 0.66, 0.72, 0.81, 0.92, 1]
-      : [0, 0.13, 0.24, 0.46, 0.74, 0.806, 0.88, 0.93, 1],
-    p = second
-      ? [1, 1.05, 0.961, 1.02, 1.12, 0.976, 1.05, 0.937, 0.926]
-      : [0.86, 1.035, 1.06, 1.01, 1.034, 0.962, 1.08, 1.085, 0.94];
-  let prev = a,
-    r = r1 * p[0];
-  for (let i = 1; i < u.length; i++) {
-    let pt = b.map((k, j) => mixAt(a[j], k, u[i])),
-      R = mixAt(r1, r2, u[i]) * p[i];
-    beam(prev, pt, r, tone(c, i % 3 == 0 ? 0.971 : 1.025), 14, R, 62);
-    r = R;
-    prev = pt;
+  // Sección perpendicular al brazo, incluso al saludar o sujetar las riendas.
+  const vec = b.map((x, j) => x - a[j]),
+    L = hypot(...vec);
+  if (L < 0.0001) return;
+  const [x, y, z] = vec.map((n) => n / L),
+    R = hypot(y, z);
+  const u = R > 0.0001 ? [0, -z / R, y / R] : [0, 1, 0];
+  const v = [y * u[2] - z * u[1], z * u[0] - x * u[2], x * u[1] - y * u[0]];
+  const rows = second
+    ? [
+        [0, 1],
+        [0.06, 1.08],
+        [0.14, 0.984],
+        [0.23, 1.045],
+        [0.39, 1.055],
+        [0.54, 1.09],
+        [0.65, 1.13],
+        [0.716, 0.973],
+        [0.76, 1.04],
+        [0.82, 0.964],
+        [0.94, 0.97],
+        [1, 0.93],
+      ]
+    : [
+        [0, 0.89],
+        [0.135, 1.06],
+        [0.24, 1.065],
+        [0.32, 1.04],
+        [0.48, 1.013],
+        [0.61, 1.055],
+        [0.72, 1.038],
+        [0.77, 0.963],
+        [0.84, 1.1],
+        [0.89, 1.045],
+        [0.925, 1.093],
+        [1, 1],
+      ];
+  let prev,
+    last = 0;
+  for (let [d, factor] of rows) {
+    const next = [];
+    for (let i = 0; i <= 16; i++) {
+      const angle = (i * ring) / 16;
+      const t = d + 0.038 * sin(PI * d) * cos(angle + 4 * d);
+      const rad =
+        mixAt(r1, r2, t) *
+        factor *
+        (1 + 0.035 * sin(5 * angle + 3 * t) + 0.024 * cos(3 * angle - 5 * t));
+      next.push(a.map((q, k) => q + t * vec[k] + rad * (u[k] * sin(angle) + v[k] * cos(angle))));
+    }
+    if (prev)
+      clothStrip(
+        prev,
+        next,
+        (k) => tone(c, (0.94 + 0.056 * sin(k * ring * 5 + d * 3)) * (factor < 1 ? 0.89 : 1)),
+        0.67,
+        last * 0.41,
+        d * 0.41,
+      );
+    prev = next;
+    last = d;
   }
 }
 function kerchief(b, coat, linen, old) {

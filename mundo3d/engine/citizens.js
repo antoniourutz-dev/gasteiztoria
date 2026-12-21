@@ -720,7 +720,7 @@ function animate(cam, t) {
       x,
       z,
       a + (p.job ? 0 : p.len ? 0.065 * sin(g) : 0.018 * sin(t * 2 + p.i)),
-      () => human(p, t, g, D < 6.8, D < 16),
+      () => human(p, t, g, D < 10.5 && ptr < 395000 * 17, D < 19),
       grade(x, z) + 0.023,
       p.scale,
     );

@@ -52,10 +52,18 @@ export function createTour(tours, world) {
       .querySelectorAll("[data-trip]")
       .forEach((b) => (b.onclick = () => begin(tours[Number(b.dataset.trip)])));
   }
+  function compactPanel(value) {
+    $("ft").classList.toggle("folded", value);
+    $("ftFold").setAttribute("aria-expanded", String(!value));
+    $("ftFold").ariaLabel = value ? "Ampliar el reproductor" : "Minimizar el reproductor";
+    $("ftFold").textContent = value ? "⌃" : "⌄";
+  }
+  $("ftFold").onclick = () => compactPanel(!$("ft").classList.contains("folded"));
   function draw() {
     if (!tour) return;
     const s = stop();
     $("ft").dataset.phase = phase;
+    if (reason || phase === "silent") compactPanel(false);
     $("ftMeta").textContent =
       tour.year +
       "  /  " +
@@ -125,6 +133,7 @@ export function createTour(tours, world) {
     world.start(t, heading(t.start, points(t, 0)[1]));
     tour = t;
     $("walk").classList.add("touring");
+    compactPanel(true);
     $("ft").hidden = false;
     leg(0);
   }

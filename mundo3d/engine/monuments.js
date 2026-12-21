@@ -149,7 +149,15 @@ function market() {
       arch(x, b, z + 0.042, w, w * 0.46, 0.21, stone, 9, false, 0x303a41);
       for (let j = 0; j <= (s ? 6 : 3); j++) {
         let u = w * (j / (s ? 6 : 3) - 0.5);
-        box(x + u, y, z + 0.065, 0.085, b - y + sqrt(max(0, (w * w) / 4 - u * u)) * 0.9, 0.09, 0xd7c9ae);
+        box(
+          x + u,
+          y,
+          z + 0.065,
+          0.085,
+          b - y + sqrt(max(0, (w * w) / 4 - u * u)) * 0.9,
+          0.09,
+          0xd7c9ae,
+        );
       }
       box(x, b, z + 0.06, w, 0.12, 0.17, 0xc1ac91);
       box(x, y - 0.2, z, w + 0.45, 0.19, 0.38, stone, 9);
@@ -608,6 +616,24 @@ function square() {
       }
     });
   at(0, -30.4, 0, () => {
+    // Plaza Nueva, ES.01059.AHPA.POS.02756. Balcón corrido del cuerpo central.
+    const limestone = 0xe6d6c0;
+    for (const y of [5.51, 11.31, 11.47]) box(0, y, 0.81, 19.86, 0.137, 1.13, limestone, 9);
+    for (const y of [5.72, 6.42, 6.73]) box(0, y, 1.367, 19.48, 0.055, 0.05, iron);
+    for (let i = -54; i <= 54; i++) {
+      const x = i * 0.18;
+      panel(x, 5.635, 1.369, i % 3 ? 0.027 : 0.046, 1.1, iron);
+      if (i % 3 === 0) box(x, 6.435, 1.369, 0.086, 0.093, 0.076, iron);
+    }
+    for (let j = -2; j <= 2; j++) {
+      const x = j * 4.06;
+      for (let s of [-1, 1]) {
+        beam([x + s * 0.72, 5.1, 0.435], [x + s * 0.72, 5.51, 1.29], 0.088, limestone, 6);
+        box(x + s * 0.84, 5.72, 0.44, 0.112, 2.37, 0.266, limestone, 9);
+        box(x + s * 0.84, 8.059, 0.44, 0.22, 0.115, 0.39, limestone, 9);
+      }
+      box(x, 8.177, 0.524, 2.11, 0.115, 0.44, limestone, 9);
+    }
     tr([-9.7, 11.67, 0.66], [9.7, 11.67, 0.66], [0, 15.56, 0.66], 0xe8c993, 9);
     for (let s of [-1, 1]) beam([s * 10, 11.65, 0.67], [0, 15.71, 0.67], 0.27, 0xd6c6ab, 5);
     ball(0, 13.31, 0.79, 1, 1, 0.15, 0x675e51, 16);

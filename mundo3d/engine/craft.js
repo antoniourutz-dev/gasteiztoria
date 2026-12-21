@@ -36,7 +36,7 @@ function travellerBag(leather, lining) {
       tr(last[j], last[(j + 1) % last.length], [0, (hi + lo) / 2, z - 0.005], col);
   }
   pad(0.18, 0, 0.273, -0.064, 0.124, leather, 0.036);
-  pad(0.184, 0.088, 0.277, -0.089, 0.046, 0x985132, 0.035);
+  pad(0.184, 0.088, 0.277, -0.089, 0.046, 0x79462a, 0.035);
   let rim = outline(0.164, 0.109, 0.257, -0.095, 0.026);
   for (let i = 0; i < rim.length; i++) {
     const p = rim[i],
