@@ -16,7 +16,7 @@ async function artisanal(create) {
   }
   upload(70, a);
   a = create(512, 512);
-  c = a.getContext("2d");
+  c = a.getContext("2d", { willReadFrequently: true });
   c.fillStyle = "#234d53";
   c.fillRect(0, 0, 512, 512);
   c.fillStyle = c.strokeStyle = "#ffedc5";

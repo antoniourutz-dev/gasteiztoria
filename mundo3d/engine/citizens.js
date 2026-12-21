@@ -320,7 +320,7 @@ function human(p, t, g, near, medium) {
       );
     }
   if (skirt) {
-    const skirtStart = ptr;
+    const apron = f && !monk && epoch < 13;
     if (!near && medium)
       for (let k = 0; k < 6; k++) {
         let a = (k * ring) / 6,
@@ -335,6 +335,7 @@ function human(p, t, g, near, medium) {
           0.012,
         );
       }
+    const skirtStart = ptr;
     drape(
       0,
       0,
@@ -343,9 +344,9 @@ function human(p, t, g, near, medium) {
         [0.157 + b, 0.331, 0.337 + 0.107 * amount, 0.044 * sweep, 0.012 * sweep],
         [0.33 + b, 0.296, 0.298 + 0.084 * amount, 0.039 * sweep],
         [0.53 + b, 0.261, 0.234 + 0.067 * amount, 0.019 * sweep],
-        [0.83 + b, 0.208, 0.169],
-        [0.94 + b, 0.175, 0.135],
-        [1.074 + b, 0.157, 0.128],
+        [0.83 + b, 0.219, 0.186],
+        [0.94 + b, 0.199, 0.161],
+        [1.044 + b, 0.157, 0.127],
       ],
       monk ? coat : tone(coat, 0.92),
       near ? 40 : N + 3,
@@ -353,12 +354,12 @@ function human(p, t, g, near, medium) {
     );
     // El delantal se corta sobre la misma falda. Copiamos la sección frontal
     // con sus pliegues y un margen mínimo para que no atraviese el tejido.
-    if (f && !monk && near && epoch < 13) {
+    if (apron && medium) {
       const end = ptr,
         m = transform;
       for (let j = skirtStart; j < end; j += 17) {
-        const x = arr[j] - m[0],
-          z = arr[j + 2] - m[1];
+        const x = (arr[j] + arr[j + 5] + arr[j + 10]) / 3 - m[0],
+          z = (arr[j + 2] + arr[j + 7] + arr[j + 12]) / 3 - m[1];
         const angle = atan2(x * m[2] - z * m[3], x * m[3] + z * m[2]);
         if (abs(angle) > 0.94) continue;
         const low = min(arr[j + 1], arr[j + 6], arr[j + 11]);
@@ -379,9 +380,15 @@ function human(p, t, g, near, medium) {
     0,
     0,
     [
-      [hip - (old ? 0.23 : 0.09), 0.201, 0.155],
-      [hip - 0.044, 0.193, 0.162],
-      [hip + 0.03, 0.184, 0.146],
+      // Con falda, el cuerpo de la prenda termina bajo el cinturón.
+      // Evita que la parte inferior de la chaqueta atraviese el delantal.
+      ...(skirt
+        ? [[0.985 + b, 0.143, 0.112]]
+        : [
+            [hip - (old ? 0.23 : 0.09), 0.201, 0.155],
+            [hip - 0.044, 0.193, 0.162],
+            [hip + 0.03, 0.184, 0.146],
+          ]),
       [1.036 + b, f ? 0.15 : 0.173, 0.131],
       [1.095 + b, f ? 0.164 : 0.18, 0.139],
       [1.126 + b, f ? 0.158 : 0.174, 0.132],
