@@ -98,7 +98,7 @@ def generate(out):
             for i in items)
         body = (f'<h1>{h(title)}</h1><p>{h(intro)}</p>'
                 f'<ol class="directory">{rows}</ol>'
-                f'<p><a href="/3d">{"Verlo en 3D: de aldea a ciudad" if lang == "es" else "Ikusi 3Dn: herrixkatik hirira"}</a></p>')
+                f'<p><a href="/3d?lang={lang}">{"Verlo en 3D: de aldea a ciudad" if lang == "es" else "Ikusi 3Dn: herrixkatik hirira"}</a></p>')
         index_ld = {'@context': 'https://schema.org', '@type': 'CollectionPage',
                     'name': title, 'url': ORIGIN + ROUTES['documentos'][lang],
                     'inLanguage': lang, 'description': intro}

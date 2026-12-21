@@ -62,7 +62,16 @@
       ]
     },
     {
-      "source": "/3d-(data|photos|wasm)-v1(-[0-9]+)?.js",
+      "source": "/3d-data-v1.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/3d-assets/(.*)",
       "headers": [
         {
           "key": "Cache-Control",

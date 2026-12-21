@@ -41,7 +41,7 @@ class Phase0Tests(unittest.TestCase):
             'application/ld+json',
             'class="site-nav"',
             "@media(max-width:1080px)",
-            "/atlas-02?lang=es&right=",
+            "'/atlas-02?lang='+lang+'&right='",
         ):
             self.assertIn(marker, html)
         self.assertNotIn('mapa.html', html)

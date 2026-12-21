@@ -215,7 +215,8 @@ const historyReady=Promise.all([read('history-layers'),publicArt]).then(([h,art]
 });
 const ensureHistory=()=>historyReady;
 const placeReady=read('places').then(rows=>allPlaces=rows||[]);
-const osmReady=read('osm-centro').then(d=>osmData=d);
+let osmPromise;
+const ensureOsm=()=>osmPromise||(osmPromise=read('osm-centro').then(d=>osmData=d));
 const initial={center:[-2.672,42.847],zoom:14.3,pitch:0,bearing:0};
 const sharedCamera=AtlasUI.parseCamera(params.get('v'));
 const dividerPosition=Number(params.get('split')||50);
@@ -262,9 +263,10 @@ function detail(m){
 }
 let buildings;
 function volume(){
- $('volume').disabled=right.value!=='2025'||!osmData;
+ $('volume').disabled=right.value!=='2025';
  if(!map.year)return;
  if(!$('volume').checked||$('volume').disabled){remove(map,'houses');return}
+ if(!osmData){if(!osmPromise)ensureOsm().then(d=>{if(d)volume()});return}
  if(map.getSource('houses'))return;
  buildings??={type:'FeatureCollection',features:osmData.buildings.filter(p=>p.length>2).map(p=>({type:'Feature',properties:{},geometry:{type:'Polygon',coordinates:[[...p,p[0]].map(ll)]}}))};
  map.addSource('houses',{type:'geojson',data:buildings});
@@ -355,8 +357,7 @@ right.onchange=()=>{render(map,right.value);address()};
 $('prev').onclick=()=>{right.selectedIndex--;right.onchange()};
 $('next').onclick=()=>{right.selectedIndex++;right.onchange()};
 $('hd').onchange=()=>{render(map,right.value);render(other,left.value)};
-$('volume').onchange=()=>{volume();if($('volume').checked)map.easeTo({pitch:48,zoom:Math.max(map.getZoom(),15)})};
-osmReady.then(volume);
+$('volume').onchange=()=>{if($('volume').checked){ensureOsm().then(d=>{if(d)volume()});map.easeTo({pitch:48,zoom:Math.max(map.getZoom(),15)})}else volume()};
 $('plus').onclick=()=>map.zoomIn();$('minus').onclick=()=>map.zoomOut();
 $('home').onclick=()=>map.easeTo(initial);$('north').onclick=()=>map.resetNorth();
 $('pitch').onclick=()=>map.easeTo({pitch:map.getPitch()?0:48});
@@ -449,7 +450,8 @@ placeResults.onkeydown=e=>{
  }
 };
 document.addEventListener('pointerdown',e=>{if(!$('find').contains(e.target))placeResults.hidden=true});
-placeQuery.oninput=placeQuery.onfocus=search;$('find').onsubmit=e=>{e.preventDefault();search();placeResults.querySelector('button')?.click()};
+function searchWithOsm(){search();if(!osmPromise&&GasteizSearch.clean(placeQuery.value).length>=2)ensureOsm().then(d=>{if(d&&!placeResults.hidden)search()})}
+placeQuery.oninput=placeQuery.onfocus=searchWithOsm;$('find').onsubmit=e=>{e.preventDefault();searchWithOsm();placeResults.querySelector('button')?.click()};
 
 const types={shops:t('Comercios','Dendak'),murals:t('Murales','Horma irudiak'),heritage:t('Patrimonio','Ondarea'),district:t('Barrios','Auzoak'),photos:t('Fotos','Argazkiak'),lost:t('Desaparecidos','Desagertuak'),off:t('Sin marcas','Markarik gabe')};
 const txt=x=>x?.[lang]||'';
@@ -833,7 +835,7 @@ Promise.all([historyReady,placeReady,read('barrios'),read('photos'),districtRead
  const entry=findEntry(params.get('place'));
  if(params.has('walk')&&!entry)walkIndex();
  if(!entry&&['district','murals','shops','lost'].includes(theme)&&!params.has('walk'))index();
- if(params.has('q')){placeQuery.value=params.get('q');search();osmReady.then(()=>{if(!placeResults.hidden)search()})}
+ if(params.has('q')){placeQuery.value=params.get('q');search();ensureOsm().then(d=>{if(d&&!placeResults.hidden)search()})}
  if(entry&&!params.has('revision')){
   const walk=walks.find(w=>w.id===params.get('walk')&&w.stops.some(s=>s[0]===entry.id))||null;
   openStory(entry,!sharedCamera || !!walk,walk);
