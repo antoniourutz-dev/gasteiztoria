@@ -185,6 +185,11 @@ function mark(x, z, end) {
     for (let p of line.children) p.setAttribute("d", "M" + px + " " + py + " L" + u + " " + v);
   }
 }
+// Filas del guía en data/guia.webp por parada del guion, de la aldea a hoy.
+const markerRows = [0, 0, 0, 1, 1, 2, 3, 4, 5, 6, 7];
+function dressMarker(index) {
+  person.style.setProperty("--uniform", (100 * markerRows[index]) / 7 + "%");
+}
 function atStop() {
   const p = items[step];
   focus(p.x, p.z, p.cam, -0.71);
@@ -248,6 +253,10 @@ function display() {
   for (const [j, b] of [...$("gtStops").children].entries()) {
     b.setAttribute("aria-current", j === step ? "step" : "false");
     b.classList.toggle("passed", j < step || done);
+  }
+  if (!moving) {
+    dressMarker(step);
+    person.classList.remove("leftward");
   }
   person.classList.toggle("moving", moving && !paused);
   label(
@@ -380,6 +389,7 @@ function animate(now) {
     }
     atlas.change(j.b.era_idx, false, true);
     $("gtYear").textContent = j.b.era;
+    dressMarker(step);
   }
   focus(
     x,
@@ -461,6 +471,8 @@ function advance(target = step + 1) {
   const duration = final ? 4500 : clamp(1850 + Math.hypot(a.x - b.x, a.z - b.z) * 8, 2500, 7100);
   phase = final ? "closing" : "moving";
   paused = false;
+  if (!final)
+    person.classList.toggle("leftward", atlas.project(b.x, b.z)[0] < atlas.project(a.x, a.z)[0]);
   person.hidden = final;
   line.style.display = final ? "none" : "";
   message();

@@ -62,6 +62,8 @@ function mantle(t, pace, swing, coat, accent, linen, short) {
           0.039 * v -
           0.018 * sin(v * PI) -
           v * v * (0.044 * pace + 0.009 * sin(t * 2.15 + k + 0.8) + swing * 0.06 * k);
+      // El codo levanta la tela al llevar el brazo hacia atrás.
+      z -= 0.121 * max(0, k * swing * 1.53) * sin(v * PI * 0.91);
       next.push([x, y, z]);
     }
     if (prev) {

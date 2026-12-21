@@ -102,41 +102,50 @@ body.guided #walk #wJoy {
   stroke-width: 5;
   stroke: #fffcdf;
 }
+/* El guía del atlas usa poses del mismo modelo del paseo. La base está
+   anclada a los pies mientras se mueve la cámara. */
 #gtPerson {
   position: absolute;
-  transform: translate(-50%, -90%);
-  width: clamp(39px, 4.7vw, 66px);
-  filter: drop-shadow(0 1px 2px #fffed7) drop-shadow(0 3px 4px #2316086b);
+  transform: translate(-50%, -91%);
+  width: clamp(50px, 5.3vw, 75px);
+  aspect-ratio: 2 / 3;
+  pointer-events: none;
 }
-#gtPerson svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  fill: none;
-  stroke: none;
-  stroke-width: 1;
+#gtPerson::before {
+  content: "";
+  position: absolute;
+  bottom: 0.9%;
+  left: 18%;
+  width: 64%;
+  height: 13%;
+  border-radius: 50%;
+  border: 2px solid #fff3cc;
+  background: radial-gradient(ellipse, #41200fba 2%, #9f4b24ab 50%, #f6954aaf);
+  box-shadow: 0 2px 6px #160d0a6b;
 }
-#gtPerson.moving .gt-leg {
-  transform-origin: 27px 43px;
-  animation: gtStep 0.38s infinite alternate ease-in-out;
+#gtPerson span {
+  position: absolute;
+  inset: 0;
+  background-image: url("../data/guia.webp");
+  background-size: 900% 800%;
+  background-position: 0 var(--uniform, 0%);
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 0 1.5px #fffceb) drop-shadow(0 3px 4px #23160861);
 }
-#gtPerson.moving .other {
-  animation-direction: alternate-reverse;
+#gtPerson.leftward span {
+  transform: scaleX(-1);
 }
-#gtPerson.moving .gt-coat {
-  animation: gtBob 0.38s infinite alternate;
+@media (prefers-reduced-motion: no-preference) {
+  #gtPerson.moving span {
+    animation: gtStride 0.84s steps(8, end) infinite;
+  }
 }
-@keyframes gtStep {
+@keyframes gtStride {
   from {
-    transform: rotate(-21deg);
+    background-position-x: 12.5%;
   }
   to {
-    transform: rotate(21deg);
-  }
-}
-@keyframes gtBob {
-  to {
-    transform: translateY(-3px);
+    background-position-x: 112.5%;
   }
 }
 #gtPanel {

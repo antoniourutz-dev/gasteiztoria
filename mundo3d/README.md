@@ -30,6 +30,10 @@ Se conservan 50 composiciones individualizadas de la primera versión. Las cien 
 
 En `web/app.mjs`, `archiveStops` relaciona las paradas con imágenes del catálogo de la ciudad. Cada foto conserva la fecha de la toma y la signatura, aunque la escena corresponda a otro siglo. Santa María, el frente principal de la Plaza Nueva y los miradores de la calle de la Estación se inspiran en las vistas ES.01059.ATHA.GUE.CD.15981, ES.01059.AHPA.POS.02756 y ES.01059.AHPA.POS.02768.
 
+### Guía del atlas
+
+El marcador representa a Martín en azul noche y usa ocho variantes de vestuario del modelo del paseo. Para volver a renderizarlo tras un cambio de geometría, iniciar el servidor local de desarrollo y ejecutar `node mundo3d/tools/marker.cjs` con Playwright y Chromium disponibles. Volver a compilar el mundo tras generar la lámina. Cada fila contiene la postura de reposo y ocho fases del paso. El atlas solo descarga esta lámina cuando muestra al guía.
+
 ## Comprobar un cambio
 
 1. Abrir la portada en los dos idiomas, entrar en 3D y comprobar que el visor sigue permitiendo comparar épocas y consultar las fuentes.
