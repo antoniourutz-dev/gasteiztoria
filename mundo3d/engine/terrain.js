@@ -1,0 +1,153 @@
+const relief = new Uint16Array(geo.h.buffer),
+  ground = geo.land;
+let baseX = 0,
+  baseZ = 0,
+  active = [],
+  polys = [],
+  entry = [],
+  centerPeople,
+  loaded = false;
+const fraction = (a) => max(0, min(1, a)),
+  mixAt = (a, b, u) => a + (b - a) * u;
+function terrain(x, z) {
+  let u = max(0, min(331.99, (x + 425.5) / 3)),
+    v = max(0, min(364.99, (z + 534.5) / 3)),
+    i = floor(u) + floor(v) * geo.width,
+    w = geo.width;
+  return (
+    mixAt(
+      mixAt(relief[i], relief[i + 1], u % 1),
+      mixAt(relief[i + w], relief[i + w + 1], u % 1),
+      v % 1,
+    ) * 0.05
+  );
+}
+function grade(x, z) {
+  if (inside) return 0;
+  if (annex()) return terrain(baseX < -289 ? -331 : -24, 390);
+  let h = terrain(x, z);
+  if (epoch < 2) {
+    let f = fraction(1.6 - max(abs(x - 18) / 23, abs(z + 134) / 42));
+    return mixAt(h, terrain(18, -134), f);
+  }
+  if (epoch >= 7 && abs(z - 295) < 46 && abs(x - 40) < 46) {
+    let X = x - 40,
+      Z = z - 295,
+      f = fraction((40 - max(abs(X * 0.993 + Z * 0.116), abs(-X * 0.116 + Z * 0.993))) / 5);
+    h = mixAt(h, terrain(40, 295), f);
+  }
+  if (epoch >= 4 && epoch <= 10 && x > 116 && x < 220 && z > 222 && z < 334) {
+    let f = fraction(min(x - 116, 220 - x, z - 222, 334 - z) / 9);
+    h = mixAt(h, terrain(166, 275), f);
+  }
+  return h;
+}
+function zone(x, z) {
+  if (annex()) return 2;
+  return ground[(Math.round(z) + 537) * 1000 + Math.round(x) + 428] || 20;
+}
+function surface() {
+  let l = floor(baseX / 3) * 3,
+    d = floor(baseZ / 3) * 3;
+  let near = epoch < 2 ? 14 : epoch < 5 ? 15 : epoch < 8 ? 1 : epoch >= 14 ? 3 : 2;
+  function patch(x, z, s) {
+    let x0 = x + s,
+      z0 = z + s,
+      m = zone(x + s * 0.5, z + s * 0.5),
+      street = m & 3,
+      open = epoch < floor(m / 4),
+      rural = epoch < 2;
+    if (rural)
+      open = !((abs(x - 17) < 4 && abs(z + 134) < 39) || (abs(x - 17) < 30 && abs(z + 131) < 3));
+    if (epoch >= 4 && epoch <= 10 && x > 118 && x < 207 && z > 220 && z < 325) open = false;
+    let t = open ? 13 : near,
+      scale = t == 13 ? 5.4 : t == 3 ? 3.2 : t == 2 ? 3 : 3.8;
+    let color = open ? 0xb7af74 : epoch < 5 ? 0xc1aa8e : street == 3 ? 0xd4cbbc : 0xc2bbb0;
+    let a = [x, grade(x, z), z],
+      b = [x0, grade(x0, z), z],
+      c = [x0, grade(x0, z0), z0],
+      e = [x, grade(x, z0), z0];
+    function tri(A, B, C) {
+      for (let q of [A, B, C]) vertex(q, q[0] / scale, q[2] / scale);
+      buf[ptr++] = color;
+      buf[ptr++] = t;
+    }
+    tri(a, b, c);
+    tri(a, c, e);
+  }
+  for (let i = -16; i < 16; i++)
+    for (let j = -16; j < 16; j++) {
+      let s = abs(i + 0.5) < 7 && abs(j + 0.5) < 7 ? 3 : 12;
+      for (let x = 0; x < 12; x += s)
+        for (let z = 0; z < 12; z += s) patch(l + i * 12 + x, d + j * 12 + z, s);
+    }
+}
+const churchT = {
+    45571520: [6, -165, 1.22],
+    41719168: [-11, 200, 1.06],
+    41719930: [105, 156, 1.11],
+    458682752: [-167, 85, 1.1],
+  },
+  squares = [34693624, 34693626, 34693627];
+function availability(b, n = epoch) {
+  if (n < b.t) return false;
+  if (n <= 8 && n >= 5 && b.t >= 5 && b.m < 12 && !b.name && b.i > 0 && !squares.includes(b.i))
+    return false;
+  if (n <= 12 && b.i == 671355962) return false;
+  return true;
+}
+function distSegment(x, z, a, b) {
+  let u = b[0] - a[0],
+    v = b[1] - a[1],
+    s = fraction(((x - a[0]) * u + (z - a[1]) * v) / (u * u + v * v || 1));
+  return sq(a[0] + u * s - x) + sq(a[1] + v * s - z);
+}
+function contains(b, x, z, margin = 0.21) {
+  if (abs(b.x - x) > b.r + margin || abs(b.z - z) > b.r + margin) return false;
+  let hit = false,
+    p = b.p;
+  for (let j = 0, k = p.length - 1; j < p.length; k = j++) {
+    let a = p[j],
+      c = p[k];
+    if (a[1] > z != c[1] > z && x < ((c[0] - a[0]) * (z - a[1])) / (c[1] - a[1]) + a[0]) hit = !hit;
+    if (margin && distSegment(x, z, a, c) < margin * margin) return true;
+  }
+  return hit;
+}
+function openAt(x, z, strict = true) {
+  if (inside && (abs(x) > 4.47 || abs(z) > 5.47)) return false;
+  if (annex() === 8) return abs(x + 23.5) < 8 && z > 677 && z < 782;
+  if (annex() === 9) return abs(x + 331.5) < 17.9 && z > 381.5 && z < 416;
+  if (x < -278 || x > 462 || z < -460 || z > 440) return false;
+  if (!strict) return true;
+  return (
+    !polys.some((b) => contains(b, x, z)) &&
+    !blocks.some((b) => x > b[0] - 0.21 && x < b[2] + 0.21 && z > b[1] - 0.21 && z < b[3] + 0.21)
+  );
+}
+function safe(cam) {
+  if (openAt(cam.x, cam.z)) return true;
+  for (let r = 0.42; r < 56; r += 0.5)
+    for (let q = 0; q < 32; q++) {
+      let x = cam.x + r * sin((q * PI) / 16),
+        z = cam.z + r * cos((q * PI) / 16);
+      if (openAt(x, z)) {
+        cam.x = x;
+        cam.z = z;
+        return false;
+      }
+    }
+  return false;
+}
+const atGrade = (x, z, a, f, s = 1) => at(x, z, a, f, grade(x, z), s);
+const distanceFrom = (x, z) => hypot(x - baseX, z - baseZ);
+function tint(photo) {
+  if (!photo?.length)
+    return pick([0xd6c6a9, 0xc3b39f, 0xe2ccba, 0xb7bdb5, 0xa9aea1, 0xc59e7c, 0xebb97b, 0xcdbca6]);
+  let [r, g, b] = photo;
+  return (
+    (min(250, floor(67 + r * 0.86)) << 16) |
+    (min(249, floor(68 + g * 0.86)) << 8) |
+    min(240, floor(49 + b * 0.83))
+  );
+}

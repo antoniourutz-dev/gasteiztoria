@@ -21,3 +21,5 @@ python3 scripts/build_evolution.py
 python3 scripts/build_activities.py
 python3 scripts/build_search_index.py
 python3 scripts/sanitize_public_output.py
+
+python3 scripts/build_world.py site-output

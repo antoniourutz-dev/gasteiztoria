@@ -1,0 +1,279 @@
+#walk #townRail #ftMenu {
+  color: #152f2b;
+  background: #ffdea3;
+  font-weight: 720;
+  box-shadow: 0 2px 14px #2317052b;
+}
+#walk #townRail #ftMenu:hover {
+  background: #ffedc5;
+}
+#ftMenu svg {
+  width: 18px;
+  height: 18px;
+}
+#walk #ft[hidden],
+#walk.cinema #ft,
+#walk.touring #townRail,
+#walk.touring .dock,
+#walk.touring #touchBtns,
+#walk.touring #wJoy,
+#walk.touring #aim,
+#walk.touring #wHint {
+  display: none !important;
+}
+#walk #ft {
+  position: absolute;
+  z-index: 5;
+  inset: auto auto max(26px, env(safe-area-inset-bottom)) var(--pd);
+  width: min(390px, calc(100vw - 2 * var(--pd)));
+  padding: 16px 19px;
+  background: linear-gradient(125deg, #0d292af7, #142d2be8);
+  border: 1px solid #e9c88d77;
+  border-radius: 20px;
+  box-shadow: 0 12px 36px #16150f44;
+  backdrop-filter: blur(16px);
+  font: 500 14px/1.44 DM;
+  color: #fff4d8;
+}
+#ft .ftline {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+#walk #ft button {
+  cursor: pointer;
+  background: none;
+  font: 500 24px/1 DM;
+  color: inherit;
+  min-height: 36px;
+  border-radius: 32px;
+  min-width: 33px;
+  padding: 0;
+}
+#ft button:disabled {
+  opacity: 0.35;
+}
+#walk #ft button:hover {
+  color: #ffdc91;
+}
+#walk #ft #ftList {
+  flex: 1;
+  display: block;
+  text-align: left;
+  border-radius: 0;
+}
+#ft #ftMeta {
+  display: block;
+  color: #ffcd86;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font: 650 10px/1.5 DM;
+}
+#ft #ftTitle {
+  font:
+    500 24px/1.15 SerifVG,
+    Georgia,
+    serif;
+  display: block;
+  margin-top: 3px;
+}
+#ft #ftCaption {
+  font: 450 14px/1.39 DM;
+  margin: 10px 0 11px;
+  color: #edebdf;
+}
+#walk #ft #ftPlay {
+  font: 700 15px DM;
+  width: 36px;
+  background: #ffe1a2;
+  color: #132b28;
+}
+#ft progress {
+  appearance: none;
+  accent-color: #ffe1a2;
+  flex: 1;
+  min-width: 36px;
+  height: 4px;
+  border: none;
+  margin: 0 4px;
+  overflow: hidden;
+  border-radius: 4px;
+}
+#ft progress::-webkit-progress-bar {
+  background: #ffffff34;
+}
+#ft progress::-webkit-progress-value {
+  background: #ffe1a2;
+}
+#ft output {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+#wd:has(.ftGrid) {
+  width: min(1060px, 94vw);
+}
+#wd .ftGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+  margin-top: 18px;
+}
+#wd .ftGrid button {
+  border: 1px solid #b597644a;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  border-radius: 17px;
+  text-align: left;
+  overflow: hidden;
+  background: #142f2d;
+  color: #fff3dc;
+  white-space: normal;
+  transition: transform 0.18s;
+  cursor: pointer;
+  height: auto;
+}
+#wd .ftGrid button:hover {
+  transform: translateY(-3px);
+  background: #19423d;
+}
+#wd .ftGrid img {
+  width: 100%;
+  aspect-ratio: 1.75;
+  object-fit: cover;
+}
+#wd .ftGrid div {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 17px;
+}
+#wd .ftGrid small {
+  font: 650 11px DM;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  color: #e8c07a;
+}
+#wd .ftGrid h3 {
+  font:
+    500 24px/1.08 SerifVG,
+    Georgia,
+    serif;
+  color: #fff4df;
+  letter-spacing: 0;
+  text-transform: none;
+  margin: 12px 0;
+}
+#wd .ftGrid p {
+  font: 400 14px/1.4 DM;
+  color: #edeee1;
+  margin: 0 0 20px;
+}
+#wd .ftGrid strong {
+  display: block;
+  font: 700 14px DM;
+  color: #ffd88e;
+  margin-top: auto;
+}
+@media (max-width: 750px) {
+  #wd .ftGrid {
+    grid-template-columns: 1fr;
+  }
+  #wd .ftGrid button {
+    display: grid;
+    grid-template-columns: 34% 1fr;
+  }
+  #wd .ftGrid img {
+    height: 100%;
+    object-fit: cover;
+  }
+  #wd .ftGrid h3 {
+    font-size: 20px;
+    margin: 6px 0;
+  }
+  #wd .ftGrid p {
+    font-size: 13px;
+    margin-bottom: 9px;
+  }
+  #wd .ftGrid div {
+    padding: 13px;
+  }
+  #walk #ft {
+    padding: 12px 15px;
+    bottom: max(15px, env(safe-area-inset-bottom));
+  }
+  #ft #ftTitle {
+    font-size: 21px;
+  }
+  #walk #townRail {
+    flex-flow: row;
+    flex-wrap: wrap;
+    right: var(--pd);
+    pointer-events: none;
+  }
+  #walk #townRail button {
+    pointer-events: all;
+  }
+  #walk #townRail #portal {
+    flex-basis: auto;
+  }
+  #walk:has(#listen:not([hidden])) #ftMenu {
+    display: none;
+  }
+}
+@media (max-height: 500px) {
+  #walk #ft {
+    bottom: 9px;
+    padding: 8px 13px;
+    width: min(327px, 59vw);
+  }
+  #walk #ftCaption {
+    font-size: 12px;
+    margin: 6px 0;
+  }
+  #walk #townRail {
+    flex-flow: column;
+  }
+  #walk #ft #ftTitle {
+    font-size: 18px;
+  }
+}
+@media (max-width: 750px) {
+  #walk #townRail {
+    right: calc(var(--pd) + 127px);
+    align-items: flex-start;
+    flex-direction: column;
+    flex-wrap: nowrap;
+  }
+  #walk #townRail button {
+    min-height: 33px;
+    height: 33px;
+  }
+  #walk:has(#listen:not([hidden])) #townRail {
+    right: var(--pd);
+    flex-direction: row;
+  }
+  #walk:not(.touring) #wHint {
+    display: none;
+  }
+}
+@media (min-width: 751px) and (max-width: 970px) {
+  #walk #townRail {
+    top: 160px;
+  }
+}
+@media (max-height: 500px) {
+  #walk #townRail {
+    right: auto;
+    flex-direction: column;
+    gap: 3px;
+  }
+  #walk #townRail button {
+    min-height: 29px;
+    height: 29px;
+  }
+  #walk #wHint {
+    display: none;
+  }
+}

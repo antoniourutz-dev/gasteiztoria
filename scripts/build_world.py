@@ -1,0 +1,67 @@
+"""Install the street engine alongside the existing historical atlas."""
+import hashlib
+import json
+import shutil
+import sys
+import zipfile
+from pathlib import Path, PurePosixPath
+
+ROOT = Path(__file__).resolve().parents[1]
+WORLD = ROOT / "mundo3d"
+
+def publish(output):
+    page = output / "3d.html"
+    html = page.read_text(encoding="utf-8")
+    target = output / "3d-assets" / "paseo"
+    web = WORLD / "web"
+    marker = "<!-- gasteiztoria:paseo -->"
+    if marker not in html or "window.GT.ready" not in html:
+        raise ValueError("El atlas carece del punto de entrada para el paseo")
+    # Vercel keeps /3d-assets immutable. Each build gets a content-addressed URL.
+    signature = hashlib.sha256(Path(__file__).read_bytes())
+    for f in sorted(WORLD.rglob("*")):
+        if f.is_file() and f.suffix != ".pack":
+            signature.update(f.relative_to(WORLD).as_posix().encode())
+            signature.update(f.read_bytes())
+    version = "paseo-" + signature.hexdigest()[:12]
+    target = target.with_name(version)
+    def versioned(text):
+        return text.replace("/3d-assets/paseo/", "/3d-assets/" + version + "/")
+    fragment = (web / "paseo.html").read_text(encoding="utf-8")
+    page.write_text(versioned(html.replace(marker, fragment)), encoding="utf-8")
+    shutil.copytree(web, target, ignore=shutil.ignore_patterns("paseo.html"), dirs_exist_ok=True)
+    for resource in web.rglob("*"):
+        if resource.suffix in {".json", ".mjs", ".css"}:
+            (target / resource.relative_to(web)).write_text(versioned(resource.read_text(encoding="utf-8")),encoding="utf-8")
+    engine = WORLD / "engine"
+    modules = json.loads((engine / "order.json").read_text())
+    source = "\n;\n".join((engine / (m + ".js")).read_text(encoding="utf-8") for m in modules)
+    (target / "world.mjs").write_text(versioned(source), encoding="utf-8")
+    bundle = json.loads((WORLD / "packs.json").read_text())
+    seen = set()
+    for name, digest in bundle.items():
+        path = WORLD / "packs" / name
+        if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
+            raise ValueError(name)
+        with zipfile.ZipFile(path) as pack:
+            for info in pack.infolist():
+                key = PurePosixPath(info.filename)
+                if key.is_absolute() or ".." in key.parts or key in seen or "\\" in info.filename:
+                    raise ValueError(info.filename)
+                if key.suffix not in {".bin",".jpg",".jpeg",".webp",".png",".wasm",".avif"}:
+                    raise ValueError(info.filename)
+                seen.add(key)
+                asset = target / "assets" / key
+                asset.parent.mkdir(exist_ok=True, parents=True)
+                asset.write_bytes(pack.read(info))
+    stops = json.loads((web/"data/almendra.json").read_text(encoding="utf-8"))
+    tracks = (web/"src/voice.mjs").read_text()
+    if [p["era_idx"] for p in stops["paradas"]] != [0,2,3,4,5,6,7,9,10,14]:
+        raise ValueError("Secuencia de épocas incorrecta")
+    for step in [stops["presentacion"], *stops["paradas"]]:
+        if "almendra/" + Path(step["audio"]).name not in tracks:
+            raise ValueError(step["audio"])
+    print(f"Gasteiztoria 3D · {len(seen)} recursos, {len(modules)} módulos, 10 paradas")
+
+if __name__ == "__main__":
+    publish(Path(sys.argv[1]))

@@ -1,0 +1,288 @@
+<section hidden lang="es" id="walk" aria-label="Paseo histórico a pie">
+      <canvas
+        id="street"
+        tabindex="0"
+        aria-label="Paseo en tercera o primera persona. Arrastra para mirar, usa WASD o las flechas para caminar."
+      ></canvas>
+      <canvas id="ghost"></canvas>
+      <div id="haze"></div>
+      <div class="bar">
+        <div class="logo">
+          <div id="wEmblem"></div>
+          <div><b>Vitoria-Gasteiz</b><span>Mil años en audio</span></div>
+        </div>
+        <div id="playerTools">
+          <button class="glass" id="roleKey" aria-label="Personaje"></button
+          ><button class="glass" id="viewKey" aria-label="Cambiar cámara"></button>
+        </div>
+        <button
+          class="glass"
+          id="wMap"
+          data-icon="pin"
+          title="Buscar calles y fachadas"
+          aria-label="Buscar calles y fachadas"
+        >
+          <span>Explorar</span>
+        </button>
+        <button
+          class="glass wAtlas"
+          id="wAir"
+          data-icon="layers"
+          title="Vista aérea"
+          aria-label="Vista aérea"
+        >
+          <span>Vista aérea</span>
+        </button>
+        <button
+          class="circle"
+          id="wSound"
+          title="Activar sonido ambiente"
+          aria-label="Activar sonido ambiente"
+          aria-pressed="false"
+        ></button>
+        <button
+          class="circle"
+          id="wHelp"
+          data-icon="help"
+          title="Controles y plano"
+          aria-label="Controles y plano"
+        ></button>
+        <button
+          class="circle"
+          id="wExpand"
+          data-icon="full"
+          title="Pantalla completa"
+          aria-label="Pantalla completa"
+        ></button>
+      </div>
+      <div id="townRail">
+        <button class="glass" id="ftMenu" title="Freetours (Rutas guiadas, tecla Y)">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            aria-hidden="true"
+          >
+            <circle cx="5" cy="18" r="2.7" />
+            <path d="M8 18h9a3 3 0 0 0 0-6H6a3 3 0 0 1 0-6h5" />
+            <path d="M14 6c0-5.8 8-5.8 8 0 0 2-4 6-4 6s-4-4-4-6z" /></svg
+          >Freetours
+        </button>
+        <button class="glass" id="roam" title="Transporte e interiores (B)"></button>
+        <button class="glass" id="portal" hidden></button>
+      </div>
+      <section id="ft" aria-label="Freetour en curso" hidden>
+        <div class="ftline">
+          <button id="ftList" title="Otros recorridos">
+            <small id="ftMeta"></small><b id="ftTitle" aria-live="polite"></b>
+          </button>
+          <button id="ftExit" aria-label="Terminar freetour" title="Volver a caminar libremente">
+            ×
+          </button>
+        </div>
+        <p id="ftCaption"></p>
+        <div class="ftline">
+          <button id="ftBack" aria-label="Parada anterior" title="Parada anterior">‹</button>
+          <button id="ftPlay" aria-label="Pausa"></button>
+          <button id="ftNext" aria-label="Siguiente parada" title="Avanzar a la siguiente parada">
+            ›
+          </button>
+          <progress id="ftBar" value="0" max="1"></progress><output id="ftTime"></output>
+        </div>
+      </section>
+
+      <section id="listen" aria-label="Audioguía" hidden>
+        <div class="topListen">
+          <button id="lpPlay" aria-label="Pausa"></button>
+          <button id="chapters" title="Abrir el guion y las secciones">
+            <small id="lpHint"></small><b id="lpTitle"></b>
+          </button>
+          <button id="lpMode"></button>
+          <button id="lpClose" title="Cerrar audioguía" aria-label="Cerrar audioguía">×</button>
+        </div>
+        <div class="scrub">
+          <button id="lpPrev" title="Retroceder 15 segundos">−15</button>
+          <output id="lpNow"></output
+          ><input
+            type="range"
+            min="0"
+            step="0.1"
+            max="1"
+            value="0"
+            id="lpTime"
+            aria-label="Posición de la narración"
+          />
+          <output id="lpEnd"></output>
+          <button id="lpNext" title="Avanzar 15 segundos">+15</button>
+          <button id="lpSpeed" title="Velocidad">1×</button>
+        </div>
+      </section>
+      <div id="skyBar">
+        <button
+          class="glass"
+          id="weatherOpen"
+          title="Luz y clima"
+          aria-expanded="false"
+          aria-controls="atmo"
+        ></button
+        ><button class="glass" id="localLife" aria-label="Vida cotidiana"></button>
+      </div>
+      <section id="atmo" aria-label="Luz y clima" hidden>
+        <div class="rowSun">
+          <b>Luz y clima</b
+          ><button id="atmoClose" data-icon="x" aria-label="Cerrar luz y clima"></button>
+        </div>
+        <div class="rowSun"><output id="clockNow"></output><button id="weatherAuto"></button></div>
+        <input id="sunDial" min="0" max="1439" step="1" type="range" aria-label="Hora del día" />
+        <div class="rowSun timeKeys">
+          <button data-hour="442">Alba</button><button data-hour="815">Mediodía</button
+          ><button data-hour="1164">Ocaso</button><button data-hour="1310">Noche</button>
+        </div>
+        <div id="skyList"></div>
+        <label class="rowSun" id="strengthRow"
+          >Intensidad
+          <input
+            type="range"
+            id="strVal"
+            aria-label="Intensidad del clima"
+            min="0"
+            max="100"
+            step="1"
+            value="84"
+        /></label>
+      </section>
+      <div id="navBox">
+        <button id="navCircle" title="Abrir el mapa" aria-label="Abrir el mapa">
+          <canvas id="locator" width="224" height="224"></canvas><span>N</span></button
+        ><button class="glass" id="readFront" title="Consultar el lugar o la fachada"></button>
+      </div>
+      <div id="wHint"></div>
+      <div id="wNote" hidden role="status"></div>
+      <div id="wJoy" aria-label="Mando para caminar"><div id="wNub"></div></div>
+      <div id="touchBtns">
+        <button class="circle" id="dash" title="Alternar carrera" aria-label="Alternar carrera"></button
+        ><button class="circle" id="hop" title="Saltar" aria-label="Saltar"></button>
+      </div>
+      <button
+        class="circle"
+        id="hideHUD"
+        title="Ocultar controles (H)"
+        aria-label="Ocultar controles (H)"
+      ></button>
+      <button id="direction" hidden title="Quitar destino" aria-label="Quitar destino">
+        <svg id="bearingArrow" viewBox="0 0 24 24">
+          <path d="M12 2 3 21l9-5 9 5Z" fill="currentColor" /></svg
+        ><span id="distanceText"></span><small>×</small>
+      </button>
+      <div id="aim"></div>
+      <div class="dock">
+        <div class="hud">
+          <div>
+            <div class="tran" id="wLabel">Recreación histórica</div>
+            <button id="wPlace" title="Cambiar de lugar"></button>
+          </div>
+          <div class="acts">
+            <button class="glass" id="wStory" title="Vecinos de la época"></button>
+            <button
+              class="glass"
+              id="wRecord"
+              title="Historia y fotografías"
+              aria-label="Historia y fotografías"
+            ></button>
+            <button class="glass" id="wGo" title="Paseo guiado"></button>
+            <button
+              class="circle"
+              id="wSkip"
+              hidden
+              data-icon="next"
+              title="Siguiente parada"
+              aria-label="Siguiente parada"
+            ></button>
+          </div>
+        </div>
+        <div class="line">
+          <div class="now">
+            <button
+              id="wPrev"
+              data-icon="prev"
+              title="Época anterior"
+              aria-label="Época anterior"
+            ></button
+            ><output id="wYear"></output
+            ><button
+              id="wNext"
+              data-icon="next"
+              title="Época siguiente"
+              aria-label="Época siguiente"
+            ></button>
+          </div>
+          <div class="when">
+            <div id="wProgress"></div>
+            <div id="wTicks"></div>
+            <input
+              id="wSlider"
+              type="range"
+              min="0"
+              max="15"
+              step="1"
+              value="10"
+              aria-label="Época del paseo"
+            />
+          </div>
+        </div>
+      </div>
+      <div id="wBoot">Vitoria-Gasteiz<small id="wLoad">Abriendo las calles de la ciudad…</small></div>
+    </section>
+    <dialog lang="es" id="wd">
+      <button class="close tool" id="wClose" data-icon="x" aria-label="Cerrar"></button>
+      <article id="wContent"></article>
+    </dialog>
+    <nav id="modes3d" hidden aria-label="Explorar la ciudad">
+  <button id="almendra" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 13v-2a8 8 0 0 1 16 0v2M4 12h3v8H5a2 2 0 0 1-2-2v-4zM20 12h-3v8h2a2 2 0 0 0 2-2v-4z"/></svg>Freetour</button>
+  <button id="walkBack" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="14" cy="4" r="1.8"/><path d="m6 13 1-4 5-2 3 4 4 1m-7-5-2 7 5 2 1 5m-6-7-2 4-4 3"/></svg><span>A pie</span></button>
+</nav>
+<div id="gtNotice" role="status" hidden></div>
+<div id="gtGuide" hidden>
+ <div id="gtYear" aria-hidden="true"></div>
+ <svg id="gtPath" aria-hidden="true"><path/><path/></svg>
+ <div id="gtPerson" aria-hidden="true" hidden>
+  <svg viewBox="0 0 54 80">
+   <ellipse cx="27" cy="72" rx="22" ry="6" fill="#19292455"/>
+   <ellipse cx="27" cy="72" rx="19" ry="5" stroke="#fff9db" stroke-width="2.5" fill="#ed854358"/>
+   <g stroke="#3c3028" stroke-linecap="round">
+    <g class="gt-leg"><path d="M22 44L21 66" stroke="#183134" stroke-width="8"/><path d="M22 67h-6" stroke-width="6"/></g>
+    <g class="gt-leg other"><path d="M32 44L34 66" stroke="#244044" stroke-width="8"/><path d="M34 68h5" stroke-width="6"/></g>
+    <g class="gt-coat">
+     <path d="M18 28Q10 30 10 47M37 28Q43 29 44 47" stroke="#bb582d" stroke-width="8"/>
+     <path d="M16 23Q27 19 38 24L39 49Q28 52 15 49Z" fill="#bb562c" stroke="#733f26"/>
+     <path d="m17 24 18 17" stroke="#f8c58a" stroke-width="3"/>
+     <path d="M28 37h13v13H28Z" fill="#86512e"/><path d="m28 39 7 3 6-3" stroke="#f8c58a"/>
+     <path d="M18 23Q27 28 36 23" stroke="#fcce79" stroke-width="5"/>
+     <rect x="18" y="6" width="18" height="16" rx="7" fill="#663d2e"/>
+     <path d="M15 14Q13-1 35 4Q45 13 34 14Z" fill="#193739" stroke="#142c2b"/>
+    </g>
+   </g>
+  </svg>
+ </div>
+ <section id="gtPanel" aria-label="Freetour" tabindex="-1">
+  <div class="gtHeading"><div><button id="gtKicker" type="button" aria-haspopup="dialog"></button><h2 lang="es" id="gtTitle" aria-live="polite"></h2></div>
+   <button id="gtFoot" class="gtChip"></button><button id="gtExit"></button>
+  </div>
+  <div id="gtStops"></div>
+  <div id="gtActions">
+   <button id="gtBack"></button><button id="gtPlay"></button><button id="gtNext"></button>
+   <input type="range" min="0" max="1" value="0" step=".1" id="gtSeek">
+   <output id="gtTime"></output><button id="gtScript" class="gtChip"></button>
+  </div>
+  <p id="gtMessage" role="status" hidden></p>
+ </section>
+</div>
+<dialog id="gtRead"><button id="gtClose" class="close tool" data-icon="x"></button>
+ <div class="over">Freetour · La almendra</div><h2 lang="es"></h2><p lang="es"></p>
+</dialog>
+<dialog id="gtList"><button id="gtDismiss" class="close tool" data-icon="x"></button>
+  <div class="over">Freetour · ES</div>
+  <h2 lang="es">La almendra · De Gasteiz a ciudad</h2>
+  <div id="gtRoute" lang="es"></div>
+</dialog>

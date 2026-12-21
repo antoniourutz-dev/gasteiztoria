@@ -1,0 +1,423 @@
+@import url("./world.css");
+@import url("./freetours.css");
+[hidden] {
+  display: none !important;
+}
+#walk {
+  z-index: 20;
+}
+#tools #modes3d {
+  display: flex;
+  align-items: center;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid #fff9;
+  border-radius: 32px;
+  box-shadow:
+    0 6px 26px #15261732,
+    0 1px 3px #15271922;
+  padding: 4px;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: auto;
+}
+#modes3d button,
+.gtChip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 15px;
+  line-height: 1;
+  font-weight: 700;
+  white-space: nowrap;
+  border-radius: 25px;
+  height: 40px;
+  padding: 0 18px;
+}
+#modes3d #almendra {
+  color: #fffaf0;
+  background: var(--ink);
+}
+#modes3d #walkBack:hover {
+  background: #76391f;
+}
+.gtChip:hover {
+  background: #e8e7d9;
+}
+#modes3d #almendra:hover {
+  background: var(--accent);
+}
+#gtNotice {
+  position: fixed;
+  top: 15%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: var(--paper);
+  padding: 13px 20px;
+  box-shadow: var(--shadow);
+  border-radius: 16px;
+  z-index: 85;
+  text-align: center;
+  font-weight: 600;
+}
+body.guided #stage > :not(canvas):not(#veil),
+body.guided #walk > :not(canvas):not(#haze):not(#wJoy):not(#wBoot) {
+  display: none !important;
+}
+body.guided #walk #wJoy {
+  bottom: 165px;
+}
+#gtGuide {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 55;
+  isolation: isolate;
+  color: var(--ink);
+}
+#gtYear {
+  position: absolute;
+  left: var(--pad);
+  top: calc(var(--pad) * 0.75);
+  background: #fffdf1f2;
+  box-shadow: var(--shadow);
+  border-radius: 15px;
+  padding: 14px 21px 6px;
+  font: 550 clamp(26px, 3vw, 49px)/1 var(--s);
+  letter-spacing: -0.03em;
+}
+#gtPath {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  stroke-width: 3;
+  stroke: var(--accent);
+  stroke-dasharray: 3 8;
+}
+#gtPath path:first-child {
+  stroke-width: 5;
+  stroke: #fffcdf;
+}
+#gtPerson {
+  position: absolute;
+  transform: translate(-50%, -90%);
+  width: clamp(39px, 4.7vw, 66px);
+  filter: drop-shadow(0 1px 2px #fffed7) drop-shadow(0 3px 4px #2316086b);
+}
+#gtPerson svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  fill: none;
+  stroke: none;
+  stroke-width: 1;
+}
+#gtPerson.moving .gt-leg {
+  transform-origin: 27px 43px;
+  animation: gtStep 0.38s infinite alternate ease-in-out;
+}
+#gtPerson.moving .other {
+  animation-direction: alternate-reverse;
+}
+#gtPerson.moving .gt-coat {
+  animation: gtBob 0.38s infinite alternate;
+}
+@keyframes gtStep {
+  from {
+    transform: rotate(-21deg);
+  }
+  to {
+    transform: rotate(21deg);
+  }
+}
+@keyframes gtBob {
+  to {
+    transform: translateY(-3px);
+  }
+}
+#gtPanel {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: max(24px, env(safe-area-inset-bottom));
+  width: min(710px, 94%);
+  padding: 20px 24px 15px;
+  border-radius: 23px;
+  background: var(--paper);
+  pointer-events: auto;
+  box-shadow:
+    0 12px 55px #0f191740,
+    0 0 2px #15261755;
+  outline: none;
+}
+.gtHeading,
+#gtActions,
+#gtStops {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.gtHeading > div {
+  flex: 1;
+}
+#gtKicker {
+  font-size: 11px;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 750;
+}
+#gtTitle {
+  margin: 6px 0 0;
+  letter-spacing: -0.022em;
+  font: 550 clamp(22px, 2.1vw, 30px)/1.07 var(--s);
+}
+#gtPanel button:not(.gtChip):not(#gtKicker) {
+  display: grid;
+  place-items: center;
+  width: 39px;
+  height: 39px;
+  border-radius: 50%;
+  flex: none;
+}
+#gtPanel button:not(.gtChip):not(#gtKicker):hover {
+  background: #112e2410;
+}
+#gtPanel #gtPlay {
+  background: var(--ink);
+  color: var(--paper);
+  width: 44px;
+  height: 44px;
+}
+#gtPanel #gtPlay:hover {
+  background: var(--accent);
+}
+#gtPanel #gtPlay svg {
+  fill: currentColor;
+}
+#gtPanel .gtChip {
+  border: 1px solid var(--line);
+  font-size: 14px;
+  padding: 0 15px;
+}
+#gtPanel #gtFoot {
+  color: var(--paper);
+  background: var(--accent);
+}
+#gtStops {
+  gap: 4px;
+  margin: 0 0 2px;
+}
+#gtPanel #gtStops button {
+  flex: 1;
+  height: 24px;
+  border-radius: 8px;
+  background: transparent;
+}
+#gtStops button:before {
+  content: "";
+  height: 4px;
+  width: 100%;
+  background: #dfdfd0;
+  border-radius: 6px;
+}
+#gtStops button.passed:before {
+  background: #799286;
+}
+#gtStops button[aria-current="step"]:before,
+#gtStops button:hover:before {
+  background: var(--accent);
+}
+#gtSeek {
+  flex: 1;
+  min-width: 28px;
+  cursor: pointer;
+  appearance: none;
+  background: linear-gradient(to right, var(--accent) var(--progress, 0), #dcdccd var(--progress, 0))
+    center/100% 4px no-repeat;
+  height: 28px;
+  accent-color: var(--accent);
+}
+#gtSeek::-webkit-slider-thumb {
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+#gtTime {
+  white-space: nowrap;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  margin: 0 10px 0 4px;
+}
+#gtMessage {
+  margin: 7px 0 0;
+  font-size: 14px;
+}
+#gtRead {
+  max-width: min(620px, 96%);
+  color: var(--ink);
+  background: var(--paper);
+}
+#gtRead p {
+  white-space: pre-line;
+  font: 400 21px/1.53 var(--s);
+}
+#wd .chip#wholeTour {
+  margin: 0 0 20px;
+}
+@media (max-width: 1130px) {
+  #tools #hint .htxt,
+  #tools #hint svg {
+    display: none;
+  }
+  #tools #hint {
+    gap: 0;
+  }
+}
+@media (max-width: 920px) {
+  #tools #badge {
+    max-width: 28%;
+    text-align: left;
+  }
+  #tools #badge #status {
+    font-size: 12px;
+  }
+}
+@media (max-width: 700px) {
+  #tools #hint,
+  #tools #badge {
+    display: none;
+  }
+  #tools #modes3d {
+    position: static;
+    transform: none;
+    margin: auto;
+  }
+  #modes3d button {
+    height: 36px;
+    font-size: 14px;
+  }
+  #gtPanel {
+    bottom: max(10px, env(safe-area-inset-bottom));
+    width: calc(100% - 18px);
+    padding: 13px 13px 9px;
+    border-radius: 17px;
+  }
+  #gtTitle {
+    font-size: 20px;
+  }
+  #gtKicker {
+    font-size: 9px;
+    letter-spacing: 0.035em;
+  }
+  #gtPanel button:not(.gtChip):not(#gtKicker) {
+    width: 33px;
+    height: 35px;
+  }
+  #gtPanel #gtPlay {
+    width: 37px;
+    height: 37px;
+  }
+  #gtPanel .gtChip {
+    font-size: 13px;
+    padding: 0 11px;
+    height: 36px;
+  }
+  #gtActions,
+  .gtHeading {
+    gap: 3px;
+  }
+  #gtTime {
+    font-size: 11px;
+    margin: 0 3px;
+    white-space: nowrap;
+  }
+  #gtYear {
+    font-size: 25px;
+    top: 16px;
+    left: 16px;
+    padding: 10px 15px 5px;
+  }
+}
+@media (max-height: 650px) and (orientation: landscape) {
+  #stage #tools {
+    display: flex;
+    bottom: 85px;
+    left: 13px;
+  }
+  #tools #modes3d {
+    position: static;
+    transform: none;
+    margin: 0;
+  }
+  #modes3d button {
+    height: 32px;
+    font-size: 13px;
+  }
+  #tools #hint,
+  #tools #badge {
+    display: none;
+  }
+  #gtPanel {
+    bottom: 7px;
+    padding: 7px 16px;
+  }
+  #gtPanel #gtStops button {
+    height: 14px;
+  }
+  #gtTitle {
+    font-size: 19px;
+    margin: 0;
+  }
+  #gtYear {
+    font-size: 23px;
+  }
+  #gtPanel button:not(.gtChip):not(#gtKicker),
+  #gtPanel #gtPlay {
+    height: 32px;
+    width: 32px;
+  }
+  #gtPanel .gtChip {
+    height: 30px;
+  }
+}
+
+#gtPanel #gtKicker {
+  display: inline-block;
+  text-align: left;
+  line-height: 1.55;
+  border-radius: 4px;
+}
+#gtKicker::after {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin: 0 0 2px 8px;
+  transform: rotate(45deg);
+  border-right: 1.5px solid;
+  border-bottom: 1.5px solid;
+}
+#gtKicker:hover {
+  text-decoration: underline;
+}
+#gtList {
+  max-width: min(580px, 95vw);
+}
+#gtRoute button {
+  display: block;
+  width: 100%;
+  padding: 12px 5px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+}
+#gtRoute button:hover {
+  background: #e8e7d9;
+}

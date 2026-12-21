@@ -250,6 +250,7 @@ a.brand:hover{opacity:.86}
  #searchBtn{display:none}
 }
 </style>
+<link rel="stylesheet" href="/3d-assets/paseo/styles/portal.css">
 </head>
 <body>
 <main id="stage">
@@ -295,6 +296,7 @@ a.brand:hover{opacity:.86}
 <div id="viewport"><canvas id="chart" aria-label="Plano o fotografía aérea. Arrastra para recorrer el documento."></canvas><div class="stack"><button class="tool" id="docplus" data-icon="plus" aria-label="Ampliar plano"></button><button class="tool" id="docminus" data-icon="minus" aria-label="Reducir plano"></button><button id="docreset" class="tool" data-icon="target" aria-label="Encuadrar plano"></button></div></div>
 <div class="row"><div id="copyright"></div><a id="origin" target="_blank" rel="noopener">Ver en el atlas 2D</a><button id="go" class="pill" data-icon="layers"><span id="goTxt">Ver en 3D</span></button></div>
 </dialog>
+<!-- gasteiztoria:paseo -->
 <script src="/3d-data-v1.js"></script><script src="/3d-assets/i18n-v1.js"></script><script>const {cos,sin,PI,hypot,exp,min,max,abs,round,sqrt,floor}=Math;
 const sat=x=>min(1,max(0,x)),mix=(x,y,t)=>x+(y-x)*t;
 let seed=1;
@@ -893,6 +895,7 @@ click('top',()=>{auto=false;cam.tilt=cam.tilt>1.56?.61:PI/2;pressed('top',cam.ti
 if(!document.fullscreenEnabled)$('full').hidden=true;
 click('full',async()=>{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()});
 document.addEventListener('keydown',e=>{
+ if($('stage').inert||document.body.classList.contains('guided'))return;
  if(document.querySelector('dialog[open]')||e.target.tagName==='SELECT'||e.target.tagName==='INPUT')return;
  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){change(year+(e.key==='ArrowLeft'?-1:1));e.preventDefault()}
  if(e.key==='+'||e.key==='=')zoom(.78);if(e.key==='-')zoom(1.28);
@@ -1020,7 +1023,7 @@ $('navAtlas').addEventListener('click',()=>{$('navAtlas').href=xzToAtlasUrl(cam.
 function applyLang(next,push=true){
  lang=next==='eu'?'eu':'es';
  let u=T();
- document.documentElement.lang=lang;
+ document.documentElement.lang=lang;window.dispatchEvent(new Event('gt-lang'));
  document.title=u.pageTitle;
  pressed('langEu',lang==='eu');pressed('langEs',lang==='es');
  setAttr('map','aria-label',u.canvasLabel);setAttr('cut','aria-label',u.cutLabel);
@@ -1077,7 +1080,12 @@ function applyInitialFocus(){
   Object.assign(cam,{x:clamp(x,-3900,3900),z:clamp(z,-3700,3700),span:520,py:.48});
  }
 }
-initEngine().then(()=>{fit();applyInitialFocus();ux();refresh()}).catch(e=>{$('load').textContent=T().loadFail;console.error(e)});
+window.GT={ $,icon,clamp,click,eras,docs,maps,loadMap,drawLayers,stop,change,comparison,fit,project,refresh,syncUrl,
+ get lang(){return lang},get year(){return year},get split(){return split},get cam(){return {...cam}},resetAtlas(){auto=true},
+ frame(view,quick=false){auto=false;Object.assign(cam,view);refresh(quick)}
+};
+window.GT.ready=initEngine().then(()=>{fit();applyInitialFocus();ux();refresh();return true}).catch(e=>{$('load').textContent=T().loadFail;console.error(e)});
 
 </script>
+<script type="module" src="/3d-assets/paseo/app.mjs"></script>
 </body></html>
