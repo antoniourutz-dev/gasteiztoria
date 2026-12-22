@@ -250,7 +250,7 @@ function moveEra(d) {
 }
 function aerial() {
   const here = alleyPosition();
-  if (story) endListen();
+  if (story) endListen(true);
   if (inside) leaveHall();
   if (wd.open) wd.close();
   releaseMouse();

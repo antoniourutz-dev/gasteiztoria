@@ -67,11 +67,11 @@
   menu.id='readingNav';
   menu.setAttribute('aria-label',tr('Navegación','Nabigazioa'));
   for(const [path,es,eu] of [
-    ['','Inicio','Hasiera'],['atlas','Atlas','Atlasa'],['erakusketa','Exposición','Erakusketa'],['istorioak','Historias','Istorioak'],
-    ['argazkiak','Fototeca','Argazkitegia'],['egunez','Hemeroteca','Hemeroteka'],['koadernoak','Cuadernos','Koadernoak']
+    ['','Inicio','Hasiera'],['atlas','Atlas','Atlasa'],['3d','3D','3D'],['istorioak','Historias','Istorioak'],
+    ['argazkiak','Fototeca','Argazkitegia'],['podcast','Pódcast','Podcastak'],['koadernoak','Cuadernos','Koadernoak']
   ]){
     const a=node('a',tr(es,eu));
-    a.href=path==='atlas'?'../atlas-02?lang='+lang:'../?lang='+lang+(path?'#'+path:'');
+    a.href=path==='3d'?'../3d?lang='+lang:path==='atlas'?'../atlas-02?lang='+lang:'../?lang='+lang+(path?'#'+path:'');
     if(path==='istorioak')a.setAttribute('aria-current','page');
     menu.append(a);
   }

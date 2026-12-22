@@ -73,9 +73,36 @@ def atlas_survey(output, target, city, survey):
     (target / "data/atlas.json").write_text(json.dumps(result, separators=(",", ":")))
 
 
+def public_data(resource):
+    # Audio is licensed for listening. The street engine only needs scene cues.
+    name = resource.name
+    if name not in {"episodes.json", "almendra.json", "defensa.json", "tours.json"}:
+        return resource.read_text(encoding="utf-8")
+    data = json.loads(resource.read_text(encoding="utf-8"))
+    if name == "episodes.json":
+        data = [dict(id=e["id"], title=e["title"], duration=e["duration"],
+                     cues=[part[2] for part in e["parts"]]) for e in data]
+    elif name == "tours.json":
+        for tour in data:
+            for stop in tour["stops"]:
+                stop.pop("text", None)
+    else:
+        for stop in [data["presentacion"], *data["paradas"]]:
+            stop.pop("guion", None)
+            stop.pop("palabras", None)
+    return json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+
+
 def publish(output):
     page = output / "3d.html"
     html = page.read_text(encoding="utf-8")
+    if 'src="/podcast.mjs"' not in html:
+        # Standalone viewer builds use the same stream and controls.
+        from build_front import publish_catalogue, PLAYER
+        publish_catalogue(output)
+        for name in ('podcast.css','podcast.mjs','listening.mjs'):
+            shutil.copyfile(ROOT/'dist'/name, output/name)
+        html = html.replace('</head>',PLAYER+'</head>',1)
     target = output / "3d-assets" / "paseo"
     web = WORLD / "web"
     marker = "<!-- gasteiztoria:paseo -->"
@@ -93,10 +120,10 @@ def publish(output):
         return text.replace("/3d-assets/paseo/", "/3d-assets/" + version + "/")
     fragment = (web / "paseo.html").read_text(encoding="utf-8")
     page.write_text(versioned(html.replace(marker, fragment)), encoding="utf-8")
-    shutil.copytree(web, target, ignore=shutil.ignore_patterns("paseo.html"), dirs_exist_ok=True)
+    shutil.copytree(web, target, ignore=shutil.ignore_patterns("paseo.html", "*.json", "*.mjs", "*.css"), dirs_exist_ok=True)
     for resource in web.rglob("*"):
         if resource.suffix in {".json", ".mjs", ".css"}:
-            (target / resource.relative_to(web)).write_text(versioned(resource.read_text(encoding="utf-8")),encoding="utf-8")
+            (target / resource.relative_to(web)).write_text(versioned(public_data(resource)),encoding="utf-8")
     engine = WORLD / "engine"
     modules = json.loads((engine / "order.json").read_text())
     source = "\n;\n".join((engine / (m + ".js")).read_text(encoding="utf-8") for m in modules)

@@ -2,8 +2,12 @@
 // Audio is opened only on demand. Only the episode number and time are saved.
 import catalogue from './podcast/catalogue.mjs';
 
+import {keepListening} from './listening.mjs';
+
+const host=window.frameElement?.id==='listening-view' ? parent.gtAudio : null;
 const $ = id => document.getElementById(id);
-const tr = (es, eu) => document.documentElement.lang === 'es' ? es : eu;
+const language=()=>view()?.contentDocument?.documentElement.lang || document.documentElement.lang;
+const tr = (es, eu) => language()==='es' ? es : eu;
 const byId = id => catalogue.find(e => e.id === Number(id));
 const pad = n => String(n).padStart(2, '0');
 const clock = n => Math.floor(n / 60) + ':' + pad(Math.floor(n % 60));
@@ -26,20 +30,20 @@ const title = (tag, text) => {
   return el;
 };
 const library=$('podcast');
-const address = id => (library?'':'/?lang='+document.documentElement.lang)+'#podcast/'+id;
+const address = id => (library&&!view()?'':'/?lang='+language())+'#podcast/'+id;
 const savedKey='gasteiz.relato.1';
 const read = key => {
   try {return JSON.parse(localStorage.getItem(key));} catch {return null;}
 };
 const last=read(savedKey);
-const positions = new Map(catalogue.map(e => {
+const positions = host?.positions || new Map(catalogue.map(e => {
   const value=last?.id===e.id ? last.t : read('gt.episode.'+e.id);
   return [e.id,Number.isFinite(value)&&value>0&&value<e.duration-1?value:0];
 }));
 let featured=positions.get(last?.id)?byId(last.id):byId(19);
 let current, revision=0, busy=false, state='', pendingTime=0, lastSaved=-1, returnFocus;
-const audio=new Audio();
-audio.preload='none';
+const audio=host?.audio || new Audio();
+if (!host)audio.preload='none';
 const player=node('section',null,'sound-player');
 const bar=node('div',null,'sound-bar');
 const label=node('a',null,'sound-name');
@@ -65,6 +69,7 @@ const close=button('×',()=>{
   audio.removeAttribute('src');
   audio.load();
   player.hidden=true;
+  player.classList.remove('in-scene');
   document.documentElement.classList.remove('listening');
   updateControls();
   if (returnFocus?.isConnected && returnFocus.getClientRects().length) returnFocus.focus({preventScroll:true});
@@ -75,7 +80,8 @@ track.append(range,time);
 bar.append(play,label,back,forward,track,speed,close);
 player.append(bar,status);
 player.hidden=true;
-document.body.append(player);
+if(!host)document.body.append(player);
+const view=host ? ()=>null : keepListening(player,updateControls);
 
 function save(ended=false) {
   if(!current || busy || !audio.getAttribute('src') || audio.error)return;
@@ -101,11 +107,6 @@ function progress(){
   range.max=Math.ceil(end);
   range.value=Math.floor(t);
   range.setAttribute('aria-valuetext',time.textContent);
-  for(const chapter of document.querySelectorAll('.script-chapter')){
-    const active=+chapter.dataset.episode===current.id && t>=+chapter.dataset.start && t<+chapter.dataset.end;
-    if(active)chapter.setAttribute('aria-current','true');
-    else chapter.removeAttribute('aria-current');
-  }
   if(!audio.paused && Math.abs(lastSaved-t)>4)save();
 }
 function setIcon(b,playing,description){
@@ -115,6 +116,13 @@ function setIcon(b,playing,description){
     (playing?'M6 4h4v16H6zm8 0h4v16h-4z':'M7 4v16l13-8z')+'"/></svg>';
 }
 function updateControls(){
+  if(host){
+    current=byId(host.id);
+    busy=host.busy;
+    if(current)featured=current;
+  }else{
+    view()?.contentWindow?.dispatchEvent(new Event('gt-player'));
+  }
   const playing=current && !audio.paused;
   const action=e=>playing&&current===e?tr('Pausar','Gelditu'):
     positions.get(e.id)?tr('Continuar','Jarraitu'):tr('Escuchar','Entzun');
@@ -138,7 +146,7 @@ function updateControls(){
   }
   const restart=$('restart-episode');
   if(restart)restart.hidden=!positions.get(displayed.id) && current!==displayed;
-  if(!current)return;
+  if(host || !current)return;
   player.setAttribute('aria-label',tr('Reproductor de pódcast','Podcast erreproduzitzailea'));
   label.href=address(current.id);
   label.lang='es';
@@ -159,6 +167,7 @@ function updateControls(){
 }
 async function toggle(e,at) {
   if(!e)return;
+  if(host)return host.toggle(e.id,at);
   if(!player.contains(document.activeElement))returnFocus=document.activeElement;
   const ticket=++revision;
   const change=current!==e || !audio.getAttribute('src') || audio.error || state==='error' || busy;
@@ -200,50 +209,40 @@ async function toggle(e,at) {
   }
   if(ticket===revision)updateControls();
 }
-audio.onloadedmetadata=updateControls;
-audio.onplaying=()=>{state='';updateControls();};
-audio.ontimeupdate=progress;
-audio.onpause=()=>{save();updateControls();};
-audio.onended=()=>{save(true);state='ended';updateControls();};
-audio.onerror=()=>{
-  if(current && audio.getAttribute('src') && audio.error){
-    state='error';busy=false;updateControls();
-  }
+window.gtAudio=host || {
+  audio,positions,
+  scene:on=>player.classList.toggle('in-scene',on),
+  get id(){return current?.id},
+  get busy(){return busy},
+  toggle:(id,at)=>toggle(byId(id),at),
+  close:()=>close.click()
 };
-window.addEventListener('pagehide',()=>save());
-document.addEventListener('visibilitychange',()=>{if(document.hidden)save();});
+if(host) {
+  window.addEventListener('gt-player',updateControls);
+} else {
+  audio.onratechange=()=>{
+    const rate=String(audio.playbackRate);
+    if(!Array.from(speed.options).some(o=>o.value===rate))speed.add(new Option(rate+'×',rate));
+    speed.value=rate;
+  };
+  audio.onloadedmetadata=updateControls;
+  audio.onplaying=()=>{state='';updateControls();};
+  audio.ontimeupdate=progress;
+  audio.onpause=()=>{save();updateControls();};
+  audio.onended=()=>{save(true);state='ended';updateControls();};
+  audio.onerror=()=>{
+    if(current && audio.getAttribute('src') && audio.error){
+      state='error';busy=false;updateControls();
+    }
+  };
+  window.addEventListener('pagehide',()=>save());
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)save();});
+}
 document.addEventListener('click',event=>{
   const b=event.target.closest('button[data-episode]');
   if(b) toggle(byId(b.dataset.episode));
 });
 
-function readChapters(details,episode){
-  const area=node('div');
-  details.append(area);
-  async function load(){
-    area.replaceChildren(node('p',tr('Cargando guion…','Gidoia kargatzen…')));
-    try{
-      const response=await fetch('/podcast/'+episode.id+'.json');
-      if(!response.ok)throw Error();
-      const parts=await response.json();
-      area.replaceChildren();
-      parts.forEach(([heading,body,start],i)=>{
-        const chapter=node('section',null,'script-chapter');
-        chapter.lang='es';
-        Object.assign(chapter.dataset,{episode:episode.id,start,end:parts[i+1]?.[2]??Infinity});
-        const jump=button(clock(start)+'  ·  '+heading,()=>toggle(episode,start));
-        chapter.append(jump,node('p',body));
-        area.append(chapter);
-      });
-      progress();
-    }catch{
-      area.replaceChildren(button(tr('Volver a cargar el guion','Kargatu berriro gidoia'),load));
-    }
-  }
-  details.ontoggle=()=>{
-    if(details.open&&!area.childElementCount) load();
-  };
-}
 function renderList(){
   const q=normalize($('episode-query').value);
   const items=catalogue.filter(e=>q.split(/\s+/).every(t=>
@@ -277,7 +276,6 @@ function renderLibrary(){
   const lang=document.documentElement.lang;
   if(displayed===e&&locale===lang)return;
   const hero=$('episode-feature');
-  const opened=displayed===e&&hero.querySelector('details')?.open;
   displayed=e;
   locale=lang;
   const info=node('div',null,'episode-info');
@@ -301,11 +299,7 @@ function renderLibrary(){
   });
   controls.append(share);
   info.append(node('small',tr('Episodio ','Atala · ')+pad(e.id)+' / '+catalogue.length+' · '+clock(e.duration)),heading,controls);
-  const details=node('details');
-  details.append(node('summary',tr('Capítulos y guion','Kapituluak eta gidoia')));
-  readChapters(details,e);
-  details.open=!!opened;
-  hero.replaceChildren(info,details);
+  hero.replaceChildren(info);
   if(e.places.length){
     const link=node('a',tr('Leer la ficha del lugar →','Irakurri lekuaren fitxa →'),'place-from-episode');
     link.href=tr('/es/fichas/','/eu/fitxak/')+e.places[0];
@@ -314,10 +308,12 @@ function renderLibrary(){
   renderList();
 }
 if(library){
+  new MutationObserver(updateControls).observe($('kReader'),{childList:true});
   $('episode-query').oninput=renderList;
   window.addEventListener('hashchange',renderLibrary);
   new MutationObserver(()=>{renderLibrary();updateControls();})
     .observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  updateControls();
   renderLibrary();
 }
 updateControls();

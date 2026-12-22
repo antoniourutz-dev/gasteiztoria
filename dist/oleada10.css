@@ -127,3 +127,42 @@ footer .wrap:not(.foot-index) a{min-height:44px;display:inline-flex;align-items:
 .visit-related a,.stop-controls a:not(.visit-next){text-decoration:underline;text-underline-offset:.2em}
 .visit-sources summary{cursor:pointer;font-weight:700}
 .digital-route [hidden]{display:none!important}
+.oleada-visit-actions{gap:10px 14px;align-items:stretch}
+.enter-world{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 19px;gap:11px;border:1px solid var(--green);border-radius:7px;background:#fffdf7bf;color:var(--green);font:680 16px/1.2 var(--sans);text-decoration:none}
+.enter-world:hover{background:#e5ebe0}
+.enter-world svg{color:var(--rust)}
+[data-visit-restart]:not([hidden]){display:flex;align-items:center;flex-basis:100%}
+#place-results{max-height:min(420px,50dvh);overflow-y:auto;overscroll-behavior:contain}
+#place-hits li{border-top:1px solid var(--line);padding-block:4px}
+#place-hits p{font-size:15px;line-height:1.55;margin:0}
+#place-hits .hit-map{font-size:14px;display:flex;width:fit-content;color:var(--rust)}
+#place-hits small{margin-left:0;display:block;font-size:13px}
+#place-hits li:not(:first-child) small{display:none}
+#place-hits li:not(:first-child) a{min-height:36px;margin-right:12px}
+#place-hits li:not(:first-child) .hit-map{display:inline-flex}
+#place-hits strong{margin:8px 0 0}
+#place-index{border-top:1px solid var(--line);width:100%}
+@media(min-width:861px) and (max-width:1160px){
+  .oleada-cta{padding-inline:13px;gap:9px}
+  .oleada-cta i{display:none}
+  .enter-world{padding-inline:12px;gap:7px}
+}
+@media(max-width:860px){
+  .oleada-visit-actions{display:grid;grid-template-columns:1fr auto;gap:9px}
+  .oleada-cta{width:auto;gap:9px;text-align:left;justify-content:flex-start;padding:11px 12px}
+  .oleada-cta i{display:none}
+  .enter-world{flex-direction:column;gap:5px;font-size:14px;padding:9px 13px}
+  [data-visit-restart]{grid-column:1/-1}
+}
+@media(max-width:510px){
+  .oleada-cta{font-size:15px;line-height:1.15}
+  .oleada-cta small{font-size:12px}
+  .oleada-cta>svg{display:none}
+  .enter-world{padding:9px}
+}
+@media(max-width:355px){.enter-world{font-size:13px}.oleada-cta{font-size:14px}.oleada-cta small{font-size:11px}}
+
+#place-hits .street-comparison{padding:10px 0}
+#place-hits .street-comparison b{display:block;color:var(--rust);font:700 12px/1.5 var(--sans);letter-spacing:.07em;text-transform:uppercase}
+#place-hits .street-comparison a{margin-right:14px}
+#buscar-ficha label{text-wrap:balance}

@@ -88,7 +88,7 @@ function sceneGuide(dt) {
   if (!story || !escorted || audioEl.paused || lastSection < 0) return 0;
   let i = max(
       0,
-      story.parts.findLastIndex((p) => p[2] <= audioEl.currentTime + 0.01),
+      story.cues.findLastIndex((p) => p <= audioEl.currentTime + 0.01),
     ),
     k = story.id,
     t = audioEl.currentTime,
@@ -96,9 +96,9 @@ function sceneGuide(dt) {
     pair = legs[i % legs.length];
   if (k == 9 && t < 73.22 && !reduced) return cordonGuide(dt, t);
   let [j, n] = pair,
-    p = story.parts[i],
-    span = (story.parts[i + 1]?.[2] || story.duration) - p[2],
-    sec = clamp(t - p[2], 0, span),
+    p = story.cues[i],
+    span = (story.cues[i + 1] || story.duration) - p,
+    sec = clamp(t - p, 0, span),
     u = sec / span;
   let room =
     { 9: { 4: 1 }, 2: { 1: 4 }, 4: { 6: 6 }, 5: { 7: 3 }, 13: { 6: 2 }, 10: { 1: 1 }, 28: { 4: 6 } }[

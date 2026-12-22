@@ -127,6 +127,34 @@
     quiz.replaceChildren(figure,panel)
     quiz.hidden=false
   }
+  // Landscape photographs from the same verified, attributed edition as
+  // the quiz. Select independently and never reveal today's quiz answer.
+  const postcards=deck.filter(c=>[
+    'santa-maria','gamarra-1964','artes-oficios-primera-piedra-1919',
+    'florida-quiosco-1909','gobeo-puente-san-pedro-1940-60','plaza-nueva',
+    'centro-114973-0','dato-1911','mendizorrotza-grada-1950-59','provincia-1925',
+    'fronton-vitoriano-cubierta-1961','virgen-blanca','olarizu-dehesa-nieve-58081',
+    'mercado-santa-barbara-1973','judimendi-monolito-1959','augustin-bellas-artes-1951-25385',
+    'centro-67193-0','tienda-34815'
+  ].includes(c.path.split('/').pop().split('.')[0]))
+  function showPostcard(){
+    const day=Date.parse(today)/86400000
+    let card=postcards[(day+4)%postcards.length]
+    if(card===deck[day%deck.length])card=postcards[(day+5)%postcards.length]
+    const link=document.getElementById('coverInfo'), image=link.querySelector('img')
+    const stamp=document.getElementById('postYear'), credit=document.querySelector('.cover-credit')
+    const years=card.es.date.match(/[0-9]{4}/g).join('–')
+    const id=card.path.split('/').pop().split('.')[0]
+    image.src='/'+card.path
+    link.href='#argazkia/'+id
+    document.getElementById('coverCaption').textContent=card[language].place+' · '+years
+    stamp.textContent=years
+    stamp.style.fontSize=years.length>4?'12px':''
+    credit.querySelector('span').textContent=card.credit
+    credit.querySelector('a').href=card.source
+    credit.querySelector('a').title=card.reference
+    link.dataset.day=today
+  }
   function refresh(){
     const lang=document.documentElement.lang
     const now=new Date()
@@ -140,6 +168,7 @@
     if(today&&today!==iso)Ehun.render(lang)
     language=lang
     today=iso
+    showPostcard()
     showCalendar()
     showQuiz()
   }

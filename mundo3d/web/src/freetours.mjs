@@ -83,7 +83,7 @@ export function createTour(tours, world) {
               ? "Audio de muestra"
               : "Audioguía");
     $("ftTitle").textContent = s.title;
-    $("ftCaption").textContent = reason || (phase === "walk" ? tour.title : s.text);
+    $("ftCaption").textContent = reason || tour.title;
     $("ftPlay").textContent = paused ? "▶" : "Ⅱ";
     $("ftPlay").ariaLabel = paused ? "Reanudar" : "Pausar";
     $("ftBack").disabled = index === 0 && phase === "walk";
@@ -132,6 +132,7 @@ export function createTour(tours, world) {
   }
   function begin(t) {
     exit();
+    if (window.gtAudio?.id) window.gtAudio.close();
     world.start(t, heading(t.start, points(t, 0)[1]));
     tour = t;
     $("walk").classList.add("touring");
@@ -174,7 +175,7 @@ export function createTour(tours, world) {
     phase = "silent";
     silence();
     mutedTime = 0;
-    reason = "Sin audio · " + stop().text;
+    reason = "Sin audio · " + tour.title;
     draw();
   }
   async function arrive() {

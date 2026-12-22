@@ -9,18 +9,20 @@
   const base = () => lang()==='es' ? '/es/fichas' : '/eu/fitxak';
   const norm=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
   const labels = {
-    es:{hint:'Ej. Nevera Olave', direct:'Coincidencia directa', related:'Menciones relacionadas', none:'No hay coincidencias. Prueba otro nombre o abre el índice de fichas.',
+    es:{hint:'Ej. Virgen Blanca', direct:'Coincidencia directa', related:'Menciones relacionadas', none:'No hay coincidencias. Prueba otro nombre o abre el índice de fichas.',
         busy:'Buscando en las fichas…', fail:'No se pudo cargar la búsqueda. Puedes abrir el índice de fichas.',
         empty:'Escribe el nombre o uso de un lugar.', some:n=>n===1?'1 ficha encontrada':`${n} fichas encontradas`},
-    eu:{hint:'Olabe elur-zuloa', direct:'Bat datorren lekua', related:'Lotutako aipamenak', none:'Ez dago emaitzarik. Saiatu beste izen batekin, edo ireki fitxen aurkibidea.',
+    eu:{hint:'Adib. Dato kalea', direct:'Bat datorren lekua', related:'Lotutako aipamenak', none:'Ez dago emaitzarik. Saiatu beste izen batekin, edo ireki fitxen aurkibidea.',
         busy:'Fitxetan bilatzen…', fail:'Ezin izan da bilaketa kargatu. Fitxen aurkibidea ireki dezakezu.',
         empty:'Idatzi lekuaren izena edo erabilera.', some:n=>`Aurkitutako fitxak: ${n}`}
   };
   const panel=document.getElementById('place-results');
-  let recordsPromise, sequence=0, searched=false;
+  let recordsPromise, streetPromise, sequence=0, searched=false;
   async function search() {
-    const ticket=++sequence, l=lang(), messages=labels[l], q=norm(input.value), terms=q.split(' ');
-    panel.hidden=false; panel.classList.remove('unavailable');
+    const ticket=++sequence, l=lang(), messages=labels[l], q=norm(input.value), words=q.split(' ');
+    const meaningful=words.filter(x=>!['calle','plaza','kalea','kale','de','del','la','el','los','las','parque','parkea'].includes(x));
+    const terms=meaningful.length?meaningful:words;
+    panel.hidden=false; panel.scrollTop=0; panel.classList.remove('unavailable');
     list.replaceChildren(); list.hidden=true; status.hidden=false;
     if (!q) { status.textContent=messages.empty; return; }
     status.textContent=messages.busy;
@@ -29,7 +31,11 @@
         if (!r.ok) throw new Error('Public index unavailable');
         return r.json();
       }).catch(e=>{recordsPromise=null;throw e;});
-      const rows=await recordsPromise;
+      streetPromise ||= fetch('/city/places.json').then(r=>{
+        if(!r.ok)throw Error('Street index unavailable');
+        return r.json();
+      }).catch(()=>{streetPromise=null;return [];});
+      const [rows,allPlaces]=await Promise.all([recordsPromise,streetPromise]);
       if (ticket!==sequence) return;
       const hits = rows.map(r=>{
         const local=norm(r.name[l]), other=norm(r.name[l==='es'?'eu':'es']), slug=norm(r.id);
@@ -43,7 +49,7 @@
       }).filter(([,score])=>score>0).sort((a,b)=>b[1]-a[1]||a[0].name[l].localeCompare(b[0].name[l],l));
       status.textContent=hits.length?messages.some(hits.length):messages.none;
       let category='';
-      for (const [r,score] of hits.slice(0,8)) {
+      for (const [r,score] of hits.slice(0,5)) {
         const li=document.createElement('li'), a=document.createElement('a');
         const group=score>=5?messages.direct:messages.related;
         if(group!==category) {
@@ -55,9 +61,39 @@
         a.href=base()+'/'+encodeURIComponent(r.id);
         a.textContent=r.name[l]; li.append(a);
         if (r.period[l]) { const small=document.createElement('small');small.textContent=r.period[l];li.append(small); }
+        if (!list.childElementCount) {
+          const preview=document.createElement('p');
+          preview.textContent=r.summary[l];
+          li.append(preview);
+        }
+        const map=document.createElement('a');
+        map.className='hit-map';
+        map.href='/atlas-02?'+new URLSearchParams({lang:l,place:r.id});
+        map.textContent=l==='es'?'Ver en el mapa →':'Ikusi mapan →';
+        map.setAttribute('aria-label',map.textContent+' '+r.name[l]);
+        li.append(map);
         list.append(li);
       }
-      list.hidden=!hits.length;
+      // A street can have historic map coverage even without a dedicated article.
+      const streets=GasteizSearch.search({text:q,lang:l,allPlaces,scope:'street',locate:p=>p}).slice(0,3);
+      if(streets.length){
+        if(!hits.length)status.textContent=l==='es'?'Compara esta zona en diferentes años.':'Alderatu inguru hau hainbat urtetan.';
+        const entry=document.createElement('li');
+        entry.className='street-comparison';
+        const title=document.createElement('b');
+        title.textContent=l==='es'?'Antes y ahora · Vistas aéreas':'Lehen eta orain · Aireko irudiak';
+        entry.append(title);
+        for(const hit of streets){
+          const [,,u,v]=hit.pick();
+          const a=document.createElement('a');
+          a.href='/esquina?'+new URLSearchParams({lang:l,u,v,name:hit.label});
+          a.textContent=hit.label+' →';
+          entry.append(a);
+        }
+        if(!hits.length||hits[0][1]<5)list.prepend(entry);
+        else list.firstChild.after(entry);
+      }
+      list.hidden=!list.childElementCount;
     } catch { if (ticket===sequence) { status.textContent=messages.fail; panel.classList.add('unavailable'); } }
   }
   function applyLanguage(){
@@ -66,12 +102,24 @@
     form.action=dest;index.href=dest;input.placeholder=labels[lang()].hint;
     if(searched) search();
   }
-  function dismiss(){ ++sequence; searched=false; panel.hidden=true; }
-  input.addEventListener('input',dismiss);
-  form.addEventListener('keydown',e=>{
-    if(e.key==='Escape'&&!panel.hidden){e.preventDefault(); dismiss(); input.focus();}
+  let timer;
+  function dismiss(){ clearTimeout(timer); ++sequence; searched=false; panel.hidden=true; }
+  input.addEventListener('input',()=>{
+    dismiss();
+    if(norm(input.value).length>=3) timer=setTimeout(()=>{searched=true;search();},180);
   });
-  form.addEventListener('submit',e=>{e.preventDefault();searched=true;search();});
+  document.addEventListener('click',e=>{if(!form.contains(e.target))dismiss();});
+
+  input.addEventListener('focus',()=>{if(panel.hidden&&norm(input.value).length>=3){searched=true;search();}});
+  form.addEventListener('keydown',e=>{
+    if(!panel.hidden&&['ArrowDown','ArrowUp'].includes(e.key)){
+      const links=[input,...list.querySelectorAll('a'),index];
+      const i=links.indexOf(document.activeElement);
+      if(i>=0){e.preventDefault();links[(i+(e.key==='ArrowDown'?1:-1)+links.length)%links.length].focus();}
+    }
+    if(e.key==='Escape'&&!panel.hidden){e.preventDefault(); input.focus(); dismiss();}
+  });
+  form.addEventListener('submit',e=>{e.preventDefault();clearTimeout(timer);searched=true;search();});
   new MutationObserver(applyLanguage).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   applyLanguage();
 })();

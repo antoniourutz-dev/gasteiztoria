@@ -43,7 +43,10 @@ def discoveries(page, base):
     expect(page.locator('.pathways > *')).to_have_count(3)
     expect(page.locator('.oleada-cta')).to_be_visible()
     expect(page.locator('#coverDots')).to_have_count(0)
-    expect(page.locator('#coverCaption')).to_contain_text('1920')
+    expect(page.locator('#coverInfo[data-day]')).to_be_visible()
+    cover=page.locator('#coverInfo').get_attribute('href')
+    year=page.locator('#postYear').text_content()
+    expect(page.locator('#coverCaption')).to_contain_text(year)
     page.locator('.panorama').evaluate("image => image.decode()")
     snapshot(page, 'portada')
     expect(page.locator('#walkList a')).to_have_count(9)
@@ -51,6 +54,9 @@ def discoveries(page, base):
         assert urlparse(page.locator('#walkList a').nth(i).get_attribute('href')).path == '/es/paseos/' + walk
 
     page.locator('#coverInfo').click()
+    expect(page.locator('#lightbox')).to_be_visible()
+    assert page.url.endswith(cover)
+    page.evaluate("location.hash='argazkia/virgen-blanca'")
     expect(page.locator('.related a[href="#kaleak/vg-virgen-blanca"]')).to_be_visible()
     expect(page.locator('.neighbors button').first).to_be_visible()
     snapshot(page, 'postal')
@@ -65,9 +71,9 @@ def discoveries(page, base):
     expect(page.locator('#lightbox')).not_to_be_visible()
     page.locator('[data-lang=es]').click()
     page.locator('#coverInfo').press('ArrowRight')
-    expect(page.locator('#postYear')).to_have_text('1920')
+    expect(page.locator('#postYear')).to_have_text(year)
     page.locator('[data-lang=eu]').click()
-    expect(page.locator('#coverCaption')).to_contain_text('Zuriaren')
+    expect(page.locator('#coverInfo')).to_have_attribute('href',cover)
     snapshot(page, 'hasiera')
     page.locator('footer a[href="#lehen"]').click()
     for i, year in enumerate(['1888', '1932', '1958']):
@@ -233,8 +239,7 @@ def collections(page, base, width):
 def archive(page, base, width):
     page.goto(base + '/?lang=es', wait_until='domcontentloaded')
     expect(page.locator('#coverTitle')).to_contain_text('Vitoria-Gasteiz')
-    expect(page.locator('#coverInfo')).to_contain_text('1920')
-    page.locator('#coverInfo').click()
+    page.evaluate("location.hash='argazkia/virgen-blanca'")
     expect(page.locator('#shotTitle')).to_contain_text('1920')
     page.locator('#shotDetail .saveItem').click()
     page.keyboard.press('Escape')

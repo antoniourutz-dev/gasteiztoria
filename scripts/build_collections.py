@@ -121,6 +121,10 @@ def publish(out, *, story_total=138):
     stories=[r for family in ('kaleak','ehun') for g in rows(family+'-data.js') for r in g['items']
              if family!='kaleak' or r['id'] not in duplicate]
     if len(set(r['id'] for r in stories+album))!=story_total: raise ValueError('Story index drift')
+    from city_stories import extend
+    additions=extend(out,rows('ehun-data.js'),records,approved)
+    stories=additions+stories
+    story_total+=len(additions)
     # Parse literal arrays as data, without executing JS.
     raw=read('walks.js').split('const walks=',1)[1].strip().rstrip(';')
     walks=ast.literal_eval(re.sub(r'([{,])(id|cover|name|es|eu|stops):',r"\1'\2':",raw))
@@ -305,7 +309,7 @@ def publish(out, *, story_total=138):
                 if hreflang['href']!=ORIGIN+other:raise ValueError('Alternate '+path)
                 ET.SubElement(url,'{'+xhtml+'}link',rel='alternate',hreflang=l,href=ORIGIN+other)
     ET.ElementTree(root).write(out/'sitemap.xml',encoding='utf-8',xml_declaration=True)
-    manifest['collectionPages']=dict(newEntriesPerLanguage=COUNTS,illustratedExisting=len(album),
+    manifest['collectionPages']=dict(newEntriesPerLanguage={**COUNTS, "stories":len(stories)},illustratedExisting=len(album),
         indexesPerLanguage=len(LABELS),sitemapURLs=len(locations),walkStops=sum(len(w['stops']) for w in walks),
         villages=len(villages),digitalVisitStops=5)
     (out/'origen-publicacion.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2))

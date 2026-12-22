@@ -8,7 +8,7 @@ Desde la raíz, para preparar una copia local del visor sin regenerar las otras 
 
 ```sh
 out=$(mktemp -d)
-cp -R dist/city dist/3d.html dist/3d-data-v1.js dist/3d-assets dist/fonts dist/tokens.css dist/global-search.js dist/evidence.js dist/sw.js "$out/"
+cp -R dist/city dist/3d.html dist/3d-view.css dist/favicon.svg dist/3d-data-v1.js dist/3d-assets dist/fonts dist/tokens.css dist/global-search.js dist/evidence.js dist/sw.js "$out/"
 python3 scripts/build_world.py "$out"
 python3 -m http.server 8080 --bind 127.0.0.1 --directory "$out"
 ```
@@ -50,10 +50,10 @@ El marcador representa a Martín en azul noche y usa ocho variantes de vestuario
 ## Comprobar un cambio
 
 1. Abrir la portada en los dos idiomas, entrar en 3D y comprobar que el visor sigue permitiendo comparar épocas y consultar las fuentes.
-2. Iniciar el freetour, avanzar y retroceder en el audio, abrir el índice de paradas y leer la transcripción. La presentación aérea empieza en 2025 y desemboca en el siglo IX. Si se empieza a pie, la presentación se escucha en la aldea. Probar también el reproductor plegado y las vistas de archivo del botón Leer.
+2. Iniciar el freetour, avanzar y retroceder en el audio, abrir el índice de paradas y consultar la fotografía de una parada. La presentación aérea empieza en 2025 y desemboca en el siglo IX. Si se empieza a pie, la presentación se escucha en la aldea. Probar también el reproductor plegado y las vistas de archivo del botón Leer.
 3. En cada parada, comprobar la vista a pie, la posibilidad de caminar y la continuidad de la voz. Al salir a pie se recupera el control libre. Al salir del mapa se recupera la época en curso.
-4. Escuchar un episodio de la audioguía y un paseo breve desde el mundo a pie. Regresar al atlas y comprobar que no sigue sonando la pista anterior.
-5. Con la red desactivada después de cargar la ruta, comprobar que el guion sigue accesible y que el reproductor permite reintentar la conexión.
+4. Escuchar un episodio de la audioguía y un paseo breve desde el mundo a pie. Regresar al atlas durante un episodio y comprobar que el reproductor conserva el audio y la posición. Al elegir otra visita narrada debe sonar una sola pista.
+5. Con la red desactivada después de cargar la ruta, comprobar que el reproductor permite reintentar la conexión. La publicación excluye los textos de las locuciones y conserva solo las marcas de tiempo de las escenas.
 
 ## Cantones y archivo sobre la maqueta
 

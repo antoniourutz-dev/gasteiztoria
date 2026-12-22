@@ -66,12 +66,6 @@
       if (Math.abs(dx) > 46 && Math.abs(dx) > Math.abs(dy)*1.6) move(dx < 0 ? 1 : -1);
     },{passive:true});
   }
-  function showCover() {
-    const id='virgen-blanca', image = document.querySelector('.panorama');
-    if (image.getAttribute('src') !== photoSrc(id)) image.src = photoSrc(id);
-    by('coverInfo').href = photoHash(id);
-    by('coverCaption').textContent = tr('Plaza de la Virgen Blanca','Andre Maria Zuriaren plaza')+' · 1920';
-  }
   const finder = by('finder'), query = by('query'), viewer = by('lightbox');
   const normal = GasteizSearch.clean;
   const words = s => normal(s).split(' ').filter(Boolean);
@@ -120,7 +114,7 @@
     button.onclick = () => {
       if (!surprises.length) surprises = [...storyById.values()];
       const [s] = surprises.splice(Math.floor(Math.random()*surprises.length),1);
-      if (s.cover) location.assign(storyURL(s));
+      if (s.cover) link(storyURL(s)).click();
       else {
         reading = true;
         openStreetReader(storyURL(s),button);
@@ -690,7 +684,7 @@
     if (page==='guide') Notebooks.show(by(lastSection));
     if (page==='show'&&!viewer.open) museum.show(location.hash.slice(1),photoError);
     if (page==='records') museum.records();
-    showCover(); renderTrip(); renderWalks(); updateTitle();
+    renderTrip(); renderWalks(); updateTitle();
     if (page === 'photos' && (photos.length || photoError)) showPhotos();
     renderSaved();
   }

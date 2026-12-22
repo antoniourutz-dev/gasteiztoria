@@ -198,12 +198,11 @@ def check_front(page,base,lang,touch):
     expect(page.locator('#episode-list a')).to_have_count(1)
     page.locator('#episode-list a').click()
     expect(page.locator('#episode-feature h3')).to_have_text('Montehermoso')
-    page.locator('#episode-feature summary').click()
-    expect(page.locator('.script-chapter').first).to_be_visible()
+    expect(page.locator('#episode-feature details,.script-chapter')).to_have_count(0)
     fits()
-    snapshot(page,'guion-'+lang)
+    snapshot(page,'episodio-'+lang)
     page.locator('[data-lang='+other+']').click()
-    expect(page.locator('#episode-feature details')).to_have_attribute('open','')
+    expect(page.locator('#episode-feature details,.script-chapter')).to_have_count(0)
     page.locator('.place-from-episode').click()
     expect(page.locator('.story-audio button[data-episode="14"]')).to_be_visible()
     fits()
@@ -218,9 +217,8 @@ def check_front(page,base,lang,touch):
     assert not errors,errors
 
 
-def check_player(page,base):
+def sample_audio(page,fail_once=False):
     # Only for a locally supplied test audio sample. Never commit private audio or signed URLs.
-    from test_archive import snapshot
     sample=Path(os.environ['TEST_AUDIO']).read_bytes()
     signed=[]
     def stub(route):
@@ -230,11 +228,17 @@ def check_player(page,base):
             return route.fulfill(status=204,headers=headers)
         if req.method=='POST':
             signed.append(req.url)
-            if len(signed)==1:
+            if fail_once and len(signed)==1:
                 return route.fulfill(status=503,headers=headers)
             return route.fulfill(json={'signedURL':urlsplit(req.url).path.split('/storage/v1')[1]+'?test'},headers=headers)
         route.fulfill(status=200,body=sample,content_type='audio/mpeg',headers=headers)
     page.route('https://*.supabase.co/**',stub)
+    return signed
+
+
+def check_player(page,base):
+    from test_archive import snapshot
+    signed=sample_audio(page,fail_once=True)
     page.goto(base+'/?lang=es#hasiera')
     assert not signed
     page.locator('#featured-play').click()
@@ -249,8 +253,31 @@ def check_player(page,base):
     expect(play).to_have_attribute('aria-label','Pausar · El pozo de la Virgen Blanca')
     snapshot(page,'reproductor')
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+    # Navigate across real HTML documents without re-signing or restarting.
+    page.evaluate('window.startedAt=gtAudio.audio.currentTime')
+    page.locator('.place-from-episode').click()
+    frame=page.frame_locator('#listening-view')
+    expect(frame.locator('article h1')).to_contain_text('Virgen Blanca')
+    expect(frame.locator('.story-audio button')).to_contain_text('Pausar')
+    expect(frame.locator('.sound-player')).to_have_count(0)
+    page.wait_for_function('gtAudio.audio.currentTime>startedAt && !gtAudio.audio.paused')
+    assert '/es/fichas/virgen-blanca' in page.url
+    snapshot(page,'escucha-ficha')
+    frame.locator('.story-audio button').click()
+    expect(play).to_have_attribute('aria-label','Continuar · El pozo de la Virgen Blanca')
+    frame.locator('.story-audio button').click()
+    expect(play).to_have_attribute('aria-label','Pausar · El pozo de la Virgen Blanca')
+    frame.locator('.wordmark').click()
+    expect(frame.locator('.enter-world')).to_be_visible()
+    expect(frame.locator('#featured-play')).to_have_attribute('aria-label','Pausar · El pozo de la Virgen Blanca')
+    frame.locator('.enter-world').click()
+    expect(frame.locator('#stage')).to_be_visible()
+    assert page.evaluate('!gtAudio.audio.paused && gtAudio.audio.playbackRate===1.5')
+    page.locator('.sound-name').click()
+    expect(frame.locator('#episode-feature h3')).to_contain_text('Virgen Blanca')
     play.click()
     expect(play).to_have_attribute('aria-label','Continuar · El pozo de la Virgen Blanca')
+    page.wait_for_function("location.hash==='#podcast/19'")
     page.reload()
     expect(page.locator('#episode-feature .episode-toggle')).to_contain_text('Continuar')
     assert len(signed)==2

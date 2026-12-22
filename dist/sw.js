@@ -1,7 +1,7 @@
 /* Gasteiztoria PWA Service Worker — Offline-ready walks & resilient static shell */
 'use strict';
 
-const CACHE_NAME = 'gasteiztoria-v2';
+const CACHE_NAME = 'gasteiztoria-v3';
 const CORE_SHELL = [
   '/',
   '/esquina',

@@ -84,8 +84,8 @@ function translate() {
   label("gtBack", tr("Parada anterior", "Aurreko geldialdia"), "prev");
   label("gtNext", tr("Parada siguiente", "Hurrengo geldialdia"), "next");
   label("gtSeek", tr("Avance del audio", "Audioaren aurrerapena"));
-  $("gtScript").textContent = tr("Leer", "Irakurri");
-  label("gtScript", tr("Leer la narración", "Kontakizuna irakurri"));
+  $("gtScript").textContent = tr("Parada", "Geldialdia");
+  label("gtScript", tr("Ver la parada", "Ikusi geldialdia"));
 }
 function notice(msg, delay = 0) {
   clearTimeout(noticeID);
@@ -168,6 +168,7 @@ function start(key = "almendra") {
     notice(tr("Ruta no disponible", "Ibilbidea ez dago erabilgarri"), 4100);
     return;
   }
+  if (window.gtAudio?.id) window.gtAudio.close();
   setRoute(key);
   step = 0;
   dressMarker(0);
@@ -244,7 +245,7 @@ function mark(x, z, end, remaining = []) {
     for (let p of line.children) p.setAttribute("d", d);
   }
 }
-// Filas del guía en data/guia.webp por parada del guion, de la aldea a hoy.
+// Filas del guía en data/guia.webp por parada, de la aldea a hoy.
 const markerRows = [0, 0, 0, 1, 1, 2, 3, 4, 5, 6, 7];
 function dressMarker(index) {
   person.style.setProperty(
@@ -374,8 +375,8 @@ function problem() {
   display();
   message(
     tr(
-      "No se ha podido cargar el audio. Pulsa ▶ para reintentar o abre el texto.",
-      "Ezin izan da audioa kargatu. Sakatu ▶ berriro edo ireki testua.",
+      "No se ha podido cargar el audio. Pulsa ▶ para reintentar.",
+      "Ezin izan da audioa kargatu. Sakatu ▶ berriro.",
     ),
   );
 }
@@ -677,14 +678,14 @@ async function showArchive(el, index) {
     );
     fig.append(img, caption);
   } catch {
-    /* La transcripción también funciona sin conexión al archivo. */
+    /* La ficha se puede consultar sin fotografía. */
   }
 }
 $("gtScript").onclick = () => {
   const el = $("gtRead"),
     p = items[step];
   el.querySelector("h2").textContent = p.nombre;
-  el.querySelector("p").textContent = p.guion;
+  el.querySelector("p").textContent = p.era || route.label;
   el.querySelector(".tourArrival")?.remove();
   if (p.llegada && route.key === "defensa") {
     const details = document.createElement("div");

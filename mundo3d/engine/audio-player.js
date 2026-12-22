@@ -5,16 +5,18 @@ const ear = glyph(
 const small = (x) => String(x).padStart(2, "0"),
   stamp = (t) => floor(t / 60) + ":" + small(floor(t % 60)),
   escapeText = (s) => s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
-const audioEl = new Audio();
+// Both the atlas and the reading room use the site's persistent Audio.
+// Only the scene controls belong to the walk. Release them on departure.
+const podcast = window.gtAudio;
+const audioEl = podcast.audio;
+let sceneEvents;
 let story = null,
   escorted = false,
   nodeAt = -1,
   lastSection = -1,
   evalStep = -1,
   turningPage = false,
-  firstSave = 0,
   guidedView = null,
-  keepPlaying = false,
   rateNow = 1,
   queueMore = false;
 function saved() {
@@ -23,12 +25,6 @@ function saved() {
   } catch {
     return null;
   }
-}
-function savePos() {
-  if (!story) return;
-  try {
-    localStorage.setItem("gasteiz.relato.1", JSON.stringify({ id: story.id, t: audioEl.currentTime }));
-  } catch {}
 }
 function ambient() {
   if (audio && mixBus)
@@ -53,6 +49,7 @@ function refreshPlayer() {
   $("lpMode").textContent = escorted ? "Guiada" : "Libre";
   $("lpMode").title = escorted ? "Seguir por mi cuenta" : "Volver a la visita guiada";
   $("lpMode").setAttribute("aria-pressed", escorted);
+  rateNow = audioEl.playbackRate;
   $("lpSpeed").textContent = rateNow.toLocaleString("es") + "×";
   $("lpTime").max = audioEl.duration || story.duration;
   $("lpTime").value = t;
@@ -60,49 +57,39 @@ function refreshPlayer() {
   $("lpEnd").textContent = stamp(audioEl.duration || story.duration);
   let i = max(
     0,
-    story.parts.findLastIndex((p) => p[2] <= t + 0.01),
+    story.cues.findLastIndex((p) => p <= t + 0.01),
   );
   $("lpTitle").textContent = story.title;
-  $("lpHint").textContent = small(story.id) + "   /   " + story.parts[i][0];
+  $("lpHint").textContent = small(story.id) + "   /   " + "Tramo " + (i + 1) + " de " + story.cues.length;
   lastSection = i;
-  if (performance.now() - firstSave > 4000) {
-    savePos();
-    firstSave = performance.now();
-  }
 }
 function resumeAudio() {
   if (!story) return;
-  audioEl.playbackRate = rateNow;
-  audioEl.play().catch((e) => {
-    if (e.name !== "AbortError")
-      note("Pulsa ▶ en el reproductor. Para escuchar la serie usa Chrome o Edge actualizado.", 5200);
-  });
+  if (audioEl.paused && !podcast.busy) podcast.toggle(story.id);
 }
 function playPause() {
   if (!story) return;
   if (!audioEl.paused) audioEl.pause();
   else resumeAudio();
 }
-function endListen() {
-  bookRevision++;
+function endListen(keepAudio = false) {
+  if (!story) return;
+  sceneEvents?.abort();
+  podcast.scene(false);
   if (escorted && rideType) {
     speedNow = 0;
     player.pace = 0;
   }
-  savePos();
-  audioEl.pause();
+  if (!keepAudio) podcast.close();
   story = null;
   escorted = false;
   nodeAt = -1;
   lastSection = -1;
   $("listen").hidden = true;
-  audioEl.removeAttribute("src");
-  audioEl.load();
   reset();
   ambient();
   need = true;
 }
-let bookRevision = 0;
 async function playBook(id, t = 0, guide = true) {
   if (!books[id - 1]) return;
   if (wd.open) wd.close();
@@ -110,33 +97,20 @@ async function playBook(id, t = 0, guide = true) {
   stopTour();
   reset();
   hint.hidden = true;
-  if (story && id != story.id) endListen();
-  let item = books[id - 1];
-  if (!story) {
-    story = item;
-    note("Preparando el relato…", 3200);
-  }
-  if (!audioEl.getAttribute("src") || audioEl.error) {
-    const rev = ++bookRevision;
-    try {
-      const url = await voiceURL("episodes/" + small(id) + ".mp3", !!audioEl.error);
-      if (rev !== bookRevision || walk.hidden || story !== item) return;
-      $("wNote").hidden = true;
-      audioEl.src = url;
-    } catch {
-      if (rev === bookRevision) {
-        endListen();
-        note("No se pudo cargar el relato. Vuelve a intentarlo.");
-      }
-      return;
-    }
-  }
+  if (story) endListen(true);
+  story = books[id - 1];
+  connectScene();
+  podcast.scene(true);
   if (!escorted || guidedView == null) guidedView = inside ? home.mode : player.mode;
   nodeAt = -1;
   escorted = guide;
   $("listen").hidden = false;
-  audioEl.currentTime = max(0, min(story.duration - 0.1, t));
-  resumeAudio();
+  await podcast.toggle(id, max(0, min(story.duration - 0.1, t)));
+  if (!story || id !== story.id) return;
+  if (audioEl.paused && !podcast.busy) {
+    endListen(true);
+    return;
+  }
   refreshPlayer();
   cvs.focus({ preventScroll: true });
   need = true;
@@ -154,29 +128,20 @@ function seekTime(t) {
   refreshPlayer();
   nodeAt = -1;
 }
-audioEl.onloadedmetadata = audioEl.ontimeupdate = refreshPlayer;
-audioEl.onpause = () => {
-  ambient();
-  refreshPlayer();
-  savePos();
-};
-audioEl.onplay = () => {
-  ambient();
-  refreshPlayer();
-};
-audioEl.onended = () => {
-  let n = story?.id;
-  if (!n) return;
-  if (queueMore && n < 26) {
-    playBook(n + 1, 0, escorted);
-    return;
-  }
-  endListen();
-  note("Fin del relato · Abre la audioguía para elegir otra historia.", 4100);
-};
-audioEl.onerror = () => {
-  if (story) note("No se pudo abrir la grabación. Comprueba tu conexión e inténtalo de nuevo.", 5200);
-};
+function connectScene() {
+  sceneEvents = new AbortController();
+  const on = (name, fn) => audioEl.addEventListener(name, fn, {signal:sceneEvents.signal});
+  on("loadedmetadata", refreshPlayer);
+  on("timeupdate", refreshPlayer);
+  on("pause", () => { ambient(); refreshPlayer(); });
+  on("play", () => { ambient(); refreshPlayer(); });
+  on("error", () => { if (story) endListen(true); });
+  on("ended", () => {
+    if (queueMore && story && story.id < 26) playBook(story.id + 1, 0, escorted);
+    else endListen(true);
+  });
+}
+window.addEventListener("pagehide", () => endListen(true));
 click("lpPlay", playPause);
 click("lpPrev", () => seekTime(audioEl.currentTime - 15));
 click("lpNext", () => seekTime(audioEl.currentTime + 15));
@@ -193,15 +158,6 @@ click("lpSpeed", () => {
   audioEl.playbackRate = rateNow = v[(v.indexOf(rateNow) + 1) % v.length];
   refreshPlayer();
 });
-click("lpClose", endListen);
-click("chapters", () => readScript(story.id));
+click("lpClose", () => endListen());
+click("chapters", bookMenu);
 $("lpTime").oninput = (e) => seekTime(+e.target.value);
-document.addEventListener("visibilitychange", () => {
-  if (document.hidden) {
-    keepPlaying = !!story && !audioEl.paused;
-    audioEl.pause();
-  } else if (keepPlaying) {
-    keepPlaying = false;
-    resumeAudio();
-  }
-});

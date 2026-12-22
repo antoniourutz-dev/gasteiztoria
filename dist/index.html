@@ -91,15 +91,15 @@
         <div class="coverCopy">
           <p class="eyebrow"><i data-icon="compass"></i><span data-es="Archivo histórico digital">Artxibo historiko digitala</span></p>
           <h1 id="coverTitle"><span data-es="Vitoria-Gasteiz,">Gasteiz,</span> <em data-es="calle a calle">kalez kale</em></h1>
-          <p class="subtitle" data-es="Descubre qué había antes donde hoy vives, paseas o trabajas.">Ezagutu gaur bizi, ibili edo lan egiten duzun lekuan lehen zer zegoen.</p>
+          <p class="subtitle" data-es="Viaja por la historia de la ciudad a través de sus calles, sus fotos y sus voces.">Ezagutu hiriaren historia kaleetan, argazkietan eta ahotsetan barrena.</p>
           <form id="buscar-ficha" action="/eu/fitxak" role="search">
-            <label for="place-lookup" data-es="¿Qué había aquí?">Zer zegoen hemen?</label>
+            <label for="place-lookup" data-es="Busca una calle, plaza o edificio">Bilatu kale, plaza edo eraikin bat</label>
             <div class="oleada-search-row">
               <i data-icon="search"></i>
-              <input id="place-lookup" type="search" name="q" maxlength="100" aria-describedby="place-help" placeholder="Olabe elur-zuloa">
+              <input id="place-lookup" type="search" name="q" maxlength="100" aria-describedby="place-help" placeholder="Adib. Dato kalea">
               <button type="submit" data-es="Buscar">Bilatu</button>
             </div>
-            <small id="place-help" data-es="Busca un lugar en las fichas históricas de la ciudad.">Bilatu leku bat hiriko historia fitxetan.</small>
+            <small id="place-help" data-es="Descubre su historia y localízalo en el mapa.">Ezagutu haren historia eta aurkitu mapan.</small>
             <div id="place-results" hidden>
               <p id="place-status" role="status" hidden></p>
               <ol id="place-hits" hidden></ol>
@@ -111,6 +111,10 @@
               <svg width="26" height="26" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="6" cy="21" r="3"/><path d="M9 21h10a4 4 0 0 0 0-8H8a4 4 0 0 1 0-8h4"/><path d="M16 6a5 5 0 0 1 10 0q0 3-5 8-5-5-5-8z"/><circle cx="21" cy="6" r="1"/></svg>
               <span><strong data-visit-label data-es="Empezar la visita digital">Hasi bisita digitala</strong><small data-es="Vitoria en 10 minutos · 5 paradas">Gasteiz 10 minutuan · 5 geldialdi</small></span><i data-icon="arrow"></i>
             </a>
+            <a class="enter-world" href="/3d?lang=eu" data-lang-es-href="/3d?lang=es">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 22 7.4v10L12 23 2 17.4v-10Z M2 7.4l10 5.5 10-5.5M12 13v10M7 4.7l10 5.5"/></svg>
+              <span data-es="Mundo 3D">3D mundua</span>
+            </a>
             <a data-visit-restart href="/eu/gasteiz-10-minutuan#santa-maria" hidden data-es="Empezar de nuevo">Hasi berriro</a>
           </div>
         </div>
@@ -118,7 +122,7 @@
           <div class="stack">
             <a id="coverInfo" href="#argazkia/virgen-blanca" aria-haspopup="dialog">
               <img class="panorama" alt="" width="800" height="528" src="city/photos/virgen-blanca.webp" fetchpriority="high" draggable="false">
-              <span class="caption"><i data-icon="pin"></i><span id="coverCaption" data-es="Plaza de la Virgen Blanca · 1920" aria-live="polite">Andre Maria Zuriaren plaza · 1920</span><i data-icon="expand"></i></span>
+              <span class="caption"><i data-icon="pin"></i><span id="coverCaption" aria-live="polite">Andre Maria Zuriaren plaza · 1920</span><i data-icon="expand"></i></span>
             </a>
             <svg class="postmark" aria-hidden="true" viewBox="0 0 170 120">
               <defs>
@@ -139,7 +143,7 @@
               <text id="postYear" x="110" y="68">1920</text>
             </svg>
           </div>
-          <p class="cover-credit">Librería General (Vitoria) · <a href="https://photo.araba.eus/s/photoaraba/item/117687">Photo Araba</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></p>
+          <p class="cover-credit"><span>Librería General (Vitoria)</span> · <a href="https://photo.araba.eus/s/photoaraba/item/117687">Photo Araba</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></p>
         </div>
       </div>
     </section>

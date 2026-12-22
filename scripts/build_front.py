@@ -28,9 +28,11 @@ STOPS = {'santa-maria':28, 'palacios':9, 'arquillos':13, 'florida-tren':18, 'zar
 def episodes():
     return json.loads((WEB / 'data/episodes.json').read_text())
 
-def publish_audio(out):
+def publish_catalogue(out):
     folder = out / 'podcast'
     folder.mkdir(exist_ok=True)
+    for old in folder.glob('[0-9]*.json'):
+        old.unlink()
     voice = WEB / 'src/voice.mjs'
     shutil.copyfile(voice, folder / 'voice.mjs')
     tracks = voice.read_text()
@@ -42,13 +44,18 @@ def publish_audio(out):
         parts = item['parts']
         if not parts or parts[0][2] != 0 or parts[-1][2] >= item['duration'] or any(a[2]>=b[2] for a,b in zip(parts,parts[1:])):
             raise ValueError(f'Check chapter times {key}')
-        (folder/f'{key}.json').write_text(json.dumps(parts,ensure_ascii=False))
         catalogue[key] = dict(id=key,title=item['title'],duration=round(item['duration']),
                               places=[p for p,v in RECORDS.items() if v==key])
     if set(catalogue) != set(range(1,len(catalogue)+1)):
         raise ValueError('Check episode numbering')
     payload = json.dumps(list(catalogue.values()),ensure_ascii=False,separators=(',',':'))
     (folder/'catalogue.mjs').write_text('export default '+payload+';\n')
+    return catalogue
+
+PLAYER='<link rel="stylesheet" href="/podcast.css"><script type="module" src="/podcast.mjs"></script>'
+
+def publish_audio(out):
+    catalogue=publish_catalogue(out)
     reader=out/'kaleak.js'
     reader.write_text(reader.read_text().replace('/*STORY_AUDIO*/{}',json.dumps(STORIES)))
     def panel(n):
@@ -59,8 +66,9 @@ def publish_audio(out):
         return (f'<div class="story-audio"><button type="button" data-episode="{n}">{listen} · {t//60}:{t%60:02}</button>'
                 f'<a href="/?lang={lang}#podcast/{n}"><small>{label}</small><span lang="es">{title} →</span></a></div>')
     def install(path, html):
-        assets='<link rel="stylesheet" href="/podcast.css"><script type="module" src="/podcast.mjs"></script>'
-        path.write_text(html.replace('</head>',assets+'</head>',1))
+        path.write_text(html.replace('</head>',PLAYER+'</head>',1))
+    world = out/'3d.html'
+    install(world,world.read_text())
     for lang in ('es','eu'):
         for family, mapping in [('records',RECORDS),('stories',STORIES),('album',ALBUM)]:
             for slug,n in mapping.items():
@@ -75,7 +83,7 @@ def publish_audio(out):
             pos=html.index('<div class="visit-related">',html.index(f'id="{slug}" data-stop'))
             html=html[:pos]+panel(n)+html[pos:]
         install(path,html)
-    print(f'Published {len(catalogue)} episodes with chapter scripts')
+    print(f'Published {len(catalogue)} audio tracks (metadata only)')
 
 def spanish(html):
     # Preserve the Basque originals for in-place switching, including localized links.
@@ -97,7 +105,8 @@ def spanish(html):
         .replace('aria-pressed="false" data-lang="es"','aria-pressed="true" data-lang="es"')
         .replace('href="/eu/gasteiz-10-minutuan#','href="/es/vitoria-en-10-minutos#')
         .replace('action="/eu/fitxak"','action="/es/fichas"')
-        .replace('placeholder="Olabe elur-zuloa"','placeholder="Ej. Nevera Olave"')
+        .replace('placeholder="Adib. Dato kalea"','placeholder="Ej. Virgen Blanca"')
+        .replace('>Andre Maria Zuriaren plaza · 1920</span>', '>Plaza de la Virgen Blanca · 1920</span>')
         .replace('href="/atlas-02?lang=eu"','href="/atlas-02?lang=es"'))
 
 def publish(out):
@@ -119,6 +128,15 @@ def publish(out):
               f'<link rel="alternate" hreflang="es" href="{ORIGIN}/?lang=es">\n'
               f'<meta property="og:url" content="{url}"><meta property="og:locale" content="{code}_ES">')
         (out/filename).write_text(html.replace('</head>',meta+'\n</head>'))
+
+    # Apply the same type and visual language to all static and interactive
+    # readers, including the atlas, photo essays and bilingual collections.
+    for path in out.rglob('*.html'):
+        html=path.read_text()
+        if '</head>' not in html:
+            raise ValueError(f'No document head in {path}')
+        path.write_text(html.replace('</head>', '<link rel="stylesheet" href="/edition.css"></head>', 1))
+
 
 if __name__=='__main__':
     publish(Path(sys.argv[1] if len(sys.argv)>1 else 'site-output'))

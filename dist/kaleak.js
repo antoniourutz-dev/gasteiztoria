@@ -79,7 +79,16 @@
    translated.scrollTop=position*(translated.scrollHeight-translated.clientHeight);
   },'kLang');
   const key = cityStories.some(s=>s.id===item.id) ? 'street/' : 'story/';
-  top.append(el('strong',g.title[language]),Bookmarks.button(key+item.id,language,item.title[language],true),toggle,exit);
+  top.append(el('strong',g.title[language]));
+  // Native modal dialogs make the background player inert. Mirror its
+  // pause/resume action within the dialog for keyboard and touch users.
+  if(window.gtAudio?.id && !window.frameElement){
+   const play=el('button','','play-round');
+   play.type='button';
+   play.dataset.episode=window.gtAudio.id;
+   top.append(play);
+  }
+  top.append(Bookmarks.button(key+item.id,language,item.title[language],true),toggle,exit);
   document.title=item.title[language]+' · Gasteiztoria';
   const main=el('article','','kText'),title=el('h2',item.title[language]);
   title.id='kTitle';
