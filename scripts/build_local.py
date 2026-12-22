@@ -20,6 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / 'dist'
 sys.path.insert(0, str(ROOT / 'scripts'))
 
+import build_front
 import build_activities
 import build_collections
 import build_daily
@@ -185,6 +186,7 @@ def build_local(out: Path) -> Path:
     build_evolution.publish(out)
     build_activities.publish(out)
     build_search_index.publish(out)
+    build_front.publish(out)
     sanitize_public_output.sanitize(out)
 
     report = editorial_quality.audit(out)

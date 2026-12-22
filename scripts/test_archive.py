@@ -40,7 +40,7 @@ def anniversaries(page,base):
 
 def discoveries(page, base):
     page.goto(base + '/?lang=es', wait_until='domcontentloaded')
-    expect(page.locator('.oleada-doors section')).to_have_count(3)
+    expect(page.locator('.pathways > *')).to_have_count(3)
     expect(page.locator('.oleada-cta')).to_be_visible()
     expect(page.locator('#coverDots')).to_have_count(0)
     expect(page.locator('#coverCaption')).to_contain_text('1920')
@@ -69,7 +69,7 @@ def discoveries(page, base):
     page.locator('[data-lang=eu]').click()
     expect(page.locator('#coverCaption')).to_contain_text('Zuriaren')
     snapshot(page, 'hasiera')
-    page.locator('.oleada-archive-links a[href="#lehen"]').click()
+    page.locator('footer a[href="#lehen"]').click()
     for i, year in enumerate(['1888', '1932', '1958']):
         page.locator('#tripStops button').nth(i).click()
         expect(page.locator('#thenLabel')).to_have_text(year)
@@ -87,6 +87,7 @@ def discoveries(page, base):
     expect(page.locator('#reveal')).to_have_value('53')
     page.locator('footer a[href="#ibilaldiak"]').click()
     snapshot(page,'walks')
+    page.locator('footer a[href="#archivo-entradas"]').click()
     page.locator('.portals [href="#argazkiak"]').click()
     page.locator('#eras button',has_text='1995').click()
     expect(page.locator('#photoGrid article')).to_have_count(6)
@@ -158,6 +159,8 @@ def collections(page, base, width):
     if width<=980:
         page.locator('#menuToggle').click()
         expect(page.locator('#navigation')).to_be_in_viewport()
+    else:
+        page.locator('#navigation details:has(a[href="#koadernoak"]) summary').click()
     page.locator('#navigation a[href="#koadernoak"]').click()
     expect(page.locator('#chaptersList img')).to_have_count(7)
     for chapter in ['siglo-xix','guerra','concejos']:
@@ -168,7 +171,7 @@ def collections(page, base, width):
         page.locator('#guideComplete button').press('Enter')
         expect(page.locator('#guideComplete button')).to_have_attribute('aria-pressed','true')
         page.locator('#guideComplete button').press('Enter')
-        page.locator('#guideBar a').click()
+        page.locator('#guideBar a[href="#koadernoak"]').click()
     snapshot(page,'notebooks')
     page.locator('#chaptersList a').first.click()
     expect(page.locator('#atlasa')).to_be_visible()
@@ -204,7 +207,7 @@ def collections(page, base, width):
     page.locator('#query').fill('cuadernos')
     expect(page.locator('#results a[href="#industria"]')).to_be_visible()
     page.locator('#query').fill('paseos')
-    expect(page.locator('#results a[href*="walk="]')).to_have_count(9)
+    expect(page.locator('#results a[href^="/es/paseos/"]')).to_have_count(9)
     page.keyboard.press('Escape')
     page.goto(base+'/?lang=es&dia=dato19#egunez')
     page.locator('#egunez figure a').click()
@@ -246,6 +249,7 @@ def archive(page, base, width):
     expect(page.locator('#shotImage')).to_have_attribute('aria-expanded', 'true')
     page.locator('#lightbox [data-dismiss]').click()
     expect(page.locator('#finder')).not_to_be_visible()
+    page.locator('footer a[href="#archivo-entradas"]').click()
     page.locator('.portals [href="#istorioak"]').click()
     page.locator('#storyCards a').first.click()
     page.locator('.kTop .saveItem').click()
@@ -258,10 +262,12 @@ def archive(page, base, width):
     expect(page.locator('#savedGrid .tile')).to_have_count(2)
     page.reload(wait_until='domcontentloaded')
     expect(page.locator('#savedGrid .tile')).to_have_count(2)
-    page.locator('#savedGrid .saveItem').first.click()
+    page.locator('#savedGrid [data-save="photo/virgen-blanca"]').click()
     expect(page.locator('#savedGrid .tile')).to_have_count(1)
     if width <= 980:
         page.locator('#menuToggle').click()
+    else:
+        page.locator('#navigation details:has(a[href="#argazkiak"]) summary').click()
     page.locator('#navigation a[href="#argazkiak"]').click()
     expect(page.locator('#photoGrid .tile')).to_have_count(12)
     page.locator('#morePhotos').click()
@@ -369,6 +375,7 @@ def atlas(page,base,width):
     page.wait_for_function('!map.isMoving() && map.getZoom()>15 && !map.getSource("live")')
     page.locator('#find a').click()
     expect(page.locator('#coverTitle')).to_contain_text('Gasteiz')
+    page.locator('footer a[href="#ibilaldiak"]').click()
     page.locator('#walkList a').first.click()
     page.locator('#content article > a[href*="walk=muinoa"]').click()
     expect(page.locator('#info .walk b')).to_contain_text('1/5')

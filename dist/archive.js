@@ -37,8 +37,8 @@
   };
   const icon = key => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[key]+'"/></svg>';
   all('[data-icon]').forEach(n => n.innerHTML = icon(n.dataset.icon));
-  const translated = all('[data-es]').map(n => [n,n.textContent]);
-  const labels = all('[data-label-es]').map(n => [n,n.getAttribute('aria-label')]);
+  const translated = all('[data-es]:not([data-visit-label]):not(#featured-meta)').map(n => [n,n.dataset.eu ?? n.textContent]);
+  const labels = all('[data-label-es]:not(#featured-play)').map(n => [n,n.dataset.labelEu ?? n.getAttribute('aria-label')]);
   if(window.GTRecords?.arrive(lang))return;
   const menu = by('menuToggle'), nav = by('navigation');
   function openMenu(on) {
@@ -90,7 +90,19 @@
   const getHistory=()=>historyRequest??=read('city/history-layers.json?v=310').catch(error=>{historyRequest=null;throw error});
   const museum=Museum.mount({by,make,link,icon,tr,atlas,storyURL,photoSrc,photoHash,
     getPhoto:id=>photoById.get(id),getFeature:id=>photoById.get(featurePhotos[id]?.[0]),getHistory,swipe});
-  const renderTrip = TimeTrip.mount({by,tr,make,atlas,storyURL,storyById});
+  // Wire controls immediately, defer drawing and fetching the two images.
+  const drawTrip = TimeTrip.mount({by,tr,make,atlas,storyURL,storyById});
+  let tripReady = !('IntersectionObserver' in window) || location.hash==='#lehen';
+  const renderTrip = () => { if (tripReady) drawTrip(); };
+  if (!tripReady) {
+    const observer = new IntersectionObserver(entries=>{
+      if (!entries.some(e=>e.isIntersecting)) return;
+      observer.disconnect();
+      tripReady=true;
+      renderTrip();
+    },{rootMargin:'320px'});
+    observer.observe(by('lehen'));
+  }
   const walkPage = id => (lang==='es' ? '/es/paseos/' : '/eu/ibilaldiak/') + id;
   function renderWalks() {
     by('walkList').replaceChildren(...walks.map(walk => {
@@ -285,6 +297,7 @@
     return group;
   }
   function openPhoto(id) {
+    loadPhotos();
     const p = photoById.get(id);
     if (!p) {
       if (photos.length || photoError) {
@@ -393,7 +406,7 @@
         placeIndex = {streets,es:GasteizSearch.atlasIndex(sites,'es'),eu:GasteizSearch.atlasIndex(sites,'eu')};
         if (gidx && Array.isArray(gidx.items)) {
           globalExtras = gidx.items
-            .filter(r => r[0] === 'doc' || r[0] === 'era3d')
+            .filter(r => ['doc','era3d','podcast'].includes(r[0]))
             .map(r => ({kind:r[0],es:r[2],eu:r[3],esSub:r[4],euSub:r[5],esUrl:r[6],euUrl:r[7],
               head:normal(r[2]+' '+r[3]),body:normal(r[2]+' '+r[3]+' '+r[4]+' '+r[5]+' '+(r[8]||''))}));
         }
@@ -423,7 +436,7 @@
     for (const item of globalExtras) {
       if (!terms.every(t => item.body.includes(t))) continue;
       const isDoc = item.kind === 'doc';
-      add(isDoc ? 'docs' : '3d', lang==='eu' ? item.eu : item.es, lang==='eu' ? item.euSub : item.esSub,
+      add(item.kind==='podcast' ? 'podcast' : isDoc ? 'docs' : '3d', lang==='eu' ? item.eu : item.es, lang==='eu' ? item.euSub : item.esSub,
         lang==='eu' ? item.euUrl : item.esUrl, terms.every(t => item.head.includes(t)) ? 1 : 5);
     }
     for (const {s,head,body} of stories) {
@@ -436,6 +449,7 @@
       if(terms.every(t=>value.includes(t)))add('docs',d.title[lang],'Photo Araba · '+d.ref,storyURL(s)+'#documents',4,s.cover);
     }
     for(const [key,es,eu,extra] of [
+      ['podcast','Pódcast de historia','Historia podcastak','audio escuchar podcast entzun'],
       ['erakusketa','Vitoria de cerca','Gasteiz gertutik','exposición fotos erakusketa museo'],
       ['bilduma','Fichas históricas','Historia fitxak','incorporaciones nuevas catálogo bilduma museoa']
     ]){
@@ -471,7 +485,7 @@
       }
     }
     const groups = [
-      ['',tr('Todo','Dena')],['stories',tr('Historias','Istorioak')],['docs',tr('Documentos','Dokumentuak')],['3d',tr('Atlas 3D','3D Atlasa')],
+      ['',tr('Todo','Dena')],['stories',tr('Historias','Istorioak')],['podcast',tr('Pódcast','Podcastak')],['docs',tr('Documentos','Dokumentuak')],['3d',tr('Atlas 3D','3D Atlasa')],
       ['photos',tr('Fotos','Argazkiak')],['press',tr('Prensa','Prentsa')],['routes',tr('Recorridos','Ibilbideak')],['atlas',tr('Atlas','Atlasa')]
     ];
     if (new Set(hits.map(h => h.group)).size > 1) {
@@ -510,7 +524,7 @@
   }
   function openSearch() {
     openMenu(false); finder.showModal(); query.focus(); query.select();
-    results(); loadPlaces();
+    results(); loadPlaces(); loadPhotos();
   }
   by('openSearch').onclick = openSearch;
   if (/Mac/.test(navigator.platform)) by('openSearch').querySelector('kbd').textContent = '⌘ K';
@@ -543,7 +557,7 @@
       if (title) document.title = title.textContent+' · Gasteiztoria';
       return;
     }
-    const section = {show:'erakusketa',records:'bilduma',stories:'hundred',photos:'argazkiak',saved:'gordeak'}[page];
+    const section = {directory:'archivo-entradas',walks:'ibilaldiak',audio:'podcast',show:'erakusketa',records:'bilduma',stories:'hundred',photos:'argazkiak',saved:'gordeak'}[page];
     const heading = section && by(section);
     const name = heading?.querySelector('h2') || heading;
     const label = page==='guide' ? Notebooks.title() : page==='press' ? tr('Hemeroteca','Hemeroteka') : name?.textContent;
@@ -551,9 +565,10 @@
   }
   function selectPage(name) {
     page = name;
+    if (['photos','records','show','saved','stories'].includes(page)) loadPhotos();
     updateTitle();
     all('[data-page]').forEach(n => n.hidden = n.dataset.page !== page);
-    const target = {home:'#hasiera',show:'#erakusketa',records:'#bilduma',stories:'#istorioak',press:'#egunez',photos:'#argazkiak',saved:'#gordeak',guide:'#koadernoak'}[page];
+    const target = {directory:'#archivo-entradas',walks:'#ibilaldiak',audio:'#podcast',home:'#hasiera',show:'#erakusketa',records:'#bilduma',stories:'#istorioak',press:'#egunez',photos:'#argazkiak',saved:'#gordeak',guide:'#koadernoak'}[page];
     for (const a of [...nav.querySelectorAll("a"),by('shelf')]) {
       if (a.hash === target) a.setAttribute('aria-current','page');
       else a.removeAttribute('aria-current');
@@ -627,7 +642,7 @@
       return;
     }
     if (hash === 'main' && page) return;
-    const dest = by(hash.startsWith('bilduma/')?'bilduma':hash.startsWith('erakusketa/')?'erakusketa':hash);
+    const dest = by(hash.startsWith('podcast/')?'podcast':hash.startsWith('bilduma/')?'bilduma':hash.startsWith('erakusketa/')?'erakusketa':hash);
     const name = dest?.closest('[data-page]')?.dataset.page || 'home';
     if (name==='references') references();
     if (name==='guide') Notebooks.show(dest);
@@ -652,7 +667,7 @@
       by('storyFilter').value = by('bookGroup').value = '';
       renderStories(); by('memory').open = true;
     }
-    if (name==='show'||name==='records'||['', 'hasiera','istorioak','argazkiak','gordeak','egunez','koadernoak','atlasa','jauziak','historia','industria','siglo-xix','guerra','concejos','iturriak'].includes(hash)) window.scrollTo(0,0);
+    if (name==='audio'||name==='directory'||name==='walks'||name==='show'||name==='records'||['', 'hasiera','istorioak','argazkiak','gordeak','egunez','koadernoak','atlasa','jauziak','historia','industria','siglo-xix','guerra','concejos','iturriak'].includes(hash)) window.scrollTo(0,0);
     else dest?.scrollIntoView();
   }
   function localize() {
@@ -696,19 +711,23 @@
     if (page==='guide') { Notebooks.show(by(lastSection)); updateTitle(); }
     if (finder.open) results();
   });
+  let photoRequest;
+  function loadPhotos(){
+    if(photoRequest)return;
+    by('photoCount').textContent = tr('Cargando fotografías…','Argazkiak kargatzen…');
+    photoRequest=read('city/photos.json?v=116b').then(data => {
+      featurePhotos = data.featurePhotos || {};
+      areas = {centro:{es:'Centro',eu:'Erdialdea'},...data.areas};
+      photos = data.photos.map(p => ({...p,search:normal([both(p.title),both(p.caption),both(p.date),p.author,p.ref,both(areas[p.group])].join(' '))}));
+      photoById = new Map(photos.map(p=>[p.id,p]));
+      localize();
+      if (finder.open) results();
+      if (location.hash.startsWith('#argazkia/')) route();
+    }).catch(() => {
+      photoError=true; showPhotos();
+      if(page==="show")museum.show(location.hash.slice(1),true);
+      if (location.hash.startsWith('#argazkia/')) route();
+    });
+  }
   localize(); route();
-  by('photoCount').textContent = tr('Cargando fotografías…','Argazkiak kargatzen…');
-  read('city/photos.json?v=116b').then(data => {
-    featurePhotos = data.featurePhotos || {};
-    areas = {centro:{es:'Centro',eu:'Erdialdea'},...data.areas};
-    photos = data.photos.map(p => ({...p,search:normal([both(p.title),both(p.caption),both(p.date),p.author,p.ref,both(areas[p.group])].join(' '))}));
-    photoById = new Map(photos.map(p=>[p.id,p]));
-    localize();
-    if (finder.open) results();
-    if (location.hash.startsWith('#argazkia/')) route();
-  }).catch(() => {
-    photoError=true; showPhotos();
-    if(page==="show")museum.show(location.hash.slice(1),true);
-    if (location.hash.startsWith('#argazkia/')) route();
-  });
 })();

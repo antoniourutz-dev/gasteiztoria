@@ -94,7 +94,6 @@ def publish(out):
     html = index.read_text()
     for marker, addition in (
         ('</head>', '<link rel="stylesheet" href="/daily.css"><script defer src="/daily.js"></script>'),
-        ('<section class="wrap invitation"', '<section id="erronka" class="wrap" aria-labelledby="challengeTitle" tabindex="-1" hidden></section>\n    '),
     ):
         if html.count(marker) != 1:
             raise ValueError(marker)

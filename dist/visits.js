@@ -34,6 +34,9 @@ const TimeTrip = (() => {
     function reveal() {
       const split = input.valueAsNumber;
       const {year, camera} = active;
+      for(const button of by('compareModes').children) button.setAttribute('aria-pressed',String(+button.dataset.split === split));
+      by('thenLabel').hidden=split===0;
+      box.querySelector('.nowLabel').hidden=split===100;
       box.style.setProperty('--split', split+'%');
       input.setAttribute('aria-valuetext', year+' · '+split+'%, 2025 · '+(100-split)+'%');
       by('tripMap').href = atlas({compare:1,left:year,right:2025,v:camera,split});
@@ -62,6 +65,9 @@ const TimeTrip = (() => {
         tr('Recortes con alineación aproximada.','Irudi zatiak gutxi gorabehera lerrokatuta daude.');
       reveal();
     }
+    by('compareModes').addEventListener('click',e=>{
+      if (e.target.dataset.split !== undefined) { input.value=e.target.dataset.split; reveal(); }
+    });
     input.oninput = reveal;
     return render;
   }

@@ -273,14 +273,12 @@ def publish(out, *, story_total=138):
 
     # Native links work without JS and do not change the hash readers, saved
     # positions, completed notebooks or walk navigation.
-    heading='<span data-es="Índices por colección">Bildumen aurkibideak</span>'
     indexes=''
     for lang in LANGS:
         links=[a(page(kind,lang),labels[lang=='eu']) for kind,labels in LABELS.items()]
-        indexes+=f'<div class="wrap directory-{lang}" lang="{lang}">' + ' '.join(links)+'</div>'
-    if main.count('<footer>')!=1: raise ValueError('Review footer')
-    css='<style>html:lang(es) footer .directory-eu,html:lang(eu) footer .directory-es{display:none}footer .wrap[class*="directory-"]{flex-wrap:wrap;gap:1rem;padding-block:1rem}</style>'
-    main=main.replace('</head>',css+'</head>').replace('<footer>','<footer><div class="wrap">'+heading+'</div>'+indexes)
+        indexes+=f'<div class="directory-{lang}" lang="{lang}">' + ' '.join(links)+'</div>'
+    if main.count('<!-- collection indexes -->')!=1: raise ValueError('Review footer')
+    main=main.replace('<!-- collection indexes -->',indexes)
     (out/'index.html').write_text(main)
 
     namespace='http://www.sitemaps.org/schemas/sitemap/0.9'

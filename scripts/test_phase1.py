@@ -89,7 +89,7 @@ class Phase1Tests(unittest.TestCase):
         # Total initial gzipped payload must stay under 300 KB
         total_gz = sum(
             len(gzip.compress(p.read_bytes(), compresslevel=9))
-            for p in (html_path, DIST / '3d-data-v1.js', ASSETS / 'i18n-v1.js', ASSETS / 'engine-v1.wasm')
+            for p in (html_path, DIST / '3d-view.css', DIST / '3d-data-v1.js', ASSETS / 'i18n-v1.js', ASSETS / 'engine-v1.wasm')
         )
         self.assertLess(total_gz, 300_000, f'Initial /3d gzipped bundle too large: {total_gz} bytes')
 

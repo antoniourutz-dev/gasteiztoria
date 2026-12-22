@@ -102,6 +102,13 @@
       ]
     }
   ],
+  "rewrites": [
+    {
+      "source": "/",
+      "has": [{ "type": "query", "key": "lang", "value": "es" }],
+      "destination": "/inicio-es"
+    }
+  ],
   "redirects": [
     {
       "source": "/istorioak/:alias(sacamantecas|sakamantekas)-:language(es|eu)",

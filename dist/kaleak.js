@@ -112,6 +112,8 @@
    catch{const input=el('input');input.value=address.href;input.readOnly=true;share.replaceWith(input);input.select()}
   });
   const actions=el('div','','kLinks');actions.append(map,share);
+  const episode=(/*STORY_AUDIO*/{})[item.id];
+  if(episode)actions.prepend(link(tr('Escuchar el pódcast','Entzun podcasta gaztelaniaz')+' →','#podcast/'+episode));
   if(item.id==='vg-magdalena')actions.prepend(link(tr('Ficha de la Magdalena','Magdalenaren fitxa')+' →','#bilduma/convento-magdalena'));
   if(navigator.share)actions.append(button(tr('Compartir','Partekatu'),async()=>{
    const url=new URL(location.href);url.searchParams.set('lang',language);

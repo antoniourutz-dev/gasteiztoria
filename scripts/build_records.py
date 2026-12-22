@@ -35,8 +35,10 @@ PILLARS = [
         ('#lehen','Antes y ahora','Lehen eta orain')]),
     ('Historias','Istorioak',[
         ('#istorioak','Historias','Istorioak'),
+        ('#podcast','Pódcast','Podcastak'),
         ('documentos','Documentos que hicieron la ciudad','Hiriak egin zituzten dokumentuak')]),
     ('Archivo','Artxiboa',[
+        ('#archivo-entradas','Abrir el archivo','Ireki artxiboa'),
         ('#bilduma','Fichas históricas','Historia fitxak'),
         ('#erakusketa','Exposición','Erakusketa'),
         ('#argazkiak','Fototeca','Argazkitegia'),

@@ -17,8 +17,8 @@
       const path = es ? entry.dataset.visitEs : entry.dataset.visitEu;
       const saved = readProgress();
       entry.href = path + '#' + (saved ?? available[0]);
-      label.textContent = saved ? (es ? 'Continuar el recorrido' : 'Jarraitu ibilbidearekin')
-        : (es ? 'Empezar el recorrido' : 'Hasi ibilbidea');
+      label.textContent = saved ? (es ? 'Continuar la visita digital' : 'Jarraitu bisita digitalarekin')
+        : (es ? 'Empezar la visita digital' : 'Hasi bisita digitala');
       restart.hidden = !saved;
       restart.href = path + '#' + available[0];
     };

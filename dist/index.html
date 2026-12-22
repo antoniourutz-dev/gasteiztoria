@@ -17,7 +17,7 @@
   <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/newsreader-latin-standard-italic.woff2">
   <link rel="stylesheet" href="/tokens.css">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="/oleada10.css">
+
   <script defer src="/place-search.js"></script>
   <script defer src="/digital-visit.js"></script>
   <script defer src="/evidence.js"></script>
@@ -49,6 +49,8 @@
   <script defer src="museum.js"></script>
   <script defer src="archive.js"></script>
   <script defer src="reader.js"></script>
+  <link rel="stylesheet" href="/oleada10.css">
+  <script type="module" src="/podcast.mjs"></script>
 </head>
 <body>
 <a href="#main" class="skip" data-es="Saltar al contenido">Edukira joan</a>
@@ -68,7 +70,7 @@
       <a class="compactLink" href="#ibilaldiak" data-es="Paseos">Ibilaldiak</a>
     </nav>
     <div class="utilities">
-      <button class="iconBtn" id="openSearch" data-label-es="Buscar en el archivo" aria-label="Artxiboan bilatu" aria-haspopup="dialog"><i data-icon="search"></i><span data-es="Buscar">Bilatu</span><kbd>Ctrl K</kbd></button>
+      <button class="iconBtn" id="openSearch" data-label-es="Buscar en todo el archivo" aria-label="Artxibo osoan bilatu" aria-haspopup="dialog"><i data-icon="search"></i><span data-es="Buscar">Bilatu</span><kbd>Ctrl K</kbd></button>
       <a class="iconBtn" href="#gordeak" id="shelf" data-icon="bookmark" data-label-es="Guardados" aria-label="Gordetakoak"></a>
       <div class="lang" aria-label="Hizkuntza" data-label="langSwitch">
         <button type="button" aria-pressed="true" data-lang="eu" lang="eu">EU</button>
@@ -88,45 +90,35 @@
       <div class="wrap coverBody">
         <div class="coverCopy">
           <p class="eyebrow"><i data-icon="compass"></i><span data-es="Archivo histórico digital">Artxibo historiko digitala</span></p>
-          <h1 id="coverTitle" data-es="Vitoria-Gasteiz, calle a calle">Gasteiz, kalez kale</h1>
+          <h1 id="coverTitle"><span data-es="Vitoria-Gasteiz,">Gasteiz,</span> <em data-es="calle a calle">kalez kale</em></h1>
           <p class="subtitle" data-es="Descubre qué había antes donde hoy vives, paseas o trabajas.">Ezagutu gaur bizi, ibili edo lan egiten duzun lekuan lehen zer zegoen.</p>
-          <div class="oleada-doors">
-            <section class="oleada-door oleada-primary">
-              <h2 data-es="Vitoria en 10 minutos">Gasteiz 10 minutuan</h2>
-              <p data-es="Cinco paradas para entender cómo cambió la ciudad. Puedes hacerlas desde aquí.">Bost geldialdi hiria nola aldatu den ulertzeko. Hemendik egin ditzakezu denak.</p>
-              <div class="oleada-visit-actions">
-                <a class="oleada-cta" data-visit-entry data-visit-es="/es/vitoria-en-10-minutos" data-visit-eu="/eu/gasteiz-10-minutuan" href="/eu/gasteiz-10-minutuan#santa-maria"><span data-visit-label>Hasi ibilbidea</span> <span aria-hidden="true">→</span></a>
-                <a data-visit-restart href="/eu/gasteiz-10-minutuan#santa-maria" hidden data-es="Empezar de nuevo">Hasi berriro</a>
-              </div>
-            </section>
-            <section class="oleada-door">
-              <h2 data-es="Explorar el Atlas">Arakatu atlasa</h2>
-              <p data-es="Compara mapas de distintas épocas o busca un lugar por su nombre.">Alderatu garai desberdinetako mapak edo bilatu leku bat izenaren bidez.</p>
-              <a data-atlas href="/atlas-02?lang=eu" data-es="Abrir el Atlas">Ireki atlasa</a> · <a data-lang-es-href="/esquina?lang=es" href="/esquina?lang=eu" data-es="La biografía de tu esquina">Zure izkinaren biografia</a>
-              <form id="buscar-ficha" action="/eu/fitxak" role="search">
-                <label for="place-lookup" data-es="¿Qué había aquí?">Zer zegoen hemen?</label>
-                <div class="oleada-search-row">
-                  <input id="place-lookup" type="search" name="q" maxlength="100" aria-describedby="place-help" placeholder="Olabe elur-zuloa">
-                  <button type="submit" data-es="Buscar">Bilatu</button>
-                </div>
-                <small id="place-help" data-es="Prueba con Nevera Olave.">Saiatu «Olabe elur-zuloa» idazten.</small>
-                <p id="place-status" role="status" hidden></p>
-                <ol id="place-hits" hidden></ol>
-                <a id="place-index" data-lang-es-href="/es/fichas" href="/eu/fitxak" data-es="Ver el índice de fichas">Ikusi fitxen aurkibidea</a>
-              </form>
-            </section>
-            <section class="oleada-door">
-              <h2 data-es="Archivo y cuadernos">Artxiboa eta koadernoak</h2>
-              <p data-es="Mira fotos antiguas, abre un cuaderno o sigue una historia con sus fuentes.">Ikusi argazki zaharrak, ireki koaderno bat edo irakurri istorio bat haren iturriekin.</p>
-              <div class="oleada-archive-links"><a data-lang-es-href="/3d?lang=es" href="/3d?lang=eu" data-es="De aldea a ciudad en 3D">Herrixkatik hirira 3Dn</a> <a data-lang-es-href="/es/documentos" href="/eu/dokumentuak" data-es="Documentos que hicieron la ciudad">Hiriak egin zituzten dokumentuak</a> <a href="#archivo-entradas" data-es="Ver el archivo">Ikusi artxiboa</a> <a href="#koadernoak" data-es="Cuadernos">Koadernoak</a> <a href="#lehen" data-es="Antes y ahora">Lehen eta orain</a></div>
-            </section>
+          <form id="buscar-ficha" action="/eu/fitxak" role="search">
+            <label for="place-lookup" data-es="¿Qué había aquí?">Zer zegoen hemen?</label>
+            <div class="oleada-search-row">
+              <i data-icon="search"></i>
+              <input id="place-lookup" type="search" name="q" maxlength="100" aria-describedby="place-help" placeholder="Olabe elur-zuloa">
+              <button type="submit" data-es="Buscar">Bilatu</button>
+            </div>
+            <small id="place-help" data-es="Busca un lugar en las fichas históricas de la ciudad.">Bilatu leku bat hiriko historia fitxetan.</small>
+            <div id="place-results" hidden>
+              <p id="place-status" role="status" hidden></p>
+              <ol id="place-hits" hidden></ol>
+              <a id="place-index" data-lang-es-href="/es/fichas" href="/eu/fitxak" data-es="Ver el índice de fichas →">Ikusi fitxen aurkibidea →</a>
+            </div>
+          </form>
+          <div class="oleada-visit-actions">
+            <a class="oleada-cta" data-visit-entry data-visit-es="/es/vitoria-en-10-minutos" data-visit-eu="/eu/gasteiz-10-minutuan" href="/eu/gasteiz-10-minutuan#santa-maria">
+              <svg width="26" height="26" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="6" cy="21" r="3"/><path d="M9 21h10a4 4 0 0 0 0-8H8a4 4 0 0 1 0-8h4"/><path d="M16 6a5 5 0 0 1 10 0q0 3-5 8-5-5-5-8z"/><circle cx="21" cy="6" r="1"/></svg>
+              <span><strong data-visit-label data-es="Empezar la visita digital">Hasi bisita digitala</strong><small data-es="Vitoria en 10 minutos · 5 paradas">Gasteiz 10 minutuan · 5 geldialdi</small></span><i data-icon="arrow"></i>
+            </a>
+            <a data-visit-restart href="/eu/gasteiz-10-minutuan#santa-maria" hidden data-es="Empezar de nuevo">Hasi berriro</a>
           </div>
         </div>
         <div class="folio" role="group" aria-label="Artxiboko postala" data-label-es="Postal del archivo">
           <div class="stack">
             <a id="coverInfo" href="#argazkia/virgen-blanca" aria-haspopup="dialog">
               <img class="panorama" alt="" width="800" height="528" src="city/photos/virgen-blanca.webp" fetchpriority="high" draggable="false">
-              <span class="caption"><i data-icon="pin"></i><span id="coverCaption" aria-live="polite">Andre Maria Zuriaren plaza · 1920</span><i data-icon="expand"></i></span>
+              <span class="caption"><i data-icon="pin"></i><span id="coverCaption" data-es="Plaza de la Virgen Blanca · 1920" aria-live="polite">Andre Maria Zuriaren plaza · 1920</span><i data-icon="expand"></i></span>
             </a>
             <svg class="postmark" aria-hidden="true" viewBox="0 0 170 120">
               <defs>
@@ -151,33 +143,29 @@
         </div>
       </div>
     </section>
-    <section class="wrap invitation" aria-labelledby="invitationTitle">
-      <a href="#erakusketa" class="opening">
-        <div class="openingPrint"><img src="city/photos/fournier-revisado-5063.webp" alt=""></div>
-        <div><p class="eyebrow" data-es="Exposición fotográfica">Argazki erakusketa</p>
-          <h2 id="invitationTitle" data-es="Vitoria de cerca">Gasteiz gertutik</h2>
-          <p data-es="Doce fotografías, siete historias. Empieza por una mesa vacía en la fábrica de naipes.">Hamabi argazki, zazpi istorio. Hasi karta lantegiko mahai huts batetik.</p>
-          <strong><span data-es="Entrar en la exposición">Sartu erakusketan</span><i data-icon="arrow"></i></strong>
-        </div>
+    <div class="wrap pathways">
+      <a data-atlas href="/atlas-02?lang=eu" class="pathway">
+        <img src="1888.webp" alt="" loading="lazy">
+        <span><strong data-es="Explorar el Atlas">Arakatu atlasa</strong><small data-es="Compara planos y vistas aéreas de la ciudad.">Alderatu hiriko planoak eta aireko argazkiak.</small></span>
+        <i data-icon="arrow"></i>
       </a>
-      <a class="openRecords" href="#bilduma"><span data-es="Nuevas incorporaciones">Gehitu berriak</span><strong data-es="109 fichas nuevas">109 fitxa berri</strong><i data-icon="arrow"></i></a>
-    </section>
-    <section class="wrap gateway" id="archivo-entradas">
-      <div class="sectionLine">
-        <h2 data-es="Explora el archivo">Arakatu artxiboa</h2>
-        <button class="surprise"><i data-icon="shuffle"></i><span data-es="Sorpréndeme">Harritu nazazu</span></button>
-      </div>
-      <div class="portals">
-        <a data-atlas href="atlas-02"><img src="1888.webp" alt=""><i data-icon="map"></i><strong data-es="Atlas histórico">Atlas historikoa</strong><i data-icon="diagonal"></i></a>
-        <a href="#argazkiak"><img src="city/photos/andenes-estacion-norte-1951-59.webp" alt=""><i data-icon="camera"></i><strong data-es="Fototeca">Argazkitegia</strong><i data-icon="diagonal"></i></a>
-        <a href="#istorioak"><img src="city/photos/tienda-34815.webp" alt=""><i data-icon="book"></i><strong data-es="Historias">Istorioak</strong><i data-icon="diagonal"></i></a>
-        <a href="#egunez"><img src="cronica-1880.jpg" alt=""><i data-icon="press"></i><strong data-es="Hemeroteca">Hemeroteka</strong><i data-icon="diagonal"></i></a>
-      </div>
-      <div class="portalsNotes">
-        <p data-es="Hemeroteca: efemérides con enlaces a los originales.">Hemeroteka: efemerideak, jatorrizko dokumentuetarako estekekin.</p>
-        <p><a href="#prentsa" data-es="Prensa histórica">Prentsa historikoa</a> · <span data-es="Portadas y archivos de periódicos.">Egunkarien azalak eta artxiboak.</span></p>
-      </div>
-    </section>
+      <section class="broadcast" aria-label="Podcastak" data-label-es="Pódcast">
+        <button type="button" class="play-round" id="featured-play" aria-label="Entzun" data-label-es="Reproducir"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></button>
+        <div><small id="featured-meta" data-es="Pódcast · En castellano">Podcasta · Gaztelaniaz</small>
+          <strong lang="es" id="featured-title">El pozo de la Virgen Blanca</strong>
+          <a href="#podcast"><span data-es="Todos los episodios">Atal guztiak</span><i data-icon="arrow"></i></a>
+        </div>
+      </section>
+      <a href="#archivo-entradas" class="pathway">
+        <img src="city/photos/andenes-estacion-norte-1951-59.webp" alt="" loading="lazy">
+        <span><strong data-es="Abrir el Archivo">Ireki artxiboa</strong><small data-es="Fotografías, historias y documentos originales.">Argazkiak, istorioak eta jatorrizko dokumentuak.</small></span>
+        <i data-icon="arrow"></i>
+      </a>
+    </div>
+    <div id="edition" class="wrap">
+      <section id="gaur" aria-labelledby="todayHeading"></section>
+      <section id="erronka" aria-labelledby="challengeTitle" tabindex="-1" hidden></section>
+    </div>
     <section class="wrap timeTrip" id="lehen" aria-labelledby="tripTitle">
       <div class="sectionLine">
         <h2 id="tripTitle" data-es="Antes y ahora">Lehen eta orain</h2>
@@ -195,6 +183,11 @@
           <p class="eyebrow" id="tripDates"></p>
           <div aria-live="polite"><h3 id="tripHeading"></h3><p id="tripHint"></p></div>
           <p id="dragHint"><i data-icon="drag"></i><span data-es="Desliza la línea para comparar">Mugitu marra bi garaiak alderatzeko</span></p>
+          <div id="compareModes" role="group" aria-label="Konparatu" data-label-es="Comparar">
+            <button type="button" data-split="100" data-es="Antes">Lehen</button>
+            <button type="button" data-split="50" data-es="Ambas">Biak</button>
+            <button type="button" data-split="0" data-es="Ahora">Orain</button>
+          </div>
           <a id="tripMap"><i data-icon="map"></i><span data-es="Comparar en el atlas">Alderatu atlasean</span><i data-icon="diagonal"></i></a>
           <a id="tripStory"></a>
         </div>
@@ -286,7 +279,7 @@
     <div id="savedGrid" class="tiles"></div>
   </section>
   <dialog id="finder" aria-labelledby="findTitle">
-    <div class="dialogHead"><h2 id="findTitle" data-es="Buscar en el archivo">Artxiboan bilatu</h2><button class="iconBtn" data-dismiss data-label-es="Cerrar" aria-label="Itxi" data-icon="close"></button></div>
+    <div class="dialogHead"><h2 id="findTitle" data-es="Buscar en todo el archivo">Artxibo osoan bilatu</h2><button class="iconBtn" data-dismiss data-label-es="Cerrar" aria-label="Itxi" data-icon="close"></button></div>
     <form class="globalSearch" role="search" action="atlas-02">
       <input type="hidden" name="lang" value="eu">
       <input type="search" id="query" name="q" minlength="2" required autofocus autocomplete="off" placeholder="Kalea, argazkia, istorioa…" aria-label="Kalea, argazkia, istorioa…" data-label-es="Calle, foto, historia…">
@@ -302,8 +295,48 @@
     </div>
     <div class="shotBody"><button id="shotImage" aria-expanded="false" aria-label="Handitu edo txikitu" data-label-es="Ampliar o reducir"><img alt=""></button><article id="shotDetail"></article></div>
   </dialog>
-  <div data-page="home">
-  <section class="hero featured wrap" id="egunekoa">
+  <div data-page="directory" id="archivo-entradas" hidden>
+    <section class="wrap gateway">
+      <div class="sectionLine">
+        <h2 data-es="Explora el archivo">Arakatu artxiboa</h2>
+        <button class="surprise"><i data-icon="shuffle"></i><span data-es="Sorpréndeme">Harritu nazazu</span></button>
+      </div>
+      <div class="portals">
+        <a data-atlas href="atlas-02"><img loading="lazy" src="1888.webp" alt=""><i data-icon="map"></i><strong data-es="Atlas histórico">Atlas historikoa</strong><i data-icon="diagonal"></i></a>
+        <a href="#argazkiak"><img loading="lazy" src="city/photos/andenes-estacion-norte-1951-59.webp" alt=""><i data-icon="camera"></i><strong data-es="Fototeca">Argazkitegia</strong><i data-icon="diagonal"></i></a>
+        <a href="#istorioak"><img loading="lazy" src="city/photos/tienda-34815.webp" alt=""><i data-icon="book"></i><strong data-es="Historias">Istorioak</strong><i data-icon="diagonal"></i></a>
+        <a href="#egunez"><img src="cronica-1880.jpg" alt=""><i data-icon="press"></i><strong data-es="Hemeroteca">Hemeroteka</strong><i data-icon="diagonal"></i></a>
+      </div>
+      <div class="collections-list">
+        <a data-lang-es-href="/es/fichas" href="/eu/fitxak" data-es="Índice de lugares">Lekuen aurkibidea</a>
+        <a href="#koadernoak" data-es="Cuadernos">Koadernoak</a>
+        <a href="#gordeak" data-es="Guardados">Gordetakoak</a>
+        <a href="#podcast" data-es="Pódcast">Podcastak</a>
+        <a href="#ibilaldiak" data-es="Paseos">Ibilaldiak</a>
+        <a href="#bibliografia" data-es="Fuentes documentales">Dokumentu iturriak</a>
+      </div>
+      <div class="portalsNotes">
+        <p data-es="Hemeroteca: efemérides con enlaces a los originales.">Hemeroteka: efemerideak, jatorrizko dokumentuetarako estekekin.</p>
+        <p><a href="#prentsa" data-es="Prensa histórica">Prentsa historikoa</a> · <span data-es="Portadas y archivos de periódicos.">Egunkarien azalak eta artxiboak.</span></p>
+      </div>
+    </section>
+    <section class="wrap invitation" aria-labelledby="invitationTitle">
+      <a href="#erakusketa" class="opening">
+        <div class="openingPrint"><img loading="lazy" src="city/photos/fournier-revisado-5063.webp" alt=""></div>
+        <div><p class="eyebrow" data-es="Exposición fotográfica">Argazki erakusketa</p>
+          <h2 id="invitationTitle" data-es="Vitoria de cerca">Gasteiz gertutik</h2>
+          <p data-es="Doce fotografías, siete historias. Empieza por una mesa vacía en la fábrica de naipes.">Hamabi argazki, zazpi istorio. Hasi karta lantegiko mahai huts batetik.</p>
+          <strong><span data-es="Entrar en la exposición">Sartu erakusketan</span><i data-icon="arrow"></i></strong>
+        </div>
+      </a>
+      <a class="openRecords" href="#bilduma"><span data-es="Catálogo histórico">Historia katalogoa</span><strong data-es="Últimas incorporaciones">Azken gehikuntzak</strong><i data-icon="arrow"></i></a>
+    </section>
+    <div class="wrap special-collections">
+      <a data-lang-es-href="/3d?lang=es" href="/3d?lang=eu"><small data-es="Maqueta interactiva">Maketa interaktiboa</small><strong data-es="De aldea a ciudad en 3D">Herrixkatik hirira 3Dn</strong><i data-icon="arrow"></i></a>
+      <a data-lang-es-href="/es/documentos" href="/eu/dokumentuak"><small data-es="Fuentes originales">Jatorrizko iturriak</small><strong data-es="Documentos que hicieron la ciudad">Hiria eratu zuten dokumentuak</strong><i data-icon="arrow"></i></a>
+    </div>
+  </div>
+  <section data-page="stories" class="hero featured wrap" id="egunekoa" hidden>
     <div class="wrap heroContent">
       <p class="kicker" id="dailyDate"></p>
       <h2 id="dailyTitle"></h2>
@@ -319,6 +352,7 @@
       <figcaption></figcaption>
     </figure>
   </section>
+  <div data-page="walks" hidden>
     <section class="wrap localLinks" id="ibilaldiak">
       <div class="sectionLine">
         <h2 data-es="Recorre la ciudad">Ezagutu hiria</h2>
@@ -337,6 +371,17 @@
       </div>
     </section>
   </div>
+  <section data-page="audio" class="wrap sound-library" id="podcast" hidden>
+    <p class="eyebrow" data-es="Pódcast · Audio en castellano">Podcastak · Audioa gaztelaniaz</p>
+    <h2 data-es="Escucha la historia de Vitoria">Entzun Gasteizko historia</h2>
+    <div id="episode-feature"></div>
+    <div class="sound-tools">
+      <h3 data-es="Todos los episodios">Atal guztiak</h3>
+      <input id="episode-query" type="search" aria-label="Bilatu ataletan" data-label-es="Buscar en los episodios" placeholder="Bilatu ataletan">
+    </div>
+    <p id="episode-summary" role="status"></p>
+    <ol id="episode-list"></ol>
+  </section>
   <div data-page="press" hidden>
     <div class="wrap sectionLine pressHead">
       <h2 data-es="Hemeroteca">Hemeroteka</h2>
@@ -653,16 +698,24 @@
 <footer>
   <div class="wrap">
     <a href="#hasiera" class="footBrand"><img src="favicon.svg" loading="lazy" alt="" width="34" height="32">Gasteiztoria</a>
+    <a href="#archivo-entradas" data-es="Archivo">Artxiboa</a>
+    <a href="#podcast" data-es="Pódcast">Podcastak</a>
     <a href="#ibilaldiak" data-es="Paseos">Ibilaldiak</a>
     <a href="#lehen" data-es="Antes y ahora">Lehen eta orain</a>
+    <a href="#iturriak" data-es="Fuentes y créditos">Iturriak eta kredituak</a>
+  </div>
+  <details class="wrap foot-index">
+    <summary data-es="Directorio de colecciones">Bildumen aurkibidea</summary>
+    <!-- collection indexes -->
+    <div class="foot-extras">
     <a href="#egunekoa" data-es="Historia del día">Eguneko istorioa</a>
     <a href="#ba-al" id="factJump">Bitxikeriak</a>
     <a href="#prentsa" id="pressJump">Prentsa</a>
     <a href="#koadernoak" data-es="Cuadernos">Koadernoak</a>
     <a href="#erakusketa" data-es="Exposición">Erakusketa</a>
     <a href="#bilduma" data-es="Fichas históricas">Historia fitxak</a>
-    <a href="#iturriak" data-es="Fuentes y créditos">Iturriak eta kredituak</a>
-  </div>
+    </div>
+  </details>
 </footer>
 </body>
 </html>

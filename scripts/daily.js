@@ -1,10 +1,7 @@
 // Data is embedded at build time from the same edition as the linked pages.
 (({deck,events,records})=>{
   const quiz=document.getElementById('erronka')
-  const calendar=document.createElement('section')
-  calendar.id='gaur'
-  calendar.setAttribute('aria-labelledby','todayHeading')
-  document.querySelector('.coverCopy').append(calendar)
+  const calendar=document.getElementById('gaur')
   const node=(tag,text,cls)=>{
     const el=document.createElement(tag)
     if(text)el.textContent=text
@@ -37,25 +34,21 @@
 
   function showCalendar(){
     const md=today.slice(5)
-    const next=Egunez.pick(Egunez.entries,md).day.slice(5)
-    const heading=node('h2',tr('Tal día como hoy en Vitoria','Gaurko egunez Gasteizen'))
+    const matches=Egunez.entries.filter(e=>e.day.slice(5)===md)
+    const item=matches[0] || Egunez.pick(Egunez.entries,md)
+    const heading=node('h2',matches.length?tr('Hoy en Gasteiztoria','Gaur Gasteiztorian'):tr('Del archivo','Artxibotik'))
     heading.id='todayHeading'
     calendar.replaceChildren(heading)
-    if(next!==md){
-      calendar.append(node('p',tr('Hoy, '+date(today,false)+', no hay efemérides en el archivo. Próxima fecha',
-        'Gaur ez dago efemeriderik artxiboan. Hurrengo eguna')+' · '+date('2000-'+next,false)))
+    const when=node('time',date(item.day))
+    when.dateTime=item.day
+    const story=link(item.title[language],events[language]+'/'+item.key,'eventStory')
+    const body=item.body[language]
+    const intro=body.length>200?body.slice(0,200).replace(/\s+\S*$/,'')+'…':body
+    calendar.append(when,story,node('p',intro))
+    if(matches.length>1){
+      calendar.append(link(tr('Más efemérides de hoy','Gaurko efemeride gehiago')+' →',
+        '/?lang='+language+'&dia='+matches[1].key+'#egunez','moreEvents'))
     }
-    for(const item of Egunez.entries.filter(e=>e.day.slice(5)===next)){
-      const row=node('div',null,'eventRow')
-      const when=node('time',date(item.day))
-      when.dateTime=item.day
-      const record=link(item.title[language],events[language]+'/'+item.key)
-      const open=link(tr('Hemeroteca','Hemeroteka')+' →','/?lang='+language+'&dia='+item.key+'#egunez')
-      open.setAttribute('aria-label',open.textContent+' '+item.title[language])
-      row.append(when,record,open)
-      calendar.append(row)
-    }
-    calendar.append(link(tr('Reto diario · ¿Qué lugar es?','Eguneko erronka · Zein leku da?')+' ↓','#erronka','jumpQuiz'))
   }
 
   const shift=(iso,n)=>new Date(Date.parse(iso)+n*86400000).toISOString().slice(0,10)
@@ -119,7 +112,7 @@
         showQuiz()
         quiz.querySelector('h3').focus()
       }
-      const reveal=button(tr('Me rindo · Ver respuesta','Etsi dut · Ikusi erantzuna'),()=>finish('reveal'))
+      const reveal=button(tr('Ver respuesta','Ikusi erantzuna'),()=>finish('reveal'))
       reveal.className='giveUp'
       panel.append(options,note,reveal)
     }
@@ -130,7 +123,7 @@
     back.disabled=next.disabled=selected===today
     previous.disabled=selected===shift(today,1-deck.length)
     archive.append(node('span',tr('Archivo de retos · Últimos '+n+' días','Erronken artxiboa · Azken '+n+' egunak')),previous,back,next)
-    panel.append(archive)
+    figure.append(archive)
     quiz.replaceChildren(figure,panel)
     quiz.hidden=false
   }

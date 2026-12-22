@@ -22,6 +22,7 @@
         ['story', 'Historias'],
         ['walk', 'Paseos'],
         ['photo', 'Fotos'],
+        ['podcast', 'Pódcast'],
         ['press', 'Prensa'],
       ],
       badges: {
@@ -33,6 +34,7 @@
         walk: 'Paseo',
         notebook: 'Cuaderno',
         photo: 'Fototeca',
+        podcast: 'Pódcast',
         press: 'Hemeroteca',
       },
       starters: ['Santa María', '1181', 'Reja de San Millán', 'Plaza Nueva', 'Dato', 'Zaramaga', '1932'],
@@ -56,6 +58,7 @@
         ['story', 'Istorioak'],
         ['walk', 'Ibilaldiak'],
         ['photo', 'Argazkiak'],
+        ['podcast', 'Podcastak'],
         ['press', 'Prentsa'],
       ],
       badges: {
@@ -67,6 +70,7 @@
         walk: 'Ibilaldia',
         notebook: 'Koadernoa',
         photo: 'Argazkitegia',
+        podcast: 'Podcasta',
         press: 'Hemeroteka',
       },
       starters: ['Santa Maria', '1181', 'Donemiliaga', 'Plaza Berria', 'Dato', 'Zaramaga', '1932'],

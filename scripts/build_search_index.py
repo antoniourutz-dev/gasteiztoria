@@ -15,6 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))
 from build_records import ROUTES
+from build_front import episodes
 
 RELATOS_PATH = ROOT / 'editorial' / 'relatos-documentales.json'
 
@@ -185,6 +186,14 @@ def build_index(out: Path) -> dict:
             f'Hemeroteca · {day}', f'Hemeroteka · {day}',
             f"{ROUTES['events']['es']}/{key}", f"{ROUTES['events']['eu']}/{key}",
             f"{day} {e.get('name', '')}")
+
+    # Original titles and language are retained in both versions.
+    for item in episodes():
+        key = str(item['id'])
+        duration = round(item['duration']/60)
+        add('podcast', key, item['title'], item['title'],
+            f'Pódcast en castellano · {duration} min', f'Podcasta gaztelaniaz · {duration} min',
+            '/?lang=es#podcast/'+key, '/?lang=eu#podcast/'+key, 'audio escuchar entzun podcast')
 
     return {'v': 1, 'count': len(items), 'items': items}
 
