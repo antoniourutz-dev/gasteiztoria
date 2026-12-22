@@ -25,7 +25,7 @@ export function createTour(tours, world) {
     world.modal(
       "Vitoria-Gasteiz · Visitas a pie",
       "Freetours",
-      '<button id="wholeTour" class="chip strong">La almendra · 10 paradas con narración →</button><div class="ftGrid">' +
+      '<button id="wholeTour" class="chip strong">La almendra · 10 paradas con narración →</button><button id="defenceTour" class="chip strong">La ciudad que se defendía · 7 paradas con narración →</button><div class="ftGrid">' +
         tours
           .map(
             (t, i) =>
@@ -47,6 +47,8 @@ export function createTour(tours, world) {
         "</div>" +
         '<p class="foot">Tu personaje camina hasta cada parada y se detiene para escuchar. Las pistas marcadas como muestra son extractos de tu serie. Puedes mirar alrededor, pausar con P o retomar el control con las teclas de movimiento.</p>',
     );
+    $("defenceTour").onclick = () =>
+      window.dispatchEvent(new CustomEvent("gt-start", { detail: "defensa" }));
     $("wholeTour").onclick = () => window.dispatchEvent(new Event("gt-start"));
     document
       .querySelectorAll("[data-trip]")

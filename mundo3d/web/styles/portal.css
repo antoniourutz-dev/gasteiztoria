@@ -603,3 +603,56 @@ body.guided #walk #wJoy {
   font-size: 14px;
   color: #213e34;
 }
+#tools #modes3d #defensa {
+  background: #854020;
+  color: #fffbef;
+  margin-left: 3px;
+}
+#tools #modes3d #defensa:hover {
+  background: #5b2b18;
+}
+#wd #defenceTour {
+  display: flex;
+  width: 100%;
+  margin: 6px 0 15px;
+  justify-content: center;
+  white-space: normal;
+  background: #874323;
+  color: #fff4df;
+}
+#gtRead .tourArrival {
+  color: #254139;
+  line-height: 1.55;
+  text-transform: none;
+  font-size: 14px;
+  letter-spacing: 0;
+  padding: 12px 15px;
+  border-left: 3px solid #914826;
+  background: #ede8d9;
+  margin-bottom: 12px;
+}
+@media (max-width: 1150px) {
+  #tools #modes3d button {
+    padding: 0 10px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 625px) {
+  #tools #modes3d {
+    max-width: calc(100vw - 14px);
+  }
+  #tools #modes3d button {
+    padding: 0 8px;
+    gap: 4px;
+    font-size: 12px;
+  }
+  #tools #modes3d button svg {
+    display: none;
+  }
+}
+@media (max-width: 365px) {
+  #tools #modes3d button {
+    font-size: 11px;
+    padding: 0 5px;
+  }
+}

@@ -41,7 +41,16 @@ async function run() {
    }
    for(const speed of [0,.5,1]) for(const slope of [-.25,0,.25]){
      const stride=strideLength(speed,slope);
-     const z=u=>footCycle(u*ring,1,stride,1,speed,slope).z;
+     const z=u=>capturedStep(u*ring,1,stride,1,speed,slope,capturedPose(u*ring,speed)).z;
+     for(let k=0;k<96;k++){
+       const phase=ring*k/96,pose=capturedPose(phase,speed);
+       if(pose.length!==27||pose.some(v=>!Number.isFinite(v)))throw Error('Datos de captura');
+       for(let s of [-1,1]){
+         const step=capturedStep(phase,s,stride,1,speed,slope,pose);
+         if(step.lift<0||!Number.isFinite(step.lift)||s*step.lateral<=0)throw Error('Tobillo');
+       }
+     }
+     if(Math.max(...capturedPose(0,speed).map((v,i)=>abs(v-capturedPose(ring,speed)[i])))>1e-5)throw Error('Cierre del ciclo');
      if(abs(z(.05)-z(.3)-stride*.25)>1e-5)throw Error("Deslizamiento");
    }
    Object.assign(player,saved);build(savedYear,cam);

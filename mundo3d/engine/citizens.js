@@ -271,26 +271,30 @@ function human(p, t, g, near, medium) {
     skirt = monk || (f && epoch < 13),
     coat = monk ? 0x705038 : col;
   let amount = p.lastFoot?.amount ?? (p.len ? 1 : 0),
+    capture = capturedPose(g, 0),
     sweep = cos(g - 0.135) * amount,
     walk = !!p.len,
     stride = (1.34 + 0.1 * p.offset) * (1 - min(0.27, 0.63 * abs(p.slope))),
-    hip = 0.899 - 0.018 * amount * cos(2 * g),
+    hip = 0.899 + amount * capture[0],
     b = hip - 0.89 + 0.003 * sin(t * 3 + i),
     pant = epoch >= 13 ? 0x38485a : old ? 0x554330 : 0x343338;
   if (!skirt || medium)
     for (let s of [-1, 1]) {
-      const { z: off, lift, roll } = footCycle(g, s, stride, amount, 0, p.slope);
-      const x = s * (0.09 - 0.016 * amount),
-        up = lift + p.slope * off,
+      const {
+        z: off,
+        lift,
+        roll,
+        lateral: x,
+        pole,
+      } = capturedStep(g, s, stride, amount, 0, p.slope, capture);
+      const up = lift + p.slope * off,
         foot = [x, 0.119 + up, off],
-        thigh = [s * 0.09 + 0.016 * sin(g) * amount, hip, 0],
-        knee = hingePoint(
-          thigh,
-          foot,
-          [s * 0.13, 0, 1],
-          0.401 + 0.012 * amount,
-          0.383 + 0.014 * amount,
-        );
+        thigh = [
+          s * 0.09 + capture[1] * amount,
+          hip + s * amount * capture[25],
+          s * amount * capture[26],
+        ],
+        knee = hingePoint(thigh, foot, [pole, 0, 1], 0.401 + 0.012 * amount, 0.383 + 0.014 * amount);
       if (near && !skirt) trouserLeg(thigh, knee, foot, pant, 0.096, 0.056, 8);
       else {
         beam(thigh, knee, 0.099, pant, N, 0.078);
@@ -449,7 +453,11 @@ function human(p, t, g, near, medium) {
         : 0.025 * sin(t * 1.8 + p.offset * 8) + (!f && s == 1 ? 0.037 : 0),
       load = (!p.job && p.role < 2 && !walk && f && s == 1 && epoch < 13) || monk,
       arm = old && !monk ? shirt : coat,
-      A = [s * 0.2, 1.373 + b, walk ? -0.038 * s * sweep : 0],
+      A = [
+        s * 0.2,
+        1.373 + b - 0.2 * s * capture[24] * amount,
+        walk ? -0.2 * s * capture[2] * amount : 0,
+      ],
       wave = 0,
       D = [
         s * (load ? 0.13 : 0.234),
@@ -474,7 +482,16 @@ function human(p, t, g, near, medium) {
         D = [0.175, 1.153, 0.14];
       }
     }
-    const B = elbowPoint(A, D, s, wave);
+    const B = capturedArm(
+      A,
+      D,
+      s,
+      wave,
+      capture,
+      load || p.role >= 2 || p.job || (s == 1 && env.weather == 2 && epoch >= 8)
+        ? 0
+        : amount * (1 - wave),
+    );
     if (near) {
       if (!monk)
         for (let k of [0.126, 0.158]) {
@@ -716,7 +733,9 @@ function human(p, t, g, near, medium) {
     1.492 + b,
   );
 }
+const closePedestrians = [];
 function animate(cam, t) {
+  closePedestrians.length = 0;
   let queue = [];
   for (let p of people) {
     if (p.agenda) {
@@ -764,6 +783,7 @@ function animate(cam, t) {
     if (ptr > 437000 * 17) break;
     p.slope = D < 15 ? inclineAt(x, z, sin(a), cos(a)) : 0;
     g = paceCitizen(p, x, z, t, g);
+    if (D < 19 && closePedestrians.length < 24) closePedestrians.push(x, pavementAt(x, z), z, 0.34);
     at(
       x,
       z,

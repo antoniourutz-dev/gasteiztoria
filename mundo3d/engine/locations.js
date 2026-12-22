@@ -144,6 +144,7 @@ function station(idx, n = epoch) {
 }
 const choose = (i, n) => (station(i, n) ? n : walks[i][1]);
 function nameOf(i, n) {
+  if (n === 15 && besideGarden(cam.x, cam.z)) return "Jardín de la Muralla";
   if (i < 0) return nearestStreet(cam.x, cam.z);
   if (i == 7 || i == 8)
     return n <= 9

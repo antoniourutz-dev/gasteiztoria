@@ -290,7 +290,7 @@ function character() {
       button("turnRight", "↷") +
       '</div><div class="turns previewMoves" role="group" aria-label="Probar una animación">' +
       ["Parar", "Andar", "Correr", "Saludar"].map((name, k) => button("pose" + k, name)).join("") +
-      '</div></div><div class="tailor">' +
+      '</div><p class="foot">Marcha y carrera · Captura de movimiento del CMU Graphics Lab</p></div><div class="tailor">' +
       '<h3>Protagonista</h3><div id="facesGrid">' +
       travellers.map((x, j) => '<button data-hero="' + j + '">' + x + "</button>").join("") +
       '</div><h3>Vestuario</h3><p class="foot">' +

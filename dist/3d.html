@@ -306,13 +306,23 @@ function rgb(a,b,c){return (min(255,max(0,a))<<16)+(min(255,max(0,b))<<8)+floor(
 function tint(c,d){return rgb((c>>16)+d,((c>>8)&255)+d,(c&255)+d)}
 function blend(c,b,t){return rgb(mix(c>>16,b>>16,t),mix((c>>8)&255,(b>>8)&255,t),mix(c&255,b&255,t))}
 let E,heap,colors,idx=0,era=-1;
+let terrainGrid, streetBlocks={};
+async function readLandscape(){
+ const get=async path=>{const r=await fetch('/3d-assets/paseo/'+path);if(!r.ok)throw Error('HTTP '+r.status);return r};
+ await Promise.allSettled([
+  get('assets/h.bin').then(r=>r.arrayBuffer()).then(raw=>{if(raw.byteLength===333*366*2)terrainGrid=new Uint16Array(raw)}),
+  get('data/atlas.json').then(r=>r.json()).then(data=>{streetBlocks=data})
+ ]);
+}
 async function initEngine(){
+ const model=readLandscape();
  const res=await fetch('/3d-assets/engine-v1.wasm');
  if(!res.ok)throw Error('HTTP '+res.status);
  let mod;
  if(WebAssembly.instantiateStreaming){
   try{mod=await WebAssembly.instantiateStreaming(res.clone(),{})}catch{mod=await WebAssembly.instantiate(await res.arrayBuffer(),{})}
  }else mod=await WebAssembly.instantiate(await res.arrayBuffer(),{});
+ await model;
  E=mod.instance.exports;
  heap=new Float32Array(E.memory.buffer,E.scene(),5200000);
  colors=new Uint32Array(E.memory.buffer,E.scene(),5200000);
@@ -325,10 +335,23 @@ function tri(a,b,c,rgb,f=0){
  colors[idx++]=rgb+(f<<24)
 }
 function quad(a,b,c,d,k,f){tri(a,b,c,k,f);tri(a,c,d,k,f)}
-const ground=(x,z)=>{
+const outsideGround=(x,z)=>{
  const X=x+16-z*.12;
  return 45*exp(-1*((X/158)**2+((z+31)/283)**2)**1.55)+4*exp(-((X/320)**2+((z+30)/435)**2))+1.1*sin(x/67)*sin(z/89)+min(1,hypot(x,z)/1320)**2*(18*sin(x/367)*cos(z/431)+6*sin(z/97))
 };
+// Same grid as the walking model, with the inverse atlas transform and a feathered boundary.
+function ground(x,z){
+ if(!terrainGrid)return outsideGround(x,z);
+ const u=.48+x/9300,v=.53+z/9040;
+ const a=(9314.800627*u+35.080565*v-4440.64953+425.5)/3,
+       b=(-35.992569*u+9015.963936*v-4755.55376+534.5)/3;
+ const edge=min(a,b,332-a,365-b);
+ if(edge<=0)return outsideGround(x,z);
+ const k=floor(a)+333*floor(b), t=terrainGrid;
+ const h=.05*mix(mix(t[k],t[k+1],a%1),mix(t[k+333],t[k+334],a%1),b%1);
+ if(edge>=29)return h;
+ const f=edge/29;return mix(outsideGround(x,z),h,f*f*(3-2*f));
+}
 function at(x,z,h=.35){return [x,z,ground(x,z)+h]}
 function off(p,h){return [p[0],p[1],p[2]+h]}
 function pt(x,z,h,a=0){let s=sin(a),c=cos(a);return (u,v,y=0)=>[x+c*u-s*v,z+s*u+c*v,h+y]}
@@ -386,6 +409,41 @@ function tree(x,z,h=range(6,15),slim=false){
  ring2.push([x+k*.74*cos(v+.4),z+k*.74*sin(v+.4),cc[2]+range(.36,.8)*t])}
  for(let i=0;i<n;i++){let j=(i+1)%n;tri(a,ring2[i],ring2[j],tint(col,13),4);tri(ring[i],ring[j],ring2[i],col,4);tri(ring2[i],ring2[j],ring[j],tint(col,3),4);tri(b,ring[j],ring[i],tint(col,-22),4)}
 }
+function readFronts(records,atWall,L,H,hei,wall){
+ let count=0;
+ for(let j=0;j<records.length;j++){
+  const [offset,, ,rows,paint]=records[j];
+  if(!rows.length)continue;
+  const left=j?L*(offset+records[j-1][0])*.5:0;
+  const right=j+1<records.length?L*(offset+records[j+1][0])*.5:L;
+  if(right-left<1.6)continue;
+  count++;
+  const front=(a,b,h,k,c,d=.14)=>quad(atWall(a,h,d),atWall(b,h,d),atWall(b,k,d),atWall(a,k,d),c,6);
+  front(left,right,H-hei-.42,H,paint?blend(wall,paint,.72):wall,.07);
+  const bay=(hei-3.1)/rows.length;
+  front(left+(right-left)*.13,left+min(2.2,(right-left)*.46),H-hei,H-hei+2.55,0x51392a);
+  for(let r=0;r<rows.length;r++){
+   const spacing=(right-left)/rows[r].length;
+   for(let i=0;i<rows[r].length;i++){
+    const kind=rows[r][i],m=left+spacing*(i+.5),bot=H-hei+3.1+r*bay;
+    const balcony=kind==='B', glass=kind==='M';
+    const half=min(spacing*.34,glass?1.12:.59),a=m-half,b=m+half;
+    if(kind==='-'||kind==='.')continue;
+    front(a,b,bot+(balcony?.08:.6),bot+bay*.86,glass?0x628085:0x503f35,glass?.61:.16);
+    if(balcony||glass){
+      const ledge=glass?.68:.59;
+      quad(atWall(a-.1,bot,.12),atWall(b+.1,bot,.12),atWall(b+.1,bot,ledge),atWall(a-.1,bot,ledge),0xdecdb3);
+      if(balcony)front(a-.1,b+.1,bot+.28,bot+.88,0x423e37,ledge);
+      else {
+       front(m-.09,m+.09,bot+.58,bot+bay*.88,0xdac6a9,.66);
+       for(const edge of [a,b])quad(atWall(edge,bot,.1),atWall(edge,bot,.61),atWall(edge,bot+bay*.86,.61),atWall(edge,bot+bay*.86,.1),0xb6aea0);
+      }
+    }
+   }
+  }
+ }
+ return count;
+}
 function footprint(data){
  let [born,x,z,area,id,ps,len,ix,dx,dz]=data;if(born>era||era===2&&abs(x+16-.12*z)>65)return;
  seed=id*1009+13;
@@ -394,10 +452,18 @@ function footprint(data){
  if(area>2500)hei=min(hei,14);
  if(era>=10&&old)hei+=2.6;
  let wall=pick(stone),roof=modern?pick([0xaba9a0,0x9e8a73,0xc5c0af,0xe1d6c5,0x865b4d,0xaf7460,0x9f593f]):pick(clay);
+ const match=streetBlocks[id], current=Number(eras[era][0]);
+ const compatible=r=>r[1]?current>=r[1]:current>=1888;
+ if(match){
+   const heights=Object.values(match[2]).flat().filter(r=>compatible(r)&&r[2]&&abs(r[2]-match[0])<4);
+   const target=era>=9&&heights.length?heights.reduce((s,r)=>s+r[2],0)/heights.length:match[0];
+   hei=max(3.9,min(target,era<4?6.4:era===4?7.9:era===5?9.8:era===6?11.2:era<9?14.2:80));
+ }
  let H=y+hei;
  let D=ps.map(([X,Z])=>(X-x)*dz-(Z-z)*dx);
  let width=max(...D.map(abs),1);
  let rise=modern?0:min(old?4.7:5.2,width*.54);
+ if(match&&era>=9)rise=min(width*.74,max(0,match[1]-match[0]),6);
  let top=ps.map(([X,Z],i)=>[X,Z,H+rise*(1-abs(D[i])/width)]);
  for(let j=0;j<ix.length;j+=3)tri(top[ix[j]],top[ix[j+1]],top[ix[j+2]],roof,3);
  for(let i=0;i<len;i++){
@@ -410,7 +476,9 @@ function footprint(data){
   let L=hypot(c-a,d-b);
   if(L<3||abs(x)+abs(z)>1190||modern&&L<7)continue;
   let sx=(c-a)/L,sz=(d-b)/L,face=((a-x)*sz-(b-z)*sx)>0?1:-1;
-  let atWall=(u,v)=>[a+sx*u+sz*.11*face,b+sz*u-sx*.11*face,v];
+  let atWall=(u,v,depth=.11)=>[a+sx*u+sz*depth*face,b+sz*u-sx*depth*face,v];
+  const front=match?.[2][i]?.filter(compatible);
+  if(front?.length&&hei>5&&readFronts(front,atWall,L,H,hei,wall))continue;
   let cols=min(9,max(1,floor(L/(modern?4.7:3.15))));
   for(let k=0;k<cols;k++)for(let row=0;row<min(5,floor(hei/3));row++){
    let m=L*(k+.5)/cols,hh=H-1.2-row*3.1;
@@ -478,7 +546,7 @@ const river=[[-850,1600],[-580,1030],[-407,690],[-316,514],[-259,347],[-219,235]
 const roadsOut=[[[15,159],[-68,256],[-130,320],[-232,363],[-480,476],[-980,675],[-2450,1200]],[[-60,-182],[-72,-329],[-99,-488],[-210,-765],[-470,-1360],[-630,-2550]],[[20,-179],[111,-264],[253,-399],[572,-647],[1540,-1254]],[[54,169],[161,227],[500,274],[1100,402],[2340,800]],[[-73,0],[-206,-11],[-364,-51],[-817,-163],[-1540,-311]],[[-173,337],[-185,569],[-245,960],[-173,1357],[-344,2100]]];
 function meadow(){
  seed=34;
- let coords=[0];for(let x=0;x<13000;){x+=x<320?10:x<580?18:x<1240?45:x<3000?130:660;coords.push(x);coords.unshift(-x)}
+ let coords=[0];for(let x=0;x<13000;){x+=x<285?7:x<580?16:x<1240?45:x<3000?130:660;coords.push(x);coords.unshift(-x)}
  let A=coords.map(x=>coords.map(z=>at(x,z,0)));
  for(let i=1;i<A.length;i++)for(let j=1;j<A.length;j++){
   let a=A[i-1][j-1],b=A[i][j-1],c=A[i][j],d=A[i-1][j];
@@ -726,18 +794,33 @@ function build(n){
  era=n;idx=0;seed=1;meadow();landscape();
  for(let b of G.B)footprint(b);
  seed=71;
- if(n>=2){
+ if(n>=2&&n<=6){
   for(let z=-110;z<=141;z+=11){
    for(let xx of [-71,-38,0,43]){
     let x=xx+z*.13;
     if(z>84&&xx<0||z>112||z<-60&&xx>40)continue;
     if(n>=6&&z>-76&&z<84&&xx>=-38)continue;
     if(n<4&&r()<.19)continue;
+    if(G.B.some(([born,X,Z,area,id,ps,len])=>{
+     if(born>n||abs(X-x)+abs(Z-z)>78)return false;
+     const p=ps.slice(0,len);
+     return min(...p.map(v=>v[0]))<x+4.4&&max(...p.map(v=>v[0]))>x-4.4&&min(...p.map(v=>v[1]))<z+4.4&&max(...p.map(v=>v[1]))>z-4.4;
+    }))continue;
     home(x,z,ground(x,z),range(7,10),range(9,12),range(6,10),1.4,pick(clay),pick(stone),n<6?1:0)
    }
   }
  }
  landmarks();lifeInSquares();
+ if(n===14){
+  const first=[-106,-61],last=[-104,-89];
+  path([first,last],6.2,0x799456,1.05);
+  for(let i=0;i<8;i++){
+   const x=-106+i*.25,z=-62-i*3.5,y=ground(x,z);
+   box(x,z,y-1,1.8,3.54,6.1,0xc0ad94,.071,0,0xead6b1);
+   box(x,z,y+5.05,2.1,3.54,.34,0xe2cdaa,.071);
+   if(i===5)box(x,z,y-1,3,3.78,7.15,0xc2aa87,.071);
+  }
+ }
  if(idx>heap.length)throw Error('Escena demasiado grande '+idx/10);
  E.bake(idx/10,n<2?650:n<8?1060:n<11?2010:3310)
 }
@@ -871,7 +954,7 @@ function pinLayout(){
 }
 function paint(canvas,n,high){
  if(era!==n)build(n);
- let d=high?min(1.8,Math.max(1.35,devicePixelRatio),sqrt(3900000/(W()*H()))):min(1,700/W(),540/H());
+ let d=high?min(1.8,Math.max(1.35,devicePixelRatio),sqrt(3900000/(W()*H()))):min(1,1024/W(),760/H());
  let w=round(W()*d),h=round(H()*d);
  let pixels=render(w,h,cam,+high,texture(n));
  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}

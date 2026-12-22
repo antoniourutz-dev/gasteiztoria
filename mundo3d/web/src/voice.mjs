@@ -1,7 +1,15 @@
-// Pública por diseño. La política de Storage solo permite escuchar las 48 copias enumeradas.
+// Pública por diseño. La política de Storage solo permite escuchar las 56 copias enumeradas.
 const key = "sb_publishable_USopGmel8SEMUckG1DoXTA_2-O0fQQk";
 const host = "https://awdajwrzxceqazmaorxc.supabase.co/storage/v1";
 const tracks = {
+  "defensa/00-presentacion.mp3": "freetours/web-v1/defensa-00-presentacion-8722790286.mp3",
+  "defensa/01-muralla.mp3": "freetours/web-v1/defensa-01-muralla-eb77185546.mp3",
+  "defensa/02-correria.mp3": "freetours/web-v1/defensa-02-correria-f03e27133c.mp3",
+  "defensa/03-catedral-vieja.mp3": "freetours/web-v1/defensa-03-catedral-vieja-c32d1f2273.mp3",
+  "defensa/04-juderia.mp3": "freetours/web-v1/defensa-04-juderia-aa0da81264.mp3",
+  "defensa/05-san-miguel.mp3": "freetours/web-v1/defensa-05-san-miguel-80d73da070.mp3",
+  "defensa/06-san-vicente.mp3": "freetours/web-v1/defensa-06-san-vicente-682fed869f.mp3",
+  "defensa/07-muralla-hoy.mp3": "freetours/web-v1/defensa-07-muralla-hoy-7e338fbf09.mp3",
   "almendra/00-presentacion-grave-final.mp3":
     "freetours/web-v1/almendra-00-presentacion-2f31589755.mp3",
   "almendra/01-hallazgos-grave.mp3": "freetours/web-v1/almendra-01-hallazgos-d3affefed4.mp3",

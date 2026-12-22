@@ -143,7 +143,15 @@ function skinLayer(mesh, id, tint, yaw, pitch, fit = 1, blink = 0, hair = false,
         cheek = shapes[i + 2],
         jaw = shapes[i + 3],
         brow = shapes[i + 4];
-      const { smile, open } = expression;
+      const { smile, open, shape } = expression;
+      // Morfología individual. Conservamos la posición de las órbitas y los párpados.
+      x *= 1 + shape[0] * jaw + shape[1] * cheek;
+      y += shape[2] * jaw;
+      const nose =
+        fraction((z - 0.086) * 49) *
+        fraction((0.019 - abs(x)) * 90) *
+        fraction((0.026 - abs(y - 0.087)) * 74);
+      z += shape[3] * nose + shape[4] * cheek + 0.0013 * jaw * shape[0];
       y +=
         w * (0.1118 - y) * blink +
         smile * (0.0038 * corner + 0.0019 * cheek) -
@@ -210,6 +218,13 @@ function portraitMotion(ind, t, phase, tint, pitch, width, smile, talking, movin
     mixAt(sin(n * 2.7 + phase), sin((n + 1) * 2.7 + phase), s) * (moving ? 0.068 : 0.14) * (1 - smile);
   const up = 0.045 * sin(n + phase) * (1 - smile);
   const expression = {
+    shape: [
+      0.093 * sin(phase * 3.4),
+      0.065 * cos(phase * 5.2),
+      0.0035 * sin(phase * 2.7),
+      0.006 * cos(phase * 1.28),
+      0.0025 * sin(phase * 3.7),
+    ],
     center: facialDetails[ind].eye[0] * width,
     yaw,
     up,

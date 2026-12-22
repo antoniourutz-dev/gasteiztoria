@@ -13,6 +13,16 @@ const arrivals = [
   [-331.5, 389.5, 0, 0.15],
   [-53, 307, 0.51, 0.157],
 ];
+const defenceArrivals = [
+  null,
+  [-47.8, -66, -0.91, 0.132],
+  [-131.8, 121.55, -2.87, 0.084],
+  [25, -132, -0.49, 0.282],
+  [266.97, 113.31, -0.209, 0.09],
+  [48, 212, -1.45, 0.19],
+  [80, 129, 2.37, 0.22],
+  [-49.05, -67.12, -1.12, 0.123],
+];
 await boot();
 export function enter(stop) {
   if (!ready) throw Error("No se pudo cargar la ciudad");
@@ -27,7 +37,14 @@ export function restoreSound() {
 // El cambio de siglo ocurre en el motor peatonal. Solo avanzamos por suelo
 // comprobado en la escena de destino. El visitante puede tomar el control.
 let approach = null;
+export function whenArrived() {
+  if (!approach) return Promise.resolve();
+  return new Promise((resolve) => {
+    approach.resolve = resolve;
+  });
+}
 export function endApproach() {
+  approach?.resolve?.();
   approach = null;
 }
 export function pauseApproach(on) {
@@ -44,8 +61,10 @@ export function startGuide() {
 }
 export function arrive(stop, walkIn = true) {
   endApproach();
-  locate(arrivals[stop.n], fromYear(stop.era_idx));
-  player.pitch = [5, 6, 7, 9].includes(stop.n) ? 0.075 : -0.095;
+  const defence = stop.tour === "defensa";
+  const pos = (defence ? defenceArrivals : arrivals)[stop.n];
+  locate(pos, fromYear(stop.era_idx));
+  player.pitch = defence ? pos[3] * 0.54 : [5, 6, 7, 9].includes(stop.n) ? 0.075 : -0.095;
   hint.hidden = true;
   if (!walkIn || reduced) {
     flash = false;

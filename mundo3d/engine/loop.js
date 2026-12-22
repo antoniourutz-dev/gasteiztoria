@@ -169,7 +169,8 @@ function tick(t) {
     max(dt, min(0.14, (t - painted) / 1000)),
     reduced,
   );
-  ctx.putImageData(new ImageData(view, width, height), 0, 0);
+  if (view instanceof HTMLCanvasElement) ctx.drawImage(view, 0, 0);
+  else ctx.putImageData(new ImageData(view, width, height), 0, 0);
   painted = t;
   need = false;
   if (flash) {

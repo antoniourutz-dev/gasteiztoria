@@ -69,29 +69,33 @@ function costume(t, body) {
   let w = a.pace,
     r = a.run,
     phase = a.phase,
+    capture = capturedPose(phase, r),
     air = tween(a.air * 2.7),
     damp = w * (1 - air),
     jump = air * (a.vel > 0 ? 1 : 0.72),
     swing = cos(phase - 0.135) * damp,
     side = sin(phase) * damp,
     inhale = 0.0055 * sin(t * 2.65),
-    bob =
-      (-0.016 * cos(2 * phase) - 0.004) * damp * (1 + r * 0.51) -
-      0.036 * r -
-      0.056 * jump -
-      0.081 * sin(a.impact * PI),
+    bob = (capture[0] - 0.005) * damp - 0.036 * r - 0.056 * jump - 0.081 * sin(a.impact * PI),
     hip = 0.914 + bob,
-    sw = 0.024 * side + 0.009 * sin(t * 1.72) * (1 - w),
+    sw = damp * capture[1] * 1.3 + 0.009 * sin(t * 1.72) * (1 - w),
     headTurn = 0.128 * sin(t * 1.35) * (1 - w) + 0.324 * a.twist;
   const incline =
     body.preview || body.mounted ? 0 : inclineAt(body.x, body.z, sin(a.face), -cos(a.face));
   let cycleLength = strideLength(r, incline),
     lean = 0.037 * w + 0.103 * r + 0.073 * jump + 0.38 * incline * damp,
-    turn = 0.103 * swing + 0.164 * a.twist;
+    turn = capture[2] * damp + 0.032 * swing + 0.164 * a.twist;
   for (let s of [-1, 1]) {
-    const { flight, z, lift, roll } = footCycle(phase, s, cycleLength, damp, r, incline);
+    const {
+      flight,
+      z,
+      lift,
+      roll,
+      lateral: sideX,
+      pole,
+    } = capturedStep(phase, s, cycleLength, damp, r, incline, capture);
     let stepZ = z + s * 0.194 * air,
-      lateral = s * (0.096 - 0.019 * w),
+      lateral = sideX,
       up = lift + jump * (s > 0 ? 0.054 : 0.185);
     const scale = actorScale(persona);
     let X = body.x + scale * (-lateral * cos(a.face) + stepZ * sin(a.face)),
@@ -101,8 +105,8 @@ function costume(t, body) {
       ? 0
       : clamp((pavementAt(X, Z) - pavementAt(body.x, body.z)) / scale, -0.144, 0.144);
     let foot = [lateral, 0.097 + up + gradeDiff, stepZ],
-      thigh = [sw + s * 0.094, hip + 0.013 * s * side, -0.016],
-      K = hingePoint(thigh, foot, [s * 0.102, 0, 1], 0.418 + 0.012 * damp, 0.402 + 0.011 * damp);
+      thigh = [sw + s * 0.094, hip + capture[25] * s * damp, -0.016 + capture[26] * s * damp],
+      K = hingePoint(thigh, foot, [pole, 0, 1], 0.418 + 0.012 * damp, 0.402 + 0.011 * damp);
     if (body.mounted) {
       let q = body.mounted == 2;
       lateral = s * (q ? 0.138 : 0.354);
@@ -296,7 +300,7 @@ function costume(t, body) {
             mixAt(D[2], 0.185, wave),
           ];
         }
-        const B = elbowPoint(A, D, s, wave);
+        const B = capturedArm(A, D, s, wave, capture, body.mounted ? 0 : damp * (1 - wave));
         let arm = n < 3 ? tone(ivory, 0.84) : coat;
         ball(A[0], 1.349, A[2], 0.081, 0.087, 0.104, arm, 14);
         sleeves(A, B, 0.084, 0.073, arm);
@@ -328,7 +332,7 @@ function costume(t, body) {
         baldric(leather, cape, swing);
         let bx = 0.194 + 0.014 * swing,
           bz = cape ? -0.321 - w * 0.018 : -0.183,
-          by = 0.728 + 0.021 * abs(swing);
+          by = 0.728 + 0.021 * abs(swing) - 0.45 * damp * capture[0];
         at(
           bx,
           bz,
@@ -443,7 +447,8 @@ function costume(t, body) {
           let ind = persona,
             m = models[ind],
             tint = 0xc1ada0,
-            pitch = 0.031 * sin(t * 1.41) + 0.039 * r;
+            pitch =
+              0.031 * sin(t * 1.41) * (1 - w) + 0.039 * r + clamp(capture[23], -0.09, 0.09) * damp;
           portraitMotion(
             ind,
             t,
@@ -651,7 +656,7 @@ function costume(t, body) {
         ex = X + q * Z - 0.081 * a.twist * Y,
         ez = Z - q * X + lean * Y;
       arr[j] = cx + ex * C + ez * S;
-      arr[j + 1] -= lean * Z * 0.38;
+      arr[j + 1] -= lean * Z * 0.38 + capture[24] * damp * weight * X;
       arr[j + 2] = cz - ex * S + ez * C;
     }
 }

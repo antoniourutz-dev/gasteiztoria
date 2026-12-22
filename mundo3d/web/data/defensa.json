@@ -1,0 +1,281 @@
+{
+  "titulo": "Freetour 3D 02 · La ciudad que se defendía: muralla, puertas y juramento",
+  "idioma": "es",
+  "presentacion": {
+    "audio": "00-presentacion.mp3",
+    "guion": "Hay ciudades que se construyen para comerciar, para rezar o para pasear. Vitoria nació, además, para defenderse. En este segundo freetour de Gasteiztoria vamos a caminar su sistema defensivo completo: la muralla que abrazó la colina, las puertas que controlaban quién entraba y quién no, el asedio que la puso a prueba y el juramento con el que la ciudad se defendía en los tribunales. Y terminaremos viendo cómo una muralla dada por perdida volvió a salir a la luz en pleno siglo veintiuno. Como siempre, con una promesa: los hechos, documentados; los debates, dichos; y ninguna cabeza cortada, que de eso también hablaremos. Camina conmigo. La guardia empieza ahora.",
+    "duracion_s": 44.496,
+    "n": 0,
+    "nombre": "La ciudad que se defendía"
+  },
+  "paradas": [
+    {
+      "n": 1,
+      "id": "muralla",
+      "nombre": "La muralla: el abrazo de piedra",
+      "era": "1181",
+      "era_idx": 2,
+      "x": -58.6,
+      "z": -70.5,
+      "cam": 758,
+      "llegada": "Inicio del tour. El personaje aparece junto al tramo de muralla tras Correría, entre los cantones de las Carnicerías y de la Soledad.",
+      "salida": "Desciende por la ladera oeste en dirección a Correría y al portal de Aldabe.",
+      "guion": "Empezamos junto a la muralla, el cinturón de piedra que lo explica casi todo en esta ciudad. Rodeaba la cima del cerro con cerca de mil metros de perímetro, unos ocho metros de altura, más de una veintena de torres avanzadas y tres puertas de acceso. Piensa en lo que eso exige a una población pequeña: canteros, cal, años de obra y un poder capaz de organizarlo. No era una cerca: era una declaración. Aquí hay una plaza fuerte, y no se entra sin permiso. Y aquí va el primer debate de este tour, dicho en voz alta: las excavaciones del equipo de Agustín Azkarate la fechan en la segunda mitad del siglo once, antes del fuero de mil ciento ochenta y uno, mientras un estudio numismático la acerca a la segunda mitad del siglo doce. La ciencia sigue discutiendo, y nosotros te lo contamos tal cual. Lo que no se discute es su forma: un óvalo adaptado a la colina que aún hoy dibuja la almendra del Casco Viejo. Cada calle curva que camines después lleva su huella. Bajemos a su puerta occidental.",
+      "audio": "01-muralla.mp3",
+      "palabras": 184,
+      "duracion_s": 69.3
+    },
+    {
+      "n": 2,
+      "id": "correria",
+      "nombre": "El portal de Aldabe y la torre de doña Ochanda",
+      "era": "1202",
+      "era_idx": 3,
+      "x": -109.6,
+      "z": 124.6,
+      "cam": 865,
+      "llegada": "El personaje baja por un cantón y recorre Correría hacia su extremo occidental.",
+      "salida": "Sube de nuevo a la cima y se dirige al norte, hacia Santa María.",
+      "guion": "Estás en Correría, y hacia su extremo occidental se abría el portal de Aldabe, una de las salidas de la ciudad amurallada. Defendía esa puerta la torre de los Iruña, casa fuerte del siglo quince que en el dieciséis se convirtió en palacio, conocida por el nombre de doña Ochanda. Hoy ese edificio alberga el Museo de Ciencias Naturales. Una puerta medieval no era un simple hueco en el muro: era frontera, aduana y reloj a la vez. Por ella entraban las mercancías que pagaban sus derechos, salían los vecinos a los campos y, al caer la noche, se cerraba la ciudad sobre sí misma. Quedar fuera era quedar a merced de la noche y de quien la habitara. La muralla, además, no paró de crecer: tras el incendio de mil doscientos dos, el ensanche occidental levantó una segunda línea, las Cercas Bajas, con el río Zapardiel haciendo de foso natural al pie de esta ladera. Dos cinturones para una sola ciudad. Y sin embargo, su momento de verdad no tardaría en llegar: un asedio de meses. Subamos a la cima a contarlo.",
+      "audio": "02-correria.mp3",
+      "palabras": 183,
+      "duracion_s": 71.928,
+      "via": [
+        [
+          -47.8,
+          59.7
+        ],
+        [
+          -113.7,
+          70.0
+        ]
+      ]
+    },
+    {
+      "n": 3,
+      "id": "catedral-vieja",
+      "nombre": "El asedio de 1199: la muralla puesta a prueba",
+      "era": "1181",
+      "era_idx": 2,
+      "x": -19.0,
+      "z": -174.1,
+      "cam": 758,
+      "llegada": "El personaje sube hasta Santa María, en el extremo norte de la almendra, y mira hacia la Llanada.",
+      "salida": "Desciende por la ladera este hasta Nueva Dentro, la antigua Judería.",
+      "guion": "Desde aquí, junto a Santa María, se entiende el valor de esta colina. En mil ciento noventa y nueve, las tropas de Alfonso octavo de Castilla cercan Vitoria. Al mando de la defensa está el tenente Martín Ttipia. Los asaltos no rompen el cerco, así que el rey castellano cambia de estrategia: no tomar la villa por las armas, sino rendirla por hambre, esperando fuera de los muros. El asedio dura meses, siete o nueve según la cuenta que se siga, y esa duración también sigue discutida. Al final, sin socorro posible de Sancho séptimo de Navarra y con su permiso expreso, la villa capitula a comienzos del año mil doscientos. Fíjate en la lección: la muralla no cayó. Cedió la despensa. La piedra aguantó lo que no aguantó el pan. Vitoria pasa a la Corona de Castilla, y dos años después un incendio arrasará buena parte de la villa. De esas cenizas nacerán los ensanches que ya conoces del primer tour. Pero la defensa no era solo hacia fuera: cada puerta decidía también la vida de dentro. Bajemos a la puerta del este.",
+      "audio": "03-catedral-vieja.mp3",
+      "palabras": 184,
+      "duracion_s": 72.18,
+      "via": [
+        [
+          -113.7,
+          70.0
+        ],
+        [
+          -47.8,
+          59.7
+        ],
+        [
+          -57.9,
+          -49.3
+        ],
+        [
+          -44.9,
+          -144.8
+        ],
+        [
+          -50.3,
+          -164.0
+        ]
+      ]
+    },
+    {
+      "n": 4,
+      "id": "juderia",
+      "nombre": "El portal del Rey y la puerta de la judería",
+      "era": "1256",
+      "era_idx": 4,
+      "x": 216.7,
+      "z": 106.0,
+      "cam": 1020,
+      "llegada": "El personaje desciende por Cuchillería hasta Nueva Dentro.",
+      "salida": "Regresa hacia el sur, en dirección a la iglesia de San Miguel.",
+      "guion": "Estás en la antigua calle de la Judería, hoy Nueva Dentro, y a su extremo se abría el portal del Rey, la puerta oriental de la ciudad. Nueva dentro, dentro de la muralla. Porque con el tiempo crecerá otra calle al otro lado del muro, Nueva Fuera, y entre ambas quedará enterrada la línea defensiva del este. Dos nombres de calle llevan siglos contando, a quien sepa escucharlos, por dónde pasaba la muralla desaparecida. Esta puerta servía al barrio judío que ya visitamos en el primer freetour, la aljama más importante de Álava. Por aquí entraban y salían sus comerciantes y médicos, hasta que el clima del siglo quince fue cerrando el barrio sobre sí mismo: en mil cuatrocientos noventa y uno, el concejo mandó cerrar con un muro el paso entre la judería y Pintorería, y la calle quedó con una sola entrada. La puerta, pensada para defender a todos, se convirtió en el instrumento para encerrar a unos pocos. Es la cara oscura de las murallas, y también hay que contarla. Sigamos hacia el sur, a defender la ciudad de otra manera: con un juramento.",
+      "audio": "04-juderia.mp3",
+      "palabras": 187,
+      "duracion_s": 73.656,
+      "via": [
+        [
+          -50.3,
+          -164.0
+        ],
+        [
+          -47.1,
+          -128.3
+        ],
+        [
+          -1.3,
+          -131.2
+        ],
+        [
+          46.8,
+          -144.6
+        ],
+        [
+          67.9,
+          -77.1
+        ],
+        [
+          111.4,
+          -84.6
+        ],
+        [
+          145.4,
+          16.6
+        ],
+        [
+          192.5,
+          7.5
+        ]
+      ]
+    },
+    {
+      "n": 5,
+      "id": "san-miguel",
+      "nombre": "San Miguel y el juramento del Machete",
+      "era": "1600",
+      "era_idx": 6,
+      "x": -47.0,
+      "z": 212.3,
+      "cam": 700,
+      "llegada": "El personaje llega a la plaza del Machete, junto al ábside de San Miguel.",
+      "salida": "Camina unos pasos hacia el este, hasta San Vicente.",
+      "guion": "Detente en esta placita triangular, la plaza del Machete, y levanta la vista hacia el muro de San Miguel. En la hornacina enrejada hay una hoja de hierro. Es la réplica del machete vitoriano, porque el original se guarda en el Archivo Municipal. Cada año, el veintinueve de septiembre, día de San Miguel, el procurador general síndico, la figura con más poder del concejo, juraba aquí su cargo con la mano derecha sobre esa hoja. La fórmula, que la lápida de la plaza recoge y que según el Ayuntamiento se pronunció sin variar desde mil seiscientos seis hasta mil ochocientos cuarenta y uno, terminaba así: si no defendiere los pleitos, privilegios y libertades de esta ciudad, que me sea cortada la cabeza con un alfanje tal y de la forma del machete vitoriano. La ciudad también se defendía en los tribunales, papel a papel, y su defensor juraba con la cabeza en juego. ¿Se ejecutó alguna vez? No consta ninguna cabeza cortada. La amenaza funcionaba, precisamente, sin cumplirse. La última vez que se juró fue en mil ochocientos cuarenta y uno. El cargo nació del Capitulado de mil cuatrocientos setenta y seis, que quiso acabar con las guerras de bandos entre Calleja y Ayala. Orden dentro, muralla fuera: la misma idea.",
+      "audio": "05-san-miguel.mp3",
+      "palabras": 211,
+      "duracion_s": 84.096,
+      "via": [
+        [
+          222.3,
+          148.6
+        ],
+        [
+          212.7,
+          211.4
+        ],
+        [
+          153.5,
+          200.5
+        ],
+        [
+          110.3,
+          211.8
+        ],
+        [
+          97.7,
+          207.5
+        ],
+        [
+          51.3,
+          235.4
+        ],
+        [
+          45.7,
+          228.8
+        ],
+        [
+          34.2,
+          233.0
+        ],
+        [
+          -25.5,
+          225.0
+        ],
+        [
+          -29.9,
+          213.1
+        ]
+      ]
+    },
+    {
+      "n": 6,
+      "id": "san-vicente",
+      "nombre": "San Vicente: la iglesia que fue fortaleza",
+      "era": "1600",
+      "era_idx": 6,
+      "x": 65.7,
+      "z": 170.3,
+      "cam": 700,
+      "llegada": "El personaje se detiene junto a San Vicente, en el sureste de la almendra.",
+      "salida": "Se dirige hacia el oeste, al jardín de la muralla recuperada.",
+      "guion": "Muy cerca del Machete se alza San Vicente, y su historia resume la ciudad defensiva entera. Se levantó entre finales del siglo quince y principios del dieciséis sobre el solar de una antigua fortaleza, la que guardaba el sur de la villa. Primero fue castillo, después iglesia: la piedra cambió de función cuando la ciudad dejó de temer asedios y empezó a temer otras cosas. En el extremo contrario de la almendra, Santa María también formaba parte de la defensa, y San Pedro, junto al Zapardiel, aún conserva almenas y saeteras de la segunda muralla, la del ensanche occidental. Las iglesias de Vitoria no solo miraban al cielo: vigilaban los caminos. Con el tiempo, la muralla dejó de proteger y empezó a estorbar. A finales del siglo dieciocho se derribaron las murallas de los ensanches, y la primera, la de la cima, fue absorbida por las casas y los palacios que se le adosaron. Generaciones de vitorianos vivieron literalmente dentro de ella sin saberlo. Dada por perdida durante siglos, su historia parecía cerrada. No lo estaba. Acompáñame a su resurrección.",
+      "audio": "06-san-vicente.mp3",
+      "palabras": 180,
+      "duracion_s": 72.54,
+      "via": [
+        [
+          -26.6,
+          210.9
+        ],
+        [
+          -19.7,
+          185.7
+        ],
+        [
+          5.8,
+          194.1
+        ],
+        [
+          48.9,
+          190.5
+        ],
+        [
+          66.4,
+          183.0
+        ]
+      ]
+    },
+    {
+      "n": 7,
+      "id": "muralla-hoy",
+      "nombre": "La muralla recuperada",
+      "era": "2025",
+      "era_idx": 14,
+      "x": -58.6,
+      "z": -70.5,
+      "cam": 420,
+      "llegada": "El personaje regresa al entorno de la muralla, ahora en la ciudad actual, junto al jardín de la muralla.",
+      "salida": "Fin del tour. La cámara se abre sobre la almendra completa.",
+      "guion": "Y aquí está, de nuevo bajo el sol. El redescubrimiento llegó desde abajo: en dos mil uno, las excavaciones en el subsuelo de la catedral de Santa María sacaron a la luz las zapatas de la antigua muralla y una de sus torres. Al compararlas con los lienzos de lo alto de la ciudad, el equipo de la Universidad del País Vasco comprendió que eran mucho más antiguos de lo que se creía. Entre dos mil seis y dos mil siete se abrió el Jardín de la Muralla: un paseo ajardinado que recorre unos trescientos metros de lienzo y cuatro torreones, entre los cantones de las Carnicerías y de la Soledad. Tras el palacio de Villa Suso, una celosía de madera reconstruye el volumen perdido y crea una pasarela mirador sobre el antiguo paso de ronda; el proyecto recibió una mención especial en los premios Europa Nostra de dos mil diez. Y una advertencia de honestidad para cerrar: junto al palacio de Escoriaza-Esquivel verás un tramo restaurado en mil novecientos sesenta y ocho en un estilo lombardo que la muralla nunca tuvo; hoy se considera un falso histórico, y también forma parte de la historia. La muralla ya no cierra puertas ni cobra derechos. Pero sigue mandando: en la curva de cada calle, en la pendiente de cada cantón y en la forma de almendra que has caminado hoy. Así termina el segundo freetour de Gasteiztoria. La ciudad que se defendía… sigue en pie.",
+      "audio": "07-muralla-hoy.mp3",
+      "palabras": 244,
+      "duracion_s": 87.3,
+      "via": [
+        [
+          66.4,
+          183.0
+        ],
+        [
+          12.9,
+          185.3
+        ],
+        [
+          14.1,
+          162.0
+        ],
+        [
+          -11.9,
+          147.8
+        ],
+        [
+          -26.6,
+          130.8
+        ],
+        [
+          -45.7,
+          74.5
+        ]
+      ]
+    }
+  ]
+}

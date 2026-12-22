@@ -1,4 +1,5 @@
 """Install the street engine alongside the existing historical atlas."""
+import math
 import hashlib
 import json
 import shutil
@@ -8,6 +9,69 @@ from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parents[1]
 WORLD = ROOT / "mundo3d"
+
+def atlas_survey(output, target, city, survey):
+    """Match the two coordinate frames once at build time. Never use address guesses."""
+    raw = (output / "3d-data-v1.js").read_text(encoding="utf-8")
+    buildings = json.JSONDecoder().raw_decode(raw.split("const G=", 1)[1])[0]["B"]
+    def project(x, z):
+        x, z = x + 4440.64953, z + 4755.55376
+        d = 9314.800627 * 9015.963936 + 35.080565 * 35.992569
+        return (((9015.963936 * x - 35.080565 * z) / d - .48) * 9300,
+                ((35.992569 * x + 9314.800627 * z) / d - .53) * 9040)
+    index = {}
+    for item in buildings:
+        key = (math.floor(item[1]), math.floor(item[2]))
+        index.setdefault(key, []).append(item)
+    result = {}
+    for block in city["B"]:
+        x, z = project(block["x"], block["z"])
+        options = [b for dx in (-1, 0, 1) for dz in (-1, 0, 1)
+                   for b in index.get((math.floor(x)+dx, math.floor(z)+dz), ())
+                   if math.hypot(x-b[1], z-b[2]) < .35]
+        if len(options) != 1:
+            continue
+        _, _, _, area, key, vertices, count, *_ = options[0]
+        p = block["p"]
+        plan_area = abs(sum(a*d-b*c for (a,b),(c,d) in zip(p,p[1:]+p[:1]))) / 2
+        if key in result or abs(area-plan_area) > max(6, plan_area*.12):
+            continue
+        facades = {}
+        for edge, portals in block["f"]:
+            if not portals:
+                continue
+            start = project(*p[edge])
+            end = project(*p[(edge+1) % len(p)])
+            for j in range(count):
+                v, w = vertices[j], vertices[(j+1) % count]
+                forward = math.dist(v, start)+math.dist(w, end)
+                backward = math.dist(v, end)+math.dist(w, start)
+                if min(forward, backward) > 1.5:
+                    continue
+                entries = []
+                for along, number in portals:
+                    u = city["U"][number]
+                    if u["s"] == "revisar" or u["i"] != block["i"]:
+                        continue
+                    rec = survey.get(str(u["id"]), {})
+                    rows, paint = u.get("manual", [rec.get("upper", []), rec.get("paint")])[:2]
+                    if rec.get("reading"):
+                        rows, _, paint = rec["reading"][:3]
+                    date, _, cornice = u["d"][:3]
+                    reverse = backward < forward
+                    if reverse:
+                        rows = [r[::-1] for r in rows]
+                    entries.append([round(1-along if reverse else along, 3), date, cornice, rows, paint])
+                if entries:
+                    facades[j] = sorted(entries, key=lambda a: a[0])
+                break
+        result[key] = [block["h"], block["top"], facades]
+    if len(result) < 800:
+        raise ValueError("Revisar el registro geográfico del atlas")
+    print("Atlas ·", len(result), "plantas coincidentes ·",
+          sum(len(r) for b in result.values() for r in b[2].values()), "lecturas de portal")
+    (target / "data/atlas.json").write_text(json.dumps(result, separators=(",", ":")))
+
 
 def publish(output):
     page = output / "3d.html"
@@ -54,8 +118,10 @@ def publish(output):
                 asset = target / "assets" / key
                 asset.parent.mkdir(exist_ok=True, parents=True)
                 asset.write_bytes(pack.read(info))
-    units = json.loads((web/"data/city.json").read_text(encoding="utf-8"))["U"]
+    city = json.loads((web/"data/city.json").read_text(encoding="utf-8"))
+    units = city["U"]
     survey = json.loads((web/"data/survey.json").read_text(encoding="utf-8"))
+    atlas_survey(output, target, city, survey)
     if set(survey) != {str(u["id"]) for u in units} or len(survey) != len(units):
         raise ValueError("El inventario no coincide con las fichas del casco")
     for unit in units:
@@ -92,7 +158,22 @@ def publish(output):
             raise ValueError("Falta la transcripción de " + step["nombre"])
         if "almendra/" + Path(step["audio"]).name not in tracks:
             raise ValueError(step["audio"])
-    print(f"Gasteiztoria 3D · {len(seen)} recursos, {len(modules)} módulos, 10 paradas")
+    defence = json.loads((web/"data/defensa.json").read_text(encoding="utf-8"))
+    points = [defence["presentacion"], *defence["paradas"]]
+    if [p["era_idx"] for p in points[1:]] != [2,3,2,4,6,6,14]:
+        raise ValueError("Épocas de la segunda ruta")
+    if len(set(p['audio'] for p in points)) != 8:
+        raise ValueError("Se requieren ocho audios distintos")
+    for number, p in enumerate(points):
+        if number>1 and (not p.get("via") or not all(
+                isinstance(v, list) and len(v)==2 and all(math.isfinite(x) for x in v)
+                for v in p["via"])):
+            raise ValueError("Recorrido del atlas incompleto")
+        if (p["n"] != number or not p["guion"].strip() or p["duracion_s"] <= 0
+            or "defensa/" + p["audio"] not in tracks
+            or (number and not all(isinstance(p[key], (float,int)) for key in ["x","z","cam"]))):
+            raise ValueError("Parada de Defensa incompleta")
+    print(f"Gasteiztoria 3D · {len(seen)} recursos, {len(modules)} módulos, 10 + 7 paradas")
 
 if __name__ == "__main__":
     publish(Path(sys.argv[1]))

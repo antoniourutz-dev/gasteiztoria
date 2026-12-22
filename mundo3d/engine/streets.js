@@ -224,7 +224,7 @@ function building(b, D) {
   if (a == 578911086 && epoch >= 6) H = 15.3;
   let top = y + max(H, 3.9),
     col = church ? stone : pick([0xd7cec0, 0xcebba8, 0xcfc8b2, 0xdfc79c, 0xbeb9ac]),
-    mat = church || (a===553556829&&epoch>=7) ? 9 : epoch < 6 ? 7 : 16;
+    mat = church || (a === 553556829 && epoch >= 7) ? 9 : epoch < 6 ? 7 : 16;
   let apex = [b.x, top + (church ? 4.7 : 2.1), b.z];
   for (let k = 0; k < q.length; k++) {
     let A = q[k],
@@ -310,6 +310,7 @@ function epochWall() {
 function surroundings() {
   if (epoch < 2 && distanceFrom(18, -134) < 148) atGrade(18, -134, 0, village);
   if (epoch >= 2 && epoch <= 5) epochWall();
+  if (epoch === 15) recoveredGarden();
   if (epoch >= 7 && distanceFrom(40, 295) < 124) atGrade(40, 295, -0.116, square);
   if (epoch >= 4 && epoch <= 10 && distanceFrom(167, 275) < 159)
     at(121, 221, 0, convent, terrain(166, 275), 1.85);
@@ -385,7 +386,7 @@ function surroundings() {
     for (let j of [9, 20, 31, 42]) atGrade(j, -148, 0, () => tree(0, 0, 9));
   if (epoch >= 8)
     for (let [x, z] of geo.trees)
-      if (distanceFrom(x, z) < 73 && greens++ < 35 && openAt(x, z))
+      if (!besideGarden(x, z) && distanceFrom(x, z) < 73 && greens++ < 35 && openAt(x, z))
         atGrade(x, z, 0, () => tree(0, 0, 5.9 + rnd() * 3.6));
   for (let i = floor(baseX / 14) - 8; i <= floor(baseX / 14) + 8; i++)
     for (let j = floor(baseZ / 14) - 8; j <= floor(baseZ / 14) + 8; j++) {
@@ -452,6 +453,8 @@ function render(cam, time, w, h, high = 1) {
   else animate(cam, time);
   if (ptr > arr.length) throw Error("capacity");
   let f = max(w * 0.64, h * 0.84) * (cam.zoom || 1);
+  const lit = sunFrame(cam, w, h, f);
+  if (lit) return lit;
   engine.draw(
     ptr / 17,
     w,

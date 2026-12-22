@@ -1,3 +1,4 @@
+import { length as pathLength, sample as pointOnRoute, distance as legLength } from "./src/route.mjs";
 import { installDiscovery } from "./src/discover.mjs";
 import { voiceURL } from "./src/voice.mjs";
 const atlas = window.GT,
@@ -18,6 +19,7 @@ const stamp = (n) => Math.floor(n / 60) + ":" + number(Math.floor(n) % 60);
 let engine,
   pending,
   route,
+  catalogue = new Map(),
   items,
   step = 0,
   phase = "",
@@ -65,6 +67,13 @@ function translate() {
   label("miniExit", tr("Salir del recorrido", "Ibilbidetik irten"), "x");
   $("walkBack").lastElementChild.textContent = tr("A pie", "Oinez");
   label("walkBack", tr("Recorrer la ciudad a pie", "Hiria oinez ezagutu"));
+  label(
+    "defensa",
+    tr(
+      "Freetour 2 · La ciudad que se defendía, 7 paradas",
+      "Freetour 2 · Bere burua defendatzen zuen hiria, 7 geldialdi",
+    ),
+  );
   label("almendra", tr("Freetour · La almendra, 10 paradas", "Freetour · Almendra, 10 geldialdi"));
   $("wAir").querySelector("span").textContent = tr("Mapa 3D", "3D mapa");
   $("modes3d").ariaLabel = tr("Explorar la ciudad", "Hiria ezagutu");
@@ -85,7 +94,7 @@ function notice(msg, delay = 0) {
   if (delay) noticeID = setTimeout(() => notice(""), delay);
 }
 function message(s = "") {
-  if (s) fold(false);
+  if (s && phase !== "done") fold(false);
   $("gtMessage").hidden = !s;
   $("gtMessage").textContent = s;
 }
@@ -130,10 +139,38 @@ async function toStreet(stop, lane = null) {
   }
 }
 function pathOf(p) {
-  return "almendra/" + p.audio.split("/").pop();
+  return route.key + "/" + p.audio.split("/").pop();
 }
-function start() {
-  if (!items || guided()) return;
+function setRoute(key) {
+  route = catalogue.get(key);
+  items = [route.presentacion, ...route.paradas];
+  $("gtStops").replaceChildren();
+  $("gtRoute").replaceChildren();
+  $("gtRead").querySelector(".over").textContent = "Freetour · " + route.short;
+  $("gtList").querySelector("h2").textContent = route.label;
+  items.forEach((p, i) => {
+    const b = document.createElement("button");
+    b.title = b.ariaLabel = (i ? number(i) + " · " + p.era + " · " : "") + p.nombre;
+    b.onclick = () => goTo(i);
+    $("gtStops").append(b);
+    const choice = document.createElement("button");
+    choice.textContent = b.title;
+    choice.onclick = () => {
+      $("gtList").close();
+      goTo(i);
+    };
+    $("gtRoute").append(choice);
+  });
+}
+function start(key = "almendra") {
+  if (guided()) return;
+  if (!catalogue.has(key)) {
+    notice(tr("Ruta no disponible", "Ibilbidea ez dago erabilgarri"), 4100);
+    return;
+  }
+  setRoute(key);
+  step = 0;
+  dressMarker(0);
   discovery.close();
   if (onStreet()) {
     engine.startGuide();
@@ -171,7 +208,7 @@ function finish() {
   $("stage").inert = false;
   atlas.fit();
   atlas.refresh();
-  $("almendra").focus({ preventScroll: true });
+  $(route.key).focus({ preventScroll: true });
 }
 function focus(x, z, span, angle, quick = false, tilt = 0.656) {
   atlas.frame(
@@ -187,20 +224,33 @@ function focus(x, z, span, angle, quick = false, tilt = 0.656) {
     quick,
   );
 }
-function mark(x, z, end) {
+function mark(x, z, end, remaining = []) {
   const [px, py] = atlas.project(x, z);
   person.style.left = px + "px";
   person.style.top = py + "px";
   line.style.display = end ? "" : "none";
   if (end) {
     let [u, v] = atlas.project(end.x, end.z);
-    for (let p of line.children) p.setAttribute("d", "M" + px + " " + py + " L" + u + " " + v);
+    const d =
+      "M" +
+      px +
+      " " +
+      py +
+      remaining.map(([a, b]) => " L" + atlas.project(a, b).join(" ")).join("") +
+      " L" +
+      u +
+      " " +
+      v;
+    for (let p of line.children) p.setAttribute("d", d);
   }
 }
 // Filas del guía en data/guia.webp por parada del guion, de la aldea a hoy.
 const markerRows = [0, 0, 0, 1, 1, 2, 3, 4, 5, 6, 7];
 function dressMarker(index) {
-  person.style.setProperty("--uniform", (100 * markerRows[index]) / 7 + "%");
+  person.style.setProperty(
+    "--uniform",
+    (100 * (route.key === "defensa" ? [0, 0, 1, 0, 1, 3, 3, 7][index] : markerRows[index])) / 7 + "%",
+  );
 }
 function atStop() {
   const p = items[step];
@@ -210,14 +260,15 @@ function atStop() {
 }
 function intro() {
   const f = clamp(audio.currentTime / (audio.duration || items[0].duracion_s), 0, 1);
-  const n = 14 - Math.min(14, Math.floor(f * 15));
+  const defence = route.key === "defensa";
+  const n = 14 - Math.min(defence ? 12 : 14, Math.floor(f * (defence ? 13 : 15)));
   if (atlas.year !== n) atlas.change(n, false);
   $("gtYear").textContent = atlas.eras[n][0];
   const u = small.matches ? 1 - n / 14 : f * f * (3 - 2 * f);
   focus(
-    -8.2 * u,
-    -193.3 * u,
-    1580 - 1298 * u,
+    (defence ? items[1].x : -8.2) * u,
+    (defence ? items[1].z : -193.3) * u,
+    1580 - (defence ? 1580 - items[1].cam : 1298) * u,
     -0.37 - 0.34 * u,
     !paused && !audio.paused && !small.matches,
     0.78 - 0.124 * u,
@@ -249,12 +300,11 @@ function display() {
       : moving
         ? tr("En camino", "Bidean")
         : step
-          ? tr("Parada", "Geldialdia") + " " + number(step) + " / 10"
+          ? tr("Parada", "Geldialdia") + " " + number(step) + " / " + number(items.length - 1)
           : tr("Presentación", "Aurkezpena");
   $("gtKicker").textContent =
-    "Freetour  ·  " + status + (step ? "  ·  " + p.era : "  ·  12:57") + "  ·  ES";
-  $("gtTitle").textContent =
-    done || closing ? "Vitoria-Gasteiz" : step ? p.nombre : "La almendra · De Gasteiz a ciudad";
+    "Freetour  ·  " + status + (step ? "  ·  " + p.era : "  ·  " + route.duration) + "  ·  ES";
+  $("gtTitle").textContent = done || closing ? "Vitoria-Gasteiz" : step ? p.nombre : route.label;
   $("gtYear").textContent = p.era || (onStreet() ? items[1].era : atlas.eras[atlas.year][0]);
   $("gtBack").disabled = !step;
   $("gtNext").disabled = closing || done;
@@ -282,7 +332,7 @@ function display() {
   );
   label(
     "gtNext",
-    step === 10
+    step === items.length - 1
       ? onStreet()
         ? tr("Terminar el recorrido", "Ibilbidea amaitu")
         : tr("Ver panorámica final", "Azken panoramika ikusi")
@@ -298,7 +348,12 @@ function display() {
     ? status +
       (onStreet() && (step === 8 || step === 9) ? tr(" · Recreación", " · Berreraikuntza") : "")
     : "Freetour · " + status;
-  $("miniTitle").textContent = $("gtTitle").textContent;
+  if (route.key === "defensa" && step === 3)
+    $("gtKicker").textContent += tr(
+      " · Asedio de 1199 sobre el modelo de 1181",
+      " · 1199ko setioa 1181eko ereduan",
+    );
+  $("miniTitle").textContent = done ? route.short : $("gtTitle").textContent;
   if (onStreet() && (step === 8 || step === 9))
     $("gtKicker").textContent += " · " + tr("Recreación", "Berreraikuntza");
 }
@@ -368,11 +423,12 @@ async function select(i, retry = false) {
   $("gtTime").textContent = tr("Cargando…", "Kargatzen…");
   try {
     const url = await voiceURL(pathOf(p), retry);
+    if (onStreet() && route.key === "defensa" && i && id === rev) await engine.whenArrived();
     if (id !== rev || phase !== "audio") return;
     audio.src = url;
     audio.load();
     if (!paused) play();
-    if (i < 10) voiceURL(pathOf(items[i + 1])).catch(() => {});
+    if (i < items.length - 1) voiceURL(pathOf(items[i + 1])).catch(() => {});
   } catch {
     if (id === rev) problem();
   }
@@ -385,11 +441,21 @@ function animate(now) {
   const f = Math.min(1, j.time / j.duration),
     u = f * f * f * (10 + f * (-15 + 6 * f));
   const lerp = (k) => j.a[k] + (j.b[k] - j.a[k]) * u;
-  const x = lerp("x"),
-    z = lerp("z");
+  const metres = j.distance * u;
+  const [x, z] = pointOnRoute(j.path, metres);
+  let edge = 1,
+    walked = 0;
+  while (edge < j.path.length - 1) {
+    const len = legLength(j.path[edge - 1], j.path[edge]);
+    if (walked + len > metres) break;
+    walked += len;
+    edge++;
+  }
+  if (!j.final)
+    person.classList.toggle("leftward", atlas.project(...j.path[edge])[0] < atlas.project(x, z)[0]);
   const arc = Math.sin(Math.PI * u),
     span = lerp("cam") + arc * Math.min(540, Math.hypot(j.a.x - j.b.x, j.a.z - j.b.z) * 0.81);
-  if (!j.final && !j.changed && f >= 0.5) {
+  if (!j.final && !j.changed && f >= (route.key === "defensa" ? 0.92 : 0.5)) {
     j.changed = true;
     const canvas = $("map"),
       old = $("fade");
@@ -411,7 +477,7 @@ function animate(now) {
     f < 1,
     0.656 + (j.final ? 0.26 * u : 0.132 * arc),
   );
-  if (!j.final) mark(x, z, j.b);
+  if (!j.final) mark(x, z, j.b, j.path.slice(edge, -1));
   progress(Math.min(j.time, j.duration) / 1000, j.duration / 1000);
   if (f < 1) {
     j.raf = requestAnimationFrame(animate);
@@ -426,8 +492,12 @@ function animate(now) {
   display();
   message(
     tr(
-      "Has llegado al final. Puedes volver a caminar por la Virgen Blanca.",
-      "Amaierara iritsi zara. Andre Maria Zuriaren plazan pasea dezakezu.",
+      route.key === "defensa"
+        ? "Fin del recorrido · Jardín de la Muralla."
+        : "Has llegado al final. Puedes volver a caminar por la Virgen Blanca.",
+      route.key === "defensa"
+        ? "Ibilbidearen amaiera · Harresiaren lorategia."
+        : "Amaierara iritsi zara. Andre Maria Zuriaren plazan pasea dezakezu.",
     ),
   );
 }
@@ -448,7 +518,7 @@ function goTo(i) {
 }
 function advance(target = step + 1) {
   if (onStreet()) {
-    if (step === 10) {
+    if (step === items.length - 1) {
       ++rev;
       audio.pause();
       engine.endApproach();
@@ -457,8 +527,12 @@ function advance(target = step + 1) {
       display();
       message(
         tr(
-          "Fin del recorrido. Cierra la visita para seguir a pie en la Virgen Blanca.",
-          "Ibilbidearen amaiera. Itxi bisita Andre Maria Zuriaren plazan jarraitzeko.",
+          route.key === "defensa"
+            ? "Fin del recorrido. Puedes explorar el Jardín de la Muralla a pie."
+            : "Fin del recorrido. Cierra la visita para seguir a pie en la Virgen Blanca.",
+          route.key === "defensa"
+            ? "Ibilbidearen amaiera · Harresiaren lorategia."
+            : "Ibilbidearen amaiera. Itxi bisita Andre Maria Zuriaren plazan jarraitzeko.",
         ),
       );
       return;
@@ -477,10 +551,19 @@ function advance(target = step + 1) {
   $("stage").inert = true;
   if ($("gtRead").open) $("gtRead").close();
   const a = items[step],
-    final = target > 10,
+    final = target >= items.length,
     b = final ? { x: 0, z: 0, cam: atlas.eras[14][6] } : items[target];
+  const via = final
+    ? []
+    : target === step + 1
+      ? b.via || []
+      : target === step - 1
+        ? [...(a.via || [])].reverse()
+        : [];
+  const path = [[a.x, a.z], ...via, [b.x, b.z]],
+    distance = pathLength(path);
   if (!final) step = target;
-  const duration = final ? 4500 : clamp(1850 + Math.hypot(a.x - b.x, a.z - b.z) * 8, 2500, 7100);
+  const duration = final ? 4500 : clamp(1850 + distance * 8, 2500, 7100);
   phase = final ? "closing" : "moving";
   paused = false;
   if (!final)
@@ -488,7 +571,7 @@ function advance(target = step + 1) {
   person.hidden = final;
   line.style.display = final ? "none" : "";
   message();
-  journey = { a, b, time: 0, duration: small.matches ? 1 : duration, final };
+  journey = { a, b, path, distance, time: 0, duration: small.matches ? 1 : duration, final };
   display();
   $("gtYear").textContent = a.era;
   animate(performance.now());
@@ -544,7 +627,7 @@ $("gtDismiss").onclick = () => $("gtList").close();
 $("gtPlay").onclick = toggle;
 $("gtBack").onclick = () => goTo(Math.max(0, step - 1));
 $("gtNext").onclick = () =>
-  phase === "moving" ? select(step) : step === 10 ? advance() : goTo(step + 1);
+  phase === "moving" ? select(step) : step === items.length - 1 ? advance() : goTo(step + 1);
 $("gtExit").onclick = finish;
 // Las fechas de las fotografías son independientes de la época de la escena.
 const archiveStops = {
@@ -557,11 +640,22 @@ const archiveStops = {
 };
 async function showArchive(el, index) {
   el.querySelector("figure")?.remove();
-  if (!archiveStops[index]) return;
+  const previous = route.key;
+  const source = (
+    previous === "defensa"
+      ? {
+          2: "otxanda-museo-1986-05313",
+          3: "santa-maria",
+          4: "francia-portal-rey-99491",
+          5: "correria-14",
+        }
+      : archiveStops
+  )[index];
+  if (!source) return;
   try {
     const { assets } = await import("./src/assets.mjs");
-    if (index !== step || !el.open) return;
-    const photo = assets.refs.find((x) => x.id === archiveStops[index]);
+    if (previous !== route.key || index !== step || !el.open) return;
+    const photo = assets.refs.find((x) => x.id === source);
     if (!photo) return;
     const fig = document.createElement("figure"),
       img = new Image(),
@@ -571,7 +665,8 @@ async function showArchive(el, index) {
     heading.textContent = photo.title[lang] + " · " + photo.date[lang];
     img.alt = photo.caption[lang];
     img.onload = () => {
-      if (index === step && el.open && !el.querySelector("figure")) el.querySelector("p").before(fig);
+      if (previous === route.key && index === step && el.open && !el.querySelector("figure"))
+        el.querySelector("p").before(fig);
     };
     img.src = photo.src;
     caption.append(
@@ -590,6 +685,13 @@ $("gtScript").onclick = () => {
     p = items[step];
   el.querySelector("h2").textContent = p.nombre;
   el.querySelector("p").textContent = p.guion;
+  el.querySelector(".tourArrival")?.remove();
+  if (p.llegada && route.key === "defensa") {
+    const details = document.createElement("div");
+    details.className = "tourArrival over";
+    details.textContent = p.llegada + " " + p.salida;
+    el.querySelector("h2").after(details);
+  }
   showArchive(el, step);
   el.showModal();
   el.scrollTop = 0;
@@ -622,8 +724,8 @@ $("gtFoot").onclick = async () => {
 };
 const discovery = installDiscovery(atlas, (i) => toStreet(null, i));
 $("walkBack").onclick = () => discovery.walk();
-$("almendra").onclick = start;
-window.addEventListener("gt-start", start);
+for (const id of ["almendra", "defensa"]) $(id).onclick = () => start(id);
+window.addEventListener("gt-start", (e) => start(e.detail || "almendra"));
 window.addEventListener("gt-lang", translate);
 window.addEventListener("resize", () => {
   if (guided() && !onStreet() && phase === "audio") step ? atStop() : intro();
@@ -649,26 +751,33 @@ if (await atlas.ready) {
   discovery.restore();
   $("tools").insertBefore($("modes3d"), $("badge"));
   $("modes3d").hidden = false;
-  $("almendra").disabled = true;
-  try {
-    route = await (await fetch(new URL("data/almendra.json", import.meta.url))).json();
-    items = [route.presentacion, ...route.paradas];
-    $("almendra").disabled = false;
-    items.forEach((p, i) => {
-      const b = document.createElement("button");
-      b.title = b.ariaLabel = (i ? number(i) + " · " + p.era + " · " : "") + p.nombre;
-      b.onclick = () => goTo(i);
-      $("gtStops").append(b);
-      const choice = document.createElement("button");
-      choice.textContent = b.title;
-      choice.onclick = () => {
-        $("gtList").close();
-        goTo(i);
-      };
-      $("gtRoute").append(choice);
-    });
-  } catch {
-    $("almendra").disabled = true;
-    notice(tr("Ruta no disponible", "Ibilbidea ez dago erabilgarri"), 4500);
+  const requested = new URLSearchParams(location.search).get("tour");
+  await Promise.all(
+    ["almendra", "defensa"].map(async (key) => {
+      $(key).disabled = true;
+      try {
+        const data = await (await fetch(new URL("data/" + key + ".json", import.meta.url))).json();
+        const defend = key === "defensa";
+        data.key = key;
+        data.short = defend ? "La ciudad que se defendía" : "La almendra";
+        data.label = defend ? data.short : "La almendra · De Gasteiz a ciudad";
+        const all = [data.presentacion, ...data.paradas];
+        for (const stop of all) stop.tour = key;
+        data.duration = defend ? stamp(all.reduce((s, p) => s + p.duracion_s, 0)) : "12:57";
+        catalogue.set(key, data);
+        $(key).disabled = false;
+      } catch {
+        notice(tr("Ruta no disponible", "Ibilbidea ez dago erabilgarri"), 4400);
+      }
+    }),
+  );
+  if (catalogue.size) {
+    const first = catalogue.has(requested)
+      ? requested
+      : catalogue.has("almendra")
+        ? "almendra"
+        : "defensa";
+    setRoute(first);
+    if (requested === first) start(first);
   }
 }

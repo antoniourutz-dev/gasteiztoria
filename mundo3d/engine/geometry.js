@@ -45,6 +45,7 @@ function start(bytes) {
   buf = new Uint32Array(mem, engine.scene(), arr.length);
 }
 function upload(id, c) {
+  keepSurface(id, c);
   let v = c.getContext("2d").getImageData(0, 0, c.width, c.height).data;
   new Uint8Array(mem, engine.texture(id), v.length).set(v);
   if (id > 0) engine.mips(id);
@@ -125,7 +126,7 @@ function extras(create) {
     s.addColorStop(1, j == 1 ? "#543e2d" : "#181f25");
     c.fillStyle = s;
     c.fillRect(0, 0, 512, 512);
-    if(j!==3)glassPatina(c,j);
+    if (j !== 3) glassPatina(c, j);
     if (j == 3) {
       for (let y = -1; y < 11; y++)
         for (let x = -1; x < 10; x++) {

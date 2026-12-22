@@ -66,3 +66,23 @@ El selector del mapa y el recorrido a pie comparten los trazados en `web/src/can
 Las maquetas del quiosco de la Plaza Nueva, sus puestos, los andenes y el quiosco de La Florida se inspiran en las fichas `plaza-nueva`, `plaza-nueva-mercado-1970`, `andenes-estacion-norte-1951-59` y `florida-quiosco-1909` del catálogo local. Son interpretaciones de escala, geometría y fecha, no levantamientos.
 
 Para abrir una ficha directamente usa `/3d?lang=es&era=1812&canton=soledad` o `/3d?lang=es&foto=plaza-nueva`. Prueba la subida, la bajada, el control manual, la vuelta al mismo cantón, el selector de idioma y el enlace Inicio en las tres vistas. Con Playwright disponible, `node mundo3d/tools/cantones.cjs` comprueba la geometría y ambos sentidos en las fases del modelo peatonal del servidor de desarrollo.
+
+## La ciudad que se defendía
+
+La segunda visita se abre en `/3d?lang=es&tour=defensa` o desde Freetours en el paseo. En `web/data/defensa.json` hay una introducción y siete paradas. Se conservan las coordenadas, las distancias de cámara, los guiones y la secuencia de épocas de la documentación. La escena de 1181 sirve de referencia para el asedio de 1199. El atlas muestra un trayecto orientativo entre las paradas sobre la red de calles. No se conoce el itinerario histórico exacto. En el paseo se enlazan las escenas con un fundido y una aproximación corta por suelo libre, sin cambiar al atlas. Se puede omitir la aproximación mediante el ajuste de movimiento reducido del dispositivo.
+
+La escena del jardín interpreta un tramo occidental junto a Correría. La arquería alude a la intervención del siglo XX. El [Ayuntamiento de Vitoria-Gasteiz](https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=u_3033fbb5_15a1c2d0be6__7e4d) distingue ese trabajo del mirador de madera de Villa Suso. Esta maqueta no reproduce los trescientos metros del recorrido ni data la muralla a partir de los arcos.
+
+## Captura de movimiento y luces
+
+La fase avanza con los metros recorridos. Dos ciclos de 48 muestras animan la marcha y la carrera del protagonista. Los peatones comparten la marcha, con sus propias proporciones, velocidad y gestos de oficio. La cinemática inversa mantiene el apoyo del calzado en las pendientes. El salto, las interacciones y los gestos faciales siguen siendo animaciones procedimentales.
+
+The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.
+
+Se han usado las tomas 02_01 y 02_03 de CMU Graphics Lab en la [conversión BVH de Bruce Hahne](https://github.com/una-dinosauria/cmu-mocap/tree/09a07f54f3bbb58797325f009282d0b2048a2871/data/002). Para rehacer el módulo con NumPy y SciPy, ejecuta `python3 mundo3d/tools/mocap.py /ruta/a/002`. Las muestras se expresan en milímetros y milirradianes.
+
+En Luz y clima se alternan Automática, Física y Clásica. Con WebGL 2 acelerado, los exteriores diurnos emplean color lineal, un modelo de reflexión Cook–Torrance con GGX, sombra solar con filtrado PCF y luz ambiente hemisférica. Se estiman relieve y rugosidad de las texturas a partir del albedo. La orientación del sol sigue el reloj de la simulación. No hay trazado de rayos ni calibración fotométrica de cada material. Las habitaciones, la noche y las partículas de lluvia y nieve usan el motor clásico. En dispositivos con WebGL por software se prioriza el motor clásico y se permite probar la luz física.
+
+## Concordancia de las dos vistas
+
+La compilación genera `data/atlas.json` con los contornos que cumplen las tolerancias de centroide y superficie. Para representar los balcones, miradores y ventanas se verifica también la coincidencia de los dos extremos del frente y su sentido. Se descartan los portales marcados para revisión. La malla de terreno del paseo tiene 333 por 366 cotas con separación de tres metros y se funde con el terreno exterior. Los edificios antiguos sin documentación de su época conservan alturas y composiciones aproximadas. El inventario PERI actual no documenta por sí solo sus antecedentes medievales.
