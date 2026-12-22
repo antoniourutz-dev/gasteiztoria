@@ -109,6 +109,13 @@ def spanish(html):
         .replace('>Andre Maria Zuriaren plaza · 1920</span>', '>Plaza de la Virgen Blanca · 1920</span>')
         .replace('href="/atlas-02?lang=eu"','href="/atlas-02?lang=es"'))
 
+def themed(html):
+    # The published place-name catalogue uses HTML's optional head tags.
+    # In that case the first body tag is the end of the document metadata.
+    return re.sub(r'(?=</head\s*>|<body\b)', '<link rel="stylesheet" href="/edition.css">',
+                  html, count=1, flags=re.I)
+
+
 def publish(out):
     publish_audio(out)
     template=(out/'index.html').read_text()
@@ -132,10 +139,10 @@ def publish(out):
     # Apply the same type and visual language to all static and interactive
     # readers, including the atlas, photo essays and bilingual collections.
     for path in out.rglob('*.html'):
-        html=path.read_text()
-        if '</head>' not in html:
-            raise ValueError(f'No document head in {path}')
-        path.write_text(html.replace('</head>', '<link rel="stylesheet" href="/edition.css"></head>', 1))
+        html=themed(path.read_text())
+        if 'href="/edition.css"' not in html:
+            raise ValueError(f'Missing document structure in {path}')
+        path.write_text(html)
 
 
 if __name__=='__main__':

@@ -102,3 +102,7 @@ body.record-page,body.reader,body:has(.citymain){background:var(--paper);color:v
 #kReader .kTop .play-round{display:grid;place-items:center;width:40px;min-height:40px;height:40px;padding:0;flex-shrink:0;background:#ffdfaa;color:var(--deep);border-radius:50%}
 #kReader .kTop .play-round svg{width:21px}
 @media(max-width:440px){#kReader .kTop{gap:2px;padding-inline:10px}#kReader .kTop strong{font-size:13px}#kReader .kTop button{padding-inline:7px}}
+body#top{background:var(--paper);color:var(--deep);font:440 20px/1.58 var(--serif)}
+body#top :is(header,nav),.gt-name :is(.gt-label,.gt-cites,.gt-grade){font-family:var(--sans)}
+body#top :is(h1,h2),.gt-name .gt-title{font-family:var(--serif);font-weight:550;letter-spacing:-.04em}
+body#top h1:after{content:'';display:block;width:60px;margin-top:18px;border-bottom:2px solid var(--rust)}
