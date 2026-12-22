@@ -24,3 +24,6 @@ python3 scripts/build_front.py
 python3 scripts/sanitize_public_output.py
 
 python3 scripts/build_world.py site-output
+
+# Keep the root free for language rewrites before Vercel serves a static index.
+mv site-output/index.html site-output/inicio-eu.html

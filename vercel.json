@@ -107,7 +107,8 @@
       "source": "/",
       "has": [{ "type": "query", "key": "lang", "value": "es" }],
       "destination": "/inicio-es"
-    }
+    },
+    { "source": "/", "destination": "/inicio-eu" }
   ],
   "redirects": [
     {
