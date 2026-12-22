@@ -109,6 +109,8 @@ def build_index(out: Path) -> dict:
             f"{ROUTES['documentos']['es']}/{slug}", f"{ROUTES['documentos']['eu']}/{slug}",
             f"{yr} {r.get('ficha', '')} {guide_tags} {src_txt} {lead_es} {lead_eu}")
 
+    catalogue = out/'discover.json'
+    labels = {(r['kind'],r['id']):r['labels'] for r in json.loads(catalogue.read_text())['rows']} if catalogue.exists() else {}
     # 4. Historical records (~310 places in history-layers.json)
     hl = json.loads((out / 'city/history-layers.json').read_text(encoding='utf-8'))
     for phase in hl['phases']:
@@ -121,7 +123,7 @@ def build_index(out: Path) -> dict:
             add('record', fid, f['name']['es'], f['name']['eu'],
                 per_es, per_eu,
                 f"{ROUTES['records']['es']}/{fid}", f"{ROUTES['records']['eu']}/{fid}",
-                f"{p_es} {p_eu} {fid}")
+                f"{p_es} {p_eu} {fid} "+labels.get(('record',fid),''))
 
     # 5. Stories (25 illustrated album + non-duplicate kaleak + ehun, matching build_collections.py)
     album = _read_js_var(out / 'story-index.js')
@@ -134,7 +136,7 @@ def build_index(out: Path) -> dict:
         per = row.get('period', '')
         add('story', sid, row['title']['es'], row['title']['eu'],
             f'Relato ilustrado · {per}', f'Kontakizun ilustratua · {per}',
-            f'/istorioak/{sid}-es.html', f'/istorioak/{sid}-eu.html', f'{sid} {per}')
+            f'/istorioak/{sid}-es.html', f'/istorioak/{sid}-eu.html', f'{sid} {per} '+labels.get(('album',sid),''))
     for fam in ('kaleak', 'ehun'):
         for grp in _read_js_var(out / f'{fam}-data.js'):
             g_es, g_eu = grp['title']['es'], grp['title']['eu']
@@ -144,7 +146,7 @@ def build_index(out: Path) -> dict:
                     continue
                 seen_stories.add(sid)
                 add('story', sid, s['title']['es'], s['title']['eu'], g_es, g_eu,
-                    f"{ROUTES['stories']['es']}/{sid}", f"{ROUTES['stories']['eu']}/{sid}", sid)
+                    f"{ROUTES['stories']['es']}/{sid}", f"{ROUTES['stories']['eu']}/{sid}", sid+' '+labels.get(('story',sid),''))
 
     # 6. Walks (9 guided walks)
     for w in _read_walks(out / 'walks.js'):

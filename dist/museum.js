@@ -152,18 +152,21 @@ const Museum = (() => {
         if(d.children.length>1)return;
         const body=make('div','','recordBody');
         if(item.history){
-          for(const paragraph of item.history[lang])body.append(make('p',paragraph,'historyText'));
+          item.history[lang].forEach((paragraph,i)=>{
+            if(item.chapter&&i===item.history[lang].length-1)body.append(make('h3',item.chapter[lang]));
+            body.append(make('p',paragraph,'historyText'));
+          });
           body.append(make('small',tr('Mapa y fotografía · ','Mapa eta argazkia · ')+item.note[lang],'mapNote'));
         }else body.append(make('p',item.desc[lang]),make('p',item.context[lang]));
         body.append(make('p',item.look[lang],'tip'));
-        const photo=getFeature(item.id);
-        if(photo){
-          const a=link(photoHash(photo.id)),img=make('img');
+        if(item.gallery)for(const p of item.gallery)body.append(readingPlate(p,lang));
+        else if(getFeature(item.id)){
+          const photo=getFeature(item.id),a=link(photoHash(photo.id)),img=make('img');
           img.loading='lazy';img.src=photoSrc(photo.id);img.alt=photo.caption[lang];
           a.append(img,make('small',photo.title[lang]+' · '+photo.date[lang]+' · '+creditText(photo.author,lang)+' · Photo Araba · '+photo.ref+' · CC BY-NC-SA 4.0'));
           body.append(a);
-          if(['mutatio-mariturri-armentum','termas-romanas-arkaia','muralla','atxa-poblado-yacimiento','hallazgos'].includes(item.id))body.append(make('p',photo.caption[lang]));
-        }else body.append(make('small',tr('Sin fotografía histórica vinculada a esta ficha.','Fitxa honek ez du lotutako argazki historikorik.')));
+        }
+        for(const ref of item.visualRefs||[])body.append(link(ref.url,tr('Ver en el archivo de origen','Ikusi jatorrizko artxiboan')+' · '+ref.title[lang]+' ↗'));
         const actions=make('div','','recordActions');
         const map=link(atlas({place:item.id,layer:'heritage'}),tr('Ver en el atlas','Ikusi atlasean')+' →');
         map.className='actionLink';actions.append(map);
@@ -246,7 +249,7 @@ const Museum = (() => {
         try{
           data=await getHistory();
           entries=new Map(data.phases.flatMap(g=>g.features).map(e=>[e.id,{...e,
-            text:GasteizSearch.clean([e.name,e.desc,e.period,e.context,e.look].flatMap(a=>[a.es,a.eu]).concat(...Object.values(e.history||{})).join(' '))}]));
+            text:GasteizSearch.clean([e.name,e.desc,e.period,e.context,e.look,e.area,e.chapter].filter(Boolean).flatMap(a=>[a.es,a.eu]).concat(...Object.values(e.history||{}).map(v=>e.chapter?v.slice(0,-1):v)).join(' '))}]));
         }catch{
           const retry=make('button',tr('Reintentar','Saiatu berriro'));retry.onclick=()=>records(target);
           by('recordCount').replaceChildren(tr('Fichas no disponibles. ','Fitxak ez daude eskuragarri. '),retry);

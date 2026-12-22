@@ -1,5 +1,7 @@
 """Extend the public, bilingual static catalogue. No network access or draft readers."""
 import ast
+import reading
+import discovery
 from collections import defaultdict
 from html import escape as h, unescape
 import json
@@ -118,12 +120,15 @@ def publish(out, *, story_total=138):
     events=rows('egunez-data.js')
     # The seven shorter views of illustrated subjects stay in the original reader.
     duplicate=set(ast.literal_eval(read('ehun.js').split('const duplicate=new Set(',1)[1].split(');',1)[0]))
-    stories=[r for family in ('kaleak','ehun') for g in rows(family+'-data.js') for r in g['items']
+    families={name:rows(name+'-data.js') for name in ('kaleak','ehun')}
+    stories=[r for family in families for g in families[family] for r in g['items']
              if family!='kaleak' or r['id'] not in duplicate]
     if len(set(r['id'] for r in stories+album))!=story_total: raise ValueError('Story index drift')
     from city_stories import extend
-    additions=extend(out,rows('ehun-data.js'),records,approved)
+    additions=extend(out,families['ehun'],records,approved)
+    reading.story_notes(out,families,records)
     stories=additions+stories
+    discovery.catalogue(out,records,album,stories,families)
     story_total+=len(additions)
     # Parse literal arrays as data, without executing JS.
     raw=read('walks.js').split('const walks=',1)[1].strip().rstrip(';')
@@ -143,7 +148,7 @@ def publish(out, *, story_total=138):
         eu=lang=='eu'
         def t(es,basque):return basque if eu else es
         library=defaultdict(list)
-        def make(kind,key,title,intro,content,original,photo=None):
+        def make(kind,key,title,intro,content,original,photo=None,view=None):
             path=page(kind,lang,key)
             if path in seen:raise ValueError('Duplicate page '+path)
             seen.add(path)
@@ -152,14 +157,16 @@ def publish(out, *, story_total=138):
             if not eu:pairs.append({l:page(kind,l,key) for l in LANGS})
             image=''
             figure=''
+            if view:
+                image=view['path']
+                figure=reading.figure(view,lang,lazy=False)
             if photo:
                 candidate='city/photos/'+photo+'.webp'
                 meta=approved.get(candidate)
                 if meta and meta['license']=='CC BY-NC-SA 4.0' and (out/candidate).is_file():
                     image=candidate
-                    figure=(f'<figure><a href="/?lang={lang}#argazkia/{photo}"><img src="/{image}" alt="{h(picture_titles[photo][lang])}"></a>'
-                            +'<figcaption>'+h(meta['credit'])+' · '+a(meta['source'],'Photo Araba · '+meta['reference'])
-                            +' · '+a('https://creativecommons.org/licenses/by-nc-sa/4.0/',meta['license'])+'</figcaption></figure>')
+                    figure=reading.figure(reading.photograph(meta,pictures[photo]),lang,lazy=False)
+                else:raise ValueError('Missing photograph '+photo)
             content=('<article>'+a(page(kind,lang),'← '+heading)+'<h1>'+h(title)+'</h1>'
                      +a(original,t('Abrir en la aplicación','Ireki aplikazioan')+' →')+figure+content+'</article>')
             intro=' '.join(intro.split())
@@ -168,7 +175,7 @@ def publish(out, *, story_total=138):
             if kind=='walks':
                 html=html.replace('</head>','<script defer src="/route-return.js"></script>\n</head>')
             put(path,social(html,lang,path,title,intro,'Article' if kind in ('stories','events') else 'WebPage',image))
-        picture_titles={p['id']:p['title'] for p in json.loads(read('city/photos.json'))['photos']}
+        pictures={p['id']:p for p in json.loads(read('city/photos.json'))['photos']}
         app='/?lang='+lang
         for story in album:
             paths={l:'/istorioak/'+story['id']+'-'+l for l in LANGS}
@@ -197,12 +204,18 @@ def publish(out, *, story_total=138):
                 body+=para(s['end'][lang])
             for i,section in enumerate(s.get('sections',[])):
                 body+=('<h2>'+h(section[lang])+'</h2>' if i in (0,3,6) else para(section[lang]))
-            body+='<aside>'+para(s['look'][lang])+'</aside>'
+            body+=''.join(reading.figure(p,lang) for p in s.get('gallery',[]))
+            body+='<aside>'+para(s['look'][lang])+'</aside>'+reading.originals(s,lang)
+            if s.get('reading'):
+                block=s['reading']
+                body+='<h2>'+h(block['title'][lang])+'</h2>'+para(block['text'][lang])
+            if s.get('further') and s['further']['id']!=s['place']:
+                body+=para(t('Para comparar','Alderatzeko'))+a(page('records',lang,s['further']['id']),s['further']['name'][lang])
             if s['place'] in records:
                 body+=a(page('records',lang,s['place']),records[s['place']]['name'][lang])
             body+=sources([(u,urlsplit(u).hostname) for u in s['links']],lang)
             if s.get('citation'): body+=para(s['citation'])
-            make('stories',key,s['title'][lang],s['lead'][lang],body,app+'#kaleak/'+key,s.get('photo'))
+            make('stories',key,s['title'][lang],s['lead'][lang],body,app+'#kaleak/'+key,s.get('photo'),s.get('view'))
         for event in events:
             key=event['key']
             date=event['day']
@@ -261,6 +274,8 @@ def publish(out, *, story_total=138):
             path=page(kind,lang)
             intro=title+' · '+str(len(links))+' · Gasteiztoria'
             body='<h1>'+title+'</h1><ul class="directory">'+''.join('<li>'+a(url,label)+'</li>' for url,label in links)+'</ul>'
+            if kind=='stories':
+                body=body.replace('</h1>','</h1>'+discovery.shell('story',lang))
             put(path,social(frame(lang,'',title,intro,body,family=kind),lang,path,title,intro,'CollectionPage'))
 
     from build_digital_visit import generate

@@ -1,7 +1,7 @@
 /* Gasteiztoria PWA Service Worker — Offline-ready walks & resilient static shell */
 'use strict';
 
-const CACHE_NAME = 'gasteiztoria-v3';
+const CACHE_NAME = 'gasteiztoria-v4';
 const CORE_SHELL = [
   '/',
   '/esquina',
@@ -80,7 +80,7 @@ self.addEventListener('fetch', (event) => {
   }
 
   // Static assets: Stale-While-Revalidate
-  if (/\.(css|js|json|webp|svg|woff2|wasm|webmanifest)$/i.test(url.pathname)) {
+  if (/\.(css|js|json|jpg|webp|svg|woff2|wasm|webmanifest)$/i.test(url.pathname)) {
     event.respondWith((async () => {
       const cache = await caches.open(CACHE_NAME);
       const cached = await cache.match(req);

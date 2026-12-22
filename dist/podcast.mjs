@@ -6,7 +6,7 @@ import {keepListening} from './listening.mjs';
 
 const host=window.frameElement?.id==='listening-view' ? parent.gtAudio : null;
 const $ = id => document.getElementById(id);
-const language=()=>view()?.contentDocument?.documentElement.lang || document.documentElement.lang;
+const language=()=>view()?.contentDocument?.documentElement?.lang || document.documentElement.lang;
 const tr = (es, eu) => language()==='es' ? es : eu;
 const byId = id => catalogue.find(e => e.id === Number(id));
 const pad = n => String(n).padStart(2, '0');

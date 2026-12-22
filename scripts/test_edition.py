@@ -74,6 +74,40 @@ def sections(page,base):
             expect(menu).to_have_attribute('aria-expanded','false')
 
 
+def discover(page,base):
+    page.goto(base+'/?lang=es')
+    page.locator('#place-lookup').fill('urketariak')
+    expect(page.locator('.story-matches a').first).to_have_attribute('href','/es/historias/agua-a-domicilio')
+    page.locator('#place-index').click()
+    expect(page.locator('#find-query')).to_have_value('urketariak')
+    expect(page.locator('.find-list li').first).to_contain_text('El agua llegaba en un carro')
+    page.locator('.find-bar button').click()
+    page.select_option('#find-kind','all')
+    page.select_option('#find-area','Adurtza')
+    page.check('#find-photo')
+    expect(page.locator('.find-list img').first).to_be_visible()
+    snapshot(page,'explore')
+    page.locator('.switch').click()
+    expect(page.locator('#find-area')).to_have_value('Adurtza')
+    expect(page.locator('#find-photo')).to_be_checked()
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+    page.goto(base+'/eu/istorioak?topic=leyendas')
+    expect(page.locator('a[href="/eu/istorioak/fantasma-villasuso"]').first).to_be_visible()
+    page.locator('#find-query').fill('qxyzq')
+    expect(page.locator('.find-count')).to_contain_text('Ez dago')
+    page.goto(base+'/es/historias/castilla-bajo-el-agua')
+    expect(page.locator('article .reading-plate img[src*="castilla-inundacion"]')).to_have_count(2)
+    snapshot(page,'flood')
+    page.goto(base+'/es/fichas/casa-juntas-hijosdalgo-elorriaga')
+    expect(page.locator('article img[src="/archivo/59423.jpg"]')).to_be_visible()
+    snapshot(page,'elorriaga')
+    page.goto(base+'/?lang=eu#kaleak/vg-casa-juntas-hijosdalgo-elorriaga')
+    expect(page.locator('#kReader img[src="/archivo/59423.jpg"]')).to_be_attached()
+    page.goto(base+'/eu/istorioak/errekaleor-mundo-mejor')
+    expect(page.locator('article img[src*="errekaleor"]')).to_be_visible()
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+
+
 def history(page,base):
     signed=sample_audio(page)
     page.goto(base+'/?lang=es#podcast/19')
@@ -124,7 +158,7 @@ if __name__=='__main__':
     metadata_only()
     with site() as base,sync_playwright() as pw:
         browser=pw.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH'),args=['--no-sandbox','--disable-dev-shm-usage','--no-proxy-server','--enable-unsafe-swiftshader'])
-        cases=[(daily,390),(sections,320),(sections,1366)]
+        cases=[(discover,320),(discover,1366),(daily,390),(sections,320),(sections,1366)]
         if os.getenv('TEST_AUDIO'):
             cases.extend([(history,390),(world,1366)])
         for case,width in cases:

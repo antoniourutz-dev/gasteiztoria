@@ -66,7 +66,8 @@ def audit(out):
     for group in ('ehun','kaleak'):
         rows = [r for g in data(group+'-data.js') for r in g['items']]
         measure(group,150,((r['id'], [r['lead'],r['body'],r['look']] +
-                            ([r['end']] if group=='ehun' else []) + r.get('sections',[])) for r in rows))
+                            ([r['end']] if group=='ehun' else []) + r.get('sections',[]) +
+                            ([r['reading']['text']] if 'reading' in r else [])) for r in rows))
     measure('calendar',65,((r['key'],[r['body']]) for r in data('egunez-data.js')))
     measure('memory',100,((r.get('place') or r['atlasId'],[r['text']]) for r in data('memory.js')))
     return report

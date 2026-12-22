@@ -142,3 +142,9 @@ Recortes de ejemplares históricos localizados en [Vitoria en fotos](https://vit
 - Heraldo Alavés · 24.12.1906 · 1, 4.
 - La Libertad · 27.12.1917 · 1 / 09.09.1919 · 1 / 02.01.1920 · 4 / 05.08.1920 · 1, 2 / 22.12.1922 · 1.
 - La Crónica Meridional · 17.04.1880 · 1 · Diputación de Almería.
+
+## Imágenes de las fichas y los relatos · Fitxetako eta istorioetako irudiak
+
+Las 31 reproducciones de `dist/archivo/` proceden de [Photo Araba](https://photo.araba.eus/). El [inventario bilingüe](editorial/archivo.json) identifica la ficha, el fondo, la signatura, la fecha de catálogo cuando está disponible, el registro original y la licencia individual. Se conservan las versiones de consulta sin modificar. Las imágenes de Baraibar-Elorza 94729 y 94756 se publican bajo [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Las 29 restantes se publican bajo [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+
+[Inbentario elebidunean](editorial/archivo.json) jaso ditugu Photo Arabako 31 irudien jatorrizko erregistroak, funtsak, signaturak, katalogoko datak eta lizentziak. Kontsultarako kopiak bere horretan gorde ditugu. Irudi bakoitzaren oinean daude jatorrirako esteka eta erabilera baldintzak.

@@ -1,0 +1,405 @@
+{
+  "teatro-amaya-paz": {
+    "path": "archivo/160172.jpg",
+    "source": "https://photo.araba.eus/s/photoaraba/item/160172",
+    "sha256": "03f119b5676d55a92995772c4f46983806b68a6199ef0f617af9662f11a8ecb2",
+    "caption": {
+      "es": "Teatro Amaya, calle de La Paz",
+      "eu": "Amaya antzokia, Bake kalea"
+    },
+    "credit": "Alberto Schommer Koch",
+    "reference": "ES.01059.ATHA.SCH.PC.25603-25608",
+    "date": "1955",
+    "license": "CC BY-NC-SA 4.0"
+  },
+  "cine-ideal-florida": {
+    "path": "archivo/160173.jpg",
+    "source": "https://photo.araba.eus/s/photoaraba/item/160173",
+    "sha256": "4581f6a86f531ce851ebb3e027d5e3e47469ebd802adfd5369b67c7bd025dc10",
+    "caption": {
+      "es": "Ideal Cinema desde Ortiz de Zárate",
+      "eu": "Ideal zinema Ortiz Zarate kaletik"
+    },
+    "credit": "Alberto Schommer Koch",
+    "reference": "ES.01059.ATHA.SCH.PC.25609-25610",
+    "date": "1944",
+    "license": "CC BY-NC-SA 4.0"
+  },
+  "teatro-florida": {
+    "path": "archivo/160174.jpg",
+    "source": "https://photo.araba.eus/s/photoaraba/item/160174",
+    "sha256": "41265a555a43816689eb55c0cc286e371a118229265529a56769381ddb3f9e5a",
+    "caption": {
+      "es": "El Ideal y el Teatro Florida",
+      "eu": "Ideal zinema eta Florida antzokia"
+    },
+    "credit": "Alberto Schommer Koch",
+    "reference": "ES.01059.ATHA.SCH.PC.25611-25612",
+    "date": "1958",
+    "license": "CC BY-NC-SA 4.0"
+  },
+  "teatro-principe-guridi": {
+    "path": "archivo/160175.jpg",
+    "source": "https://photo.araba.eus/s/photoaraba/item/160175",
+    "sha256": "1a7438f49ebed0598b9ebe4672de649a66179906dc031e6254a92a35212b8462",
+    "caption": {
+      "es": "El antiguo Teatro Príncipe",
+      "eu": "Principe antzoki zaharra"
+    },
+    "credit": "Alberto Schommer Koch",
+    "reference": "ES.01059.ATHA.SCH.PC.25613",
+    "date": "1958",
+    "license": "CC BY-NC-SA 4.0"
+  },
+  "perfumeria-ibarrondo-independencia-1951": {
+    "path": "archivo/160249.jpg",
+    "source": "https://photo.araba.eus/s/photoaraba/item/160249",
+    "sha256": "0ba7c5d8b372d593bdf56ded148d4f65de671b8786864f9b281b0814471c4165",
+    "caption": {
+      "es": "Perfumería Ibarrondo en Independencia",
+      "eu": "Ibarrondo lurrin denda Independentzia kalean"
+    },
+    "credit": "Alberto Schommer Koch",
+    "reference": "ES.01059.ATHA.SCH.PC.25906-25907",
+    "date": "1951",
+    "license": "CC BY-NC-SA 4.0"
+  },
+  "policlinica-san-jose-beato-zumarraga": {
+    "path": "archivo/160512.jpg",
+    "source": "https://photo.araba.eus/s/photoaraba/item/160512",
+    "sha256": "d75e78d5071a0072744f2477be70ad75cd92b97c3007bdc713b38463a6e7283b",
+    "caption": {
+      "es": "Construcción de la Policlínica San José",
+      "eu": "San Jose poliklinikaren eraikuntza"
+    },
+    "credit": "Alberto Schommer Koch",
+    "reference": "ES.01059.ATHA.SCH.PC.27515-27522",
+    "date": "1962",
+    "license": "CC BY-NC-SA 4.0"
+  },
+  "muralla-diputacion-18-san-roque": {
+    "path": "archivo/25621.jpg",
+    "source": "https://photo.araba.eus/s/photoaraba/item/25621",
+    "sha256": "96db38880c75a8dbd137fd816b11603acc8c1718733f597ef4d7f4acf2e994db",
+    "caption": {
+      "es": "Herrería desde el cantón de San Roque",
+      "eu": "Errementari kalea San Roke kantoitik"
+    },
+    "credit": "Gonzalo Busto",
+    "reference": "ES.01059.ATHA.GON.CD.0549",
+    "date": "1920–1930",
+    "license": "CC BY-NC-SA 4.0"
+  },
+  "frontones-beti-jai": {
+    "path": "archivo/277894.jpg",
+    "source": "https://photo.araba.eus/s/photoaraba/item/277894",
+    "sha256": "bcba719c2ad50b329d40e416de8c3d693509461d8da8edbb450cce848f242b1f",
+    "caption": {
+      "es": "La inauguración de los frontones de Mendizorrotza",
+      "eu": "Mendizorrotzeko pilotalekuen inaugurazioa"
+    },
+    "credit": "Arabako Foru Aldundia / Diputación Foral de Álava",
+    "reference": "ES.01059.ATHA.DIC.PP.02655-02662",
+    "date": "",
+    "license": "CC BY-NC-SA 4.0"
+  },
+  "cruz-olarizu-vit5": {
+    "path": "archivo/294580.jpg",
+    "source": "https://photo.araba.eus/s/photoaraba/item/294580",
+    "sha256": "2f98fc685c1f7446db1934f369ba3cb691401b4433624dac2d9d1691168a005b",
+    "caption": {
+      "es": "Obras de la cruz de Olarizu",
+      "eu": "Olarizuko gurutzeko lanak"
+    },
+    "credit": "Juan Cortázar",
+    "reference": "ES.01059.ATHA.COR.NP.00011.02-04",
+    "date": "1952",
+    "license": "CC BY-NC-SA 4.0"
+  },
+  "beistegui-hermanos-memoria-calle": {
+    "path": "archivo/33124.jpg",
+    "source": "https://photo.araba.eus/s/photoaraba/item/33124",
+    "sha256": "0743b9b0f87fa9bed667b40e0a926d498d60b9b1f7a280d167967359adbf2bc4",
+    "caption": {
+      "es": "Exterior de Beistegui Hermanos",
+      "eu": "Beistegui Hermanos lantegiaren kanpoaldea"
+    },
+    "credit": "Alberto Schommer Koch",
+    "reference": "ES.01059.ATHA.SCH.PC.13358",
+    "date": "1959",
+    "license": "CC BY-NC-SA 4.0"
+  },
+  "casa-taller-bonilla-1916": {
+    "path": "archivo/33133.jpg",
+    "source": "https://photo.araba.eus/s/photoaraba/item/33133",
+    "sha256": "bf9c865c26e6a2ae96981a3c8d2639bd9063bf260d9351f5e309d6df57b32257",
+    "caption": {
+      "es": "Un tresillo de Muebles Bonilla",
+      "eu": "Bonilla altzari etxeko sofa eta besaulkiak"
+    },
+    "credit": "Alberto Schommer Koch",
+    "reference": "ES.01059.ATHA.SCH.PC.13367",
+    "date": "1952",
+    "license": "CC BY-NC-SA 4.0"
+  },
+  "escuela-jesus-obrero-francia": {
+    "path": "archivo/34575.jpg",
+    "source": "https://photo.araba.eus/s/photoaraba/item/34575",
+    "sha256": "7c3633ac7dcfd5f0d4fa09b2a419248b34fa117c5e624b997b1747d9a1332c3c",
+    "caption": {
+      "es": "Los talleres de Jesús Obrero",
+      "eu": "Jesus Obreroko lantegiak"
+    },
+    "credit": "Alberto Schommer Koch",
+    "reference": "ES.01059.ATHA.SCH.PC.19284-19296",
+    "date": "1952–1953",
+    "license": "CC BY-NC-SA 4.0"
+  },
+  "coloniales-ulibarri-francia-1953": {
+    "path": "archivo/34817.jpg",
+    "source": "https://photo.araba.eus/s/photoaraba/item/34817",
+    "sha256": "4732e3c3ac56fa8396be41ffb73181911fb22daaeb30e4eb2db05478a5b7c251",
+    "caption": {
+      "es": "Coloniales Ulibarri en la calle Francia",
+      "eu": "Coloniales Ulibarri denda Frantzia kalean"
+    },
+    "credit": "Alberto Schommer Koch",
+    "reference": "ES.01059.ATHA.SCH.PC.20284-20293",
+    "date": "1953",
+    "license": "CC BY-NC-SA 4.0"
+  },
+  "iglesia-san-millan-ehari": {
+    "path": "archivo/45459.jpg",
+    "source": "https://photo.araba.eus/s/photoaraba/item/45459",
+    "sha256": "842f061b9e3c0443c25b5b83c5fa569988d252a517de3b5820c59b0b5358d33c",
+    "caption": {
+      "es": "San Millán de Ali y su campanario",
+      "eu": "Ehariko Donemiliaga eta kanpandorrea"
+    },
+    "credit": "Gerardo López de Guereñu",
+    "reference": "ES.01059.ATHA.GUE.CD.00111",
+    "date": "ca. 1940–1960",
+    "license": "CC BY-NC-SA 4.0"
+  },
+  "iglesia-san-juan-bautista-aretxabaleta": {
+    "path": "archivo/46071.jpg",
+    "source": "https://photo.araba.eus/s/photoaraba/item/46071",
+    "sha256": "c7deb7592ffb2ae797d91140fe8e99512822e77bd79a9c6b55951be310be30c3",
+    "caption": {
+      "es": "San Juan Bautista de Aretxabaleta",
+      "eu": "Aretxabaletako San Joan Bataiatzailea"
+    },
+    "credit": "Gerardo López de Guereñu",
+    "reference": "ES.01059.ATHA.GUE.CD.00403",
+    "date": "ca. 1940–1960",
+    "license": "CC BY-NC-SA 4.0"
+  },
+  "crucero-iturriberri-ehari-vit73": {
+    "path": "archivo/55210.jpg",
+    "source": "https://photo.araba.eus/s/photoaraba/item/55210",
+    "sha256": "4121bbd4318d1cbfb94f4a1658d4dbcadf001a801e9550a4832b660753f878ee",
+    "caption": {
+      "es": "El crucero de Ali",
+      "eu": "Ehariko gurutzea"
+    },
+    "credit": "Gerardo López de Guereñu",
+    "reference": "ES.01059.ATHA.GUE.CD.05243",
+    "date": "ca. 1940–1960",
+    "license": "CC BY-NC-SA 4.0"
+  },
+  "crucero-ninive-armentia-vit43": {
+    "path": "archivo/55214.jpg",
+    "source": "https://photo.araba.eus/s/photoaraba/item/55214",
+    "sha256": "bd2f01efa471a1d2701518f503c957b59afe57cbda53b0b3b9b6b96b03292965",
+    "caption": {
+      "es": "Gradas del crucero de Armentia",
+      "eu": "Armentiako gurutzearen mailak"
+    },
+    "credit": "Gerardo López de Guereñu",
+    "reference": "ES.01059.ATHA.GUE.CD.05247",
+    "date": "ca. 1940–1960",
+    "license": "CC BY-NC-SA 4.0"
+  },
+  "casa-palacio-diputacion-1844": {
+    "path": "archivo/58070.jpg",
+    "source": "https://photo.araba.eus/s/photoaraba/item/58070",
+    "sha256": "335756e6054632c6afaad2bcc6e9d8965fd798ccd697b3e037b228e078b6755e",
+    "caption": {
+      "es": "El pórtico de la Diputación Foral",
+      "eu": "Foru Aldundiaren arkupea"
+    },
+    "credit": "Gerardo López de Guereñu",
+    "reference": "ES.01059.ATHA.GUE.CD.15977",
+    "date": "ca. 1940–1960",
+    "license": "CC BY-NC-SA 4.0"
+  },
+  "casa-aduana-landazuri": {
+    "path": "archivo/59397.jpg",
+    "source": "https://photo.araba.eus/s/photoaraba/item/59397",
+    "sha256": "a05ad1eb68ee22ccf21f34cf80b233f3271d89c95d177b2daba9b56908bb7408",
+    "caption": {
+      "es": "Escudo de la casa Landázuri Romarate",
+      "eu": "Landazuri Romarate etxeko armarria"
+    },
+    "credit": "Gerardo López de Guereñu",
+    "reference": "ES.01059.ATHA.GUE.CD.09609",
+    "date": "ca. 1940–1960",
+    "license": "CC BY-NC-SA 4.0"
+  },
+  "casa-juntas-hijosdalgo-elorriaga": {
+    "path": "archivo/59423.jpg",
+    "source": "https://photo.araba.eus/s/photoaraba/item/59423",
+    "sha256": "feecb0b485ce985046aa08b765daa9008d933281abe9ab7f2b6eb761c1ceb893",
+    "caption": {
+      "es": "El escudo sobre el portón de la Casa de Juntas de Elorriaga",
+      "eu": "Elorriagako Batzar Etxeko ate gaineko armarria"
+    },
+    "credit": "Gerardo López de Guereñu",
+    "reference": "ES.01059.ATHA.GUE.CD.12910",
+    "date": "ca. 1940–1960",
+    "license": "CC BY-NC-SA 4.0"
+  },
+  "casa-gobeo-caicedo": {
+    "path": "archivo/59505.jpg",
+    "source": "https://photo.araba.eus/s/photoaraba/item/59505",
+    "sha256": "83667de8369e33aa4edd3ce8bac5979de8495f7e293771ad420219d1808147cd",
+    "caption": {
+      "es": "Escudo de Pintorería, 68",
+      "eu": "Pintore kaleko 68ko armarria"
+    },
+    "credit": "Gerardo López de Guereñu",
+    "reference": "ES.01059.ATHA.GUE.CD.09615",
+    "date": "ca. 1940–1960",
+    "license": "CC BY-NC-SA 4.0"
+  },
+  "convento-carmelitas-betono-idarte": {
+    "path": "archivo/62262.jpg",
+    "source": "https://photo.araba.eus/s/photoaraba/item/62262",
+    "sha256": "9f2d0de67922cbd4739e21bd3e0484294457adbd97cdc7fe2e9c03d26d8c0ba8",
+    "caption": {
+      "es": "Iglesia de las Carmelitas de Betoño",
+      "eu": "Betoñuko karmeldarren eliza"
+    },
+    "credit": "Gerardo López de Guereñu",
+    "reference": "ES.01059.ATHA.GUE.CD.16018",
+    "date": "ca. 1940–1960",
+    "license": "CC BY-NC-SA 4.0"
+  },
+  "iglesia-san-miguel-askartza": {
+    "path": "archivo/62342.jpg",
+    "source": "https://photo.araba.eus/s/photoaraba/item/62342",
+    "sha256": "d3dbc3e95f1cca1c6fcd3e48efb65e4bb67558a03c55044cc7fd9213d36e7fa2",
+    "caption": {
+      "es": "La bóveda de San Miguel de Askartza",
+      "eu": "Askartzako San Migelen ganga"
+    },
+    "credit": "Gerardo López de Guereñu",
+    "reference": "ES.01059.ATHA.GUE.CD.12865",
+    "date": "ca. 1940–1960",
+    "license": "CC BY-NC-SA 4.0"
+  },
+  "palacio-alava-velasco-zapateria": {
+    "path": "archivo/66286.jpg",
+    "source": "https://photo.araba.eus/s/photoaraba/item/66286",
+    "sha256": "3ac8bf3aeadb0dcd65f5f88dd0c2eca28f27f7cdb55fe69bca615fc317402f9b",
+    "caption": {
+      "es": "La antigua plaza de la Leña o de Santo Domingo",
+      "eu": "Antzinako Egur plaza edo Santo Domingo plaza"
+    },
+    "credit": "Gerardo López de Guereñu",
+    "reference": "ES.01059.ATHA.GUE.CD.14384",
+    "date": "ca. 1940–1960",
+    "license": "CC BY-NC-SA 4.0"
+  },
+  "iglesia-san-esteban-betono": {
+    "path": "archivo/66393.jpg",
+    "source": "https://photo.araba.eus/s/photoaraba/item/66393",
+    "sha256": "97ebb7c59033b4984795c4e87d4e27bbf1c32f5cf4b5caf9c23708d52e88fa1a",
+    "caption": {
+      "es": "Portada de San Esteban de Betoño",
+      "eu": "Betoñuko Done Ezteberen portada"
+    },
+    "credit": "Gerardo López de Guereñu",
+    "reference": "ES.01059.ATHA.GUE.CD.06662",
+    "date": "ca. 1940–1960",
+    "license": "CC BY-NC-SA 4.0"
+  },
+  "casa-corcuera": {
+    "path": "archivo/67656.jpg",
+    "source": "https://photo.araba.eus/s/photoaraba/item/67656",
+    "sha256": "836b8792d1e02c1d78b54a88353bba6dd577a6052f9baa99b408e90ac4067ebb",
+    "caption": {
+      "es": "Escudo de la casa de Corcuera",
+      "eu": "Corcuera etxeko armarria"
+    },
+    "credit": "Gerardo López de Guereñu",
+    "reference": "ES.01059.ATHA.GUE.CD.09595",
+    "date": "ca. 1940–1960",
+    "license": "CC BY-NC-SA 4.0"
+  },
+  "casa-uriarte-uribe": {
+    "path": "archivo/67660.jpg",
+    "source": "https://photo.araba.eus/s/photoaraba/item/67660",
+    "sha256": "320783a1325fcd4400977204b2421320ab9c78de9dbea549e73444e0c9ca6124",
+    "caption": {
+      "es": "Escudo del mayorazgo de Uriarte",
+      "eu": "Uriarte maiorazkoaren armarria"
+    },
+    "credit": "Gerardo López de Guereñu",
+    "reference": "ES.01059.ATHA.GUE.CD.09596",
+    "date": "ca. 1940–1960",
+    "license": "CC BY-NC-SA 4.0"
+  },
+  "palacio-marques-alameda-herreria": {
+    "path": "archivo/67665.jpg",
+    "source": "https://photo.araba.eus/s/photoaraba/item/67665",
+    "sha256": "2e306f4ae3ef79e02b70febb7976fd1ce8b6a91fa65c9abe4a5ed053b0975094",
+    "caption": {
+      "es": "El escudo de la esquina del palacio del marqués de la Alameda",
+      "eu": "Alamedako markesaren jauregiko izkinako armarria"
+    },
+    "credit": "Gerardo López de Guereñu",
+    "reference": "ES.01059.ATHA.GUE.CD.09610",
+    "date": "ca. 1940–1960",
+    "license": "CC BY-NC-SA 4.0"
+  },
+  "puente-historico-astegieta-vit59": {
+    "path": "archivo/68618.jpg",
+    "source": "https://photo.araba.eus/s/photoaraba/item/68618",
+    "sha256": "ccaed80113fb0c9237f5da055ecdaa9620e26ed8a55aca2500321471c82ab7f2",
+    "caption": {
+      "es": "Los cinco arcos del puente de Astegieta",
+      "eu": "Astegietako zubiaren bost arkuak"
+    },
+    "credit": "Gerardo López de Guereñu",
+    "reference": "ES.01059.ATHA.GUE.CD.15353",
+    "date": "ca. 1940–1960",
+    "license": "CC BY-NC-SA 4.0"
+  },
+  "iglesia-santa-eulalia-berroztegieta": {
+    "path": "archivo/94729.jpg",
+    "source": "https://photo.araba.eus/s/photoaraba/item/94729",
+    "sha256": "799c848c789f8a04867d2e25043e6bc54b0268515e7d9fc2ab891ee69b409376",
+    "caption": {
+      "es": "Santa Eulalia de Berrosteguieta",
+      "eu": "Berroztegietako Santa Eulalia"
+    },
+    "credit": "Baraibar-Elorza",
+    "reference": "ES.01059.ATHA.BAR.NV.015.046",
+    "date": "1890–1920",
+    "license": "CC BY 4.0"
+  },
+  "iglesia-san-pedro-gardelegi": {
+    "path": "archivo/94756.jpg",
+    "source": "https://photo.araba.eus/s/photoaraba/item/94756",
+    "sha256": "7a4cbe93edd89189c4b5551c6ba23550266ee496de107592f1073a1558748fe9",
+    "caption": {
+      "es": "San Pedro de Gardelegi",
+      "eu": "Gardelegiko San Pedro"
+    },
+    "credit": "Baraibar-Elorza",
+    "reference": "ES.01059.ATHA.BAR.NV.015.018",
+    "date": "1890–1920",
+    "license": "CC BY 4.0"
+  }
+}

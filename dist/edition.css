@@ -106,3 +106,47 @@ body#top{background:var(--paper);color:var(--deep);font:440 20px/1.58 var(--seri
 body#top :is(header,nav),.gt-name :is(.gt-label,.gt-cites,.gt-grade){font-family:var(--sans)}
 body#top :is(h1,h2),.gt-name .gt-title{font-family:var(--serif);font-weight:550;letter-spacing:-.04em}
 body#top h1:after{content:'';display:block;width:60px;margin-top:18px;border-bottom:2px solid var(--rust)}
+
+/* Facsimiles in static and inline readers. The pin refers to the place, not to the camera. */
+.reading-plate{margin:1.55rem 0;min-width:0}
+.reading-plate>a:first-child{display:block;position:relative;overflow:hidden;background:#ece7da;color:var(--green)}
+.reading-plate a img{display:block;margin:auto;width:100%;height:auto;max-height:68vh;object-fit:contain}
+.reading-plate figcaption{display:block;margin:.7rem 0;font:470 14px/1.6 var(--sans);color:var(--muted);overflow-wrap:anywhere}
+.reading-plate figcaption strong{color:var(--rust)}
+.reading-plate figcaption a{text-underline-offset:.2em;color:inherit}
+body .reading-plate a.air-plate{width:min(100%,54vh);margin:auto;box-shadow:0 0 0 1px var(--line);border:0}
+body .reading-plate a.air-plate img{max-height:none;width:100%;height:auto;padding:0!important;margin:0;transform-origin:var(--x) var(--y);transform:scale(2.4)}
+.reading-plate .air-plate:after{position:absolute;content:"";top:var(--y);left:var(--x);transform:translate(-50%,-50%);width:14px;height:14px;background:#a53718;border:3px solid white;border-radius:100%;box-shadow:0 0 0 7px #8128004a,0 1px 5px #000b}
+.record-page .chapter{margin-top:2rem;padding:1.5rem clamp(16px,3vw,32px);background:#eeeadd;color:var(--deep);border-top:3px solid var(--rust)}
+.record-page .chapter h2{margin:.25rem 0}
+.record-page .chapter p{font:420 clamp(19px,1.52vw,22px)/1.52 var(--serif)}
+.record-page .chapter summary{font:650 16px/1.55 var(--sans);padding:.5rem 0;cursor:pointer}
+
+.explore-collection{display:inline-block;padding:8px 0 16px;font:640 16px var(--sans);text-underline-offset:5px;color:var(--green)}
+.record-page main#content.discover-ready{max-width:1020px}
+.discover-ready> :not(h1,#discover){display:none!important}
+#discover{font:500 16px/1.45 var(--sans)}
+.find-info{color:var(--muted);max-width:68ch}
+.find-panel{background:#eeeadd;padding:clamp(14px,2.1vw,26px);border-top:3px solid var(--rust)}
+.find-controls,.find-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.find-panel :is(input[type=search],select){width:100%;min-height:44px;font:520 16px var(--sans);padding:.6rem;border:1px solid #c1bdaf;color:var(--deep);border-radius:5px;background:#fffef9}
+.find-panel input[type=search]{font-size:18px;padding:14px 18px;margin:0 0 16px}
+.find-panel label{font:640 14px/1.4 var(--sans);min-width:0}
+.find-panel select{display:block;margin-top:5px;text-overflow:ellipsis}
+.find-bar,.find-bar label{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.find-bar{margin-top:12px;justify-content:space-between}
+.find-bar input{accent-color:var(--green);height:18px;width:18px;margin:0}
+.find-bar button,.find-more{min-height:44px;cursor:pointer;font:680 15px var(--sans);border:0}
+.find-bar button{color:var(--rust);background:none;text-decoration:underline;text-underline-offset:4px;padding:0}
+.find-count{font:650 16px var(--sans);margin-top:1.75rem}
+.record-page ul.find-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;padding:0;list-style:none}
+.record-page .find-list li{margin:0;border-top:1px solid var(--line)}
+.find-list a{display:flex;align-items:center;gap:16px;min-height:120px;padding:17px 0;text-decoration:none}
+.find-list a:hover strong{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.16em}
+.find-list img{flex:none;width:24%;height:auto;aspect-ratio:1.24;object-fit:cover;border-radius:4px}
+.find-list strong{display:block;margin:6px 0 2px;color:var(--deep);font:530 clamp(23px,2vw,27px)/1.07 var(--serif);letter-spacing:-.02em}
+.find-list small{font:700 12px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--rust)}
+.find-list span span{font-size:14px;color:var(--muted)}
+.find-more{background:var(--green);color:white;padding:12px 24px;border-radius:5px}
+@media(max-width:850px){.find-controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.record-page ul.find-list{grid-template-columns:1fr}}
+@media(max-width:540px){.find-list a{gap:12px}.find-panel input[type=search]{font-size:16px;padding:.65rem}.find-panel select{font-size:15px}.find-bar{gap:2px}.find-bar label{min-height:40px}}

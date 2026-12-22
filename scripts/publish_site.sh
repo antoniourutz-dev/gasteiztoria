@@ -12,9 +12,10 @@ python3 scripts/build_memory.py
 python3 scripts/build_texts.py
 python3 scripts/build_long_texts.py
 python3 scripts/build_toponyms.py
-python3 scripts/editorial_quality.py site-output
 python3 scripts/check_record_pages.py
 python3 scripts/build_collections.py
+python3 scripts/editorial_quality.py site-output
+python3 scripts/check_reading.py site-output
 python3 scripts/build_documentos.py
 python3 scripts/build_daily.py
 python3 scripts/build_evolution.py

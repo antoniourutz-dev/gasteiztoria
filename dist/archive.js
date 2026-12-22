@@ -386,8 +386,8 @@
   },true);
 
   // The atlas and archive use the same bilingual aliases and catalog identifiers.
-  const stories = Ehun.ordered.map(s => ({s, head:normal([both(s.name),both(s.title),both(s.period),s.start,...(s.aliases||[])].join(' ')),
-    body:normal([s.lead,s.body,s.end,...(s.sections||[])].map(both).join(' '))}));
+  const stories = Ehun.ordered.map(s => ({s, head:normal([both(s.name),both(s.title),both(s.period),s.start,s.searchLabels,...(s.aliases||[])].join(' ')),
+    body:normal([s.lead,s.body,s.end,s.reading?.text,...(s.sections||[])].map(both).join(' '))}));
   const read = path => fetch(path).then(r => { if (!r.ok) throw Error(path); return r.json(); });
   let globalExtras = [];
   function loadPlaces() {

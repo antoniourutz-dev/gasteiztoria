@@ -10,6 +10,8 @@ import re
 from html import escape as esc
 from pathlib import Path
 from urllib.parse import urlsplit
+import reading
+import discovery
 from build_monument_guides import apply_atlas_guides, load_guides, render_image, render_sections, render_summary
 
 ORIGIN = os.environ.get('SITE_ORIGIN', 'https://gasteiztoria.vercel.app').rstrip('/')
@@ -35,6 +37,7 @@ PILLARS = [
         ('#lehen','Antes y ahora','Lehen eta orain')]),
     ('Historias','Istorioak',[
         ('#istorioak','Historias','Istorioak'),
+        ('records','Buscar por barrio o tema','Bilatu auzoka edo gaika'),
         ('#podcast','Pódcast','Podcastak'),
         ('documentos','Documentos que hicieron la ciudad','Hiriak egin zituzten dokumentuak')]),
     ('Archivo','Artxiboa',[
@@ -102,9 +105,9 @@ def nav(lang=None):
             elif path=='/esquina':
                 href=f'/esquina?lang={lang}' if lang else '/esquina?lang=eu'
                 attr='' if lang else ' data-lang-es-href="/esquina?lang=es"'
-            elif path=='documentos':
-                href=ROUTES['documentos'][lang] if lang else ROUTES['documentos']['eu']
-                attr='' if lang else f' data-lang-es-href="{ROUTES["documentos"]["es"]}"'
+            elif path in ('documentos','records'):
+                href=ROUTES[path][lang] if lang else ROUTES[path]['eu']
+                attr='' if lang else f' data-lang-es-href="{ROUTES[path]["es"]}"'
             else:
                 href=f'/?lang={lang}{path}' if lang else path
                 attr=''
@@ -185,7 +188,18 @@ def record(lang,phase,row,sources,photo,names,guide=None,route_return=False):
 <figcaption>{esc(item['caption'][lang])} {esc(item['date'][lang])} · {esc(credit)} ·
 <a href="{esc(asset['source'])}">Photo Araba · {esc(asset['reference'])}</a> ·
 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">{esc(asset['license'])}</a></figcaption></figure>"""
-    guide_summary=render_summary(lang,guide) if guide else ''.join('<p>'+esc(p)+'</p>' for p in text)
+    plates=row.get('gallery',[])
+    secondary=''
+    if plates:
+        # Keep the curated lead of a monument guide; skip identical images.
+        remaining=[p for p in plates if p['path']!=image]
+        if not figure:
+            first,*remaining=plates
+            figure=reading.figure(first,lang,lazy=False)
+            image=first['path']
+        secondary=''.join(reading.figure(p,lang) for p in remaining)
+    paragraphs=text[:-1] if 'chapter' in row else text
+    guide_summary=render_summary(lang,guide) if guide else ''.join('<p>'+esc(p)+'</p>' for p in paragraphs)
     guide_sections=render_sections(lang,guide) if guide else ''
     era3d=PHASE_3D_ERA.get(phase['id'],'1888')
     anchor=row.get('anchor')
@@ -236,7 +250,10 @@ def record(lang,phase,row,sources,photo,names,guide=None,route_return=False):
 {guide_summary + atlas_link + figure if guide else atlas_link + figure + guide_summary}
 {guide_sections}
 {names}
+{secondary}
 <aside><strong>{t('En qué fijarse','Zeri erreparatu')}</strong><p>{val('look')}</p></aside>
+{reading.originals(row,lang)}
+{reading.crosslinks(row,lang,BASE[lang])}
 <p class="note">{t('Mapa y fotografía','Mapa eta argazkia')} · {val('note')}</p>
 <h2>{t('Fuentes','Iturriak')}</h2>{evidence_box}<ul>{''.join(refs)}</ul>
 <a class="return" href="/?lang={lang}&amp;ref={slug}#bibliografia">{t('Consultar bibliografía','Kontsultatu bibliografia')} →</a>
@@ -275,6 +292,8 @@ def publish_records(out,links,snippets):
         raise ValueError('Invalid public record routes')
     guides=load_guides(out,ids)
     apply_atlas_guides(out,atlas,guides)
+    if photos['photos']:
+        reading.connect(out,atlas,photos,assets,guides)
     route_return=(out/'route-return.js').is_file()
     count=0
     for lang,base in BASE.items():
@@ -284,7 +303,7 @@ def publish_records(out,links,snippets):
         collection='Explorar la colección con filtros' if lang=='es' else 'Arakatu bilduma iragazkiekin'
         intro=(f'{len(ids)} fichas de Vitoria-Gasteiz por época, con mapas y fuentes.' if lang=='es'
                else f'Gasteizko {len(ids)} historia fitxa garaika, mapekin eta iturriekin.')
-        index=[f'<h1>{title}</h1><p>{intro}</p><a class="atlas-btn" href="/?lang={lang}#bilduma">{collection} →</a>']
+        index=[f'<h1>{title}</h1>{discovery.shell("record",lang)}<p>{intro}</p><a class="atlas-btn" href="/?lang={lang}#bilduma">{collection} →</a>']
         for phase in atlas['phases']:
             index.append('<h2>'+esc(phase['name'][lang])+'</h2><ul class="directory">')
             for row in phase['features']:
@@ -333,7 +352,7 @@ def publish_records(out,links,snippets):
     patch('index.html',marker,'<script defer src="/record-routes.js"></script>'+marker)
     patch('index.html','<noscript>',f'<noscript><p class="wrap"><a href="{BASE["es"]}">Fichas históricas</a> · <a href="{BASE["eu"]}">Historia fitxak</a></p>')
     marker='<a class="gt-index-link" id="namesIndex"'
-    patch('index.html',marker,f'<a class="gt-index-link" id="recordsIndex" href="{BASE["eu"]}" data-es="Índice por épocas →">Aurkibidea garaika →</a> '+marker)
+    patch('index.html',marker,f'<a class="gt-index-link" id="recordsIndex" href="{BASE["eu"]}" data-es="Filtrar por barrio, época y fotografía →">Iragazi auzoka, garaika eta argazkien arabera →</a> '+marker)
     manifest['recordPages']=dict(paths=BASE,perLanguage=len(ids),pages=count,edition=manifest['texts']['edition'])
     (out/'origen-publicacion.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2))
     print('Static historical records:',count)

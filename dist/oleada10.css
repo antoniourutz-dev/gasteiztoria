@@ -162,7 +162,7 @@ footer .wrap:not(.foot-index) a{min-height:44px;display:inline-flex;align-items:
 }
 @media(max-width:355px){.enter-world{font-size:13px}.oleada-cta{font-size:14px}.oleada-cta small{font-size:11px}}
 
-#place-hits .street-comparison{padding:10px 0}
-#place-hits .street-comparison b{display:block;color:var(--rust);font:700 12px/1.5 var(--sans);letter-spacing:.07em;text-transform:uppercase}
-#place-hits .street-comparison a{margin-right:14px}
+#place-hits :is(.street-comparison,.story-matches){padding:10px 0}
+#place-hits :is(.street-comparison,.story-matches) b{display:block;color:var(--rust);font:700 12px/1.5 var(--sans);letter-spacing:.07em;text-transform:uppercase}
+#place-hits :is(.street-comparison,.story-matches) a{margin-right:14px}
 #buscar-ficha label{text-wrap:balance}

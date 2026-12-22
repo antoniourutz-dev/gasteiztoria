@@ -16,7 +16,7 @@ const Ehun=(()=>{
   year:s.start??(s.end?s.sortYear:s.id==='espetxea'?1879:Number(s.date.es.match(/\d{4}/)?.[0]||0))})));
  const find=id=>catalog.find(s=>s.id===id);
  const featured=['espetxea','vg-magdalena','naiperas','lasarte','vg-estadio-mendizorrotza','azoka','loma','museos','san-prudentzio','ihurre','vg-teatro-principal','ochoa','vg-virgen-blanca','zaramaga','vg-portalon','vg-florida','vg-cine-samaniego-1959','vg-casa-dehesa-olarizu-1727','vg-muralla','vg-florida-wynton-marsalis-jazz-2006'];
- const recent=['angel-santa-isabel','modistas-1917','luces-principal'].filter(find);
+ const recent=['errekaleor-mundo-mejor','agua-a-domicilio','castilla-bajo-el-agua','fantasma-villasuso','dos-mensajeros','angel-santa-isabel','modistas-1917','luces-principal'].filter(find);
  featured.splice(1,0,...recent);
  const ordered=[...featured.map(find),...catalog.filter(s=>!featured.includes(s.id))];
  const href=(s,l)=>s.cover?'istorioak/'+s.id+'-'+l+'.html':'#kaleak/'+s.id;
@@ -137,7 +137,7 @@ const Ehun=(()=>{
  }
  function list(l,q,n,normalize){
   const eu=l==='eu',group=byId('bookGroup').value;
-  const matches=ordered.filter(s=>(!group||group===s.group)&&(!q||[s.name,s.title,s.lead,s.body,s.end,...(s.documents||[]).flatMap(d=>[d.title,d.note]),...egunezData.filter(e=>e.story===s.id).flatMap(e=>[e.title,e.body]),...(s.sections||[])].filter(Boolean).some(v=>Object.values(v).some(x=>normalize(x).includes(q)))||normalize([s.period?.[l]||s.period,s.start,...(s.aliases||[])].join(' ')).includes(q)));
+  const matches=ordered.filter(s=>(!group||group===s.group)&&(!q||[s.name,s.title,s.lead,s.body,s.end,s.reading?.text,...(s.documents||[]).flatMap(d=>[d.title,d.note]),...egunezData.filter(e=>e.story===s.id).flatMap(e=>[e.title,e.body]),...(s.sections||[])].filter(Boolean).some(v=>Object.values(v).some(x=>normalize(x).includes(q)))||normalize([s.period?.[l]||s.period,s.start,s.searchLabels,...(s.aliases||[])].join(' ')).includes(q)));
   if(byId('storyOrder').value==='years')matches.sort((a,b)=>(a.year??Infinity)-(b.year??Infinity));
   if(byId('storyOrder').value==='recent')matches.sort((a,b)=>b.year-a.year);
   if(byId('storyOrder').value==='az')matches.sort((a,b)=>a.title[l].localeCompare(b.title[l],l));

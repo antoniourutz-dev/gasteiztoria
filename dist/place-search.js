@@ -93,6 +93,29 @@
         if(!hits.length||hits[0][1]<5)list.prepend(entry);
         else list.firstChild.after(entry);
       }
+      const matches=Ehun.ordered.map(entry=>{
+        const title=norm(Object.values(entry.title).join(' '));
+        const meta=norm([entry.searchLabels||'',...Object.values(entry.name),...(entry.aliases||[])].join(' '));
+        const body=norm([entry.lead,entry.body,entry.end].filter(Boolean).flatMap(Object.values).join(' '));
+        const score=title.includes(q)?3:terms.every(t=>title.includes(t)||meta.includes(t))?2:
+          terms.every(t=>title.includes(t)||meta.includes(t)||body.includes(t))?1:0;
+        return {entry,score};
+      }).filter(m=>m.score).sort((a,b)=>b.score-a.score);
+      if(matches.length){
+        const li=document.createElement('li'),heading=document.createElement('b');
+        li.className='story-matches';
+        heading.textContent=(l==='es'?'Historias':'Istorioak')+' · '+matches.length;
+        li.append(heading);
+        for(const {entry} of matches.slice(0,3)){
+          const a=document.createElement('a');
+          a.textContent=entry.title[l]+'\u00a0→';
+          a.href=entry.cover?'/istorioak/'+entry.id+'-'+l:(l==='es'?'/es/historias/':'/eu/istorioak/')+entry.id;
+          li.append(a);
+        }
+        if(!hits.length||hits[0][1]<5)list.prepend(li);else list.firstChild.after(li);
+        if(!hits.length)status.textContent=l==='es'?'Historias encontradas':'Aurkitutako istorioak';
+      }
+      index.href=base()+(list.childElementCount?'?'+new URLSearchParams({q:input.value,kind:'all'}):'');
       list.hidden=!list.childElementCount;
     } catch { if (ticket===sequence) { status.textContent=messages.fail; panel.classList.add('unavailable'); } }
   }

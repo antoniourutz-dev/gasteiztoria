@@ -1,0 +1,852 @@
+[
+  {
+    "places": [
+      "hallazgos",
+      "muralla",
+      "escuelas",
+      "plaza-santa-maria",
+      "fray",
+      "santa",
+      "catedral-vieja"
+    ],
+    "title": {
+      "es": "Bajo la ciudad",
+      "eu": "Hiriaren azpian"
+    },
+    "text": {
+      "es": "La plaza de Santa María permite leer la colina de dos maneras. A ras de suelo, los nombres de las calles dibujan un recorrido en torno a la catedral. Bajo el pavimento, los restos de viviendas y defensas sitúan en ese mismo espacio una aldea anterior al fuero de 1181. Una fecha jurídica y una fecha de ocupación responden a preguntas distintas.",
+      "eu": "Santa Maria plazak muinoa bi eratara irakurtzeko aukera ematen du. Kalean, izenek katedralaren inguruko ibilbidea marrazten dute. Zoladuraren azpian, etxe eta defentsen aztarnek erakusten dute bazela han herrixka bat 1181eko foruaren aurretik. Forua noiz eman zuten eta jendea noiz hasi zen bertan bizitzen bi galdera desberdin dira."
+    }
+  },
+  {
+    "places": [
+      "atxa-poblado-yacimiento",
+      "termas-romanas-arkaia",
+      "mutatio-mariturri-armentum",
+      "bibat-arqueologia-mangado-2009"
+    ],
+    "title": {
+      "es": "Viajar antes de Vitoria",
+      "eu": "Gasteiz sortu aurreko bidaiak"
+    },
+    "text": {
+      "es": "Entre Mariturri y Arkaia se puede reconstruir un viaje romano a partir de dos necesidades del camino. La estación de Mariturri atendía a las caballerías. Las termas de Arkaia muestran la inversión necesaria para calentar agua y disponer de un baño. En Atxa, junto al Zadorra, se distinguen además dos ocupaciones sucesivas en un mismo alto.",
+      "eu": "Mariturritik Arkaiara, erromatarren garaiko bidaia baten bi behar antzeman daitezke. Mariturriko geltokian zaldiez arduratzen ziren. Arkaiako termetan ikus daiteke zenbat lan eskatzen zuen ura berotu eta bainua prestatzeak. Atxan, Zadorra ondoan, beste aztarna bat dago. Bi garaitan erabili zuten muino bera."
+    }
+  },
+  {
+    "places": [
+      "correria",
+      "zapateria",
+      "herreria",
+      "cuchilleria",
+      "pintoreria",
+      "burulleria",
+      "portalon",
+      "casa-cordon"
+    ],
+    "title": {
+      "es": "Del taller al mercado",
+      "eu": "Lantegitik azokara"
+    },
+    "text": {
+      "es": "Para reconstruir una jornada de mercado conviene leer las calles en las dos direcciones. A lo largo de la pendiente se sucedían los oficios que todavía nombran las vías. Al cruzarlas por los cantones se pasaba de un producto a otro. En Cuchillería, la Casa del Cordón conserva en una misma parcela una torre anterior y la casa de una familia de comerciantes.",
+      "eu": "Azoka egun bat irudikatzeko, bi norabidetan irakur daitezke kaleak. Maldan zehar, oraindik ere kaleei izena ematen dieten lanbideak zeuden. Kantoietan barrena, produktu batetik bestera igarotzen zen eroslea. Aiztogile kalean aurreko dorrea eta merkatari familia baten etxea orube berean gorde ditu Kordoi Etxeak."
+    }
+  },
+  {
+    "places": [
+      "juderia",
+      "judimendi-parque-memoria",
+      "colegio-publico-judimendi-1967",
+      "centro-civico-judimendi-1990"
+    ],
+    "title": {
+      "es": "El límite de la campa",
+      "eu": "Landaren muga"
+    },
+    "text": {
+      "es": "La distancia entre la antigua judería y Judimendi separaba la calle donde se vivía del lugar de enterramiento. Siglos después de la expulsión de 1492, las nuevas manzanas de viviendas, la escuela y el centro cívico permiten apreciar el tamaño del espacio que siguió abierto. El acuerdo sobre el cementerio aún se puede leer en el contorno del parque.",
+      "eu": "Judu auzo zaharretik Judimendira zegoen tarteak bizilekua eta ehorzketa lekua bereizten zituen. 1492ko kanporatzetik mende batzuetara, etxebizitzen etxadiek, eskolak eta gizarte etxeak erakusten dute zenbateko eremua geratu zen libre. Parkearen ertzei jarraituz gero hilerriari buruzko hitzarmenaren arrastoa ikus daiteke gaur ere."
+    }
+  },
+  {
+    "places": [
+      "san-miguel",
+      "san-pedro",
+      "san-vicente",
+      "machete",
+      "villasuso"
+    ],
+    "title": {
+      "es": "Las dos alturas de una plaza",
+      "eu": "Plaza baten bi mailak"
+    },
+    "text": {
+      "es": "Entre San Miguel y San Vicente se salva a pie una parte de la antigua defensa de la colina. La plaza del Machete queda a media altura. En Villasuso la diferencia se vuelve palpable al rodear el palacio y buscar su entrada alta. Al otro lado de la almendra, San Pedro marca la antigua línea de defensa occidental.",
+      "eu": "San Migeletik San Bizentera oinez igoz gero muinoaren antzinako defentsaren zati bat zeharkatzen da. Aihotz plaza tarteko mailan dago. Goiuri jauregia inguratu eta goiko sarrera bilatzean igartzen da koska. Beste isurialdean San Pedro elizak mendebaldeko defentsa lerro zaharra markatzen du."
+    }
+  },
+  {
+    "places": [
+      "bendana",
+      "montehermoso",
+      "escoriaza",
+      "palacio-maturana-verastegui",
+      "palacio-ruiz-bergara-izaskun-arrue",
+      "landatxo-centro-civico-palacio"
+    ],
+    "title": {
+      "es": "Palacios que abrieron sus puertas",
+      "eu": "Ateak ireki zituzten jauregiak"
+    },
+    "text": {
+      "es": "Hubo un tiempo en que para cruzar ciertos patios había que pertenecer a la casa o tener un asunto que tratar con ella. Hoy se entra en Bendaña para ver naipes y en Montehermoso para visitar exposiciones. En Landatxo, el uso como centro cívico ha hecho del antiguo palacio un destino cotidiano para quienes viven en el barrio.",
+      "eu": "Garai batean, patio jakin batzuk zeharkatzeko etxekoa izan edo bertakoekin egiteko bat eduki behar zen. Gaur Bendañara kartak ikustera sartzen gara eta Montehermosora erakusketak bisitatzera. Landatxon beste aldaketa bat gertatu da. Gizarte etxea bertan jarri zutenetik auzotarren eguneroko topaleku bihurtu da jauregia."
+    }
+  },
+  {
+    "places": [
+      "otxanda",
+      "torre-anda",
+      "torreon-diputacion-6",
+      "muralla-diputacion-18-san-roque",
+      "muralla-herreria-1-avendano",
+      "canton-anorbin-portal-oscuro",
+      "cercas-altas-siervas-jesus"
+    ],
+    "title": {
+      "es": "Dónde terminaba la villa",
+      "eu": "Non amaitzen zen hiribildua"
+    },
+    "text": {
+      "es": "Las torres se ven desde lejos, pero las medianeras cuentan mejor cómo acabó una defensa dentro de las casas. En el borde de Herrería y Diputación, trozos del antiguo cierre quedaron incorporados a construcciones posteriores. El recorrido de una cerca se puede seguir, tramo a tramo, cruzando los cantones por los que hoy se sale del casco.",
+      "eu": "Dorreak urrutitik ikusten dira. Etxeen arteko hormek, aldiz, hobeto azaltzen dute nola geratu zen defentsa bat etxeen barruan. Errementari eta Diputazio kaleen ertzean eraikin berriek itxitura zaharraren zatiak bereganatu zituzten. Gaur hirigune zaharretik ateratzeko erabiltzen ditugun kantoiak zeharkatuz jarrai diezaiokegu harresiaren ibilbideari."
+    }
+  },
+  {
+    "places": [
+      "convento-santa-cruz",
+      "convento-san-francisco-restos",
+      "convento-magdalena",
+      "convento-san-antonio",
+      "convento-carmelitas-betono-idarte"
+    ],
+    "title": {
+      "es": "Lo que queda de un convento",
+      "eu": "Komentu baten arrastoak"
+    },
+    "text": {
+      "es": "Un convento podía ocupar mucho más terreno del que hoy se reconoce por la iglesia. Las huertas, los patios y las dependencias de la comunidad también organizaban la manzana. La diferencia se aprecia al comparar los restos de San Francisco con el antiguo recinto de Betoño, donde el edificio ha podido acoger estudios de diseño.",
+      "eu": "Komentu batek gaur egun elizari begiratuta sumatzen dugun baino lur gehiago har zezakeen. Baratzek, patioek eta komunitatearen gelek ere antolatzen zuten etxadia. San Frantziskoko aztarnak eta Betoñuko esparru zaharra elkarren ondoan jarriz gero ikusten da aldea. Betoñun diseinu ikasketak hartu ditu eraikinak."
+    }
+  },
+  {
+    "places": [
+      "hospital-cabello",
+      "hospital-santiago-olaguibel",
+      "hospicio-san-prudencio",
+      "hospital-militar-izarduy",
+      "instituto-provincial-sanidad-santiago",
+      "policlinica-san-jose-beato-zumarraga",
+      "asilo-las-nieves",
+      "cuartel-flandes-pabellon-ehu"
+    ],
+    "title": {
+      "es": "Del cuidado a las aulas",
+      "eu": "Zaintzatik ikasgeletara"
+    },
+    "text": {
+      "es": "En el sur de la ciudad, el antiguo hospital militar y el asilo de Las Nieves se incorporaron al campus universitario. Ambos conservan una pista de su vida anterior en la forma de ocupar la parcela. Para reconocer un edificio asistencial en una facultad conviene seguir los accesos y los espacios libres entre pabellones.",
+      "eu": "Hiriaren hegoaldean unibertsitateko campusaren parte dira Ospitale Militar zaharra eta Elurretako Andre Mariaren babesetxea. Orubea antolatzeko moduak lehengo bizimoduaren arrastoa gorde du bietan. Fakultate batean garai bateko zaintza zentroa antzemateko, begiratu non dauden sarrerak eta nolako tarteak utzi zituzten pabiloien artean."
+    }
+  },
+  {
+    "places": [
+      "iglesia-purificacion-lopidana",
+      "iglesia-natividad-arkaia",
+      "iglesia-san-martin-otazu",
+      "basilica-san-prudencio-san-andres-armentia",
+      "iglesia-natividad-gamarra-gutxia",
+      "iglesia-san-esteban-betono",
+      "iglesia-san-juan-bautista-aretxabaleta",
+      "iglesia-san-pedro-gardelegi",
+      "iglesia-asuncion-lasarte",
+      "iglesia-santa-eulalia-berroztegieta",
+      "iglesia-san-miguel-askartza",
+      "iglesia-san-pedro-arangiz",
+      "iglesia-santa-eulalia-gamiz",
+      "iglesia-san-pedro-elorriaga",
+      "san-miguel-santo-cristo-abetxuko",
+      "santiago-ihurre-retablo",
+      "iglesia-san-pedro-gobeo",
+      "iglesia-asuncion-gamarra-nagusia",
+      "iglesia-san-millan-ehari",
+      "iglesia-asuncion-mendiola"
+    ],
+    "title": {
+      "es": "El pueblo desde su iglesia",
+      "eu": "Herria elizatik begiratuta"
+    },
+    "text": {
+      "es": "La torre permite localizar un pueblo en una vista lejana. A pocos pasos del muro cambia la pregunta. Una portada conservada en una nave posterior puede ser más antigua que el resto del templo. En la Llanada, los detalles de Arkaia, Lopidana y Otazu permiten comparar esas piezas a la altura de los ojos gracias a las fotografías de archivo.",
+      "eu": "Dorreak herria urrutitik aurkitzen laguntzen du. Hormara hurbilduta beste galdera bat sortzen da. Geroago egindako nabe batean gordetako portada tenpluaren gainerako atalak baino zaharragoa izan daiteke. Lautadan, Arkaian, Lopidan eta Otazun ateratako artxiboko argazkiek pieza horiek begien parean jarri eta elkarren artean alderatzeko aukera ematen dute."
+    }
+  },
+  {
+    "places": [
+      "palacio-alava-esquivel-herreria",
+      "casa-armera-gobeo-correria",
+      "casa-aduana-landazuri",
+      "casa-gobeo-caicedo",
+      "casa-corcuera",
+      "palacio-marques-alameda-herreria",
+      "palacio-alava-velasco-zapateria",
+      "casa-uriarte-uribe",
+      "palacio-diaz-arcaya-ajuria-arkaia",
+      "casa-juntas-hijosdalgo-elorriaga",
+      "palacio-casa-del-santo-armentia-1806"
+    ],
+    "title": {
+      "es": "Quién hablaba desde la fachada",
+      "eu": "Nor mintzo zen fatxadatik"
+    },
+    "text": {
+      "es": "En un casco de calles estrechas, la posición de un escudo importaba casi tanto como su talla. Desde una esquina se podía reconocer una casa al llegar por dos calles. En las aldeas, el escudo sobre el portón ofrecía otra referencia a quien llegaba por el camino. El de Elorriaga comparte la fachada con el recuerdo de una junta.",
+      "eu": "Kale estuko hirigune batean armarriaren kokapena ia lanketa bezain garrantzitsua zen. Izkinan jarrita bi kaletatik zetozenek ezagut zezaketen etxea. Herrietan, ate gaineko armarriak beste erreferentzia bat ematen zion bidetik zetorrenari. Elorriagan batzarraren oroitzapenarekin batera ageri da etxeko fatxadan."
+    }
+  },
+  {
+    "places": [
+      "plaza-nueva",
+      "arquillos",
+      "virgen-blanca",
+      "provincia",
+      "casa-palacio-diputacion-1844",
+      "banco-espana-cuesta-teatro",
+      "plaza-general-loma",
+      "general-alava-prolongacion-1959"
+    ],
+    "title": {
+      "es": "Una ciudad a distintas cotas",
+      "eu": "Hiria hainbat mailatan"
+    },
+    "text": {
+      "es": "Bajar desde el Machete a la Plaza Nueva obliga a resolver con los pies el mismo problema que abordaron los arquitectos. ¿Cómo encajar un espacio horizontal junto a una ladera? Bajo los Arquillos, el techo de un paseo sostiene otro nivel de la ciudad. Ya en el llano, las nuevas plazas pudieron ordenar calles más rectas.",
+      "eu": "Aihotz plazatik Plaza Berrira jaistean arkitektoek zuten arazo bera konpondu behar dugu oinez. Nola egin gune lau bat malda baten ondoan? Arkupeetan pasealeku baten sabaiak hiriko beste maila bati eusten dio. Lautadan, berriz, plaza berrien inguruan kale zuzenagoak antolatu ahal izan zituzten."
+    }
+  },
+  {
+    "places": [
+      "florida",
+      "parque-el-prado",
+      "fuente-parque-el-mineral",
+      "capilla-prado-sagrada-familia",
+      "parque-san-juan-arriaga",
+      "casa-cultura-ignacio-aldecoa-florida",
+      "florida-wynton-marsalis-jazz-2006",
+      "txoroleku-bizan-florida-2023"
+    ],
+    "title": {
+      "es": "La vida en el paseo",
+      "eu": "Pasealekuko bizitza"
+    },
+    "text": {
+      "es": "En La Florida el quiosco reunía a quienes acudían a escuchar música. En El Prado el arbolado daba continuidad al paseo hacia el sur. En El Mineral era una fuente la que invitaba a detenerse. Esas paradas explican por qué, además de caminos, los parques de la ciudad se llenaron de pequeños edificios y lugares de reunión.",
+      "eu": "Floridako kioskoak musika entzutera joaten zirenak biltzen zituen. Prado parkean zuhaitzek hegoalderantz luzatzen zuten pasealekua. Mineralen, aldiz, iturriak ematen zuen gelditzeko arrazoia. Geldialdi horiek azaltzen dute zergatik bete ziren hiriko parkeak, bideez gain, eraikin txikiz eta elkartzeko lekuz ere."
+    }
+  },
+  {
+    "places": [
+      "santa-isabel-arriaga",
+      "capilla-cristo-san-ildefonso-1845",
+      "cementerio-el-salvador-otazu-1973"
+    ],
+    "title": {
+      "es": "Fuera de las casas",
+      "eu": "Etxeetatik kanpo"
+    },
+    "text": {
+      "es": "Cuando se habilitó Santa Isabel, el camino de salida hacia Arriaga separaba el camposanto del caserío urbano. Con la extensión de Vitoria hacia el norte, esa distancia se fue acortando. Para entender la elección posterior de El Salvador conviene hacer el mismo recorrido hacia el este, desde las últimas calles hasta las tierras de Otazu.",
+      "eu": "Santa Isabel egokitu zutenean Arriagarako irteerak bereizten zituen hilerria eta hiriko etxeak. Gasteiz iparralderantz zabaldu ahala tartea txikitu egin zen. Gero Salbatzailearen hilerria non jarri zuten ulertzeko, antzeko bidea egin daiteke ekialderantz, hiriko azken kaleetatik Otazuko lurretaraino."
+    }
+  },
+  {
+    "places": [
+      "escuela-artes-campillo",
+      "escuela-artes-actual",
+      "instituto-ramiro-maeztu",
+      "colegio-santa-maria-luis-heintz",
+      "corazonistas-fray-francisco-1912",
+      "escuela-normal-maestras-campillo-1864",
+      "grupo-escolar-samaniego-1935",
+      "escuela-magisterio-villa-nieves",
+      "escuela-jesus-obrero-francia",
+      "colegio-san-jose-paz",
+      "epa-paulo-freire-ariznabarra-1998"
+    ],
+    "title": {
+      "es": "Aprender un oficio",
+      "eu": "Lanbide bat ikastea"
+    },
+    "text": {
+      "es": "En el Campillo coincidieron dos maneras de aprender a trabajar. La Escuela Normal formaba a maestras que a su vez enseñarían a leer y escribir. En Artes y Oficios, el dibujo servía para pasar una idea al papel antes de llevarla al taller. Al cambiar las escuelas de sede también se desplazaban los recorridos diarios del alumnado.",
+      "eu": "Landatxon lanerako prestatzeko bi modu elkartu ziren. Eskola Normalak gerora irakurtzen eta idazten irakatsiko zuten maistrak prestatzen zituen. Arte eta Lanbide Eskolan marrazkiak ideia bat lantegira eraman aurretik paperean jartzeko balio zuen. Eskolak lekuz aldatzean ikasleek egunero egiten zituzten bideak ere aldatu ziren."
+    }
+  },
+  {
+    "places": [
+      "crucero-otazu-1636",
+      "crucero-gamarra-nagusia-vit96",
+      "crucero-gamarra-gutxia-vit102",
+      "crucero-gobeo-vit115-1587",
+      "crucero-iturriberri-ehari-vit73",
+      "cruz-olarizu-vit5",
+      "cruz-cubo-molino-askartza-vit54",
+      "monumento-san-prudencio-armentia-1940",
+      "crucero-ninive-armentia-vit43"
+    ],
+    "title": {
+      "es": "Piedras en el camino",
+      "eu": "Bide bazterreko harriak"
+    },
+    "text": {
+      "es": "En un cruce rural la base de piedra puede contar tanto como la figura que se levanta sobre ella. Los escalones definen un pequeño espacio en el camino. Al comparar Otazu con Gamarra se aprecia el papel de ese pedestal. Una fecha grabada en una pieza tampoco permite fechar por sí sola todas las demás.",
+      "eu": "Herriko bidegurutze batean harrizko oinarriak gainean duen irudiak adina esan dezake. Mailek gune txiki bat mugatzen dute bidean. Otazu eta Gamarra alderatuta hobeto ikusten da idulkiaren eginkizuna. Pieza batean zizelkatutako data soilik ez da nahikoa gainerako atal guztien adina jakiteko."
+    }
+  },
+  {
+    "places": [
+      "molino-hidraulico-arkaia",
+      "molino-hidraulico-otazu-vit218",
+      "molino-arangiz-vit27",
+      "molino-askartza-vit56",
+      "molino-presa-gobeo-vit117",
+      "molino-panaderia-ihurre-vit251",
+      "harinera-ancora-abetxuko"
+    ],
+    "title": {
+      "es": "Del grano al pan",
+      "eu": "Aletik ogira"
+    },
+    "text": {
+      "es": "El edificio del molino era solo una parte del trabajo del molinero. Aguas arriba había que conducir el caudal y conseguir un desnivel que permitiese mover las piedras. Aguas abajo debía volver al cauce. En Ihurre y en la harinera de Abetxuko se puede seguir la cadena un paso más, hasta el horno de pan.",
+      "eu": "Errotaren eraikina errotariaren lanaren zati bat baino ez zen. Uretan gora emaria bideratu eta errotarriak mugitzeko adinako desnibela lortu behar zen. Beherago ura berriz ubidera itzultzen zen. Ihurren eta Abetxukuko irin fabrikan urrats bat gehiago egin daiteke kate horretan, ogia egosteko laberaino."
+    }
+  },
+  {
+    "places": [
+      "puente-viejo-abetxuko",
+      "puente-historico-gamarra-mayor",
+      "puente-zadorra-ihurre",
+      "puente-iturzabaleta-ihurre",
+      "puente-historico-gobeo",
+      "puente-historico-astegieta-vit59",
+      "puente-errekaberri-askartza-vit57",
+      "zubigarai-puente-dehesa-vit223",
+      "puente-de-arriba-arkaia-vit42"
+    ],
+    "title": {
+      "es": "Cómo cruzar un río",
+      "eu": "Ibaia nola zeharkatu"
+    },
+    "text": {
+      "es": "Un puente conserva la dirección de un camino incluso cuando se abre otro a su lado. En Abetxuko se ven juntos el paso antiguo y el nuevo. En los cruces más pequeños la pista está en la forma de las orillas. Los accesos explican por qué el camino gira antes de encontrar el arco que salva el agua.",
+      "eu": "Zubiak bide zaharraren norabidea gordetzen du, alboan beste bat eginda ere. Abetxukun elkarren ondoan ikusten dira pasabide zaharra eta berria. Zeharkaleku txikiagoetan ertzen formak ematen du arrastoa. Sarbideei begiratuta uler daiteke zergatik egiten duen bira bideak uraren gaineko arkuraino iritsi aurretik."
+    }
+  },
+  {
+    "places": [
+      "casa-dehesa-olarizu-1727",
+      "fuente-andetxa-vit19-1778",
+      "fuente-mayor-y-puente-otazu",
+      "fuente-ehari-vit74-1862",
+      "fuente-abrevadero-aretxabaleta-vit28",
+      "fuente-lavadero-lopidana-vit160",
+      "huertas-urarte-abetxuko-2007"
+    ],
+    "title": {
+      "es": "Agua para compartir",
+      "eu": "Ura denontzat"
+    },
+    "text": {
+      "es": "En el conjunto de Lopidana basta seguir la dirección del agua para distinguir tres trabajos. Se llenaban los recipientes en la fuente, bebía el ganado y se hacía la colada en el lavadero. Algunas aldeas conservan solo una parte de ese recorrido. En las huertas, el reparto del agua condiciona también la forma de organizar las parcelas.",
+      "eu": "Lopidan uraren norabideari jarraitzea nahikoa da hiru lan bereizteko. Iturrian ontziak betetzen zituzten, askan abereek edaten zuten eta garbitokian arropa garbitzen zuten. Herri batzuetan ibilbide horren zati bat baino ez da geratu. Baratzeetan ere ura banatzeko moduak baldintzatzen du lur sailen antolaketa."
+    }
+  },
+  {
+    "places": [
+      "alberca-vieja-diputacion",
+      "fuente-palomar-paloma",
+      "deposito-aguas-campillo-1885",
+      "plazuela-fuente-patos",
+      "lavadero-cercas-bajas-samaniego",
+      "fuente-cuerno-san-anton"
+    ],
+    "title": {
+      "es": "El último tramo del agua",
+      "eu": "Uraren azken tartea"
+    },
+    "text": {
+      "es": "Un depósito en lo alto del Campillo permitía aprovechar la pendiente para repartir agua. Más abajo, junto a Herrería y Diputación, el trayecto entre la fuente, la alberca y el lavadero se hacía también a pie. El nombre del Tendedero recuerda la última parte de la jornada de las lavanderas, cuando había que extender la ropa al aire libre.",
+      "eu": "Landatxoko goialdeko biltegiari esker malda balia zitekeen ura banatzeko. Beherago, Errementari eta Diputazio kaleen ondoan, iturriaren, uraskaren eta garbitegiaren arteko bidea oinez ere egiten zen. Tendedero izenak garbitzaileen lanaldiaren azken zatia gogorarazten du, arropa aire zabalean eseki behar izaten zutenekoa."
+    }
+  },
+  {
+    "places": [
+      "dato",
+      "estacion",
+      "postas-del-arrabal",
+      "san-prudencio-calle-ensanche",
+      "edificio-correos-postas-1928"
+    ],
+    "title": {
+      "es": "De la estación al centro",
+      "eu": "Geltokitik erdigunera"
+    },
+    "text": {
+      "es": "Para quien llegaba en tren, la primera referencia era una calle que llevaba el nombre de la propia estación. Hoy se llama Dato. En el cruce con San Prudencio se podía elegir entre seguir hacia la plaza o torcer hacia los lugares de ocio. Más adelante, Correos señalaba la llegada a Postas.",
+      "eu": "Trenez zetorrenarentzat lehen erreferentzia geltokiaren izena zeraman kalea zen. Gaur egun Dato kalea da. San Prudentziorekiko gurutzean plazarantz jarrai zezakeen bidaiariak, edo aisialdirako lekuetara jo. Aurrerago, Posta kalean, beste bidaia mota baten abiapuntua zegoen, gutunek egiten zutenarena."
+    }
+  },
+  {
+    "places": [
+      "catedral-nueva",
+      "vitoria-ciudad",
+      "augustin-zulueta",
+      "palacio-zulueta-senda",
+      "palacio-ajuria-enea",
+      "casa-jaquecas-fray-francisco-1901",
+      "casa-zuloaga-paseo-senda-1901"
+    ],
+    "title": {
+      "es": "Las villas y el jardín",
+      "eu": "Etxeak eta lorategia"
+    },
+    "text": {
+      "es": "Al sur del ferrocarril, en los paseos de la Senda y Fray Francisco, hay espacio para rodear las casas con jardines. Esa distancia cambia la forma de mirar la fachada. En la Casa de las Jaquecas todavía se puede jugar a descubrir las figuras que parecen sostener el peso de la casa sobre la cabeza.",
+      "eu": "Trenbidearen hegoaldean, Zidorreko eta Frai Frantziskoko ibilbideetan, lorategiek etxeak inguratzeko tokia dute. Tarte horrek fatxadari begiratzeko modua aldatu egiten du. Buruko Minen Etxean oraindik bila daitezke etxearen pisuari buru gainean eusten diotela diruditen irudiak. Haiek eman zioten etxeari ezizena."
+    }
+  },
+  {
+    "places": [
+      "teatro-principal",
+      "gran-cinema-vesa-opera-1951",
+      "cine-samaniego-1959",
+      "gran-cinema-gasteiz-general-alava-1964",
+      "astoria-palace-general-alava-1966",
+      "cine-ideal-florida",
+      "teatro-florida",
+      "teatro-principe-guridi",
+      "teatro-amaya-paz"
+    ],
+    "title": {
+      "es": "Antes de que se apagara la luz",
+      "eu": "Argiak itzali aurretik"
+    },
+    "text": {
+      "es": "En San Prudencio bastaba cambiar de acera para pasar del entorno del Teatro Príncipe al del Vesa. En Florida, el Ideal y el teatro compartían casi el mismo punto de encuentro. Recordar dónde se quedaba con los amigos exige distinguir la puerta de entrada del volumen de la sala, a menudo oculto dentro de la manzana.",
+      "eu": "San Prudentzio kalean espaloiz aldatzea aski zen Principe antzokiaren ingurutik Vesa zinema aldera joateko. Floridan ia elkargune bera zuten Ideal zinemak eta antzokiak. Lagunekin non geratzen ziren jakiteko garrantzitsua da sarrerako atea eta aretoaren bolumena bereiztea. Aretoa etxadi barruan ezkutatuta egoten zen askotan."
+    }
+  },
+  {
+    "places": [
+      "nevera-olave",
+      "alhondiga-municipal-1904",
+      "azucarera-alavesa",
+      "central-lechera-celasa-deba",
+      "fabrica-kas-gamarra"
+    ],
+    "title": {
+      "es": "Antes de llenar la despensa",
+      "eu": "Jakitegia bete aurretik"
+    },
+    "text": {
+      "es": "El hielo de una nevera, el grano que entraba en la alhóndiga y la leche que llegaba a la central planteaban problemas distintos. Había que aislar el hielo del calor, guardar la mercancía mientras se liquidaban los impuestos y reducir el tiempo entre la recogida de la leche y su reparto. Cada tarea dejó un edificio distinto.",
+      "eu": "Elurzuloko izotzak, alondegira sartzen zen aleak eta zentralera iristen zen esneak behar desberdinak zituzten. Izotza berotik babestu behar zen, salgaiak gorde zergak ordaindu bitartean eta esnea bildu eta banatu arteko tartea laburtu. Zeregin bakoitzak bere eraikina utzi zuen hirian."
+    }
+  },
+  {
+    "places": [
+      "fournier-primer-taller-plaza-nueva",
+      "fournier-manuel-iradier",
+      "casa-alfaro-fournier-iradier-5",
+      "fabrica-fournier-san-cristobal-1948",
+      "plazuela-de-los-naipes-adurtza"
+    ],
+    "title": {
+      "es": "El viaje de la baraja",
+      "eu": "Karta sortaren bidaia"
+    },
+    "text": {
+      "es": "Al seguir los talleres de Fournier desde la Plaza Nueva hasta San Cristóbal, pasando por Manuel Iradier, cambia la escala del trabajo. Las mesas de revisado que aparecen en las fotografías de la fábrica recuerdan un paso decisivo. Antes de cerrar la caja había que detectar cualquier señal que permitiera distinguir una carta por el dorso.",
+      "eu": "Fournierren lantegiei Plaza Berritik San Kristobaleraino jarraituz gero, Manuel Iradier kaletik igarota, lanaren neurria nola aldatu zen ikus daiteke. Fabrikako argazkietako mahaietan funtsezko lana egiten zuten emakumeek. Kutxa itxi aurretik karta bat atzealdetik ezagutzeko moduko edozein marka antzeman behar zuten."
+    }
+  },
+  {
+    "places": [
+      "estadio-mendizorrotza",
+      "pabellon-mendizorrotza-1969",
+      "campo-adurtza-campo-palacios-1977",
+      "campo-astronomos-1984",
+      "campo-futbol-arriaga-lakua-1999-2000"
+    ],
+    "title": {
+      "es": "El borde del campo",
+      "eu": "Zelaiaren ertza"
+    },
+    "text": {
+      "es": "Para situar un partido antiguo hay dos referencias que envejecen a ritmos distintos. Las líneas del terreno de juego se vuelven a pintar en el mismo sitio. La grada, el cierre y las casas que se ven detrás pueden desaparecer de una temporada a otra. En Mendizorrotza incluso la radio dejó una silueta propia junto al campo.",
+      "eu": "Aspaldiko partida bat kokatzeko bi arrasto daude, bakoitza bere erritmoan zahartzen dena. Jokalekuko marrak leku berean margotzen dituzte berriro. Harmaila, hesia eta atzean ikusten diren etxeak, aldiz, denboraldi batetik bestera desager daitezke. Mendizorrotzan irratiak ere bere silueta utzi zuen zelaiaren ondoan."
+    }
+  },
+  {
+    "places": [
+      "plaza-toros-resbaladero",
+      "plaza-toros-1880-renacimiento",
+      "iradier-arena"
+    ],
+    "title": {
+      "es": "Un ruedo en movimiento",
+      "eu": "Zezen plaza lekuz aldatzen"
+    },
+    "text": {
+      "es": "Desde el aire, una plaza de toros parece fácil de reconocer por el círculo de la arena. Esa forma induce a error al superponer épocas. En el entorno de la calle del Renacimiento, el centro del antiguo ruedo y el de la cubierta del Iradier Arena quedan desplazados. La calle ayuda a medir la diferencia.",
+      "eu": "Airetik erraza dirudi zezen plaza bereiztea hondarraren zirkuluari esker. Garai desberdinak gainjartzean, ordea, forma horrek engaina gaitzake. Berpizkundearen kalearen inguruan ez datoz bat garai bateko plazaren erdigunea eta Iradier Arenako estalkiarena. Kalea erreferentzia hartuta neurtu daiteke bien arteko tartea."
+    }
+  },
+  {
+    "places": [
+      "iglesia-san-cristobal-1935",
+      "parroquia-san-pablo-ariznabarra",
+      "san-ignacio-adurtza-1961",
+      "mercado-de-adurtza",
+      "centro-social-adurtza-1960",
+      "hogar-san-jose-ariznabarra-1966",
+      "centro-civico-hegoalde"
+    ],
+    "title": {
+      "es": "La primera generación del barrio",
+      "eu": "Auzoko lehen belaunaldia"
+    },
+    "text": {
+      "es": "Al sur de las vías, los primeros bloques de viviendas vinieron acompañados de una pregunta práctica. ¿Dónde se reunía la gente al salir de casa? En Adurtza se podía entrar al mercado por los bajos de la manzana y acudir a la biblioteca del Centro Social. En Ariznabarra la parroquia y el colegio Hogar San José ofrecen otras pistas.",
+      "eu": "Trenbidearen hegoaldean, lehen etxebizitza blokeekin batera, eguneroko galdera bat sortu zen. Nora jo etxetik aterata besteekin elkartzeko? Adurtzan etxadiko behealdetik sar zitekeen azokara eta Gizarte Zentroko liburutegira joan. Ariznabarrean parrokiak eta San Jose etxeak ematen dituzte beste arrasto batzuk."
+    }
+  },
+  {
+    "places": [
+      "fronton-vitoriano-san-prudencio",
+      "polideportivo-landazuri",
+      "museo-armeria-fronton",
+      "frontones-beti-jai"
+    ],
+    "title": {
+      "es": "Jugar bajo cubierta",
+      "eu": "Aterpean jokatzea"
+    },
+    "text": {
+      "es": "Para cubrir un frontón había que salvar toda la anchura de la cancha sin interponer columnas entre los pelotaris y la pared. En las imágenes de las obras del Vitoriano se distingue esa dificultad. En el antiguo frontón que acoge el Museo de Armería, la escala del juego se conserva incluso después de cambiar de uso.",
+      "eu": "Frontoia estaltzeko kantxa osoaren zabalera hartu behar zen, pilotarien eta hormaren artean zutaberik jarri gabe. Vitoriano pilotalekuko lanen irudietan ikusten da zailtasun hori. Arma Museoa hartu zuen pilotaleku zaharrean jokoaren neurriak antzeman daitezke oraindik, eraikinak beste erabilera bat badu ere."
+    }
+  },
+  {
+    "places": [
+      "antigua-prision-provincial-paz-postas",
+      "cuartel-artilleria-desamparadas",
+      "iglesia-desamparados",
+      "archivo-flandes",
+      "cuarteles-santiago-sancho",
+      "artium"
+    ],
+    "title": {
+      "es": "Manzanas que cambiaron de uso",
+      "eu": "Erabilera aldatu zuten etxadiak"
+    },
+    "text": {
+      "es": "En el borde oriental del centro se concentraron instalaciones que necesitaban parcelas extensas. La prisión, los cuarteles y la estación de autobuses tenían entradas muy distintas. Una vez desaparecidas, dejaron terreno para otros usos. Frente a Artium, la amplitud del espacio libre ayuda a imaginar el giro que hacían los coches de línea.",
+      "eu": "Erdigunearen ekialdeko ertzean orube handiak behar zituzten instalazioak elkartu ziren. Espetxeak, kuartelek eta autobus geltokiak oso sarrera desberdinak zituzten. Desagertu zirenean beste erabilera batzuetarako lurra utzi zuten. Artiumen aurreko zabalguneak laguntzen du lineako autobusek bira egiteko behar zuten tokia irudikatzen."
+    }
+  },
+  {
+    "places": [
+      "estacion-vasco-navarro-olarizu-d-vi-ar-05",
+      "deposito-automotores-olarizu-vi-ar-06",
+      "antigua-estacion-ferrocarril-otazu",
+      "estacion-provisional-autobuses-los-herran",
+      "estacion-autobuses-calle-francia",
+      "estacion-autobuses-euskaltzaindia-2015",
+      "tranvia-ibaiondo-landaberde-2008",
+      "tuvisa-agirrelanda-taller-oficinas",
+      "vivero-municipal-cocheras-tuvisa-zadorra"
+    ],
+    "title": {
+      "es": "El final de la línea",
+      "eu": "Linearen amaiera"
+    },
+    "text": {
+      "es": "El viaje de un pasajero acababa al bajar del tren o del autobús. El del vehículo continuaba hasta el lugar donde se limpiaba, se reparaba o pasaba la noche. Esa diferencia explica la pareja formada por la estación y el depósito de automotores de Olarizu, y también la distancia entre las dársenas actuales y las cocheras de TUVISA.",
+      "eu": "Bidaiariaren bidea trenetik edo autobusetik jaistean bukatzen zen. Ibilgailuak, aldiz, aurrera egiten zuen garbitu, konpondu edo gaua igarotzeko tokiraino. Horregatik zeuden Olarizun geltokia eta automotorren gordetegia. Gaur egun ere tarte bat dago autobusen nasen eta TUVISAren kotxetegien artean. Bi toki horietan lan desberdinak egiten dira."
+    }
+  },
+  {
+    "places": [
+      "casa-taller-bonilla-1916",
+      "ultramarinos-ochoa-correria-1955",
+      "perfumeria-ibarrondo-independencia-1951",
+      "coloniales-ulibarri-francia-1953",
+      "supermercados-vitoria-olaguibel-1959"
+    ],
+    "title": {
+      "es": "La calle como escaparate",
+      "eu": "Kalea erakusleiho"
+    },
+    "text": {
+      "es": "El fotógrafo que recibía un encargo comercial podía colocar el objetivo a ambos lados del cristal. En Correría interesaba la escena de chocolate que atraía a los peatones. En el reportaje de Coloniales Ulibarri se documentó también el interior. Juntas, las dos miradas explican el trayecto entre ver un producto y pedirlo en el mostrador.",
+      "eu": "Merkatarien enkargua jasotzen zuen argazkilariak kristalaren alde batean zein bestean jar zezakeen kamera. Hedegile kalean oinezkoak erakartzen zituen txokolatezko eszena zen protagonista. Coloniales Ulibarriren erreportajean barrualdea ere jaso zuten. Bi begiradek azaltzen dute salgai bat ikusi eta erakusmahaian eskatu arteko ibilbidea."
+    }
+  },
+  {
+    "places": [
+      "zaramaga",
+      "ariznabarra",
+      "abetxuko",
+      "iglesia-coronacion-fisac",
+      "forjas-alavesas-zaramaga",
+      "san-jose-obrero-abetxuko",
+      "mercado-ganado-zaramaga-plaza-tres-marzo",
+      "inmaculada-abetxuko-sede-1971"
+    ],
+    "title": {
+      "es": "De las fábricas a casa",
+      "eu": "Fabriketatik etxera"
+    },
+    "text": {
+      "es": "En los barrios obreros una plaza o una iglesia podían servir para mucho más de lo que indica su nombre. En Zaramaga la historia de los trabajadores de las fábricas se cruza con la de las asambleas en San Francisco de Asís y con la memoria del 3 de marzo de 1976. En Abetxuko la plaza de la Cooperativa conserva otra historia de organización vecinal.",
+      "eu": "Langile auzoetan plaza edo eliza baten erabilera izenak adierazten duena baino zabalagoa izan zitekeen. Zaramagan fabriketako langileen historia Asisko San Frantziskoko batzarrekin eta 1976ko martxoaren 3ko memoriarekin lotuta dago. Abetxukun Kooperatiba plazak auzotarren antolakuntzaren beste historia bat gordetzen du."
+    }
+  },
+  {
+    "places": [
+      "plaza-fueros",
+      "santa-barbara",
+      "plaza-simon-bolivar-mercadillo",
+      "mercadillo-lakua-arriaga-2008"
+    ],
+    "title": {
+      "es": "Dónde montar el puesto",
+      "eu": "Postua non jarri"
+    },
+    "text": {
+      "es": "La antigua plaza de abastos dejó su sitio a la plaza de los Fueros. El mercado encontró otra dirección en Santa Bárbara. En las plazas que acogen mercadillos, en cambio, el mismo suelo cambia de función en unas horas. Un plano muestra cuánto espacio había disponible, pero para saber cuándo se llenaba hacen falta también los calendarios de venta.",
+      "eu": "Azoka zaharraren tokia Foru plazak hartu zuen. Merkatuak beste helbide bat aurkitu zuen Santa Barbaran. Kale azokak hartzen dituzten plazetan, aldiz, orube berak ordu gutxiren buruan aldatzen du erabilera. Plano batek zenbat toki zegoen erakusten du. Noiz betetzen zen jakiteko salmenta egutegiak ere behar ditugu."
+    }
+  },
+  {
+    "places": [
+      "fabrica-aranzabal",
+      "fabrica-ajuria",
+      "oficinas-areitio-felicia-olave",
+      "lascaray-castilla-fabrica",
+      "beistegui-hermanos-memoria-calle",
+      "talleres-castilla-sur-peri",
+      "antiguo-recinto-esmaltaciones-puente-alto"
+    ],
+    "title": {
+      "es": "Después del último turno",
+      "eu": "Azken txandaren ondoren"
+    },
+    "text": {
+      "es": "Cuando desaparece una fábrica, el nombre de una calle puede durar más que las naves. En el oeste de Vitoria, los solares de Ajuria y Aranzabal ayudan a medir cuántas calles caben en un antiguo recinto industrial. En el sur, la transformación del entorno de Esmaltaciones plantea la misma pregunta junto al ferrocarril.",
+      "eu": "Fabrika bat desagertutakoan kalearen izenak pabiloiek baino gehiago iraun dezake. Gasteizko mendebaldean Ajuriaren eta Aranzabalen orubeek erakusten dute zenbat kale sar daitezkeen industria esparru zahar batean. Hegoaldean Esmaltaciones inguruko aldaketak galdera bera egiten digu, oraingoan trenbidearen ondoan."
+    }
+  },
+  {
+    "places": [
+      "fabrica-michelin",
+      "planta-mercedes-ali",
+      "poligono-gamarra-betono",
+      "poligono-arriaga-portal",
+      "cegasa-oficinas-artapadura",
+      "lascaray-arriaga-lantegia",
+      "trocasa-barratxi-18",
+      "pabellones-portal-gamarra-27-2011"
+    ],
+    "title": {
+      "es": "Las puertas del polígono",
+      "eu": "Industrialdeko ateak"
+    },
+    "text": {
+      "es": "En los portales de Gamarra y Arriaga se reconoce el paso de la carretera de salida a la calle industrial. Para que un camión entrara de frente en un pabellón hacían falta espacio de maniobra y accesos anchos. Una hilera de puertas de carga conserva ese ritmo incluso cuando cambian los nombres de las empresas.",
+      "eu": "Gamarrako eta Arriagako ateetan antzematen da nola bihurtu zen irteerako errepidea industria kale. Kamioia pabiloian aurrez aurre sartzeko, maniobra egiteko tokia eta sarbide zabalak behar ziren. Zamak sartzeko ateen ilarak erritmo hori gordetzen du, enpresen izenak aldatu ondoren ere."
+    }
+  },
+  {
+    "places": [
+      "san-vicente-arriaga",
+      "aranbizkarra-expansion",
+      "santa-lucia-plan-parcial",
+      "arana-plan-1965",
+      "lakua-actur-urbanizacion",
+      "aranbizkarra-antso-jakituna-1979",
+      "toki-eder-sede-lakuabizkarra"
+    ],
+    "title": {
+      "es": "Entre dos bloques",
+      "eu": "Bi blokeren artean"
+    },
+    "text": {
+      "es": "En un plano de Arana o Aranbizkarra las casas no siempre siguen la línea de la calle. Entre dos bloques queda sitio para un jardín, una escuela o un camino que acorta el trayecto a pie. Más al norte, en Lakua, las grandes vías y las calles interiores separan recorridos que parecen muy próximos en el mapa.",
+      "eu": "Aranako edo Aranbizkarreko planoan etxeek ez diote beti kalearen lerroari jarraitzen. Bi blokeren artean lorategia, eskola edo oinezko bidea laburtzeko bidezidorra sar daiteke. Iparralderago, Lakua aldean, bide handiek eta barruko kaleek mapan oso hurbil diruditen ibilbideak bereizten dituzte."
+    }
+  },
+  {
+    "places": [
+      "playa-y-piscinas-gamarra",
+      "piscinas-mendizorrotza-recinto-1976",
+      "polideportivo-abetxuko-ibaialde-1993",
+      "centro-civico-abetxuko-cooperativa",
+      "centro-civico-arana-aragon",
+      "polideportivo-aranalde-1987"
+    ],
+    "title": {
+      "es": "El barrio y la piscina",
+      "eu": "Auzoa eta igerilekua"
+    },
+    "text": {
+      "es": "El día de baño en Gamarra podía exigir atravesar media ciudad. Con las instalaciones deportivas de barrio cambió la distancia entre casa y la piscina. En Abetxuko mediaron seis años entre la apertura de la sede sociocultural y la del polideportivo. En Arana los vecinos estrenaron primero el edificio deportivo y después el espacio sociocultural.",
+      "eu": "Gamarrara bainatzera joateko agian hiri erdia zeharkatu behar zen. Auzoetako kirol instalazioekin aldatu egin zen etxetik igerilekurainoko tartea. Abetxukun sei urte igaro ziren kultur egoitza ireki zutenetik kiroldegia zabaldu arte. Aranan, aldiz, alderantziz gertatu zen. Auzotarrek kirol eraikina izan zuten lehenik eta kultur gunea geroago."
+    }
+  },
+  {
+    "places": [
+      "iparralde-antiguo-matadero",
+      "palacio-europa-centro-civico",
+      "centro-civico-ariznabarra",
+      "primer-centro-sansomendi-1985",
+      "centro-civico-lakua-1997",
+      "centro-civico-el-pilar-2006",
+      "centro-civico-arriaga-dos-edificios",
+      "centro-civico-aldabe-1998",
+      "centro-civico-ibaiondo-2010",
+      "polideportivo-san-andres-2006"
+    ],
+    "title": {
+      "es": "Una red de centros cívicos",
+      "eu": "Gizarte etxeen sarea"
+    },
+    "text": {
+      "es": "En 2006 las actividades del centro cívico Europa se repartieron entre dos direcciones. Para hacer deporte había que buscar San Andrés y para los servicios socioculturales, El Pilar. En Iparralde se había ensayado otra fórmula reuniendo servicios en un antiguo matadero. Los horarios de una familia podían dibujar recorridos muy distintos según el barrio.",
+      "eu": "2006an Europa gizarte etxeko jarduerak bi helbidetan banatu ziren. Kirola egiteko San Andresera jo behar zen eta gizarte eta kultura zerbitzuetarako Pilar auzora. Iparralden beste aukera bat probatu zuten, hiltegi zaharrean zerbitzuak elkartuta. Auzoaren arabera familiaren ordutegiak oso ibilbide desberdinak marraz zitzakeen hirian zehar."
+    }
+  },
+  {
+    "places": [
+      "puente-ferroviario-portal-castilla",
+      "gasolinera-echevarria-castilla",
+      "paso-del-duende-1950",
+      "puente-las-trianas-1975",
+      "puente-san-cristobal-1935",
+      "puente-pedro-de-asua-1980s"
+    ],
+    "title": {
+      "es": "Al otro lado de las vías",
+      "eu": "Trenbidearen beste aldean"
+    },
+    "text": {
+      "es": "Si se sigue la línea del tren hacia el oeste, los cruces alternan pasos por arriba y por debajo de las vías. Quien iba a pie desde Rioja hacia San Cristóbal pudo acortar el rodeo desde 1950 por el paso del Duende. En Portal de Castilla el problema del paso inferior se hizo visible con el agua en enero de 1960.",
+      "eu": "Trenbideari mendebalderantz jarraituta, batzuetan gainetik eta besteetan azpitik igarotzen dira bideak. Errioxa kaletik San Kristobalera oinez zihoanak 1950etik aurrera bidea laburtu ahal izan zuen Iratxoaren pasabidetik. Gaztelako atean, berriz, 1960ko urtarrilean urak agerian utzi zuen beheko pasabidearen arazoa."
+    }
+  },
+  {
+    "places": [
+      "bolera-arkaia",
+      "bolera-gamarra-nagusia-vit98",
+      "bolera-betono-vit68",
+      "bolera-gobeo-vit116",
+      "bolera-arangiz-vit25",
+      "bolera-armentia-vit269",
+      "bolera-mendiola-vit188",
+      "bolera-zuhatzu-vit258",
+      "bolera-concejil-lasarte"
+    ],
+    "title": {
+      "es": "El lugar de la partida",
+      "eu": "Partida jokatzeko lekua"
+    },
+    "text": {
+      "es": "Una bolera necesita una franja larga de terreno y espacio para que los demás esperen su turno. Seguir ese rectángulo en el plano permite descubrir a qué otros usos del pueblo estaba unido el juego. En Armentia se encuentra junto a las antiguas escuelas. En otros concejos el mejor punto de partida es el edificio donde se reunían los vecinos.",
+      "eu": "Bola jokoan aritzeko lur zerrenda luzea behar da, baita gainerakoek txandaren zain egoteko tokia ere. Planoan laukizuzen horri jarraituta jakin daiteke zertarako erabiltzen zen ingurua. Armentian eskola zaharren ondoan dago bolatokia. Beste kontzeju batzuetan, berriz, herritarren bilgunea da bilaketa hasteko erreferentziarik onena."
+    }
+  },
+  {
+    "places": [
+      "olabide-antigua-estibaliz-1967",
+      "haurtzaro-santa-maria-1979",
+      "adurtza-ikastola-severo-ochoa-iturritxu"
+    ],
+    "title": {
+      "es": "Aprender en euskera",
+      "eu": "Euskaraz ikastea"
+    },
+    "text": {
+      "es": "En la memoria de una escuela hay dos fechas que suelen confundirse. Una corresponde al comienzo de las clases y otra a la llegada a un edificio estable. Seguir los accesos a Olabide, Haurtzaro o Adurtza permite reconstruir la parte de esa historia que vivían las familias cada mañana al acompañar a los niños.",
+      "eu": "Eskola baten oroimenean erraz nahasten dira bi data. Bata eskolak hasi ziren egunarena da. Bestea egoitza iraunkorrera iritsi zirenekoa. Olabide, Haurtzaro edo Adurtza eskoletarako bideei jarraituz gero, familiek goizero haurrak eskolara eramatean bizi zuten historiaren zatia berreraiki daiteke auzoz auzo."
+    }
+  },
+  {
+    "places": [
+      "salburua",
+      "zabalgana",
+      "ataria",
+      "parque-fluvial-atxa-landaberde-2006",
+      "centro-civico-salburua-bratislava",
+      "centro-civico-zabalgana-juan-gris",
+      "capital-verde",
+      "anillo-verde"
+    ],
+    "title": {
+      "es": "El parque y las primeras casas",
+      "eu": "Parkea eta lehen etxeak"
+    },
+    "text": {
+      "es": "En el este, la recuperación de los humedales de Salburua empezó antes de que se llenaran de viviendas las nuevas avenidas. En el oeste, Zabalgana creció junto a un parque recuperado en terrenos de antiguas graveras. La fecha de apertura de los centros cívicos aporta un tercer momento, el de la llegada de servicios al barrio.",
+      "eu": "Ekialdean Salburuko hezeguneak lehengoratzen hasi ziren etorbide berriak etxez bete aurretik. Mendebaldean, berriz, legar hobi zaharretan berreskuratutako parkearen ondoan hazi zen Zabalgana. Gizarte etxeen irekiera datek hirugarren une bat erakusten dute, zerbitzuak auzora iritsi zirenekoa. Hiru aldaketa horiek ez ziren aldi berean gertatu."
+    }
+  },
+  {
+    "places": [
+      "escuela-musica-luis-aramburu",
+      "conservatorio-jesus-guridi-1984",
+      "musiketxea-san-antonio-14",
+      "conservatorio-danza-valle-inclan-2004"
+    ],
+    "title": {
+      "es": "De la clase al escenario",
+      "eu": "Ikasgelatik agertokira"
+    },
+    "text": {
+      "es": "Un concierto ocupa una tarde en el calendario de la ciudad. Prepararlo exige disponer durante meses de aulas y salas de ensayo. La escuela Luis Aramburu y el conservatorio Jesús Guridi permiten localizar dos de esos recorridos musicales. La danza añade una necesidad que apenas se percibe desde la calle, disponer de suelo libre para moverse en grupo.",
+      "eu": "Kontzertu batek arratsalde bakarra hartzen du hiriko egutegian. Prestatzeko, ordea, ikasgelak eta entsegu aretoak behar dira hilabeteetan. Luis Aramburu eskolak eta Jesus Guridi kontserbatorioak musika ikasteko bi ibilbide kokatzen laguntzen dute. Dantzak kaletik ia sumatzen ez den beste behar bat du, taldean mugitzeko zoru librea."
+    }
+  },
+  {
+    "places": [
+      "plaza-memoria-2022",
+      "plaza-maria-sarmiento-2024",
+      "espacio-martin-ttipia",
+      "plaza-pascual-andagoya-coronacion",
+      "plaza-gerardo-armesto-san-martin",
+      "centro-amaia-isunza",
+      "rogelia-alvaro-elkartzen-1999"
+    ],
+    "title": {
+      "es": "Quién da nombre a la plaza",
+      "eu": "Noren izena du plazak?"
+    },
+    "text": {
+      "es": "La fecha en que una persona vivió en la ciudad y la fecha en que se decidió escribir su nombre en una placa pueden estar separadas por siglos. El homenaje a Martin Ttipia junto a la muralla es un ejemplo. En los locales de asociaciones, la memoria de una persona se une además a la actividad diaria de los grupos que allí se reúnen.",
+      "eu": "Norbait hirian bizi izan zen garaitik haren izena plaka batean idaztea erabaki arte mendeak igaro daitezke. Harresiaren ondoan Martin Ttipiari egindako omenaldia dugu adibide bat. Elkarteen egoitzetan, gainera, pertsona baten oroimena bertan elkartzen diren taldeen eguneroko jardunari lotzen zaio."
+    }
+  }
+]

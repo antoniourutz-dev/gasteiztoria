@@ -18,10 +18,10 @@ export function keepListening(player, refresh) {
   function watch() {
     observer?.disconnect();
     const doc=frame?.contentDocument;
-    if (!doc || doc.URL==='about:blank') return;
+    if (!doc?.documentElement || doc.URL==='about:blank') return;
     const child=doc.defaultView;
     function sync(){
-      if (frame?.contentDocument!==doc || !history.state?.listeningView) return;
+      if (!doc.documentElement || frame?.contentDocument!==doc || !history.state?.listeningView) return;
       if (child.location.href!==location.href) history.replaceState(history.state,'',child.location.href);
       frame.title=document.title=doc.title;
       player.lang=doc.documentElement.lang || root.lang;

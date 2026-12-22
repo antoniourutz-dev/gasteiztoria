@@ -156,7 +156,13 @@
     main.append(paper);
    }
   });
-  main.append(clue,actions,contents,sources);
+  for(const p of item.gallery||[])main.append(readingPlate(p,language));
+  main.append(clue);
+  for(const ref of item.visualRefs||[])main.append(link(tr('Ver en el archivo de origen','Ikusi jatorrizko artxiboan')+' · '+ref.title[language]+' ↗',ref.url));
+  if(item.reading)main.append(el('h3',item.reading.title[language]),el('p',item.reading.text[language]));
+  if(item.further)main.append(link(item.further.name[language]+' →',(language==='es'?'/es/fichas/':'/eu/fitxak/')+item.further.id));
+  for(const url of item.links||[])sources.append(link(new URL(url).hostname+' ↗',url));
+  main.append(actions,contents,sources);
   const bottom=el('div','','kBottom');
   const prev=button(tr('‹ Anterior','‹ Aurrekoa'),()=>move(g.items[i-1]));
   prev.disabled=i===0;

@@ -30,6 +30,7 @@
   <script defer src="egunez-data.js"></script>
   <script defer src="egunez.js"></script>
   <script defer src="ehun-data.js"></script>
+  <script defer src="/plates.js"></script>
   <script defer src="kaleak.js"></script>
   <script defer src="story-index.js"></script>
   <script defer src="memory.js"></script>
@@ -93,17 +94,17 @@
           <h1 id="coverTitle"><span data-es="Vitoria-Gasteiz,">Gasteiz,</span> <em data-es="calle a calle">kalez kale</em></h1>
           <p class="subtitle" data-es="Viaja por la historia de la ciudad a través de sus calles, sus fotos y sus voces.">Ezagutu hiriaren historia kaleetan, argazkietan eta ahotsetan barrena.</p>
           <form id="buscar-ficha" action="/eu/fitxak" role="search">
-            <label for="place-lookup" data-es="Busca una calle, plaza o edificio">Bilatu kale, plaza edo eraikin bat</label>
+            <label for="place-lookup" data-es="Busca una calle, un barrio o una historia">Bilatu kale, auzo edo istorio bat</label>
             <div class="oleada-search-row">
               <i data-icon="search"></i>
               <input id="place-lookup" type="search" name="q" maxlength="100" aria-describedby="place-help" placeholder="Adib. Dato kalea">
               <button type="submit" data-es="Buscar">Bilatu</button>
             </div>
-            <small id="place-help" data-es="Descubre su historia y localízalo en el mapa.">Ezagutu haren historia eta aurkitu mapan.</small>
+            <small id="place-help" data-es="Prueba con un lugar, una fecha o un oficio.">Saiatu leku, data edo lanbide batekin.</small>
             <div id="place-results" hidden>
               <p id="place-status" role="status" hidden></p>
               <ol id="place-hits" hidden></ol>
-              <a id="place-index" data-lang-es-href="/es/fichas" href="/eu/fitxak" data-es="Ver el índice de fichas →">Ikusi fitxen aurkibidea →</a>
+              <a id="place-index" data-lang-es-href="/es/fichas" href="/eu/fitxak" data-es="Explorar por barrio, época y tema →">Arakatu auzoka, garaika eta gaika →</a>
             </div>
           </form>
           <div class="oleada-visit-actions">
@@ -250,6 +251,7 @@
   </section>
   <section class="wrap library" data-page="photos" id="argazkiak" hidden>
     <div class="sectionLine"><h2 data-es="Fototeca">Argazkitegia</h2><a data-view="layer=photos" href="atlas-02?layer=photos"><i data-icon="map"></i><span data-es="Ver en el mapa">Ikusi mapan</span></a></div>
+    <a class="explore-collection" data-lang-es-href="/es/fichas?kind=all&amp;photo=1" href="/eu/fitxak?kind=all&amp;photo=1" data-es="Ver fichas e historias con fotografías de archivo →">Ikusi artxiboko argazkiak dituzten fitxak eta istorioak →</a>
     <div id="eras" role="group" aria-label="Garaiaren arabera iragazi" data-label-es="Filtrar por época"></div>
     <div class="filters">
       <input id="photoTerm" type="search" placeholder="Lekua, egilea edo urtea" aria-label="Lekua, egilea edo urtea" data-label-es="Lugar, autor o año">
@@ -408,6 +410,7 @@
       <button class="surprise"><i data-icon="shuffle"></i><span data-es="Una historia al azar">Ausazko istorio bat</span></button>
       <small data-es="Las historias ilustradas se abren en su propia página.">Istorio irudidunak beren orrialdean irekitzen dira.</small>
     </div>
+    <a class="explore-collection" data-lang-es-href="/es/historias" href="/eu/istorioak" data-es="Buscar por barrio, época o fotografía →">Bilatu auzoaren, garaiaren edo argazkiaren arabera →</a>
     <div class="storyFilters">
       <div class="storyTools">
         <input id="storyFilter" type="search" aria-label="Bilatu istorioetan" data-label="filterStories">
@@ -420,7 +423,7 @@
       </div>
       <p id="bookBreakdown"></p>
       <div class="bookTools"><select id="bookGroup"></select><output id="bookCount"></output></div>
-      <p id="legendHint" hidden data-es="El filtro reúne las ocho leyendas. La colección añade crímenes y misterios. La búsqueda cuenta cada texto que menciona el término, en cualquiera de los dos idiomas.">Iragazkiak zortzi kondairak biltzen ditu. Bilduman krimenak eta misterioak ere badaude. Bilatzaileak hitza bi hizkuntzetako batean aipatzen duten testu guztiak zenbatzen ditu.</p>
+      <p id="legendHint" hidden data-es="El filtro reúne leyendas y tradiciones. Cada relato distingue la tradición de los datos documentados. La búsqueda cuenta cada texto que menciona el término, en cualquiera de los dos idiomas.">Iragazkiak kondairak eta tradizioak biltzen ditu. Kontakizunek tradizioa eta dokumentatutako datuak bereizten dituzte. Bilatzaileak hitza bi hizkuntzetako batean aipatzen duten testu guztiak zenbatzen ditu.</p>
       <button id="clearStories" class="clearFilter" hidden data-es="Limpiar filtros">Garbitu iragazkiak</button>
     </div>
     <details id="memory">

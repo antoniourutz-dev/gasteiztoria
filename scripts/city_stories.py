@@ -55,7 +55,8 @@ def extend(out, groups, records, approved):
     pictures = {p['id']: p for p in json.loads((out/'city/photos.json').read_text())['photos']}
     topics = {g['id']: g['items'] for g in groups}
     additions = []
-    for source in PIECES:
+    from neighbourhoods import STORIES
+    for source in PIECES + STORIES:
         story = source.copy()
         dest = topics[story.pop('group')]
         if 'photo' in story:
@@ -78,5 +79,4 @@ def extend(out, groups, records, approved):
             raise ValueError('Repeated story '+story['id'])
         dest.insert(0, story)
         additions.append(story)
-    (out/'ehun-data.js').write_text('const ehunData = '+json.dumps(groups, ensure_ascii=False,separators=(',',':'))+';\n')
     return additions
