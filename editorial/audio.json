@@ -28,8 +28,8 @@
     "episodes/26.mp3": "freetours/web-v1/episodes-26-55d9b49506.mp3",
     "episodes/27.mp3": "freetours/web-v1/episodes-27-4ac9333918.mp3",
     "episodes/28.mp3": "freetours/web-v1/episodes-28-b5151aa502.mp3",
-    "episodes/29.mp3": null,
-    "episodes/30.mp3": null
+    "episodes/29.mp3": "episodes/29.mp3",
+    "episodes/30.mp3": "episodes/30.mp3"
   },
   "newEpisodes": [
     {
@@ -62,21 +62,107 @@
       "id": "sacamantecas",
       "es": "El Sacamantecas",
       "eu": "Sacamantecas",
-      "path": null,
+      "path": "leyends/El-Sacamantecas-Gasteiztoria.mp3",
       "place": "antigua-prision-provincial-paz-postas",
       "introEs": "¿Qué hay detrás del nombre con el que se asustaba a los niños? La historia de Juan Díaz de Garayo y la huella de sus crímenes en la Vitoria del siglo XIX.",
       "introEu": "Zer dago haurrak beldurtzeko erabiltzen zen izen horren atzean? Juan Díaz de Garayoren historia eta haren krimenek XIX. mendeko Gasteizen utzitako arrastoa.",
-      "tags": "Juan Díaz de Garayo crimen krimena XIX"
+      "tags": "Juan Díaz de Garayo crimen krimena XIX",
+      "duration": 884,
+      "topic": "sucesos",
+      "eras": [
+        "xix"
+      ]
     },
     {
       "id": "santa-isabel",
       "es": "El cementerio de Santa Isabel",
       "eu": "Santa Isabel hilerria",
-      "path": null,
+      "path": "leyends/Santa-Isabel-Gasteiztoria.mp3",
       "place": "santa-isabel-arriaga",
       "introEs": "En las lápidas de Santa Isabel se leen nombres que también encontramos en las calles. Otra forma de recorrer la historia de Vitoria, entre los caminos del cementerio.",
       "introEu": "Santa Isabelgo hilarrietan ageri diren izen batzuk hiriko kaleetan ere irakur ditzakegu. Hilerriko bideetan barrena, Gasteizko historia ezagutzeko beste modu bat.",
-      "tags": "Arriaga lápidas hilarriak camposanto"
+      "tags": "Arriaga lápidas hilarriak camposanto",
+      "duration": 896,
+      "topic": "ciudad",
+      "eras": [
+        "xix"
+      ]
     }
-  ]
+  ],
+  "topics": {
+    "origenes": {
+      "es": "Orígenes y poder",
+      "eu": "Jatorria eta boterea"
+    },
+    "ciudad": {
+      "es": "Calles y edificios",
+      "eu": "Kaleak eta eraikinak"
+    },
+    "vida": {
+      "es": "Vida cotidiana",
+      "eu": "Eguneroko bizitza"
+    },
+    "sucesos": {
+      "es": "Conflictos y sucesos",
+      "eu": "Gatazkak eta gertaerak"
+    },
+    "tradicion": {
+      "es": "Fiestas y leyendas",
+      "eu": "Jaiak eta kondairak"
+    }
+  },
+  "eras": {
+    "antigua": {
+      "es": "Antigüedad",
+      "eu": "Antzinaroa"
+    },
+    "medieval": {
+      "es": "Edad Media",
+      "eu": "Erdi Aroa"
+    },
+    "moderna": {
+      "es": "Siglos XVI–XVIII",
+      "eu": "XVI.–XVIII. mendeak"
+    },
+    "xix": {
+      "es": "Siglo XIX",
+      "eu": "XIX. mendea"
+    },
+    "actual": {
+      "es": "Siglos XX–XXI",
+      "eu": "XX.–XXI. mendeak"
+    }
+  },
+  "index": {
+    "1": {"topic": "origenes", "eras": ["antigua"], "eu": "Veleia, hiria baino lehenagoko hiria", "tags": "Iruña Roma Erroma Llanada Lautada"},
+    "2": {"topic": "origenes", "eras": ["medieval"], "eu": "Gasteizen jatorria, 1025–1181", "tags": "fundación fuero forua sorrera"},
+    "3": {"topic": "ciudad", "eras": ["medieval"], "eu": "Harresia eta Almendra", "tags": "casco viejo alde zaharra"},
+    "4": {"topic": "ciudad", "eras": ["medieval", "actual"], "eu": "Santa Maria katedrala (bertsio luzea)", "tags": "catedral vieja katedral zaharra"},
+    "5": {"topic": "tradicion", "eras": ["medieval"], "eu": "Bidean gelditu ez zen santua, San Frantzisko Gasteizen", "tags": "convento komentua"},
+    "6": {"topic": "origenes", "eras": ["medieval"], "eu": "Arriagako ituna, 1332", "tags": "cofradía kofradia"},
+    "7": {"topic": "ciudad", "eras": ["medieval"], "eu": "Santiago ospitalea, promesa batetik sortutako etxea", "tags": "sanidad osasuna"},
+    "8": {"topic": "vida", "eras": ["medieval"], "eu": "Judutegia eta Judimendi", "tags": "judíos juduak 1492"},
+    "9": {"topic": "ciudad", "eras": ["medieval", "moderna"], "eu": "Kordoi Etxea", "tags": "Cuchillería Aiztogile"},
+    "10": {"topic": "origenes", "eras": ["moderna"], "eu": "Komuneroak eta aita santu bat", "tags": "Adriano Adrian VI.a"},
+    "11": {"topic": "sucesos", "eras": ["moderna"], "eu": "1599ko izurria", "tags": "epidemia izurritea"},
+    "12": {"topic": "vida", "eras": ["moderna"], "eu": "Magdalenako mojen ihesa", "tags": "convento komentua"},
+    "13": {"topic": "ciudad", "eras": ["moderna", "xix"], "eu": "Arkupeak eta Plaza Berria", "tags": "Olaguíbel Olagibel España Espainia"},
+    "14": {"topic": "ciudad", "eras": ["moderna", "xix"], "eu": "Montehermoso", "tags": "palacio jauregia"},
+    "15": {"topic": "sucesos", "eras": ["xix"], "eu": "Gasteizko gudua, 1. atala. Altxor batekin ihesi zihoan erregea", "tags": "1813 guerra gerra"},
+    "16": {"topic": "sucesos", "eras": ["xix"], "eu": "Gasteizko gudua, 2. atala. Lautadako tranpa", "tags": "1813 guerra gerra"},
+    "17": {"topic": "sucesos", "eras": ["xix"], "eu": "Gasteizko gudua, 3. atala. Armada bat geldiarazi zuen altxorra", "tags": "1813 guerra gerra"},
+    "18": {"topic": "ciudad", "eras": ["xix"], "eu": "Zabalgunea eta Florida", "tags": "parque parkea tren ferrocarril trenbidea 1820"},
+    "19": {"topic": "vida", "eras": ["xix"], "eu": "Andre Maria Zuriaren plazako putzua", "tags": "agua ura artesiano 1877"},
+    "20": {"topic": "ciudad", "eras": ["actual"], "eu": "Katedral Berria", "tags": "María Inmaculada"},
+    "21": {"topic": "sucesos", "eras": ["xix"], "eu": "Sacamantecas", "tags": "Juan Díaz de Garayo crimen krimena 1881"},
+    "22": {"topic": "tradicion", "eras": ["medieval"], "eu": "San Prudentzio eta Armentia", "tags": "basílica basilika"},
+    "23": {"topic": "tradicion", "eras": ["actual", "xix"], "eu": "Zeledon eta Andre Maria Zuria", "tags": "fiestas jaiak agosto abuztua"},
+    "24": {"topic": "tradicion", "eras": ["medieval"], "eu": "Berengelaren madarikazioa", "tags": "Berenguela"},
+    "25": {"topic": "origenes", "eras": ["medieval", "moderna"], "eu": "Matxete plaza, burua jokoan zin egitean", "tags": "juramento zin egitea"},
+    "26": {"topic": "sucesos", "eras": ["actual"], "eu": "1976ko martxoaren 3a", "tags": "Zaramaga huelga greba obreros langileak"},
+    "27": {"topic": "sucesos", "eras": ["xix"], "eu": "Gasteizko gudua (atal pilotua)", "tags": "1813 guerra gerra breve laburra"},
+    "28": {"topic": "ciudad", "eras": ["medieval", "actual"], "eu": "Santa Maria katedrala (bertsio laburra)", "tags": "catedral vieja katedral zaharra breve"},
+    "29": {"topic": "origenes", "eras": ["actual"], "eu": "Hiriburutza eta hiri berdea", "tags": "Euskadi Green Capital 1980 2012"},
+    "30": {"topic": "vida", "eras": ["xix", "actual"], "eu": "Fournier eta kartak, mundua karta-sorta bat bezala nahasi zuen hiria", "tags": "baraja naiperas fábrica industria lantegia 1870"}
+  }
 }

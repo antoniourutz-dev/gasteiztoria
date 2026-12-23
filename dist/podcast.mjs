@@ -1,5 +1,5 @@
 // On-demand playback for two editorial collections. Tour stops stay in the 3D viewer.
-import catalogue, {specials} from './podcast/catalogue.mjs?v=2';
+import catalogue, {specials,topics,eras} from './podcast/catalogue.mjs?v=3';
 
 import {keepListening} from './listening.mjs';
 
@@ -12,7 +12,7 @@ const special = id => specials.find(s => s.id === id);
 const byId = id => episode(id) || special(id);
 const isSpecial = e => typeof e?.id==='string';
 const pending = () => tr('Audio pendiente de publicación','Audioa argitaratu gabe');
-const nameOf = e => isSpecial(e)?tr(e.es,e.eu):e.title;
+const nameOf = e => tr(e.es||e.title,e.eu);
 const fromButton = b => b.hasAttribute('data-special')?special(b.dataset.special):episode(b.dataset.episode);
 const pad = n => String(n).padStart(2, '0');
 const clock = n => Math.floor(n / 60) + ':' + pad(Math.floor(n % 60));
@@ -28,11 +28,6 @@ const button = (text, action, cls) => {
   b.type='button';
   b.addEventListener('click',action);
   return b;
-};
-const title = (tag, text) => {
-  const el=node(tag,text);
-  el.lang='es';
-  return el;
 };
 const library=$('podcast');
 const fragment = id => (special(id)?'#relatos/':'#podcast/')+id;
@@ -148,9 +143,10 @@ function updateControls(){
   }
   if(library) {
     $('featured-play').dataset.episode=featured.id;
-    $('featured-title').textContent=featured.title;
+    $('featured-title').textContent=nameOf(featured);
+    $('featured-title').lang=language();
     $('featured-meta').textContent=tr('Pódcast · En castellano','Podcasta · Gaztelaniaz')+' · '+clock(featured.duration);
-    setIcon($('featured-play'),playing&&current===featured,action(featured)+' · '+featured.title);
+    setIcon($('featured-play'),playing&&current===featured,action(featured)+' · '+nameOf(featured));
     $('featured-play').disabled=busy&&current===featured;
   }
   const restart=$('restart-episode');
@@ -161,7 +157,7 @@ function updateControls(){
   if(host || !current)return;
   player.setAttribute('aria-label',tr('Reproductor de audio','Audio erreproduzigailua'));
   label.href=address(current.id);
-  label.lang=isSpecial(current)?language():'es';
+  label.lang=language();
   label.textContent=(isSpecial(current)?tr('Especial','Berezia'):pad(current.id))+' · '+nameOf(current);
   setIcon(play,playing,action(current)+' · '+nameOf(current));
   back.setAttribute('aria-label',tr('Retroceder 15 segundos','15 segundo atzera'));
@@ -204,7 +200,7 @@ async function toggle(e,at) {
   state='';
   try{
     if(change){
-      const {voiceURL}=isSpecial(e)?await import('./podcast/special-voice.mjs'):await import('./podcast/voice.mjs?v=2');
+      const {voiceURL}=isSpecial(e)?await import('./podcast/special-voice.mjs?v=3'):await import('./podcast/voice.mjs?v=3');
       if(ticket!==revision)return;
       const url=await voiceURL(isSpecial(e)?e.id:'episodes/'+pad(e.id)+'.mp3',true);
       if(ticket!==revision)return;
@@ -223,7 +219,8 @@ async function toggle(e,at) {
   if(ticket===revision)updateControls();
 }
 window.gtAudio=host || {
-  audio,positions,
+  audio,positions,initFilters,findEpisodes,
+  episodeTitle:(id,lang)=>lang==='eu'?episode(id).eu:episode(id).title,
   scene:on=>player.classList.toggle('in-scene',on),
   get id(){return current?.id},
   get busy(){return busy},
@@ -256,10 +253,38 @@ document.addEventListener('click',event=>{
   if(b) toggle(fromButton(b));
 });
 
+function setOptions(select,options,label,lang){
+  const value=select.value;
+  select.replaceChildren(new Option(label,''));
+  for(const [key,pair] of Object.entries(options))select.add(new Option(pair[lang],key));
+  if(Object.hasOwn(options,value))select.value=value;
+}
+function initFilters(topic,era,lang){
+  setOptions(topic,topics,lang==='es'?'Todos los temas':'Gai guztiak',lang);
+  setOptions(era,eras,lang==='es'?'Todas las épocas':'Garai guztiak',lang);
+}
+const searchable=new Map(catalogue.map(e=>[e.id,normalize([
+  pad(e.id),e.title,e.eu,e.tags,...e.places,...Object.values(topics[e.topic]),
+  ...e.eras.flatMap(key=>Object.values(eras[key]))
+].join(' ').replaceAll('-',' '))]));
+function findEpisodes(query,topic,era){
+  const terms=normalize(query).split(/[\s-]+/);
+  return catalogue.filter(e=>(!topic||e.topic===topic) && (!era||e.eras.includes(era)) &&
+    terms.every(t=>searchable.get(e.id).includes(t)));
+}
+function category(e,era){
+  const lang=language();
+  const period=era&&e.eras.includes(era)?era:e.eras[0];
+  return topics[e.topic][lang]+' · '+eras[period][lang];
+}
 function renderList(){
-  const q=normalize($('episode-query').value);
-  const items=catalogue.filter(e=>q.split(/\s+/).every(t=>
-    normalize([pad(e.id),e.title,...e.places].join(' ')).includes(t)));
+  const q=$('episode-query').value;
+  const topic=$('episode-topic').value,era=$('episode-era').value;
+  const items=findEpisodes(q,topic,era);
+  $('episode-reset').hidden=!(q||topic||era);
+  for(const id of ['episode-topic','episode-era']){
+    $(id).classList.toggle('filtered',!!$(id).value);
+  }
   const list=$('episode-list');
   const ready=items.filter(e=>e.available);
   const minutes=Math.round(ready.reduce((sum,e)=>sum+e.duration,0)/60);
@@ -267,13 +292,15 @@ function renderList(){
   if(ready.length!==items.length)summary.push(ready.length+tr(ready.length===1?' disponible':' disponibles',' entzungai'));
   if(minutes)summary.push((minutes>=60?Math.floor(minutes/60)+' h ':'')+(minutes%60)+' min');
   $('episode-summary').textContent=items.length?summary.join(' · '):
-    tr('Sin episodios para esta búsqueda. Prueba otro nombre.','Ez dago emaitzarik. Saiatu beste izen batekin.');
+    tr('Sin resultados. Prueba otro tema o quita los filtros.','Ez dago emaitzarik. Aukeratu beste gai bat edo kendu iragazkiak.');
   list.replaceChildren();
   for(const e of items){
     const row=node('li');
     const a=node('a');
     a.href=address(e.id);
-    a.append(node('small',pad(e.id)),title('span',e.title),node('small',clock(e.duration)));
+    const details=node('span',nameOf(e));
+    details.append(node('small',category(e,era),'episode-type'));
+    a.append(node('small',pad(e.id),'episode-number'),details,node('small',clock(e.duration)));
     const b=node('button',null,'play-round');
     b.type='button';
     b.dataset.episode=e.id;
@@ -324,7 +351,7 @@ function renderSpecials(){
     const a=node('a',nameOf(s));
     a.href=address(s.id);
     heading.append(a);
-    info.append(heading,node('p',tr(s.introEs,s.introEu)),playControls(s));
+    info.append(node('small',category(s)+' · '+clock(s.duration)),heading,node('p',tr(s.introEs,s.introEu)),playControls(s));
     const place=node('a',tr('Leer la ficha del lugar →','Irakurri lekuaren fitxa →'),'place-from-episode');
     place.href=tr('/es/fichas/','/eu/fitxak/')+s.place;
     card.append(info,place);
@@ -354,7 +381,7 @@ function renderLibrary(){
   displayed=e;
   locale=lang;
   const info=node('div',null,'episode-info');
-  const heading=title('h3',e.title);
+  const heading=node('h3',nameOf(e));
   const controls=playControls(e);
   info.append(node('small',tr('Episodio ','Atala · ')+pad(e.id)+' / '+catalogue.length+' · '+clock(e.duration)),heading,controls);
   hero.replaceChildren(info);
@@ -363,12 +390,19 @@ function renderLibrary(){
     link.href=tr('/es/fichas/','/eu/fitxak/')+e.places[0];
     hero.append(link);
   }
+  initFilters($('episode-topic'),$('episode-era'),lang);
   renderList();
 }
 if(library){
   new MutationObserver(updateControls).observe($('kReader'),{childList:true});
   $('episode-query').oninput=renderList;
-  const setPlaceholder=()=>{$('episode-query').placeholder=tr('Buscar en los episodios','Bilatu ataletan');};
+  $('episode-topic').onchange=$('episode-era').onchange=renderList;
+  $('episode-reset').onclick=()=>{
+    for(const id of ['episode-query','episode-topic','episode-era'])$(id).value='';
+    renderList();
+    $('episode-query').focus({preventScroll:true});
+  };
+  const setPlaceholder=()=>{$('episode-query').placeholder=tr('Título, lugar o año','Izenburua, lekua edo urtea');};
   setPlaceholder();
   window.addEventListener('hashchange',renderLibrary);
   new MutationObserver(()=>{setPlaceholder();renderLibrary();updateControls();})

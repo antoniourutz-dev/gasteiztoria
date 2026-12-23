@@ -18,12 +18,15 @@ function bookMenu() {
       '" alt=""><div><small>' + local("En castellano", "Gaztelaniaz") + '   ·   ' +
       stamp(e.duration) +
       "</small><h3>" +
-      escapeText(e.title) +
+      escapeText(podcast.episodeTitle(e.id,window.GT.lang)) +
       "</h3>" +
       button("localPlay", local("▶ Pódcast con escenas", "▶ Podcasta irudiekin"), true) +
       button("localWalk", local("Solo audio", "Audioa bakarrik")) +
       "</div></div>" +
-      '<div class="filters"><input type="search" id="lookUp" placeholder="' + local("Buscar episodios…", "Bilatu ataletan…") + '" aria-label="' + local("Buscar episodios", "Bilatu ataletan") + '"><label><input id="chain" type="checkbox" ' +
+      '<div class="filters"><input type="search" id="lookUp" placeholder="' + local("Buscar episodios…", "Bilatu ataletan…") + '" aria-label="' + local("Buscar episodios", "Bilatu ataletan") + '">' +
+      '<select id="bookTopic" aria-label="'+local("Tema","Gaia")+'"></select>' +
+      '<select id="bookEra" aria-label="'+local("Época","Garaia")+'"></select></div>' +
+      '<div class="filters"><label><input id="chain" type="checkbox" ' +
       (queueMore ? "checked" : "") +
       '> ' + local("Reproducción continua", "Etengabeko erreprodukzioa") + '</label><label>' + local("Volumen", "Bolumena") + ' <input id="lpVol" type="range" min="0" max="1" step=".025" value="' +
       audioEl.volume +
@@ -38,9 +41,9 @@ function bookMenu() {
       "</div>" +
       '<p class="foot">' + local("Elige un episodio. Puedes moverte mientras escuchas. Las locuciones de los freetours se escuchan dentro de cada recorrido.", "Aukeratu atal bat. Entzun bitartean mugitu zaitezke. Freetourretako azalpenak ibilbide bakoitzean entzungo dituzu.") + '</p><div class="album" id="listBooks"></div><p class="foot">' + local("Los episodios 27 y 28 son versiones breves. Las imágenes son orientativas. Las fechas corresponden a las escenas.", "27. eta 28. atalak bertsio laburrak dira. Irudiak orientagarriak dira. Datak irudiei dagozkie.") + '</p></div>',
   );
+  podcast.initFilters($("bookTopic"), $("bookEra"), window.GT.lang);
   function refresh() {
-    let q = fold($("lookUp").value);
-    let entries = books.filter((b) => fold(b.title + " " + small(b.id)).includes(q));
+    const entries = podcast.findEpisodes($("lookUp").value, $("bookTopic").value, $("bookEra").value);
     $("listBooks").innerHTML =
       entries
         .map(
@@ -52,7 +55,7 @@ function bookMenu() {
             '"><i>' +
             small(b.id) +
             "</i><span>" +
-            escapeText(b.title) +
+            escapeText(podcast.episodeTitle(b.id,window.GT.lang)) +
             "<small>" +
             (!b.available ? local("Pendiente de publicación", "Argitaratu gabe") : [27, 28].includes(b.id)
               ? local("Versión breve", "Bertsio laburra")
@@ -64,9 +67,10 @@ function bookMenu() {
             "</em></button>",
         )
         .join("") || local("<p>Prueba con otro nombre o número.</p>", "<p>Saiatu beste izen edo zenbaki batekin.</p>");
-    wd.querySelectorAll("[data-track]").forEach((x) => (x.onclick = () => playBook(+x.dataset.track)));
+    wd.querySelectorAll("[data-track]").forEach((x) => (x.onclick = () => playBook(+x.dataset.track, 0, true, entries)));
   }
   $("lookUp").oninput = refresh;
+  $("bookTopic").onchange = $("bookEra").onchange = refresh;
   $("chain").onchange = (e) => (queueMore = e.target.checked);
   $("lpVol").oninput = (e) => (audioEl.volume = +e.target.value);
   refresh();

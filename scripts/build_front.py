@@ -62,6 +62,12 @@ def publish_catalogue(out):
     write_resolver(folder, 'voice.mjs', tracks)
     write_resolver(folder, 'special-voice.mjs', other)
     catalogue = {}
+    if set(AUDIO['index']) != {str(i) for i in range(1,len(tracks)+1)}:
+        raise ValueError('Missing episode classification')
+    for row in [*AUDIO['index'].values(), *SPECIALS]:
+        if (row['topic'] not in AUDIO['topics'] or not row['eu'].strip() or not row['eras']
+                or set(row['eras']) - AUDIO['eras'].keys()):
+            raise ValueError('Missing or unknown audio category')
     for item in episodes():
         key = item['id']
         if f'episodes/{key:02d}.mp3' not in tracks or key in catalogue:
@@ -71,31 +77,32 @@ def publish_catalogue(out):
             raise ValueError(f'Check chapter times {key}')
         catalogue[key] = dict(id=key,title=item['title'],duration=round(item['duration']),
                               available=bool(tracks[f'episodes/{key:02d}.mp3']),
-                              places=[p for p,v in RECORDS.items() if v==key])
+                              places=[p for p,v in RECORDS.items() if v==key], **AUDIO['index'][str(key)])
     if list(catalogue) != list(range(1,len(tracks)+1)):
         raise ValueError('Check episode numbering')
     payload = json.dumps(list(catalogue.values()),ensure_ascii=False,separators=(',',':'))
-    extra = json.dumps([dict(id=s['id'], es=s['es'], eu=s['eu'], introEs=s['introEs'],
-                             introEu=s['introEu'], place=s['place'], available=bool(s['path']))
-                        for s in SPECIALS], ensure_ascii=False)
-    (folder/'catalogue.mjs').write_text('export default '+payload+';\nexport const specials = '+extra+';\n')
+    fields = ('id','es','eu','introEs','introEu','place','duration','topic','eras')
+    public = [dict({k:s[k] for k in fields}, available=bool(s['path'])) for s in SPECIALS]
+    exports = {'specials':public, 'topics':AUDIO['topics'], 'eras':AUDIO['eras']}
+    (folder/'catalogue.mjs').write_text('export default '+payload+';\n'+''.join(
+        f'export const {k} = {json.dumps(v,ensure_ascii=False)};\n' for k,v in exports.items()))
     return catalogue
 
-PLAYER='<link rel="stylesheet" href="/podcast.css"><script type="module" src="/podcast.mjs?v=2"></script>'
+PLAYER='<link rel="stylesheet" href="/podcast.css"><script type="module" src="/podcast.mjs?v=3"></script>'
 
 def publish_audio(out):
     catalogue=publish_catalogue(out)
     reader=out/'kaleak.js'
     reader.write_text(reader.read_text().replace('/*STORY_AUDIO*/{}',json.dumps(STORIES)))
     def panel(n):
-        title=escape(catalogue[n]['title'])
+        title=escape(catalogue[n]['eu' if lang=='eu' else 'title'])
         t=catalogue[n]['duration']
         listen='Escuchar' if lang=='es' else 'Entzun'
         label='Pódcast en castellano' if lang=='es' else 'Podcasta gaztelaniaz'
         control=(f'<button type="button" data-episode="{n}">{listen} · {t//60}:{t%60:02}</button>'
                  if catalogue[n]['available'] else pending)
         return (f'<div class="story-audio">{control}'
-                f'<a href="/?lang={lang}#podcast/{n}"><small>{label}</small><span lang="es">{title} →</span></a></div>')
+                f'<a href="/?lang={lang}#podcast/{n}"><small>{label}</small><span lang="{lang}">{title} →</span></a></div>')
     def install(path, html):
         path.write_text(html.replace('</head>',PLAYER+'</head>',1))
     world = out/'3d.html'
@@ -181,7 +188,7 @@ def publish(out):
     # Apply the same type and visual language to all static and interactive
     # readers, including the atlas, photo essays and bilingual collections.
     for path in out.rglob('*.html'):
-        html=themed(path.read_text()).replace('href="/podcast.css"', 'href="/podcast.css?v=2"')
+        html=themed(path.read_text()).replace('href="/podcast.css"', 'href="/podcast.css?v=3"')
         if 'href="/edition.css"' not in html:
             raise ValueError(f'Missing document structure in {path}')
         path.write_text(html)

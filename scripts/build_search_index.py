@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))
 from build_records import ROUTES
-from build_front import episodes, SPECIALS
+from build_front import episodes, SPECIALS, AUDIO
 
 RELATOS_PATH = ROOT / 'editorial' / 'relatos-documentales.json'
 
@@ -55,8 +55,9 @@ def build_index(out: Path) -> dict:
         # Both search clients match individual terms across titles, subtitles and tags.
         # Avoid indexing the same words twice in long document references.
         if kind == 'doc':
-            known = set(' '.join([es, eu, es_sub, eu_sub]).lower().split())
-            tags = ' '.join(word for word in tags.split() if word.lower() not in known)
+            known = set(re.findall(r'[^\W_]+', ' '.join([es, eu, es_sub, eu_sub]).lower()))
+            keywords = dict.fromkeys(re.findall(r'[^\W_]+', tags.lower()))
+            tags = ' '.join(word for word in keywords if word not in known)
         items.append([kind, slug, es.strip(), eu.strip(), es_sub.strip(), eu_sub.strip(), es_url, eu_url, tags.strip()])
 
     from memory_pages import PHOTO_STOPS
@@ -207,20 +208,25 @@ def build_index(out: Path) -> dict:
             f"{ROUTES['events']['es']}/{key}", f"{ROUTES['events']['eu']}/{key}",
             f"{day} {e.get('name', '')}")
 
-    # Original titles and language are retained in both versions.
+    # Both titles and the catalogue filters are searchable, regardless of site language.
+    def terms(row):
+        labels = [AUDIO['topics'][row['topic']], *(AUDIO['eras'][k] for k in row['eras'])]
+        return 'audio entzun escuchar ' + row['tags'] + ' ' + ' '.join(
+            value for label in labels for value in label.values())
     for item in episodes():
         key = str(item['id'])
         duration = round(item['duration']/60)
-        add('podcast', key, item['title'], item['title'],
+        row = AUDIO['index'][key]
+        add('podcast', key, item['title'], row['eu'],
             f'Pódcast en castellano · {duration} min', f'Podcasta gaztelaniaz · {duration} min',
-            '/?lang=es#podcast/'+key, '/?lang=eu#podcast/'+key, 'audio escuchar entzun podcast')
+            '/?lang=es#podcast/'+key, '/?lang=eu#podcast/'+key, terms(row))
 
     for item in SPECIALS:
         key = item['id']
         add('special', key, item['es'], item['eu'],
             'Relato especial en castellano', 'Kontakizun berezia gaztelaniaz',
             '/?lang=es#relatos/'+key, '/?lang=eu#relatos/'+key,
-            'audio escuchar entzun ' + item['tags'])
+            terms(item))
 
     return {'v': 1, 'count': len(items), 'items': items}
 

@@ -25,6 +25,13 @@ async function check() {
   assert.equal(episodes.length,30);
   assert.equal(specials.length,2);
   assert.equal(clips.length,28);
+  assert.ok([...episodes,...specials].every(e=>e.available && e.eu && e.duration>0));
+  for (const [name, values] of Object.entries({topic:manifest.topics,eras:manifest.eras})) {
+    for(const [key, labels] of Object.entries(values)){
+      assert.ok(labels.es && labels.eu);
+      assert.ok(episodes.some(e => name==='topic' ? e.topic===key : e.eras.includes(key)));
+    }
+  }
   const requested = new Set();
   global.fetch = async url => {
     const link = new URL(url).pathname.split('/storage/v1')[1];

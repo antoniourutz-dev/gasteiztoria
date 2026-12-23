@@ -207,7 +207,7 @@ def check_front(page,base,lang,touch):
     expect(page.locator('.story-audio button[data-episode="14"]')).to_be_visible()
     fits()
     page.goto(url+'#podcast/15')
-    expect(page.locator('#episode-feature h3')).to_contain_text('capítulo 1')
+    expect(page.locator('#episode-feature h3')).to_contain_text('capítulo 1' if lang=='es' else '1. atala')
     fits()
     snapshot(page,'serie-'+lang)
     page.locator('#openSearch').click()

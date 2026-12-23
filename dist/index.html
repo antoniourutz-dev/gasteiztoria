@@ -51,7 +51,7 @@
   <script defer src="archive.js?v=audio2"></script>
   <script defer src="reader.js"></script>
   <link rel="stylesheet" href="/oleada10.css">
-  <script type="module" src="/podcast.mjs?v=2"></script>
+  <script type="module" src="/podcast.mjs?v=3"></script>
 </head>
 <body>
 <a href="#main" class="skip" data-es="Saltar al contenido">Edukira joan</a>
@@ -387,11 +387,19 @@
       <a href="/3d?lang=eu" data-lang-es-href="/3d?lang=es" data-es="Freetours en 3D ↗">Freetourrak 3Dn ↗</a>
     </div>
     <div id="episode-feature"></div>
-    <div class="sound-tools">
-      <h3 data-es="Todos los episodios">Atal guztiak</h3>
-      <input id="episode-query" type="search" aria-label="Bilatu ataletan" data-label-es="Buscar en los episodios" placeholder="Bilatu ataletan">
+    <div class="episode-heading">
+      <h3 id="browse-audio" data-es="Explorar episodios">Arakatu atalak</h3>
+      <button id="episode-reset" type="button" hidden data-es="Quitar filtros">Kendu iragazkiak</button>
     </div>
-    <p id="episode-summary" role="status"></p>
+    <div class="sound-tools" role="search" aria-labelledby="browse-audio">
+      <label class="episode-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <input id="episode-query" type="search" aria-label="Bilatu ataletan" data-label-es="Buscar en los episodios" placeholder="Bilatu ataletan" aria-controls="episode-list">
+      </label>
+      <select id="episode-topic" aria-label="Gaia" data-label-es="Tema" aria-controls="episode-list"></select>
+      <select id="episode-era" aria-label="Garaia" data-label-es="Época" aria-controls="episode-list"></select>
+    </div>
+    <p id="episode-summary" role="status" aria-atomic="true"></p>
     <ol id="episode-list"></ol>
   </section>
   <section data-page="specials" class="wrap sound-library" id="relatos" hidden>

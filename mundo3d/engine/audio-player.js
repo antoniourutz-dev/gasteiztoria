@@ -18,7 +18,8 @@ let story = null,
   turningPage = false,
   guidedView = null,
   rateNow = 1,
-  queueMore = false;
+  queueMore = false,
+  bookQueue = [];
 function saved() {
   try {
     const last = JSON.parse(localStorage.getItem("gasteiz.relato.1") || "null");
@@ -60,7 +61,7 @@ function refreshPlayer() {
     0,
     story.cues.findLastIndex((p) => p <= t + 0.01),
   );
-  $("lpTitle").textContent = story.title;
+  $("lpTitle").textContent = podcast.episodeTitle(story.id,window.GT.lang);
   $("lpHint").textContent = small(story.id) + "   /   " + "Tramo " + (i + 1) + " de " + story.cues.length;
   lastSection = i;
 }
@@ -91,8 +92,9 @@ function endListen(keepAudio = false) {
   ambient();
   need = true;
 }
-async function playBook(id, t = 0, guide = true) {
+async function playBook(id, t = 0, guide = true, selection = books) {
   if (!books[id - 1]?.available) return;
+  bookQueue = selection;
   if (wd.open) wd.close();
   releaseMouse();
   stopTour();
@@ -138,7 +140,8 @@ function connectScene() {
   on("play", () => { ambient(); refreshPlayer(); });
   on("error", () => { if (story) endListen(true); });
   on("ended", () => {
-    if (queueMore && story && books[story.id]?.available) playBook(story.id + 1, 0, escorted);
+    const next = queueMore && story && bookQueue.find(b => b.id > story.id && b.available);
+    if (next) playBook(next.id, 0, escorted, bookQueue);
     else endListen(true);
   });
 }
