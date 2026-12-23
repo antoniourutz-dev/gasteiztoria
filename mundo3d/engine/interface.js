@@ -102,7 +102,7 @@ function goBar() {
   $("wGo").innerHTML =
     (route < 0 && pause < 0 ? ear : icon(route < 0 ? "play" : "pause")) +
     "<span>" +
-    (route >= 0 ? "Pausar" : pause >= 0 ? "Continuar" : "Audioguía") +
+    (route >= 0 ? "Pausar" : pause >= 0 ? "Continuar" : podcastText("Pódcast", "Podcastak")) +
     "</span>";
   $("wGo").ariaLabel = $("wGo").title = $("wGo").textContent;
   $("wSkip").hidden = route < 0 && pause < 0;

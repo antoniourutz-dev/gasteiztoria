@@ -45,7 +45,7 @@ export function createTour(tours, world) {
           )
           .join("") +
         "</div>" +
-        '<p class="foot">Tu personaje camina hasta cada parada y se detiene para escuchar. Las pistas marcadas como muestra son extractos de tu serie. Puedes mirar alrededor, pausar con P o retomar el control con las teclas de movimiento.</p>',
+        '<p class="foot">Tu personaje camina hasta cada parada y se detiene para escuchar. Las locuciones de las paradas se escuchan solo en este recorrido. Puedes mirar alrededor, pausar con P o retomar el control con las teclas de movimiento.</p>',
     );
     $("defenceTour").onclick = () =>
       window.dispatchEvent(new CustomEvent("gt-start", { detail: "defensa" }));
@@ -79,9 +79,7 @@ export function createTour(tours, world) {
           ? "En camino"
           : phase === "silent"
             ? "Lectura"
-            : s.clip.endsWith("-muestra")
-              ? "Audio de muestra"
-              : "Audioguía");
+            : "Freetour");
     $("ftTitle").textContent = s.title;
     $("ftCaption").textContent = reason || tour.title;
     $("ftPlay").textContent = paused ? "▶" : "Ⅱ";

@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))
 from build_records import ROUTES
-from build_front import episodes
+from build_front import episodes, SPECIALS
 
 RELATOS_PATH = ROOT / 'editorial' / 'relatos-documentales.json'
 
@@ -52,6 +52,11 @@ def build_index(out: Path) -> dict:
     items: list[list] = []
 
     def add(kind: str, slug: str, es: str, eu: str, es_sub: str, eu_sub: str, es_url: str, eu_url: str, tags: str = ''):
+        # Both search clients match individual terms across titles, subtitles and tags.
+        # Avoid indexing the same words twice in long document references.
+        if kind == 'doc':
+            known = set(' '.join([es, eu, es_sub, eu_sub]).lower().split())
+            tags = ' '.join(word for word in tags.split() if word.lower() not in known)
         items.append([kind, slug, es.strip(), eu.strip(), es_sub.strip(), eu_sub.strip(), es_url, eu_url, tags.strip()])
 
     from memory_pages import PHOTO_STOPS
@@ -209,6 +214,13 @@ def build_index(out: Path) -> dict:
         add('podcast', key, item['title'], item['title'],
             f'Pódcast en castellano · {duration} min', f'Podcasta gaztelaniaz · {duration} min',
             '/?lang=es#podcast/'+key, '/?lang=eu#podcast/'+key, 'audio escuchar entzun podcast')
+
+    for item in SPECIALS:
+        key = item['id']
+        add('special', key, item['es'], item['eu'],
+            'Relato especial en castellano', 'Kontakizun berezia gaztelaniaz',
+            '/?lang=es#relatos/'+key, '/?lang=eu#relatos/'+key,
+            'audio escuchar entzun ' + item['tags'])
 
     return {'v': 1, 'count': len(items), 'items': items}
 

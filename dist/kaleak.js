@@ -85,7 +85,7 @@
   if(window.gtAudio?.id && !window.frameElement){
    const play=el('button','','play-round');
    play.type='button';
-   play.dataset.episode=window.gtAudio.id;
+   play.dataset[typeof window.gtAudio.id==='string'?'special':'episode']=window.gtAudio.id;
    top.append(play);
   }
   top.append(Bookmarks.button(key+item.id,language,item.title[language],true),toggle,exit);

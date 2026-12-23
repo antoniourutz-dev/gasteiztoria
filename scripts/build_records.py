@@ -42,6 +42,7 @@ PILLARS = [
         ('#istorioak','Historias','Istorioak'),
         ('records','Buscar por barrio o tema','Bilatu auzoka edo gaika'),
         ('#podcast','Pódcast','Podcastak'),
+        ('#relatos','Relatos especiales','Kontakizun bereziak'),
         ('documentos','Documentos que hicieron la ciudad','Hiriak egin zituzten dokumentuak')]),
     ('Archivo','Artxiboa',[
         ('#archivo-entradas','Abrir el archivo','Ireki artxiboa'),

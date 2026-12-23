@@ -78,11 +78,14 @@ def public_data(resource):
     name = resource.name
     if name not in {"episodes.json", "almendra.json", "defensa.json", "tours.json"}:
         return resource.read_text(encoding="utf-8")
-    data = json.loads(resource.read_text(encoding="utf-8"))
     if name == "episodes.json":
+        from build_front import episodes, AUDIO
         data = [dict(id=e["id"], title=e["title"], duration=e["duration"],
-                     cues=[part[2] for part in e["parts"]]) for e in data]
-    elif name == "tours.json":
+                     available=bool(AUDIO["episodes"][f"episodes/{e['id']:02d}.mp3"]),
+                     cues=[part[2] for part in e["parts"]]) for e in episodes()]
+        return json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+    data = json.loads(resource.read_text(encoding="utf-8"))
+    if name == "tours.json":
         for tour in data:
             for stop in tour["stops"]:
                 stop.pop("text", None)
@@ -96,7 +99,7 @@ def public_data(resource):
 def publish(output):
     page = output / "3d.html"
     html = page.read_text(encoding="utf-8")
-    if 'src="/podcast.mjs"' not in html:
+    if 'src="/podcast.mjs' not in html:
         # Standalone viewer builds use the same stream and controls.
         from build_front import publish_catalogue, PLAYER
         publish_catalogue(output)
@@ -173,6 +176,8 @@ def publish(output):
                 raise ValueError(f"Ficha incompleta o incoherente {unit['id']}")
     stops = json.loads((web/"data/almendra.json").read_text(encoding="utf-8"))
     tracks = (web/"src/voice.mjs").read_text()
+    if 'episodes/' in tracks or 'episodes-' in tracks or 'leyends/' in tracks:
+        raise ValueError('Las locuciones de los freetours deben estar separadas')
     if [p["era_idx"] for p in stops["paradas"]] != [0,2,3,4,5,6,7,9,10,14]:
         raise ValueError("Secuencia de épocas incorrecta")
     sequence = [stops["presentacion"], *stops["paradas"]]

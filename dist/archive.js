@@ -400,7 +400,7 @@
         placeIndex = {streets,es:GasteizSearch.atlasIndex(sites,'es'),eu:GasteizSearch.atlasIndex(sites,'eu')};
         if (gidx && Array.isArray(gidx.items)) {
           globalExtras = gidx.items
-            .filter(r => ['doc','era3d','podcast'].includes(r[0]))
+            .filter(r => ['doc','era3d','podcast','special'].includes(r[0]))
             .map(r => ({kind:r[0],es:r[2],eu:r[3],esSub:r[4],euSub:r[5],esUrl:r[6],euUrl:r[7],
               head:normal(r[2]+' '+r[3]),body:normal(r[2]+' '+r[3]+' '+r[4]+' '+r[5]+' '+(r[8]||''))}));
         }
@@ -430,7 +430,7 @@
     for (const item of globalExtras) {
       if (!terms.every(t => item.body.includes(t))) continue;
       const isDoc = item.kind === 'doc';
-      add(item.kind==='podcast' ? 'podcast' : isDoc ? 'docs' : '3d', lang==='eu' ? item.eu : item.es, lang==='eu' ? item.euSub : item.esSub,
+      add(['podcast','special'].includes(item.kind) ? item.kind : isDoc ? 'docs' : '3d', lang==='eu' ? item.eu : item.es, lang==='eu' ? item.euSub : item.esSub,
         lang==='eu' ? item.euUrl : item.esUrl, terms.every(t => item.head.includes(t)) ? 1 : 5);
     }
     for (const {s,head,body} of stories) {
@@ -443,6 +443,7 @@
       if(terms.every(t=>value.includes(t)))add('docs',d.title[lang],'Photo Araba · '+d.ref,storyURL(s)+'#documents',4,s.cover);
     }
     for(const [key,es,eu,extra] of [
+      ['relatos','Relatos especiales','Kontakizun bereziak','audio escuchar entzun'],
       ['podcast','Pódcast de historia','Historia podcastak','audio escuchar podcast entzun'],
       ['erakusketa','Vitoria de cerca','Gasteiz gertutik','exposición fotos erakusketa museo'],
       ['bilduma','Fichas históricas','Historia fitxak','incorporaciones nuevas catálogo bilduma museoa']
@@ -479,7 +480,7 @@
       }
     }
     const groups = [
-      ['',tr('Todo','Dena')],['stories',tr('Historias','Istorioak')],['podcast',tr('Pódcast','Podcastak')],['docs',tr('Documentos','Dokumentuak')],['3d',tr('Atlas 3D','3D Atlasa')],
+      ['',tr('Todo','Dena')],['stories',tr('Historias','Istorioak')],['podcast',tr('Pódcast','Podcastak')],['special',tr('Relatos especiales','Kontakizun bereziak')],['docs',tr('Documentos','Dokumentuak')],['3d',tr('Atlas 3D','3D Atlasa')],
       ['photos',tr('Fotos','Argazkiak')],['press',tr('Prensa','Prentsa')],['routes',tr('Recorridos','Ibilbideak')],['atlas',tr('Atlas','Atlasa')]
     ];
     if (new Set(hits.map(h => h.group)).size > 1) {
@@ -551,7 +552,7 @@
       if (title) document.title = title.textContent+' · Gasteiztoria';
       return;
     }
-    const section = {directory:'archivo-entradas',walks:'ibilaldiak',audio:'podcast',show:'erakusketa',records:'bilduma',stories:'hundred',photos:'argazkiak',saved:'gordeak'}[page];
+    const section = {directory:'archivo-entradas',walks:'ibilaldiak',audio:'podcast',specials:'relatos',show:'erakusketa',records:'bilduma',stories:'hundred',photos:'argazkiak',saved:'gordeak'}[page];
     const heading = section && by(section);
     const name = heading?.querySelector('h2') || heading;
     const label = page==='guide' ? Notebooks.title() : page==='press' ? tr('Hemeroteca','Hemeroteka') : name?.textContent;
@@ -562,7 +563,7 @@
     if (['photos','records','show','saved','stories'].includes(page)) loadPhotos();
     updateTitle();
     all('[data-page]').forEach(n => n.hidden = n.dataset.page !== page);
-    const target = {directory:'#archivo-entradas',walks:'#ibilaldiak',audio:'#podcast',home:'#hasiera',show:'#erakusketa',records:'#bilduma',stories:'#istorioak',press:'#egunez',photos:'#argazkiak',saved:'#gordeak',guide:'#koadernoak'}[page];
+    const target = {directory:'#archivo-entradas',walks:'#ibilaldiak',audio:'#podcast',specials:'#relatos',home:'#hasiera',show:'#erakusketa',records:'#bilduma',stories:'#istorioak',press:'#egunez',photos:'#argazkiak',saved:'#gordeak',guide:'#koadernoak'}[page];
     for (const a of [...nav.querySelectorAll("a"),by('shelf')]) {
       if (a.hash === target) a.setAttribute('aria-current','page');
       else a.removeAttribute('aria-current');
@@ -636,7 +637,7 @@
       return;
     }
     if (hash === 'main' && page) return;
-    const dest = by(hash.startsWith('podcast/')?'podcast':hash.startsWith('bilduma/')?'bilduma':hash.startsWith('erakusketa/')?'erakusketa':hash);
+    const dest = by(hash.startsWith('relatos/')?'relatos':hash.startsWith('podcast/')?'podcast':hash.startsWith('bilduma/')?'bilduma':hash.startsWith('erakusketa/')?'erakusketa':hash);
     const name = dest?.closest('[data-page]')?.dataset.page || 'home';
     if (name==='references') references();
     if (name==='guide') Notebooks.show(dest);
@@ -661,7 +662,7 @@
       by('storyFilter').value = by('bookGroup').value = '';
       renderStories(); by('memory').open = true;
     }
-    if (name==='audio'||name==='directory'||name==='walks'||name==='show'||name==='records'||['', 'hasiera','istorioak','argazkiak','gordeak','egunez','koadernoak','atlasa','jauziak','historia','industria','siglo-xix','guerra','concejos','iturriak'].includes(hash)) window.scrollTo(0,0);
+    if (name==='audio'||name==='specials'||name==='directory'||name==='walks'||name==='show'||name==='records'||['', 'hasiera','istorioak','argazkiak','gordeak','egunez','koadernoak','atlasa','jauziak','historia','industria','siglo-xix','guerra','concejos','iturriak'].includes(hash)) window.scrollTo(0,0);
     else dest?.scrollIntoView();
   }
   function localize() {

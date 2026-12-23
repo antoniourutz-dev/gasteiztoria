@@ -166,8 +166,9 @@ class Phase2Tests(unittest.TestCase):
         data = json.loads(raw.decode('utf-8'))
         self.assertGreaterEqual(data['count'], 600)
         kinds = {r[0] for r in data['items']}
-        self.assertEqual(kinds, {'route', 'era3d', 'doc', 'record', 'story', 'walk', 'notebook', 'photo', 'press', 'podcast'})
-        self.assertEqual(len([r for r in data['items'] if r[0]=='podcast']), 28)
+        self.assertEqual(kinds, {'route', 'era3d', 'doc', 'record', 'story', 'walk', 'notebook', 'photo', 'press', 'podcast', 'special'})
+        self.assertEqual(len([r for r in data['items'] if r[0]=='podcast']), 30)
+        self.assertEqual({r[1] for r in data['items'] if r[0]=='special'}, {'sacamantecas', 'santa-isabel'})
 
         # Run real bilingual queries through dist/global-search.js in Node
         probe = r"""

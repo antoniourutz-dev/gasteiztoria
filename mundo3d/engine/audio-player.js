@@ -21,7 +21,8 @@ let story = null,
   queueMore = false;
 function saved() {
   try {
-    return JSON.parse(localStorage.getItem("gasteiz.relato.1") || "null");
+    const last = JSON.parse(localStorage.getItem("gasteiz.relato.1") || "null");
+    return books.some(b => b.id === last?.id && b.available) && Number.isFinite(last.t) ? last : null;
   } catch {
     return null;
   }
@@ -91,7 +92,7 @@ function endListen(keepAudio = false) {
   need = true;
 }
 async function playBook(id, t = 0, guide = true) {
-  if (!books[id - 1]) return;
+  if (!books[id - 1]?.available) return;
   if (wd.open) wd.close();
   releaseMouse();
   stopTour();
@@ -137,7 +138,7 @@ function connectScene() {
   on("play", () => { ambient(); refreshPlayer(); });
   on("error", () => { if (story) endListen(true); });
   on("ended", () => {
-    if (queueMore && story && story.id < 26) playBook(story.id + 1, 0, escorted);
+    if (queueMore && story && books[story.id]?.available) playBook(story.id + 1, 0, escorted);
     else endListen(true);
   });
 }

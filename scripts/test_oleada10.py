@@ -193,7 +193,7 @@ def check_front(page,base,lang,touch):
     snapshot(page,'archivo-'+lang)
     page.locator('.brand').click()
     page.locator('.broadcast a').click()
-    expect(page.locator('#episode-list li')).to_have_count(28)
+    expect(page.locator('#episode-list li')).to_have_count(30)
     page.locator('#episode-query').fill('montehermoso')
     expect(page.locator('#episode-list a')).to_have_count(1)
     page.locator('#episode-list a').click()

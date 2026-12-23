@@ -1,0 +1,82 @@
+{
+  "episodes": {
+    "episodes/01.mp3": "freetours/web-v1/episodes-01-0d7902991b.mp3",
+    "episodes/02.mp3": "freetours/web-v1/episodes-02-1333b2c021.mp3",
+    "episodes/03.mp3": "freetours/web-v1/episodes-03-e8e5adcb41.mp3",
+    "episodes/04.mp3": "freetours/web-v1/episodes-04-4c86c6f503.mp3",
+    "episodes/05.mp3": "freetours/web-v1/episodes-05-b12dc30efb.mp3",
+    "episodes/06.mp3": "freetours/web-v1/episodes-06-59857c8642.mp3",
+    "episodes/07.mp3": "freetours/web-v1/episodes-07-96715246d4.mp3",
+    "episodes/08.mp3": "freetours/web-v1/episodes-08-041d442503.mp3",
+    "episodes/09.mp3": "freetours/web-v1/episodes-09-ffa423ae55.mp3",
+    "episodes/10.mp3": "freetours/web-v1/episodes-10-0702c6c3ad.mp3",
+    "episodes/11.mp3": "freetours/web-v1/episodes-11-e53554f037.mp3",
+    "episodes/12.mp3": "freetours/web-v1/episodes-12-551e267832.mp3",
+    "episodes/13.mp3": "freetours/web-v1/episodes-13-3f3ca1e95d.mp3",
+    "episodes/14.mp3": "freetours/web-v1/episodes-14-b1a944ae0f.mp3",
+    "episodes/15.mp3": "freetours/web-v1/episodes-15-e7794f75cc.mp3",
+    "episodes/16.mp3": "freetours/web-v1/episodes-16-864bec81f8.mp3",
+    "episodes/17.mp3": "freetours/web-v1/episodes-17-4d0838526f.mp3",
+    "episodes/18.mp3": "freetours/web-v1/episodes-18-ec32100833.mp3",
+    "episodes/19.mp3": "freetours/web-v1/episodes-19-4bf1137b29.mp3",
+    "episodes/20.mp3": "freetours/web-v1/episodes-20-452c4b72b8.mp3",
+    "episodes/21.mp3": "freetours/web-v1/episodes-21-73b2e48561.mp3",
+    "episodes/22.mp3": "freetours/web-v1/episodes-22-c89616de7e.mp3",
+    "episodes/23.mp3": "freetours/web-v1/episodes-23-bc02c733e0.mp3",
+    "episodes/24.mp3": "freetours/web-v1/episodes-24-6aa7c01e1d.mp3",
+    "episodes/25.mp3": "freetours/web-v1/episodes-25-7b534c02a2.mp3",
+    "episodes/26.mp3": "freetours/web-v1/episodes-26-55d9b49506.mp3",
+    "episodes/27.mp3": "freetours/web-v1/episodes-27-4ac9333918.mp3",
+    "episodes/28.mp3": "freetours/web-v1/episodes-28-b5151aa502.mp3",
+    "episodes/29.mp3": null,
+    "episodes/30.mp3": null
+  },
+  "newEpisodes": [
+    {
+      "id": 29,
+      "title": "La capitalidad y la ciudad verde",
+      "duration": 658,
+      "parts": [
+        [
+          "Apertura",
+          "",
+          0
+        ]
+      ]
+    },
+    {
+      "id": 30,
+      "title": "Fournier y los naipes, la ciudad que barajó al mundo",
+      "duration": 614,
+      "parts": [
+        [
+          "Apertura",
+          "",
+          0
+        ]
+      ]
+    }
+  ],
+  "specials": [
+    {
+      "id": "sacamantecas",
+      "es": "El Sacamantecas",
+      "eu": "Sacamantecas",
+      "path": null,
+      "place": "antigua-prision-provincial-paz-postas",
+      "introEs": "¿Qué hay detrás del nombre con el que se asustaba a los niños? La historia de Juan Díaz de Garayo y la huella de sus crímenes en la Vitoria del siglo XIX.",
+      "introEu": "Zer dago haurrak beldurtzeko erabiltzen zen izen horren atzean? Juan Díaz de Garayoren historia eta haren krimenek XIX. mendeko Gasteizen utzitako arrastoa.",
+      "tags": "Juan Díaz de Garayo crimen krimena XIX"
+    },
+    {
+      "id": "santa-isabel",
+      "es": "El cementerio de Santa Isabel",
+      "eu": "Santa Isabel hilerria",
+      "path": null,
+      "place": "santa-isabel-arriaga",
+      "introEs": "En las lápidas de Santa Isabel se leen nombres que también encontramos en las calles. Otra forma de recorrer la historia de Vitoria, entre los caminos del cementerio.",
+      "introEu": "Santa Isabelgo hilarrietan ageri diren izen batzuk hiriko kaleetan ere irakur ditzakegu. Hilerriko bideetan barrena, Gasteizko historia ezagutzeko beste modu bat.",
+      "tags": "Arriaga lápidas hilarriak camposanto"
+    }
+  ]
+}

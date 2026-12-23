@@ -293,7 +293,7 @@ function explore() {
         .join("") +
       '</div><p class="foot">W y S para avanzar o retroceder, A y D para girar, Mayús para acelerar y Espacio para frenar. Pulsa I para bajar. Los dos transportes están disponibles en todas las épocas como opción de juego.</p><div class="openTabs">' +
       button("wLivre", "A pie") +
-      button("travelMusic", "Audioguía", true) +
+      button("travelMusic", podcastText("Pódcast", "Podcastak"), true) +
       button("neighbors", "Vida del barrio") +
       button("shortTour", "Paseo breve") +
       '</div><h3>Interiores visitables</h3><div class="album">' +

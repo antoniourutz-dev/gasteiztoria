@@ -171,7 +171,7 @@ function sceneGuide(dt) {
   return d;
 }
 function isContext(n) {
-  return [1, 6, 7, 12, 15, 16, 17, 18, 20, 22, 26, 27].includes(n);
+  return [1, 6, 7, 12, 15, 16, 17, 18, 20, 22, 26, 27, 29, 30].includes(n);
 }
 function recommend() {
   if (inside) return rooms[inside][5];

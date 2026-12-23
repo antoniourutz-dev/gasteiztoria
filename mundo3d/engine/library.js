@@ -1,34 +1,42 @@
+function podcastText(es, eu) {
+  return window.GT.lang === "eu" ? eu : es;
+}
 function bookMenu() {
+  const local = podcastText;
+  const released = books.filter(b => b.available);
+  const minutes = Math.round(released.reduce((sum,b) => sum + b.duration, 0) / 60);
   let cur = recommend(),
     e = books[cur - 1],
     prev = saved();
   modal(
-    "Audioguía   /   28 episodios   ·   4 h 54 min",
-    "Gasteiz, mil años en audio",
+    local("Pódcast", "Podcastak") + " · " + books.length + local(" episodios", " atal") +
+      (released.length === books.length ? "" : " · " + released.length + local(" disponibles", " entzungai")) +
+      " · " + Math.floor(minutes / 60) + " h " + minutes % 60 + " min",
+    local("Gasteiz, mil años en audio", "Gasteiz, mila urte entzungai"),
     '<div class="panels"><div class="heroListen"><img src="' +
       jacket +
-      '" alt=""><div><small>Para escuchar aquí   ·   ' +
+      '" alt=""><div><small>' + local("En castellano", "Gaztelaniaz") + '   ·   ' +
       stamp(e.duration) +
       "</small><h3>" +
       escapeText(e.title) +
       "</h3>" +
-      button("localPlay", "▶ Visita guiada", true) +
-      button("localWalk", "Escuchar en libre") +
+      button("localPlay", local("▶ Pódcast con escenas", "▶ Podcasta irudiekin"), true) +
+      button("localWalk", local("Solo audio", "Audioa bakarrik")) +
       "</div></div>" +
-      '<div class="filters"><input type="search" id="lookUp" placeholder="Buscar historias…" aria-label="Buscar historias"><label><input id="chain" type="checkbox" ' +
+      '<div class="filters"><input type="search" id="lookUp" placeholder="' + local("Buscar episodios…", "Bilatu ataletan…") + '" aria-label="' + local("Buscar episodios", "Bilatu ataletan") + '"><label><input id="chain" type="checkbox" ' +
       (queueMore ? "checked" : "") +
-      '> Seguir hasta el 26</label><label>Volumen <input id="lpVol" type="range" min="0" max="1" step=".025" value="' +
+      '> ' + local("Reproducción continua", "Etengabeko erreprodukzioa") + '</label><label>' + local("Volumen", "Bolumena") + ' <input id="lpVol" type="range" min="0" max="1" step=".025" value="' +
       audioEl.volume +
       '"></label></div>' +
       '<div class="openTabs">' +
       (story
-        ? button("backBook", audioEl.paused ? "▶ Continuar" : "Pausar", true)
+        ? button("backBook", audioEl.paused ? local("▶ Continuar", "▶ Jarraitu") : local("Pausar", "Gelditu"), true)
         : prev && prev.t > 2 && prev.t < books[prev.id - 1].duration - 3
-          ? button("backBook", "Continuar el " + small(prev.id) + " · " + stamp(prev.t), true)
+          ? button("backBook", local("Continuar el ", "Jarraitu · ") + small(prev.id) + " · " + stamp(prev.t), true)
           : "") +
-      button("oldWalk", "Paseo breve sin narración") +
+      button("oldWalk", local("Paseo breve sin narración", "Ibilaldi laburra ahotsik gabe")) +
       "</div>" +
-      '<p class="foot">Elige una historia para iniciar el recorrido. Muévete en cualquier momento para explorar por tu cuenta. Los cambios de escena y de sección son aproximados.</p><div class="album" id="listBooks"></div><p class="foot">Los episodios 27 y 28 son versiones breves. En los relatos que salen del casco se muestran vistas de contexto. Las fechas del visor identifican la escena, y pueden diferir de las del relato.</p></div>',
+      '<p class="foot">' + local("Elige un episodio. Puedes moverte mientras escuchas. Las locuciones de los freetours se escuchan dentro de cada recorrido.", "Aukeratu atal bat. Entzun bitartean mugitu zaitezke. Freetourretako azalpenak ibilbide bakoitzean entzungo dituzu.") + '</p><div class="album" id="listBooks"></div><p class="foot">' + local("Los episodios 27 y 28 son versiones breves. Las imágenes son orientativas. Las fechas corresponden a las escenas.", "27. eta 28. atalak bertsio laburrak dira. Irudiak orientagarriak dira. Datak irudiei dagozkie.") + '</p></div>',
   );
   function refresh() {
     let q = fold($("lookUp").value);
@@ -39,23 +47,23 @@ function bookMenu() {
           (b) =>
             '<button data-track="' +
             b.id +
-            '" class="' +
+            (b.available ? '" class="' : '" disabled class="') +
             (story?.id == b.id ? "current" : "") +
             '"><i>' +
             small(b.id) +
             "</i><span>" +
             escapeText(b.title) +
             "<small>" +
-            (b.id > 26
-              ? "Versión breve"
+            (!b.available ? local("Pendiente de publicación", "Argitaratu gabe") : [27, 28].includes(b.id)
+              ? local("Versión breve", "Bertsio laburra")
               : isContext(b.id)
-                ? "Vista de contexto"
+                ? local("Vista de contexto", "Testuinguruko irudia")
                 : walks[suites[b.id][0][0]][0]) +
             "</small></span><em>" +
             stamp(b.duration) +
             "</em></button>",
         )
-        .join("") || "<p>Prueba con otro nombre o número.</p>";
+        .join("") || local("<p>Prueba con otro nombre o número.</p>", "<p>Saiatu beste izen edo zenbaki batekin.</p>");
     wd.querySelectorAll("[data-track]").forEach((x) => (x.onclick = () => playBook(+x.dataset.track)));
   }
   $("lookUp").oninput = refresh;

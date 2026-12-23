@@ -31,7 +31,7 @@
   <script defer src="egunez.js"></script>
   <script defer src="ehun-data.js"></script>
   <script defer src="/plates.js"></script>
-  <script defer src="kaleak.js"></script>
+  <script defer src="kaleak.js?v=audio2"></script>
   <script defer src="story-index.js"></script>
   <script defer src="memory.js"></script>
   <script defer src="ehun.js"></script>
@@ -48,10 +48,10 @@
   <script defer src="rural.js"></script>
   <script defer src="accessions.js"></script>
   <script defer src="museum.js"></script>
-  <script defer src="archive.js"></script>
+  <script defer src="archive.js?v=audio2"></script>
   <script defer src="reader.js"></script>
   <link rel="stylesheet" href="/oleada10.css">
-  <script type="module" src="/podcast.mjs"></script>
+  <script type="module" src="/podcast.mjs?v=2"></script>
 </head>
 <body>
 <a href="#main" class="skip" data-es="Saltar al contenido">Edukira joan</a>
@@ -318,6 +318,7 @@
         <a href="#koadernoak" data-es="Cuadernos">Koadernoak</a>
         <a href="#gordeak" data-es="Guardados">Gordetakoak</a>
         <a href="#podcast" data-es="Pódcast">Podcastak</a>
+        <a href="#relatos" data-es="Relatos especiales">Kontakizun bereziak</a>
         <a href="#ibilaldiak" data-es="Paseos">Ibilaldiak</a>
         <a href="#bibliografia" data-es="Fuentes documentales">Dokumentu iturriak</a>
       </div>
@@ -380,6 +381,11 @@
   <section data-page="audio" class="wrap sound-library" id="podcast" hidden>
     <p class="eyebrow" data-es="Pódcast · Audio en castellano">Podcastak · Audioa gaztelaniaz</p>
     <h2 data-es="Escucha la historia de Vitoria">Entzun Gasteizko historia</h2>
+    <div class="audio-nav">
+      <a aria-current="page" href="#podcast" data-es="Pódcast">Podcastak</a>
+      <a href="#relatos" data-es="Relatos especiales">Kontakizun bereziak</a>
+      <a href="/3d?lang=eu" data-lang-es-href="/3d?lang=es" data-es="Freetours en 3D ↗">Freetourrak 3Dn ↗</a>
+    </div>
     <div id="episode-feature"></div>
     <div class="sound-tools">
       <h3 data-es="Todos los episodios">Atal guztiak</h3>
@@ -387,6 +393,16 @@
     </div>
     <p id="episode-summary" role="status"></p>
     <ol id="episode-list"></ol>
+  </section>
+  <section data-page="specials" class="wrap sound-library" id="relatos" hidden>
+    <p class="eyebrow" data-es="Historias de Vitoria · Audio en castellano">Gasteizko istorioak · Audioa gaztelaniaz</p>
+    <h2 data-es="Relatos especiales">Kontakizun bereziak</h2>
+    <div class="audio-nav">
+      <a href="#podcast" data-es="Pódcast">Podcastak</a>
+      <a aria-current="page" href="#relatos" data-es="Relatos especiales">Kontakizun bereziak</a>
+      <a href="/3d?lang=eu" data-lang-es-href="/3d?lang=es" data-es="Freetours en 3D ↗">Freetourrak 3Dn ↗</a>
+    </div>
+    <div id="special-list"></div>
   </section>
   <div data-page="press" hidden>
     <div class="wrap sectionLine pressHead">
@@ -712,6 +728,7 @@
     <a href="#hasiera" class="footBrand"><img src="favicon.svg" loading="lazy" alt="" width="34" height="32">Gasteiztoria</a>
     <a href="#archivo-entradas" data-es="Archivo">Artxiboa</a>
     <a href="#podcast" data-es="Pódcast">Podcastak</a>
+    <a href="#relatos" data-es="Relatos especiales">Kontakizun bereziak</a>
     <a href="#ibilaldiak" data-es="Paseos">Ibilaldiak</a>
     <a href="#lehen" data-es="Antes y ahora">Lehen eta orain</a>
     <a href="#iturriak" data-es="Fuentes y créditos">Iturriak eta kredituak</a>

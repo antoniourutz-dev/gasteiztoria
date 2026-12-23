@@ -1,6 +1,5 @@
-// The same editorial catalogue and private Storage allowlist as the 3D walk.
-// Audio is opened only on demand. Only the episode number and time are saved.
-import catalogue from './podcast/catalogue.mjs';
+// On-demand playback for two editorial collections. Tour stops stay in the 3D viewer.
+import catalogue, {specials} from './podcast/catalogue.mjs?v=2';
 
 import {keepListening} from './listening.mjs';
 
@@ -8,7 +7,13 @@ const host=window.frameElement?.id==='listening-view' ? parent.gtAudio : null;
 const $ = id => document.getElementById(id);
 const language=()=>view()?.contentDocument?.documentElement?.lang || document.documentElement.lang;
 const tr = (es, eu) => language()==='es' ? es : eu;
-const byId = id => catalogue.find(e => e.id === Number(id));
+const episode = id => catalogue.find(e => e.id === Number(id));
+const special = id => specials.find(s => s.id === id);
+const byId = id => episode(id) || special(id);
+const isSpecial = e => typeof e?.id==='string';
+const pending = () => tr('Audio pendiente de publicación','Audioa argitaratu gabe');
+const nameOf = e => isSpecial(e)?tr(e.es,e.eu):e.title;
+const fromButton = b => b.hasAttribute('data-special')?special(b.dataset.special):episode(b.dataset.episode);
 const pad = n => String(n).padStart(2, '0');
 const clock = n => Math.floor(n / 60) + ':' + pad(Math.floor(n % 60));
 const normalize = s => s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().trim();
@@ -30,17 +35,20 @@ const title = (tag, text) => {
   return el;
 };
 const library=$('podcast');
-const address = id => (library&&!view()?'':'/?lang='+language())+'#podcast/'+id;
+const fragment = id => (special(id)?'#relatos/':'#podcast/')+id;
+const address = id => (library&&!view()?'':'/?lang='+language())+fragment(id);
+const positionKey = e => (isSpecial(e)?'gt.special.':'gt.episode.')+e.id;
 const savedKey='gasteiz.relato.1';
 const read = key => {
   try {return JSON.parse(localStorage.getItem(key));} catch {return null;}
 };
 const last=read(savedKey);
-const positions = host?.positions || new Map(catalogue.map(e => {
-  const value=last?.id===e.id ? last.t : read('gt.episode.'+e.id);
-  return [e.id,Number.isFinite(value)&&value>0&&value<e.duration-1?value:0];
+const positions = host?.positions || new Map([...catalogue,...specials].map(e => {
+  const value=last?.id===e.id ? last.t : read(positionKey(e));
+  return [e.id,Number.isFinite(value)&&value>0&&(!e.duration||value<e.duration-1)?value:0];
 }));
-let featured=positions.get(last?.id)?byId(last.id):byId(19);
+const previous=episode(last?.id);
+let featured=previous?.available&&positions.get(previous.id)?previous:episode(19);
 let current, revision=0, busy=false, state='', pendingTime=0, lastSaved=-1, returnFocus;
 const audio=host?.audio || new Audio();
 if (!host)audio.preload='none';
@@ -89,8 +97,8 @@ function save(ended=false) {
   positions.set(current.id,t);
   lastSaved=t;
   try {
-    localStorage.setItem('gt.episode.'+current.id,JSON.stringify(t));
-    localStorage.setItem(savedKey,JSON.stringify({id:current.id,t}));
+    localStorage.setItem(positionKey(current),JSON.stringify(t));
+    if(!isSpecial(current))localStorage.setItem(savedKey,JSON.stringify({id:current.id,t}));
   } catch { /* Playback is independent of storage availability. */ }
 }
 function seek(t) {
@@ -103,8 +111,8 @@ function progress(){
   if(!current)return;
   const t=busy?pendingTime:audio.currentTime;
   const end=Number.isFinite(audio.duration)?audio.duration:current.duration;
-  time.textContent=clock(t)+' / '+clock(end);
-  range.max=Math.ceil(end);
+  time.textContent=clock(t)+(end?' / '+clock(end):'');
+  range.max=Math.ceil(end||t||1);
   range.value=Math.floor(t);
   range.setAttribute('aria-valuetext',time.textContent);
   if(!audio.paused && Math.abs(lastSaved-t)>4)save();
@@ -119,21 +127,22 @@ function updateControls(){
   if(host){
     current=byId(host.id);
     busy=host.busy;
-    if(current)featured=current;
+    if(current?.available&&!isSpecial(current))featured=current;
   }else{
     view()?.contentWindow?.dispatchEvent(new Event('gt-player'));
   }
   const playing=current && !audio.paused;
   const action=e=>playing&&current===e?tr('Pausar','Gelditu'):
     positions.get(e.id)?tr('Continuar','Jarraitu'):tr('Escuchar','Entzun');
-  for(const b of document.querySelectorAll('button[data-episode]')){
-    const e=byId(b.dataset.episode);
+  for(const b of document.querySelectorAll('button[data-episode],button[data-special]')){
+    const e=fromButton(b);
     if(!e)continue;
     b.disabled=busy&&e===current;
-    const desc=action(e)+' · '+e.title;
+    const desc=action(e)+' · '+nameOf(e);
     if(b.classList.contains('play-round'))setIcon(b,playing&&current===e,desc);
     else{
-      b.textContent=action(e)+' · '+clock(positions.get(e.id)||e.duration);
+      const t=positions.get(e.id)||e.duration;
+      b.textContent=action(e)+(t?' · '+clock(t):'');
       b.setAttribute('aria-label',desc);
     }
   }
@@ -146,12 +155,15 @@ function updateControls(){
   }
   const restart=$('restart-episode');
   if(restart)restart.hidden=!positions.get(displayed.id) && current!==displayed;
+  for(const b of document.querySelectorAll('[data-restart]')){
+    b.hidden=!positions.get(b.dataset.restart)&&current?.id!==b.dataset.restart;
+  }
   if(host || !current)return;
-  player.setAttribute('aria-label',tr('Reproductor de pódcast','Podcast erreproduzitzailea'));
+  player.setAttribute('aria-label',tr('Reproductor de audio','Audio erreproduzigailua'));
   label.href=address(current.id);
-  label.lang='es';
-  label.textContent=pad(current.id)+' · '+current.title;
-  setIcon(play,playing,action(current)+' · '+current.title);
+  label.lang=isSpecial(current)?language():'es';
+  label.textContent=(isSpecial(current)?tr('Especial','Berezia'):pad(current.id))+' · '+nameOf(current);
+  setIcon(play,playing,action(current)+' · '+nameOf(current));
   back.setAttribute('aria-label',tr('Retroceder 15 segundos','15 segundo atzera'));
   forward.setAttribute('aria-label',tr('Avanzar 15 segundos','15 segundo aurrera'));
   range.setAttribute('aria-label',tr('Posición del audio','Audioaren kokapena'));
@@ -162,11 +174,11 @@ function updateControls(){
   status.textContent=busy?tr('Preparando el audio…','Audioa prestatzen…'):
     state==='error'?tr('No se pudo cargar el audio. Pulsa reproducir para volver a intentarlo.','Ezin izan da audioa kargatu. Sakatu berriro entzuteko.'):
     state==='blocked'?tr('Pulsa reproducir para empezar.','Sakatu erreproduzitzeko.'):
-    state==='ended'?tr('Episodio terminado','Atala amaitu da'):'';
+    state==='ended'?tr('Audio terminado','Audioa amaitu da'):'';
   progress();
 }
 async function toggle(e,at) {
-  if(!e)return;
+  if(!e?.available)return;
   if(host)return host.toggle(e.id,at);
   if(!player.contains(document.activeElement))returnFocus=document.activeElement;
   const ticket=++revision;
@@ -183,7 +195,7 @@ async function toggle(e,at) {
     audio.load();
     lastSaved=-1;
     current=e;
-    featured=e;
+    if(!isSpecial(e))featured=e;
     busy=true;
     player.hidden=false;
     document.documentElement.classList.add('listening');
@@ -192,8 +204,9 @@ async function toggle(e,at) {
   state='';
   try{
     if(change){
-      const {voiceURL}=await import('./podcast/voice.mjs');
-      const url=await voiceURL('episodes/'+pad(e.id)+'.mp3',true);
+      const {voiceURL}=isSpecial(e)?await import('./podcast/special-voice.mjs'):await import('./podcast/voice.mjs?v=2');
+      if(ticket!==revision)return;
+      const url=await voiceURL(isSpecial(e)?e.id:'episodes/'+pad(e.id)+'.mp3',true);
       if(ticket!==revision)return;
       audio.src=url;
       audio.currentTime=pendingTime;
@@ -239,8 +252,8 @@ if(host) {
   document.addEventListener('visibilitychange',()=>{if(document.hidden)save();});
 }
 document.addEventListener('click',event=>{
-  const b=event.target.closest('button[data-episode]');
-  if(b) toggle(byId(b.dataset.episode));
+  const b=event.target.closest('button[data-episode],button[data-special]');
+  if(b) toggle(fromButton(b));
 });
 
 function renderList(){
@@ -248,10 +261,12 @@ function renderList(){
   const items=catalogue.filter(e=>q.split(/\s+/).every(t=>
     normalize([pad(e.id),e.title,...e.places].join(' ')).includes(t)));
   const list=$('episode-list');
-  const minutes=Math.round(items.reduce((sum,e)=>sum+e.duration,0)/60);
-  $('episode-summary').textContent=items.length?
-    items.length+tr(items.length===1?' episodio':' episodios',' atal')+' · '+
-      (minutes>=60?Math.floor(minutes/60)+' h ':'')+(minutes%60)+' min':
+  const ready=items.filter(e=>e.available);
+  const minutes=Math.round(ready.reduce((sum,e)=>sum+e.duration,0)/60);
+  const summary=[items.length+tr(items.length===1?' episodio':' episodios',' atal')];
+  if(ready.length!==items.length)summary.push(ready.length+tr(ready.length===1?' disponible':' disponibles',' entzungai'));
+  if(minutes)summary.push((minutes>=60?Math.floor(minutes/60)+' h ':'')+(minutes%60)+' min');
+  $('episode-summary').textContent=items.length?summary.join(' · '):
     tr('Sin episodios para esta búsqueda. Prueba otro nombre.','Ez dago emaitzarik. Saiatu beste izen batekin.');
   list.replaceChildren();
   for(const e of items){
@@ -262,32 +277,26 @@ function renderList(){
     const b=node('button',null,'play-round');
     b.type='button';
     b.dataset.episode=e.id;
-    row.append(a,b);
+    if(e.available)row.append(a,b);
+    else{
+      a.lastChild.textContent=tr('Sin publicar','Argitaratu gabe');
+      row.append(a);
+    }
     list.append(row);
   }
   updateControls();
 }
-let displayed,locale;
-function renderLibrary(){
-  const match=location.hash.match(/^#podcast(?:\/(\d+))?$/);
-  if(!match)return;
-  const e=byId(match[1]) || current || featured;
-  if(match[1]&&!byId(match[1])) history.replaceState(history.state,'','#podcast');
-  const lang=document.documentElement.lang;
-  if(displayed===e&&locale===lang)return;
-  const hero=$('episode-feature');
-  displayed=e;
-  locale=lang;
-  const info=node('div',null,'episode-info');
-  const heading=title('h3',e.title);
+function playControls(e){
   const b=node('button',null,'episode-toggle');
-  b.type='button'; b.dataset.episode=e.id;
+  b.type='button'; b.dataset[isSpecial(e)?'special':'episode']=e.id;
   const controls=node('div',null,'sound-actions');
   const restart=button(tr('Desde el inicio','Hasieratik'),()=>toggle(e,0));
-  restart.id='restart-episode';
-  controls.append(b,restart);
+  if(isSpecial(e))restart.dataset.restart=e.id;
+  else restart.id='restart-episode';
+  if(e.available)controls.append(b,restart);
+  else controls.append(node('span',pending(),'sound-pending'));
   const share=button(tr('Copiar enlace','Kopiatu esteka'),async()=>{
-    const url=new URL('/?lang='+lang+address(e.id),location.origin).href;
+    const url=new URL('/?lang='+language()+fragment(e.id),location.origin).href;
     try{
       await navigator.clipboard.writeText(url);
       share.textContent=tr('Enlace copiado','Esteka kopiatuta');
@@ -298,6 +307,55 @@ function renderLibrary(){
     }
   });
   controls.append(share);
+  return controls;
+}
+function renderSpecials(){
+  const match=location.hash.match(/^#relatos(?:\/([^/]+))?$/);
+  if(!match)return;
+  const chosen=special(match[1]);
+  if(match[1]&&!chosen)history.replaceState(history.state,'','#relatos');
+  const list=$('special-list');
+  list.replaceChildren();
+  const order=chosen?[chosen,...specials.filter(s=>s!==chosen)]:specials;
+  for(const s of order){
+    const card=node('article',null,'special-card');
+    const info=node('div',null,'episode-info');
+    const heading=node('h3');
+    const a=node('a',nameOf(s));
+    a.href=address(s.id);
+    heading.append(a);
+    info.append(heading,node('p',tr(s.introEs,s.introEu)),playControls(s));
+    const place=node('a',tr('Leer la ficha del lugar →','Irakurri lekuaren fitxa →'),'place-from-episode');
+    place.href=tr('/es/fichas/','/eu/fitxak/')+s.place;
+    card.append(info,place);
+    if(s.id==='sacamantecas'){
+      const related=node('a',tr('Escuchar el pódcast 21 · Otra grabación →','Entzun 21. podcasta · Beste grabazio bat →'),'place-from-episode');
+      related.href=address(21);
+      card.append(related);
+    }else if(s.id==='santa-isabel'){
+      const related=node('a',tr('Leer la leyenda del ángel de Santa Isabel →','Irakurri Santa Isabelgo aingeruaren kondaira →'),'place-from-episode');
+      related.href=tr('/es/historias/','/eu/istorioak/')+'angel-santa-isabel';
+      card.append(related);
+    }
+    list.append(card);
+  }
+  updateControls();
+}
+let displayed,locale;
+function renderLibrary(){
+  if(location.hash.startsWith('#relatos'))return renderSpecials();
+  const match=location.hash.match(/^#podcast(?:\/(\d+))?$/);
+  if(!match)return;
+  const e=episode(match[1]) || episode(current?.id) || featured;
+  if(match[1]&&!episode(match[1])) history.replaceState(history.state,'','#podcast');
+  const lang=document.documentElement.lang;
+  if(displayed===e&&locale===lang)return;
+  const hero=$('episode-feature');
+  displayed=e;
+  locale=lang;
+  const info=node('div',null,'episode-info');
+  const heading=title('h3',e.title);
+  const controls=playControls(e);
   info.append(node('small',tr('Episodio ','Atala · ')+pad(e.id)+' / '+catalogue.length+' · '+clock(e.duration)),heading,controls);
   hero.replaceChildren(info);
   if(e.places.length){
@@ -310,8 +368,10 @@ function renderLibrary(){
 if(library){
   new MutationObserver(updateControls).observe($('kReader'),{childList:true});
   $('episode-query').oninput=renderList;
+  const setPlaceholder=()=>{$('episode-query').placeholder=tr('Buscar en los episodios','Bilatu ataletan');};
+  setPlaceholder();
   window.addEventListener('hashchange',renderLibrary);
-  new MutationObserver(()=>{renderLibrary();updateControls();})
+  new MutationObserver(()=>{setPlaceholder();renderLibrary();updateControls();})
     .observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   updateControls();
   renderLibrary();

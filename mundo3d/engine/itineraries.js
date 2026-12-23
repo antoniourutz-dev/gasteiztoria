@@ -37,6 +37,8 @@ const seq = {
   26: "1213 613 213 613 814 1215",
   27: "127 187 67 177 127",
   28: "915 01 12 95 96 912 914 915",
+  29: "1215",
+  30: "128",
 };
 // The last one or two digits encode the snapshot. Handle ambiguous codes explicitly.
 const codes = {

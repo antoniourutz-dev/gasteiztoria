@@ -16,8 +16,8 @@ def metadata_only():
     def read(name):
         return json.loads((data/f'{name}.json').read_text())
     episodes = read('episodes')
-    assert len(episodes) == 28
-    assert all(set(r)=={'id','title','duration','cues'} and r['cues'][0]==0 for r in episodes)
+    assert len(episodes) == 30
+    assert all(set(r)=={'id','title','duration','cues','available'} and r['cues'][0]==0 for r in episodes)
     for name in ('almendra','defensa'):
         route = read(name)
         assert all('guion' not in s for s in [route['presentacion'], *route['paradas']])
@@ -108,6 +108,70 @@ def discover(page,base):
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
 
 
+def collections(page,base):
+    signed=sample_audio(page)
+    page.goto(base+'/?lang=es#podcast/30')
+    expect(page.locator('#episode-list li')).to_have_count(30)
+    expect(page.locator('#episode-feature h3')).to_contain_text('Fournier')
+    assert not signed
+    if page.locator('#episode-feature .sound-pending').count():
+        expect(page.locator('#episode-list [data-episode]')).to_have_count(28)
+        page.evaluate("gtAudio.toggle(29)")
+        page.evaluate("gtAudio.toggle(30)")
+        assert not signed
+        page.locator('#podcast a[href="#relatos"]').click()
+        expect(page.locator('#special-list .special-card')).to_have_count(2)
+        expect(page.locator('#special-list .sound-pending')).to_have_count(2)
+        page.evaluate("gtAudio.toggle('sacamantecas')")
+        page.evaluate("gtAudio.toggle('santa-isabel')")
+        assert not signed
+        page.locator('#openSearch').click()
+        page.locator('#query').fill('Sacamantecas')
+        for section in ('relatos/sacamantecas','podcast/21'):
+            expect(page.locator(f'#results a[href*="#{section}"]')).to_be_visible()
+        page.keyboard.press('Escape')
+        page.locator('[data-lang=eu]').click()
+        expect(page.locator('#special-list h3')).to_have_text(['Sacamantecas','Santa Isabel hilerria'])
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+        page.locator('#relatos a[href="#podcast/21"]').click()
+        page.locator('#episode-feature .episode-toggle').click()
+        page.wait_for_function('gtAudio.id===21 && !gtAudio.audio.paused')
+        assert len(signed)==1 and 'episodes-21-' in signed[0]
+        return
+    page.locator('#episode-feature .episode-toggle').click()
+    page.wait_for_function('gtAudio.id === 30 && !gtAudio.audio.paused')
+    assert signed[-1].endswith('/episodes/30.mp3')
+    page.locator('#podcast a[href="#relatos"]').click()
+    expect(page.locator('#special-list .special-card')).to_have_count(2)
+    expect(page.locator('#special-list [data-episode]')).to_have_count(0)
+    for slug in ['santa-isabel','sacamantecas']:
+        page.locator(f'#special-list [data-special="{slug}"]').click()
+        page.wait_for_function('slug=>gtAudio.id === slug && !gtAudio.audio.paused',arg=slug)
+        assert '/leyends/' in signed[-1] and signed[-1] not in signed[:-1]
+        assert page.evaluate("JSON.parse(localStorage['gasteiz.relato.1']).id") == 30
+    page.locator('[data-lang=eu]').click()
+    expect(page.locator('#relatos h2')).to_have_text('Kontakizun bereziak')
+    expect(page.locator('#special-list h3')).to_have_text(['Sacamantecas','Santa Isabel hilerria'])
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+    page.locator('#relatos a[href="#podcast/21"]').click()
+    page.locator('#episode-feature .episode-toggle').click()
+    page.wait_for_function('gtAudio.id===21 && !gtAudio.audio.paused')
+    assert 'episodes-21-' in signed[-1] and len(signed)==4
+    page.locator('.sound-bar button').last.click()
+    page.goto(base+'/?lang=eu#relatos/santa-isabel')
+    expect(page.locator('#special-list h3').first).to_have_text('Santa Isabel hilerria')
+    page.locator('#special-list .place-from-episode').first.click()
+    expect(page.locator('.story-audio button[data-special="santa-isabel"]')).to_be_visible()
+    page.goto(base+'/?lang=es#podcast/29')
+    page.locator('#episode-feature .episode-toggle').click()
+    page.wait_for_function('gtAudio.id===29 && !gtAudio.audio.paused')
+    assert signed[-1].endswith('/episodes/29.mp3')
+    page.locator('#openSearch').click()
+    page.locator('#query').fill('Sacamantecas')
+    for section in ('relatos/sacamantecas','podcast/21'):
+        expect(page.locator(f'#results a[href*="#{section}"]')).to_be_visible()
+
+
 def history(page,base):
     signed=sample_audio(page)
     page.goto(base+'/?lang=es#podcast/19')
@@ -134,6 +198,31 @@ def history(page,base):
     expect(page.locator('.sound-player')).to_be_visible()
 
 
+def tours(page,base):
+    signed=sample_audio(page)
+    page.add_init_script("""window.__clips=[];
+        const AudioCtor=window.Audio;
+        window.Audio=class extends AudioCtor {constructor(){super(); window.__clips.push(this)}};""")
+    page.goto(base+'/?lang=es#podcast/21')
+    page.locator('#episode-feature .episode-toggle').click()
+    page.wait_for_function('!gtAudio.audio.paused')
+    page.locator('#podcast .audio-nav a[href^="/3d"]').click()
+    frame=page.frame_locator('#listening-view')
+    expect(frame.locator('#almendra')).to_be_enabled(timeout=20000)
+    assert len(signed)==1
+    for route in ['almendra','defensa']:
+        frame.locator('#'+route).click()
+        expect(frame.locator('#miniExit')).to_be_visible(timeout=10000)
+        page.wait_for_function("gtAudio.audio.paused && !gtAudio.id")
+        page.wait_for_function("""route=>document.querySelector('#listening-view').contentWindow.__clips
+            .some(a=>!a.paused && a.src.includes('/web-v1/'+route+'-'))""", arg=route)
+        frame.locator('#miniExit').click()
+        page.wait_for_function("""document.querySelector('#listening-view').contentWindow.__clips
+            .every(a=>a.paused && !a.hasAttribute('src'))""")
+    assert all('/almendra-' in path or '/defensa-' in path for path in signed[1:])
+    assert page.evaluate("JSON.parse(localStorage['gasteiz.relato.1']).id === 21")
+
+
 def world(page,base):
     signed=sample_audio(page)
     page.goto(base+'/?lang=es')
@@ -143,7 +232,7 @@ def world(page,base):
     page.locator('#walkBack').click()
     expect(page.locator('#walk')).to_be_visible(timeout=40000)
     page.keyboard.press('n')
-    expect(page.locator('#listBooks button')).to_have_count(28,timeout=15000)
+    expect(page.locator('#listBooks button')).to_have_count(30,timeout=15000)
     page.locator('[data-track="19"]').click()
     expect(page.locator('#lpTitle')).to_contain_text('Virgen Blanca',timeout=12000)
     assert page.evaluate('!gtAudio.audio.paused')
@@ -160,7 +249,7 @@ if __name__=='__main__':
         browser=pw.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH'),args=['--no-sandbox','--disable-dev-shm-usage','--no-proxy-server','--enable-unsafe-swiftshader'])
         cases=[(discover,320),(discover,1366),(daily,390),(sections,320),(sections,1366)]
         if os.getenv('TEST_AUDIO'):
-            cases.extend([(history,390),(world,1366)])
+            cases.extend([(collections,320),(collections,1366),(history,390),(tours,1366),(world,1366)])
         for case,width in cases:
             if os.getenv('ONLY') and case.__name__!=os.getenv('ONLY'):continue
             with browser.new_context(viewport={'width':width,'height':845},service_workers='block') as context:
