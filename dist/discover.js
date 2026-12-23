@@ -173,7 +173,9 @@ function eraView(e,year){
  const fig=tag('figure','','era');
  const [x,y]=e.anchor.map(a=>a*5);
  const scale=500;
- fig.setAttribute('aria-label',t('Vista aérea del entorno','Inguruaren aireko irudia')+' · '+year);
+ const source=arabaLayers[year]?'GeoAraba':'geoEuskadi';
+ const kind=year==='1970'?t('Plano topográfico','Plano topografikoa'):t('Vista aérea del entorno','Inguruaren aireko irudia');
+ fig.setAttribute('aria-label',kind+' · '+year+' · '+source);
  for(let i=0;i<5;i++)for(let j=0;j<5;j++){
   const left=50+scale*(i-x),top=50+scale*(j-y);
   if(left>=100||top>=100||left+scale<=0||top+scale<=0)continue;
@@ -183,7 +185,7 @@ function eraView(e,year){
   Object.assign(img.style,{left:left+'%',top:top+'%',width:scale+'%',height:scale+'%'});
   fig.append(img);
  }
- fig.append(tag('span',year+' · geoEuskadi'));
+ fig.append(tag('span',year+' · '+source));
  return fig;
 }
 function photoReader(p){

@@ -34,3 +34,18 @@ for(const w of walks){
  for(const [id,es,eu] of w.stops)assert(places.has(id)&&es&&eu,id);
 }
 console.log('Districts and walks OK');
+
+// The 1970 sheet is a plan derived from an earlier flight. Check both credits.
+const source=fs.readFileSync(__dirname+'/../dist/discover.js','utf8');
+const era=source.slice(source.indexOf('function eraView('),source.indexOf('function photoReader('));
+for(const eu of [false,true]){
+ const view=vm.runInNewContext(era+';eraView',{
+  t:(a,b)=>eu?b:a,arabaLayers:require('../editorial/geoaraba.json'),
+  tag:(tag,text)=>({tag,text,style:{},children:[],append(x){this.children.push(x)},setAttribute(k,v){this[k]=v}})
+ });
+ for(const year of ['1970','1998','2025']){
+  const fig=view({anchor:[.5,.5]},year);
+  assert.equal(fig.children.at(-1).text,year+' · '+(year==='2025'?'geoEuskadi':'GeoAraba'));
+  assert.ok(fig['aria-label'].startsWith(year==='1970'?'Plano':eu?'Inguruaren':'Vista aérea'));
+ }
+}

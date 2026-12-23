@@ -316,7 +316,7 @@ def publish(out, *, story_total=138):
     main=main.replace('<!-- collection indexes -->',indexes)
     # Keep saved walks. Request matching JS/data even on a returning PWA visit.
     def version_assets(html):
-        for name in ('egunez-data.js','egunez.js','atlas-search.js','place-search.js'):
+        for name in ('egunez-data.js','egunez.js','atlas-search.js','place-search.js','discover.js'):
             html=html.replace(name+'"',name+'?v=20261223"')
         return html
     (out/'index.html').write_text(version_assets(main))
