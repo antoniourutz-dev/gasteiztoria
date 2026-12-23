@@ -193,6 +193,7 @@
 
 /* The sheet hides the bottom selectors on phones. Keep the two dates over the map. */
 @media(max-width:760px) and (min-height:561px){
- #lab.storyOpen:not(.quiet):not(.picking):not(:has(#info.expanded)) #yearLabels:not([hidden]){display:flex;bottom:calc(39% + 50px)}
- #lab.storyOpen:not(.quiet):not(:has(#info.expanded)) #credit:has(#arabaCredit:not([hidden])){bottom:39%;max-width:100%}
+ #lab.storyOpen #grip{top:37%}
+ #lab.storyOpen:not(.quiet):not(.picking):not(:has(#info.expanded)) #yearLabels:not([hidden]){display:flex;top:calc(122px + env(safe-area-inset-top));bottom:auto}
+ #lab.storyOpen:not(.quiet):not(:has(#info.expanded)) #credit:has(#arabaCredit:not([hidden])){bottom:49dvh;max-width:100%}
 }

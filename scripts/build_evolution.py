@@ -25,7 +25,7 @@ def publish(out):
     atlas=out/'atlas-02.html'
     html=atlas.read_text()
     for mark,replacement in [
-        ('<link rel="stylesheet" href="atlas-ui.css">','<link rel="stylesheet" href="atlas-ui.css"><link rel="stylesheet" href="/evolution.css">'),
+        ('<link rel="stylesheet" href="atlas-ui.css">','<link rel="stylesheet" href="atlas-ui.css?v=20261223-2"><link rel="stylesheet" href="/evolution.css">'),
         ("document.documentElement.lang=lang;", """document.documentElement.lang=lang;
 const evolution=params.get('evolution');
 if(evolution){
