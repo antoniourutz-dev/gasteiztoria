@@ -93,7 +93,18 @@ function findAtlas(index,text){
  return index.filter(r=>r.names.includes(q)||tokens.every(w=>r.all.includes(w)))
  .map(r=>({...r,score:r.names.includes(q)||r.names.includes(tokens.join(' '))?-5:r.names.some(n=>n.startsWith(q))?(r.e.raw?4:-2):tokens.every(w=>r.all.split(' ').some(v=>v.startsWith(w)))?(r.e.raw?7:3):25})).sort((a,b)=>a.score-b.score);
 }
-const api=Object.freeze({search,clean,atlasIndex,findAtlas});
+function streets(text,year='2025'){
+ const q=clean(text);
+ if(q.length<2)return [];
+ const words=q.split(' ').filter(x=>!['de','del','la','los','el','las'].includes(x));
+ if(!words.length)return [];
+ const weight=r=>Math.abs(parseInt(year)-parseInt(r.year));
+ return (root.historicalStreets||[]).filter(r=>[...Object.values(r.label),...(r.aliases||[])].some(n=>{
+  const name=clean(n);
+  return words.every(w=>name.includes(w));
+ })).sort((a,b)=>weight(a)-weight(b));
+}
+const api=Object.freeze({search,clean,atlasIndex,findAtlas,streets});
 if(typeof module!=='undefined'&&module.exports)module.exports=api;
 else root.GasteizSearch=api;
 })(globalThis);

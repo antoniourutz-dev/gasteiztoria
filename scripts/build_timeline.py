@@ -11,10 +11,10 @@ TYPES = {
     'photo': ('Fotografías','Argazkiak'), 'event': ('Efemérides','Efemerideak'),
     'atlas': ('Atlas','Atlasa')
 }
-BANDS = [(1025,1499),(1500,1799),(1800,1899),(1900,1949),(1950,1999),(2000,2025)]
+BANDS = [(1025,1499),(1500,1799),(1800,1899),(1900,1949),(1950,1999),(2000,2026)]
 
 
-def timeline(out,lang,stories,album,events):
+def timeline(out,lang,stories,album,events,manifest):
     def t(es,eu): return eu if lang=='eu' else es
     def read(name): return json.loads((out/name).read_text())
     def year(text):
@@ -23,13 +23,12 @@ def timeline(out,lang,stories,album,events):
         return int(m[1]) if m else None
 
     atlas=read('city/history-layers.json')
-    manifest=read('origen-publicacion.json')
     photos=read('city/photos.json')['photos']
     approved={p['path'] for p in manifest['photos']}
     links=set()
     rows=[]
     def add(kind,when,period,title,path):
-        if when is not None and not 1025<=when<=2025:return
+        if when is not None and not 1025<=when<=2026:return
         if path in links or not period or not title:raise ValueError(path)
         links.add(path)
         if not path.startswith('/?') and not (out/(path.split('#')[0].split('?')[0][1:]+'.html')).exists():
@@ -54,19 +53,25 @@ def timeline(out,lang,stories,album,events):
         if 'city/photos/'+p['id']+'.webp' not in approved:raise ValueError(p['id'])
         add('photo',min(p['years']) if p['years'] else year(p['date']['es']),
             p['date'][lang],p['title'][lang],f'/?lang={lang}#argazkia/'+p['id'])
+    from memory_pages import PHOTO_STOPS
+    from atlas_memory import editorial
+    archive=editorial('archivo')
+    for key in PHOTO_STOPS:
+        photo=archive[key]
+        add('photo',year(photo['date']),photo['date'],photo['caption'][lang],ROUTES['memory'][lang]+'#'+key)
     for e in events:
         add('event',int(e['day'][:4]),e['day'],e['title'][lang],ROUTES['events'][lang]+'/'+e['key'])
     for m in manifest['cartography']['files']:
         if m['path']=='city/'+m['year']+'.webp':
-            add('atlas',int(m['year']),m['year'],t('Ortofoto de la ciudad','Hiriaren ortoargazkia'),
+            add('atlas',int(m['year']),m['year'],t('Plano topográfico 1:5.000 · GeoAraba','Plano topografikoa 1:5.000 · GeoAraba') if m['year']=='1970' else t('Ortofoto de la ciudad','Hiriaren ortoargazkia'),
                 f'/atlas-02?lang={lang}&right='+m['year']+'&layer=off&pins=0')
     rows.sort(key=lambda r:(r[0],r[1],r[2]))
-    if rows[0][0]!=1025 or max(r[0] for r in rows if r[0]<9999)!=2025:raise ValueError('Range')
+    if rows[0][0]!=1025 or max(r[0] for r in rows if r[0]<9999)!=2026:raise ValueError('Range')
     counts=Counter(r[1] for r in rows)
     print('Timeline',lang,len(rows),counts)
     title=t('Línea de tiempo','Denbora-lerroa')
     intro=t('Recorre diez siglos de Vitoria-Gasteiz a través de su archivo.','Ezagutu Gasteizko hamar mende artxiboaren bidez.')
-    body=['<div class="chron"><p class="era">1025 — 2025</p><h1>'+title+'</h1><p>'+intro+'</p>',
+    body=['<div class="chron"><p class="era">1025 — 2026</p><h1>'+title+'</h1><p>'+intro+'</p>',
           f'<a class="atlas-btn" href="/atlas-02?lang={lang}&amp;evolution=origenes">'+t('Ver la evolución urbana','Ikusi hiriaren bilakaera')+' →</a>',
           '<p class="note">'+t('Se ordena por el primer año de la referencia. Las fechas aproximadas conservan su intervalo. Al final encontrarás los periodos sin año concreto.',
           'Erreferentziako lehen urtearen arabera ordenatuta. Gutxi gorabeherako datek beren tartea gordetzen dute. Amaieran urte zehatzik gabeko aldiak aurkituko dituzu.')+'</p>']
@@ -75,7 +80,7 @@ def timeline(out,lang,stories,album,events):
     body.append('<div id="chronoTools" hidden><label>'+t('Contenido','Edukia')+'<select id="kind"><option value="">'+t('Todos','Guztiak')+'</option>')
     for k,name in TYPES.items():
         body.append(f'<option value="{k}">'+t(*name)+f' · {counts[k]}</option>')
-    body.append('</select></label><label>'+t('Periodo','Aldia')+'<select id="band"><option value="">1025–2025 · '+t('Todos','Guztiak')+'</option>')
+    body.append('</select></label><label>'+t('Periodo','Aldia')+'<select id="band"><option value="">1025–2026 · '+t('Todos','Guztiak')+'</option>')
     for (a,b),name in zip(bands,band_names):
         body.append(f'<option value="{a}">{name}</option>')
     body.append('</select></label><button id="resetTime">'+t('Restablecer','Berrezarri')+'</button><output id="matches"></output></div>')

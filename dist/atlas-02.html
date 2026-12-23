@@ -60,7 +60,7 @@ button:hover,select:hover,.glass>a:hover{background:#e5eee9}button[aria-pressed=
 #tools button{font-size:20px;min-width:42px}
 #separate{position:absolute;left:50%;top:0;height:100%;width:3px;background:white;box-shadow:0 0 5px #0007;z-index:4}
 #grip{position:absolute;left:50%;top:34%;white-space:nowrap;transform:translate(-50%,-50%);border-radius:50%;width:46px;height:46px;font-size:23px;background:var(--paper);cursor:ew-resize;touch-action:none}
-#credit{position:absolute;right:0;bottom:0;background:#fffdf6e8;padding:3px 9px;font-size:11px;z-index:7}#credit a{font:inherit}
+#credit{max-width:100%;box-sizing:border-box;position:absolute;right:0;bottom:0;background:#fffdf6e8;padding:3px 9px;font-size:11px;z-index:7}#credit a{font:inherit}
 #issue{top:100px;left:50%;transform:translateX(-50%);padding:14px;max-width:90%;z-index:20}
 #lab .maplibregl-ctrl-bottom-left{bottom:20px}#lab .maplibregl-ctrl-scale{background:#fffdf6db;color:#123e38;border-color:#123e38}
 #lab #catalogPanel{z-index:12}
@@ -132,18 +132,23 @@ button:hover,select:hover,.glass>a:hover{background:#e5eee9}button[aria-pressed=
 <label id="marksLabel" hidden><input type="checkbox" id="marks"> <span></span></label>
 <label><input type="checkbox" id="volume"> <span id="volLabel"></span></label>
 <label><input type="checkbox" id="hd" checked> <span id="hdLabel"></span></label>
-<p id="viewpointNote"></p><p id="sourceNote"></p><a id="classic" href="atlas-lab?lang=es">Atlas anterior</a></aside>
+<p id="viewpointNote"></p><p id="sourceNote"></p><p id="layerSources"></p>
+<div id="flightTools" hidden>
+ <label><input id="flightMarks" type="checkbox"><span id="flightLabel"></span></label>
+ <p id="flightNote" aria-live="polite"></p>
+ <button type="button" id="toPlan"></button>
+</div><a id="classic" href="atlas-lab?lang=es">Atlas anterior</a></aside>
 <aside id="info" class="glass ui" tabindex="-1" hidden></aside>
 <div id="tools" class="glass ui"><button id="plus">+</button><button id="minus">−</button><button id="home">⌂</button><button id="north">↑</button><button id="pitch">3D</button></div>
 <div id="bar" class="glass ui"><button id="resumePlace" hidden></button><div id="timeline"><span>1848</span><input id="timeRange" name="timeRange" autocomplete="off" type="range" min="0" step="1"><span>2025</span><output id="timeValue"></output></div><small id="partial" hidden></small><button id="single">Explorar</button><button id="dual">Comparar</button><select id="left" name="left" autocomplete="off" hidden></select><button id="prev">‹</button><select id="right" name="right" autocomplete="off"></select><button id="next">›</button></div>
 <div id="copyStatus" role="status" hidden></div>
-<div id="credit">Eusko Jaurlaritza / Gobierno Vasco · GeoAraba · IGN · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a> · MapLibre</div>
+<div id="credit">Eusko Jaurlaritza / Gobierno Vasco · IGN · <span id="arabaCredit" hidden><a id="arabaLink" href="./#iturriak">GeoAraba</a> · Arabako Foru Aldundia / Diputación Foral de Álava · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · </span><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a> · MapLibre</div>
 <div id="issue" role="status">Cargando · Kargatzen… <a href="atlas-lab">Atlas</a></div>
 </main>
 <script src="vendor/maplibre-5.15.0/maplibre-gl.js" integrity="sha384-YhF9vhIfvucb/wOyTQ2aaSCaHO3Tzp/lb74ZMq7t2VBHZfrW3+FojKSxIEVynxN8" crossorigin="anonymous"></script>
 <script src="memory.js"></script><script src="credits.js"></script><script src="coverage.js"></script><script src="atlas-raster.js"></script><script src="bookmarks.js"></script><script src="visits.js"></script><script src="atlas-ui.js"></script><script src="egunez-data.js"></script><script src="ehun-data.js"></script><script src="kaleak-data.js"></script><script src="walks.js"></script><script src="discover.js"></script><script src="story-index.js"></script><script src="atlas-search.js"></script><script src="atlas-catalog.js?v=02b"></script><script>
 const dates=["1848","1886","1888","1918","1928","1929-36","1932","1945-46","1956-57","1958","1968","1970","1972","1977-78","1984-85","1989","1991","1995","1997-98","1998","2001","2002","2003","2004","2005","2006","2007","2008","2008-09","2009","2010","2011","2012","2013","2014","2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"];
-const liveLayers={"1932":174,"1945-46":0,"1956-57":1,"1958":181,"1968":104,"1977-78":3,"1984-85":5,"1989":182,"1991":8,"1995":184,"1998":10,"2001":11,"2002":12,"2004":13,"2005":14,"2006":16,"2007":17,"2008":18,"2009":50,"2010":52,"2011":54,"2012":56,"2013":58,"2014":60,"2015":62,"2016":64,"2017":79,"2018":82,"2019":110,"2020":118,"2021":121,"2022":135,"2023":178,"2024":186,"2025":189,"2008-09":90};
+const liveLayers={"1932":174,"1945-46":0,"1956-57":1,"1958":181,"1968":104,"1977-78":3,"1984-85":5,"1989":182,"1991":8,"1995":184,"2001":11,"2002":12,"2004":13,"2005":14,"2006":16,"2007":17,"2008":18,"2009":50,"2010":52,"2011":54,"2012":56,"2013":58,"2014":60,"2015":62,"2016":64,"2017":79,"2018":82,"2019":110,"2020":118,"2021":121,"2022":135,"2023":178,"2024":186,"2025":189,"2008-09":90};
 const b3857=[-303568.25139325694,5283233.975546054,-290877.8294428238,5295561.814012188];
 function photoXY(lon,lat){
  const x=6378137*lon*Math.PI/180,y=6378137*Math.log(Math.tan(Math.PI/4+lat*Math.PI/360));
@@ -163,7 +168,7 @@ const labels={
  single:['Explorar','Arakatu'],dual:['Comparar','Alderatu'],layers:['Capas','Geruzak'],layerTitle:['Capas del mapa','Maparen geruzak'],
  hide:['Ocultar','Ezkutatu'],restore:['Mostrar menús','Erakutsi menuak'],go:['Buscar','Bilatu'],classic:['Atlas anterior','Aurreko atlasa'],
  volLabel:['Edificios del centro · solo 2025','Erdialdeko eraikinak · 2025ean soilik'],
- hdLabel:['Alta resolución de geoEuskadi','geoEuskadiren bereizmen handia'],
+ hdLabel:['Detalle de GeoAraba y geoEuskadi','GeoArabaren eta geoEuskadiren xehetasuna'],
  sourceNote:['Al acercarte se solicita más detalle si existe para ese año. Los volúmenes representan huellas actuales de OpenStreetMap con altura ilustrativa de 10 m.','Hurbiltzean, urte horretarako xehetasun gehiago eskatuko dira, eskuragarri badaude. Bolumenek OpenStreetMapeko egungo oinplanoak erakusten dituzte, 10 m-ko irudizko altuerarekin.']
 };
 for(const [id,pair] of Object.entries(labels))$(id).textContent=t(...pair);
@@ -182,7 +187,7 @@ const left=$('left'),right=$('right');
 // The permalink is authoritative, also on Back from a photo. History
 // restoration can otherwise match a year to an unrelated dynamic select.
 for(const select of [left,right]){
- for(const d of dates)select.add(new Option(d+(partial.has(d)?' *':''),d));
+ for(const d of dates)select.add(new Option(d+(partial.has(d)?' *':d==='1970'?t(' · Plano',' · Planoa'):d==='1998'?t(' · Ortofoto',' · Ortoargazkia'):''),d));
  const v=params.get(select.id);select.value=dates.includes(v)?v:select===left?'1932':'2025';
 }
 let allPlaces=[],historyData,osmData,other,marker,lookup=()=>[],compare=false;
@@ -234,7 +239,48 @@ function fatal(){
 let map;
 try{map=create('now')}catch(e){fatal();throw e}
 map.addControl(new maplibregl.ScaleControl({maxWidth:100}),'bottom-left');
+const arabaLayers={'1970':'topografikoa5000_1970','1998':'ortofoto_1998'};
+const relevantYear=place=>place?.compareYear||'1958';
+function layerInfo(){
+ const years=[...new Set(compare?[left.value,right.value]:[right.value])];
+ $('arabaCredit').hidden=!years.some(y=>arabaLayers[y]);
+ $('arabaLink').href='./?lang='+lang+'#iturriak';
+ $('arabaLink').textContent='GeoAraba · '+years.filter(y=>arabaLayers[y]).join(' / ');
+ $('flightTools').hidden=!years.includes('1972');
+ if($('flightTools').hidden)$('flightNote').textContent=flightHelp;
+ const links=$('layerSources');links.replaceChildren();
+ for(const y of years){
+  if(!arabaLayers[y]&&!(y in liveLayers))continue;
+  const a=document.createElement('a');
+  a.href=arabaLayers[y]?'./?lang='+lang+'#iturriak':exportUrl.split('/export?')[0]+'/'+liveLayers[y];
+  a.target='_blank';a.rel='noopener noreferrer';
+  a.textContent=y+' · '+(arabaLayers[y]?'GeoAraba · '+(y==='1970'?t('Plano 1:5.000 · vuelo de 1968','1:5.000 planoa · 1968ko hegaldia'):t('Ortofoto · reedición de 2026','Ortoargazkia · 2026ko berrargitalpena')):'geoEuskadi · '+t('Ortofoto','Ortoargazkia'))+' ↗';
+  links.append(a,document.createElement('br'));
+ }
+}
 const exportUrl='https://www.geo.euskadi.eus/geoeuskadi/rest/services/U11/ORTOARGAZKIAK/MapServer/export?bbox={bbox-epsg-3857}&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image&layers=show:';
+const footprintUrl='https://www.geo.euskadi.eus/WMS_FOTOTEKA?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=v1972_VIT_huellas,v1972_VIT_puntos&STYLES=,&CRS=EPSG:3857&BBOX=-303568,5283233,-290877,5295561&WIDTH=512&HEIGHT=512&FORMAT=image/png&TRANSPARENT=TRUE';
+const flightHelp=t('Cada contorno delimita una toma del vuelo de 1972. El punto azul marca su centro. Solo la zona amarilla tiene foto en este atlas.','Lerro bakoitzak 1972ko hegaldiko argazki bat mugatzen du. Puntu urdinak erdigunea markatzen du. Eremu horiko argazkia soilik dago atlas honetan.');
+$('flightLabel').textContent=t('Huellas del vuelo de 1972 · geoEuskadi','1972ko hegaldiaren aztarnak · geoEuskadi');
+$('flightNote').textContent=flightHelp;
+$('toPlan').textContent=t('Ver el plano de 1970 · GeoAraba','Ikusi 1970eko planoa · GeoAraba');
+$('toPlan').onclick=()=>{
+ if(compare&&left.value==='1972'){left.value='1970';left.onchange()}
+ if(right.value==='1972'){right.value='1970';right.onchange()}
+};
+$('flightMarks').checked=params.get('flight')==='1972';
+$('flightMarks').onchange=()=>{
+ $('flightNote').textContent=flightHelp;
+ for(const m of [map,other])if(m?.year==='1972')flightOverlay(m);
+ address();
+};
+function flightOverlay(m){
+ remove(m,'footprints');
+ if(m.year==='1972'&&$('flightMarks').checked){
+  raster(m,'footprints',{type:'image',url:footprintUrl,coordinates:sheet('1972').coordinates});
+  if(m.getLayer('coverage'))m.moveLayer('coverage');
+ }
+}
 function remove(m,id){
  if(m.getLayer(id))m.removeLayer(id);
  if(m.getSource(id))m.removeSource(id);
@@ -277,7 +323,8 @@ function volume(){
 function render(m,year){
  if(!m?.readyForAtlas)return;
  $('issue').hidden=true;
- for(const id of ['houses','live',...(m.cells||[]),'base','reference','coverage'])remove(m,id);
+ $('sourceNote').textContent=t(...labels.sourceNote);
+ for(const id of ['houses','live','footprints',...(m.cells||[]),'base','reference','coverage'])remove(m,id);
  m.year=year;m.cells=new Set();
  if(partial.has(year)){
   raster(m,'reference',sheet('2025'));
@@ -290,14 +337,22 @@ function render(m,year){
  }
  raster(m,'base',sheet(year));
  detail(m);
- if($('hd').checked&&year in liveLayers)raster(m,'live',{type:'raster',tiles:[exportUrl+liveLayers[year]],tileSize:512,minzoom:15,maxzoom:18});
+ if($('hd').checked&&(arabaLayers[year]||year in liveLayers)){
+  const layer=arabaLayers[year];
+  const url=layer?'https://geo.araba.eus/wmts/'+layer+'/default/epsg3857/{z}/{y}/{x}.jpeg':exportUrl+liveLayers[year];
+  raster(m,'live',{type:'raster',tiles:[url],tileSize:layer?256:512,minzoom:15,maxzoom:18});
+ }
+ flightOverlay(m);
  if(m===map)volume();drawStories(m);
 }
 function prepare(m,select){
  m.on('styleimagemissing',e=>AtlasUI.clusterBadge(m,e.id));
  m.on('error',e=>{
-  if(e.sourceId==='live'){
-   remove(m,'live');$('sourceNote').textContent=t('geoEuskadi no responde. Se mantiene la copia local. ','geoEuskadik ez du erantzun. Tokiko kopia erabiliko da. ')+t(...labels.sourceNote);
+  if(e.sourceId==='footprints'&&m.year==='1972'&&m.getSource('footprints')){
+   remove(m,'footprints');
+   $('flightNote').textContent=t('Huellas no disponibles. Se conserva la imagen de 1972.','Aztarnak ez daude eskuragarri. 1972ko irudiak ikusgai jarraitzen du.');
+  }else if(e.sourceId==='live'&&m.getSource('live')){
+   remove(m,'live');$('sourceNote').textContent=(arabaLayers[m.year]?'GeoAraba':'geoEuskadi')+t(' no responde. Se mantiene la copia local. ',' zerbitzuak ez du erantzun. Tokiko kopia erabiliko da. ')+t(...labels.sourceNote);
   }else if(e.sourceId==='base'){
    $('issue').hidden=false;$('issue').firstChild.textContent=t('No se pudo cargar ','Ezin izan da kargatu ')+m.year+' · ';
   }
@@ -310,6 +365,7 @@ function sync(){if(other&&compare)other.jumpTo(camera())}
 const guide=$('explore'),info=$('info'),cleanName=GasteizSearch.clean;
 let theme='heritage',selected=null,entries=[],districts=[],pictures=[],photoLinks={},phases=[],ready=false;
 function address(){
+ layerInfo();
  const q=new URLSearchParams({lang,right:right.value,left:left.value});
  if(ready){q.set('layer',theme);if(selected){q.set('place',selected.id);if(info.classList.contains('modelOpen')&&roofs[selected.id]?.[2]===Number(right.value))q.set('view','3d')}}
  if(compare){
@@ -320,6 +376,7 @@ function address(){
  }
  $('yearLabels').firstElementChild.textContent=left.value;
  $('yearLabels').lastElementChild.textContent=right.value;
+ if(!$('flightTools').hidden&&$('flightMarks').checked)q.set('flight','1972');
  if(activeWalk)q.set('walk',activeWalk.id);
  q.set('pins',showPhotos?'1':'0');
  if(slider)syncTime();
@@ -419,6 +476,13 @@ function search(){
  const text=placeQuery.value,q=GasteizSearch.clean(text);
  placeResults.replaceChildren();placeResults.hidden=q.length<2;if(placeResults.hidden)return;
  const hits=lookup(text).slice();
+ for(const r of GasteizSearch.streets(text,compare?left.value:right.value)){
+  const e=findEntry(r.place);
+  if(e)hits.push({label:r.label[lang],kind:r.period[lang],score:-12,pick:()=>{
+   if(compare){left.value=r.year;left.onchange()}else{right.value=r.year;right.onchange()}
+   openStory(e);
+  }});
+ }
  for(const r of GasteizSearch.findAtlas(atlasNames,text)){
   const e=r.e;
   hits.push({label:r.label,kind:e.zone?types.murals:e.raw?types.photos:e.ring?types.district:types.heritage,
@@ -656,6 +720,25 @@ function openStory(e,fly=true,walk=null){
  selected=e;activeWalk=walk;paintAll();address();refreshPhotos();
  info.append(tag('h2',nameOf(e)));
  if(walk)walkNav(e);
+ if(e.street){
+  info.append(tag('p',txt(e.street.text),'introLine'));
+  const detail=tag('a',t('Callejero histórico','Kale-izendegi historikoa')+' →');
+  detail.href=t('/es/callejero-historico','/eu/kale-izendegi-historikoa')+'#'+e.id;info.append(detail);
+ }
+ if(e.gallery?.some(p=>p.path.startsWith('archivo/'))&&['fabrica-michelin','azucarera-alavesa','estacion-autobuses-calle-francia','ultramarinos-ochoa-correria-1955','zaramaga'].includes(e.id)){
+  const plate=e.gallery.find(p=>p.path.startsWith('archivo/'));
+  const detail=tag('a','');detail.href=t('/es/memoria-fotografica','/eu/argazki-memoria')+'#'+e.id;
+  const image=tag('img','');image.alt=txt(plate.caption);image.src=plate.path;image.loading='lazy';
+  detail.append(image,tag('small',txt(plate.date)+' · '+txt(plate.caption)+' · '+plate.credit+' · Photo Araba · '+plate.reference+' · '+plate.license+' →'));
+  info.append(detail);
+ }
+ if(e.eventKey){
+  const day=egunezData.find(d=>d.key===e.eventKey);
+  if(day){
+   const detail=tag('a',txt(day.title)+' →');
+   detail.href=t('/es/efemerides/','/eu/efemerideak/')+day.key;info.append(detail);
+  }
+ }
  if(e.history){
   for(const paragraph of e.history[lang])info.append(tag('p',paragraph,'historyText'));
   info.append(tag('small',t('Mapa y fotografía · ','Mapa eta argazkia · ')+txt(e.note),'mapNote'));
@@ -702,9 +785,9 @@ function openStory(e,fly=true,walk=null){
   if(e.id==='dato')photoPairButton();
   if(!photoLinks[e.id]?.length){
    const duo=tag('div','','eraPair');
-   duo.append(eraView(e,roofs[e.id]?.[2]||'1958'),eraView(e,'2025'));info.append(duo);
+   duo.append(eraView(e,e.compareYear||roofs[e.id]?.[2]||'1958'),eraView(e,'2025'));info.append(duo);
   }
-  if(!isLost)compareButton(e.anchor,'1958',16.5);
+  if(!isLost)compareButton(e.anchor,relevantYear(e),16.5);
  }
  if(e.period)info.append(tag('strong',txt(e.period)));
  if(isLost){

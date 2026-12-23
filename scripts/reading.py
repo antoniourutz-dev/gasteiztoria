@@ -3,7 +3,7 @@ from hashlib import sha256
 from html import escape as h
 import json
 from pathlib import Path
-from reference_edition import GEO as LINKED_MAPS
+from atlas_memory import LINKED_MAPS, annotate
 import re
 
 ROOT = Path(__file__).resolve().parents[1] / 'editorial'
@@ -96,6 +96,7 @@ def originals(row,lang):
 
 def connect(out, atlas, photos, assets, guides):
     places={r['id']:r for g in atlas['phases'] for r in g['features']}
+    annotate(places)
     chapters = editorial('conexiones')
     added = editorial('archivo')
     catalog={}

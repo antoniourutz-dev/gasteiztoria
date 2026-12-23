@@ -19,7 +19,7 @@ LABELS={
     'stories':('Historias','Istorioak'), 'events':('Efemérides','Efemerideak'),
     'notebooks':('Cuadernos','Koadernoak'), 'walks':('Paseos','Ibilaldiak'),
     'councils':('Concejos','Kontzejuak')}
-COUNTS={'stories':113,'events':31,'notebooks':7,'walks':9,'councils':61}
+COUNTS={'stories':113,'events':51,'notebooks':7,'walks':9,'councils':61}
 
 
 def page(family,lang,slug=''):
@@ -118,6 +118,8 @@ def publish(out, *, story_total=138):
     book=json.loads(read('cuadernos.json'))
     album=rows('story-index.js')
     events=rows('egunez-data.js')
+    import atlas_memory
+    atlas_memory.extend(out,events,records,manifest)
     # The seven shorter views of illustrated subjects stay in the original reader.
     duplicate=set(ast.literal_eval(read('ehun.js').split('const duplicate=new Set(',1)[1].split(');',1)[0]))
     families={name:rows(name+'-data.js') for name in ('kaleak','ehun')}
@@ -226,7 +228,19 @@ def publish(out, *, story_total=138):
             refs=[(event['url'],label)]
             if event.get('second'):refs.append((event['second'],urlsplit(event['second']).hostname))
             body+=sources(refs,lang)
-            make('events',key,event['title'][lang],event['body'][lang],body,app+'&dia='+key+'#egunez')
+            if key in ('ajuria','aranza'):
+                body+='<p>'+a(page('memory',lang)+'#arados',t('Los arados, la trilladora y las fábricas','Goldeak, gari-jotzeko makina eta fabrikak')+' →')+'</p>'
+            view=None
+            if event.get('record'):
+                r=records[event['record']]
+                body+='<p>'+a(page('records',lang,r['id']),r['name'][lang]+' →')+'</p>'
+                if event.get('year'):
+                    year=event['year']
+                    url=f'/atlas-02?lang={lang}&place={r["id"]}&left={year}&right=2025&compare=1'
+                    body+='<p>'+a(url,t('Comparar en el atlas','Alderatu atlasean')+' · '+year+' / 2025')+'</p>'
+                    # A map tile is not a photograph of the event.
+                    view=next((p for p in r.get('gallery',[]) if p.get('source')==event['url']),None)
+            make('events',key,event['title'][lang],event['body'][lang],body,app+'&dia='+key+'#egunez',view=view)
         for c in book['chapters']:
             if c['status']=='available':
                 make('notebooks',c['id'],c['title'][lang],c['summary'][lang],notebook(book,c,lang,main,records),app+c['href'])
@@ -281,10 +295,12 @@ def publish(out, *, story_total=138):
     from build_digital_visit import generate
     pairs.append(generate(out,records,walks,social))
 
+    import memory_pages
+    pairs.extend(memory_pages.publish(out,records,put,social))
     from build_timeline import timeline
     pairs.append(ROUTES['timeline'])
     for lang in LANGS:
-        title,intro,body=timeline(out,lang,stories,album,events)
+        title,intro,body=timeline(out,lang,stories,album,events,manifest)
         path=page('timeline',lang)
         html=frame(lang,'',title,intro,body,family='timeline')
         html=html.replace('</head>','<script defer src="/chronology.js"></script></head>')
@@ -298,7 +314,14 @@ def publish(out, *, story_total=138):
         indexes+=f'<div class="directory-{lang}" lang="{lang}">' + ' '.join(links)+'</div>'
     if main.count('<!-- collection indexes -->')!=1: raise ValueError('Review footer')
     main=main.replace('<!-- collection indexes -->',indexes)
-    (out/'index.html').write_text(main)
+    # Keep saved walks. Request matching JS/data even on a returning PWA visit.
+    def version_assets(html):
+        for name in ('egunez-data.js','egunez.js','atlas-search.js','place-search.js'):
+            html=html.replace(name+'"',name+'?v=20261223"')
+        return html
+    (out/'index.html').write_text(version_assets(main))
+    atlas_file=out/'atlas-02.html'
+    atlas_file.write_text(version_assets(atlas_file.read_text()).replace('?v=310', '?v=310-20261223'))
 
     namespace='http://www.sitemaps.org/schemas/sitemap/0.9'
     xhtml='http://www.w3.org/1999/xhtml'

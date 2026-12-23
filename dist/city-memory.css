@@ -1,0 +1,12 @@
+.city-memory section{padding:1.75rem 0;border-top:1px solid #21453b42;scroll-margin-top:6rem}
+.city-memory section:target{border-top:4px solid var(--rust,#954421)}
+.city-memory section>span,.city-memory label{display:block;color:var(--rust,#883c20);font:650 .94rem/1.5 var(--sans,system-ui)}
+.record-page .city-memory h2{margin:.5rem 0 1rem;font-size:clamp(1.7rem,5vw,2.4rem)}
+.city-memory section>div{display:flex;flex-wrap:wrap;gap:.45rem}
+.city-memory section>div a{font:600 .94rem/1.4 var(--sans,system-ui);min-height:44px;display:inline-flex;align-items:center;padding:0 12px;border:1px solid #21453b50;border-radius:8px;text-decoration:none}
+.city-memory section>div a:first-child{color:#fff;background:#174636}
+.city-memory section>div a:is(:hover,:focus-visible){text-decoration:underline}
+.city-memory section figure{margin:1rem 0}
+#streetFilter{margin:1.8rem 0 1rem}
+#streetFilter input{display:block;box-sizing:border-box;font:400 1.05rem/1.4 var(--sans,system-ui);width:100%;margin:.5rem 0;padding:.85rem 1rem;border:1px solid #245a49;border-radius:8px;background:#fff;color:#14352c}
+#streetFilter output{font-size:.92rem}

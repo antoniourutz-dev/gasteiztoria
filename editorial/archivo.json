@@ -401,5 +401,70 @@
     "reference": "ES.01059.ATHA.BAR.NV.015.018",
     "date": "1890–1920",
     "license": "CC BY 4.0"
+  },
+  "fabrica-michelin": {
+    "path": "archivo/33816.jpg",
+    "source": "https://photo.araba.eus/s/photoaraba/item/33816",
+    "sha256": "00ea01a9956254d210337b2184dc028f2c601b978dbb8a6ac3dbdf78a9947922",
+    "caption": {
+      "es": "Interior de un pabellón en construcción en Michelin",
+      "eu": "Eraikitzen ari ziren Michelin lantegiko pabiloi baten barrualdea"
+    },
+    "credit": "Alberto Schommer Koch",
+    "reference": "ES.01059.ATHA.SCH.PC.15792",
+    "date": "07.09.1970",
+    "license": "CC BY-NC-SA 4.0"
+  },
+  "azucarera-alavesa": {
+    "path": "archivo/33117.jpg",
+    "source": "https://photo.araba.eus/s/photoaraba/item/33117",
+    "sha256": "d927bd97b9c5cccb0cba8b81bbc296c06a980226df83bad1293d25972b405a8a",
+    "caption": {
+      "es": "La Azucarera Alavesa desde el exterior",
+      "eu": "Arabako azukre fabrika kanpotik ikusita"
+    },
+    "credit": "Alberto Schommer Koch",
+    "reference": "ES.01059.ATHA.SCH.PC.13303",
+    "date": "03.1969 (?)",
+    "license": "CC BY-NC-SA 4.0"
+  },
+  "ultramarinos-ochoa-correria-1955": {
+    "path": "archivo/34816.jpg",
+    "source": "https://photo.araba.eus/s/photoaraba/item/34816",
+    "sha256": "9c5106eab21b43d52e263a2cd99a7cdeb05639ec63ac9ba9ec00449115083594",
+    "caption": {
+      "es": "Chocolates Cima en el escaparate de Ultramarinos Ochoa",
+      "eu": "Cima txokolateak Ochoa janari-dendako erakusleihoan"
+    },
+    "credit": "Alberto Schommer Koch",
+    "reference": "ES.01059.ATHA.SCH.PC.20283",
+    "date": "03.10.1955",
+    "license": "CC BY-NC-SA 4.0"
+  },
+  "zaramaga": {
+    "path": "archivo/99736.jpg",
+    "source": "https://photo.araba.eus/s/photoaraba/item/99736",
+    "sha256": "f0b85598916374149087c3ce75c957a4aeaac7ba585d25686d80fcea4cb27c2c",
+    "caption": {
+      "es": "Entrega de viviendas en Zaramaga",
+      "eu": "Etxebizitzen giltzak emateko ekitaldia Zaramagan"
+    },
+    "credit": "Alberto Schommer Koch",
+    "reference": "ES.01059.ATHA.SCH.PC.24683",
+    "date": "30.03.1961",
+    "license": "CC BY-NC-SA 4.0"
+  },
+  "estacion-autobuses-calle-francia": {
+    "path": "archivo/160442.jpg",
+    "source": "https://photo.araba.eus/s/photoaraba/item/160442",
+    "sha256": "c1b37a050c39d0f970e0de60900129d3fa1f4544f987111f49b021a7449ac655",
+    "caption": {
+      "es": "Cubierta de la estación de autobuses de la calle Francia",
+      "eu": "Frantzia kaleko autobus geltokiaren estalkia"
+    },
+    "credit": "Alberto Schommer Koch",
+    "reference": "ES.01059.ATHA.SCH.PC.27121",
+    "date": "1950",
+    "license": "CC BY-NC-SA 4.0"
   }
 }

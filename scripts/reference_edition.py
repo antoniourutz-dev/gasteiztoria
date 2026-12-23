@@ -1,19 +1,15 @@
-"""Build a static edition that links to the original press and GeoAraba resources."""
-import re,json
+"""Build a static edition that links to the original press resources."""
+import re, json
 from pathlib import Path
 from collections import Counter
-
-GEO={'1970':'https://geo.araba.eus/es/-/cartografia-1-5000-1970-una-imagen-con-subtitulos',
-     '1998':'https://geo.araba.eus/es/-/reedicion-de-la-ortofoto-de-1998-de-alava'}
 
 def exclude_media(manifest):
     out={}
     for path,row in manifest.items():
         if row['bucket']=='gasteiz-press':out[path]='press'
-        if re.fullmatch(r'city/(?:detail/)?(?:1970|1998)(?:/[0-4]-[0-4])?[.]webp',path):out[path]='geo'
-        # Four contact sheets include both protected frames.
+        # Timeline contact sheets remain outside the approved layers.
         if path.startswith('city/timeline-preview') and path.endswith('.webp'):out[path]='sheet'
-    if Counter(out.values())!={'press':13,'geo':52,'sheet':4}:raise ValueError('Recheck rights inventory')
+    if Counter(out.values())!={'press':13,'sheet':4}:raise ValueError('Recheck rights inventory')
     return set(out)
 
 def references_only(out,excluded):
@@ -70,7 +66,7 @@ def references_only(out,excluded):
     fig.append(photo,el('figcaption',s.date[lang]+' · '+creditText(s.credit,lang)));
    }
 """)
-    section('egunez.js',"    const pic=el('img');pic.alt=other","   }\n   const direct=","""    const source=link(other.name+' · '+display(other.printed)+(eu?' · '+other.page+'. or.':' · p. '+other.page)+' ↗',other.url);
+    section('egunez.js',"    const pic=el('img');pic.alt=other","   }\n   if(item.release){","""    const source=link(other.name+' · '+display(other.printed)+(eu?' · '+other.page+'. or.':' · p. '+other.page)+' ↗',other.url);
     compare.append(source,el('p',other.body[lang]));text.append(compare);
 """)
     section('ehun.js',"   const pic=node('img');pic.alt=n?","   detail.append(node('small',date", """   if(n){const pic=node('img');pic.alt=s.alt[l];pic.loading='lazy';pic.src=image(s);facsimile.append(pic)}
@@ -81,19 +77,6 @@ def references_only(out,excluded):
     section('kaleak.js',"    const page=el('img');page.src=", '    main.append(paper);',"""    const source=egunezData.find(e=>e.key==='garayo');
     paper.append(link('La Crónica Meridional · 17/04/1880 ↗',source.url),el('span',tr('Busca «Los procesos» en la columna de la derecha.','Bilatu «Los procesos» eskuineko zutabean.')));
 """)
-    links=' · '.join('<a href="'+u+'" target="_blank" rel="noopener noreferrer">'+y+' ↗</a>' for y,u in GEO.items())
-    for name in ('city.js','atlas-02.html'):
-        replace(name,',"1970",',',')
-        replace(name,',"1998",',',')
-        for place in ['fabrica-ajuria','fabrica-aranzabal']:
-            replace(name,"['"+place+"','1970']","['"+place+"','1968']")
-    replace('atlas-02.html',' · GeoAraba · IGN · ',' · IGN · GeoAraba '+links+' · ')
-    replace('atlas-02.html','#credit{position:absolute;','#credit{max-width:100%;box-sizing:border-box;position:absolute;')
-    for name in ('mapa.html','atlas-lab.html'):
-        replace(name,'<div class="yearsbar"','<p>GeoAraba · '+links+'</p><div class="yearsbar"')
-    replace('city.js',"['right','der','1998']","['right','der','2001']")
-    replace('city.js','compareDates.slice(8,21)','compareDates.slice(8,19)')
-    replace('city.js','compareDates.slice(21)','compareDates.slice(19)')
     section('city.js',"function warmTimeline()", "function stopPreview()", """function warmTimeline(){}
 function paintTime(){
  if(!previewOn||mode!=='time'||previewYear===timeYear)return;
@@ -109,36 +92,10 @@ function paintTime(){
  img.dataset.year=timeYear;img.src='city/'+timeYear+'.webp';
 }
 """)
-    # Do not advertise a comparison with a year that is now external.
-    for name in ('mapa.html','atlas-lab.html','city.js'):
-        p=out/name
-        s=p.read_text()
-        for old,new in (('izq=1970','izq=1968'),('der=1970','der=1968'),('der=1998','der=2001'),('1970 eta 2025','1968 eta 2025'),('1970 y 2025','1968 y 2025'),('1956–57 / 1970','1956–57 / 1968'),('1997–98 / 1998','1997–98 / 2001')):
-            s=s.replace(old,new)
-        p.write_text(s)
-    for language in ('es','eu'):
-        p=out/'istorioak'/('naiperas-'+language+'.html')
-        s=p.read_text()
-        if 'right=1998' in s:
-            s=s.replace('right=1998','right=2025').replace('1958 / 1998','1958 / 2025')
-            s=s.replace('<a class="compare"', '<p><a href="'+GEO['1998']+'">GeoAraba · 1998 ↗</a></p><a class="compare"')
-            p.write_text(s)
     for f in out.rglob('*'):
         if f.suffix in ('.html','.js','.json','.css'):
             s=f.read_text()
             if any(path in s for path in excluded):raise ValueError('Held URL in '+str(f))
-
-def linked_comparisons(root):
-    # Only adjust the generated comparison, preserving the historical period.
-    file=root/'editorial/stories.json'
-    stories=json.loads(file.read_text())
-    for story in stories:
-        for n,year in enumerate(story['years']):
-            if year not in GEO:continue
-            if story['id']!='naiperas' or n!=1:raise ValueError('Review comparison '+story['id'])
-            story['years'][n]='2025'
-            story['sources'].append([{'es':'GeoAraba · Ortofoto de 1998','eu':'GeoAraba · 1998ko ortoargazkia'},GEO[year]])
-    file.write_text(json.dumps(stories,ensure_ascii=False))
 
 def build_static(source,target):
     import shutil

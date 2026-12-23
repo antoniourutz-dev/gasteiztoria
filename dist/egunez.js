@@ -55,6 +55,24 @@ const Egunez=(()=>{
    const list=rows(),i=list.indexOf(item);
    date.replaceChildren(...list.map(r=>new Option((eu?r.day:r.day.split('-').reverse().join('.'))+' · '+r.title[lang],r.key)));
    date.value=item.key;before.disabled=after.disabled=list.length<2;
+   const direct=new URL(location.pathname,location.origin);
+   direct.search=new URLSearchParams({lang,dia:item.key});direct.hash='egunez';
+   const share=el('button',tr('Copiar enlace','Kopiatu esteka'));
+   share.onclick=async()=>{
+    try{await navigator.clipboard.writeText(direct.href);share.textContent=tr('Copiado','Kopiatuta')}
+    catch{const input=el('input');input.value=direct.href;input.readOnly=true;input.setAttribute('aria-label',share.textContent);share.replaceWith(input);input.select()}
+   };
+   if(item.record&&item.year){
+    const fig=el('figure','','egRecord');
+    fig.append(el('strong',item.day.slice(0,4)),el('figcaption',item.name),link(tr('Consultar la fuente','Iturria kontsultatu')+' ↗',item.url));
+    const text=el('div','','egText'),actions=el('div','','egLinks');
+    const stamp=item.day.slice(5)===today?tr('Tal día como hoy','Gaurko egunez'):manual?label(item.topic):tr('Próxima efeméride','Hurrengo efemeridea');
+    const query=new URLSearchParams({lang,place:item.record,left:item.year,right:'2025',compare:'1'});
+    actions.append(link(item.recordName[lang]+' →',tr('/es/fichas/','/eu/fitxak/')+item.record),
+     link(tr('Comparar','Alderatu')+' · '+item.year+' / 2025','/atlas-02?'+query),share);
+    text.append(el('small',stamp+' · '+display(item.day)),el('h3',item.title[lang]),el('p',item.body[lang]),actions);
+    panel.replaceChildren(fig,text);return;
+   }
    const s=Ehun.ordered.find(r=>r.id===item.story);
    const img=el('img');img.loading='lazy';img.src=item.image||s.cover||s.aerial||'city/photos/'+s.photo+'.webp';
    img.alt=item.image?item.name+' · '+item.printed:s.alt[lang];
@@ -75,14 +93,8 @@ const Egunez=(()=>{
     const expand=link('',other.image);expand.append(pic);
     compare.append(expand,source,el('p',other.body[lang]));text.append(compare);
    }
-   const direct=new URL(location.pathname,location.origin);
-   direct.search=new URLSearchParams({lang,dia:item.key});direct.hash='egunez';
-   const share=el('button',tr('Copiar enlace','Kopiatu esteka'));
-   share.onclick=async()=>{
-    try{await navigator.clipboard.writeText(direct.href);share.textContent=tr('Copiado','Kopiatuta')}
-    catch{const input=el('input');input.value=direct.href;input.readOnly=true;input.setAttribute('aria-label',share.textContent);share.replaceWith(input);input.select()}
-   };
    if(!item.printed)text.append(el('small',tr('Sin ejemplar de prensa enlazado.','Ez dago egunkari-alerako estekarik.')));
+   if(['ajuria','aranza'].includes(item.key))actions.append(link(tr('Ver las fábricas en el plano','Ikusi fabrikak planoan')+' →',tr('/es/memoria-fotografica','/eu/argazki-memoria')+'#arados'));
    actions.append(share);
    text.append(actions);panel.replaceChildren(fig,text);
   }

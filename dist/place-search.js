@@ -48,6 +48,16 @@
         return [r,score];
       }).filter(([,score])=>score>0).sort((a,b)=>b[1]-a[1]||a[0].name[l].localeCompare(b[0].name[l],l));
       status.textContent=hits.length?messages.some(hits.length):messages.none;
+      const oldNames=GasteizSearch.streets(q).slice(0,4);
+      if(oldNames.length){
+        status.textContent=l==='es'?'Callejero histórico':'Kale-izendegi historikoa';
+        for(const row of oldNames){
+          const li=document.createElement('li'),a=document.createElement('a'),period=document.createElement('small');
+          a.href=(l==='es'?'/es/callejero-historico':'/eu/kale-izendegi-historikoa')+'#'+row.place;
+          a.textContent=row.label[l];period.textContent=row.period[l];
+          li.append(a,period);list.append(li);
+        }
+      }
       let category='';
       for (const [r,score] of hits.slice(0,5)) {
         const li=document.createElement('li'), a=document.createElement('a');
@@ -77,7 +87,7 @@
       // A street can have historic map coverage even without a dedicated article.
       const streets=GasteizSearch.search({text:q,lang:l,allPlaces,scope:'street',locate:p=>p}).slice(0,3);
       if(streets.length){
-        if(!hits.length)status.textContent=l==='es'?'Compara esta zona en diferentes años.':'Alderatu inguru hau hainbat urtetan.';
+        if(!hits.length&&!oldNames.length)status.textContent=l==='es'?'Compara esta zona en diferentes años.':'Alderatu inguru hau hainbat urtetan.';
         const entry=document.createElement('li');
         entry.className='street-comparison';
         const title=document.createElement('b');
@@ -90,7 +100,8 @@
           a.textContent=hit.label+' →';
           entry.append(a);
         }
-        if(!hits.length||hits[0][1]<5)list.prepend(entry);
+        if(oldNames.length)list.children[oldNames.length-1].after(entry);
+        else if(!hits.length||hits[0][1]<5)list.prepend(entry);
         else list.firstChild.after(entry);
       }
       const matches=Ehun.ordered.map(entry=>{
@@ -112,8 +123,9 @@
           a.href=entry.cover?'/istorioak/'+entry.id+'-'+l:(l==='es'?'/es/historias/':'/eu/istorioak/')+entry.id;
           li.append(a);
         }
-        if(!hits.length||hits[0][1]<5)list.prepend(li);else list.firstChild.after(li);
-        if(!hits.length)status.textContent=l==='es'?'Historias encontradas':'Aurkitutako istorioak';
+        if(oldNames.length)list.children[oldNames.length-1].after(li);
+        else if(!hits.length||hits[0][1]<5)list.prepend(li);else list.firstChild.after(li);
+        if(!hits.length&&!oldNames.length)status.textContent=l==='es'?'Historias encontradas':'Aurkitutako istorioak';
       }
       index.href=base()+(list.childElementCount?'?'+new URLSearchParams({q:input.value,kind:'all'}):'');
       list.hidden=!list.childElementCount;

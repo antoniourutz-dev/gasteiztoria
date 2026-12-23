@@ -1,0 +1,196 @@
+[
+  {
+    "place": "centro-civico-el-pilar-2006",
+    "year": "2025",
+    "label": {
+      "es": "Plaza de la Constitución · El Pilar",
+      "eu": "Konstituzio plaza · El Pilar"
+    },
+    "period": {
+      "es": "Actualidad · El Pilar",
+      "eu": "Gaur egun · El Pilar"
+    },
+    "text": {
+      "es": "El centro cívico de El Pilar está en el número 5. Si buscas el edificio del Ayuntamiento en un plano antiguo, consulta la otra plaza.",
+      "eu": "El Pilar gizarte-etxea 5. zenbakian dago. Udaletxea plano zahar batean bilatzeko, begiratu beste plaza."
+    },
+    "source": "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&lang=es&locale=es&uid=u1bff3d0d_131ff2e3f66__7fb5"
+  },
+  {
+    "place": "plaza-nueva",
+    "year": "1888",
+    "label": {
+      "es": "Plaza de la Constitución · Plaza Nueva",
+      "eu": "Konstituzio plaza · Plaza Berria"
+    },
+    "period": {
+      "es": "Plano de 1888 · Casco Viejo",
+      "eu": "1888ko planoa · Alde Zaharra"
+    },
+    "text": {
+      "es": "La actual plaza de España figura con este nombre en planos de 1888 y 1917. Convivió con Plaza Nueva. También se llamó plaza de la República y, popularmente, Los Arcos. Se desconoce cuándo empezó a usarse la primera denominación.",
+      "eu": "Gaurko Espainia plaza izen horrekin ageri da 1888ko eta 1917ko planoetan. Aldi berean Plaza Berria ere esaten zitzaion. Errepublikaren plaza eta herritarren artean Los Arcos izenak ere izan ditu. Ez dakigu noiz hasi ziren lehen izena erabiltzen."
+    },
+    "source": "https://www.vitoria-gasteiz.org/wb021/was/comentarioAction.do?accion=verAdjunto&archivoExtension=pdf&claveComentario=454926&idBuzon=1&idioma=en#page=1",
+    "aliases": [
+      "Los Arcos",
+      "Plaza de la República",
+      "Errepublikaren plaza",
+      "Plaza de España",
+      "Espainia plaza"
+    ]
+  },
+  {
+    "place": "dato",
+    "year": "1888",
+    "label": {
+      "es": "Calle de la Estación → Eduardo Dato",
+      "eu": "Geltoki kalea → Eduardo Dato"
+    },
+    "period": {
+      "es": "Apertura en 1865 · Ensanche",
+      "eu": "1865ean irekia · Zabalgunea"
+    },
+    "text": {
+      "es": "El nombre daba una dirección a quien salía del centro. Siguiendo la calle en línea recta se llegaba al ferrocarril.",
+      "eu": "Izenak bidea erakusten zion erdigunetik irteten zenari. Kalean zuzen jarraituz gero, tren geltokira iristen zen."
+    },
+    "source": "https://www.vitoria-gasteiz.org/docs/wb021/contenidosEstaticos/adjuntos/es/39/71/93971.pdf#page=29"
+  },
+  {
+    "place": "virgen-blanca",
+    "year": "1888",
+    "label": {
+      "es": "Plaza Vieja → Virgen Blanca",
+      "eu": "Plaza Zaharra → Andre Maria Zuriaren plaza"
+    },
+    "period": {
+      "es": "Nombre popular · fuera de la muralla",
+      "eu": "Herri izena · harresitik kanpo"
+    },
+    "text": {
+      "es": "Aquí se celebraba el mercado extramuros. La construcción de la vecina Plaza Nueva redujo el espacio abierto.",
+      "eu": "Harresiz kanpoko azoka hemen egiten zen. Ondoan Plaza Berria eraiki zutenean, espazio irekia txikitu egin zen."
+    },
+    "source": "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=u4c4f3353_166382a955d__7d8a"
+  },
+  {
+    "place": "juderia",
+    "year": "1848",
+    "label": {
+      "es": "Judería → Nueva Dentro",
+      "eu": "Judutegia → Barnekale Berria"
+    },
+    "period": {
+      "es": "Edad Media · ladera oriental",
+      "eu": "Erdi Aroa · ekialdeko malda"
+    },
+    "text": {
+      "es": "Las fuentes del ensanche medieval recogen el nombre Judería. La calle actual sirve de referencia para ubicar la zona. Se desconoce el trazado exacto de las casas.",
+      "eu": "Erdi Aroko zabalgunea aipatzen duten iturriek Judería izena jaso dute. Gaurko kaleak ingurua kokatzeko balio du. Ez dakigu etxeak zehazki non zeuden."
+    },
+    "source": "https://www.vitoria-gasteiz.org/docs/wb021/contenidosEstaticos/adjuntos/es/07/57/80757.pdf#page=3"
+  },
+  {
+    "place": "postas-del-arrabal",
+    "year": "1888",
+    "label": {
+      "es": "Calle del Arrabal → Postas",
+      "eu": "Arrabal kalea → Posta kalea"
+    },
+    "period": {
+      "es": "Documentada en 1825 · Ensanche",
+      "eu": "1825eko agiria · Zabalgunea"
+    },
+    "text": {
+      "es": "En 1825 ya consta el nombre Postas. Al principio la calle iba del Prado a Dato. Entre Fueros y La Paz, el tramo llamado primero Oriente y después Aliados se incorporó en 1929.",
+      "eu": "1825eko agiri batean Postas izena ageri da. Hasieran Prado kaletik Dato kaleraino zihoan. Foru eta Bake kaleen arteko zatia, lehenik Oriente eta gero Aliados deitua, 1929an gehitu zitzaion."
+    },
+    "source": "https://www.euskaltzaindia.eus/dok/iker_jagon_tegiak/72671-01.pdf#page=502",
+    "aliases": [
+      "Calle de Oriente",
+      "Calle de los Aliados",
+      "Oriente kalea",
+      "Aliados kalea"
+    ]
+  },
+  {
+    "place": "san-prudencio-calle-ensanche",
+    "year": "1918",
+    "label": {
+      "es": "Callejuela del Arca → San Prudencio",
+      "eu": "Arca kalezuloa → San Prudentzio kalea"
+    },
+    "period": {
+      "es": "Paso completado en 1917 · Ensanche",
+      "eu": "1917an osatutako bidea · Zabalgunea"
+    },
+    "text": {
+      "es": "Pasado Dato se accedía al Frontón Vitoriano por la Callejuela del Arca, después callejón de la Estación. Este nombre se refiere solo a ese paso. En 1917 se completó el camino hasta San Antonio.",
+      "eu": "Dato kalea igarota, Arca kalezulotik joaten zen Gasteizko pilotalekura. Gero callejón de la Estación esan zioten pasabide horri. 1917an San Antonio kalerainoko bidea osatu zuten."
+    },
+    "source": "https://www.euskaltzaindia.eus/dok/iker_jagon_tegiak/72671-01.pdf#page=538",
+    "aliases": [
+      "Callejón de la Estación",
+      "Geltokiko kalezuloa"
+    ]
+  },
+  {
+    "place": "cercas-altas-siervas-jesus",
+    "year": "1918",
+    "label": {
+      "es": "Cercas Altas → Fundadora de las Siervas de Jesús",
+      "eu": "Cercas Altas → Jesusen Zerbitzarien Fundatzailearen kalea"
+    },
+    "period": {
+      "es": "Tramo central · 1921, 1931 y 1936",
+      "eu": "Erdiko zatia · 1921, 1931 eta 1936"
+    },
+    "text": {
+      "es": "El paso cercano a la muralla recibió el nombre de la fundadora en 1921. En 1931 se integró en la calle de la Constitución y en 1936 recuperó el nombre anterior.",
+      "eu": "Harresitik gertuko bideari fundatzailearen izena eman zioten 1921ean. 1931n Konstituzio kalearen barruan sartu zuten eta 1936an aurreko izena berreskuratu zuen."
+    },
+    "source": "https://www.euskaltzaindia.eus/dok/iker_jagon_tegiak/72671-01.pdf#page=413",
+    "aliases": [
+      "Calle de la Constitución",
+      "Konstituzio kalea"
+    ]
+  },
+  {
+    "place": "paso-del-duende-1950",
+    "year": "1958",
+    "label": {
+      "es": "Paso de San Cristóbal → Paso del Duende",
+      "eu": "San Kristobal pasabidea → Duende pasabidea"
+    },
+    "period": {
+      "es": "1950 y 1956 · San Cristóbal",
+      "eu": "1950 eta 1956 · San Kristobal"
+    },
+    "text": {
+      "es": "El paso bajo las vías unía Rioja y San Cristóbal. El nombre aprobado en 1950 cambió en 1956 en recuerdo del seudónimo de Norberto de Mendoza, defensor de la conexión en la prensa.",
+      "eu": "Trenbide azpiko pasabideak Errioxa kalea eta San Kristobal lotzen zituen. 1950ean onartutako izena 1956an aldatu zuten, lotura prentsan defendatu zuen Norberto de Mendozaren ezizena gogoratzeko."
+    },
+    "source": "https://www.euskaltzaindia.eus/dok/iker_jagon_tegiak/72671-01.pdf#page=385"
+  },
+  {
+    "place": "beistegui-hermanos-memoria-calle",
+    "year": "2005",
+    "label": {
+      "es": "Beistegui Hermanos · la fábrica en el callejero",
+      "eu": "Beistegui Hermanos · fabrika kale-izendegian"
+    },
+    "period": {
+      "es": "2005 · Esmaltaciones",
+      "eu": "2005 · Esmaltaciones"
+    },
+    "text": {
+      "es": "BH trasladó su producción a Vitoria en 1959. La calle recibió el nombre de la empresa en 2005. El punto identifica la calle que la recuerda. La ubicación de la antigua fábrica es otra cuestión.",
+      "eu": "BHk 1959an ekarri zuen ekoizpena Gasteizera. Kaleari enpresaren izena jarri zioten 2005ean. Puntuak enpresa gogoratzen duen kalea adierazten du. Fabrika zaharraren kokalekua bereiz aztertu behar da."
+    },
+    "source": "https://www.vitoria-gasteiz.org/wb004/docs/es/Acta-3147.pdf#page=54",
+    "aliases": [
+      "BH"
+    ]
+  }
+]

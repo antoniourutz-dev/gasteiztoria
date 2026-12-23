@@ -54,6 +54,19 @@ def build_index(out: Path) -> dict:
     def add(kind: str, slug: str, es: str, eu: str, es_sub: str, eu_sub: str, es_url: str, eu_url: str, tags: str = ''):
         items.append([kind, slug, es.strip(), eu.strip(), es_sub.strip(), eu_sub.strip(), es_url, eu_url, tags.strip()])
 
+    from memory_pages import PHOTO_STOPS
+    from atlas_memory import editorial
+    for family,es,eu in [('streets','Callejero histórico','Kale-izendegi historikoa'),('memory','Memoria fotográfica','Argazki-memoria')]:
+        add('route',family,es,eu,'Vitoria-Gasteiz','Vitoria-Gasteiz',ROUTES[family]['es'],ROUTES[family]['eu'])
+    for row in editorial('callejero'):
+        key=row['place']
+        add('route','callejero-'+key,row['label']['es'],row['label']['eu'],row['period']['es'],row['period']['eu'],
+            ROUTES['streets']['es']+'#'+key,ROUTES['streets']['eu']+'#'+key,' '.join(row.get('aliases',[])))
+    archive=editorial('archivo')
+    for key in PHOTO_STOPS:
+        row=archive[key]
+        add('photo','archivo-'+key,row['caption']['es'],row['caption']['eu'],row['date'],row['date'],
+            ROUTES['memory']['es']+'#'+key,ROUTES['memory']['eu']+'#'+key,row['credit']+' '+row['reference'])
     # 1. Core platform portals
     add('route', 'esquina', 'La biografía de tu esquina', 'Zure izkinaren biografia',
         'Escribe tu calle o usa tu ubicación y compara 1932, 1958, 1977 y hoy',
@@ -71,7 +84,7 @@ def build_index(out: Path) -> dict:
     add('route', 'documentos', 'Documentos que hicieron la ciudad', 'Hiriak egin zituzten dokumentuak',
         'Veinte documentos históricos contados como relatos', 'Hogei dokumentu historiko, istorio gisa kontatuta',
         ROUTES['documentos']['es'], ROUTES['documentos']['eu'], 'documentos pergamino fuero reja')
-    add('route', 'cronologia', 'Línea de tiempo (1025–2025)', 'Denbora-lerroa (1025–2025)',
+    add('route', 'cronologia', 'Línea de tiempo (1025–2026)', 'Denbora-lerroa (1025–2026)',
         'Diez siglos de Vitoria-Gasteiz ordenados por época', 'Gasteizko hamar mende garaika antolatuta',
         ROUTES['timeline']['es'], ROUTES['timeline']['eu'], 'cronologia fechas linea tiempo historia')
     add('route', 'fichas', 'Fichas históricas', 'Historia fitxak',

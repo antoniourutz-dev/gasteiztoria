@@ -17,6 +17,8 @@ from build_monument_guides import apply_atlas_guides, load_guides, render_image,
 ORIGIN = os.environ.get('SITE_ORIGIN', 'https://gasteiztoria.vercel.app').rstrip('/')
 ATLAS_B3857 = (-303568.25139325694, 5283233.975546054, -290877.8294428238, 5295561.814012188)
 ROUTES = {
+    'streets': {'es':'/es/callejero-historico','eu':'/eu/kale-izendegi-historikoa'},
+    'memory': {'es':'/es/memoria-fotografica','eu':'/eu/argazki-memoria'},
     'timeline': {'es':'/es/cronologia', 'eu':'/eu/denbora-lerroa'},
     'records': {'es':'/es/fichas', 'eu':'/eu/fitxak'},
     'stories': {'es':'/es/historias', 'eu':'/eu/istorioak'},
@@ -32,6 +34,7 @@ BASE = ROUTES['records']
 PILLARS = [
     ('Atlas','Atlasa',[
         ('atlas-02','Explorar el atlas','Arakatu atlasa'),
+        ('streets','Callejero histórico','Kale-izendegi historikoa'),
         ('/3d','De aldea a ciudad en 3D','Herrixkatik hirira 3Dn'),
         ('/esquina','La biografía de tu esquina','Zure izkinaren biografia'),
         ('#lehen','Antes y ahora','Lehen eta orain')]),
@@ -45,6 +48,7 @@ PILLARS = [
         ('#bilduma','Fichas históricas','Historia fitxak'),
         ('#erakusketa','Exposición','Erakusketa'),
         ('#argazkiak','Fototeca','Argazkitegia'),
+        ('memory','Memoria fotográfica','Argazki-memoria'),
         ('#egunez','Hemeroteca','Hemeroteka'),
         ('#rural','Núcleos rurales','Herriguneak'),
         ('#iturriak','Fuentes','Iturriak')]),
@@ -105,7 +109,7 @@ def nav(lang=None):
             elif path=='/esquina':
                 href=f'/esquina?lang={lang}' if lang else '/esquina?lang=eu'
                 attr='' if lang else ' data-lang-es-href="/esquina?lang=es"'
-            elif path in ('documentos','records'):
+            elif path in ROUTES:
                 href=ROUTES[path][lang] if lang else ROUTES[path]['eu']
                 attr='' if lang else f' data-lang-es-href="{ROUTES[path]["es"]}"'
             else:
@@ -217,6 +221,14 @@ def record(lang,phase,row,sources,photo,names,guide=None,route_return=False):
         f'<a class="gt-action-btn" href="/esquina?lang={lang}&amp;place={slug}">{t("Biografía de esta esquina","Izkina honen biografia")} →</a>'
         f'</div>'
     )
+    actions=[]
+    if row.get('compareYear'):
+        year=row['compareYear']
+        actions.append(f'<a class="gt-action-btn" href="/atlas-02?lang={lang}&amp;place={slug}&amp;left={year}&amp;right=2025&amp;compare=1">{t("Comparar","Alderatu")} {year} / 2025</a>')
+    if row.get('eventKey'):
+        actions.append(f'<a class="gt-action-btn" href="{ROUTES["events"][lang]}/{row["eventKey"]}">{t("Tal día como hoy","Gaurko egunez")} →</a>')
+    if actions:
+        atlas_link=atlas_link.replace('</div>',''.join(actions)+'</div>')
     traffic_pills=[f'<span class="gt-traffic is-documented"><i aria-hidden="true"></i>{t("Hecho documentado","Dokumentatutako gertakaria")}</span>']
     if row.get('kind')=='approx':
         traffic_pills.append(f'<span class="gt-traffic is-interpretation"><i aria-hidden="true"></i>{t("Posición orientativa","Gutxi gorabeherako kokapena")}</span>')

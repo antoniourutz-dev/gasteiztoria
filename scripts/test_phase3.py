@@ -122,6 +122,24 @@ class Phase3Tests(unittest.TestCase):
             idx = json.loads((out / 'global-search-index.json').read_text(encoding='utf-8'))
             self.assertTrue(any(r[0] == 'route' and r[1] == 'esquina' for r in idx['items']))
 
+            # The base release is deliberately kept separate from the atlas supplement.
+            calendar = json.loads((out / 'egunez-data.js').read_text().split('=',1)[1].strip().rstrip(';'))
+            self.assertEqual(len({e['key'] for e in calendar}), 51)
+            self.assertEqual(len({e['day'][5:] for e in calendar}), 45)
+            new = [e for e in calendar if e.get('release') == 'atlas-20261223']
+            self.assertEqual(len(new),20)
+            for lang,folder,streets,memory in [('es','efemerides','callejero-historico','memoria-fotografica'),
+                                                ('eu','efemerideak','kale-izendegi-historikoa','argazki-memoria')]:
+                self.assertEqual((out/lang/(streets+'.html')).read_text().count('data-street='),10)
+                self.assertEqual((out/lang/(memory+'.html')).read_text().count('class="reading-plate"'),5)
+                for e in new:
+                    page = html_lib.unescape((out/lang/folder/(e['key']+'.html')).read_text())
+                    self.assertIn(e['title'][lang],page)
+                    self.assertIn(e['url'],page)
+                    self.assertIn('place='+e['record']+'&left='+e['year']+'&right=2025&compare=1',page)
+            for year in ('1970','1998'):
+                self.assertTrue((out/'city'/(year+'.webp')).is_file())
+                self.assertEqual(len(list((out/'city/detail'/year).glob('*.webp'))),25)
             # 2. All 620 historical record pages have Semáforo Historiográfico, Cómo sabemos esto, citation, 3D & Esquina
             record_count = 0
             for lang, folder in (('es', out / 'es/fichas'), ('eu', out / 'eu/fitxak')):
