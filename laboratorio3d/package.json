@@ -1,0 +1,11 @@
+{
+  "dependencies": {
+    "earcut": "3.0.2",
+    "esbuild": "0.25.12",
+    "meshoptimizer": "0.25.0",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "gltf-validator": "2.0.0-dev.3.10"
+  }
+}

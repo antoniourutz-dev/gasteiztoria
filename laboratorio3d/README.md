@@ -1,0 +1,56 @@
+# Gasteiztoria · piloto WebGL
+
+Vista de ensayo independiente del atlas y del paseo. La ruta `/piloto-3d` se genera únicamente en Vercel Preview para la rama piloto-casco-ensanche. Esta compilación aislada evita materializar los originales privados del atlas. No hay enlaces nuevos en las páginas públicas. El producto conserva sus dos visitas, su cámara de calle y sus rutas. Se trabaja con una tesela a la vez hasta comprobar los presupuestos en móvil real y Safari de escritorio.
+
+[Auditoría y atribuciones](AUDITORIA.md) · [Muestras y mediciones](CONTROL.md)
+
+## Probar con Node 22 o 24 y Python 3.12
+
+Desde la raíz del repositorio, sin credenciales ni consultas al catastro durante la construcción web.
+
+```sh
+npm ci --prefix laboratorio3d --ignore-scripts --no-audit --no-fund
+sh laboratorio3d/build.sh laboratorio3d/salida/visor
+node laboratorio3d/verificar.mjs laboratorio3d/salida/visor/tiles
+(cd laboratorio3d/salida/visor/tiles && sha256sum -c ../../../salida.sha256)
+python3 -m http.server 4981 --bind 127.0.0.1 --directory laboratorio3d/salida/visor
+```
+
+Abrir http://127.0.0.1:4981/ o añadir `?lang=eu&tile=2_4&year=1970`. La vista inicial abre el Casco. El título y el mapa permiten elegir cualquiera de los 13 sectores. El selector de fechas conserva la cámara dentro del sector. Con el ojo se distinguen las tres clases de evidencia. Al pulsar una parte aparecen su procedencia y el acceso al fotograma centrado en el punto pulsado. Solo esta consulta opcional y los enlaces documentales necesitan red. El catálogo del atlas se extrae de los ficheros locales durante la compilación.
+
+## Volver a calcular las fuentes
+
+Ejecutar dentro de `laboratorio3d`. Usar un directorio de trabajo limpio y conservar la primera carpeta raw intacta. Las APIs y los ficheros de actualidad cambian. Para repetir la edición exacta, comparar las firmas y usar la misma instantánea, incluidas las páginas WFS, los rangos de Overture, los vuelos de referencia y el inventario de árboles. Si un servicio actualiza su contenido, conservar por separado la nueva descarga y volver a auditar. El derivado versionado permite regenerar las mallas aunque se retire la fuente original.
+
+```sh
+cd laboratorio3d
+python3.12 -m venv /tmp/gasteiz-piloto
+. /tmp/gasteiz-piloto/bin/activate
+pip install -r requirements.txt
+python fuentes.py
+python partes.py
+python vuelos.py
+python preparar.py
+sha256sum -c fuentes.sha256
+python comprobar.py
+cmp muestra.json salida/muestra.json
+cmp reserva.json salida/reserva.json
+python contraste.py
+python ensanche.py
+cmp ciudad.deflate64 salida/ciudad.deflate64
+node teselas.mjs salida/control salida/ciudad.deflate64
+node verificar.mjs salida/control
+(cd salida/control && sha256sum -c ../../salida.sha256)
+```
+
+La serie de comprobación del Ensanche pide imágenes de los diez portales a la web foral. Los originales quedan fuera del repositorio. La disponibilidad futura de estas imágenes y la de los servicios del contraste OSM y Overture son independientes de la compilación web. Las fichas PERI se leen desde los paquetes del paseo. Las ubicaciones de las muestras y las imágenes de vuelo están en EPSG:25830. Para el píxel de cada centro se usan las expresiones `2*(x-526250)` y `2*(4744600-y)`. Las dos últimas columnas numéricas previas a los indicadores LiDAR de las muestras contienen X e Y.
+
+## Datos y geometría
+
+- La preparación espacial está automatizada en Python con GEOS, PROJ y GDAL. La evaluación por barrio se realiza sobre geometrías en ETRS89 zona 30N. Cada parte se intersecta con la superficie restante de su edificio. Se conservan huecos y se simplifican bordes a 12 cm. Las piezas menores de 2 m² y residuos de tolerancia geométrica pueden fundirse en la envolvente o desaparecer. No se pierde ninguna referencia de edificio.
+- El punto de cota de cada parte toma el MDT de 1 m. La altura es P95 de puntos de edificio sobre el MDT local o la regla de plantas. Se cuestionan mezclas de medianeras al detectar una cola alta incompatible con el número de plantas. La malla general muestrea el MDT cada 12,5 m. No equivale a una malla urbana de aceras. No hay cotas históricas.
+- `ciudad.deflate64` contiene JSON comprimido con zlib y codificado en base64. El generador, el visor, los atributos originales y los modelos están separados. Cada fila contiene referencia, tesela, año, indicador del Ensanche, uso y partes. Cada parte conserva anillos XZ, cota, altura, subida a cumbrera, dirección, origen de altura, clase, plantas, rótulo, dispersión, número de retornos y enlace PERI opcional. Se trabaja en decímetros respecto a 526750 E, 4743800 N y 510 m de altitud, con Z hacia el sur. La orientación se expresa en diezmilésimas de radián.
+- Las cubiertas se triangulan con agujeros y se parten por el eje de cumbrera, determinado por el rectángulo mínimo. Las clases complejas se reducen a un tejado simplificado por parte. No se deduce el material real de cada tejado a partir del color. La paleta de prueba está declarada en teselas.mjs. Ventanas, pendiente y dimensión de copa son interpretaciones.
+- Las piezas permanecen completas en teselas de 350 m. GLB 2.0, una primitiva por tesela, posiciones cuantizadas a 1/32 m, RGBA lineal y EXT_meshopt_compression. Los identificadores y sus rangos de triángulos están en mesh.extras.partes. El visor separa el color del búfer intercalado para la selección. Los árboles usan instancias compartidas en dos grupos. El procesado sigue la misma convención espacial en todas las épocas.
+- El manifiesto de salida `tiles/index.json` incluye entradas, emitidos, exclusiones por año, partes, triángulos, cajas, bytes y SHA-256 por sector. Una combinación vacía tiene registro y carece de GLB de edificios. Los originales de vuelo se consultan aparte. No se aplica una fotografía al terreno.
+- El atlas histórico requiere revisión documental por parcela antes de darle validez de reconstrucción. Las fechas del catastro por sí solas no prueban continuidad ni la ausencia de edificios antiguos. No se han rellenado huecos con edificios desaparecidos o árboles inventados. La lectura temporal es una hipótesis explícita.

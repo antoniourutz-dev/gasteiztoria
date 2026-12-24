@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gasteiztoria · Vitoria-Gasteiz 3D</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./estilo.css">
+</head>
+<body>
+<canvas id="vista" tabindex="0" aria-label="Vitoria-Gasteiz 3D"></canvas>
+<header>
+<div class="marca"><svg viewBox="0 0 42 46" width="36" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"><path d="M2 41V24l8-5 8 5v17m-8 0V30m4-8V11h6L24 2l4 9h4v11m-11-3v-4h5v4m-2 22V26l8-6 8 6v15M1 41h40M32 41V29"/></svg>Gasteiztoria</div>
+<nav><button id="ev" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M1 12Q12 -4 23 12Q12 28 1 12Z"/><circle cx="12" cy="12" r="3"/></svg><span data-es="Evidencia" data-eu="Ebidentzia"></span></button>
+<button id="lang">EU</button><button id="info" class="icon" aria-label="Información"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 17v-6m0-4v1"/></svg></button></nav>
+</header>
+<section class="titulo">
+<div class="kicker" data-es="Vitoria-Gasteiz · Piloto 3D" data-eu="Vitoria-Gasteiz · 3D proba"></div>
+<button id="zona" aria-haspopup="dialog"><span></span><svg viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></button>
+<div id="detalle" role="status"></div>
+<div id="leyenda" hidden>
+<span data-es="Documentado" data-eu="Dokumentatua"></span>
+<span data-es="Interpretado" data-eu="Interpretatua"></span>
+<span data-es="Conjetural" data-eu="Hipotesia"></span>
+</div>
+</section>
+<section class="acciones">
+<button id="norte" class="icon"><svg viewBox="0 0 42 42"><path fill="currentColor" stroke="none" d="M21 2l8 24-8-4-8 4z"/><path stroke="none" fill="#aa4a26" d="M21 40l8-14-8-4-8 4z"/></svg></button>
+<div class="zoom"><button id="plus" class="icon"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></button><button id="minus" class="icon"><svg viewBox="0 0 24 24"><path d="M4 12h16"/></svg></button></div>
+<button id="home" class="icon"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/><circle cx="12" cy="12" r="3"/></svg></button>
+</section>
+<div id="estado" role="status">…</div>
+<aside id="ficha" hidden><button class="cerrar" id="quit" aria-label="Cerrar">×</button><div id="datos"></div></aside>
+<footer>
+<button id="plano"><svg viewBox="0 0 24 24"><path d="m2 5 6-2 8 3 6-2v15l-6 2-8-3-6 2zM8 3v15m8-12v15"/></svg><span data-es="Explorar zonas" data-eu="Eremuak"></span></button>
+<div class="tiempo">
+<div id="fecha"></div>
+<div class="anios"><button data-y="1932">1932</button><button data-y="1957">1957</button><button data-y="1970">1970</button><button data-y="2026" data-es="Hoy" data-eu="Gaur"></button></div>
+</div>
+<span id="escala"></span>
+</footer>
+<dialog id="opciones"><form method="dialog"><button class="cerrar" value="close" aria-label="Cerrar">×</button></form>
+<div id="menu"></div></dialog>
+<script type="module" src="./visor.js"></script>
+</body></html>

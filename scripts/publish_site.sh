@@ -1,5 +1,16 @@
 #!/bin/sh
 set -eu
+# Laboratorio aislado. No genera rutas ni recursos en producción.
+if [ "${VERCEL_ENV:-}" = preview ] && [ "${VERCEL_GIT_COMMIT_REF:-}" = piloto-casco-ensanche ]; then
+  npm ci --prefix laboratorio3d --include=dev --ignore-scripts --no-fund --no-audit
+  sh laboratorio3d/build.sh site-output/laboratorio3d
+  node laboratorio3d/verificar.mjs site-output/laboratorio3d/tiles
+  sed 's|<head>|<head><base href="/laboratorio3d/">|' site-output/laboratorio3d/index.html > site-output/piloto-3d.html
+  cp site-output/piloto-3d.html site-output/inicio-es.html
+  cp site-output/piloto-3d.html site-output/inicio-eu.html
+  exit 0
+fi
+
 python3 scripts/reference_edition.py
 python3 scripts/build_calendar.py
 python3 scripts/storage_photos.py
