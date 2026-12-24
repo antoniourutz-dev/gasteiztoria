@@ -10,13 +10,25 @@
 <canvas id="vista" tabindex="0" aria-label="Vitoria-Gasteiz 3D"></canvas>
 <header>
 <div class="marca"><svg viewBox="0 0 42 46" width="36" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"><path d="M2 41V24l8-5 8 5v17m-8 0V30m4-8V11h6L24 2l4 9h4v11m-11-3v-4h5v4m-2 22V26l8-6 8 6v15M1 41h40M32 41V29"/></svg>Gasteiztoria</div>
-<nav><button id="ev" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M1 12Q12 -4 23 12Q12 28 1 12Z"/><circle cx="12" cy="12" r="3"/></svg><span data-es="Evidencia" data-eu="Ebidentzia"></span></button>
+<nav><button id="sol" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg><span id="hora"></span></button><button id="ev" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M1 12Q12 -4 23 12Q12 28 1 12Z"/><circle cx="12" cy="12" r="3"/></svg><span data-es="Evidencia" data-eu="Ebidentzia"></span></button>
 <button id="lang">EU</button><button id="info" class="icon" aria-label="Información"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 17v-6m0-4v1"/></svg></button></nav>
 </header>
+<section id="cielo" hidden>
+<button class="cerrar" id="cerrarSol">×</button>
+<div class="kicker" data-es="Luz solar · Vitoria-Gasteiz" data-eu="Eguzki argia · Gasteiz"></div>
+<div class="cal"><label for="dia" data-es="Fecha de luz" data-eu="Argi data"></label><input id="dia" type="date" min="2020-01-01" max="2040-12-31" value="2026-09-21"></div>
+<div class="cal"><output for="reloj" id="hlocal"></output><span id="altura"></span></div>
+<input type="range" min="0" max="1439" step="1" value="1030" id="reloj" aria-label="Hora local">
+<div id="momentos"><button data-s="dawn" data-es="Alba" data-eu="Goiza"></button><button data-s="noon" data-es="Mediodía" data-eu="Eguerdia"></button><button data-s="dusk" data-es="Ocaso" data-eu="Ilunabarra"></button><button data-s="night" data-es="Noche" data-eu="Gaua"></button></div>
+<p class="small" id="salida"></p>
+<div class="cal"><button id="ciclo"></button><button id="ahora" data-es="Hora actual" data-eu="Orain"></button></div>
+<small data-es="Hora de Madrid. La fecha solo cambia la luz." data-eu="Madrilgo ordua. Datak argia soilik aldatzen du."></small>
+</section>
 <section class="titulo">
-<div class="kicker" data-es="Vitoria-Gasteiz · Piloto 3D" data-eu="Vitoria-Gasteiz · 3D proba"></div>
+<div class="kicker" data-es="Vitoria-Gasteiz · Atlas 3D" data-eu="Vitoria-Gasteiz · 3D atlasa"></div>
 <button id="zona" aria-haspopup="dialog"><span></span><svg viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></button>
 <div id="detalle" role="status"></div>
+<div class="vistas"><button data-v="casco" data-es="Casco Viejo" data-eu="Alde Zaharra"></button><button data-v="ensanche" data-es="Ensanche" data-eu="Zabalgunea"></button><button data-v="todo" data-es="Ambos" data-eu="Biak"></button></div>
 <div id="leyenda" hidden>
 <span data-es="Documentado" data-eu="Dokumentatua"></span>
 <span data-es="Interpretado" data-eu="Interpretatua"></span>
@@ -31,12 +43,12 @@
 <div id="estado" role="status">…</div>
 <aside id="ficha" hidden><button class="cerrar" id="quit" aria-label="Cerrar">×</button><div id="datos"></div></aside>
 <footer>
-<button id="plano"><svg viewBox="0 0 24 24"><path d="m2 5 6-2 8 3 6-2v15l-6 2-8-3-6 2zM8 3v15m8-12v15"/></svg><span data-es="Explorar zonas" data-eu="Eremuak"></span></button>
+<button id="plano"><svg viewBox="0 0 24 24"><path d="m2 5 6-2 8 3 6-2v15l-6 2-8-3-6 2zM8 3v15m8-12v15"/></svg><span data-es="Monumentos" data-eu="Monumentuak"></span></button>
 <div class="tiempo">
 <div id="fecha"></div>
 <div class="anios"><button data-y="1932">1932</button><button data-y="1957">1957</button><button data-y="1970">1970</button><button data-y="2026" data-es="Hoy" data-eu="Gaur"></button></div>
 </div>
-<span id="escala"></span>
+<a class="osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a><span id="escala"></span>
 </footer>
 <dialog id="opciones"><form method="dialog"><button class="cerrar" value="close" aria-label="Cerrar">×</button></form>
 <div id="menu"></div></dialog>

@@ -1,0 +1,199 @@
+[
+  {
+    "id": "santa",
+    "es": "Catedral de Santa María",
+    "eu": "Santa Maria katedrala",
+    "centro": [
+      9,
+      40,
+      -490
+    ],
+    "dist": 145,
+    "giro": -0.64,
+    "desde": 1932,
+    "refs": [
+      "0287000001",
+      "0287000002"
+    ],
+    "doc": "https://www.catedralvitoria.eus/es/edificio/",
+    "detalle": [
+      "Tres naves, crucero, cabecera poligonal y campanario octogonal. Se simplifican la capilla de Santiago y los arbotantes.",
+      "Hiru nabe, gurutzadura, burualde poligonala eta kanpandorre oktogonala. Santiago kapera eta arbotanteak sinplifikatu dira."
+    ],
+    "barrio": "casco"
+  },
+  {
+    "id": "pedro",
+    "es": "San Pedro Apóstol",
+    "eu": "San Petri eliza",
+    "centro": [
+      -182,
+      29,
+      -220
+    ],
+    "dist": 122,
+    "giro": 0.92,
+    "desde": 1932,
+    "refs": [
+      "0225000001"
+    ],
+    "doc": "https://www.sanpedrovitoria.org/spedro/site/exterior/",
+    "detalle": [
+      "El chapitel de pizarra y sus pináculos se interpretan sobre el pórtico de Herrería. La nube no conserva todo el remate.",
+      "Arbelezko txapitelaren eta pinakuluen interpretazioa Errementari kaleko atariaren gainean. Goialdeko datuak ez dira osoak."
+    ],
+    "barrio": "casco"
+  },
+  {
+    "id": "miguel",
+    "es": "San Miguel Arcángel",
+    "eu": "San Migel eliza",
+    "centro": [
+      -20,
+      36,
+      -118
+    ],
+    "dist": 139,
+    "giro": -0.58,
+    "desde": 1932,
+    "refs": [
+      "0643000001"
+    ],
+    "doc": "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=u1e50ef5c_166615cfb50__7e63",
+    "detalle": [
+      "El pórtico y la escalinata miran a la Virgen Blanca. El perfil de la torre y los huecos están interpretados.",
+      "Atariak eta eskailerek Andre Maria Zuriaren plazara ematen dute. Dorrearen profila eta baoak interpretatu dira."
+    ],
+    "barrio": "casco"
+  },
+  {
+    "id": "vicente",
+    "es": "San Vicente Mártir",
+    "eu": "San Bizente eliza",
+    "centro": [
+      91,
+      46,
+      -154
+    ],
+    "dist": 128,
+    "giro": -0.4,
+    "desde": 1932,
+    "refs": [
+      "0611000001"
+    ],
+    "doc": "https://www.euskadi.eus/gobierno-vasco/-/es/patrimonio-cultural/iglesia-de-san-vicente-martir/",
+    "detalle": [
+      "Naves a altura similar y torre neobizantina. Las bandas de arcos y la aguja recrean la silueta.",
+      "Antzeko altuerako nabeak eta dorre neobizantziarra. Arku-ilarek eta orratzak silueta irudikatzen dute."
+    ],
+    "barrio": "casco"
+  },
+  {
+    "id": "palacio",
+    "es": "Palacio de Montehermoso",
+    "eu": "Montehermoso jauregia",
+    "centro": [
+      0,
+      41,
+      -254
+    ],
+    "dist": 93,
+    "giro": 0.31,
+    "desde": 1932,
+    "refs": [
+      "0625000001"
+    ],
+    "doc": "https://www.vitoria-gasteiz.org/docs/wb021/contenidosEstaticos/adjuntos/es/04/52/80452.pdf#page=8",
+    "detalle": [
+      "Cuatro crujías, patio, galería y torres de esquina. La fachada se recrea con una composición simplificada.",
+      "Lau hormarte, patioa, galeria eta izkinako dorreak. Fatxada modu sinplifikatuan irudikatu da."
+    ],
+    "barrio": "casco"
+  },
+  {
+    "id": "arquillos",
+    "es": "Los Arquillos",
+    "eu": "Arkupeak",
+    "centro": [
+      19,
+      24,
+      -86
+    ],
+    "dist": 134,
+    "giro": 0.1,
+    "desde": 1932,
+    "prefijos": [
+      "0641",
+      "0642"
+    ],
+    "doc": "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&lang=es&locale=es&uid=a810c37_125fceffe0c__7fc7",
+    "detalle": [
+      "Las galerías salvan el desnivel entre la colina y el Ensanche. El número de vanos es orientativo.",
+      "Galeriek muinoaren eta Zabalgunearen arteko desnibela gainditzen dute. Bao kopurua gutxi gorabeherakoa da."
+    ],
+    "barrio": "casco"
+  },
+  {
+    "id": "plaza",
+    "es": "Plaza de España",
+    "eu": "Espainia plaza",
+    "centro": [
+      18,
+      20,
+      -18
+    ],
+    "dist": 166,
+    "giro": 0.16,
+    "desde": 1932,
+    "prefijos": [
+      "0796"
+    ],
+    "doc": "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&lang=es&locale=es&uid=a810c37_125fceffe0c__7fc7",
+    "detalle": [
+      "El conjunto porticado y el Ayuntamiento se interpretan como una unidad, incluso donde el catastro refleja reformas posteriores.",
+      "Arkupeak eta udaletxea multzo gisa irudikatu dira, baita katastroak geroagoko eraberritzeak jasotzen dituen lekuetan ere."
+    ],
+    "barrio": "ensanche"
+  },
+  {
+    "id": "blanca",
+    "es": "Plaza de la Virgen Blanca",
+    "eu": "Andre Maria Zuriaren plaza",
+    "centro": [
+      -56,
+      20,
+      -27
+    ],
+    "dist": 116,
+    "giro": -0.14,
+    "desde": 1932,
+    "doc": "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=u4c4f3353_166382a955d__7d8a",
+    "detalle": [
+      "Monumento a la Batalla de Vitoria. Se representan el basamento y los grupos escultóricos de manera esquemática. El pavimento actual no se retrotrae.",
+      "Gasteizko guduaren monumentua. Oinarria eta eskultura multzoak modu eskematikoan irudikatu dira. Egungo zoladura ez da aurreko garaietara eraman."
+    ],
+    "barrio": "ensanche"
+  },
+  {
+    "id": "estacion",
+    "es": "Estación del Norte",
+    "eu": "Iparraldeko geltokia",
+    "centro": [
+      1,
+      25,
+      533
+    ],
+    "dist": 132,
+    "giro": 2.96,
+    "desde": 1957,
+    "refs": [
+      "1271000001"
+    ],
+    "doc": "https://cdn.fomento.gob.es/portal-web-drupal/e.i._integracion_vitoria/documento_n%C2%BA1_memoria_y_anejos/anejo_n%C2%BA10_estacion_de_vitoria_vf.pdf#page=4",
+    "detalle": [
+      "El edificio de viajeros de los años treinta aparece desde el corte de 1957. No se ha reconstruido la estación anterior.",
+      "Hogeita hamarreko hamarkadako bidaiarien eraikina 1957ko ikuspegitik aurrera ageri da. Aurreko geltokia ez da berreraiki."
+    ],
+    "barrio": "ensanche"
+  }
+]

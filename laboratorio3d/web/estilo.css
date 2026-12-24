@@ -87,3 +87,38 @@ h2{font-size:26px}
 }
 @media(max-height:500px){.titulo{top:64px}#zona{font-size:28px}.kicker{display:none}aside{max-height:76dvh;bottom:12px;top:auto}#leyenda{max-width:315px}.acciones{top:51%}footer{bottom:10px}}
 summary{cursor:pointer;font-weight:650}details[open] a{display:inline-block;margin-bottom:8px}
+#sol{padding:0 12px;border-right:1px solid var(--edge);font-variant-numeric:tabular-nums}
+#sol svg{color:#b65623}#sol[aria-expanded=true]{color:var(--rust)}
+#cielo{position:fixed;z-index:6;top:calc(84px + env(safe-area-inset-top));right:var(--g);width:min(360px,94vw);max-height:calc(100dvh - 130px);overflow:auto;padding:24px;background:var(--cream);border-radius:24px;box-shadow:var(--shadow)}
+.cal,#momentos{display:flex;align-items:center;justify-content:space-between;margin-top:12px;gap:6px;font-size:13px}
+#ciclo,.prueba{border-radius:22px;background:var(--ink);color:var(--cream);font-weight:600;padding:0 16px}
+#cielo input{font:inherit;color:var(--ink);background:transparent;border:1px solid var(--edge);border-radius:9px;padding:6px;max-width:100%;accent-color:var(--rust)}
+#hlocal{font:550 32px News,Georgia,serif}
+#cielo #reloj{width:100%;margin:8px 0 0;padding:0}
+#momentos button{border-bottom:1px solid var(--edge);min-height:33px;font-weight:600}
+#salida{margin:8px 0}
+#cielo small{display:block;margin-top:12px}
+#zona{max-width:min(65vw,670px);text-align:left;font-size:clamp(34px,3.8vw,60px)}
+#zona svg{flex-shrink:0}
+.vistas{display:inline-flex;pointer-events:auto;background:var(--cream);border-radius:22px;padding:3px;margin-top:12px;box-shadow:var(--shadow)}
+.vistas button{border-radius:19px;font-size:13px;font-weight:600;padding:0 13px;min-height:34px}
+.vistas [aria-pressed=true]{background:var(--ink);color:var(--cream)}
+.hitos{display:grid;min-width:min(315px,74vw)}
+.hitos button{display:flex;justify-content:space-between;align-items:center;text-align:left;border-top:1px solid var(--edge);font-size:15px;min-height:46px}
+.hitos strong{flex:1;font-weight:550;margin-left:10px}
+.hitos span{color:var(--rust);font-size:13px}
+.osm{position:fixed;left:var(--g);bottom:4px;font-size:10px;color:var(--ink);text-decoration:none}
+body.oscuro:before{background:radial-gradient(ellipse 75% 55% at 0% 0%,#15213cfc,#18234283 56%,transparent 90%)}
+body.oscuro:after{background:linear-gradient(0deg,#101726ab,transparent 23%)}
+.oscuro .marca,.oscuro #zona,.oscuro #detalle,.oscuro #escala,.oscuro .osm{color:var(--cream);text-shadow:none}
+.oscuro .titulo{text-shadow:none}.oscuro .titulo .kicker,.oscuro .marca svg{color:#ffb784}
+@media(max-width:760px){
+#sol{padding:0 8px}#hora{display:none}#zona{max-width:90vw;font-size:clamp(27px,7vw,34px);line-height:1}
+.vistas{margin-top:7px}.vistas button{padding:0 10px;font-size:12px}
+#cielo{top:calc(68px + env(safe-area-inset-top));right:3vw;padding:18px}
+.osm{font-size:8px;bottom:2px;left:12px}
+.titulo{top:calc(70px + env(safe-area-inset-top))}
+#leyenda{max-width:90vw}
+}
+@media(max-width:360px){.marca{font-size:19px}.marca svg{width:19px}#ev{padding:0 6px}#lang{padding:0 6px}nav .icon{width:30px}}
+#detalle.openable{pointer-events:auto;cursor:pointer;text-decoration:underline;text-underline-offset:3px}

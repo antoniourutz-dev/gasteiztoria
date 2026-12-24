@@ -1,4 +1,6 @@
-# Control del piloto · 24 de diciembre de 2026
+# Control inicial del piloto · 24 de diciembre de 2026
+
+Resultados de la etapa de una sola tesela. Para las mediciones de la escena continua véase [Panorama](PANORAMA.md).
 
 ## Muestras del Casco
 

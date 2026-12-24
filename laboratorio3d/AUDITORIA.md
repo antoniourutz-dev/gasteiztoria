@@ -10,7 +10,7 @@
 |24-12-2026|Nuevo cálculo sobre los LAZ de la hoja 112|Equipo técnico|Copiar las cifras de la muestra municipal|No se encontró el CSV previo en el entorno disponible|
 |24-12-2026|Para 1970 se identifica expresamente el vuelo de 1968|Equipo técnico|Rotularlo como ortofoto de 1970|Es la fecha de la evidencia visual disponible|
 
-Siguen pendientes el cierre de los singulares, el destino de las dos visitas, la ruta definitiva, la publicación y cualquier ampliación.
+El [registro del ensayo posterior](PANORAMA.md) detalla las nueve piezas realizadas dentro de los dos barrios. Siguen pendientes la validación en dispositivos físicos, el destino de las dos visitas, la ruta definitiva, la publicación y cualquier ampliación geográfica.
 
 ## Qué ha cambiado respecto del diagnóstico recibido
 

@@ -1,8 +1,8 @@
 # Gasteiztoria · piloto WebGL
 
-Vista de ensayo independiente del atlas y del paseo. La ruta `/piloto-3d` se genera únicamente en Vercel Preview para la rama piloto-casco-ensanche. Esta compilación aislada evita materializar los originales privados del atlas. No hay enlaces nuevos en las páginas públicas. El producto conserva sus dos visitas, su cámara de calle y sus rutas. Se trabaja con una tesela a la vez hasta comprobar los presupuestos en móvil real y Safari de escritorio.
+Vista de ensayo independiente del atlas y del paseo. La ruta `/piloto-3d` se genera únicamente en Vercel Preview para la rama piloto-casco-ensanche. Esta compilación aislada evita materializar los originales privados del atlas. No hay enlaces nuevos en las páginas públicas. El producto conserva sus dos visitas, su cámara de calle y sus rutas. La ampliación experimental une los trece sectores y permite consultar nueve modelos independientes. La validación en móvil físico y Safari de escritorio sigue abierta.
 
-[Auditoría y atribuciones](AUDITORIA.md) · [Muestras y mediciones](CONTROL.md)
+[Pruebas de los dos barrios](PANORAMA.md) · [Auditoría y atribuciones](AUDITORIA.md) · [Muestras y mediciones del piloto inicial](CONTROL.md)
 
 ## Probar con Node 22 o 24 y Python 3.12
 
@@ -16,7 +16,7 @@ node laboratorio3d/verificar.mjs laboratorio3d/salida/visor/tiles
 python3 -m http.server 4981 --bind 127.0.0.1 --directory laboratorio3d/salida/visor
 ```
 
-Abrir http://127.0.0.1:4981/ o añadir `?lang=eu&tile=2_4&year=1970`. La vista inicial abre el Casco. El título y el mapa permiten elegir cualquiera de los 13 sectores. El selector de fechas conserva la cámara dentro del sector. Con el ojo se distinguen las tres clases de evidencia. Al pulsar una parte aparecen su procedencia y el acceso al fotograma centrado en el punto pulsado. Solo esta consulta opcional y los enlaces documentales necesitan red. El catálogo del atlas se extrae de los ficheros locales durante la compilación.
+Abrir http://127.0.0.1:4981/ o añadir `?lang=eu&view=ensanche&year=1970`. La entrada abre el Casco. Los botones de los barrios encuadran cada zona o el conjunto. El menú «Monumentos» permite visitar los nueve lugares. El botón del sol controla fecha y hora de luz. La información contiene una prueba local de giro y la opción de mover el tranvía del Ensanche. El selector de fechas conserva la cámara dentro del sector. Con el ojo se distinguen las tres clases de evidencia. Al pulsar una parte aparecen su procedencia y el acceso al fotograma centrado en el punto pulsado. Solo esta consulta opcional y los enlaces documentales necesitan red. El catálogo del atlas se extrae de los ficheros locales durante la compilación.
 
 ## Volver a calcular las fuentes
 
