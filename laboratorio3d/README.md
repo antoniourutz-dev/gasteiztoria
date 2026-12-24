@@ -1,6 +1,23 @@
-# Gasteiztoria · piloto WebGL
+# Gasteiztoria · Ciudad 3D
 
-Vista de ensayo independiente del atlas y del paseo. La ruta `/piloto-3d` se genera únicamente en Vercel Preview para la rama piloto-casco-ensanche. Esta compilación aislada evita materializar los originales privados del atlas. No hay enlaces nuevos en las páginas públicas. El producto conserva sus dos visitas, su cámara de calle y sus rutas. La ampliación experimental une los trece sectores y permite consultar nueve modelos independientes. La validación en móvil físico y Safari de escritorio sigue abierta.
+La acción Mundo 3D de las dos portadas abre `/ciudad-3d?lang=es` o `/ciudad-3d?lang=eu`. El atlas de 15 épocas conserva `/3d`, sus rutas, el paseo y los enlaces guardados. La nueva vista representa trece sectores y nueve conjuntos singulares. Las pruebas físicas en móvil y Safari siguen abiertas.
+
+## Integración web
+
+El paso final de `scripts/publish_site.sh` instala las versiones bloqueadas de Node y ejecuta `scripts/build_city.py` después de `build_world.py`. El empaquetado valida la geometría, los 33 pares de fichas y la posición de las 17 paradas. Copia solo los recursos de ejecución bajo un prefijo derivado del contenido. Las versiones históricas reutilizan el modelo actual. El archivo, los capítulos y la cámara de calle se abren a petición. Para las rutas de escucha se usa el catálogo filtrado del paseo. El cliente no recibe los guiones ni incorpora ficheros de audio al paquete.
+
+Para probar localmente desde la raíz en un directorio de salida nuevo, antes del cambio de nombre de la portada vasca y sin el almacenamiento editorial de producción, ejecutar en orden
+
+```sh
+npm ci --prefix laboratorio3d --include=dev --ignore-scripts --no-fund --no-audit
+python3 scripts/build_local.py site-output
+python3 scripts/build_world.py site-output
+python3 scripts/build_city.py site-output
+```
+
+Usar un servidor con rutas limpias. Revisar la entrada en ambas lenguas, `?view=ensanche&year=1932`, los monumentos, el cielo y las fichas. Sin WebGL 2 queda disponible el acceso al atlas. El reproductor del modelo sigue los lugares sobre la ciudad actual. «Ver época» abre el capítulo en el atlas y «A pie» lo abre en la calle. El punto de escucha se transmite en segundos. La reproducción puede requerir otro toque según el navegador.
+
+Para revertir la incorporación, restaurar la versión de producción anterior en Vercel o revertir la integración completa. El atlas clásico también funciona por enlace directo, sin el visor nuevo.
 
 [Pruebas de los dos barrios](PANORAMA.md) · [Auditoría y atribuciones](AUDITORIA.md) · [Muestras y mediciones del piloto inicial](CONTROL.md)
 

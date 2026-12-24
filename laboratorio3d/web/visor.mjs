@@ -1,5 +1,8 @@
+import {portal} from './portal.mjs'
 import {clock,marks,solar} from './sol.mjs'
 import {motor} from './motor.mjs'
+let bridge,failed=false
+const live=!!document.body.dataset.walk
 const $=s=>document.getElementById(s)
 const query=new URLSearchParams(location.search)
 let eu=query.get('lang')==='eu'||query.get('lang')===null&&navigator.language.startsWith('eu')
@@ -10,7 +13,7 @@ const url=(label,link)=>'<a target="_blank" rel="noopener noreferrer" href="'+li
 const g='https://geo.araba.eus/atom/BU/Buildings.atom'
 const q='https://www.geo.euskadi.eus/lidar/DatosDescarga/LIDAR/LIDAR_2017_ETRS89/112/'
 const town='https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=app_j34_0'
-const original='https://gasteiztoria.vercel.app/'
+const original=live?'/':'https://gasteiztoria.vercel.app/'
 const flight=()=>({1932:1932,1957:1957,1970:1968,2026:2025})[year]
 const views=[
  {id:'casco',es:'Casco Medieval',eu:'Alde Zaharra',centro:[-12,31,-283],dist:690,giro:-.18,tilt:.66},
@@ -29,7 +32,7 @@ async function read(path){
     const bytes=Uint8Array.from(atob(pack[path]),c=>c.charCodeAt(0))
     return json?JSON.parse(new TextDecoder().decode(bytes)):bytes.buffer
   }
-  const r=await fetch('./tiles/'+path)
+  const r=await fetch('./tiles/'+(live?path.replace(/\.z$/,'.bin'):path))
   if(!r.ok)throw Error(path+' '+r.status)
   return json?r.json():r.arrayBuffer()
 }
@@ -59,6 +62,7 @@ function ui(){
   $('detalle').setAttribute('role',view().doc?'button':'status')
   $('detalle').classList.toggle('openable',Boolean(view().doc))
   if(active)show(active,mouse)
+  bridge?.sync()
 }
 function show(p,point){
   active=p;mouse=point;$('ficha').hidden=!p
@@ -83,6 +87,7 @@ function show(p,point){
     const foot=$('datos').querySelector('#foto').outerHTML
     $('datos').innerHTML='<div class="kicker">'+(year===2026?tr('Modelo interpretado','Eredu interpretatua'):tr('Hipótesis histórica','Hipotesi historikoa'))+'</div><h2>'+tag(tr(p.es,p.eu))+'</h2><p>'+tag(p.detalle[+eu])+'</p><p class="small">'+tr('Huella y cotas de referencia de GeoAraba y geoEuskadi. Alzado, altura final y cubiertas interpretados.','GeoAraba eta geoEuskadiren oinplanoa eta kotak. Altxaera, azken altuera eta teilatuak interpretatuak.')+(year===2026?'':' '+notes())+'</p>'+foot+'<p class="small">'+url(tr('Documento de referencia','Erreferentzia'),p.doc)+' · '+url('GeoAraba',g)+' · '+url('geoEuskadi',q)+'</p>'+refs()
   }
+  bridge?.extra(p)
   $('ficha').scrollTop=0
   $('foto').onclick=()=>{
     const x=Math.round(526750+point.x),y=Math.round(4743800-point.z)
@@ -98,12 +103,21 @@ function show(p,point){
 }
 function close(){show(null);app?.close()}
 function fail(e){
+  failed=true
+  delete document.body.dataset.ready
+  if(bridge)bridge.end()
+  $('visitas')?.setAttribute('disabled','')
+  if(live)for(const b of document.querySelectorAll('button:not(#retry)'))b.disabled=true
+  if($('opciones').open)$('opciones').close()
+  close();clearInterval(cycle);$('cielo').hidden=true
   console.error(e);$('estado').hidden=false
   $('estado').innerHTML=tr('No se pudo cargar la escena. Comprueba WebGL 2 y vuelve a intentarlo.','Ezin izan da eszena kargatu. Egiaztatu WebGL 2 eta saiatu berriz.')+' <button id="retry">↻</button>'
+  if(live)$('estado').innerHTML+='<a href="/3d?lang='+tr('es','eu')+'">'+tr('Usar el atlas','Erabili atlasa')+' →</a>'
   $('retry').onclick=()=>location.reload()
+  $('retry').setAttribute('aria-label',tr('Recargar','Birkargatu'))
 }
 function ready(){
- if(loaded===13)document.body.dataset.ready=year+'-'+id
+ if(!failed&&loaded===13)document.body.dataset.ready=year+'-'+id
 }
 function go(k,animate=true){
  close();hideSun();id=k
@@ -120,6 +134,7 @@ function zones(){
  hideSun()
  const buttons=records.map((r,i)=>'<button data-k="'+r.id+'" '+(year<r.desde?'disabled':'')+'><span>'+String(i+1).padStart(2,'0')+'</span><strong>'+tag(tr(r.es,r.eu))+'</strong><span>'+(year<r.desde?r.desde:'›')+'</span></button>').join('')
  $('menu').innerHTML='<div class="kicker">Vitoria-Gasteiz · '+year+'</div><h2>'+tr('Monumentos','Monumentuak')+'</h2><p class="small">'+tr('Vuela hasta un lugar. Pulsa el modelo para ver su ficha.','Egin hegan toki batera. Sakatu eredua fitxa ikusteko.')+'</p><div class="hitos">'+buttons+'</div>'
+ bridge?.joinMenu()
  $('menu').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{$('opciones').close();go(b.dataset.k)})
  $('opciones').showModal()
 }
@@ -168,7 +183,7 @@ function sunPanel(){
 function about(){
  const s=app.stats()
  hideSun()
- $('menu').innerHTML='<div class="kicker">Gasteiztoria · 3D</div><h2>'+tr('Cómo explorar','Nola arakatu')+'</h2><p>'+tr('Arrastra para girar. Con la rueda o un pellizco puedes acercarte. Desplázate con dos dedos o con el botón derecho. Pulsa cualquier edificio para ver sus fuentes.','Arrastatu biratzeko. Gurpilarekin edo bi hatzekin hurbildu. Mugitu bi hatzez edo eskuineko botoiarekin. Sakatu eraikin bat iturriak ikusteko.')+'</p><p>'+tr('El ojo distingue las alturas documentadas en color, las estimaciones en tonos apagados y las hipótesis con transparencia.','Begiak dokumentatutako altuerak kolorez, kalkuluak tonu apaletan eta hipotesiak garden erakusten ditu.')+'</p><p class="small">'+notes()+' '+tr('Para 1970 se consulta el vuelo de 1968. Las vías y el tranvía corresponden a la vista actual.','1970erako 1968ko hegaldia erabiltzen da. Bideak eta tranbia egungo ikuspegian agertzen dira.')+'</p><button id="tram" class="prueba" '+(year!==2026?'disabled':'')+'>'+tr(tram?'Detener tranvía':'Mover tranvía',tram?'Tranbia gelditu':'Tranbia mugitu')+'</button><p class="small">WebGL 2 · '+s.tiles+' / 13 · '+s.calls+tr(' llamadas',' dei')+' · '+s.triangles+tr(' triángulos',' triangelu')+' · DPR '+s.dpr+' · '+s.shadow+'²</p><button class="prueba" id="rend" '+(loaded<13?'disabled':'')+'>'+tr('Medir rendimiento · 10 s','Errendimendua neurtu · 10 s')+'</button><p id="resultado" role="status"></p><p class="small">'+url('DFA · GeoAraba',g)+' · '+url('Ayuntamiento de Vitoria-Gasteiz',town+'187')+' · '+url(tr('Arbolado','Zuhaitzak'),town+'244')+' · CC BY 4.0<br>'+url('Eusko Jaurlaritza / Gobierno Vasco · geoEuskadi',q)+' · LiDAR / MDT 2017<br>PERI 2006 · '+atl()+'<br>'+url('© OpenStreetMap contributors · ODbL 1.0','https://www.openstreetmap.org/copyright')+' · '+url('GeoJSON / JSON','https://github.com/antoniourutz-dev/gasteiztoria/blob/piloto-casco-ensanche/laboratorio3d/calles.json')+'<br>Three.js · Meshoptimizer · SunCalc · fflate</p>'+refs()
+ $('menu').innerHTML='<div class="kicker">Gasteiztoria · 3D</div><h2>'+tr('Cómo explorar','Nola arakatu')+'</h2><p>'+tr('Arrastra para girar. Con la rueda o un pellizco puedes acercarte. Desplázate con dos dedos o con el botón derecho. Pulsa cualquier edificio para ver sus fuentes.','Arrastatu biratzeko. Gurpilarekin edo bi hatzekin hurbildu. Mugitu bi hatzez edo eskuineko botoiarekin. Sakatu eraikin bat iturriak ikusteko.')+'</p><p>'+tr('El ojo distingue las alturas documentadas en color, las estimaciones en tonos apagados y las hipótesis con transparencia.','Begiak dokumentatutako altuerak kolorez, kalkuluak tonu apaletan eta hipotesiak garden erakusten ditu.')+'</p><p class="small">'+notes()+' '+tr('Para 1970 se consulta el vuelo de 1968. Las vías y el tranvía corresponden a la vista actual.','1970erako 1968ko hegaldia erabiltzen da. Bideak eta tranbia egungo ikuspegian agertzen dira.')+'</p><button id="tram" class="prueba" '+(year!==2026?'disabled':'')+'>'+tr(tram?'Detener tranvía':'Mover tranvía',tram?'Tranbia gelditu':'Tranbia mugitu')+'</button><p class="small">WebGL 2 · '+s.tiles+' / 13 · '+s.calls+tr(' llamadas',' dei')+' · '+s.triangles+tr(' triángulos',' triangelu')+' · DPR '+s.dpr+' · '+s.shadow+'²</p><button class="prueba" id="rend" '+(loaded<13?'disabled':'')+'>'+tr('Medir rendimiento · 10 s','Errendimendua neurtu · 10 s')+'</button><p id="resultado" role="status"></p><p class="small">'+url('DFA · GeoAraba',g)+' · '+url('Ayuntamiento de Vitoria-Gasteiz',town+'187')+' · '+url(tr('Arbolado','Zuhaitzak'),town+'244')+' · CC BY 4.0<br>'+url('Eusko Jaurlaritza / Gobierno Vasco · geoEuskadi',q)+' · LiDAR / MDT 2017<br>PERI 2006 · '+atl()+'<br>'+url('© OpenStreetMap contributors · ODbL 1.0','https://www.openstreetmap.org/copyright')+' · '+url('GeoJSON / JSON','https://github.com/antoniourutz-dev/gasteiztoria/blob/main/laboratorio3d/calles.json')+'<br>Three.js · Meshoptimizer · SunCalc · fflate</p>'+refs()
  $('tram').onclick=()=>{
    tram=!tram;app.run(tram);$('opciones').close()
    if(tram){go('ensanche');app.jump({centro:[125,18,160],dist:294,giro:-.41,tilt:.68})}
@@ -197,18 +212,28 @@ function about(){
 }
 async function start(){
  ui()
+ if(live){
+   for(const id of ['inicio','atlas','pie']){
+     const u=new URL($(id).href)
+     u.searchParams.set('lang',tr('es','eu'))
+     $(id).href=u.href
+   }
+   $('estado').innerHTML=tr('Preparando la ciudad','Hiria prestatzen')+'<progress></progress>'
+   if(!window.WebGL2RenderingContext)throw Error('WebGL 2')
+ }
  ;[catalog,library,records]=await Promise.all([read('index.json'),read('referencias.json'),read('hitos.json')])
  const k=query.get('view')||(query.get('tile')==='2_4'?'ensanche':'casco')
  if([...views,...records].some(r=>r.id===k))id=k
  if(['1932','1957','1970','2026'].includes(query.get('year')))year=Number(query.get('year'))
  app=await motor($('vista'),read,(p,pt)=>{if(p)hideSun();show(p,pt)},catalog,records,n=>{
-   loaded=n;ui();$('estado').hidden=true
+   if(!failed){loaded=n;ui();$('estado').hidden=true}
  })
  sunPanel()
+ if(live)bridge=portal({tr,tag,app,records,get:()=>({id,year}),go,close,hideSun,zones,temporal})
  go(id,false);app.change(year)
  $('plano').onclick=$('zona').onclick=zones
  $('ev').onclick=()=>{ev=!ev;app.evidence(ev);ui()}
- $('lang').onclick=()=>{eu=!eu;ui()}
+ $('lang').onclick=()=>{if(!active)close();eu=!eu;ui()}
  $('detalle').onclick=()=>{const v=view();if(v.doc){hideSun();show({...v,proyeccion:year!==2026},{x:v.centro[0],z:v.centro[2]})}}
  $('detalle').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('detalle').click()}}
  $('info').onclick=about
@@ -222,6 +247,6 @@ async function start(){
  await app.fill()
  await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))
  loadedAt=Math.round(performance.now());ready()
- if(query.get('medir')==='1'&&!$('opciones').open){about();$('rend').scrollIntoView({block:'center'})}
+ if(!failed&&query.get('medir')==='1'&&!$('opciones').open){about();$('rend').scrollIntoView({block:'center'})}
 }
 start().catch(fail)

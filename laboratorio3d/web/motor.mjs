@@ -83,7 +83,6 @@ export async function motor(canvas,read,onPick,meta,records,onProgress){
   function motion(value){
     if(moving===value)return
     moving=value
-    renderer.setPixelRatio(value?Math.min(ratio,mobile?.76:.74):ratio)
     if(!value)lightRange=-1
     invalidate()
   }
@@ -151,6 +150,9 @@ export async function motor(canvas,read,onPick,meta,records,onProgress){
       roads.update(.5-.5*Math.cos(tramTime*.052))
       if(roads.tram.visible)invalidate()
     }
+    // Resize and paint within the same frame so WebKit never presents a cleared buffer.
+    const dpr=moving?Math.min(ratio,mobile?.76:.74):ratio
+    if(renderer.getPixelRatio()!==dpr)renderer.setPixelRatio(dpr)
     last=now;renderer.info.reset();renderer.render(scene,camera)
     const {calls,triangles}=renderer.info.render
     stats={calls,triangles,dpr:renderer.getPixelRatio(),shadow:sun.shadow.mapSize.x,distance:+d.toFixed(2),tiles:group.length}
@@ -288,5 +290,5 @@ export async function motor(canvas,read,onPick,meta,records,onProgress){
       requestAnimationFrame(sample)
     })
   }
-  return {change,jump,zoom,north,light,fill,test,stats:()=>stats,run(v){running=v;invalidate()},evidence(value){ev=value;color()},close(){chosen=null;color()}}
+  return {height,change,jump,zoom,north,light,fill,test,stats:()=>stats,run(v){running=v;invalidate()},evidence(value){ev=value;color()},close(){chosen=null;color()}}
 }

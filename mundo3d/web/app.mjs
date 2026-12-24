@@ -66,6 +66,8 @@ function translate() {
   );
   label("miniExit", tr("Salir del recorrido", "Ibilbidetik irten"), "x");
   $("walkBack").lastElementChild.textContent = tr("A pie", "Oinez");
+  $("openCity").lastElementChild.textContent = tr("Ciudad 3D", "3D hiria");
+  label("openCity", tr("Explorar el Casco y el Ensanche en 3D", "Arakatu Alde Zaharra eta Zabalgunea 3Dn"));
   label("walkBack", tr("Recorrer la ciudad a pie", "Hiria oinez ezagutu"));
   label(
     "defensa",
@@ -162,7 +164,8 @@ function setRoute(key) {
     $("gtRoute").append(choice);
   });
 }
-function start(key = "almendra") {
+let resumePoint;
+function start(key = "almendra", initial = 0, seconds = 0) {
   if (guided()) return;
   if (!catalogue.has(key)) {
     notice(tr("Ruta no disponible", "Ibilbidea ez dago erabilgarri"), 4100);
@@ -184,7 +187,9 @@ function start(key = "almendra") {
   $("stage").inert = true;
   fold(true, true);
   wantsStreet = onStreet();
-  select(0);
+  const valid = Number.isInteger(initial) && items[initial];
+  select(valid ? initial : 0);
+  resumePoint = valid && Number.isFinite(seconds) && seconds > 0 ? {rev,seconds} : null;
 }
 function finish() {
   ++rev;
@@ -603,6 +608,10 @@ audio.onloadedmetadata = () => {
   if (phase !== "audio") return;
   loading = false;
   seek.disabled = false;
+  if (resumePoint?.rev === rev && resumePoint.seconds < audio.duration) {
+    audio.currentTime = resumePoint.seconds;
+  }
+  resumePoint = null;
   progress(audio.currentTime, audio.duration);
   if (!paused && audio.paused) play();
 };
@@ -725,6 +734,15 @@ $("gtFoot").onclick = async () => {
 };
 const discovery = installDiscovery(atlas, (i) => toStreet(null, i));
 $("walkBack").onclick = () => discovery.walk();
+$("openCity").onclick = () => {
+  const params = new URLSearchParams(location.search);
+  const target = new URL("/ciudad-3d", location.origin);
+  target.searchParams.set("lang", atlas.lang);
+  if (params.get("from") === "ciudad") {
+    for (const key of ["view", "year"]) if (params.has(key)) target.searchParams.set(key, params.get(key));
+  } else if (params.has("place")) target.searchParams.set("place", params.get("place"));
+  location.assign(target);
+};
 for (const id of ["almendra", "defensa"]) $(id).onclick = () => start(id);
 window.addEventListener("gt-start", (e) => start(e.detail || "almendra"));
 window.addEventListener("gt-lang", translate);
@@ -752,7 +770,9 @@ if (await atlas.ready) {
   discovery.restore();
   $("tools").insertBefore($("modes3d"), $("badge"));
   $("modes3d").hidden = false;
-  const requested = new URLSearchParams(location.search).get("tour");
+  const input = new URLSearchParams(location.search);
+  const requested = input.get("tour");
+  if (input.get("modo") === "pie" && !requested) discovery.walk();
   await Promise.all(
     ["almendra", "defensa"].map(async (key) => {
       $(key).disabled = true;
@@ -779,6 +799,9 @@ if (await atlas.ready) {
         ? "almendra"
         : "defensa";
     setRoute(first);
-    if (requested === first) start(first);
+    if (requested === first) {
+      start(first, Number(input.get("parada")), Number(input.get("segundo")));
+      if (input.get("modo") === "pie" && guided()) $("gtFoot").click();
+    }
   }
 }

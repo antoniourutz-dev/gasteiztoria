@@ -1,0 +1,68 @@
+
+#inicio{text-decoration:none;color:inherit;min-height:44px}
+#puente,#guia{position:fixed;z-index:3;left:50%;transform:translateX(-50%);background:var(--cream);color:var(--ink);box-shadow:var(--shadow);border-radius:26px;font-size:14px;font-weight:650}
+#puente{display:flex;gap:2px;top:calc(20px + env(safe-area-inset-top));padding:4px;white-space:nowrap}
+#puente a,#puente button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:0 15px;border-radius:22px;text-decoration:none;color:inherit}
+#puente svg{width:18px}
+#puente :is(a,button):hover{background:#e8ebde}
+#puente #pie,#play{color:var(--cream);background:var(--ink)}
+#puente #pie:hover,#play:hover{background:#315c51}
+#guia{top:calc(18px + env(safe-area-inset-top));width:min(446px,94vw);padding:6px 9px}
+.controles,#extras>div{display:flex;align-items:center}
+.controles button{min-width:32px;font-size:24px;width:33px}
+.controles #play{min-width:38px;min-height:38px;width:38px;font-size:15px;border-radius:50%}
+.controles #capitulo{display:block;flex:1;text-align:left;overflow:hidden;padding-left:7px;font-size:14px;min-width:0}
+#capitulo strong,#capitulo small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#capitulo small{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--rust)}
+#pista{flex:1;min-width:0;accent-color:var(--rust);height:24px}
+#posicion{margin-left:8px;font-size:11px;font-variant-numeric:tabular-nums}
+#extras,#aviso{padding:0 12px;font-size:12px}
+#extras>div{justify-content:space-between}
+#extras a{min-height:34px;display:inline-flex;align-items:center}
+#aviso{padding-bottom:6px;color:var(--rust)}
+#menu .prueba{font-size:14px;min-height:40px;margin-bottom:10px}
+#menu .hitos{max-width:100%}
+#menu .hitos strong{margin-right:8px}
+#menu .hitos small{font-size:12px;display:block;font-weight:450}
+#menu .hitos a{display:flex;align-items:center;min-height:44px;border-top:1px solid var(--edge);text-decoration:none;font-size:14px}
+#menu .hitos a strong{margin-left:0}
+#menu .hitos a:hover,#datos a:hover{text-decoration:underline}
+#menu .hitos button[aria-current=true]{color:var(--rust);background:#f4efe5}
+#menu .hitos .ruta{min-height:68px}
+#menu .hitos .ruta strong{font:500 23px/1.1 News,Georgia,serif}
+#menu .hitos .ruta small{font:500 12px DM,system-ui;margin-top:5px}
+#estado{font-size:14px;width:max-content;text-align:center}
+#estado a{display:inline-block;font-weight:650;margin-left:10px}
+#estado progress{accent-color:var(--rust);display:block;height:5px;width:100%;margin-top:8px}
+#datos .prueba{font-size:13px;margin:6px 0}
+#datos h2{overflow-wrap:anywhere}
+@media(min-width:1121px){#puente,#guia{left:46%}}
+@media(max-width:1120px){
+  #puente,#guia{top:auto;bottom:calc(122px + env(safe-area-inset-bottom))}
+  #guia{width:min(410px,94vw)}
+  #puente a,#puente button{font-size:13px;padding:0 11px}
+  aside{z-index:5}
+}
+@media(max-width:760px){
+  #puente,#guia{bottom:calc(101px + env(safe-area-inset-bottom))}
+  #puente a,#puente button{font-size:clamp(11px,3.2vw,14px);padding:0 2.45vw;gap:4px;min-height:38px}
+  #puente svg{width:16px}
+  #guia{padding:5px}
+  #guia .controles button:not(#play,#capitulo){min-width:29px;width:30px}
+  #capitulo small{font-size:9px;letter-spacing:.3px}
+  .controles #capitulo{font-size:13px}
+  #extras,#aviso{padding:0 9px;font-size:11px}
+  #fecha{padding:6px 11px}
+  #estado{max-width:80vw}
+}
+@media(max-width:355px){#puente a,#puente button{padding:0 7px}#puente svg{width:14px}}
+@media(max-height:530px){
+  #puente,#guia{bottom:calc(76px + env(safe-area-inset-bottom))}
+  .titulo .kicker,#detalle:not(.openable),#fecha{display:none}
+  .titulo{top:60px}.titulo #zona{font-size:26px;max-width:58vw;margin:0}
+  .vistas{display:flex;width:fit-content;margin-top:4px}
+  #guia{max-height:calc(100dvh - 148px);overflow:auto}
+  #cielo{top:62px;max-height:calc(100dvh - 78px)}
+}
+.en-visita .tiempo{display:none}
+@media(min-height:531px) and (max-width:1120px){.en-visita #guia{bottom:calc(75px + env(safe-area-inset-bottom))}}

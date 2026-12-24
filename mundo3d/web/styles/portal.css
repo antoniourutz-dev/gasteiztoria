@@ -656,3 +656,20 @@ body.guided #walk #wJoy {
     padding: 0 5px;
   }
 }
+
+#tools #modes3d #openCity {background:var(--ink);color:var(--paper)}
+#tools #modes3d #openCity:hover {background:#315c51}
+@media (max-width: 1150px) {
+  #tools #hint, #tools #badge {visibility:hidden}
+  #tools #modes3d button {padding-inline:11px}
+}
+@media (max-width: 650px) {
+  #tools #modes3d button {padding-inline:8px;font-size:13px}
+  #tools #modes3d button svg {display:none}
+}
+@media (max-width: 445px) {
+  #tools #modes3d button {font-size:clamp(10px,3vw,13px);padding-inline:1.55vw}
+  #tools #modes3d #openCity span {display:none}
+  #tools #modes3d #openCity svg {display:block;width:17px}
+  #tools #modes3d #openCity {padding-inline:10px}
+}
