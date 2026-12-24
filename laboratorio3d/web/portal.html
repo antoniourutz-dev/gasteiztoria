@@ -19,3 +19,15 @@
   <div id="aviso" role="status" hidden></div>
 </section>
 <noscript><a style="position:fixed;z-index:10;left:1rem;bottom:10rem" href="/">Gasteiztoria · Inicio / Hasiera</a></noscript>
+<script>
+  window.addEventListener('error',function(e){
+    if(e.target?.tagName!=='SCRIPT'||!e.target.src.endsWith('/visor.js'))return
+    const eu=new URLSearchParams(location.search).get('lang')==='eu'
+    document.body.dataset.failed='true'
+    const state=document.getElementById('estado'),link=document.createElement('a')
+    state.textContent=eu?'Ezin izan da hiria kargatu.':'No se pudo cargar la ciudad.'
+    link.href='/3d?lang='+(eu?'eu':'es')
+    link.textContent=eu?'Ireki atlasa →':'Abrir atlas →'
+    state.append(link)
+  },true)
+</script>

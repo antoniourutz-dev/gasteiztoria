@@ -66,3 +66,13 @@
 }
 .en-visita .tiempo{display:none}
 @media(min-height:531px) and (max-width:1120px){.en-visita #guia{bottom:calc(75px + env(safe-area-inset-bottom))}}
+@media(min-width:1121px){
+  #guia{top:auto;bottom:calc(26px + env(safe-area-inset-bottom));left:50%}
+}
+#guia #play svg{width:17px}
+#guia #plegar svg{width:18px}
+#estado:has(#retry){line-height:1.55;max-width:min(86vw,410px);box-shadow:0 12px 64px #273c3136}
+#retry{font-size:20px;margin:0 6px}
+[data-failed] :is(.acciones,.titulo,footer,header nav,#visitas){display:none}
+[data-failed] #puente{top:calc(94px + env(safe-area-inset-top));bottom:auto}
+[data-failed] #vista{visibility:hidden}

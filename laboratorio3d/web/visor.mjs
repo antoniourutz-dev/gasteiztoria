@@ -104,6 +104,7 @@ function show(p,point){
 function close(){show(null);app?.close()}
 function fail(e){
   failed=true
+  document.body.dataset.failed='true'
   delete document.body.dataset.ready
   if(bridge)bridge.end()
   $('visitas')?.setAttribute('disabled','')

@@ -119,6 +119,7 @@ export function portal({tr,tag,app,records,get,go,close,hideSun,zones,temporal})
     seek.max=total||1;seek.value=audio.currentTime
     $('posicion').textContent=stamp(audio.currentTime)+' / '+stamp(total)
   }
+  const glyph=path=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+path+'"/></svg>'
   function display(){
     if(!route)return
     const s=steps[index],key=book.routes[route][index-1],place=book.places[key]
@@ -130,7 +131,7 @@ export function portal({tr,tag,app,records,get,go,close,hideSun,zones,temporal})
     $('anterior').disabled=!index
     $('siguiente').disabled=index===steps.length-1
     $('play').disabled=pending
-    $('play').textContent=pending?'…':err?'↻':audio.paused?'▶':'Ⅱ'
+    $('play').innerHTML=pending?'…':err?glyph('M20 5v6h-6M20 11a8 8 0 1 0-1 6'):audio.paused?glyph('M6 3l14 9-14 9z'):glyph('M7 4h3v16H7zM14 4h3v16h-3z')
     $('play').setAttribute('aria-label',pending?tr('Cargando','Kargatzen'):err?tr('Reintentar','Saiatu berriz'):audio.paused?tr('Escuchar','Entzun'):tr('Pausa','Pausatu'))
     $('plegar').setAttribute('aria-label',$('extras').hidden?tr('Ampliar','Zabaldu'):tr('Minimizar','Minimizatu'))
     const q={tour:route,parada:index}
@@ -144,7 +145,7 @@ export function portal({tr,tag,app,records,get,go,close,hideSun,zones,temporal})
   }
   function fold(value){
     $('extras').hidden=value
-    $('plegar').textContent=value?'⌃':'⌄'
+    $('plegar').innerHTML=glyph(value?'M5 15l7-7 7 7':'M5 9l7 7 7-7')
     $('plegar').setAttribute('aria-expanded',!value)
     $('plegar').setAttribute('aria-label',value?tr('Ampliar','Zabaldu'):tr('Minimizar','Minimizatu'))
   }
