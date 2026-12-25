@@ -1,5 +1,7 @@
 /* Each primitive has a single repeating material and its own position bounds. */
 async function modelFile(m){
+  // Touch devices let go of the original data once it has been drawn.
+  if(m.base){m=createModel(m.year,m.roof,m.crowd);if(films.vacias)await loadFinishes()}
   // The 2026 seats are drawn as instances, so they are written out here one by one.
   const forma=seatShapes[2],butacas=m.seats||[],a=new Float32Array(m.count+butacas.length/5*forma.length/7*8);
   a.set(m.v.subarray(0,m.count));

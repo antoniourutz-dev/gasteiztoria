@@ -5,10 +5,11 @@ const films=[],pixels=[],grain=[0,3.8,2.1,2.95,2.97,1.8,2.5,1.7,1,1,1,2.35,2.11,
 let weather=0;
 let basePhoto=null;
 async function loadFinishes(){
+ films.vacias=false;
  const site=new Image();
  site.src=archivoLocal('fotos/wideVERDADERA_URBANA_2026.jpg');
  site.decode().then(()=>{basePhoto=site;if(ready&&getYear(ix)===2026&&!mode)requestDraw()}).catch(()=>{});
- await Promise.all(finishes.slice(1).map(async(name,k)=>{
+ const material=async(name,k)=>{
   if(name==='ramaje'){const c=dibujarRamaje();films[k+1]=c;if(!render.hd)pixels[k+1]=new Uint32Array(c.getContext('2d').getImageData(0,0,512,512).data.buffer);return}
   const img=new Image();img.src=archivoLocal(name==='acceso'?'fotos/actual.jpg':'materia/'+name+'.webp');
   const c=document.createElement('canvas');c.width=c.height=512;
@@ -24,8 +25,13 @@ async function loadFinishes(){
     }else g.drawImage(img,0,0,512,512)}
   catch(e){g.fillStyle='#a7a7a7';g.fillRect(0,0,512,512);console.warn(name,e)}
   films[k+1]=c;if(!render.hd)pixels[k+1]=new Uint32Array(g.getImageData(0,0,512,512).data.buffer)
- }))
+ };
+ // Touch devices decode four at a time.
+ const cola=finishes.slice(1).map((name,k)=>[name,k]),turno=async()=>{while(cola.length)await material(...cola.shift())};
+ await Promise.all(Array.from({length:TACTIL?4:cola.length},turno))
 }
+// The portraits stay: the crowd of another year is drawn from them.
+function soltarMaterias(){films.forEach((c,k)=>{if(c&&k!==22)c.width=c.height=1});films.vacias=true}
 // A spray of plane-tree leaves on fine twigs, drawn once at start-up.
 function dibujarRamaje(){
   const c=document.createElement('canvas');c.width=c.height=512;

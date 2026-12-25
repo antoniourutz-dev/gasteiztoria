@@ -666,5 +666,10 @@
   "Maqueta de {year}": "Maketa · {year}",
   " · Luis Montoya Pérez y Pedro Elorza Rodríguez": " · Luis Montoya Pérez eta Pedro Elorza Rodríguez",
   "\">Consultar original ": "\">Kontsultatu jatorrizkoa "
+ },
+ "recursos.js": {
+  "Este dispositivo ha cerrado la maqueta dos veces, seguramente por falta de memoria. Cierra otras aplicaciones y vuelve a intentarlo.": "Gailu honek birritan itxi du maketa, ziurrenik memoria faltagatik. Itxi beste aplikazio batzuk eta saiatu berriro.",
+  "Abrir en modo ligero": "Ireki modu arinean",
+  "Maqueta en espera": "Maketa zain"
  }
 }

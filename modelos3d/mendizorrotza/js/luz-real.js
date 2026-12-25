@@ -7,11 +7,10 @@
    kinds: 0 matt, 1 corrugated aluminium, 2 glass, 3 lacquered steel or
    plastic, 4 concrete, 5 lamp, 6 translucent sheet, 7 roof sheet, 9 paving,
    10 screen. */
-// iPadOS presents itself as a Mac, so the touch screen gives it away. Phones
-// draw the signs at half size: a 4096 px sheet takes 150 MB between both memories.
-const TACTIL=/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)||/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1;
-const TELEFONO=TACTIL&&Math.min(screen.width,screen.height)<600;
-const letreros={canvas:null,map:{},x:0,y:0,row:0,version:0,k:TELEFONO?.5:1};
+// Touch devices draw the signs at half size: a 4096 px sheet takes 150 MB
+// between both memories.
+function reducida(c,lado){const r=document.createElement('canvas');r.width=r.height=lado;r.getContext('2d').drawImage(c,0,0,lado,lado);return r}
+const letreros={canvas:null,map:{},x:0,y:0,row:0,version:0,k:TACTIL?.5:1};
 function letrero(key,w,h,paint){
   if(letreros.map[key])return letreros.map[key];
   if(!letreros.canvas){letreros.canvas=document.createElement('canvas');letreros.canvas.width=letreros.canvas.height=4096*letreros.k;letreros.canvas.getContext('2d').scale(letreros.k,letreros.k)}
@@ -476,7 +475,7 @@ function makeHD(g){
   const mobile=TACTIL;
   const max=g.getParameter(g.MAX_TEXTURE_SIZE),units=g.getParameter(g.MAX_TEXTURE_IMAGE_UNITS);
   if(units<12)return null;
-  const NEAR=Math.min(max,TELEFONO?2048:mobile?3072:4096),FAR=mobile?1024:2048;
+  const NEAR=Math.min(max,LIGERO?1024:TELEFONO?2048:mobile?3072:4096),FAR=mobile?1024:2048;
   function build(vs,fs){
     const p=g.createProgram();
     for(const [t,s] of [[g.VERTEX_SHADER,vs],[g.FRAGMENT_SHADER,fs]]){
@@ -608,14 +607,21 @@ function makeHD(g){
     });
     return {groups,ib,sv,shapes,person}
   }
+  // The graphics memory already holds the model: on touch devices the page
+  // keeps only the figures that move and a small copy of the pitch colours.
+  function aligerar(m,desde){
+    if(m.year>1922)m.pradera=mapaCesped(m,.5);
+    m.v=m.v.slice(desde);m.base=desde;m.atlas.width=m.atlas.height=1
+  }
   let survey,signTexture,signVersion=-1,surfaces;
   function shared(m,aerialImage){
     if(!surfaces){
       surfaces=g.createTexture();g.activeTexture(g.TEXTURE4);g.bindTexture(g.TEXTURE_2D_ARRAY,surfaces);
-      g.texStorage3D(g.TEXTURE_2D_ARRAY,10,g.RGBA8,512,512,finishes.length-1);
-      for(let j=1;j<finishes.length;j++)g.texSubImage3D(g.TEXTURE_2D_ARRAY,0,0,0,j-1,512,512,1,g.RGBA,g.UNSIGNED_BYTE,films[j]);
+      const S=LIGERO?256:512;g.texStorage3D(g.TEXTURE_2D_ARRAY,S===512?10:9,g.RGBA8,S,S,finishes.length-1);
+      for(let j=1;j<finishes.length;j++)g.texSubImage3D(g.TEXTURE_2D_ARRAY,0,0,0,j-1,S,S,1,g.RGBA,g.UNSIGNED_BYTE,S===512?films[j]:reducida(films[j],S));
       g.generateMipmap(g.TEXTURE_2D_ARRAY);g.texParameteri(g.TEXTURE_2D_ARRAY,g.TEXTURE_MIN_FILTER,g.LINEAR_MIPMAP_LINEAR);
-      if(aniso)g.texParameterf(g.TEXTURE_2D_ARRAY,aniso.TEXTURE_MAX_ANISOTROPY_EXT,8)
+      if(aniso)g.texParameterf(g.TEXTURE_2D_ARRAY,aniso.TEXTURE_MAX_ANISOTROPY_EXT,8);
+      if(TACTIL)soltarMaterias()
     }
     const load=(unit,image)=>{
       const t=g.createTexture();g.activeTexture(g.TEXTURE0+unit);g.bindTexture(g.TEXTURE_2D,t);
@@ -625,12 +631,16 @@ function makeHD(g){
       if(unit===6)for(const k of [g.TEXTURE_WRAP_S,g.TEXTURE_WRAP_T])g.texParameteri(g.TEXTURE_2D,k,g.CLAMP_TO_EDGE);
       return t
     };
-    if(!survey&&aerialImage)survey=load(6,aerialImage);
+    if(!survey&&aerialImage)survey=load(6,LIGERO?reducida(aerialImage,1024):aerialImage);
     if(letreros.canvas&&signVersion!==letreros.version){if(signTexture)g.deleteTexture(signTexture);signTexture=load(7,letreros.canvas);signVersion=letreros.version}
     if(!m.hd){
       const b=g.createBuffer(),vao=g.createVertexArray();
-      g.bindVertexArray(vao);g.bindBuffer(g.ARRAY_BUFFER,b);g.bufferData(g.ARRAY_BUFFER,m.v,g.STATIC_DRAW);vertexLayout(b);g.bindVertexArray(null);
-      m.hd={b,vao,paint:load(5,m.atlas),stamp:'',groups:[]};
+      g.bindVertexArray(vao);g.bindBuffer(g.ARRAY_BUFFER,b);g.bufferData(g.ARRAY_BUFFER,m.v.byteLength,g.STATIC_DRAW);
+      // In pieces, so that the browser does not hold a second full copy.
+      for(let i=0;i<m.v.length;i+=5e5)g.bufferSubData(g.ARRAY_BUFFER,i*4,m.v,i,Math.min(5e5,m.v.length-i));
+      vertexLayout(b);g.bindVertexArray(null);
+      m.hd={b,vao,paint:load(5,LIGERO&&!m.indoor?reducida(m.atlas,1024):m.atlas),stamp:'',groups:[]};
+      if(TACTIL&&!m.indoor)aligerar(m,range(m)[0]);
       m.hd.sets=[[m.seats,shapes,0],[m.fans,fanBuffers,1],[m.cheer,cheerBuffers,1]].filter(x=>x[0]&&x[0].length).map(x=>pack(...x))
     }
     g.activeTexture(g.TEXTURE4);g.bindTexture(g.TEXTURE_2D_ARRAY,surfaces);
@@ -688,7 +698,7 @@ function makeHD(g){
   function target(w,h){
     const key=w+'x'+h;if(targets.has(key)){const t=targets.get(key);targets.delete(key);targets.set(key,t);return t}
     while(targets.size>2){const [k,t]=targets.entries().next().value;t.free();targets.delete(k)}
-    const samples=Math.min(4,g.getParameter(g.MAX_SAMPLES)),A=g.createFramebuffer(),B=g.createFramebuffer(),C=g.createFramebuffer(),rc=g.createRenderbuffer(),rd=g.createRenderbuffer();
+    const samples=Math.min(LIGERO?2:4,g.getParameter(g.MAX_SAMPLES)),A=g.createFramebuffer(),B=g.createFramebuffer(),C=g.createFramebuffer(),rc=g.createRenderbuffer(),rd=g.createRenderbuffer();
     g.bindRenderbuffer(g.RENDERBUFFER,rc);g.renderbufferStorageMultisample(g.RENDERBUFFER,samples,g.RGBA8,w,h);
     g.bindRenderbuffer(g.RENDERBUFFER,rd);g.renderbufferStorageMultisample(g.RENDERBUFFER,samples,g.DEPTH24_STENCIL8,w,h);
     g.bindFramebuffer(g.FRAMEBUFFER,A);g.framebufferRenderbuffer(g.FRAMEBUFFER,g.COLOR_ATTACHMENT0,g.RENDERBUFFER,rc);g.framebufferRenderbuffer(g.FRAMEBUFFER,g.DEPTH_STENCIL_ATTACHMENT,g.RENDERBUFFER,rd);
@@ -733,7 +743,7 @@ function makeHD(g){
       for(const [m,l,r] of parts){
         shared(m,aerialImage);
         if(m.dirtyFigures){const [a,b]=range(m);g.bindBuffer(g.ARRAY_BUFFER,m.hd.b);
-          if(b>a)g.bufferSubData(g.ARRAY_BUFFER,a*4,m.v,a,b-a);const c=m.walkers[0].first;g.bufferSubData(g.ARRAY_BUFFER,c*4,m.v,c,m.count-c);m.dirtyFigures=null}
+          if(b>a)g.bufferSubData(g.ARRAY_BUFFER,a*4,m.v,a-(m.base||0),b-a);const c=m.walkers[0].first;g.bufferSubData(g.ARRAY_BUFFER,c*4,m.v,c-(m.base||0),m.count-c);m.dirtyFigures=null}
         if(m.indoor)dir=[.16,.982,.10];else if(volumeOwner&&volumeOwner!==m)m.hd.volume=false;
         light(m,dir);
         g.bindFramebuffer(g.FRAMEBUFFER,T.A);g.viewport(0,0,w,h);g.disable(g.SCISSOR_TEST);g.disable(g.BLEND);g.enable(g.DEPTH_TEST);g.depthFunc(g.LEQUAL);

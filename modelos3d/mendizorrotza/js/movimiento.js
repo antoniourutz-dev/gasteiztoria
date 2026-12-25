@@ -2,15 +2,15 @@
    always used for export, analysis, comparison and reduced motion. */
 function stagePlayers(m,t){
   if(!m.actors.length)return;
-  const start=m.actors[0].first,end=m.actors.at(-1).end;
+  const start=m.actors[0].first,end=m.actors.at(-1).end,base=m.base||0;
   if(!m.rest){
     if(t==null)return;
-    m.rest=m.v.slice(start,end)
+    m.rest=m.v.slice(start-base,end-base)
   }
   if(t==null&&!m.posed)return;
   const out=m.v,src=m.rest;
   m.posed=t!==null;
-  out.set(src,start);
+  out.set(src,start-base);
   if(t!==null){
     const cycle=t%4.4,part=cycle%2.2,s=Math.min(1,part/1.76);
     const dir=cycle<2.2?1:-1;
@@ -21,10 +21,10 @@ function stagePlayers(m,t){
         const angle=dist/.114,c=cos(angle),v=sin(angle);
         const lift=.034*Math.max(0,1-s*5)*Math.abs(sin(s*PI*9));
         for(let i=a.first;i<a.end;i+=8){
-          const x=out[i]-a.x,y=out[i+1]-a.y,z=out[i+2]-a.z;
+          const x=out[i-base]-a.x,y=out[i-base+1]-a.y,z=out[i-base+2]-a.z;
           const u=.957826*x+.287348*z,w=-.287348*x+.957826*z,r=c*u+v*y;
-          out[i]=-run*a.x+.957826*r-.287348*w;out[i+1]=a.y+c*y-v*u+lift;
-          out[i+2]=-run*a.z+.287348*r+.957826*w
+          out[i-base]=-run*a.x+.957826*r-.287348*w;out[i-base+1]=a.y+c*y-v*u+lift;
+          out[i-base+2]=-run*a.z+.287348*r+.957826*w
         }
         continue
       }
@@ -59,7 +59,7 @@ function stagePlayers(m,t){
           }
           const weight=clamp((y-.24)/1.16,0,1);
           x+=weight*sway;y+=weight*breath;z+=weight*(.013*sin(t*2.7+p)-.046*kick);
-          out[i]=a.x+x*C+z*S;out[i+1]=y;out[i+2]=a.z+z*C-x*S
+          out[i-base]=a.x+x*C+z*S;out[i-base+1]=y;out[i-base+2]=a.z+z*C-x*S
         }
       }
       let limbEnd;
@@ -91,10 +91,10 @@ function animateScene(m){
 // the swing phase both the thigh and shin turn about separate joints.
 function animateWalkers(m,t){
   if(t==null&&!m.strolling)return;
-  const start=m.walkers[0].first,A=m.v;
-  if(!m.walkRest)m.walkRest=A.slice(start,m.count);
+  const start=m.walkers[0].first,A=m.v,base=m.base||0;
+  if(!m.walkRest)m.walkRest=A.slice(start-base,m.count-base);
   const rest=m.walkRest;
-  A.set(rest,start);m.strolling=t!==null;
+  A.set(rest,start-base);m.strolling=t!==null;
   if(t!==null)for(let w of m.walkers){
     const s=((w.s+w.speed*t*w.d-7)%340+340)%340+7;
     const along=s-w.s,C=cos(w.a),S=sin(w.a);
@@ -134,7 +134,7 @@ function animateWalkers(m,t){
         x+=sway*clamp(original/.93,0,1);
         y+=lift*clamp(original/.8,0,1);
         if(first<w.body&&pivot===.987)y=Math.max(.023,y-.048*(1-clamp(original/.74,0,1)));
-        A[i]=u+x*C+z*S;A[i+1]=y;A[i+2]=v+z*C-x*S
+        A[i-base]=u+x*C+z*S;A[i-base+1]=y;A[i-base+2]=v+z*C-x*S
       }
     }
     for(let [a,b,c,end,k] of w.legs){

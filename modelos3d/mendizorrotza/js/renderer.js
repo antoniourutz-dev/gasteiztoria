@@ -70,17 +70,22 @@ function bakeShadow(m){
 // The grass is anchored to metre coordinates, so it remains stable when
 // walking. Only build the tufts within a few metres of an eye-level camera.
 // The painted pitch underneath supplies the colour at every blade root.
+function mapaCesped(m,q){
+  let c=m.atlas;
+  if(q<1){c=document.createElement('canvas');c.width=2020*q;c.height=1344*q;c.getContext('2d').drawImage(m.atlas,0,0,2020,1344,0,0,c.width,c.height)}
+  return {q,map:new Uint32Array(c.getContext('2d').getImageData(0,0,2020*q,1344*q).data.buffer)}
+}
 function sward(cam,m){
   if(m.year===1922||!cam.near||cam.y>3.7||Math.abs(cam.x)>58||Math.abs(cam.z)>39)return null;
   const X=Math.round(cam.x*1.6)/1.6,Z=Math.round(cam.z*1.6)/1.6;
   let cache=m.tufts;
   if(cache&&cache.x===X&&cache.z===Z)return cache;
   if(!cache){
-    const map=m.atlas.getContext('2d').getImageData(0,0,2020,1344);
-    cache=m.tufts={data:new Float32Array(24*40200),map:new Uint32Array(map.data.buffer)}
+    const q=m.pradera||mapaCesped(m,1);
+    cache=m.tufts={data:new Float32Array(24*40200),...q}
   }
   cache.x=X;cache.z=Z;
-  const grass=cache.map,a=cache.data,old=m.year<1974,open=m.year<1998;
+  const {map:grass,q}=cache,W=2020*q,a=cache.data,old=m.year<1974,open=m.year<1998;
   const span=5.1,step=.056;
   let n=0;
   for(let ix=Math.floor((X-span)/step);ix<=(X+span)/step;ix++){
@@ -94,7 +99,7 @@ function sward(cam,m){
       const h=(code>>>20)/4096;
       if(h<d2*.025)continue;
       const x=u+((code>>>12)&255)*.000216,z=v+(code&255)*.000216;
-      const p=grass[(1011.98+17.31*x|0)+(674.435+17.31*z|0)*2020];
+      const p=grass[((1011.98+17.31*x)*q|0)+((674.435+17.31*z)*q|0)*W];
       const chalk=(p&255)>196;
       const height=(old?.067:open?.049:.036)*(.51+.76*h)*Math.min(1,(25.4-d2)*.094);
       if(height<.005)continue;
@@ -118,7 +123,7 @@ function sward(cam,m){
   cache.size=n;cache.newData=true;return cache
 }
 function makeGL(canvas){
-  let g=canvas.getContext('webgl2',{alpha:true,antialias:true,premultipliedAlpha:true,preserveDrawingBuffer:true});
+  let g=canvas.getContext('webgl2',{alpha:true,antialias:!TACTIL,premultipliedAlpha:true,preserveDrawingBuffer:true});
   if(!g)return;
   const prog=g.createProgram();
   function shader(t,s){

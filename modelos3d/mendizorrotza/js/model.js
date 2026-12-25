@@ -1,8 +1,11 @@
+// Millions of numbers per year, without and with people.
+const MILLONES={1922:[4.6,4.6],1924:[3.6,10.1],1930:[4.3,10.7],1955:[3.4,8.5],1974:[5.1,10.7],1984:[6,11],1993:[7.3,11.7],1998:[8.2,13.8],2001:[9.3,14.9],2026:[13.2,21.9]};
 function createModel(year,roof=true,crowd=true){
   const modern=year>=2001,today=year===2026,work=year===1998,old=year<=1930;
   let seed=831,rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
   const pick=a=>a[Math.floor(rand()*a.length)];
-  let verts=new Float32Array(24*105000),n=0;
+  // One allocation of about the final size: growing by copies doubled the peak.
+  let verts=new Float32Array(1e6*MILLONES[year][Number(crowd)]|0),n=0;
   let atlas=document.createElement('canvas');atlas.width=atlas.height=TEXT;
   const g=atlas.getContext('2d',{willReadFrequently:true});g.fillStyle='white';g.fillRect(0,0,TEXT,TEXT);
   const ink=0x143058,white=0xfafbf8,blue=0x0750b6,iron=0x50687d,steel=0xc4d2da,sand=0xcdb893;
@@ -29,7 +32,7 @@ function createModel(year,roof=true,crowd=true){
     [0x92a953,1],[0x68904e,1],[0xbe8665,6],[0xbe7755,6],[0xdac6a0,12]
   ]);
   function face(a,b,c,d,col,uv=null,f=1){
-    if(n+48>verts.length){let more=new Float32Array(verts.length*2);more.set(verts);verts=more}
+    if(n+48>verts.length){let more=new Float32Array(verts.length*1.2|0);more.set(verts);verts=more}
     if(flat&&material!==8&&material!==9&&material!==23)f=1;
     let r=Math.min(255,((col>>16)&255)*f),s=Math.min(255,((col>>8)&255)*f),t=Math.min(255,(col&255)*f);
     let u=uv?uv[0]:-1,v=uv?uv[1]:-1-kind,x=uv?uv[2]:-1,y=uv?uv[3]:-1-kind;
@@ -142,7 +145,7 @@ function createModel(year,roof=true,crowd=true){
   // Real branch volumes sit at different depths and elevations. Leaves are
   // cut out in the sun pass as well as in the camera pass.
   function tree(x,z,H=7,pop=false,level=0,simple=false){
-    if(hd){arbol(x,z,H,level,pop&&!today,simple&&!today);return}
+    if(hd){arbol(x,z,H,level,pop&&!today,simple&&!today||TELEFONO);return}
     const R=H*(pop?.157:.318),bend=(rand()-.5)*H*.063;
     const trunk=H*(pop?.016:.021),p=(u,y,v)=>pt(x+u,level+y,z+v);
     finish(5,()=>{
@@ -1099,7 +1102,7 @@ function createModel(year,roof=true,crowd=true){
   terraces({volumen:hd,year,people,roof,crowd,g,rand,pick,local,pt,face,box,panel,plane,beam,crown,label,actors,cursor:()=>n});
   const walkers=promenade({year,people,local,cursor:()=>n,box,beam,face,pt});
   const extra=(actors.length?actors.at(-1).end-actors[0].first:0)+n-walkers[0].first;
-  const v=new Float32Array(n+extra);v.set(verts.subarray(0,n));
+  let v=verts;if(n+extra>v.length){v=new Float32Array(n+extra);v.set(verts)}v=v.subarray(0,n+extra);
   const model={v,count:n,year,roof,atlas,solids,crowd,actors,walkers};
   model.glass=new Float32Array(glass);model.seats=seats;model.fans=[];model.cheer=[];
   if(crowd&&seats.length){

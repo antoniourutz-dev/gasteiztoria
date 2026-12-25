@@ -191,6 +191,7 @@ function draw(){
   let W=stage.clientWidth,H=stage.clientHeight;
   const top=typeof maxima!=='undefined'&&maxima&&quality&&!render.soft;
   // Moving scenes redraw all the time: touch devices keep a lighter picture meanwhile.
+  if(LIGERO)quality=false;
   const aire=render.hd&&TACTIL&&ciclo&&quality&&!top?.62:render.hd&&!quality?render.ritmo():1;
   const f=aire*Math.min(top?3:quality?(render.soft?2.45:2):render.soft?.72:1.5,Math.sqrt((top?8300000:quality?(render.soft?2650000:3650000):render.soft?332000:1470000)/(W*H)));
   const w=Math.round(W*f),h=Math.round(H*f),cut=comparison?Math.round(fraction*w):0;
@@ -203,7 +204,7 @@ function draw(){
   if(comparison&&mode===1){
     const l=standPos(left),r=standPos(ix);camera.y=Math.max(l[1],r[1]);camera.z=Math.min(l[2],r[2])
   }
-  render.render(camera,parts);revealScene();floodlightFlare(camera,W,H);$('#loading').hidden=true;document.documentElement.classList.remove('opening');document.documentElement.dataset.listo='';
+  render.render(camera,parts);revealScene();floodlightFlare(camera,W,H);$('#loading').hidden=true;document.documentElement.classList.remove('opening');if(TACTIL&&!('listo' in document.documentElement.dataset))setTimeout(()=>document.hidden||apertura.poner(1),6000);document.documentElement.dataset.listo='';
   if(mode===0){
     if(marks.children.length){
       const menu=$('#stops'),compact=matchMedia('(max-width:620px), (max-height:540px)').matches;
@@ -452,9 +453,9 @@ canvas.addEventListener('webglcontextlost',e=>{
 });
 canvas.addEventListener('webglcontextrestored',()=>{
   clearTimeout(rescate);
-  for(const m of [...cache.values(),modeloInterior])if(m){delete m.gpu;delete m.hd}
-  try{render=abrirMotor()}catch(err){console.warn('Sin recuperación',err);location.reload();return}
-  guide('');ready=true;requestDraw()
+  for(const [k,m] of [...cache]){if(m.base)cache.delete(k);else{delete m.gpu;delete m.hd}}
+  if(modeloInterior){delete modeloInterior.gpu;delete modeloInterior.hd}
+  Promise.resolve(films.vacias&&loadFinishes()).then(()=>{render=abrirMotor();guide('');ready=true;requestDraw()}).catch(err=>{console.warn('Sin recuperación',err);location.reload()})
 });
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&render.hd&&canvas.getContext('webgl2').isContextLost()){clearTimeout(rescate);rescate=setTimeout(recargar,1500)}});
 document.addEventListener('DOMContentLoaded',()=>Promise.allSettled([cargarFotosSala(),document.fonts.load('800 60px Barlow'),document.fonts.ready,loadFinishes()]).then(()=>{ready=true;openChapter()}));

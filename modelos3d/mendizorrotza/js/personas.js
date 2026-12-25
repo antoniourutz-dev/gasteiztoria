@@ -129,7 +129,7 @@ function makePeople({year,pt,face,finish,tint,beam,box,local}){
     }
   }
   // A spectator on his feet, looking down the terrace at the pitch.
-  function standing(y,seed,early){
+  function standing(y,seed,early,fine){
     let state=seed>>>0;
     const rnd=()=>((state=Math.imul(state,1664525)+1013904223>>>0)/4294967296);
     const id=who(Math.floor(91*rnd())),woman=id===2||id===5,suit=select(early?coat:tops,Math.floor(rnd()*122));
@@ -142,7 +142,7 @@ function makePeople({year,pt,face,finish,tint,beam,box,local}){
       limb([s*.16,h-.225,-.03],elbow,.071,.058,suit,6);limb(elbow,hand,.06,.043,suit,6);ellipsoid(...hand,.04,.055,.042,skin[id],5)
     }
     torso(y+.86,h,.03,suit,woman?.175:.195,early&&!woman,8);
-    limb([0,h-.181,-.03],[0,h-.047,-.06],.066,.058,skin[id],6);portrait(0,h,-.066,id,turn,hat,true,-.06,.97)
+    limb([0,h-.181,-.03],[0,h-.047,-.06],.066,.058,skin[id],6);portrait(0,h,-.066,id,turn,hat,fine,-.06,.97)
   }
   return {seated,standing,portrait,limb,ellipsoid,skin,torso,who}
 }

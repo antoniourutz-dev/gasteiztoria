@@ -41,7 +41,7 @@ function terraces({volumen=false,year:Y,people,roof,crowd,g,rand,pick,local,pt,f
       let x=(l+.5)*112/216-56;
       if(j===7&&(Math.abs(x)>51||[0,10.6,21.2,31.8,42.4].some(k=>Math.abs(k-Math.abs(x))<.61)))continue;
       if(j===9&&([45.2,35.2,15.08].some(a=>Math.abs(a-Math.abs(x))<2.13)||[45.2,35.2,25.13,15.08,5.025].some(a=>Math.abs(a-Math.abs(x))<.735)))continue;
-      if((j*7+l*23)%17<3)continue;
+      if((j*7+l*23)%17<3||TELEFONO&&Math.abs(x+9)>19)continue;
       const z=39+(j+.5)*.817,h=1.101+j*.442;
       local(-x*.008+.136*sin(l*202),x,z);
       people.seated(h,2026*37+13777*l+122249*j,false,Math.abs(x+18.7)<8||Math.abs(x)<3)
@@ -101,6 +101,7 @@ function terraces({volumen=false,year:Y,people,roof,crowd,g,rand,pick,local,pt,f
     }
     // Cards show a face on both sides. Around the visitor's place in the
     // stand they are replaced by figures that look at the pitch.
+    const cerca=TELEFONO?9:17;
     function vecinos(x,y,z,w,standing){
       const n=Math.max(1,Math.round(w/.6));
       for(let k=0;k<n;k++){
@@ -108,7 +109,7 @@ function terraces({volumen=false,year:Y,people,roof,crowd,g,rand,pick,local,pt,f
         // The row in front of the 1955 viewpoint leaves a gap to see the pitch.
         if(seed%11<2||standing&&z>43&&z<45.3&&Math.abs(px-2.8)<1.7)continue;
         local(-px*.008,px,z);
-        if(standing)people.standing(y+.05,seed,coats);else people.seated(y,seed,coats,false)
+        if(standing)people.standing(y+.05,seed,coats,Math.abs(px-2.8)<5);else people.seated(y,seed,coats,false)
       }
       local()
     }
@@ -140,7 +141,7 @@ function terraces({volumen=false,year:Y,people,roof,crowd,g,rand,pick,local,pt,f
             if(Y===2026&&((i===2&&Math.abs(x)<7&&j<9)||(j>=9&&j<15&&i===2&&Math.abs(x)<8)))continue;
             let w=step-((j>=9&&j<15)?3.9:2.24);
             if(!k||k===N){w/=2;x+=(!k?1:-1)*w/2}
-            if(volumen&&!i&&j<13&&Math.abs(x)<24)vecinos(x,.825+j*.442,F+(j+.53)*.817,w,false);
+            if(volumen&&!i&&j<13&&Math.abs(x)<cerca+7)vecinos(x,.825+j*.442,F+(j+.53)*.817,w,false);
             else fans(x,.825+j*.442,F+(j+.53)*.817,w,Y<1998&&i!==0)
           }
         }
@@ -151,7 +152,7 @@ function terraces({volumen=false,year:Y,people,roof,crowd,g,rand,pick,local,pt,f
           if(Y===1955&&!i&&j===3)continue;
           if(i===2&&Math.abs(x)<4&&j>13)continue;
           const y=.525+j*.31+(Y===1955&&!i&&Math.abs(x)<25&&j>=4?1:0);
-          if(volumen&&!i&&Math.abs(x)<24)vecinos(x,y,F+j*.72,9.3,true);
+          if(volumen&&!i&&Math.abs(x)<cerca)vecinos(x,y,F+j*.72,9.3,true);
           else fans(x,y,F+j*.72,9.3,true)
         }
       }
