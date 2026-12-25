@@ -1,11 +1,12 @@
 // La ciudad en quince épocas sobre un solo motor. La página /3d pone la interfaz; aquí solo hay escena.
-import {T,anotar,arboles,escenario,leer,malla,mallas,materia,movil,sombraVida,uniformes} from './nucleo.mjs'
+import {T,anotar,arboles,escenario,leer,malla,mallas,materia,movil,sombraVida,uniformes,zonaCenso} from './nucleo.mjs'
 import {aAtlas,aMetros,matriz} from './marco.mjs'
 import {anios,ground,preparar} from './epocas.mjs'
 import {posiciones} from './suelo.mjs'
 import {relieve} from './relieve.mjs'
 import {calles} from './calles.mjs'
 import {marks} from './sol.mjs'
+import {PRIMERA} from './entorno.mjs'
 
 const NOVENTA=9 // 1888: primera época con edificios del catastro
 const CENTRO=[.28,.33,.4,.4] // parte de la imagen aérea con segunda textura
@@ -27,7 +28,7 @@ export async function ciudad(canvas,{base,paseo,G,fotos,capas,aviso}){
   const metros=new T.Group();metros.matrixAutoUpdate=false;metros.matrix.fromArray(matriz);scene.add(metros)
 
   // Terreno: una malla de posiciones, un juego de colores por época.
-  const base3=new T.BufferGeometry();let santa
+  const base3=new T.BufferGeometry();let obras
   const ready=new Promise((resolve,reject)=>{
     worker.onerror=e=>reject(Error(e.message||'obrador'))
     worker.addEventListener('message',function first({data}){
@@ -35,7 +36,7 @@ export async function ciudad(canvas,{base,paseo,G,fotos,capas,aviso}){
       worker.removeEventListener('message',first)
       const {pos,uv,index}=posiciones(data.suelo.alturas)
       base3.setAttribute('position',new T.BufferAttribute(pos,3))
-      santa=data.santa
+      obras=data.obras
       base3.setIndex(new T.BufferAttribute(index,1));base3.computeVertexNormals();base3.computeBoundingSphere()
       resolve()
     })
@@ -77,6 +78,7 @@ export async function ciudad(canvas,{base,paseo,G,fotos,capas,aviso}){
   }
   const solido=materia(),plano=new Map()
   worker.addEventListener('message',({data})=>{
+    if(data.censo||data.zona||data.censado){censar(data);return}
     if(data.suelo)return
     const k=data.n+(data.foto?'f':''),group=new T.Group()
     const vista={foto:{value:blank},fotoCentro:{value:blank},marcoCentro:{value:new T.Vector4(...CENTRO)},fotoK:{value:0},fotoGris:{value:+(data.n<13&&data.n>9)}}
@@ -141,6 +143,26 @@ export async function ciudad(canvas,{base,paseo,G,fotos,capas,aviso}){
     tile.geos.set(n,g)
     if(tile.geos.size>4){const [k,old]=tile.geos.entries().next().value;for(const a in old.attributes)old.deleteAttribute(a);old.dispose();tile.geos.delete(k)}
     return g
+  }
+  // El resto de la ciudad se pide una vez, al llegar a la primera época con catastro.
+  const zonas=[],fachadas=materia({fachada:true});let censo=null,pedido=false,completo=false
+  function pedirCenso(){
+    if(pedido)return
+    pedido=true
+    leer(base,'entorno.bin').then(b=>worker.postMessage({entorno:b,singulares:records.flatMap(r=>r.censo||[])},[b])).catch(e=>{console.error(e);completo=true})
+  }
+  let avisada=0
+  function censar(data){
+    if(data.censo){censo=data.censo;return}
+    if(data.censado){completo=true;aviso(true);return}
+    const mesh=zonaCenso(data.zona,fachadas);mesh.visible=false
+    metros.add(mesh);zonas.push({mesh,anios:data.zona.anios,fines:data.zona.fines})
+    if(performance.now()-avisada>250){avisada=performance.now();aviso(true)}
+  }
+  function fichaCenso(i){
+    const h=censo.alto[i]/10,base=censo.base[i]
+    return {ref:censo.refs[i],anio:censo.anio[i],plantas:censo.plantas[i],altura:h,cota:base>-32768?510+base/10:null,
+      evidencia:censo.modo[i]?'documentado':censo.plantas[i]?'interpretado':'conjetural',altura_fuente:censo.modo[i]?'lidar2012':censo.plantas[i]?'plantas':'supuesta'}
   }
   let hoy=null,cargado=false
   async function medir(){
@@ -212,12 +234,17 @@ export async function ciudad(canvas,{base,paseo,G,fotos,capas,aviso}){
       const g=t.mesh.geometry=indice(t,e.n),full=near&&Math.hypot(t.x-mx,t.z-mz)<cam.span*.6+330
       g.setDrawRange(0,full?g.userData.todo:g.userData.cuerpo)
     }
+    if(cat)pedirCenso()
+    for(const t of zonas){
+      let k=0;while(k<t.anios.length&&t.anios[k]<=(year===2026?9999:year))k++
+      t.mesh.visible=cat&&k>0;if(t.mesh.visible)t.mesh.geometry.setDrawRange(0,t.fines[k-1])
+    }
     for(const m of monuments)m.visible=m.userData.ficha.nace<=year
     if(hoy){
       hoy.parent.visible=e.n===14;hoy.tram.visible=cam.span<1500
       hoy.poolsMesh.visible=noche>.03;hoy.poolsMesh.material.opacity=noche*.64
     }
-    const stamp=e.n+'|'+tiles.length+'|'+monuments.length+'|'+!!hoy+'|'+cubre
+    const stamp=e.n+'|'+tiles.length+'|'+zonas.length+'|'+monuments.length+'|'+!!hoy+'|'+cubre
     world.sombra(target,Math.min(d*.8,cam.span*.86),{sol,forzar:dirty||luzFija[sol]!==stamp,margen:quick?.4:.06})
     luzFija[sol]=stamp
     return e.n
@@ -247,10 +274,10 @@ export async function ciudad(canvas,{base,paseo,G,fotos,capas,aviso}){
   }
   const size=new T.Vector2(),ray=new T.Raycaster()
   await ready
-  // Santa María, con cada fase en su fecha. Es la misma malla que en la página del Casco Viejo.
-  {
-    const m=malla(santa,materia({vida:true}));m.customDepthMaterial=sombraVida()
-    m.userData.ficha=records.find(r=>r.id==='santa');metros.add(m);monuments.push(m)
+  // Las dos catedrales, con cada fase en su fecha. Santa María es la misma malla que en la página del Casco Viejo.
+  for(const id in obras){
+    const m=malla(obras[id],materia({vida:true}));m.customDepthMaterial=sombraVida()
+    m.userData.ficha=records.find(r=>r.id===id);metros.add(m);monuments.push(m)
   }
   medir().catch(e=>{console.error(e);aviso(true)})
   return {
@@ -273,11 +300,13 @@ export async function ciudad(canvas,{base,paseo,G,fotos,capas,aviso}){
       ray.setFromCamera({x:2*px/w-1,y:1-2*py/h},camera)
       const e=[...eras.values()].find(e=>e.group.visible)
       if(!e)return null
-      const hit=ray.intersectObjects([e.floor,e.solids,...tiles.map(t=>t.mesh),...monuments].filter(m=>m.visible),false)[0]
+      const hit=ray.intersectObjects([e.floor,e.solids,...tiles.map(t=>t.mesh),...zonas.map(t=>t.mesh),...monuments].filter(m=>m.visible),false)[0]
       if(!hit||hit.object===e.floor)return null
       const place={era:e.n,x:hit.point.x,z:hit.point.z,metros:aMetros(hit.point.x,hit.point.z)}
       if(hit.object===e.solids)return {tipo:'maqueta',...place,evidencia:hit.object.geometry.attributes.color.array[hit.face.a*4+3]>>4}
       if(hit.object.userData.ficha)return {tipo:'hito',ficha:hit.object.userData.ficha,...place}
+      const muro=hit.object.geometry.attributes.muro
+      if(muro){const n=muro.getW(hit.face.a);return {tipo:'edificio',ficha:fichaCenso(n-PRIMERA),pieza:n,...place}}
       const n=hit.object.geometry.attributes.pieza.getX(hit.face.a)
       return {tipo:'edificio',ficha:partes[n],pieza:n,...place}
     },
@@ -287,7 +316,7 @@ export async function ciudad(canvas,{base,paseo,G,fotos,capas,aviso}){
     evidencia(on){uniformes.evidencia.value=+on;aviso()},
     refrescar(){dirty=true;aviso()},
     tranvia(s){if(hoy){hoy.update(s);dirty=true;aviso()}},
-    get cargado(){return cargado},
+    get cargado(){return cargado&&(!pedido||completo)},
     stats:()=>({...renderer.info.render,geometrias:renderer.info.memory.geometries,texturas:renderer.info.memory.textures,dpr:renderer.getPixelRatio()})
   }
 }

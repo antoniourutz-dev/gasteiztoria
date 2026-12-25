@@ -11,7 +11,7 @@ const {issues}=await validator.validateBytes(b)
 assert.equal(issues.numErrors,0,JSON.stringify(issues.messages.slice(0,2)))
 const model=JSON.parse(b.subarray(20,20+b.readUInt32LE(12)).toString())
 const records=JSON.parse(read('hitos.json'))
-assert.deepEqual(model.nodes.map(n=>n.name).sort(),records.map(n=>n.id).sort())
+assert.deepEqual(model.nodes.map(n=>n.name).sort(),records.filter(n=>!n.propio).map(n=>n.id).sort())
 for(const h of records){
   Object.assign(h,{fuente_planta:'GeoAraba BU + geoEuskadi LiDAR 2017',fuente_alzado:h.doc,altura_fuente:'interpretada',tejado:'interpretado',evidencia:'interpretado',notas:h.detalle[0]})
 }

@@ -19,6 +19,9 @@ varying vec3 vMundo; varying float vPieza;
 #ifdef PIEZAS
 attribute float pieza; uniform float elegida;
 #endif
+#ifdef FACHADA
+attribute vec4 muro; uniform float elegida; varying vec3 vMuro; varying float vCasa;
+#endif
 #ifdef VIDA
 attribute vec4 vida; attribute vec2 cota; uniform float anio; varying float vTope; varying float vObra; varying float vEdad; varying float vVidrio;
 #endif
@@ -50,7 +53,10 @@ float azar(vec3 p){p=fract(p*.3183099+vec3(.11,.17,.13));p*=17.;return fract(p.x
 float grano(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
  return mix(mix(mix(azar(i),azar(i+vec3(1,0,0)),f.x),mix(azar(i+vec3(0,1,0)),azar(i+vec3(1,1,0)),f.x),f.y),
  mix(mix(azar(i+vec3(0,0,1)),azar(i+vec3(1,0,1)),f.x),mix(azar(i+vec3(0,1,1)),azar(i+vec3(1,1,1)),f.x),f.y),f.z);}
-float tipo;
+float tipo, hueco=0., luzHueco=0.;
+#ifdef FACHADA
+varying vec3 vMuro; varying float vCasa;
+#endif
 `
 const COLOR=`
 float marca=floor(vColor.a*255.+.5), prueba=floor(marca/16.);
@@ -82,6 +88,26 @@ if(tipo==3.){
     tono*=mix(1.,(.72+.28*junta)*(.88+.24*azar(vec3(floor(largo),floor(hilada),1.))),cerca);
   }
 }else tono*=.92+.16*grano(vMundo*.23);
+#ifdef FACHADA
+// Ventanas dibujadas por el sombreado: una fila por planta y un hueco cada tres metros. Son de ambiente.
+if(tipo==0.&&abs(vMuro.y)>1.){
+  bool nave=vMuro.y<0.;
+  float largo=floor(abs(vMuro.y)*10.+.5)*.1,n=max(1.,floor(largo/(nave?6.:3.05)));
+  vec2 q=vec2(vMuro.x/largo*n,vMuro.z),f=fract(q),w=max(fwidth(q),vec2(1e-4));
+  float suerte=azar(vec3(floor(q),floor(vCasa+.5)*.13));
+  vec2 medio=nave?vec2(.44,.09):vec2(suerte<.22?.33:.22,.25),centro=nave?vec2(.5,.2):vec2(.5,.52);
+  vec2 borde=abs(f-centro);
+  vec2 dentro=clamp((medio-borde)/w+.5,0.,1.),marco=clamp((medio+vec2(.035,.045)-borde)/w+.5,0.,1.);
+  float valido=step(0.,vMuro.z),detalle=1.-smoothstep(.22,.6,max(w.x,w.y));
+  hueco=dentro.x*dentro.y*valido*detalle;
+  vec3 vidrio=mix(vec3(.05,.06,.07),vec3(.32,.30,.26),step(.8,suerte)*step(f.y,centro.y+.02));
+  tono=mix(tono,tono*1.14,marco.x*marco.y*valido*detalle*(nave?0.:1.));
+  tono=mix(tono,vidrio,hueco);
+  // De lejos queda el tono medio de la fachada, sin parpadeo.
+  tono*=1.-(1.-detalle)*valido*(nave?.10:.20);
+  luzHueco=hueco*step(suerte,.42);
+}
+#endif
 #ifdef CORTE
 if(tipo==1.){
   // Losas del pavimento, a escuadra con el templo.
@@ -120,7 +146,7 @@ if(fotoK>.001){
   tono=mix(tono,vista,peso);
 }
 #endif
-#ifdef PIEZAS
+#if defined(PIEZAS)||defined(FACHADA)
 prueba=max(0.,prueba-rebaja);
 #endif
 if(evidencia>.5&&tipo!=1.){
@@ -136,7 +162,7 @@ diffuseColor.a=velo;
 #else
 diffuseColor.a=1.;
 #endif
-#ifdef PIEZAS
+#if defined(PIEZAS)||defined(FACHADA)
 diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.03,.42,.38),vPieza);
 #endif
 `
@@ -151,15 +177,15 @@ const VIDA_VERTEX=`
  vUrbe=urbe;
 #endif
 `
-function parche(mat,{lineal=false,piezas=false,vida=false,sombra=false,foto=null,velo=null,terreno=false,corte=false}){
-  mat.defines={...mat.defines,...(lineal&&{LINEAL:1}),...(piezas&&{PIEZAS:1}),...(vida&&{VIDA:1}),...(foto&&{FOTO:1}),...(velo&&{VELO:1}),...(terreno&&{TERRENO:1}),...(corte&&{CORTE:1})}
+function parche(mat,{lineal=false,fachada=false,piezas=false,vida=false,sombra=false,foto=null,velo=null,terreno=false,corte=false}){
+  mat.defines={...mat.defines,...(lineal&&{LINEAL:1}),...(piezas&&{PIEZAS:1}),...(fachada&&{FACHADA:1}),...(vida&&{VIDA:1}),...(foto&&{FOTO:1}),...(velo&&{VELO:1}),...(terreno&&{TERRENO:1}),...(corte&&{CORTE:1})}
   mat.onBeforeCompile=s=>{
     Object.assign(s.uniforms,uniformes,foto,velo)
     s.vertexShader=(VERTEX+s.vertexShader)
       .replace('#include <begin_vertex>','#include <begin_vertex>\n'+VIDA_VERTEX)
       .replace('#include <project_vertex>','#include <project_vertex>\nvMundo=(modelMatrix*vec4(transformed,1.)).xyz;'
         +(sombra?'':'transformedNormal=faceforward(transformedNormal,mvPosition.xyz,transformedNormal);')
-        +(piezas?'vPieza=abs(pieza-elegida)<.5?1.:0.;':'vPieza=0.;'))
+        +(piezas?'vPieza=abs(pieza-elegida)<.5?1.:0.;':fachada?'vPieza=abs(muro.w-elegida)<.5?1.:0.;vMuro=muro.xyz*vec3(.1,.1,.01);vCasa=muro.w;':'vPieza=0.;'))
     const corta='#ifdef VIDA\nif(vMundo.y>vTope+.01)discard;\n#endif\n#ifdef CORTE\nif(dot(vMundo,plano.xyz)>plano.w)discard;\n#endif'
     if(sombra){
       s.fragmentShader='varying vec3 vMundo; varying float vPieza;\n#ifdef VIDA\nvarying float vTope; varying float vObra; varying float vVidrio;\n#endif\nuniform vec4 plano;\n'+
@@ -168,7 +194,8 @@ function parche(mat,{lineal=false,piezas=false,vida=false,sombra=false,foto=null
       .replace('#include <clipping_planes_fragment>','#include <clipping_planes_fragment>\n'+corta)
       .replace('#include <color_fragment>',COLOR)
       .replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
-        if(tipo==6.&&azar(floor(vMundo/vec3(2.6,3.,2.6)))<.42)totalEmissiveRadiance+=vec3(1.,.55,.18)*lamparas;`)
+        if(tipo==6.&&azar(floor(vMundo/vec3(2.6,3.,2.6)))<.42)totalEmissiveRadiance+=vec3(1.,.55,.18)*lamparas;
+        totalEmissiveRadiance+=vec3(1.,.55,.18)*lamparas*luzHueco;`)
       .replace('#include <lights_fragment_end>',`#include <lights_fragment_end>
         #ifdef CORTE
         // Dentro del templo la luz del cielo llega filtrada y se suman las lámparas de la nave.
@@ -190,7 +217,7 @@ function parche(mat,{lineal=false,piezas=false,vida=false,sombra=false,foto=null
         }else if(anio>1890.&&tipo!=6.)totalEmissiveRadiance+=diffuseColor.rgb*vec3(1.,.72,.42)*lamparas*(.16+.62*exp(-max(q.y,0.)*.045)); // iluminación nocturna
         #endif`)
   }
-  mat.customProgramCacheKey=()=>'gt'+[lineal,piezas,vida,sombra,!!foto,!!velo,terreno,corte]
+  mat.customProgramCacheKey=()=>'gt'+[lineal,fachada,piezas,vida,sombra,!!foto,!!velo,terreno,corte]
   return mat
 }
 export const materia=(o={})=>parche(new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide,...o.extra}),o)
@@ -206,6 +233,18 @@ export function malla({pos,col,nor=normales(pos),vida,cota},mat){
   }
   const m=new T.Mesh(g,mat)
   m.castShadow=m.receiveShadow=true
+  return m
+}
+// Malla de una zona del censo: posiciones en decímetros y un solo índice ordenado por año.
+export function zonaCenso({pos,nor,col,muro,index,x,y,z},mat){
+  const g=new T.BufferGeometry()
+  g.setAttribute('position',new T.BufferAttribute(pos,4))
+  g.setAttribute('normal',new T.BufferAttribute(nor,4,true))
+  g.setAttribute('color',new T.BufferAttribute(col,4,true))
+  g.setAttribute('muro',new T.BufferAttribute(muro,4))
+  g.setIndex(new T.BufferAttribute(index,1));g.computeBoundingSphere()
+  const m=new T.Mesh(g,mat)
+  m.position.set(x,y,z);m.scale.setScalar(.1);m.castShadow=m.receiveShadow=true
   return m
 }
 export async function leer(base,path,type='arrayBuffer'){
@@ -292,7 +331,7 @@ export function escenario(canvas,{fov=27,soles:count=1}={}){
     shades[sol]={c:center.clone(),r,d:direction.clone()}
     sun.target.position.copy(center);sun.position.copy(direction).multiplyScalar(3600).add(center)
     Object.assign(sun.shadow.camera,{left:-r,right:r,top:r,bottom:-r,near:300,far:7600})
-    sun.shadow.normalBias=Math.min(1.4,r/900)
+    sun.shadow.normalBias=Math.min(2.6,r/900)
     sun.shadow.camera.updateProjectionMatrix();sun.shadow.needsUpdate=true
   }
   return {renderer,scene,camera,luz,sombra,direction,get fase(){return phase}}

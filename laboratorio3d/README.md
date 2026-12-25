@@ -76,6 +76,20 @@ node verificar.mjs salida/control
 
 La serie de comprobación del Ensanche pide imágenes de los diez portales a la web foral. Los originales quedan fuera del repositorio. La disponibilidad futura de estas imágenes y la de los servicios del contraste OSM y Overture son independientes de la compilación web. Las fichas PERI se leen desde los paquetes del paseo. Las ubicaciones de las muestras y las imágenes de vuelo están en EPSG:25830. Para el píxel de cada centro se usan las expresiones `2*(x-526250)` y `2*(4744600-y)`. Las dos últimas columnas numéricas previas a los indicadores LiDAR de las muestras contienen X e Y.
 
+## El resto de la ciudad
+
+`entorno.py` prepara los edificios que quedan fuera del Casco y el Ensanche, a partir de `BU_25830_GML.zip` de GeoAraba y de las hojas `mds_112_*` (2012) y `mdt_112_*` (2017) de geoEuskadi, de 1 m. Se descargan de `geo.araba.eus` y `www.geo.euskadi.eus`. Requiere numpy, shapely, lxml y rasterio.
+
+```sh
+python3 entorno.py directorio-de-datos   # escribe entorno.bin
+node probar.mjs
+```
+
+- La altura es la diferencia entre los dos modelos dentro de la planta: el percentil 92, o el 55 si la cubierta es plana. Solo se usa en edificios con fecha hasta 2011 y si cuadra con sus plantas. En los demás se calcula con 3,1 m por planta. La ficha de cada edificio dice cuál de las dos es.
+- Contraste: en 432 edificios del Casco y el Ensanche con una sola parte, la diferencia con la altura LiDAR de 2017 es de 0,2 m en la mediana y de 1,1 m en el percentil 90.
+- Cada zona de 700 m es una malla con los edificios ordenados por año. Cambiar de época solo cambia cuántos triángulos se dibujan. Las ventanas las dibuja el sombreado y son de ambiente.
+- La Catedral Nueva se dibuja aparte (`web/catedralnueva.mjs`), por fases de obra.
+
 ## Datos y geometría
 
 - La preparación espacial está automatizada en Python con GEOS, PROJ y GDAL. La evaluación por barrio se realiza sobre geometrías en ETRS89 zona 30N. Cada parte se intersecta con la superficie restante de su edificio. Se conservan huecos y se simplifican bordes a 12 cm. Las piezas menores de 2 m² y residuos de tolerancia geométrica pueden fundirse en la envolvente o desaparecer. No se pierde ninguna referencia de edificio.

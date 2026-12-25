@@ -10,6 +10,15 @@ export function nodos(ground){
   for(let j=0,k=0;j<lado;j++)for(let i=0;i<lado;i++)alturas[k++]=ground(eje[i],eje[j])
   return {alturas}
 }
+// Cota de la malla tal como se dibuja, para que nada flote ni se hunda entre dos nodos.
+export function sobreMalla(alturas){
+  const celda=v=>{let a=0,b=lado-1;while(b-a>1){const m=(a+b)>>1;if(eje[m]<=v)a=m;else b=m}return a}
+  return (x,z)=>{
+    const i=celda(x),j=celda(z),u=(x-eje[i])/(eje[i+1]-eje[i]),v=(z-eje[j])/(eje[j+1]-eje[j]),k=j*lado+i
+    const a=alturas[k],b=alturas[k+lado],c=alturas[k+1],d=alturas[k+lado+1]
+    return u+v<=1?a+(c-a)*u+(b-a)*v:d+(b-d)*(1-u)+(c-d)*(1-v)
+  }
+}
 export function posiciones(alturas){
   const pos=new Float32Array(lado*lado*3),uv=new Float32Array(lado*lado*2),index=new Uint32Array((lado-1)**2*6)
   for(let j=0,k=0;j<lado;j++)for(let i=0;i<lado;i++,k++){

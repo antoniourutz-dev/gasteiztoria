@@ -1,4 +1,5 @@
 """Publish the measured city and its worker for the 3D atlas. The four source GLB series stay in staging."""
+import array
 import base64
 import hashlib
 import json
@@ -37,6 +38,39 @@ def centre(ring):
     return x / total / 3 + x0, z / total / 3 + z0
 
 
+def census():
+    """Outline and year of every building in entorno.bin, the city beyond the surveyed centre."""
+    raw = zlib.decompress((LAB / 'entorno.bin').read_bytes())
+    size = int.from_bytes(raw[:4], 'little')
+    head, at = json.loads(raw[4:4 + size]), 4 + size
+
+    def take(kind, count):
+        nonlocal at
+        values = array.array(kind, raw[at:at + count * array.array(kind).itemsize])
+        at += count * values.itemsize
+        return values
+    n, rings, steps = head['n'], head['anillos'], head['puntos'] - head['anillos']
+    start = take('i', rings * 2)
+    columns = [take('h', n) for _ in range(4)]
+    length = take('H', rings)
+    parts = [take('B', n) for _ in range(5)][4]
+    deltas = []
+    for _ in range(2):
+        low, high = take('B', steps), take('b', steps)
+        deltas.append([v | h << 8 for v, h in zip(low, high)])
+    assert at == len(raw)
+    ring = step = 0
+    for year, count in zip(columns[3], parts):
+        x, z = start[ring * 2:ring * 2 + 2]
+        points = [(x / 10, z / 10)]
+        for k in range(step, step + length[ring] - 1):
+            x, z = x + deltas[0][k], z + deltas[1][k]
+            points.append((x / 10, z / 10))
+        step += sum(length[ring:ring + count]) - count
+        ring += count
+        yield points, year
+
+
 def cadastre():
     """Year of the measured building standing on each outline of the historical atlas."""
     raw = (ROOT / 'dist/3d-data-v1.js').read_text().split('const G=', 1)[1]
@@ -46,15 +80,21 @@ def cadastre():
     east, north = city['origin']
     source = json.loads(zlib.decompress(base64.b64decode((LAB / 'ciudad.deflate64').read_text())))
     cells = {}
+
+    def store(ring, year):
+        row = (ring, centre(ring), year)
+        xs, zs = zip(*ring)
+        for i in range(int(min(xs) // 40), int(max(xs) // 40) + 1):
+            for j in range(int(min(zs) // 40), int(max(zs) // 40) + 1):
+                cells.setdefault((i, j), []).append(row)
     for _, _, year, _, _, blocks in source['edificios']:
         for block in blocks:
             flat = block[0][0]
             ring = [(x / 10, z / 10) for x, z in zip(flat[::2], flat[1::2])]
-            row = (ring, centre(ring), year or 2026)
-            xs, zs = zip(*ring)
-            for i in range(int(min(xs) // 40), int(max(xs) // 40) + 1):
-                for j in range(int(min(zs) // 40), int(max(zs) // 40) + 1):
-                    cells.setdefault((i, j), []).append(row)
+            store(ring, year or 2026)
+    # Fuera del levantamiento el año va en negativo: el atlas no supone allí una casa anterior.
+    for ring, year in census():
+        store(ring, -(year or 2026))
     result = {}
     for _, x, z, area, key, points, count, *_ in outlines:
         ring = []
@@ -69,8 +109,9 @@ def cadastre():
                     if inside(*mid, other) or inside(*point, ring):
                         found.append(year)
         if found:
-            result[key] = min(found)
-    if len(result) < 700:
+            surveyed = [year for year in found if year > 0]
+            result[key] = min(surveyed) if surveyed else max(found)
+    if len(result) < 1700:
         raise ValueError(f'Revisar el cruce con el catastro: {len(result)}')
     return result
 
