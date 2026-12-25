@@ -9,7 +9,7 @@ function places(y){
   if(y>=1930&&y<1984)point('velo',y===1930?'Velódromo':'Antiguo velódromo',17,-91,192,[44,-112,1.095],y===1930?'Tres vueltas por la línea interior sumaban un kilómetro. Las dos rectas son paralelas a las bandas del campo.':y===1974?'El vuelo de 1977–78 muestra un terreno de juego dentro del antiguo óvalo. Aquí se interpreta ese uso para 1974.':'El óvalo se distingue al sur en el vuelo de 1956–57. Se conserva su huella sin presuponer que hubiera carreras en 1955.');
   if(y>=1974){
     point('estadio','Fundación Estadio',193,32,115,[156,26,-1.95],'La piscina descubierta abrió en 1959 al otro lado del paseo. La piscina municipal de Mendi llegó en 1976.',6);
-    point('pabellon','Polideportivo',-234,117,131,[-210,71,2.65],'El pabellón abrió en 1969. En las vistas aéreas lo reconocerás por los pliegues de su cubierta, más allá del aparcamiento.',13)
+    point('pabellon','Polideportivo',-234,117,131,[-210,71,2.65],'El pabellón abrió en 1969. En la foto de 1978 lo reconocerás por los pliegues de su cubierta, más allá del aparcamiento.',13)
   }
   if(y>=1984){
     point('frontones','Beti Jai',-161,16,148,[-105,64,.78],'Las pistas de pelota ocupan la gran nave de cubierta dentada junto al fondo este. La fotografía municipal de 1978 permite ver la obra.',17);
@@ -71,7 +71,7 @@ const atlasFotos=(()=>{
   function pa(file,sign,date,name,tip,view,who='Alberto Schommer Koch'){
     return {src:'fotos/'+file+'.jpg',date,name,tip,author:who+' · Photo Araba',url:'https://photo.araba.eus/s/photoaraba/item/'+file.split('-')[0],view,ref:'Archivo del Territorio Histórico de Álava · ATHA-'+sign,rights:['CC BY-NC-SA 4.0','https://creativecommons.org/licenses/by-nc-sa/4.0/'],kind:'Fotografía del entorno'}
   }
-  const prado=archivo[1922][0];
+  const prado=archivo[1922][0],velo={...archivo[1922][1],tip:'La vista tomada desde el sur deja el velódromo en primer plano. Levanta la mirada por encima de la pista y verás la tribuna del campo.',view:'ride',kind:'Vista del conjunto'};
   const before=wide('1945_46_AMERICANO','1945–1946','Un paisaje de fincas','Es un vuelo posterior. La diagonal arbolada y el óvalo se distinguen entre los campos. La distribución agrícola se ha usado como referencia aproximada para las escenas más antiguas.');
   const mid=wide('1956_57_AMERICANO','1956–1957','El óvalo y los campos','El velódromo aún se reconoce justo al sur del campo. La línea diagonal de árboles marca el paseo de Cervantes.');
   const north=wide('1958_ARABA','1958','Al norte de Preferente','Al lado del paseo se ven las parcelas donde después crecerá la Fundación Estadio. Busca también las barracas al norte del campo.');
@@ -81,12 +81,13 @@ const atlasFotos=(()=>{
   const end=wide('1995','1995','Entre frondosas y pistas','Busca el campo de tierra, las seis pistas de tenis y el arbolado que crece entre la grada y el aparcamiento. La foto corresponde a 1995.');
   const start=wide('2001','2001','Antes de Aqua Mendi','La zona de tierra clara junto al estadio anuncia la transformación del recinto. Las piscinas lúdicas aún no han abierto.');
   const now=wide('VERDADERA_URBANA_2026','2026','El complejo desde el aire','Sigue la diagonal de Cervantes. Al oeste están las piscinas de la Fundación Estadio. Al sur del campo se ven los vasos curvos de Aqua Mendi y el óvalo de atletismo.');
+  const foat={src:'fotos/foat1978.jpg',date:'1978',name:'Los frontones en obras',tip:'El pabellón está a la izquierda del aparcamiento y Beti Jai se levanta a su derecha. En esta toma ya hay piscinas municipales. La maqueta de 1974 es anterior a su apertura.',author:'FOAT · Ayuntamiento de Vitoria-Gasteiz',url:refs.polidep[1],view:'vuelta',ref:'José Emilio Gómez Busto · Polideportivo de Mendizorrotza, más de medio siglo de historia en una pieza de parqué, p. 2',kind:'Vista aérea'};
   const snow=pa('99596-01','SCH-PC-24323','1954','Cervantes bajo la nieve','La doble alineación de árboles permite seguir el paseo incluso con nieve. En la maqueta se representa con hojas para comparar las épocas en condiciones similares.','walkway');
   const walk=pa('99703-01','SCH-PC-24523','1959','El paseo desde el Prado','La fotografía se tomó desde la capilla del Prado. Sirve de referencia para el arbolado y la sección del paseo. El encuadre se sitúa más cerca del campo.','walkway');
   const fair=pa('32642-02','SCH-PC-07334','1958','Las barracas en Cervantes','Las fiestas también ocupaban el entorno del campo. La imagen documenta una instalación temporal de 1958, ausente de la escena de 1955.',null);
   const swimming=pa('874880-01','ARB-PP-01197','1959 · aprox.','El Estadio, al otro lado','Los dos vasos pertenecen a la Sociedad Deportiva Estadio. La foto muestra la instalación recién inaugurada. El complejo municipal abrirá en 1976.','fundacion','Fondo Arbosa');
   const plan=pa('34558-01','SCH-PC-19184','Agosto de 1958','El proyecto del Estadio','Reproducción del plano de J. Guinea y E. Apraiz para la Caja Provincial de Ahorros. El documento es posterior a la maqueta de 1955. No representa las piscinas municipales.',null);
-  archivo[1930]=[before,...archivo[1924]];
-  return {1922:[prado,before,snow],1924:[archivo[1924][0],before,walk],1930:[before,walk],1955:[mid,snow,north,fair,plan],1974:[second,swimming,walk],1984:[track,swimming],1993:[early,end,walk],1998:[end,archivo[1998][0],start],2001:[start,swimming],2026:[now,walk,swimming,archivo[2026][1]]}
+  archivo[1930]=[velo,archivo[1924][1],before,archivo[1924][0],archivo[1924][2]];
+  return {1922:[prado,before,snow],1924:[archivo[1924][0],before,walk],1930:[velo,before,walk],1955:[mid,snow,north,fair,plan],1974:[foat,second,swimming,walk],1984:[track,foat,swimming],1993:[early,end,walk],1998:[end,archivo[1998][1],start],2001:[start,archivo[2001][2],swimming],2026:[now,walk,swimming,foat,archivo[2026][1]]}
 })();
 

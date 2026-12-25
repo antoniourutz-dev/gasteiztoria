@@ -22,7 +22,7 @@ const SALA_IDS=['tunelvest','vestuario','duchas','visitante','mixta','prensa','v
 function dentro(){return immersed&&SALA_IDS.includes(tourStop)}
 const fotosSala=[];
 async function cargarFotosSala(){
-  for(const n of ['100900-02.jpg','160192-01.jpg']){const i=new Image();i.src=archivoLocal('fotos/'+n);try{await i.decode();fotosSala.push(i)}catch{}}
+  for(const n of ['alaves060818d.jpg','polideportivo-2016.jpg']){const i=new Image();i.src=archivoLocal('fotos/'+n);try{await i.decode();fotosSala.push(i)}catch{}}
 }
 function interiorModel(){return modeloInterior||(modeloInterior=createInterior())}
 function createInterior(){

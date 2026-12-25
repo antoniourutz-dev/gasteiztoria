@@ -60,6 +60,17 @@ class ModelTests(unittest.TestCase):
         for page in (self.out / 'es/modelos-3d').glob('*.html'):
             self.assertNotRegex(page.read_text(encoding='utf-8'), r'<(?:script|link rel="stylesheet"|img)[^>]*(?:src|href)="https?:')
 
+    def test_every_archive_photo_has_its_copy_and_thumbnail(self):
+        source = '\n'.join((ROOT / 'modelos3d/mendizorrotza/js' / f).read_text(encoding='utf-8')
+                           for f in ('archivo.js', 'lugares.js'))
+        stock = ROOT / 'modelos3d/mendizorrotza/fotos'
+        used = set(re.findall(r"'([\w-]+)\.(?:jpg|png)'", source)) | set(re.findall(r"(?:galeria|pa|air)\('([\w-]+)'", source))
+        used |= {'wide' + name for name in re.findall(r"wide\('(\w+)'", source)}
+        self.assertGreater(len(used), 30)
+        for name in used:
+            for file in (f'{name}.webp', f'{name}-min.webp'):
+                self.assertTrue((stock / file).is_file(), file)
+
     def test_generated_scripts_are_valid(self):
         scripts = sorted((self.out / '3d-assets').glob('modelos-*/**/*.js'))
         self.assertTrue(scripts)

@@ -81,7 +81,7 @@ function layer(el,volume){
   if(el.paused)el.play().catch(()=>{})
 }
 function walkSound(moving){
-  const allowed=ambience&&immersed&&!lightbox.open&&!document.hidden;
+  const allowed=ambience&&immersed&&!proofActive&&!lightbox.open&&!document.hidden;
   const wood=live().year<=1930&&live().year!==1922&&pos[2]>38.74&&mode===2;
   const sound=allowed&&moving&&mode>=2&&!document.hidden;
   const stride=keys.has('shift')?1.33:stroll?.97:1.073;
@@ -94,7 +94,7 @@ function walkSound(moving){
   }
 }
 function ambienceMix(){
-  const active=ambience&&immersed&&!lightbox.open&&!document.hidden;
+  const active=ambience&&immersed&&!proofActive&&!lightbox.open&&!document.hidden;
   const fans=crowd&&live().year!==1922;
   layer(breeze,active?(district||!fans?.74:.127):0);
   layer(soundscape,active&&fans?(district?(tourStop==='cervantes'?.049:.14):.46):0);

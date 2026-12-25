@@ -1,7 +1,7 @@
 let showPhotos=true,photoYear=null,photoIndex=0,viewMatch=null,photoStop=null;
 function nearestPhoto(){
   if(!district||!stopId)return 0;
-  let key=({campo:'facade',cervantes:'walkway',estadio:'fundacion',velo:'wide',pico:'wide'})[stopId];
+  let key=({campo:'facade',cervantes:'walkway',estadio:'fundacion',pabellon:'vuelta',frontones:'vuelta',velo:'ride',pico:'ride'})[stopId];
   if(!key)return 0;
   return Math.max(0,archiveList().findIndex(p=>p.view===key))
 }
@@ -10,15 +10,30 @@ const archiveList=()=>(district?atlasFotos:archivo)[live().year],currentPhoto=()
 // Each view targets the architectural element in its source image.
 // x, y, z, azimuth, elevation, distance, visible width and height in metres.
 const shots={
+  press:[0,1.3,0,PI,.232,57.6,84.5,47.5],
+  turn:[-5,4,0,PI-.72,.11,61,97,68],
+  bench:[-8,1.63,-37,1.014,.016,4.7,6.52,4.89],
+  endview:[-12,3,2,1.04,.082,62,83,56],
+  overhead:[0,9,0,1.53,1.12,356,167,196],
+  ride:[14,3,-70,PI,.175,420,188,89],
+  vuelta:[-42,0,-12,.74,.535,464,409,249],
   walkway:[143,3,-10,-.556,-.023,35,49,32],
   fundacion:[185,2,36,-.57,.62,149,109,66],
+  south:[0,5,0,PI,.28,310,218,122],
+  wood:[-1,3.6,39.3,-1.94,-.056,34,41,20],
   goal:[-48,1.9,0,PI-.18,-.004,27,42,19],
   tower:[0,9.1,-52.1,0,-.177,37,14,17],
   alfa:[0,4,42,-2.58,-.045,53,60,31],
   diagonal:[23,4,32,-2.74,.043,70,111,53],
   north:[6,6,36,PI,.027,65,123,50],
+  aerial84:[0,8,0,-PI+.59,.425,277,204,115],
+  board:[-63.9,7.7,-46.5,.78,-.127,35,23,14],
+  work:[-5,3,-7,.935,.123,83,153,67],
   preferente:[0,5,-11,0,.108,64,150,62],
-  facade:[82,10,-35,1.61,-.225,33,68,33]
+  demolition:[8,5,-46,1.14,.11,58,92,42],
+  corner:[0,5,0,-2.16,.11,66,123,50],
+  facade:[82,10,-35,1.61,-.225,33,68,33],
+  aerial26:[0,7,0,.1,.84,313,216,152]
 };
 // Photo centres measured on a 400 m x 300 m crop. These are visual controls,
 // not survey points. The pitch shifts south slightly after redevelopment.
@@ -136,6 +151,7 @@ function movePrint(k=factor,deltaX=0,deltaY=0){
 }
 function showLight(){
   let p=currentPhoto();
+  $('#photoMatch').hidden=!(p.view==='press'&&immersed);
   touches.clear();shiftX=0;shiftY=0;large.src=archivoLocal(p.src);large.alt=p.name;
   $('#lightYear').textContent=texto('Maqueta de {year}',{year:live().year});
   $('#sequence').textContent=' · '+(photoIndex+1)+' / '+archiveList().length;

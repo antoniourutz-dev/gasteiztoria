@@ -8,20 +8,20 @@ function itinerary(){
   const point=(id,short,name,detail,eye,photo=0)=>points.push({id,short,name,detail,eye,photo});
   points.push(pathPoint(y));
   if(y===2026){
-    point('principal','Principal','Frente a Preferente','Busca el túnel en el centro y las dos líneas de letras blancas que dibujan las butacas de enfrente.',[0,14.55,-56.25,PI,.236]);
-    point('banco','Banquillos','Junto al banquillo','Entre el área técnica y el túnel apenas quedan unos pasos. Gira a la derecha para mirar hacia el campo.',[-4.1,1.7,-34.2,.993,-.014]);
-    point('grada','Preferente','Bajo la cubierta','Camina por el pasillo de Preferente. Enfrente, la cubierta de Principal deja la vista libre de columnas.',[-18.7,5.97,45.92,-.22,.028]);
-    point('porteria','Portería','El fondo de Polideportivo','Mira detrás de la red. Las cuatro cifras blancas recuerdan el año de fundación del Deportivo Alavés.',[-39.36,1.68,-7.2,2.025,-.103]);
+    point('principal','Principal','Frente a Preferente','Desde lo alto de la Principal puedes comparar la vista con una fotografía del estadio.',[0,14.55,-56.25,PI,.236],3);
+    point('banco','Banquillos','Junto al banquillo','Entre el área técnica y el túnel apenas quedan unos pasos. Gira a la derecha para mirar hacia el campo.',[-4.1,1.7,-34.2,.993,-.014],5);
+    point('grada','Preferente','Bajo la cubierta','Camina por el pasillo de Preferente. Enfrente, la cubierta de Principal deja la vista libre de columnas.',[-18.7,5.97,45.92,-.22,.028],6);
+    point('porteria','Portería','El fondo de Polideportivo','Mira detrás de la red. Las cuatro cifras blancas recuerdan el año de fundación del Deportivo Alavés.',[-39.36,1.68,-7.2,2.025,-.103],4);
   }else if(y!==1922){
     point('grada','Grada',old?'Bajo el alero':'Desde la grada',
       old?'Recorre el pasillo de madera y baja al campo por las escaleras de los extremos.':'Sigue con la mirada el borde de la cubierta y el dibujo de las filas de enfrente.',
-      old?[-13,3.98,43.9,-.879,.048]:[...standPos(ix),0,.103]);
+      old?[-13,3.98,43.9,-.879,.048]:[...standPos(ix),0,.103],y===1930?3:0);
     point('cesped','Césped','Frente a la tribuna',
       old?'Desde esta banda se ve qué parte del público podía resguardarse de la lluvia.':'Cruza el centro del campo y acércate a la otra banda.',
-      [-2,1.67,-28,-2.91,old?-.037:-.092],y===1930?2:y===1924?1:0);
+      [-2,1.67,-28,-2.91,old?-.037:-.092],y===1930?4:y===1924?2:0);
     point('porteria','Portería','La línea de fondo',
       old?'Detrás de la red, los primeros espectadores se apoyan en la valla.':'Camina hasta el área pequeña y gira para ver el campo desde la portería.',
-      [-37,1.66,17,.76,-.044],y===1930?1:0)
+      [-37,1.66,17,.76,-.044],old?1:0)
   }
   const ids=y===1922?['campo','cervantes']:y===1924?['campo','cervantes']:y<1984?['velo','cervantes']:['piscinas','cervantes'];
   if(y===1930)ids.push('villas','campo');
@@ -46,6 +46,7 @@ function goToStop(s){
   if(s.id!=='asiento'){miAsiento=null;asientoActual=null}
   finishPath();if(live().year<1974&&weather===2)weather=0;tourStop=s.id;viewer.classList.toggle('enAsiento',s.id==='asiento');district=!s.eye;stopId=district?s.id:'';
   idle();reset(district?3:tourStop==='asiento'||tourStop==='principal'||tourStop==='grada'&&live().year>1930&&live().year!==2026?1:2);
+  $('#lensButton').hidden=tourStop!=='principal';
   if(district)standingAt(areaSpot());
   else{pos=s.eye.slice(0,3);yaw=s.eye[3];pitch=s.eye[4]}
   $('#yearLabel').textContent=live().year;
@@ -53,7 +54,7 @@ function goToStop(s){
   $('#steering').textContent=tourStop==='asiento'?'Arrastra para mirar · Rueda para acercarte':mode===1?'Arrastra para mirar · Zoom con la rueda':matchMedia('(pointer:coarse)').matches?'Arrastra para mirar · Usa el mando para caminar':'Arrastra para mirar · Camina con las flechas o WASD';
   viewer.classList.toggle('sala',dentro());
   for(let b of $$('#route button[data-stop]'))pressed(b,b.dataset.stop===tourStop);
-  showPhoto(district?nearestPhoto():s.photo);
+  showPhoto(tourStop==='villas'?1:district?nearestPhoto():s.photo);
   lightButton();matchButton();controlSound();requestDraw();
   if(s.id!=='asiento')guardarVista(null,'','#'+live().year+'/visita/'+s.id);
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
@@ -63,7 +64,7 @@ function goToStop(s){
 }
 function endVisit(){
   hideTime();
-  finishPath();
+  finishPath();if(proofActive)stopProof();
   immersed=false;showPhotos=true;ambience=false;weather=0;tourStop='';photoYear=null;miAsiento=null;asientoActual=null;viewer.classList.remove('sala','enAsiento');
   controlSound();viewer.classList.remove('immersive','overcast','moving','clearView','floodlit');idle()
 }
@@ -165,3 +166,18 @@ function walkToday(X,Z){
   }
   pos[1]=concourse?5.97:1.68+.037*clamp((-pos[2]-35.34)*2,0,1)
 }
+let proofActive=false;
+const wipe=$('#wipe'),testigo=$('#testigo');
+function startProof(){
+  if(travelling)exitTime();
+  finishPath();if(lightbox.open)lightbox.close();
+  idle();proofActive=true;testigo.hidden=false;viewer.classList.add('proofMode');
+  wipe.value=50;wipe.oninput();wipe.focus();controlSound();requestDraw()
+}
+function stopProof(){
+  proofActive=false;testigo.hidden=true;viewer.classList.remove('proofMode');
+  controlSound();requestDraw();if(!$('#lensButton').hidden)$('#lensButton').focus();else $('#original').focus()
+}
+wipe.oninput=()=>testigo.style.setProperty('--divide',wipe.value+'%');
+$('#exitWipe').onclick=stopProof;
+$('#photoMatch').onclick=$('#lensButton').onclick=startProof;

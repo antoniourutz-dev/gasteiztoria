@@ -518,33 +518,35 @@ dialog{position:fixed;inset:0 0 0 auto;overflow:auto;max-height:none;max-width:m
 .period:focus-within{outline:2px solid #fff;outline-offset:3px}
 #when{appearance:none;position:absolute;inset:0;width:100%;height:100%;opacity:0}
 #when option{color:#172e47;background:white}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+#lensButton{color:white;pointer-events:auto;gap:8px;min-height:37px;padding:0 14px;margin-top:10px;background:#0d27467a;border:1px solid #ffffff70;backdrop-filter:blur(8px);border-radius:24px;font-size:.81rem}
+#lensButton:hover{background:#0b396c}
+#lensButton svg,#exitWipe svg,#photoMatch svg{width:17px;height:17px}
+#lensButton[hidden],#testigo[hidden],#matchDay[hidden],#photoMatch[hidden]{display:none}
+.proofMode #tourUI,.proofMode .walk,.proofMode header{display:none!important}
+#testigo{position:absolute;inset:0;z-index:12;overflow:hidden;color:white;--divide:50%}
+#testigo img{display:block;width:100%;height:100%;object-fit:cover;clip-path:inset(0 calc(100% - var(--divide)) 0 0);user-select:none;pointer-events:none}
+#division{position:absolute;left:var(--divide);top:0;bottom:0;background:#fff;width:2px;box-shadow:0 0 5px #0005}
+#division i{position:absolute;top:50%;left:0;transform:translate(-50%,-50%);border-radius:50%;height:50px;width:50px;background:#fbfdff;box-shadow:0 4px 18px #0004;display:grid;place-items:center;white-space:nowrap;color:#153a66;font-weight:600;font-size:1.5rem;line-height:1}
+#wipe{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:ew-resize;touch-action:none}
+.legendFlags,.proof{display:flex;position:absolute;left:0;right:0;justify-content:space-between;align-items:center;gap:15px;pointer-events:none;padding:var(--g)}
+.legendFlags{top:0}
+.legendFlags span{padding:9px 16px;border-radius:22px;background:#082446bd;font-size:.86rem;font-weight:600}
+.proof{bottom:0;background:linear-gradient(transparent,#05131eeb);padding-top:6vh}
+.proof b{font:600 clamp(1.45rem,3vw,2.77rem)/1.1 var(--gt-serif);display:block;margin-bottom:8px}
+.proof small{font-size:.8rem}
+.proof a,.proof button{pointer-events:auto}
+.proof a{color:white}
+.proof button{color:#142840;border-radius:22px;font-size:.85rem}
+#photoMatch{padding:0 11px;background:#285399;color:white}
 @media(min-width:841px) and (max-width:950px){.tourBar #matchDay span{display:none}.tourBar #matchDay{padding:0;width:42px}}
-@media(max-width:700px){
+@media(max-width:700px){.proof small{font-size:.73rem}.proof button{padding:0 13px}.proof button svg{display:none}
  .tourBar #matchDay span{display:none}.period{min-height:24px}#locationTitle{margin-top:.065em}
-
+ #panorama:has(#lensButton:not([hidden])) #locationInfo{display:none}
+ #lensButton{margin-top:5px}
 }
 @media(max-width:430px){.tourBar #allYears svg{display:block}.tourBar #allYears strong{display:none}.tourBar button#allYears{padding:0;width:37px}.immersive .tourBar{gap:4px}}
 @media(max-width:367px){#viewer.immersive .brand img{display:none}.immersive .tourBar{gap:3px}.tourBar button#allYears{width:33px}}
+@media(max-height:570px){#lensButton{margin-top:5px;min-height:30px;font-size:.74rem}.proof small{font-size:.66rem}.proof b{font-size:1.41rem}}
 .openingFrame{display:none}
 .opening .openingFrame{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;background:radial-gradient(ellipse at 50% 40%,#1f4875,#0a1a2e 80%);z-index:90;color:white}
 .openingFrame b{font:800 clamp(2.1rem,6vw,4.65rem)/1 var(--gt-serif);letter-spacing:-.02em;text-transform:uppercase}
@@ -559,7 +561,7 @@ dialog{position:fixed;inset:0 0 0 auto;overflow:auto;max-height:none;max-width:m
 #stopwalk:after{content:'';position:absolute;bottom:0;left:0;width:var(--avance,0);background:#90d3ff;height:3px}
 #stopwalk[hidden]{display:none}
 #viewer.strolling #tourUI,#viewer.strolling .walk,#viewer.strolling header{display:none!important}
-@media(max-width:700px){#autowalk{font-size:.68rem;min-height:30px;padding:0 9px;gap:5px}.journey{gap:6px;letter-spacing:.115em}}
+@media(max-width:700px){#autowalk{font-size:.68rem;min-height:30px;padding:0 9px;gap:5px}.journey{gap:6px;letter-spacing:.115em}#panorama:has(#lensButton:not([hidden])) #autowalk{display:none}}
 @media(max-width:399px){.journey i{display:none}.journey{font-size:.58rem;letter-spacing:.075em;gap:5px}#autowalk{padding:0 7px;font-size:.64rem;gap:4px}}
 @media(max-width:359px){#autowalk{font-size:0;gap:0;min-width:30px}.journey{max-width:calc(100vw - 120px)}}
 #halo{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen}
@@ -638,6 +640,8 @@ dialog#seatDialog{inset:0;margin:auto;height:fit-content;max-width:none;border:0
 @media(max-width:470px){
  .journey{gap:5px}
  #timeJump{width:34px;padding:0;gap:0}#timeJump small{display:none!important}
+ #panorama:has(#lensButton:not([hidden])) #timeJump{width:auto;padding:0 12px;gap:5px}
+ #panorama:has(#lensButton:not([hidden])) #timeJump small{display:inline!important}
 }
 @media(max-width:355px){#timeControls button{padding:0 7px;font-size:.72rem}.journey #autowalk{font-size:.64rem;gap:4px;padding:0 6px}}
 @media(max-height:520px){

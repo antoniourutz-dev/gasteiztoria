@@ -46,6 +46,7 @@
         <h2 id="locationTitle"></h2>
         <p id="locationInfo"></p>
         <div id="seatNav" role="group" aria-label="Cambiar de asiento"><button id="changeSeat" data-icon="seat">Elegir otro</button><button id="seatLeft" data-icon="prev" aria-label="Asiento de la izquierda" title="Asiento de la izquierda"></button><button id="seatRight" data-icon="next" aria-label="Asiento de la derecha" title="Asiento de la derecha"></button><button id="seatDown" aria-label="Una fila más abajo">Fila −</button><button id="seatUp" aria-label="Una fila más arriba">Fila +</button></div>
+        <button id="lensButton" data-icon="compare" hidden>Comparar con la foto</button>
       </div>
       <div class="tripFoot">
         <nav id="route" aria-label="Paradas del recorrido"></nav>
@@ -64,6 +65,14 @@
         <button id="leaveTime" data-icon="walk" aria-label="Caminar desde aquí" title="Caminar desde aquí"><span>Caminar desde aquí</span></button>
       </div>
       <nav id="timeDates" aria-label="Cambiar de época sin mover la cámara"></nav>
+    </section>
+    <section id="testigo" hidden aria-label="Comparación fotográfica">
+      <img src="{{recursos}}fotos/alaves060818d.webp" loading="lazy" draggable="false" alt="Vista real de Preferente desde la tribuna Principal">
+      <div id="division"><i>‹ ›</i></div>
+      <input id="wipe" aria-label="Porcentaje de fotografía original" type="range" min="0" max="100" value="50">
+      <div class="legendFlags"><span>Fotografía</span><span>Modelo 3D</span></div>
+      <div class="proof"><div><b>Desde la tribuna Principal</b><small>Encuadre aproximado · <a target="_blank" rel="noopener noreferrer" href="https://espanaestadios.com/2018/08/06/vitoria-mendizorroza/">Estadios de España</a> · Sin fecha</small></div>
+      <button id="exitWipe" data-icon="close">Volver</button></div>
     </section>
     <button id="stopwalk" data-icon="pause" hidden>Detener paseo</button>
     <audio loop preload="none" src="{{recursos}}materia/estadio.mp3" id="soundscape"></audio>
@@ -136,6 +145,7 @@
       <button class="icon" id="shrink" data-icon="minus" aria-label="Alejar foto"></button>
       <button id="natural" title="Ajustar a la ventana">100 %</button>
       <button class="icon" id="grow" data-icon="plus" aria-label="Acercar foto"></button>
+      <button id="photoMatch" data-icon="compare" aria-label="Comparar con el modelo 3D" hidden>3D</button>
       <button class="icon" id="exitPhoto" data-icon="close" aria-label="Cerrar la fotografía" autofocus></button>
     </div>
   </div>

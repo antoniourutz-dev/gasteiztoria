@@ -72,7 +72,7 @@ function stagePlayers(m,t){
 }
 let motionTimer=0,sceneTime=0;
 function animateScene(m){
-  const moving=immersed&&!document.hidden&&!lightbox.open&&!dialog.open&&!reduceMotion.matches;
+  const moving=immersed&&!document.hidden&&!lightbox.open&&!proofActive&&!dialog.open&&!reduceMotion.matches;
   const active=moving&&!district&&crowd&&live().year!==1922;
   sceneTime=moving?performance.now()*.001:0;
   stagePlayers(m,active?sceneTime:null);
