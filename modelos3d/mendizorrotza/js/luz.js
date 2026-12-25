@@ -9,7 +9,7 @@ async function loadFinishes(){
  site.src=archivoLocal('fotos/wideVERDADERA_URBANA_2026.jpg');
  site.decode().then(()=>{basePhoto=site;if(ready&&getYear(ix)===2026&&!mode)requestDraw()}).catch(()=>{});
  await Promise.all(finishes.slice(1).map(async(name,k)=>{
-  if(name==='ramaje'){const c=dibujarRamaje();films[k+1]=c;pixels[k+1]=new Uint32Array(c.getContext('2d').getImageData(0,0,512,512).data.buffer);return}
+  if(name==='ramaje'){const c=dibujarRamaje();films[k+1]=c;if(!render.hd)pixels[k+1]=new Uint32Array(c.getContext('2d').getImageData(0,0,512,512).data.buffer);return}
   const img=new Image();img.src=archivoLocal(name==='acceso'?'fotos/actual.jpg':'materia/'+name+'.webp');
   const c=document.createElement('canvas');c.width=c.height=512;
   const g=c.getContext('2d',{willReadFrequently:true});
@@ -23,7 +23,7 @@ async function loadFinishes(){
       }
     }else g.drawImage(img,0,0,512,512)}
   catch(e){g.fillStyle='#a7a7a7';g.fillRect(0,0,512,512);console.warn(name,e)}
-  films[k+1]=c;pixels[k+1]=new Uint32Array(g.getImageData(0,0,512,512).data.buffer)
+  films[k+1]=c;if(!render.hd)pixels[k+1]=new Uint32Array(g.getImageData(0,0,512,512).data.buffer)
  }))
 }
 // A spray of plane-tree leaves on fine twigs, drawn once at start-up.

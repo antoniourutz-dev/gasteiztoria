@@ -91,9 +91,9 @@ function makePeople({year,pt,face,finish,tint,beam,box,local}){
     }
   }
   function torso(y,h,lean,color,w,smart,n=8){
-    const row=[[y,w*.91,.141,.02],[y+.21,w*.862,.136,-lean*.4],[h-.19,w,.127,-lean],[h-.124,.092,.094,-lean]];
+    const row=[[y,w*.86,.132,.02],[y+.21,w*.80,.128,-lean*.4],[h-.27,w*.95,.133,-lean],[h-.20,w*.93,.121,-lean],[h-.155,w*.72,.104,-lean],[h-.125,w*.42,.082,-lean],[h-.10,.062,.066,-lean]];
     const at=(i,k)=>{let [Y,W,D,Z]=row[k];return pt(W*sin(i*2*PI/n),Y,Z+D*cos(i*2*PI/n))};
-    for(let j=1;j<=3;j++)for(let i=0;i<n;i++)face(at(i,j-1),at(i+1,j-1),at(i+1,j),at(i,j),color,null,.63+j*.10+.121*cos(i*2*PI/n+1.3));
+    for(let j=1;j<row.length;j++)for(let i=0;i<n;i++)face(at(i,j-1),at(i+1,j-1),at(i+1,j),at(i,j),color,null,.70+Math.min(j,3)*.08+.121*cos(i*2*PI/n+1.3));
     if(smart){
       face(pt(-.072,h-.126,-lean-.11),pt(.072,h-.126,-lean-.11),pt(0,h-.409,-lean-.142),null,0xe3dbc8);
       for(let s of [-1,1])face(pt(s*.067,h-.121,-lean-.11),pt(s*.127,h-.201,-lean-.127),pt(s*.1,h-.207,-lean-.139),pt(0,h-.404,-lean-.148),color,null,1.34);
@@ -124,11 +124,27 @@ function makePeople({year,pt,face,finish,tint,beam,box,local}){
       if(detail)ellipsoid(shoe[0],shoe[1]-.02,shoe[2]-.057,.072,.054,.123,0x2d2623,5);
       const hand=up?[s*.237,h+.259,-lean-.19]:handAtChin&&s===1?[.031,h-.073,-lean-.154]:[s*.093,y+.156,-.399];
       const elbow=[s*.211,up?h-.003:y+.19,-lean-.103];
-      limb([s*(broad-.043),h-.183,-lean],elbow,.072,.061,suit);limb(elbow,hand,.061,.043,suit);
+      ellipsoid(s*(broad-.04),h-.222,-lean,.073,.073,.077,suit,detail?8:6);limb([s*(broad-.036),h-.225,-lean],elbow,.071,.058,suit);limb(elbow,hand,.061,.043,suit);
       if(detail)ellipsoid(...hand,.044,.061,.045,skin[id],5)
     }
   }
-  return {seated,portrait,limb,ellipsoid,skin,torso,who}
+  // A spectator on his feet, looking down the terrace at the pitch.
+  function standing(y,seed,early){
+    let state=seed>>>0;
+    const rnd=()=>((state=Math.imul(state,1664525)+1013904223>>>0)/4294967296);
+    const id=who(Math.floor(91*rnd())),woman=id===2||id===5,suit=select(early?coat:tops,Math.floor(rnd()*122));
+    const legs=select([0x323640,0x3e3931,0x484441,0x5d5044,0x293345],state>>>5),h=y+1.5+.1*rnd()-(woman?.07:0),turn=(rnd()-.5)*.9;
+    const hat=early?(woman?3:select([1,1,2,1,0,1],state>>>4)):0,arms=rnd()<.4;
+    for(let s of [-1,1]){
+      limb([s*.09,y+.93,0],[s*.1,y+.08,.01],.1,.06,legs,6);ellipsoid(s*.105,y+.05,-.05,.055,.05,.13,0x2d2623,5);
+      ellipsoid(s*.15,h-.222,-.03,.073,.073,.077,suit,6);
+      const elbow=[s*.23,h-.47,-.02],hand=arms?[s*.04,h-.42,-.25]:[s*.22,h-.72,-.09];
+      limb([s*.16,h-.225,-.03],elbow,.071,.058,suit,6);limb(elbow,hand,.06,.043,suit,6);ellipsoid(...hand,.04,.055,.042,skin[id],5)
+    }
+    torso(y+.86,h,.03,suit,woman?.175:.195,early&&!woman,8);
+    limb([0,h-.181,-.03],[0,h-.047,-.06],.066,.058,skin[id],6);portrait(0,h,-.066,id,turn,hat,true,-.06,.97)
+  }
+  return {seated,standing,portrait,limb,ellipsoid,skin,torso,who}
 }
 
 // A small, continuously populated stretch of the tree-lined paseo. Its
@@ -150,20 +166,21 @@ function promenade({year,people,local,cursor,box,beam,face,pt}){
     local(a,x,z);
     for(let k of [-1,1]){
       const thigh=cursor();
-      limb([.096*k,.971,.004],[.102*k,.531,-.01],.105,.084,legs,7);
+      limb([.096*k,.971,.004],[.102*k,.531,-.01],.102,.074,legs,9);
       const shin=cursor();
-      limb([.102*k,.557,-.01],[.11*k,.099,.009],.084,.071,legs,7);
+      limb([.102*k,.557,-.01],[.11*k,.099,.009],.075,.058,legs,9);
       const shoe=cursor();
       ellipsoid(.11*k,.084,-.043,.082,.062,.141,0x332a23,7);
       walker.legs.push([thigh,shin,shoe,cursor(),k]);
       const arm=cursor();
-      limb([.179*k,h-.185,-.04],[.234*k,h-.46,-.005],.083,.062,coat,7);
-      limb([.234*k,h-.435,-.005],[.237*k,h-.709,-.09],.063,.052,coat,7);
-      ellipsoid(.235*k,h-.728,-.103,.044,.089,.056,skin[id],6);
+      ellipsoid(.168*k,h-.222,-.04,.073,.074,.077,coat,9);
+      limb([.172*k,h-.225,-.04],[.212*k,h-.47,-.005],.071,.056,coat,9);
+      limb([.212*k,h-.455,-.005],[.218*k,h-.715,-.09],.057,.043,coat,9);
+      ellipsoid(.217*k,h-.745,-.105,.036,.078,.046,skin[id],7);
       walker.arms.push([arm,cursor(),k,h-.19])
     }
     walker.body=cursor();
-    torso(early?.796:.907,h,.043,coat,f?.187:.212,early&&!f,10);
+    torso(early?.796:.907,h,.043,coat,f?.187:.212,early&&!f,14);
     if(early&&f){
       limb([0,.931,0],[0,.488,0],.176,.192,coat,12)
     }else if(!early&&i%3!==0){

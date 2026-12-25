@@ -35,12 +35,17 @@ function icon(k){return '<svg viewBox="0 0 24 24" fill="'+(['pause','play'].incl
 $$('[data-icon]').forEach(el=>el.insertAdjacentHTML('afterbegin',icon(el.dataset.icon)));
 const stage=$('#world'),viewer=$('#viewer'),dialog=$('#article'),marks=$('#marks'),rail=$('#rail');let canvas=$('#scene');
 let render;
-try{render=makeGL(canvas);if(render){const real=makeHD(canvas.getContext('webgl2'));if(real){const flat=render;render={hd:true,free(m){real.free(m);flat.free(m)},render(c,p){real.render(c,p,basePhoto)}}}}}catch(err){console.warn('Controlador WebGL incompatible',err)}
+function abrirMotor(){
+  const flat=makeGL(canvas),real=flat&&makeHD(canvas.getContext('webgl2'));
+  return real?{hd:true,ritmo:real.ritmo,free(m){real.free(m);flat.free(m)},render(c,p){real.render(c,p,basePhoto)}}:flat
+}
+try{render=abrirMotor()}catch(err){console.warn('Controlador WebGL incompatible',err)}
 if(!render){
   const fresh=canvas.cloneNode(true);
   canvas.replaceWith(fresh);canvas=fresh;render=makeCPU(canvas)
 }
 let ix=stages.length-1,district=false,stopId="",crowd=false,left=1,roof=true,comparison=false,fraction=.5,mode=0,playTimer,guideTimer,frame=0,still=0,quality=false,ready=false;
+let ciclo=false;
 let pos=[0,0,0],yaw=.57,pitch=.625,zoom=1,focus=null,drag=new Map(),dx=0,dz=0,keys=new Set(),then=0;
 const years=$('#years'),cache=new Map();
 const live=()=>stages[ix],getYear=j=>stages[j].year;
@@ -185,7 +190,9 @@ function draw(){
   if(!ready)return;
   let W=stage.clientWidth,H=stage.clientHeight;
   const top=typeof maxima!=='undefined'&&maxima&&quality&&!render.soft;
-  const f=Math.min(top?3:quality?(render.soft?2.45:2):render.soft?.72:1.5,Math.sqrt((top?8300000:quality?(render.soft?2650000:3650000):render.soft?332000:1470000)/(W*H)));
+  // Moving scenes redraw all the time: touch devices keep a lighter picture meanwhile.
+  const aire=render.hd&&TACTIL&&ciclo&&quality&&!top?.62:render.hd&&!quality?render.ritmo():1;
+  const f=aire*Math.min(top?3:quality?(render.soft?2.45:2):render.soft?.72:1.5,Math.sqrt((top?8300000:quality?(render.soft?2650000:3650000):render.soft?332000:1470000)/(W*H)));
   const w=Math.round(W*f),h=Math.round(H*f),cut=comparison?Math.round(fraction*w):0;
   if(w!==canvas.width||h!==canvas.height){canvas.width=w;canvas.height=h}
   const camera=buildCamera(ix,w,h,f);camera.near=!!mode;
@@ -430,6 +437,26 @@ $('#read').onclick=()=>story();
 $('#help').onclick=()=>sheet('<div class="kicker">Guía de la visita</div><h2>Mendizorrotza en el tiempo</h2><h3>Elige una fecha</h3><p>Pulsa un año para cambiar de época. El botón de reproducción inicia el recorrido completo en 1922. Abre «Ver historia» para consultar los relatos, las fuentes y el modelo 3D descargable de cada año.</p><h3>Mover y ampliar la imagen</h3><p>Arrastra para girar. Para desplazar la maqueta, usa el botón de la cruz de flechas, el botón derecho del ratón, Mayús mientras arrastras, las flechas del teclado o dos dedos en el móvil. La rueda amplía hacia donde apunta el cursor. El botón de la estrella dibuja la imagen con más detalle cuando se queda quieta.</p><h3>Tu asiento y los interiores</h3><p>Pulsa Asiento para elegir sector, fila y butaca, o elígela en la propia maqueta. En 2026, el selector Interiores abre los vestuarios, la zona mixta, la sala de prensa, la Sala VIP, los palcos y Presidencia.</p><h3>Del campo al barrio</h3><p>En Entorno, toca un nombre o elige un lugar en el desplegable. Pulsa A pie para situarte a la altura de una persona. Puedes cambiar de año sin abandonar el lugar. Cuando deja de existir la instalación, se recupera la vista general.</p><p>El icono de dos personas activa o desactiva el ambiente de partido. La afición y las alineaciones son ilustrativas. La descarga incluye el barrio y lo que hayas decidido mostrar.</p><h3>Consulta el archivo</h3><p>El año grande corresponde a la maqueta. Cada imagen conserva la fecha o el intervalo que ofrece su fuente. Pulsa una miniatura para cambiar de foto y la imagen grande para ampliar, ver los créditos y consultar el original.</p><p>«Encuadrar 3D» acerca la cámara al mismo motivo. Con una ortofoto, «Superponer» permite fundir la vista en planta con la foto aérea. La alineación se estima a partir del campo y su orientación. Las diferencias de escala y posición no son una medida de los cambios reales.</p><h3>Explora la maqueta</h3><p>Arrastra para girar o inclinar. Acerca la imagen con la rueda, con dos dedos o con los botones + y −. Los puntos azules explican los detalles. El botón de capas oculta o muestra las cubiertas.</p><h3>Entra en el campo</h3><p>Elige Grada, Césped o Exterior. Arrastra para mirar a tu alrededor. En el campo y el paseo, utiliza el mando circular, las flechas o las teclas W, A, S y D para caminar. Pulsa Estadio para volver.</p><h3>Compara dos momentos</h3><p>Selecciona un año para cada lado y arrastra el separador. Ambos modelos comparten el encuadre. La línea de tiempo controla el lado derecho.</p><h3>Viajar en el tiempo</h3><p>El reloj abre tres vistas. Elige Tribuna, General o Cervantes y pulsa los años para comparar sin cambiar el encuadre. Arrastra para mirar, usa las flechas izquierda y derecha para cambiar de año y pulsa «Caminar desde aquí» para seguir a pie. El encuadre se refiere al terreno de juego de cada etapa. Su centro y su altura han cambiado con las obras.</p><h3>La visita inmersiva</h3><p>Elige una parada en la franja inferior. Pulsa el año para viajar en el tiempo desde allí. En la primera parada de cada época puedes iniciar un paseo automático. Toca la imagen o pulsa Esc para pararlo y seguir desde ese punto. Para caminar por la banda o por el barrio, usa el mando, las flechas o WASD. Mantén Mayús para ir más rápido. En el banco de la grada puedes girar la vista y acercarte. En 1924 y 1930 también puedes caminar por el pasillo y bajar por las escaleras laterales hasta la banda. Haz doble clic sobre el paisaje para ocultar o recuperar los controles. Pulsa Esc o Todas las épocas para volver a la maqueta.</p><p class="note">El altavoz activa el ambiente y los pasos. El botón del sol alterna entre tarde y cielo cubierto. A partir de la escena de 1974 también puedes encender los focos de noche. En 2026, pulsa Principal y luego «Comparar con la foto» para deslizar la imagen original sobre el campo. La perspectiva es aproximada.</p><p class="note">Parte de las texturas y los dos cielos son muestras fotográficas contemporáneas de <a href="https://polyhaven.com/" target="_blank" rel="noopener noreferrer">Poly Haven · CC0</a>. La luz, los colores, los pases y el ambiente sonoro son recreaciones. Las fotografías históricas indican la procedencia y, cuando se conoce, la fecha.</p>'+materialSources()+'<h3>Cómo se hizo</h3><p class="note">Recreación independiente del estadio de Vitoria-Gasteiz. Se han usado descripciones, fotografías y medidas publicadas para interpretar sus volúmenes. Sin levantamiento topográfico de las distintas épocas, el entorno y muchos detalles se han simplificado. El archivo GLB conserva las cubiertas tal como las tengas en pantalla.</p><button class="primary" id="start">'+icon('play')+'Recorrer las diez épocas</button>');
 $('#copy').addEventListener('click',e=>{if(e.target.closest('#start')){dialog.close();$('#play').click()}});
 new ResizeObserver(()=>requestDraw()).observe(stage);
+/* Phones and tablets take the graphics memory back when the page goes to the
+   background. Everything is rebuilt on return; if the browser does not give it
+   back, the page reloads at the same place, once a minute at most. */
+let rescate=0;
+function recargar(){
+  if(document.hidden||!render.hd||!canvas.getContext('webgl2').isContextLost())return;
+  let antes=0;try{antes=+sessionStorage.getItem('mendi-rescate')||0;if(Date.now()-antes>60000)sessionStorage.setItem('mendi-rescate',Date.now())}catch{return}
+  if(Date.now()-antes>60000)location.reload();else guide('La imagen 3D se ha detenido. Vuelve a cargar la página.',60000)
+}
+canvas.addEventListener('webglcontextlost',e=>{
+  e.preventDefault();if(!render.hd)return;ready=false;cancelAnimationFrame(frame);frame=0;clearTimeout(motionTimer);clearTimeout(still);
+  guide('Recuperando la imagen…',60000);clearTimeout(rescate);rescate=setTimeout(recargar,3500)
+});
+canvas.addEventListener('webglcontextrestored',()=>{
+  clearTimeout(rescate);
+  for(const m of [...cache.values(),modeloInterior])if(m){delete m.gpu;delete m.hd}
+  try{render=abrirMotor()}catch(err){console.warn('Sin recuperación',err);location.reload();return}
+  guide('');ready=true;requestDraw()
+});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&render.hd&&canvas.getContext('webgl2').isContextLost()){clearTimeout(rescate);rescate=setTimeout(recargar,1500)}});
 document.addEventListener('DOMContentLoaded',()=>Promise.allSettled([cargarFotosSala(),document.fonts.load('800 60px Barlow'),document.fonts.ready,loadFinishes()]).then(()=>{ready=true;openChapter()}));
 function openChapter(){
   if(immersed)endVisit();

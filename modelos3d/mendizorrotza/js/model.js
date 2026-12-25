@@ -106,29 +106,30 @@ function createModel(year,roof=true,crowd=true){
       face(b[i],b[j],bottom,null,c,null,.53+.11*d)
     }
   }
-  // Volumetric crown for the present-day trees: leaf sprays distributed over
+  // Volumetric crown: leaf sprays distributed over
   // several overlapping lobes, each facing outwards from its own centre.
-  function arbol(x,z,H,level){
-    const R=H*(.27+rand()*.07),trunk=H*.017,lean=(rand()-.5)*H*.05,base=pt(x,level,z);
+  function arbol(x,z,H,level,pop=false,simple=false){
+    const R=H*(pop?.125+rand()*.03:.27+rand()*.07),trunk=H*.017,lean=(rand()-.5)*H*.05,base=pt(x,level,z);
     const hue=pick([0xd6e4c4,0xc8dcb6,0xe4e4b2,0xbdd2ac,0xeedf9c,0xd0deb0,0xe9cf86]);
     finish(5,()=>{
       const n=8,ring=(h,r,i)=>pt(x+lean*h/H+cos(i*2*PI/n)*r,level+h,z+sin(i*2*PI/n)*r);
       const p=[[0,1.8],[.04,1.15],[.3,.9],[.62,.5]];
       for(let j=1;j<4;j++)for(let i=0;i<n;i++)face(ring(p[j][0]*H,p[j][1]*trunk,i),ring(p[j-1][0]*H,p[j-1][1]*trunk,i),ring(p[j-1][0]*H,p[j-1][1]*trunk,i+1),ring(p[j][0]*H,p[j][1]*trunk,i+1),0x8d7f70,[i/n,-p[j][0]*H*.7,(i+1)/n,-p[j-1][0]*H*.7])
     });
-    const lobes=[];const L=6;
+    const lobes=[];const L=simple?4:6;
     for(let i=0;i<L;i++){
-      const a=i*2.4+base[0],q=i===0?0:R*.56,h=i===0?.80:.50+.075*i;
-      lobes.push([x+lean+cos(a)*q,level+H*h,z+sin(a)*q,R*(.62+.12*rand())]);
+      // Poplars stack their lobes along the trunk; the rest open out around it.
+      const a=i*2.4+base[0],q=pop?R*.22:i===0?0:R*.56,h=pop?.30+.60*i/(L-1):i===0?.80:.50+.075*i*(simple?1.5:1);
+      lobes.push([x+lean+cos(a)*q,level+H*h,z+sin(a)*q,R*(pop?1.12-.52*(i/(L-1))**2:simple?.74+.12*rand():.62+.12*rand())]);
       if(i)finish(5,()=>beam(x+lean*.4,level+H*(.27+.05*i),z,x+lean+cos(a)*q*.8,level+H*h-R*.15,z+sin(a)*q*.8,trunk*.42,0x8d7f70))
     }
     for(const [X,Y,Z,r] of lobes){
-      const M=H>10?19:16,off=rand()*6;
+      const M=simple?9:H>10?19:16,off=rand()*6,alto=pop?H*.13/r:.86;
       for(let i=0;i<M;i++){
         const u=1-(i+.5)/M*1.72,s=Math.sqrt(Math.max(0,1-u*u)),a=i*2.39996+off;
-        const n=[s*cos(a),u,s*sin(a)],k=r*(.74+.26*rand()),c=[X+n[0]*k,Y+n[1]*k*.86,Z+n[2]*k];
+        const n=[s*cos(a),u,s*sin(a)],k=r*(.74+.26*rand()),c=[X+n[0]*k,Y+n[1]*k*alto,Z+n[2]*k];
         // Local axes tilted at random so that no two sprays are parallel.
-        const t=rand()*.9-.45,w=r*(.62+.2*rand()),sp=rand()*6.28;
+        const t=rand()*.9-.45,w=r*(simple?.84+.2*rand():.62+.2*rand()),sp=rand()*6.28;
         let e=[-n[2]+t*n[1],-t*n[0],n[0]+.001],l=Math.hypot(...e);e=e.map(v=>v/l);
         const f=[n[1]*e[2]-n[2]*e[1],n[2]*e[0]-n[0]*e[2],n[0]*e[1]-n[1]*e[0]];
         const A=e.map((v,q)=>v*cos(sp)+f[q]*sin(sp)),B=e.map((v,q)=>-v*sin(sp)+f[q]*cos(sp));
@@ -141,7 +142,7 @@ function createModel(year,roof=true,crowd=true){
   // Real branch volumes sit at different depths and elevations. Leaves are
   // cut out in the sun pass as well as in the camera pass.
   function tree(x,z,H=7,pop=false,level=0,simple=false){
-    if(today&&hd){arbol(x,z,H,level);return}
+    if(hd){arbol(x,z,H,level,pop&&!today,simple&&!today);return}
     const R=H*(pop?.157:.318),bend=(rand()-.5)*H*.063;
     const trunk=H*(pop?.016:.021),p=(u,y,v)=>pt(x+u,level+y,z+v);
     finish(5,()=>{

@@ -596,7 +596,7 @@ function estadioActual({hd,add,mat,seats,solids,co,si,roof,crowd,pick,rand,local
         if(north)quad(P(t,.012,-.6),P(v,.012,-.6),P(v,.012,-1.55),P(t,.012,-1.55),0x152a55);
         if(k%2===0)tie(P(t,0,-.31),P(t,1,-.6),north?.12:.1,north?lattice:0x4c565d);
         for(let j=1;j<8;j++)tie(P(t,j/8,-.28),P(v,j/8,-.28),.07,north?lattice:0x323a40);
-        if(north&&k%2===0){tie(P(t,0,.045),P(t,1,.045),.06,0x86a9c0);
+        if(north&&k%2===0){if(k%4===0)tie(P(t,.12,.035),P(t,1,.035),.034,0x9dc0d6);
           for(let j=0;j<6;j++){tie(P(t,j/6,-.7-.8*sin(PI*j/6)),P(t,(j+1)/6,-.7-.8*sin(PI*(j+1)/6)),.07,lattice);tie(P(t,j/6,j%2?-.3:-.7-.8*sin(PI*j/6)),P(t,(j+1)/6,j%2?-.7-.8*sin(PI*(j+1)/6):-.3),.04,lattice)}}
         if(!north&&k%3===0){
           const e=(k+3)/N,tube=0xa9b0b4;

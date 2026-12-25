@@ -7,10 +7,14 @@
    kinds: 0 matt, 1 corrugated aluminium, 2 glass, 3 lacquered steel or
    plastic, 4 concrete, 5 lamp, 6 translucent sheet, 7 roof sheet, 9 paving,
    10 screen. */
-const letreros={canvas:null,map:{},x:0,y:0,row:0,version:0};
+// iPadOS presents itself as a Mac, so the touch screen gives it away. Phones
+// draw the signs at half size: a 4096 px sheet takes 150 MB between both memories.
+const TACTIL=/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)||/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1;
+const TELEFONO=TACTIL&&Math.min(screen.width,screen.height)<600;
+const letreros={canvas:null,map:{},x:0,y:0,row:0,version:0,k:TELEFONO?.5:1};
 function letrero(key,w,h,paint){
   if(letreros.map[key])return letreros.map[key];
-  if(!letreros.canvas){letreros.canvas=document.createElement('canvas');letreros.canvas.width=letreros.canvas.height=4096}
+  if(!letreros.canvas){letreros.canvas=document.createElement('canvas');letreros.canvas.width=letreros.canvas.height=4096*letreros.k;letreros.canvas.getContext('2d').scale(letreros.k,letreros.k)}
   const g=letreros.canvas.getContext('2d');
   if(letreros.x+w+8>4096){letreros.x=0;letreros.y+=letreros.row+8;letreros.row=0}
   if(letreros.y+h>4096)throw Error('Atlas de letreros completo');
@@ -133,7 +137,7 @@ uniform mat4 lightNear,lightFar;
 uniform vec3 eye,sun,sunColor,skyZenith,skyHorizon;
 uniform float night,overcast,current,terrain,exposure,blade,quality,clock,sodden,lampsOn;
 out vec4 result;
-uniform float indoor,pane;uniform vec4 roomBox[9],roomLight[9],roomTone[9];uniform float roomTop[9];
+uniform float indoor,pane,maqueta;uniform vec4 roomBox[9],roomLight[9],roomTone[9];uniform float roomTop[9];
 float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
   return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
@@ -187,10 +191,11 @@ vec3 turf(vec3 p,vec3 v,out float gloss){
   float sx=smoothstep(-.06-f,.06+f,across)*2.-1.,sz=smoothstep(-.06-f,.06+f,along)*2.-1.;
   // Mown leaves lie away from or towards the viewer, which is what makes the
   // bands change as one walks around the pitch.
-  float bx=sx*(.55+.75*abs(v.z)/max(.25,length(v.xz)))*sign(v.z+.001);
-  float bz=sz*(.18+.5*abs(v.x)/max(.25,length(v.xz)))*sign(v.x+.001);
+  // The change of tone has to be gradual: a sign test here draws a straight
+  // cut across the pitch that follows the visitor around.
+  vec2 w=v.xz/max(.25,length(v.xz));w/=.3+.7*abs(w);
   float low=smoothstep(.9,.25,abs(v.y));
-  float band=(bx*.62+bz*.38)*mix(.42,1.,low);
+  float band=mix((sx*.62+sz*.14)*.36,sx*(.16+.62*w.y)+sz*(.05+.24*w.x),low);
   float m1=fbm(q*.11),m2=fbm(q*.62+9.),m3=noise(q*3.1);
   vec3 c=mix(vec3(.047,.118,.019),vec3(.088,.178,.036),.5+.46*band);
   c*=.80+.27*m1+.20*m2+.10*m3;
@@ -357,7 +362,7 @@ void main(){
   }
   if(blade>.2&&blade<.4){n=vec3(0,1,0);gn=n;leaf=.5;rough=.7;F0=.01;alb*=vec3(.50,.50,.42);}
   if(current<.5&&pitch)alb*=vec3(.50,.50,.42);
-  if(blade>.5){float g;alb=turf(vec3(wp.x,.12,wp.z),v,g)*(.90+9.*(wp.y-.12));n=vec3(0,1,0);gn=n;leaf=.5;rough=.6;F0=.01;}
+  if(blade>.5){float g;alb=turf(vec3(wp.x,.12,wp.z),v,g)*(1.16+7.*(wp.y-.12));n=vec3(0,1,0);gn=n;leaf=.5;rough=.6;F0=.01;}
   bool water=(abs(wp.y-.247)<.0008||abs(wp.y-.219)<.0008)&&slot==0.&&tint.b>.8&&tint.r<.52;
   if(water){
     float a=sin(wp.x*2.6+wp.z*3.9+clock*1.12)+.52*cos(5.9*wp.z-1.6*clock+wp.x*2.);
@@ -437,7 +442,9 @@ void main(){
   if(day>.5&&dot(n,sun)>0.){
     float a=max(rough*rough,.012),a2=a*a,dn=nh*nh*(a2-1.)+1.;
     float D=a2/(3.1416*dn*dn);
-    color+=sunColor*min(D*F*.25/max(nv,.12),14.)*max(ndl,0.)*shade*tintF;
+    // Grass, earth and leaves scatter the light: no mirror glare on them.
+    float matte=pitch||leaf>.4||slot==-1.&&wp.y<.15&&!water?.12:1.;
+    color+=sunColor*min(D*F*.25/max(max(nv,ndl),.12),14.)*max(ndl,0.)*shade*tintF*matte;
   }
   color+=emit;
   float mist=1.-exp(-max(0.,dist-30.)*(overcast>.5?.0011:.00062));
@@ -445,7 +452,12 @@ void main(){
   vec3 haze=night>.5?vec3(.012,.018,.034):mix(skyHorizon,vec3(dot(skyHorizon,vec3(.333))),.15)*.92;
   color=mix(color,haze,mist*.72);
   if(pane>.5){result=vec4(film(color*.25+spec*F*1.4),.09+.6*F);return;}
-  result=vec4(film(color),1.);
+  // Seen as a model, the ground dissolves at its limits instead of ending in a cut.
+  float a=1.;
+  if(maqueta>.5){float e=min(min(280.-abs(wp.x),155.-wp.z),wp.z+345.);a=smoothstep(1.,58.,e+7.*noise(wp.xz*.09));if(a<.004||wp.y<-.05)discard;}
+  // The blades at the visitor's feet are too thin for the contact shadow pass.
+  if(maqueta<.5&&(blade>.2||pitch&&dist<7.))a=.98;
+  result=vec4(film(color)*(maqueta>.5?a:1.),a);
 }`.replaceAll('PIV','3.14159265');
 const HDDEPTHFRAG=HDCOMMON+`
 in vec2 tex;flat in float slot,kind;in vec3 wp;
@@ -461,10 +473,10 @@ function makeHD(g){
   if(!g||!g.createVertexArray)return null;
   const floats=g.getExtension('EXT_color_buffer_float')||g.getExtension('EXT_color_buffer_half_float');
   const aniso=g.getExtension('EXT_texture_filter_anisotropic');
-  const mobile=/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);
+  const mobile=TACTIL;
   const max=g.getParameter(g.MAX_TEXTURE_SIZE),units=g.getParameter(g.MAX_TEXTURE_IMAGE_UNITS);
   if(units<12)return null;
-  const NEAR=Math.min(max,mobile?2048:4096),FAR=mobile?1024:2048;
+  const NEAR=Math.min(max,TELEFONO?2048:mobile?3072:4096),FAR=mobile?1024:2048;
   function build(vs,fs){
     const p=g.createProgram();
     for(const [t,s] of [[g.VERTEX_SHADER,vs],[g.FRAGMENT_SHADER,fs]]){
@@ -521,7 +533,8 @@ function makeHD(g){
     float lum(vec3 x){return dot(x,vec3(.3,.59,.11));}
     void main(){
       vec4 t=texture(image,st);vec2 e=1./size;float s=1.;
-      if(useAO>.5){
+      bool hierba=t.a>.97&&t.a<.99;if(hierba)t.a=1.;
+      if(useAO>.5&&!hierba){
         float d=texture(depth,st).r;float w=0.;s=0.;
         for(int i=-2;i<2;i++)for(int j=-2;j<2;j++){vec2 u=st+(vec2(i,j)+.5)*e;float k=1./(1e-6+abs(texture(depth,u).r-d)*900.*(1.02-d)+.02);s+=texture(ao,u).r*k;w+=k;}
         s/=w;
@@ -685,7 +698,7 @@ function makeHD(g){
     const t={A,B,C,color,depth,ao,free(){[A,B,C].forEach(x=>g.deleteFramebuffer(x));[rc,rd].forEach(x=>g.deleteRenderbuffer(x));[color,depth,ao].forEach(x=>g.deleteTexture(x))}};
     targets.set(key,t);return t
   }
-  let slow=0,last=0,tier=2;
+  let slow=0,last=0,tier=2,subidas=0;
   function uniforms(P,cam,m,dir,near){
     const {x,y,z,R,U,F,scale,w,h,cy}=cam,u=P.u;g.useProgram(P.p);
     const v3=(n,a)=>u[n]&&g.uniform3fv(u[n],a),f=(n,a)=>u[n]&&g.uniform1f(u[n],a),i=(n,a)=>u[n]&&g.uniform1i(u[n],a);
@@ -698,16 +711,18 @@ function makeHD(g){
     f('night',Number(weather===2));f('lampsOn',Number(weather===2||crowd&&weather===1));f('overcast',Number(grey));f('current',Number(m.year===2026));f('terrain',Number(!!survey&&m.year===2026));
     f('exposure',weather===2?.86:grey?.74:.52);f('quality',tier>1&&quality?1:0);f('clock',sceneTime);f('blade',0);f('strength',grey?.2:weather===2?.28:.62);
     i('surfaces',4);i('paint',5);i('aerial',6);i('signs',7);i('sunNear',8);i('ambient',9);i('sunFar',10);
-    f('indoor',Number(!!m.indoor));f('pane',0);
+    f('indoor',Number(!!m.indoor));f('pane',0);f('maqueta',Number(!cam.near&&!m.indoor));
     if(m.indoor){f('exposure',.82);f('lampsOn',1);const R=Object.values(SALAS);
       if(u.roomBox){g.uniform4fv(u.roomBox,R.flatMap(r=>r.box));g.uniform4fv(u.roomLight,R.flatMap(r=>r.luz));g.uniform4fv(u.roomTone,R.flatMap(r=>[...r.tono,r.k]));g.uniform1fv(u.roomTop,R.map(r=>r.h))}}
     if(u.lightNear)g.uniformMatrix4fv(u.lightNear,false,m.hd.L1);if(u.lightFar)g.uniformMatrix4fv(u.lightFar,false,m.hd.L2)
   }
   return {
+    ritmo:()=>[.72,.86,1][tier],
     free(m){if(m.hd){g.deleteBuffer(m.hd.b);g.deleteVertexArray(m.hd.vao);g.deleteTexture(m.hd.paint);for(const s of m.hd.sets){g.deleteBuffer(s.ib);s.sv.forEach(v=>g.deleteVertexArray(v))}if(m.hd.gv){g.deleteBuffer(m.hd.gb);g.deleteVertexArray(m.hd.gv)}if(m.hd.patch){g.deleteBuffer(m.hd.patch);g.deleteVertexArray(m.hd.pv)}delete m.hd;if(volumeOwner===m)volumeOwner=null;if(mapOwner===m)mapOwner=null}},
     render(cam,parts,aerialImage){
       const now=performance.now(),gap=now-last;last=now;
-      if(!quality&&gap<400){slow=slow*.86+gap*.14;if(slow>70)tier=Math.max(0,tier-1),slow=30}
+      // A hiccup while loading must not leave the picture degraded for good.
+      if(!quality&&gap<400){slow=slow*.86+gap*.14;if(slow>70)tier=Math.max(0,tier-1),slow=30;else if(slow&&slow<21&&tier<2&&subidas<3)tier++,subidas++,slow=40}
       let dir=weather===2?[.12,.985,-.12]:sunVector();
       if(dir[1]<.035){dir[1]=.035}
       const L=Math.hypot(...dir);dir=dir.map(k=>k/L);

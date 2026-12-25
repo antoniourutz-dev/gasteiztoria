@@ -78,10 +78,11 @@ function animateScene(m){
   stagePlayers(m,active?sceneTime:null);
   const avenue=moving&&district&&Math.abs((pos[0]-40)*.8503+(pos[2]-155)*.5264)<38;
   animateWalkers(m,avenue?sceneTime:null);
-  clearTimeout(motionTimer);
+  clearTimeout(motionTimer);ciclo=false;
   // Cap the idle cost. A software-only device animates bodies as it
   // navigates, and uses a cached colour + depth pass while it is still.
   if(moving&&!stroll&&!drag.size&&!keys.size&&!dx&&!dz&&(active||avenue||!render.soft&&(district||live().year===1922))){
+    ciclo=true;
     motionTimer=setTimeout(()=>{if(!frame&&immersed&&!document.hidden)frame=requestAnimationFrame(animate)},render.soft?96:54)
   }
 }

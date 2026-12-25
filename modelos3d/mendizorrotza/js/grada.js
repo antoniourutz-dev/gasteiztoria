@@ -99,6 +99,19 @@ function terraces({volumen=false,year:Y,people,roof,crowd,g,rand,pick,local,pt,f
       let u=1031+j*36,v=1807+(standing?118:0);
       panel(x,y+(standing?.947:.578),z,w,standing?1.79:1.17,0xffffff,[u,v,u+36*n,v+110],-1)
     }
+    // Cards show a face on both sides. Around the visitor's place in the
+    // stand they are replaced by figures that look at the pitch.
+    function vecinos(x,y,z,w,standing){
+      const n=Math.max(1,Math.round(w/.6));
+      for(let k=0;k<n;k++){
+        const px=x-w/2+(k+.5)*w/n,seed=(Math.round(z*100)*7919+Math.round(px*100)*104729+Y*31)>>>0;
+        // The row in front of the 1955 viewpoint leaves a gap to see the pitch.
+        if(seed%11<2||standing&&z>43&&z<45.3&&Math.abs(px-2.8)<1.7)continue;
+        local(-px*.008,px,z);
+        if(standing)people.standing(y+.05,seed,coats);else people.seated(y,seed,coats,false)
+      }
+      local()
+    }
     if(old)grandstand();
     if(Y===2026)homeSupport();
     for(let i=0;i<4;i++){
@@ -127,7 +140,8 @@ function terraces({volumen=false,year:Y,people,roof,crowd,g,rand,pick,local,pt,f
             if(Y===2026&&((i===2&&Math.abs(x)<7&&j<9)||(j>=9&&j<15&&i===2&&Math.abs(x)<8)))continue;
             let w=step-((j>=9&&j<15)?3.9:2.24);
             if(!k||k===N){w/=2;x+=(!k?1:-1)*w/2}
-            fans(x,.825+j*.442,F+(j+.53)*.817,w,Y<1998&&i!==0)
+            if(volumen&&!i&&j<13&&Math.abs(x)<24)vecinos(x,.825+j*.442,F+(j+.53)*.817,w,false);
+            else fans(x,.825+j*.442,F+(j+.53)*.817,w,Y<1998&&i!==0)
           }
         }
       }else{
@@ -136,7 +150,9 @@ function terraces({volumen=false,year:Y,people,roof,crowd,g,rand,pick,local,pt,f
           if(Y===1993&&rand()<.3)continue;
           if(Y===1955&&!i&&j===3)continue;
           if(i===2&&Math.abs(x)<4&&j>13)continue;
-          fans(x,.525+j*.31+(Y===1955&&!i&&Math.abs(x)<25&&j>=4?1:0),F+j*.72,9.3,true)
+          const y=.525+j*.31+(Y===1955&&!i&&Math.abs(x)<25&&j>=4?1:0);
+          if(volumen&&!i&&Math.abs(x)<24)vecinos(x,y,F+j*.72,9.3,true);
+          else fans(x,y,F+j*.72,9.3,true)
         }
       }
     }
