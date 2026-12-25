@@ -122,6 +122,11 @@
   ],
   "redirects": [
     {
+      "source": "/ciudad-3d",
+      "destination": "/3d?desde=ciudad",
+      "permanent": true
+    },
+    {
       "source": "/istorioak/:alias(sacamantecas|sakamantekas)-:language(es|eu)",
       "destination": "/?lang=:language&relato=espetxea",
       "permanent": false

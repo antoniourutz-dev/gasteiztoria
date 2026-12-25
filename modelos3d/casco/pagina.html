@@ -1,0 +1,48 @@
+<canvas id="gl" tabindex="0" aria-label="Modelo 3D del Casco Viejo. Arrastra para girar, rueda o pellizco para acercar, botón derecho o dos dedos para mover."></canvas>
+<div id="velo"></div>
+<header>{{marca}}<h1>El Casco Viejo, siglo a siglo</h1><p>Vitoria-Gasteiz y la catedral de Santa María, del siglo VIII a 2026</p></header>
+<p id="load">Levantando doce siglos de ciudad…</p>
+<div id="pins"></div>
+<div id="corte" hidden role="slider" tabindex="0" aria-label="Línea entre los dos años" aria-valuemin="5" aria-valuemax="95" aria-valuenow="50"><span aria-hidden="true">◂▸</span></div>
+<div id="lados" hidden><label><span class="oculto">Año de la izquierda</span><select id="otro"></select></label><b id="aqui"></b></div>
+<div id="norte" aria-hidden="true"><svg width="40" height="40" viewBox="-20 -20 40 40"><circle r="18" fill="var(--bg)"/><path d="M0-11 5 5 0 2-5 5Z" fill="var(--red)"/><text y="14" text-anchor="middle" font-size="9" font-weight="700" fill="var(--ink)">N</text></svg></div>
+<nav id="tools" aria-label="Vistas y capas">
+<div><span id="vistas"></span>{{idioma}}</div>
+<div><button id="bPoi" aria-pressed="false">Puntos de interés</button><button id="bCorte" aria-pressed="false">Sección</button><button id="bComp" aria-pressed="false">Comparar años</button><button id="bEdad" aria-pressed="false">Color por siglos</button><button id="bEv" aria-pressed="false">Evidencia</button><button id="bNoche" aria-pressed="false">Noche</button><button id="bInfo">Qué es fiel y qué no</button></div>
+<ul id="clave" hidden></ul>
+</nav>
+<aside id="ficha" hidden aria-live="polite"><button id="fX" aria-label="Cerrar">×</button><h2></h2><p></p><small></small></aside>
+<section id="dock">
+<div id="top"><div id="yr">2026</div><div id="ctl"><button id="prev" aria-label="Momento anterior">◀</button><button id="play">Recorrer</button><button id="next" aria-label="Momento siguiente">▶</button></div></div>
+<div id="cap" aria-live="polite"><h2></h2><p></p></div>
+<div id="tl"><div id="seg"></div><input id="t" type="range" min="0" max="4000" step="1" value="4000" aria-label="Año"><div id="hitos" aria-hidden="true"></div><div id="lab"></div><div id="ys" aria-hidden="true"></div></div>
+</section>
+<dialog id="info"><h2 tabindex="-1" autofocus>Qué es fiel y qué no</h2>
+<p>El modelo reúne lo que se ha medido, lo que se ha interpretado y lo que solo se puede imaginar. Pulsa «Evidencia» para verlo por colores, o cualquier edificio para saber en qué grupo está.</p>
+<h3>Medido o documentado</h3><ul>
+<li>El relieve de la colina, del modelo digital de geoEuskadi de 2017, y los montes que rodean la ciudad.</li>
+<li>La planta y la fecha de cada edificio actual, del catastro de GeoAraba, con alturas del vuelo LiDAR de 2017.</li>
+<li>Las medidas de Santa María: cinco tramos de 5,50 a 6,15 m, naves de 9,30 y 5,30 m, crucero de 44,5 m, clave central a 23,50 m y torre de 58,75 m.</li>
+<li>El orden de las fases de la catedral, según los estudios de la Fundación Catedral Santa María: iglesia fortaleza tras 1202, cambio de proyecto hacia 1256, bóvedas de piedra a finales del siglo XV, torre desde 1577 y restauraciones de 1960 y 2000.</li>
+<li>Las dimensiones de las casas excavadas de la aldea: 18 × 8,5 m, 30 × 7,8 m y las cabañas de suelo rehundido.</li>
+<li>Las fotografías aéreas del terreno desde 1932.</li></ul>
+<h3>Interpretado</h3><ul>
+<li>La primera muralla: se conocen varios lienzos, su longitud aproximada de 900 m y su altura. El trazado entre los tramos conservados es una propuesta.</li>
+<li>El ritmo de la obra dentro de cada fase, las ventanas, las bóvedas y los tejados de Santa María. La iglesia románica es una hipótesis a partir de sus cimientos.</li>
+<li>La fecha de las bóvedas: el Catálogo Monumental las daba por medievales. El modelo sigue la lectura más reciente, que las retrasa a finales del siglo XV.</li>
+<li>Los conventos desaparecidos, con volumen y fechas aproximados. San Pedro, San Miguel, los palacios y las plazas aparecen con su forma actual desde el siglo en que se levantaron, aunque sus torres y fachadas cambiaron después.</li></ul>
+<h3>Hipotético</h3><ul>
+<li>Todas las casas anteriores al edificio actual. Ocupan las parcelas de hoy, que conservan en buena parte el reparto medieval, pero no se sabe cómo era cada una.</li>
+<li>Las fechas de cada casa desaparecida, el resto de la aldea, el castillo, la segunda cerca, los árboles y los colores.</li></ul>
+<p>La línea de tiempo amplía los siglos con más cambios y comprime los demás.</p>
+<h3>Fuentes</h3><ul>
+<li><a href="https://www.catedralvitoria.eus/data/galerias/168-pd_vol1.pdf">Fundación Catedral Santa María: Plan Director, volumen 1</a> y <a href="https://www.catedralvitoria.eus/data/galerias/170-pd_vol2.pdf">volumen 2</a></li>
+<li><a href="https://arte.catedralvitoria.eus/documentos/1970_CatalogoMonumental_CatedralSantaMaria.pdf">Catálogo Monumental de la Diócesis de Vitoria (1970)</a>, medidas y descripción</li>
+<li><a href="https://www.catedralvitoria.eus/en/the-medieval-walls">Fundación Catedral Santa María: las murallas medievales</a></li>
+<li><a href="https://arqarqt.revistas.csic.es/index.php/arqarqt/article/view/142">CSIC, Arqueología de la Arquitectura: las casas de Gasteiz entre los siglos VIII y XII</a></li>
+<li><a href="https://geo.araba.eus/atom/BU/Buildings.atom">Diputación Foral de Álava · GeoAraba, edificios del catastro</a> (CC BY 4.0)</li>
+<li><a href="https://www.geo.euskadi.eus/lidar/">Gobierno Vasco · geoEuskadi, LiDAR, relieve y ortofotos</a></li>
+<li><a href="https://registry.opendata.aws/terrain-tiles/">Relieve lejano: Terrain Tiles, con datos EU-DEM del programa Copernicus</a></li>
+<li><a href="https://www.openstreetmap.org/copyright">Calles: © colaboradores de OpenStreetMap</a></li></ul>
+<h3>Seguir en Gasteiztoria</h3>{{enlaces}}
+<button id="bClose">Volver al modelo</button></dialog>

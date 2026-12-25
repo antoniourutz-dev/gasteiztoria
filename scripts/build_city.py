@@ -1,4 +1,5 @@
-"""Publish the compact, checked twin. The four source GLB series stay in staging."""
+"""Publish the measured city and its worker for the 3D atlas. The four source GLB series stay in staging."""
+import base64
 import hashlib
 import json
 from pathlib import Path
@@ -6,75 +7,114 @@ import re
 import subprocess
 import sys
 import tempfile
+import zlib
+
+from build_records import model_url
 
 ROOT = Path(__file__).resolve().parents[1]
 LAB = ROOT / 'laboratorio3d'
 WEB = ROOT / 'mundo3d' / 'web'
-HITOS = {'santa': 'catedral-vieja', 'pedro': 'san-pedro', 'miguel': 'san-miguel',
-         'vicente': 'san-vicente', 'blanca': 'virgen-blanca', 'plaza': 'plaza-nueva',
-         'arquillos': 'arquillos', 'estacion': 'estacion'}
-# Coverage of the model, not an administrative classification.
-OUTSIDE = set('catedral-nueva zaramaga ariznabarra abetxuko fabrica-michelin salburua zabalgana ataria artium'.split())
 
 
-def places():
-    def read(name, marker):
-        raw = (ROOT / 'dist' / name).read_text().split(marker, 1)[1]
-        return json.JSONDecoder().raw_decode(raw)[0]
-    src = read('3d-data-v1.js', 'const G=')
-    eu = read('3d-assets/i18n-v1.js', 'window.G3D_I18N=')['placesEu']
+def inside(x, z, ring):
+    hit = False
+    for (a, b), (c, d) in zip(ring, ring[1:] + ring[:1]):
+        if (b > z) != (d > z) and x < (c - a) * (z - b) / (d - b) + a:
+            hit = not hit
+    return hit
+
+
+def centre(ring):
+    # Area centroid. Falls back to the mean of the vertices on degenerate outlines.
+    x0, z0 = ring[0]
+    total = x = z = 0
+    for (a, b), (c, d) in zip(ring, ring[1:] + ring[:1]):
+        a, b, c, d = a - x0, b - z0, c - x0, d - z0
+        k = a * d - c * b
+        total, x, z = total + k, x + (a + c) * k, z + (b + d) * k
+    if abs(total) < .5:
+        return [sum(v) / len(ring) for v in zip(*ring)]
+    return x / total / 3 + x0, z / total / 3 + z0
+
+
+def cadastre():
+    """Year of the measured building standing on each outline of the historical atlas."""
+    raw = (ROOT / 'dist/3d-data-v1.js').read_text().split('const G=', 1)[1]
+    outlines = json.JSONDecoder().raw_decode(raw)[0]['B']
     city = json.loads((WEB / 'data/city.json').read_text())
     (a, b), (c, d), (e, f) = city['matrix']
     east, north = city['origin']
-    # Inverse of the registration in build_world.atlas_survey.
+    source = json.loads(zlib.decompress(base64.b64decode((LAB / 'ciudad.deflate64').read_text())))
+    cells = {}
+    for _, _, year, _, _, blocks in source['edificios']:
+        for block in blocks:
+            flat = block[0][0]
+            ring = [(x / 10, z / 10) for x, z in zip(flat[::2], flat[1::2])]
+            row = (ring, centre(ring), year or 2026)
+            xs, zs = zip(*ring)
+            for i in range(int(min(xs) // 40), int(max(xs) // 40) + 1):
+                for j in range(int(min(zs) // 40), int(max(zs) // 40) + 1):
+                    cells.setdefault((i, j), []).append(row)
     result = {}
-    for key, (title, x, z, desc, source, date) in src['F'].items():
-        u, v = .48 + x/9300, .53 + z/9040
-        pos = [round(a*u+c*v+e+east-526750, 1), round(b*u+d*v+f+4743800-north, 1)]
-        result[key] = dict(es=[title, desc, date], eu=eu[key], pos=pos,
-                           local=key not in OUTSIDE, source=source)
-    if len(result) != 33 or not OUTSIDE <= result.keys():
-        raise ValueError('Revisar el catálogo y su cobertura')
-    routes = {}
-    for name, count in [('almendra', 10), ('defensa', 7)]:
-        stops = json.loads((WEB / ('data/'+name+'.json')).read_text())['paradas']
-        keys = []
-        for n, p in enumerate(stops, 1):
-            k = 'muralla' if p['id'] == 'muralla-hoy' else p['id']
-            if p['n'] != n or [p['x'], p['z']] != src['F'][k][1:3]:
-                raise ValueError(f'Coordenadas de {name} {n}')
-            keys.append(k)
-        if len(keys) != count:
-            raise ValueError(name)
-        routes[name] = keys
-    return json.dumps(dict(places=result, routes=routes, models=HITOS), ensure_ascii=False,
+    for _, x, z, area, key, points, count, *_ in outlines:
+        ring = []
+        for px, pz in points[:count]:
+            u, v = .48 + px / 9300, .53 + pz / 9040
+            ring.append((a*u + c*v + e + east - 526750, b*u + d*v + f + 4743800 - north))
+        mid = centre(ring)
+        found = []
+        for i in (-1, 0, 1):
+            for j in (-1, 0, 1):
+                for other, point, year in cells.get((int(mid[0] // 40) + i, int(mid[1] // 40) + j), ()):
+                    if inside(*mid, other) or inside(*point, ring):
+                        found.append(year)
+        if found:
+            result[key] = min(found)
+    if len(result) < 700:
+        raise ValueError(f'Revisar el cruce con el catastro: {len(result)}')
+    return result
+
+
+def dated():
+    """Outlines, heights and years behind the century-by-century model of the old town."""
+    source = json.loads(zlib.decompress(base64.b64decode((LAB / 'ciudad.deflate64').read_text())))
+    monuments = [r for r in json.loads((LAB / 'hitos.json').read_text()) if r.get('obra')]
+    def monument(ref):
+        # Los edificios con modelo propio no se dibujan dos veces.
+        return next((r['obra'][0] for r in monuments if ref in (r.get('refs') or ())
+                     or any(ref.startswith(p) for p in r.get('prefijos') or ())), 0)
+    rows = [[ref[4:], year, monument(ref[4:]), [[b[0], b[1], b[2], b[3], b[4], b[5], b[7]] for b in blocks]]
+            for ref, _, year, _, _, blocks in source['edificios']]
+    streets = json.loads((LAB / 'calles.json').read_text())
+    return json.dumps(dict(edificios=rows, singulares={r['id']: r['obra'] for r in monuments}, calles=dict(vias=streets['vias']), arboles=source['arboles']),
                       separators=(',', ':')).encode()
 
 
+def outlines():
+    raw = (ROOT / 'dist/3d-data-v1.js').read_text().split('const G=', 1)[1]
+    data = json.JSONDecoder().raw_decode(raw)[0]
+    return json.dumps({key: data[key] for key in ('west', 'east')}, separators=(',', ':')).encode()
+
+
 def publish(output):
-    page = (output / '3d.html').read_text()
-    path = re.search(r'src="(/3d-assets/paseo-[0-9a-f]{12}/)app.mjs"', page)
-    if not path or 'id="openCity"' not in page:
+    page = output / '3d.html'
+    html = page.read_text()
+    if not re.search(r'src="/3d-assets/paseo-[0-9a-f]{12}/app.mjs"', html) or '/3d-assets/ciudad/' not in html:
         raise ValueError('Ejecutar build_world antes de build_city')
-    walk = path[1]
-    for name in ['src/voice.mjs', 'data/defensa.json', 'data/almendra.json']:
-        if not (output / walk[1:] / name).is_file():
-            raise ValueError(name)
     with tempfile.TemporaryDirectory() as temp:
         stage = Path(temp)
         subprocess.run(['sh', LAB / 'build.sh', stage], check=True)
         subprocess.run(['node', LAB / 'verificar.mjs', stage / 'tiles'], check=True)
-        files = {f.name: f.read_bytes() for f in stage.glob('*LICENSE.txt')}
-        files['visor.js'] = (stage / 'visor.js').read_bytes()
-        files['estilo.css'] = (stage / 'estilo.css').read_bytes().replace(b'./', b'/fonts/')
-        files['estilo.css'] += (LAB / 'web/portal.css').read_bytes()
+        files = {f.name: f.read_bytes() for f in stage.iterdir() if f.is_file()}
         for f in (stage / 'tiles').iterdir():
-            if f.is_file() and (f.suffix in ('.z', '.json') or f.name == 'suelo.glb'):
-                files['tiles/' + (f.stem+'.bin' if f.suffix == '.z' else f.name)] = f.read_bytes()
-        if sum(k.endswith('.bin') for k in files) != 14:
+            if f.is_file() and f.suffix in ('.z', '.json'):
+                files['tiles/' + (f.stem + '.bin' if f.suffix == '.z' else f.name)] = f.read_bytes()
+        if sum(k.startswith('tiles/') and k.endswith('.bin') for k in files) != 14:
             raise ValueError('Faltan sectores o monumentos')
-        files['lugares.json'] = places()
-        html = (stage / 'index.html').read_text()
+        years = cadastre()
+        files['casco.json'] = dated()
+        files['lineas.json'] = outlines()
+        files['catastro.json'] = json.dumps(years, separators=(',', ':')).encode()
     signature = hashlib.sha256()
     for name, data in sorted(files.items()):
         signature.update(name.encode())
@@ -84,42 +124,15 @@ def publish(output):
         dest = output / base / name
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_bytes(data)
-    html = (html.replace('<head>', f'<head><base href="/{base}/">')
-            .replace('<body>', f'<body data-walk="{walk}">')
-            .replace('href="data:,"', 'href="/favicon.svg"')
-            .replace('<!-- portal -->', (LAB / 'web/portal.html').read_text())
-            .replace('<!-- sello -->', '<a href="/?lang=es" id="inicio">')
-            .replace('<!-- fin-sello -->', '</a>'))
-    if html.count('id="inicio"') != 1 or html.count('id="visitas"') != 1:
-        raise ValueError('Comprobar el enlace entre la portada y los dos motores')
-    (output / 'ciudad-3d.html').write_text(html)
-    # Front-page templates are checksum-locked until the final assembly.
-    for name in ['index.html', 'inicio-es.html']:
-        front = output / name
-        home, n = re.subn(r'<a class="enter-world"[^>]+>', lambda m: m[0].replace('/3d?lang=', '/ciudad-3d?lang='), front.read_text())
-        if n != 1 or '/ciudad-3d?lang=' not in home:
-            raise ValueError(f'Comprobar el acceso principal {name}')
-        front.write_text(home)
-    for slug in json.loads(files['lugares.json'])['places']:
-        for folder in ('es/fichas', 'eu/fitxak'):
-            if not (output / folder / (slug + '.html')).is_file():
-                raise ValueError(f'Ficha inaccesible {folder}/{slug}')
-    # The offline editorial build does not publish the WebGL route.
-    search = output / 'global-search-index.json'
-    data = json.loads(search.read_text())
-    row = ['route', 'ciudad-3d', 'Mundo 3D · Casco Medieval y Ensanche',
-           '3D mundua · Alde Zaharra eta Zabalgunea',
-           'Monumentos, luz solar y freetours', 'Monumentuak, eguzki argia eta freetourrak',
-           '/ciudad-3d?lang=es', '/ciudad-3d?lang=eu', 'ciudad 3d hiri casco viejo a pie oinez']
-    data['items'] = [r for r in data['items'] if r[:2] != row[:2]] + [row]
-    data['count'] = len(data['items'])
-    search.write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':')))
-    sitemap = output / 'sitemap.xml'
-    xml = sitemap.read_text()
-    url = '<url><loc>https://gasteiztoria.vercel.app/ciudad-3d</loc></url>'
-    if url not in xml:
-        sitemap.write_text(xml.replace('</urlset>', url + '</urlset>'))
-    print(base, len(files), 'assets,', sum(map(len, files.values())), 'bytes')
+    walk = re.search(r'/3d-assets/paseo-[0-9a-f]{12}/', html)[0]
+    pages = [page, *(output / model_url('casco', lang).lstrip('/') for lang in ('es', 'eu'))]
+    for file in pages:
+        file = file.with_name(file.name.removesuffix('.html') + '.html')
+        text = file.read_text()
+        if '/3d-assets/ciudad/' not in text:
+            raise ValueError(f'{file.name} no carga el motor de la ciudad')
+        file.write_text(text.replace('/3d-assets/ciudad/', f'/{base}/').replace('/3d-assets/paseo/', walk))
+    print(base, len(files), 'archivos,', sum(map(len, files.values())), 'bytes ·', len(years), 'contornos con edificio medido')
 
 
 if __name__ == '__main__':

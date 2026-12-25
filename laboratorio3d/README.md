@@ -1,6 +1,23 @@
 # Gasteiztoria · Ciudad 3D
 
-La acción Mundo 3D de las dos portadas abre `/ciudad-3d?lang=es` o `/ciudad-3d?lang=eu`. El atlas de 15 épocas conserva `/3d`, sus rutas, el paseo y los enlaces guardados. La nueva vista representa trece sectores y nueve conjuntos singulares. Las pruebas físicas en móvil y Safari siguen abiertas.
+Un solo motor WebGL 2 sirve dos páginas:
+
+- `/3d`, el atlas de 15 épocas, con edificios medidos, terreno con montes, sol, noche y comparación. La página está en `dist/3d.html` y su escena en `web/ciudad.mjs`. La antigua `/ciudad-3d` redirige aquí.
+- «El Casco Viejo, siglo a siglo» (`modelos3d/casco/`), con el año como variable continua. Su escena está en `web/casco.mjs`.
+
+| Archivo de `web/` | Función |
+| --- | --- |
+| `nucleo.mjs` | Renderizador, materiales, sombras y árboles comunes |
+| `marco.mjs` | Paso entre el encuadre del atlas y el métrico. Trazado de la muralla |
+| `epocas.mjs` | Generador de las 15 épocas, en un Web Worker (`obrador.mjs`) |
+| `obra.mjs` | Piezas de construcción con fecha: muros con huecos, bóvedas, pilares, cubiertas |
+| `santamaria.mjs` | La catedral por fases. Se usa en las dos páginas |
+| `casas.mjs` | Aldea, casas sucesivas de cada parcela, murallas, conventos y calles |
+| `suelo.mjs`, `relieve.mjs` | Malla del terreno y lectura de `relieve.bin` |
+
+Cada vértice con fecha lleva `vida` (inicio, fin y desaparición de la obra, en décimas de año) y `cota` (altura inicial y final, en decímetros). La GPU recibe solo el año y decide qué se ve y hasta dónde ha crecido. Mover la línea de tiempo no rehace geometría.
+
+`relieve.py` regenera `relieve.bin` con Terrain Tiles (EU-DEM, Copernicus). Las pruebas físicas en móvil y Safari siguen abiertas.
 
 ## Integración web
 
@@ -15,9 +32,9 @@ python3 scripts/build_world.py site-output
 python3 scripts/build_city.py site-output
 ```
 
-Usar un servidor con rutas limpias. Revisar la entrada en ambas lenguas, `?view=ensanche&year=1932`, los monumentos, el cielo y las fichas. Sin WebGL 2 queda disponible el acceso al atlas. El reproductor del modelo sigue los lugares sobre la ciudad actual. «Ver época» abre el capítulo en el atlas y «A pie» lo abre en la calle. El punto de escucha se transmite en segundos. La reproducción puede requerir otro toque según el navegador.
+Usar un servidor con rutas limpias. Revisar `/3d` y la página del Casco Viejo en ambas lenguas, los enlaces antiguos `/3d?desde=ciudad&view=ensanche&year=1932`, el sol, la noche y las fichas.
 
-Para revertir la incorporación, restaurar la versión de producción anterior en Vercel o revertir la integración completa. El atlas clásico también funciona por enlace directo, sin el visor nuevo.
+Para revertir la incorporación, restaurar la versión de producción anterior en Vercel o revertir la integración completa.
 
 [Pruebas de los dos barrios](PANORAMA.md) · [Auditoría y atribuciones](AUDITORIA.md) · [Muestras y mediciones del piloto inicial](CONTROL.md)
 
@@ -30,10 +47,7 @@ npm ci --prefix laboratorio3d --ignore-scripts --no-audit --no-fund
 sh laboratorio3d/build.sh laboratorio3d/salida/visor
 node laboratorio3d/verificar.mjs laboratorio3d/salida/visor/tiles
 (cd laboratorio3d/salida/visor/tiles && sha256sum -c ../../../salida.sha256)
-python3 -m http.server 4981 --bind 127.0.0.1 --directory laboratorio3d/salida/visor
 ```
-
-Abrir http://127.0.0.1:4981/ o añadir `?lang=eu&view=ensanche&year=1970`. La entrada abre el Casco. Los botones de los barrios encuadran cada zona o el conjunto. El menú «Monumentos» permite visitar los nueve lugares. El botón del sol controla fecha y hora de luz. La información contiene una prueba local de giro y la opción de mover el tranvía del Ensanche. El selector de fechas conserva la cámara dentro del sector. Con el ojo se distinguen las tres clases de evidencia. Al pulsar una parte aparecen su procedencia y el acceso al fotograma centrado en el punto pulsado. Solo esta consulta opcional y los enlaces documentales necesitan red. El catálogo del atlas se extrae de los ficheros locales durante la compilación.
 
 ## Volver a calcular las fuentes
 

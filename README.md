@@ -36,10 +36,14 @@ archivos históricos y las teselas de detalle conservan sus píxeles originales.
 
 ## Edificios en 3D
 
-Los modelos de Mendizorrotza y la Catedral Nueva están en `modelos3d/`, con
+Los modelos del Casco Viejo, Mendizorrotza y la Catedral Nueva están en `modelos3d/`, con
 el código en castellano y su traducción en `eu.json`. `scripts/build_modelos.py`
 publica las páginas en los dos idiomas. Si cambia un texto en el código, hay que
 cambiarlo también en `eu.json`: si no, la publicación se detiene.
+
+El Casco Viejo siglo a siglo y el atlas `/3d` comparten motor, relieve y datos en
+`laboratorio3d/`. Los publica `scripts/build_city.py`. La antigua `/ciudad-3d`
+redirige a `/3d`.
 
 ```sh
 python3 scripts/build_local.py          # genera la web en site-output/

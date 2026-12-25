@@ -180,5 +180,7 @@ footer .wrap:not(.foot-index) a{min-height:44px;display:inline-flex;align-items:
 .models3dGrid small{font:720 12px/1.4 var(--sans);letter-spacing:.1em}
 .models3dGrid strong{font:540 clamp(24px,2.3vw,36px)/1.08 var(--serif);letter-spacing:-.03em}
 .models3dGrid span span{font-size:15px;line-height:1.45}
-@media(max-width:700px){.models3dGrid{grid-template-columns:1fr}}
+.models3dGrid .wide{grid-column:1/-1}
+.models3dGrid .wide img{aspect-ratio:21/9}
+@media(max-width:700px){.models3dGrid{grid-template-columns:1fr}.models3dGrid .wide img{aspect-ratio:16/10}}
 @media(prefers-reduced-motion:reduce){.models3dGrid img{transition:none}}

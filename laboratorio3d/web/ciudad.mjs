@@ -1,0 +1,293 @@
+// La ciudad en quince épocas sobre un solo motor. La página /3d pone la interfaz; aquí solo hay escena.
+import {T,anotar,arboles,escenario,leer,malla,mallas,materia,movil,sombraVida,uniformes} from './nucleo.mjs'
+import {aAtlas,aMetros,matriz} from './marco.mjs'
+import {anios,ground,preparar} from './epocas.mjs'
+import {posiciones} from './suelo.mjs'
+import {relieve} from './relieve.mjs'
+import {calles} from './calles.mjs'
+import {marks} from './sol.mjs'
+
+const NOVENTA=9 // 1888: primera época con edificios del catastro
+const CENTRO=[.28,.33,.4,.4] // parte de la imagen aérea con segunda textura
+const sat=n=>Math.min(1,Math.max(0,n))
+const suave=(a,b,x)=>{const t=sat((x-a)/(b-a));return t*t*(3-2*t)}
+const lin=hex=>hex.match(/../g).map(a=>Math.round((parseInt(a,16)/255)**2.2*255)).join()
+const HUECOS=new Set(['655f58','947866','50463f'].map(lin))
+const TEJAS=new Set(['bc6749','ab523d','ce7250','ad604b','b85741','c17551','ae5037'].map(lin))
+
+export async function ciudad(canvas,{base,paseo,G,fotos,capas,aviso}){
+  const world=escenario(canvas,{soles:2}),{renderer,scene,camera}=world
+  const [grid,relief,catastro,streetBlocks,index,records]=await Promise.all([
+    leer(paseo,'assets/h.bin').then(b=>new Uint16Array(b)),leer(base,'relieve.bin').then(relieve),
+    leer(base,'catastro.json','json'),leer(paseo,'data/atlas.json','json'),
+    leer(base,'tiles/index.json','json'),leer(base,'tiles/hitos.json','json')])
+  preparar({grid,relief,catastro,streetBlocks,G})
+  const worker=new Worker(base+'obrador.js')
+  worker.postMessage({datos:{grid,relief,catastro,streetBlocks,G:{B:G.B,R:G.R,core:G.core,west:G.west,east:G.east}}})
+  const metros=new T.Group();metros.matrixAutoUpdate=false;metros.matrix.fromArray(matriz);scene.add(metros)
+
+  // Terreno: una malla de posiciones, un juego de colores por época.
+  const base3=new T.BufferGeometry();let santa
+  const ready=new Promise((resolve,reject)=>{
+    worker.onerror=e=>reject(Error(e.message||'obrador'))
+    worker.addEventListener('message',function first({data}){
+      if(!data.suelo)return
+      worker.removeEventListener('message',first)
+      const {pos,uv,index}=posiciones(data.suelo.alturas)
+      base3.setAttribute('position',new T.BufferAttribute(pos,3))
+      santa=data.santa
+      base3.setIndex(new T.BufferAttribute(index,1));base3.computeVertexNormals();base3.computeBoundingSphere()
+      resolve()
+    })
+  })
+
+  // Fotografías aéreas y planos sobre el terreno.
+  const blank=new T.DataTexture(new Uint8Array([150,150,130,255]),1,1);blank.needsUpdate=true
+  const pictures=new Map()
+  function pintar(layers,rect){
+    const c=document.createElement('canvas');c.width=c.height=movil?1024:2048
+    const x=c.getContext('2d'),[u,v,w,h]=rect,k=c.width
+    x.setTransform(k/w,0,0,k/h,-u*k/w,-v*k/h)
+    for(const [im,a,b,p,q]of layers)x.drawImage(im,a,b,p,q)
+    const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy())
+    renderer.initTexture(t);c.width=c.height=1
+    return t
+  }
+  function imagen(n){
+    if(!pictures.has(n)){
+      pictures.set(n,null)
+      fotos(n).then(layers=>{
+        if(!layers.length){pictures.delete(n);return}
+        for(const [k,v]of pictures)if(v&&pictures.size>3&&k!==state.year&&k!==state.left){v.forEach(t=>t.dispose());pictures.delete(k)}
+        pictures.set(n,[pintar(layers,[0,0,1,1]),pintar(layers,CENTRO)]);aviso()
+      }).catch(()=>pictures.delete(n))
+    }
+    return pictures.get(n)
+  }
+
+  // Épocas generadas, con las vecinas ya preparadas para que la línea de tiempo no espere.
+  const eras=new Map(),asked=new Set()
+  const state={year:5,left:2,split:false}
+  const key=n=>n+(capas(n)?'f':'')
+  const modelos=n=>records.filter(r=>r.nace<=anios[n]).map(r=>r.id)
+  function pedir(n){
+    const k=key(n)
+    if(n<0||n>14||eras.has(k)||asked.has(k))return
+    asked.add(k);worker.postMessage({n,foto:capas(n),modelos:modelos(n)})
+  }
+  const solido=materia(),plano=new Map()
+  worker.addEventListener('message',({data})=>{
+    if(data.suelo)return
+    const k=data.n+(data.foto?'f':''),group=new T.Group()
+    const vista={foto:{value:blank},fotoCentro:{value:blank},marcoCentro:{value:new T.Vector4(...CENTRO)},fotoK:{value:0},fotoGris:{value:+(data.n<13&&data.n>9)}}
+    const velo={velo:{value:1}}
+    const g=new T.BufferGeometry()
+    g.setAttribute('position',base3.attributes.position);g.setAttribute('normal',base3.attributes.normal);g.setIndex(base3.index)
+    g.setAttribute('color',new T.BufferAttribute(data.colores,4,true));g.boundingSphere=base3.boundingSphere
+    const floor=new T.Mesh(g,materia({foto:vista}));floor.receiveShadow=true
+    const flats=malla(data.flats,materia({velo,extra:{transparent:true,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-6}}))
+    flats.castShadow=false
+    const solids=malla(data.solids,solido),trees=arboles(data.trees)
+    group.add(floor,flats,solids,trees);group.visible=false;scene.add(group)
+    asked.delete(k)
+    eras.set(k,{n:data.n,group,floor,flats,solids,trees,vista,velo,used:performance.now()})
+    const keep=movil?3:5
+    while(eras.size>keep){
+      const [old,e]=[...eras].filter(([q,e])=>q!==k&&!e.shown).sort((a,b)=>a[1].used-b[1].used)[0]||[]
+      if(!e)break
+      e.group.removeFromParent();e.floor.geometry.deleteAttribute('position');e.floor.geometry.deleteAttribute('normal');e.floor.geometry.setIndex(null)
+      for(const o of [e.floor,e.flats,e.solids]){o.geometry.dispose();if(o!==e.solids)o.material.dispose()}
+      e.trees.children.forEach(t=>{t.geometry.dispose();t.material.dispose();t.dispose()})
+      eras.delete(old)
+    }
+    aviso()
+  })
+
+  // Edificios medidos: un solo juego de vértices y un índice por época.
+  const tiles=[],partes=[],monuments=[],medido=materia({lineal:true,piezas:true})
+  const refs=records.flatMap(r=>(r.refs||[]).map(k=>[k,r])),prefijos=records.flatMap(r=>(r.prefijos||[]).map(k=>[k,r]))
+  const singular=ref=>refs.find(([k])=>k===ref)?.[1]||prefijos.find(([k])=>ref.startsWith(k))?.[1]
+  function tesela(mesh,id){
+    const rows=mesh.userData.partes,first=partes.length,ids=new Uint16Array(mesh.geometry.attributes.position.count),win=new Uint8Array(ids.length/3)
+    rows.forEach((p,i)=>{p.singular=singular(p.ref.slice(4));ids.fill(first+i,p.inicio*3,p.fin*3);partes.push(p)})
+    const data=anotar(mesh,col=>{
+      for(const p of rows){
+        const grade={documentado:2,interpretado:1,conjetural:0}[p.evidencia]
+        for(let j=p.inicio;j<p.fin;j++){
+          const roof=j>=p.cubierta,hole=!roof&&HUECOS.has(col[j*12]+','+col[j*12+1]+','+col[j*12+2])
+          win[j]=+hole
+          const mark=(roof?(p.subida?3:2):hole?6:0)|(roof?Math.min(1,grade):grade)<<4
+          for(let k=0;k<12;k+=4)col[j*12+k+3]=mark
+        }
+      }
+    })
+    const m=malla(data,medido);m.geometry.setAttribute('pieza',new T.BufferAttribute(ids,1))
+    m.geometry.computeBoundingSphere()
+    const [i,j]=id.split('_').map(Number)
+    metros.add(m);tiles.push({mesh:m,rows,win,geos:new Map(),x:(i-2)*350,z:(j-3)*350,base:m.geometry})
+  }
+  // Primero los muros y cubiertas; los huecos, al final: de lejos basta con recortar el rango.
+  function indice(tile,n){
+    if(tile.geos.has(n))return tile.geos.get(n)
+    const year=anios[n]===2025?2026:anios[n],body=[],holes=[]
+    for(const p of tile.rows){
+      if(p.singular&&p.singular.nace<=year||(p.anio||(year===2026?0:9999))>year)continue
+      for(let i=p.inicio;i<p.fin;i++)(tile.win[i]?holes:body).push(i*3,i*3+1,i*3+2)
+    }
+    const g=new T.BufferGeometry()
+    for(const k in tile.base.attributes)g.setAttribute(k,tile.base.attributes[k])
+    g.setIndex(new T.BufferAttribute(new Uint32Array(body.concat(holes)),1));g.boundingSphere=tile.base.boundingSphere
+    g.userData={cuerpo:body.length,todo:body.length+holes.length}
+    tile.geos.set(n,g)
+    if(tile.geos.size>4){const [k,old]=tile.geos.entries().next().value;for(const a in old.attributes)old.deleteAttribute(a);old.dispose();tile.geos.delete(k)}
+    return g
+  }
+  let hoy=null,cargado=false
+  async function medir(){
+    const ids=Object.keys(index.teselas['2026']).sort((a,b)=>Math.abs(a[0]-2)+Math.abs(a[2]-3)-Math.abs(b[0]-2)-Math.abs(b[2]-3))
+    const [hits,rows,network]=await Promise.all([mallas(base,'tiles/hitos.bin'),leer(base,'tiles/arboles.json','json'),leer(base,'tiles/calles.json','json')])
+    for(const m of hits){
+      if(m.name==='santa')continue
+      const ficha=records.find(r=>r.id===m.name)
+      if(m.geometry.index)m.geometry=m.geometry.toNonIndexed()
+      const data=anotar(m,col=>{
+        for(let j=0;j<col.length;j+=4){const c=col[j]+','+col[j+1]+','+col[j+2];col[j+3]=(HUECOS.has(c)?6:TEJAS.has(c)?3:0)|16}
+      })
+      const mesh=malla(data,materia({lineal:true}));mesh.userData.ficha=ficha
+      metros.add(mesh);monuments.push(mesh)
+    }
+    aviso(true)
+    for(let i=0;i<ids.length;i+=3){
+      const set=await Promise.all(ids.slice(i,i+3).map(id=>mallas(base,'tiles/'+id+'.bin')))
+      set.forEach(([m],j)=>tesela(m,ids[i+j]))
+      aviso(true)
+      await new Promise(requestAnimationFrame)
+    }
+    const altura=(x,z)=>ground(...aAtlas(x,z))
+    hoy=calles(metros,network,altura)
+    const list=Object.values(rows).flat()
+    const trees=arboles(Float32Array.from(list.flatMap(([x,z,y,h,d],i)=>[x/10,altura(x/10,z/10)-.2,z/10,h/10*1.05,d/20,(i*.618)%1,0])))
+    hoy.parent.add(trees);cargado=true;aviso(true)
+  }
+
+  const target=new T.Vector3(),eye=new T.Vector3(),v=new T.Vector3()
+  let framed=''
+  function encuadrar(cam,w,h){
+    const {x,z,span,tilt,angle,px=.5,py=.5}=cam,id=[x,z,span,tilt,angle,px,py,w,h].join()
+    if(id===framed)return camera.userData.d
+    framed=id
+    camera.fov=w<h?36:24;camera.aspect=w/h
+    const d=span/(2*Math.tan(camera.fov*Math.PI/360)*camera.aspect)
+    target.set(x,ground(x,z),z)
+    eye.set(Math.sin(angle)*Math.cos(tilt),Math.sin(tilt),Math.cos(angle)*Math.cos(tilt)).multiplyScalar(d).add(target)
+    eye.y=Math.max(eye.y,ground(eye.x,eye.z)+3)
+    camera.up.set(-Math.sin(angle)*Math.sin(tilt),Math.cos(tilt)+1e-6,-Math.cos(angle)*Math.sin(tilt))
+    camera.position.copy(eye);camera.lookAt(target)
+    camera.near=Math.max(1,d*.03);camera.far=d+42000
+    camera.setViewOffset(w,h,(.5-px)*w,(.5-py)*h,w,h);camera.updateMatrixWorld()
+    scene.fog.near=d*1.25+900;scene.fog.far=d*1.6+17000
+    return camera.userData.d=d
+  }
+  // El norte del encuadre del atlas coincide con el de la cuadrícula a la escala de la maqueta.
+  const fecha={dia:'2026-09-21',min:690}
+  world.luz(fecha.dia,fecha.min)
+  let dirty=true,noche=0
+  const luzFija=[0,0]
+  function lado(n,sol,cam,d,quick){
+    pedir(n)
+    const e=eras.get(key(n))||[...eras.values()].find(e=>e.shown?.[sol])||null
+    for(const o of eras.values()){o.group.visible=o===e;o.shown??=[];o.shown[sol]=o===e}
+    if(!e)return -1
+    e.used=performance.now()
+    const cubre=capas(e.n),im=cubre&&imagen(e.n),k=im?.62+.35*suave(240,640,cam.span)*(e.n<10?.7:1):0
+    e.vista.fotoK.value=k;if(im){e.vista.foto.value=im[0];e.vista.fotoCentro.value=im[1]}
+    const via=im&&e.n>9?1-suave(300,800,cam.span):im?0:1
+    e.velo.velo.value=via*.8+.2*+!im;e.flats.visible=via>.02
+    const year=anios[e.n]===2025?2026:anios[e.n]
+    uniformes.anio.value=year;uniformes.rebaja.value=year===2026?0:1
+    const cat=e.n>=NOVENTA,near=cam.span<1500,[mx,mz]=aMetros(cam.x,cam.z)
+    for(const t of tiles){
+      t.mesh.visible=cat
+      if(!cat)continue
+      const g=t.mesh.geometry=indice(t,e.n),full=near&&Math.hypot(t.x-mx,t.z-mz)<cam.span*.6+330
+      g.setDrawRange(0,full?g.userData.todo:g.userData.cuerpo)
+    }
+    for(const m of monuments)m.visible=m.userData.ficha.nace<=year
+    if(hoy){
+      hoy.parent.visible=e.n===14;hoy.tram.visible=cam.span<1500
+      hoy.poolsMesh.visible=noche>.03;hoy.poolsMesh.material.opacity=noche*.64
+    }
+    const stamp=e.n+'|'+tiles.length+'|'+monuments.length+'|'+!!hoy+'|'+cubre
+    world.sombra(target,Math.min(d*.8,cam.span*.86),{sol,forzar:dirty||luzFija[sol]!==stamp,margen:quick?.4:.06})
+    luzFija[sol]=stamp
+    return e.n
+  }
+  let last=null
+  function draw(o){
+    last=o
+    const {w,h,cam,year,left,split,cut=50,high}=o
+    Object.assign(state,{year,left,split})
+    const dpr=high?Math.min(devicePixelRatio,movil?1.7:2,Math.sqrt(5200000/(w*h))):Math.min(devicePixelRatio,1,Math.sqrt(1500000/(w*h)))
+    if(renderer.getPixelRatio()!==dpr)renderer.setPixelRatio(dpr)
+    renderer.getSize(size);if(size.x!==w||size.y!==h)renderer.setSize(w,h,false)
+    const d=encuadrar(cam,w,h),shown={}
+    renderer.info.autoReset=false;renderer.info.reset()
+    if(split){
+      const at=Math.round(w*cut/100)
+      renderer.setScissorTest(true)
+      shown.left=lado(left,1,cam,d,!high);renderer.setScissor(0,0,at,h);renderer.render(scene,camera)
+      shown.year=lado(year,0,cam,d,!high);renderer.setScissor(at,0,w-at,h);renderer.render(scene,camera)
+      renderer.setScissorTest(false)
+    }else{
+      shown.year=lado(year,0,cam,d,!high);renderer.render(scene,camera)
+      if(high){pedir(year+1);pedir(year-1)}
+    }
+    dirty=false
+    return shown
+  }
+  const size=new T.Vector2(),ray=new T.Raycaster()
+  await ready
+  // Santa María, con cada fase en su fecha. Es la misma malla que en la página del Casco Viejo.
+  {
+    const m=malla(santa,materia({vida:true}));m.customDepthMaterial=sombraVida()
+    m.userData.ficha=records.find(r=>r.id==='santa');metros.add(m);monuments.push(m)
+  }
+  medir().catch(e=>{console.error(e);aviso(true)})
+  return {
+    height:ground,draw,
+    project(cam,w,h,x,z,dh=0){
+      encuadrar(cam,w,h);v.set(x,ground(x,z)+dh,z).project(camera)
+      return [(v.x+1)*w/2,(1-v.y)*h/2]
+    },
+    // El búfer de WebGL no se conserva entre fotogramas: se repinta justo antes de copiarlo.
+    copia(to){
+      if(!last)return
+      draw(last);to.width=canvas.width;to.height=canvas.height;to.style.background=canvas.style.background
+      to.getContext('2d').drawImage(canvas,0,0)
+    },
+    listo:n=>eras.has(key(n)),
+    pick(px,py){
+      if(!last)return null
+      const {w,h,cam,year,left,split,cut}=last,isLeft=split&&px<w*cut/100
+      encuadrar(cam,w,h);lado(isLeft?left:year,isLeft?1:0,cam,camera.userData.d,true)
+      ray.setFromCamera({x:2*px/w-1,y:1-2*py/h},camera)
+      const e=[...eras.values()].find(e=>e.group.visible)
+      if(!e)return null
+      const hit=ray.intersectObjects([e.floor,e.solids,...tiles.map(t=>t.mesh),...monuments].filter(m=>m.visible),false)[0]
+      if(!hit||hit.object===e.floor)return null
+      const place={era:e.n,x:hit.point.x,z:hit.point.z,metros:aMetros(hit.point.x,hit.point.z)}
+      if(hit.object===e.solids)return {tipo:'maqueta',...place,evidencia:hit.object.geometry.attributes.color.array[hit.face.a*4+3]>>4}
+      if(hit.object.userData.ficha)return {tipo:'hito',ficha:hit.object.userData.ficha,...place}
+      const n=hit.object.geometry.attributes.pieza.getX(hit.face.a)
+      return {tipo:'edificio',ficha:partes[n],pieza:n,...place}
+    },
+    elegir(n=-1){uniformes.elegida.value=n;aviso()},
+    luz(dia,min){Object.assign(fecha,{dia,min});const p=world.luz(dia,min);noche=1-sat((p.angle+6)/13);dirty=true;aviso();return p},
+    marcas:marks,
+    evidencia(on){uniformes.evidencia.value=+on;aviso()},
+    refrescar(){dirty=true;aviso()},
+    tranvia(s){if(hoy){hoy.update(s);dirty=true;aviso()}},
+    get cargado(){return cargado},
+    stats:()=>({...renderer.info.render,geometrias:renderer.info.memory.geometries,texturas:renderer.info.memory.textures,dpr:renderer.getPixelRatio()})
+  }
+}

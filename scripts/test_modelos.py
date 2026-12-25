@@ -53,8 +53,14 @@ class ModelTests(unittest.TestCase):
             for address in [ROUTES['modelos'][lang], *(model_url(key, lang) for key in build_modelos.MODELS)]:
                 for link in re.findall(r'(?:src|href)="(/[^"/][^"]*)"', self.html(address)):
                     # La portada y la ciudad en 3D se generan en otro paso de la publicación.
-                    if urlsplit(link).path not in ('/', '/ciudad-3d'):
+                    if urlsplit(link).path not in ('/', '/3d-assets/ciudad/'):
                         self.assertTrue(self.exists(link), f'{address} -> {link}')
+
+    def test_old_city_address_leads_to_the_atlas(self):
+        rules = json.loads((ROOT / 'vercel.json').read_text(encoding='utf-8'))['redirects']
+        self.assertIn({'source': '/ciudad-3d', 'destination': '/3d?desde=ciudad', 'permanent': True}, rules)
+        for page in self.out.rglob('*.html'):
+            self.assertNotIn('"/ciudad-3d', page.read_text(encoding='utf-8'), page.name)
 
     def test_models_load_nothing_from_other_sites(self):
         for page in (self.out / 'es/modelos-3d').glob('*.html'):

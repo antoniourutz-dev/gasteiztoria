@@ -58,7 +58,6 @@ cmp hitos.deflate64 salida/hitos.deflate64
 cmp calles.json salida/calles.json
 sh build.sh salida/visor
 node verificar.mjs salida/visor/tiles
-python portatil.py salida/visor salida/Gasteiztoria-Casco-y-Ensanche-3D.html
 ```
 
 El enlace simbólico de fuentes se crea únicamente en una salida nueva. Los datos geográficos se atribuyen según [AUDITORIA.md](AUDITORIA.md). Tres dimensiones de la trama, volumen de cubiertas y colores se derivan de la preparación métrica. Los nombres de los sectores, la cobertura de las vistas y sus posiciones de cámara son decisiones de presentación.

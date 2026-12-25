@@ -1,0 +1,299 @@
+// Núcleo común de la ciudad y del Casco siglo a siglo: cámara, luz, materiales y teselas.
+import * as T from 'three'
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js'
+import {unzlibSync} from 'fflate'
+import {solar} from './sol.mjs'
+import {normales} from './suelo.mjs'
+
+export {T}
+const sat=n=>Math.min(1,Math.max(0,n))
+const mix=(a,b,f)=>new T.Color(a).lerp(new T.Color(b),sat(f))
+export const movil=matchMedia('(pointer:coarse),(max-width:760px)').matches
+
+// La marca (canal alfa) lleva el tipo de superficie en los 4 bits bajos y la evidencia en los altos.
+// 1 terreno, 2 camino, 3 teja, 6 hueco, 7 madera y piedra menuda. Evidencia: 0 conjetural, 1 interpretada, 2 documentada.
+export const uniformes={evidencia:{value:0},lamparas:{value:0},elegida:{value:-1},rebaja:{value:0},anio:{value:2026},edad:{value:0},plano:{value:new T.Vector4(0,0,0,1e6)},aFoto:{value:new T.Matrix3().set(1/9300,0,.48,0,1/9040,.53,0,0,1)}}
+const VERTEX=`
+varying vec3 vMundo; varying float vPieza;
+#ifdef PIEZAS
+attribute float pieza; uniform float elegida;
+#endif
+#ifdef VIDA
+attribute vec4 vida; attribute vec2 cota; uniform float anio; varying float vTope; varying float vObra; varying float vEdad; varying float vVidrio;
+#endif
+#ifdef TERRENO
+attribute float urbe; varying float vUrbe;
+#endif
+`
+const FRAGMENT=`
+varying vec3 vMundo; varying float vPieza;
+uniform float evidencia, lamparas, rebaja, edad, anio; uniform vec4 plano; uniform mat3 aFoto;
+#ifdef FOTO
+uniform sampler2D foto, fotoCentro; uniform vec4 marcoCentro; uniform float fotoK, fotoGris;
+#endif
+#ifdef VELO
+uniform float velo;
+#endif
+#ifdef VIDA
+varying float vTope; varying float vObra; varying float vEdad;
+vec3 siglo(float y){
+ vec3 c=vec3(.36,.22,.42);
+ c=mix(c,vec3(.55,.12,.16),step(1100.,y));c=mix(c,vec3(.80,.27,.10),step(1250.,y));c=mix(c,vec3(.90,.52,.12),step(1430.,y));
+ c=mix(c,vec3(.88,.75,.28),step(1600.,y));c=mix(c,vec3(.42,.62,.32),step(1780.,y));c=mix(c,vec3(.12,.50,.52),step(1900.,y));return mix(c,vec3(.20,.34,.62),step(1960.,y));
+}
+#endif
+#ifdef TERRENO
+varying float vUrbe;
+#endif
+float azar(vec3 p){p=fract(p*.3183099+vec3(.11,.17,.13));p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+float grano(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+ return mix(mix(mix(azar(i),azar(i+vec3(1,0,0)),f.x),mix(azar(i+vec3(0,1,0)),azar(i+vec3(1,1,0)),f.x),f.y),
+ mix(mix(azar(i+vec3(0,0,1)),azar(i+vec3(1,0,1)),f.x),mix(azar(i+vec3(0,1,1)),azar(i+vec3(1,1,1)),f.x),f.y),f.z);}
+float tipo;
+`
+const COLOR=`
+float marca=floor(vColor.a*255.+.5), prueba=floor(marca/16.);
+tipo=marca-prueba*16.;
+vec3 tono=vColor.rgb;
+#ifndef LINEAL
+tono=pow(tono,vec3(2.2));
+#endif
+vec3 dx=dFdx(vMundo), dy=dFdy(vMundo);
+float fino=max(length(dx),length(dy));
+if(tipo==3.){
+  vec3 cara=normalize(cross(dx,dy));
+  vec3 filo=normalize(cross(cara,vec3(0.,1.,0.))+vec3(1e-5));
+  float u=dot(vMundo,filo)/.34, v=dot(vMundo,cross(cara,filo))/.62;
+  float cerca=smoothstep(.34,.09,fino);
+  float teja=.80+.30*abs(sin(u*3.14159))+.10*step(.16,fract(v));
+  tono*=mix(1.,teja*(.86+.3*azar(vec3(floor(u),floor(v),3.))),cerca);
+  tono*=.90+.2*grano(vMundo*.42);
+  tono=mix(vec3(dot(tono,vec3(.35,.5,.15))),tono,.80);
+}else if(tipo==6.){
+  tono*=.8+.4*azar(floor(vMundo*.4));
+}else if(tipo==0.||tipo==5.){
+  tono*=.93+.13*grano(vMundo*.7);
+  // Sillería con juntas, solo en las piezas de piedra y de cerca.
+  if(tipo==5.){
+    float cerca=smoothstep(.16,.03,fino);
+    float hilada=vMundo.y/.42, largo=(vMundo.x*.8+vMundo.z*.6)/.86+.5*mod(floor(hilada),2.);
+    float junta=min(smoothstep(0.,.10,fract(hilada)),smoothstep(0.,.06,fract(largo)));
+    tono*=mix(1.,(.72+.28*junta)*(.88+.24*azar(vec3(floor(largo),floor(hilada),1.))),cerca);
+  }
+}else tono*=.92+.16*grano(vMundo*.23);
+#ifdef CORTE
+if(tipo==1.){
+  // Losas del pavimento, a escuadra con el templo.
+  vec2 l=vec2(dot(vMundo.xz,vec2(.946,-.324)),dot(vMundo.xz,vec2(.324,.946)))/vec2(1.15,.78);l.x+=.5*mod(floor(l.y),2.);
+  vec2 r=smoothstep(vec2(0.),vec2(.035,.05),fract(l));
+  tono*=mix(1.,(.62+.38*r.x*r.y)*(.84+.34*azar(vec3(floor(l),2.))),smoothstep(.14,.03,fino));
+}
+#endif
+#ifdef TERRENO
+{
+  // El borde de la ciudad se deshace en tramos irregulares, no por la malla del terreno.
+  float urbe=vUrbe+(grano(vMundo*.16)-.5)*110.+(grano(vMundo*.6)-.5)*50.;
+  float pisado=smoothstep(urbe,urbe+30.,anio);
+  vec3 firme=mix(vec3(.47,.36,.22),vec3(.44,.40,.33),smoothstep(1700.,1900.,anio))*(.86+.22*grano(vMundo*.35));
+  tono=mix(tono,firme,pisado);
+}
+#endif
+#ifdef VIDA
+if(tipo==2.)tono=mix(tono,tono*vec3(.82,.86,.92),smoothstep(1750.,1950.,anio));
+if(edad>.5&&tipo!=2.&&tipo!=6.)tono=siglo(vEdad)*(tipo==3.?.86:1.12);
+#endif
+#ifdef FOTO
+if(fotoK>.001){
+  vec2 q=(aFoto*vec3(vMundo.xz,1.)).xy;
+  vec2 orilla=smoothstep(vec2(0.),vec2(.05),q)*smoothstep(vec2(0.),vec2(.05),1.-q);
+  vec3 vista=texture2D(foto,vec2(q.x,1.-q.y)).rgb;
+  vec2 c=(q-marcoCentro.xy)/marcoCentro.zw;
+  vec2 dentro=smoothstep(vec2(0.),vec2(.04),c)*smoothstep(vec2(0.),vec2(.04),1.-c);
+  vista=mix(vista,texture2D(fotoCentro,vec2(c.x,1.-c.y)).rgb,dentro.x*dentro.y);
+  vista*=mix(vec3(1.),vec3(1.05,1.,.90),fotoGris);
+  float peso=fotoK*orilla.x*orilla.y;
+  #ifdef TERRENO
+  // A ras de calle la fotografía aérea no tiene detalle: dentro de la ciudad manda el pavimento.
+  peso*=mix(1.,.3+.7*smoothstep(.05,.42,fino),smoothstep(vUrbe,vUrbe+30.,anio));
+  #endif
+  tono=mix(tono,vista,peso);
+}
+#endif
+#ifdef PIEZAS
+prueba=max(0.,prueba-rebaja);
+#endif
+if(evidencia>.5&&tipo!=1.){
+  float gris=dot(tono,vec3(.3,.6,.1));
+  tono=prueba>1.5?tono:prueba>.5?mix(tono,vec3(gris)*vec3(1.02,1.,.94),.86):mix(vec3(gris)*vec3(.80,.86,1.08)+.10,vec3(.42,.47,.60),.42);
+}
+#ifdef VIDA
+tono=mix(tono,vec3(.85,.30,.10),vObra*smoothstep(.55,.0,vTope-vMundo.y));
+#endif
+diffuseColor.rgb*=tono;
+#ifdef VELO
+diffuseColor.a=velo;
+#else
+diffuseColor.a=1.;
+#endif
+#ifdef PIEZAS
+diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.03,.42,.38),vPieza);
+#endif
+`
+const VIDA_VERTEX=`
+#ifdef VIDA
+ float a=anio*10.;
+ float hecho=vida.y>vida.x?clamp((a-vida.x)/(vida.y-vida.x),0.,1.):step(vida.x,a);
+ vTope=mix(cota.x,cota.y,hecho)*.1; vObra=step(.0001,hecho)*step(hecho,.9999); vEdad=vida.y*.1; vVidrio=vida.w;
+ if(hecho<=0.||a>=vida.z)transformed=vec3(0.,-9e4,0.);
+#endif
+#ifdef TERRENO
+ vUrbe=urbe;
+#endif
+`
+function parche(mat,{lineal=false,piezas=false,vida=false,sombra=false,foto=null,velo=null,terreno=false,corte=false}){
+  mat.defines={...mat.defines,...(lineal&&{LINEAL:1}),...(piezas&&{PIEZAS:1}),...(vida&&{VIDA:1}),...(foto&&{FOTO:1}),...(velo&&{VELO:1}),...(terreno&&{TERRENO:1}),...(corte&&{CORTE:1})}
+  mat.onBeforeCompile=s=>{
+    Object.assign(s.uniforms,uniformes,foto,velo)
+    s.vertexShader=(VERTEX+s.vertexShader)
+      .replace('#include <begin_vertex>','#include <begin_vertex>\n'+VIDA_VERTEX)
+      .replace('#include <project_vertex>','#include <project_vertex>\nvMundo=(modelMatrix*vec4(transformed,1.)).xyz;'
+        +(sombra?'':'transformedNormal=faceforward(transformedNormal,mvPosition.xyz,transformedNormal);')
+        +(piezas?'vPieza=abs(pieza-elegida)<.5?1.:0.;':'vPieza=0.;'))
+    const corta='#ifdef VIDA\nif(vMundo.y>vTope+.01)discard;\n#endif\n#ifdef CORTE\nif(dot(vMundo,plano.xyz)>plano.w)discard;\n#endif'
+    if(sombra){
+      s.fragmentShader='varying vec3 vMundo; varying float vPieza;\n#ifdef VIDA\nvarying float vTope; varying float vObra; varying float vVidrio;\n#endif\nuniform vec4 plano;\n'+
+        s.fragmentShader.replace('#include <clipping_planes_fragment>',corta+'\n#ifdef VIDA\nif(vVidrio>.5)discard;\n#endif')
+    }else s.fragmentShader=(FRAGMENT+s.fragmentShader)
+      .replace('#include <clipping_planes_fragment>','#include <clipping_planes_fragment>\n'+corta)
+      .replace('#include <color_fragment>',COLOR)
+      .replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
+        if(tipo==6.&&azar(floor(vMundo/vec3(2.6,3.,2.6)))<.42)totalEmissiveRadiance+=vec3(1.,.55,.18)*lamparas;`)
+      .replace('#include <lights_fragment_end>',`#include <lights_fragment_end>
+        #ifdef CORTE
+        // Dentro del templo la luz del cielo llega filtrada y se suman las lámparas de la nave.
+        vec2 d=vMundo.xz-vec2(23.9,-497.2);
+        vec3 q=vec3(dot(d,vec2(.946,-.324)),vMundo.y-27.,dot(d,vec2(.324,.946)));
+        float alta=step(abs(q.z),5.2)*step(q.x,13.)+step(abs(q.x),4.95)*step(abs(q.z),22.7);
+        float dentro=step(-34.5,q.x)*step(q.x,20.)*step(-6.,q.y)*step(q.y,alta>.5?23.7:12.9)*max(step(.5,alta),step(abs(q.z),10.6));
+        if(dentro>.5){
+          reflectedLight.indirectDiffuse*=mix(.72,.55,smoothstep(2.,20.,q.y))*(plano.w>1e5?1.25:1.5);
+          vec3 suma=vec3(0.),aqui=vec3(q.x,q.y,q.z);
+          vec3 cara=inverseTransformDirection(normal,viewMatrix);
+          cara=vec3(dot(cara.xz,vec2(.946,-.324)),cara.y,dot(cara.xz,vec2(.324,.946)));
+          for(int i=0;i<6;i++){
+            vec3 l=vec3(-31.+float(i)*7.8,7.6,0.)-aqui;float r2=dot(l,l);
+            suma+=(max(0.,dot(cara,l)/sqrt(r2))*.85+.15)*30./(16.+r2);
+          }
+          reflectedLight.directDiffuse+=diffuseColor.rgb*suma*vec3(1.,.80,.54)*(.42+lamparas*.5);
+          if(tipo==6.)totalEmissiveRadiance+=diffuseColor.rgb*(1.9-lamparas*1.7);
+        }else if(anio>1890.&&tipo!=6.)totalEmissiveRadiance+=diffuseColor.rgb*vec3(1.,.72,.42)*lamparas*(.16+.62*exp(-max(q.y,0.)*.045)); // iluminación nocturna
+        #endif`)
+  }
+  mat.customProgramCacheKey=()=>'gt'+[lineal,piezas,vida,sombra,!!foto,!!velo,terreno,corte]
+  return mat
+}
+export const materia=(o={})=>parche(new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide,...o.extra}),o)
+export const sombraVida=(corte=false)=>parche(new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking,side:T.DoubleSide}),{vida:true,sombra:true,corte})
+
+export function malla({pos,col,nor=normales(pos),vida,cota},mat){
+  const g=new T.BufferGeometry()
+  g.setAttribute('position',new T.BufferAttribute(pos,3))
+  g.setAttribute('normal',new T.BufferAttribute(nor,4,true))
+  g.setAttribute('color',new T.BufferAttribute(col,4,true))
+  if(vida){
+    g.setAttribute('vida',new T.BufferAttribute(vida,4));g.setAttribute('cota',new T.BufferAttribute(cota,2))
+  }
+  const m=new T.Mesh(g,mat)
+  m.castShadow=m.receiveShadow=true
+  return m
+}
+export async function leer(base,path,type='arrayBuffer'){
+  const r=await fetch(base+path)
+  if(!r.ok)throw Error(path+' '+r.status)
+  return r[type]()
+}
+const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
+export async function mallas(base,path){
+  let b=await leer(base,path)
+  if(path.endsWith('.bin'))b=unzlibSync(new Uint8Array(b)).buffer
+  return [...(await loader.parseAsync(b,'')).scene.children]
+}
+// Separa el color intercalado y anota tipo, evidencia y número de pieza por vértice.
+export function anotar(mesh,mark){
+  const g=mesh.geometry,p=g.attributes.position,c=g.attributes.color,n=p.count
+  const pos=new Float32Array(n*3),col=new Uint8Array(n*4),k=mesh.scale.x
+  const loose=c.isInterleavedBufferAttribute,stride=loose?c.data.stride:c.itemSize,off=loose?c.offset:0
+  const src=c.array,k255=src instanceof Uint8Array?1:src instanceof Uint16Array?1/257:255
+  for(let i=0;i<n;i++){
+    pos[i*3]=p.getX(i)*k;pos[i*3+1]=p.getY(i)*k;pos[i*3+2]=p.getZ(i)*k
+    const s=stride*i+off
+    for(let j=0;j<3;j++)col[i*4+j]=Math.round(src[s+j]*k255)
+  }
+  mark(col,pos)
+  return {pos,col}
+}
+export function arboles(rows,color=[0x829151,0x697f4b,0x9a9c58,0x697b55,0x5d7442]){
+  // Cada fila: x, y, z, altura, radio, azar, 1 si es de porte columnar.
+  const n=rows.length/7,o=new T.Object3D(),tint=new T.Color()
+  const crown=new T.InstancedMesh(new T.IcosahedronGeometry(1,0),new T.MeshLambertMaterial({flatShading:true}),n)
+  const trunk=new T.InstancedMesh(new T.CylinderGeometry(.6,1,1,4,1,true),new T.MeshLambertMaterial({color:0x735637}),n)
+  for(let i=0;i<n;i++){
+    const [x,y,z,h,r,a,slim]=rows.subarray(i*7,i*7+7)
+    o.rotation.set(0,a*6.3,0)
+    o.position.set(x,y+h*.24,z);o.scale.set(h*.022,h*.5,h*.022);o.updateMatrix();trunk.setMatrixAt(i,o.matrix)
+    o.position.y=y+h*(slim?.55:.64);o.scale.set(r*1.12,h*(slim?.46:.37),r*1.12);o.updateMatrix();crown.setMatrixAt(i,o.matrix)
+    crown.setColorAt(i,tint.set(color[Math.floor(a*997)%color.length]))
+  }
+  crown.castShadow=crown.receiveShadow=true
+  const g=new T.Group();g.add(crown,trunk)
+  return g
+}
+export function escenario(canvas,{fov=27,soles:count=1}={}){
+  const renderer=new T.WebGLRenderer({canvas,antialias:!movil,alpha:true,powerPreference:'high-performance'})
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap
+  renderer.setClearAlpha(0)
+  const scene=new T.Scene(),camera=new T.PerspectiveCamera(fov,1,1,30000)
+  // Un sol por mitad de la comparación: cada época proyecta sus propias sombras.
+  const sky=new T.HemisphereLight(),soles=Array.from({length:count},()=>{
+    const sun=new T.DirectionalLight()
+    sun.castShadow=true;sun.shadow.mapSize.setScalar(movil?1024:2048);sun.shadow.autoUpdate=false
+    sun.shadow.bias=-.0002;sun.shadow.normalBias=.24
+    scene.add(sun,sun.target);return sun
+  })
+  scene.add(sky);scene.fog=new T.Fog(0xece7d8,420,890)
+  const direction=new T.Vector3(.5,.7,.5)
+  let phase
+  function luz(date,minutes){
+    phase=solar(date,minutes)
+    const day=sat((phase.angle+6)/13),high=sat((phase.angle-2)/27),sunset=day*(1-high)
+    direction.fromArray(phase.dir)
+    for(const sun of soles){
+      sun.color.copy(mix(0xff9549,0xffefd7,high))
+      sun.intensity=phase.angle<=0?0:Math.min(3.1,phase.angle*.45)
+    }
+    renderer.shadowMap.enabled=phase.angle>0
+    sky.color.copy(mix(0x91a6dc,0xe5efff,day)).lerp(new T.Color(0xffdbcc),sunset*.5)
+    sky.groundColor.copy(mix(0x465482,0xe3c9b0,day));sky.intensity=.62+day*.64+high*.29
+    const top=mix(0x112341,0x9fc3d4,day).lerp(new T.Color(0xc3acbd),sunset)
+    const horizon=mix(0x364467,0xe9e6d8,day).lerp(new T.Color(0xffc694),sunset)
+    scene.fog.color.copy(horizon)
+    uniformes.lamparas.value=(1-day)*1.1+sunset*.12
+    canvas.style.background='linear-gradient(#'+top.getHexString()+',#'+horizon.getHexString()+' 46%)'
+    document.body.classList.toggle('oscuro',phase.angle<0)
+    return phase
+  }
+  // La sombra cubre lo encuadrado; se recalcula solo si cambia el encuadre o la escena.
+  const shades=[]
+  function sombra(center,radius,{sol=0,forzar=false,margen=.06}={}){
+    const r=Math.min(3000,Math.max(46,radius)),old=shades[sol],sun=soles[sol]
+    soles.forEach((s,i)=>s.visible=i===sol)
+    if(!forzar&&old&&old.c.distanceTo(center)<r*margen&&Math.abs(old.r-r)<r*margen*1.5&&old.d.equals(direction))return
+    shades[sol]={c:center.clone(),r,d:direction.clone()}
+    sun.target.position.copy(center);sun.position.copy(direction).multiplyScalar(3600).add(center)
+    Object.assign(sun.shadow.camera,{left:-r,right:r,top:r,bottom:-r,near:300,far:7600})
+    sun.shadow.normalBias=Math.min(1.4,r/900)
+    sun.shadow.camera.updateProjectionMatrix();sun.shadow.needsUpdate=true
+  }
+  return {renderer,scene,camera,luz,sombra,direction,get fase(){return phase}}
+}

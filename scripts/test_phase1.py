@@ -47,11 +47,7 @@ class Phase1Tests(unittest.TestCase):
         ):
             self.assertFalse((DIST / obsolete).exists(), f'Obsolete bundle still exists: {obsolete}')
 
-        wasm_path = ASSETS / 'engine-v1.wasm'
-        self.assertTrue(wasm_path.is_file())
-        wasm_bytes = wasm_path.read_bytes()
-        self.assertTrue(wasm_bytes.startswith(b'\x00asm'), 'Invalid WASM magic header')
-        self.assertLess(len(wasm_bytes), 50_000)
+        self.assertFalse((ASSETS / 'engine-v1.wasm').exists(), 'The old software renderer is back')
 
         photos = sorted((ASSETS / 'photos').glob('*.webp'))
         self.assertEqual(len(photos), 46)
@@ -74,8 +70,7 @@ class Phase1Tests(unittest.TestCase):
             '/fonts/dm-sans-latin-wght-normal.woff2',
             '/fonts/newsreader-latin-standard-normal.woff2',
             '/3d-assets/i18n-v1.js',
-            '/3d-assets/engine-v1.wasm',
-            'WebAssembly.instantiateStreaming',
+            '/3d-assets/ciudad/ciudad.js',
             '/3d-assets/photos/',
             'id="langEu"',
             'id="langEs"',
@@ -89,7 +84,7 @@ class Phase1Tests(unittest.TestCase):
         # Total initial gzipped payload must stay under 300 KB
         total_gz = sum(
             len(gzip.compress(p.read_bytes(), compresslevel=9))
-            for p in (html_path, DIST / '3d-view.css', DIST / '3d-data-v1.js', ASSETS / 'i18n-v1.js', ASSETS / 'engine-v1.wasm')
+            for p in (html_path, DIST / '3d-view.css', DIST / '3d-data-v1.js', ASSETS / 'i18n-v1.js')
         )
         self.assertLess(total_gz, 300_000, f'Initial /3d gzipped bundle too large: {total_gz} bytes')
 
@@ -183,7 +178,6 @@ class Phase1Tests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / 'site-output'
             reference_edition.build_static(DIST, out)
-            self.assertTrue((out / '3d-assets/engine-v1.wasm').is_file())
             self.assertTrue((out / '3d-assets/i18n-v1.js').is_file())
             self.assertEqual(len(list((out / '3d-assets/photos').glob('*.webp'))), 46)
 

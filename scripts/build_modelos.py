@@ -1,4 +1,4 @@
-"""Modelos 3D de edificios: la Catedral Nueva y Mendizorrotza, en ES/EU.
+"""Modelos 3D de edificios: el Casco Viejo, la Catedral Nueva y Mendizorrotza, en ES/EU.
 
 Publica a partir de `modelos3d/`:
 
@@ -33,6 +33,32 @@ POSTERS = '/modelos-3d/'  # vistas previas, en dist/modelos-3d/
 
 FICHA = {'es': '/es/fichas/', 'eu': '/eu/fitxak/'}
 MODELS = {
+    'casco': {
+        'title': {'es': 'El Casco Viejo y Santa María en 3D, siglo a siglo', 'eu': 'Alde Zaharra eta Santa Maria 3Dn, mendez mende'},
+        'name': {'es': 'El Casco Viejo, siglo a siglo', 'eu': 'Alde Zaharra, mendez mende'},
+        'years': '740–2026',
+        'summary': {
+            'es': 'Mueve un solo mando y mira crecer la colina durante doce siglos: la aldea, las murallas, cada casa en '
+                  'su parcela y la catedral de Santa María, piedra a piedra, por dentro y por fuera.',
+            'eu': 'Mugitu aginte bakarra eta ikusi muinoa hamabi mendez hazten: herrixka, harresiak, etxe bakoitza bere '
+                  'lursailean eta Santa Maria katedrala, harriz harri, barrutik eta kanpotik.'},
+        'points': {
+            'es': ['Doce siglos en una línea de tiempo continua', 'Santa María por fases, con interior y sección',
+                   'Dos años cualesquiera, frente a frente', 'Qué está medido y qué es hipótesis, en color'],
+            'eu': ['Hamabi mende denbora-lerro jarraitu batean', 'Santa Maria fasez fase, barrualdea eta ebakidura',
+                   'Edozein bi urte, aurrez aurre', 'Zer dagoen neurtuta eta zer den hipotesia, kolorez']},
+        'links': [
+            ('/es/fichas/catedral-vieja', '/eu/fitxak/catedral-vieja', 'Ficha de Santa María', 'Santa Mariaren fitxa'),
+            ('/es/fichas/muralla', '/eu/fitxak/muralla', 'Ficha de la muralla', 'Harresiaren fitxa'),
+            ('/3d?lang=es', '/3d?lang=eu', 'La ciudad entera en 3D', 'Hiri osoa 3Dn'),
+        ],
+        'scripts': ['app'],
+        'vendor': [],
+        'html_class': '',
+        # build_city.py fija la dirección definitiva del motor y de los datos del paseo.
+        'body': ' data-ciudad="/3d-assets/ciudad/" data-paseo="/3d-assets/paseo/"',
+        'record': 'catedral-vieja',
+    },
     'mendizorrotza': {
         'title': {'es': 'Mendizorrotza en 3D, 1922–2026', 'eu': 'Mendizorrotza 3Dn, 1922–2026'},
         'name': {'es': 'Mendizorrotza', 'eu': 'Mendizorrotza'},
@@ -93,9 +119,8 @@ CITY_MODELS = [
     ('/3d', 'De aldea a ciudad', 'Herrixkatik hirira', 'Siglo IX–2025', 'IX. mendea–2025',
      'La colina y la ciudad entera en quince etapas, con las murallas, los ensanches y los barrios de hoy.',
      'Muinoa eta hiri osoa hamabost etapatan, harresiekin, zabalguneekin eta gaur egungo auzoekin.'),
-    ('/ciudad-3d', 'Recorre la ciudad a pie', 'Ibili hirian oinez', 'Casco y Ensanche', 'Alde Zaharra eta Zabalgunea',
-     'Pasea por el Casco Medieval y el Ensanche a la altura de la calle.',
-     'Ibili Erdi Aroko Hirigunean eta Zabalgunean, kalearen mailan.'),
+    ('/3d?modo=pie&amp;era=2025', 'Recorre la ciudad a pie', 'Ibili hirian oinez', 'Casco Medieval', 'Alde Zaharra',
+     'Pasea por el Casco Medieval a la altura de la calle.', 'Ibili Erdi Aroko Hirigunean, kalearen mailan.'),
 ]
 
 
@@ -205,7 +230,7 @@ def page(key: str, lang: str, base: str) -> str:
 <link rel="preload" href="/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/tokens.css"><link rel="stylesheet" href="{base}marco.css"><link rel="stylesheet" href="{base}{key}.css">
 <script src="{base}marco.js"></script>{tags}{jsonld_tag(ld)}
-</head><body class="modelo-{key}">
+</head><body class="modelo-{key}"{m.get("body", "")}>
 <noscript><div class="reserva">{spare}</div></noscript>
 <template id="reserva">{spare}</template>
 {fill(body, key, lang, base).rstrip()}
@@ -247,7 +272,7 @@ def hub(lang: str, base: str) -> str:
             f'<p>{h(m["summary"][lang])}</p><ul>{points}</ul>'
             f'<a class="atlas-btn" href="{url(key, lang)}">{t("Abrir el modelo", "Ireki eredua")} →</a></div></article>')
     city = ''.join(
-        f'<li><a href="{path}?lang={lang}"><small>{h(t(es_y, eu_y))}</small><strong>{h(t(es, eu))}</strong>'
+        f'<li><a href="{path}{'&amp;' if '?' in path else '?'}lang={lang}"><small>{h(t(es_y, eu_y))}</small><strong>{h(t(es, eu))}</strong>'
         f'<span>{h(t(es_d, eu_d))}</span></a></li>' for path, es, eu, es_y, eu_y, es_d, eu_d in CITY_MODELS)
     body = (f'<div class="modelos"><h1>{title}</h1><p class="intro">{h(intro)}</p>{"".join(cards)}'
             f'<h2>{t("La ciudad entera", "Hiri osoa")}</h2><ul class="modelos-ciudad">{city}</ul></div>')
@@ -255,7 +280,7 @@ def hub(lang: str, base: str) -> str:
           'inLanguage': lang, 'url': ORIGIN + ROUTES['modelos'][lang],
           'hasPart': [{'@type': '3DModel', 'name': m['title'][lang], 'url': ORIGIN + url(key, lang)}
                       for key, m in MODELS.items()]}
-    html = frame(lang, '', title, intro, body, f'{POSTERS.lstrip("/")}mendizorrotza-og.jpg', family='modelos', ld_json=ld)
+    html = frame(lang, '', title, intro, body, f'{POSTERS.lstrip("/")}casco-og.jpg', family='modelos', ld_json=ld)
     return themed(html.replace('</head>', f'<link rel="stylesheet" href="{base}indice.css">\n</head>', 1))
 
 

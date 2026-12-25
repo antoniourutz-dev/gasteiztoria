@@ -61,10 +61,13 @@ PILLARS = [
 
 # Ficha del lugar y modelo 3D que la acompaña. `build_modelos.py` publica las páginas.
 MODEL_SLUGS = {
+    'casco': {'es': 'casco-viejo', 'eu': 'alde-zaharra'},
     'catedral': {'es': 'catedral-nueva', 'eu': 'katedral-berria'},
     'mendizorrotza': {'es': 'mendizorrotza', 'eu': 'mendizorrotza'},
 }
 MODEL_RECORDS = {
+    'catedral-vieja': 'casco',
+    'muralla': 'casco',
     'catedral-nueva': 'catedral',
     'estadio-mendizorrotza': 'mendizorrotza',
     'piscinas-mendizorrotza-recinto-1976': 'mendizorrotza',

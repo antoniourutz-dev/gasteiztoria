@@ -66,8 +66,6 @@ function translate() {
   );
   label("miniExit", tr("Salir del recorrido", "Ibilbidetik irten"), "x");
   $("walkBack").lastElementChild.textContent = tr("A pie", "Oinez");
-  $("openCity").lastElementChild.textContent = tr("Ciudad 3D", "3D hiria");
-  label("openCity", tr("Explorar el Casco y el Ensanche en 3D", "Arakatu Alde Zaharra eta Zabalgunea 3Dn"));
   label("walkBack", tr("Recorrer la ciudad a pie", "Hiria oinez ezagutu"));
   label(
     "defensa",
@@ -463,13 +461,9 @@ function animate(now) {
     span = lerp("cam") + arc * Math.min(540, Math.hypot(j.a.x - j.b.x, j.a.z - j.b.z) * 0.81);
   if (!j.final && !j.changed && f >= (route.key === "defensa" ? 0.92 : 0.5)) {
     j.changed = true;
-    const canvas = $("map"),
-      old = $("fade");
     if (!small.matches) {
-      old.width = canvas.width;
-      old.height = canvas.height;
-      old.getContext("2d").drawImage(canvas, 0, 0);
-      old.animate([{ opacity: 0.9 }, { opacity: 0 }], { duration: 480, easing: "ease-out" });
+      atlas.snapshot();
+      $("fade").animate([{ opacity: 0.9 }, { opacity: 0 }], { duration: 480, easing: "ease-out" });
     }
     atlas.change(j.b.era_idx, false, true);
     $("gtYear").textContent = j.b.era;
@@ -734,15 +728,6 @@ $("gtFoot").onclick = async () => {
 };
 const discovery = installDiscovery(atlas, (i) => toStreet(null, i));
 $("walkBack").onclick = () => discovery.walk();
-$("openCity").onclick = () => {
-  const params = new URLSearchParams(location.search);
-  const target = new URL("/ciudad-3d", location.origin);
-  target.searchParams.set("lang", atlas.lang);
-  if (params.get("from") === "ciudad") {
-    for (const key of ["view", "year"]) if (params.has(key)) target.searchParams.set(key, params.get(key));
-  } else if (params.has("place")) target.searchParams.set("place", params.get("place"));
-  location.assign(target);
-};
 for (const id of ["almendra", "defensa"]) $(id).onclick = () => start(id);
 window.addEventListener("gt-start", (e) => start(e.detail || "almendra"));
 window.addEventListener("gt-lang", translate);
