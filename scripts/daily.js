@@ -73,7 +73,7 @@
     panel.append(tag,heading)
     const figure=node('figure')
     const img=node('img')
-    img.src='/'+card.path
+    Pictures.set(img,'/'+card.path)
     img.loading='lazy'
     img.alt=result?text.title:tr('Fotografía de archivo','Artxiboko argazkia')+' · '+text.date
     const credit=node('figcaption')
@@ -145,7 +145,7 @@
     const stamp=document.getElementById('postYear'), credit=document.querySelector('.cover-credit')
     const years=card.es.date.match(/[0-9]{4}/g).join('–')
     const id=card.path.split('/').pop().split('.')[0]
-    image.src='/'+card.path
+    Pictures.set(image,'/'+card.path,'(max-width:700px) 82vw, 560px')
     link.href='#argazkia/'+id
     document.getElementById('coverCaption').textContent=card[language].place+' · '+years
     stamp.textContent=years

@@ -42,7 +42,7 @@ body.record-page,body.reader,body:has(.citymain){background:var(--paper);color:v
 .story-audio small,.reader .story-audio small{color:#ffdfaa;font:650 11px/1.6 var(--sans);letter-spacing:.09em;text-transform:uppercase;margin-top:0}
 .reader section.sound-player{margin:0;border:0;background:#113d35;padding:9px 14px calc(9px + env(safe-area-inset-bottom))}
 #main:has(>[data-page]:not([hidden]):not([data-page="home"])):before,.record-page:before,.reader .shell:has(>article):before{
-  content:'';position:absolute;inset:0 0 auto;height:min(60vw,490px);background:url('/1888.webp') right 42% / max(68vw,850px) auto no-repeat;z-index:-1;
+  content:'';position:absolute;inset:0 0 auto;height:min(60vw,490px);background:url('/1888-fondo.webp') right 42% / max(68vw,850px) auto no-repeat;z-index:-1;
   opacity:.14;filter:sepia(1);pointer-events:none;mask-image:linear-gradient(105deg,transparent 36%,black 90%),linear-gradient(black 25%,transparent);mask-composite:intersect
 }
 #main{position:relative;isolation:isolate}

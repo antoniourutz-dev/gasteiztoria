@@ -74,7 +74,7 @@ const Egunez=(()=>{
     panel.replaceChildren(fig,text);return;
    }
    const s=Ehun.ordered.find(r=>r.id===item.story);
-   const img=el('img');img.loading='lazy';img.src=item.image||s.cover||s.aerial||'city/photos/'+s.photo+'.webp';
+   const img=el('img');img.loading='lazy';Pictures.set(img,item.image||s.cover||s.aerial||'city/photos/'+s.photo+'.webp');
    img.alt=item.image?item.name+' · '+item.printed:s.alt[lang];
    const photo=link('',img.getAttribute('src'));photo.append(img,el('span',tr('Ampliar','Handitu')));
    const fig=el('figure');fig.append(photo,el('figcaption',item.printed?item.name+' · '+item.printed.split('-').reverse().join('.')+(eu?' · '+item.page+'. or.':' · p. '+item.page):s.date[lang]+' · '+creditText(s.credit,lang)));

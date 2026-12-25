@@ -102,7 +102,7 @@
     by('walkList').replaceChildren(...walks.map(walk => {
       const row = link(walkPage(walk.id));
       const cover = make('img'), copy = make('span'), arrow = make('i');
-      cover.alt = ''; cover.loading = 'lazy'; cover.src = photoSrc(walk.cover);
+      cover.alt = ''; cover.loading = 'lazy'; Pictures.set(cover, photoSrc(walk.cover), '180px');
       copy.append(make('small',walk.stops.length+tr(' paradas',' geldialdi')),make('strong',walk.name[lang]));
       arrow.innerHTML = icon('arrow');
       row.append(cover,copy,arrow);
@@ -147,7 +147,7 @@
     const n = make('article','','tile'), img = make('img');
     const a = link(isPhoto ? photoHash(item.id) : storyURL(item));
     img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
-    img.src = isPhoto ? photoSrc(item.id) : item.cover || item.aerial || photoSrc(item.photo);
+    Pictures.set(img, isPhoto ? photoSrc(item.id) : item.cover || item.aerial || photoSrc(item.photo));
     const frame = make('div','','tileImage');
     frame.append(img);
     const meta = isPhoto ? yearLabel(item)+' · '+areas[item.group][lang] : item.name[lang]+(item.aerial?tr(' · Vista aérea',' · Aireko ikuspegia'):'');
@@ -280,7 +280,7 @@
       const row = make('div','','neighbors');
       for (const q of nearby) {
         const button = make('button'), thumb = make('img');
-        thumb.src = photoSrc(q.id); thumb.alt = q.title[lang]; thumb.loading='lazy';
+        thumb.alt = q.title[lang]; thumb.loading='lazy'; Pictures.set(thumb, photoSrc(q.id), '180px');
         button.title = q.title[lang];
         button.append(thumb,make('span',yearLabel(q)));
         button.onclick = () => { select(q); by('nextPhoto').focus({preventScroll:true}); };
@@ -503,7 +503,7 @@
       mapSearch.remove();
       for (const h of found.slice(start,start+12)) {
         const a = link(h.url), text = make('span');
-        if (h.img) { const image = make('img'); image.src=h.img; image.alt=''; image.loading='lazy'; a.append(image); }
+        if (h.img) { const image = make('img'); image.alt=''; image.loading='lazy'; Pictures.set(image, h.img, '120px'); a.append(image); }
         else { const i = make('i'); i.innerHTML = icon('pin'); a.append(i); }
         text.append(make('small',h.kind),make('strong',h.label)); a.append(text); list.append(a);
       }

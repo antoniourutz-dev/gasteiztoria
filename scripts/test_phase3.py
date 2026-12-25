@@ -114,7 +114,7 @@ class Phase3Tests(unittest.TestCase):
             self.assertTrue(aud.has_header and aud.has_main and aud.has_skip)
             self.assertEqual(aud.imgs_missing_alt, [])
             self.assertEqual(aud.buttons_missing_name, [])
-            self.assertIn('/tokens.css', aud.links)
+            self.assertIn('/tokens.css', [link.split('?')[0] for link in aud.links])
 
             sitemap = (out / 'sitemap.xml').read_text(encoding='utf-8')
             self.assertIn('/esquina</loc>', sitemap)

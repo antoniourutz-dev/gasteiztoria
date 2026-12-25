@@ -26,11 +26,13 @@ import build_collections
 import build_daily
 import build_documentos
 import build_evolution
+import build_modelos
 import build_records
 import build_search_index
 import check_record_pages
 import editorial_quality
 import sanitize_public_output
+import version_assets
 
 
 def copy_dist(out: Path) -> None:
@@ -188,6 +190,8 @@ def build_local(out: Path) -> Path:
     build_search_index.publish(out)
     build_front.publish(out)
     sanitize_public_output.sanitize(out)
+    build_modelos.publish(out)
+    version_assets.version(out)
 
     report = editorial_quality.audit(out)
     print(

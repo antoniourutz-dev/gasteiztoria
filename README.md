@@ -34,6 +34,22 @@ un año parcial, regenerar `dist/coverage.js` con
 revisar a varias escalas. La referencia atenuada exterior es de 2025. Los
 archivos históricos y las teselas de detalle conservan sus píxeles originales.
 
+## Edificios en 3D
+
+Los modelos de Mendizorrotza y la Catedral Nueva están en `modelos3d/`, con
+el código en castellano y su traducción en `eu.json`. `scripts/build_modelos.py`
+publica las páginas en los dos idiomas. Si cambia un texto en el código, hay que
+cambiarlo también en `eu.json`: si no, la publicación se detiene.
+
+```sh
+python3 scripts/build_local.py          # genera la web en site-output/
+python3 scripts/test_modelos.py         # comprueba modelos, enlaces y caché
+```
+
+Al añadir o cambiar una foto en `dist/city/photos/`, ejecuta también
+`python3 scripts/build_thumbnails.py` (requiere Pillow) para crear la copia
+ligera que usan las tarjetas.
+
 ## Fuentes y reutilización
 
 Consulta [los créditos](CREDITOS.md) y el panel «Fuentes y créditos» del atlas. Las licencias de los materiales de terceros siguen siendo las de sus fuentes; que el repositorio sea público no convierte sus archivos en material de dominio público ni permite utilizar comercialmente las fotos con licencia no comercial.

@@ -1,0 +1,47 @@
+<canvas id="gl" aria-label="Modelo 3D de la catedral. Arrastra para girar, rueda o pellizco para acercar."></canvas>
+<header>{{marca}}<h1>La Catedral Nueva, obra a obra</h1><p>Vitoria-Gasteiz, 1907–2026</p></header>
+<p id="load">Levantando el modelo…</p>
+<div id="tag" hidden></div>
+<div id="pins"></div>
+<div id="north" aria-hidden="true"><svg width="40" height="40" viewBox="-20 -20 40 40"><circle r="18" fill="var(--bg)"/><path d="M0-11 5 5 0 2-5 5Z" fill="var(--red)"/><text y="14" text-anchor="middle" font-size="9" font-weight="700" fill="var(--ink)">N</text></svg></div>
+<nav id="tools" aria-label="Vistas y capas">
+<div><span id="views"></span>{{idioma}}</div>
+<div><button id="bPoi" aria-pressed="false">Puntos de interés</button><button id="bNight" aria-pressed="false">Noche</button><button id="bCut" aria-pressed="false">Sección</button><button id="bDim" aria-pressed="false">Medidas</button><button id="bProj" aria-pressed="false">Proyecto original</button><button id="bEra" aria-pressed="false">Color por épocas</button><button id="bInfo">Qué es fiel y qué no</button></div>
+</nav>
+<section id="dock">
+<div id="top"><div id="yr">2026</div><div id="ctl"><button id="prev" aria-label="Hito anterior">◀</button><button id="play">Construir</button><button id="next" aria-label="Hito siguiente">▶</button><button id="today" aria-pressed="false">2026</button></div></div>
+<div id="cap" aria-live="polite"><h2></h2><p></p></div>
+<div id="tl"><div id="seg"></div><input id="t" type="range" min="0" max="1000" step="1" value="1000" aria-label="Año"><div id="lab"></div><div id="ys" aria-hidden="true"></div></div>
+</section>
+<dialog id="info"><h2>Qué es fiel y qué no</h2>
+<h3>Tomado de fuentes</h3><ul>
+<li>La orientación: fachada al este y ábside al oeste.</li>
+<li>La planta: cinco naves, crucero de tres, girola con siete capillas y pórtico sobre ocho machones, calcada del plano publicado en Wikimedia Commons.</li>
+<li>Las medidas: 118 m de largo, 62 m en el crucero, nave central de 14 m de ancho y 35 m de alto, laterales de 17,5 m, terraza a 22 m y unos 47 m de altura total.</li>
+<li>Las fechas y lo construido en cada etapa.</li>
+<li>Los 97 m de las torres del proyecto original.</li>
+<li>Las portadas, los ventanales, la bóveda del crucero y la iluminación nocturna, copiados a ojo de fotografías.</li>
+<li>El trazado de calles, plazas, tranvía y manzanas de hoy, simplificado de OpenStreetMap.</li></ul>
+<h3>Interpretado</h3><ul>
+<li>El ritmo dentro de cada etapa: las fuentes dan hitos, no el avance mes a mes.</li>
+<li>La altura exacta de cada muro en 1914. Unas fuentes dan la girola por terminada entonces; otras hablan de 8 m en todo el templo y de su remate en 1949. El modelo sigue esta segunda versión.</li>
+<li>Las formas del proyecto original, deducidas a ojo de la maqueta que se conserva en el templo. La altura del cimborrio es una estimación.</li>
+<li>Andamios, grúas, hiedra, cubiertas y dibujo de las vidrieras.</li>
+<li>Las estatuas y gárgolas son figuras genéricas. No se han encontrado las fechas de colocación, así que aparecen poco a poco desde 1975, y cuáles faltan hoy es aproximado.</li>
+<li>La ciudad: antes de 1974 se ve solo la planta actual en el suelo, porque no se ha documentado cómo era cada manzana. Las alturas de los edificios, el arbolado y las casas lejanas son aproximados.</li>
+<li>El interior del museo y del presbiterio es esquemático.</li></ul>
+<p>La línea de tiempo amplía las etapas de obra y comprime los años de parón y de uso.</p>
+<h3>Fuentes</h3><ul>
+<li><a href="https://es.wikipedia.org/wiki/Catedral_de_Mar%C3%ADa_Inmaculada_(Vitoria)">Wikipedia: Catedral de María Inmaculada (Vitoria)</a>, con la planta y fotos de la maqueta y del exterior</li>
+<li><a href="https://museosacrovitoria.eus/audioguias/">Museo de Arte Sacro de Vitoria-Gasteiz</a></li>
+<li><a href="https://www.euskadi.eus/catedral-nueva/vitoria/web01-a4donjak/es/">Gobierno Vasco: Catedral Nueva</a></li>
+<li><a href="https://www.gasteizhoy.com/catedral-nueva-50-ano-jubilar-mariano/">Gasteiz Hoy: 50 años de la Catedral Nueva</a></li>
+<li><a href="https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=en&amp;uid=u_646af3b2_19ed8668024_2526">Ayuntamiento: visitas guiadas del verano de 2026</a></li>
+<li><a href="https://www.noticiasdealava.eus/gasteiz/2026/08/23/descubirendo-secretos-catedral-nueva-11456884.html">Noticias de Álava, agosto de 2026</a> (visita a la terraza)</li>
+<li><a href="https://www.gasteizhoy.com/homenaje-3-de-marzo-2026/">Gasteiz Hoy</a> y <a href="https://www.noticiasdenavarra.com/politica/2026/03/03/gasteiz-paraliza-conmemorar-50-aniversario-10770771.html">Noticias de Navarra</a> (3 de marzo)</li>
+<li><a href="https://alavaturismo.eus/en/-/diocesan-museum-of-sacred-art">Álava Turismo: Museo Diocesano de Arte Sacro</a></li>
+<li>Mapa: © colaboradores de <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></li>
+<li><a href="https://vitoriaenfotos.blogspot.com/2025/?m=0">Vitoria en fotos</a> (altura de las torres)</li>
+<li><a href="https://conociendoalava.blogspot.com/2014/04/historia-de-vitoria-gasteiz-capitulo-40.html">Conociendo Álava</a> (altura total)</li></ul>
+<h3>Seguir en Gasteiztoria</h3>{{enlaces}}
+<button id="bClose">Volver a la obra</button></dialog>

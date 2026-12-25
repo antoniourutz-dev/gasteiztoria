@@ -24,9 +24,11 @@ python3 scripts/build_search_index.py
 python3 scripts/build_front.py
 python3 scripts/sanitize_public_output.py
 
+python3 scripts/build_modelos.py site-output
 python3 scripts/build_world.py site-output
 npm ci --prefix laboratorio3d --include=dev --ignore-scripts --no-fund --no-audit
 python3 scripts/build_city.py site-output
+python3 scripts/version_assets.py site-output
 
 # Keep the root free for language rewrites before Vercel serves a static index.
 mv site-output/index.html site-output/inicio-eu.html

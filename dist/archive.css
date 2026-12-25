@@ -36,7 +36,7 @@ button,select{font-family:inherit;color:inherit}
 /* A tabletop of original archive prints, on Casañal's 1888 plan. */
 .cover{position:relative;isolation:isolate;overflow:hidden;background:#f4efe2;border-bottom:1px solid #dcd5c3}
 .cover::before,.cover::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:-1}
-.cover::before{background:url(1888.webp) right 36%/max(75vw,920px) auto no-repeat;opacity:.29;filter:sepia(.94);mix-blend-mode:multiply;mask-image:linear-gradient(105deg,transparent 24%,#000 85%)}
+.cover::before{background:url(1888-fondo.webp) right 36%/max(75vw,920px) auto no-repeat;opacity:.29;filter:sepia(.94);mix-blend-mode:multiply;mask-image:linear-gradient(105deg,transparent 24%,#000 85%)}
 .cover::after{background:radial-gradient(ellipse at 25% 35%,#fffdf4b3,transparent 70%),url(grain.svg);opacity:.65}
 .coverBody{display:grid;grid-template-columns:46% 50%;justify-content:space-between;align-items:center;padding:clamp(50px,4.35vw,76px) 0 30px}
 .coverCopy{padding-bottom:22px}
@@ -55,8 +55,8 @@ button,select{font-family:inherit;color:inherit}
 .folio{display:grid;justify-items:center;gap:clamp(24px,2.1vw,32px);width:93%;margin-left:2%;min-width:0}
 .stack{position:relative;isolation:isolate;width:100%;touch-action:pan-y pinch-zoom}
 .stack:before,.stack:after{content:'';position:absolute;inset:1% 0 3%;background:#fffaf0;border:1px solid #92826957;box-shadow:0 4px 12px #503c2438;z-index:-1;transform:rotate(3.75deg)}
-.stack:before{transform:rotate(6deg) translate(1%,-1%);background:linear-gradient(#80561938,#80561938),url(city/photos/dato-1911.webp) center/cover}
-.stack:after{background:linear-gradient(#fffbef22,#fffbef22),url(city/photos/abastos-fachada-1963.webp) center/cover;border:clamp(6px,.8vw,11px) solid #fbf2db;transform:rotate(2.4deg)}
+.stack:before{transform:rotate(6deg) translate(1%,-1%);background:linear-gradient(#80561938,#80561938),url(city/mini/dato-1911.webp) center/cover}
+.stack:after{background:linear-gradient(#fffbef22,#fffbef22),url(city/mini/abastos-fachada-1963.webp) center/cover;border:clamp(6px,.8vw,11px) solid #fbf2db;transform:rotate(2.4deg)}
 #coverInfo{display:block;padding:clamp(9px,.95vw,14px) clamp(9px,.95vw,14px) 0;background:#fffbef url(grain.svg);box-shadow:0 14px 28px #45361e38,0 1px 5px #31291644;transform:rotate(-3.2deg);text-decoration:none;border:1px solid #fffdf6}
 .panorama{display:block;width:100%;height:auto;aspect-ratio:1.57;object-fit:contain;background:#f5efdf;user-select:none}
 .caption{display:flex;align-items:center;gap:9px;padding:0 5px;min-height:clamp(44px,3.8vw,58px);font:500 italic clamp(17px,1.43vw,22px)/1.1 var(--serif)}

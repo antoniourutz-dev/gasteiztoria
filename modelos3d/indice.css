@@ -1,0 +1,21 @@
+/* Índice de modelos 3D */
+#content:has(.modelos){max-width:min(1120px,calc(100vw - 48px))}
+.modelos .intro{max-width:62ch;font-size:19px;line-height:1.55;color:var(--gt-muted)}
+.modelo{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;margin:clamp(32px,5vw,64px) 0}
+.modelo:nth-of-type(even) .modelo-imagen{order:2}
+.modelo-imagen{display:block;overflow:hidden;border-radius:var(--gt-r-md);background:var(--gt-line)}
+.modelo-imagen img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;transition:transform .5s ease}
+.modelo:hover .modelo-imagen img{transform:scale(1.025)}
+.modelo h2{margin:0 0 12px;font:600 clamp(28px,3.4vw,42px)/1.08 var(--gt-serif);letter-spacing:-.02em}
+.modelo h2 a{color:inherit;text-decoration:none}
+.modelo h2 a:hover{color:var(--gt-rust)}
+.modelo p{margin:0 0 14px}
+.modelo ul{margin:0 0 22px;padding-left:20px;color:var(--gt-muted);line-height:1.7}
+.modelos-ciudad{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin:20px 0 0;padding:0;list-style:none}
+.modelos-ciudad a{display:grid;gap:6px;height:100%;padding:22px 24px;border:1px solid var(--gt-line);border-radius:var(--gt-r-md);background:var(--gt-surface);color:var(--gt-ink);text-decoration:none}
+.modelos-ciudad a:hover{border-color:var(--gt-rust)}
+.modelos-ciudad small{color:var(--gt-rust);font-weight:600}
+.modelos-ciudad strong{font:600 24px/1.15 var(--gt-serif)}
+.modelos-ciudad span{color:var(--gt-muted)}
+@media(max-width:760px){.modelo{grid-template-columns:minmax(0,1fr);gap:18px}.modelo:nth-of-type(even) .modelo-imagen{order:0}}
+@media(prefers-reduced-motion:reduce){.modelo-imagen img{transition:none}}

@@ -262,7 +262,7 @@ vm.runInContext(fs.readFileSync('dist/global-search.js', 'utf8'), ctx);
                     self.assertTrue(aud.has_skip, f'Missing skip link in {rel}')
                 self.assertEqual(aud.imgs_missing_alt, [], f'Images missing alt in {rel}')
                 self.assertEqual(aud.buttons_missing_name, [], f'Buttons missing accessible name in {rel}')
-                self.assertIn('/tokens.css', aud.links, f'Missing /tokens.css in {rel}')
+                self.assertIn('/tokens.css', [link.split('?')[0] for link in aud.links], f'Missing /tokens.css in {rel}')
 
 
 if __name__ == '__main__':

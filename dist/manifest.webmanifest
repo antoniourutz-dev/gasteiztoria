@@ -30,6 +30,11 @@
       "url": "/3d?lang=es"
     },
     {
+      "name": "Edificios en 3D: Mendizorrotza y la Catedral Nueva",
+      "short_name": "Edificios en 3D",
+      "url": "/es/modelos-3d"
+    },
+    {
       "name": "Atlas histórico 2D",
       "short_name": "Atlas 2D",
       "url": "/atlas-02?lang=es"

@@ -61,7 +61,7 @@ def references_only(out,excluded):
     fig.append(el('figcaption',item.name+' · '+display(item.printed)+(eu?' · '+item.page+'. or.':' · p. '+item.page)),
       el('p',tr('El recorte se consulta en el ejemplar original.','Jatorrizko alean irakur daiteke pasartea.')));
    }else{
-    const img=el('img');img.loading='lazy';img.src=s.cover||s.aerial||'city/photos/'+s.photo+'.webp';img.alt=s.alt[lang];
+    const img=el('img');img.loading='lazy';img.alt=s.alt[lang];Pictures.set(img,s.cover||s.aerial||'city/photos/'+s.photo+'.webp','(max-width:700px) 92vw, 600px');
     const photo=link('',img.getAttribute('src'));photo.append(img,el('span',tr('Ampliar','Handitu')));
     fig.append(photo,el('figcaption',s.date[lang]+' · '+creditText(s.credit,lang)));
    }
@@ -69,7 +69,7 @@ def references_only(out,excluded):
     section('egunez.js',"    const pic=el('img');pic.alt=other","   }\n   if(item.release){","""    const source=link(other.name+' · '+display(other.printed)+(eu?' · '+other.page+'. or.':' · p. '+other.page)+' ↗',other.url);
     compare.append(source,el('p',other.body[lang]));text.append(compare);
 """)
-    section('ehun.js',"   const pic=node('img');pic.alt=n?","   detail.append(node('small',date", """   if(n){const pic=node('img');pic.alt=s.alt[l];pic.loading='lazy';pic.src=image(s);facsimile.append(pic)}
+    section('ehun.js',"   const pic=node('img');pic.alt=n?","   detail.append(node('small',date", """   if(n){const pic=node('img');pic.alt=s.alt[l];pic.loading='lazy';Pictures.set(pic,image(s));facsimile.append(pic)}
    else facsimile.append(node('p',tr('Portada disponible en el archivo original.','Jatorrizko artxiboan dago azala.')));
 """)
     section('kaleak.js','   if(e.image){','  }\n  if(item.end)main.append',"""   if(e.printed)main.append(link(e.name+' · '+e.printed+tr(' · p. '+e.page,' · '+e.page+'. or.')+' ↗',e.url));

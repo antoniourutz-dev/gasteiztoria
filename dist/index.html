@@ -23,6 +23,7 @@
   <script defer src="/evidence.js"></script>
   <link rel="stylesheet" href="stories.css">
   <link rel="stylesheet" href="kaleak.css">
+  <script defer src="/pictures.js"></script>
   <script defer src="credits.js"></script>
   <script defer src="kaleak-data.js"></script>
   <link rel="stylesheet" href="ehun.css">
@@ -122,7 +123,7 @@
         <div class="folio" role="group" aria-label="Artxiboko postala" data-label-es="Postal del archivo">
           <div class="stack">
             <a id="coverInfo" href="#argazkia/virgen-blanca" aria-haspopup="dialog">
-              <img class="panorama" alt="" width="800" height="528" src="city/photos/virgen-blanca.webp" fetchpriority="high" draggable="false">
+              <img class="panorama" alt="" width="800" height="528" src="city/photos/virgen-blanca.webp" srcset="/city/mini/virgen-blanca.webp 640w, /city/photos/virgen-blanca.webp 1600w" sizes="(max-width:700px) 82vw, 560px" fetchpriority="high" draggable="false">
               <span class="caption"><i data-icon="pin"></i><span id="coverCaption" aria-live="polite">Andre Maria Zuriaren plaza · 1920</span><i data-icon="expand"></i></span>
             </a>
             <svg class="postmark" aria-hidden="true" viewBox="0 0 170 120">
@@ -150,7 +151,7 @@
     </section>
     <div class="wrap pathways">
       <a data-atlas href="/atlas-02?lang=eu" class="pathway">
-        <img src="1888.webp" alt="" loading="lazy">
+        <img src="1888-640.webp" alt="" loading="lazy">
         <span><strong data-es="Explorar el Atlas">Arakatu atlasa</strong><small data-es="Compara planos y vistas aéreas de la ciudad.">Alderatu hiriko planoak eta aireko argazkiak.</small></span>
         <i data-icon="arrow"></i>
       </a>
@@ -162,11 +163,27 @@
         </div>
       </section>
       <a href="#archivo-entradas" class="pathway">
-        <img src="city/photos/andenes-estacion-norte-1951-59.webp" alt="" loading="lazy">
+        <img src="city/mini/andenes-estacion-norte-1951-59.webp" alt="" loading="lazy">
         <span><strong data-es="Abrir el Archivo">Ireki artxiboa</strong><small data-es="Fotografías, historias y documentos originales.">Argazkiak, istorioak eta jatorrizko dokumentuak.</small></span>
         <i data-icon="arrow"></i>
       </a>
     </div>
+    <section class="wrap models3d" aria-labelledby="modelsTitle">
+      <div class="sectionLine">
+        <h2 id="modelsTitle" data-es="Edificios en 3D">Eraikinak 3Dn</h2>
+        <a data-lang-es-href="/es/modelos-3d" href="/eu/3d-ereduak"><span data-es="Todos los modelos">Eredu guztiak</span><i data-icon="arrow"></i></a>
+      </div>
+      <div class="models3dGrid">
+        <a data-lang-es-href="/es/modelos-3d/mendizorrotza" href="/eu/3d-ereduak/mendizorrotza">
+          <img loading="lazy" src="/modelos-3d/mendizorrotza-640.webp" srcset="/modelos-3d/mendizorrotza-640.webp 640w, /modelos-3d/mendizorrotza.webp 1280w" sizes="(max-width:700px) 92vw, 640px" width="1280" height="800" alt="">
+          <span><small>1922–2026</small><strong>Mendizorrotza</strong><span data-es="Siéntate en cualquier butaca y viaja por diez épocas del estadio.">Eseri nahi duzun aulkian eta bidaiatu estadioaren hamar garaitan.</span></span>
+        </a>
+        <a data-lang-es-href="/es/modelos-3d/catedral-nueva" href="/eu/3d-ereduak/katedral-berria">
+          <img loading="lazy" src="/modelos-3d/catedral-640.webp" srcset="/modelos-3d/catedral-640.webp 640w, /modelos-3d/catedral.webp 1280w" sizes="(max-width:700px) 92vw, 640px" width="1280" height="800" alt="">
+          <span><small>1907–2026</small><strong data-es="La Catedral Nueva, obra a obra">Katedral Berria, obraz obra</strong><span data-es="Levántala año a año, de la primera piedra a hoy.">Eraiki urtez urte, lehen harritik gaur arte.</span></span>
+        </a>
+      </div>
+    </section>
     <div id="edition" class="wrap">
       <section id="gaur" aria-labelledby="todayHeading"></section>
       <section id="erronka" aria-labelledby="challengeTitle" tabindex="-1" hidden></section>
@@ -308,9 +325,9 @@
         <button class="surprise"><i data-icon="shuffle"></i><span data-es="Sorpréndeme">Harritu nazazu</span></button>
       </div>
       <div class="portals">
-        <a data-atlas href="atlas-02"><img loading="lazy" src="1888.webp" alt=""><i data-icon="map"></i><strong data-es="Atlas histórico">Atlas historikoa</strong><i data-icon="diagonal"></i></a>
-        <a href="#argazkiak"><img loading="lazy" src="city/photos/andenes-estacion-norte-1951-59.webp" alt=""><i data-icon="camera"></i><strong data-es="Fototeca">Argazkitegia</strong><i data-icon="diagonal"></i></a>
-        <a href="#istorioak"><img loading="lazy" src="city/photos/tienda-34815.webp" alt=""><i data-icon="book"></i><strong data-es="Historias">Istorioak</strong><i data-icon="diagonal"></i></a>
+        <a data-atlas href="atlas-02"><img loading="lazy" src="1888-640.webp" alt=""><i data-icon="map"></i><strong data-es="Atlas histórico">Atlas historikoa</strong><i data-icon="diagonal"></i></a>
+        <a href="#argazkiak"><img loading="lazy" src="city/mini/andenes-estacion-norte-1951-59.webp" alt=""><i data-icon="camera"></i><strong data-es="Fototeca">Argazkitegia</strong><i data-icon="diagonal"></i></a>
+        <a href="#istorioak"><img loading="lazy" src="city/mini/tienda-34815.webp" alt=""><i data-icon="book"></i><strong data-es="Historias">Istorioak</strong><i data-icon="diagonal"></i></a>
         <a href="#egunez"><img src="cronica-1880.jpg" alt=""><i data-icon="press"></i><strong data-es="Hemeroteca">Hemeroteka</strong><i data-icon="diagonal"></i></a>
       </div>
       <div class="collections-list">
@@ -329,7 +346,7 @@
     </section>
     <section class="wrap invitation" aria-labelledby="invitationTitle">
       <a href="#erakusketa" class="opening">
-        <div class="openingPrint"><img loading="lazy" src="city/photos/fournier-revisado-5063.webp" alt=""></div>
+        <div class="openingPrint"><img loading="lazy" src="city/mini/fournier-revisado-5063.webp" alt=""></div>
         <div><p class="eyebrow" data-es="Exposición fotográfica">Argazki erakusketa</p>
           <h2 id="invitationTitle" data-es="Vitoria de cerca">Gasteiz gertutik</h2>
           <p data-es="Doce fotografías, siete historias. Empieza por una mesa vacía en la fábrica de naipes.">Hamabi argazki, zazpi istorio. Hasi karta lantegiko mahai huts batetik.</p>

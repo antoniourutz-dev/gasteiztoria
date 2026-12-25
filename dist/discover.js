@@ -90,7 +90,7 @@ function walkIndex(){
  for(const walk of walks){
   const button=action('',()=>walkStop(walk,0),'row walkStart');
   const img=tag('img','');
-  img.alt='';img.src='city/photos/'+walk.cover+'.webp';img.loading='lazy';
+  img.alt='';img.loading='lazy';Pictures.set(img,'city/photos/'+walk.cover+'.webp','160px');
   const words=tag('span','');
   words.append(tag('small',walk.stops.length+' '+t('paradas','geldialdi')),tag('b',txt(walk.name)));
   button.append(img,words);info.append(button);
@@ -151,7 +151,7 @@ function refreshPhotos(){
    if(e===selected)b.setAttribute('aria-current','step');
   }
   else{
-   const img=tag('img','');img.src='city/photos/'+e.raw.id+'.webp';img.alt='';
+   const img=tag('img','');img.alt='';Pictures.set(img,'city/photos/'+e.raw.id+'.webp','160px');
    const [start,end]=e.raw.years||["≥1956","≥1956"];
    b.append(img,tag('span',start===end?start:start+'–'+String(end).slice(-2)));
   }

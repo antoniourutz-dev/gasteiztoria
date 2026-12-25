@@ -180,6 +180,15 @@ def check_photos(feat_ids: set[str]) -> None:
         err(f"CREDITOS.md lists unknown photo '{cid}'")
 
 
+def check_thumbnails() -> None:
+    photos = {p.name for p in (DIST / "city/photos").glob("*.webp")}
+    minis = {p.name for p in (DIST / "city/mini").glob("*.webp")}
+    for name in sorted(photos - minis):
+        err(f"Missing light copy for {name}; run scripts/build_thumbnails.py")
+    for name in sorted(minis - photos):
+        err(f"Light copy without photo: {name}")
+
+
 def check_map_assets() -> None:
     cityjs = (DIST / "city.js").read_text(encoding="utf-8")
     m_dates = re.search(r"const dates=(\[.*?\]);", cityjs)
@@ -287,6 +296,7 @@ def main() -> int:
     check_cuadernos()
     feat_ids = check_history_layers()
     check_photos(feat_ids)
+    check_thumbnails()
     check_map_assets()
 
     for w in WARNINGS:

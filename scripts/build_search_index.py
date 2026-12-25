@@ -14,7 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))
-from build_records import ROUTES
+from build_records import ROUTES, model_url
 from build_front import episodes, SPECIALS, AUDIO
 
 RELATOS_PATH = ROOT / 'editorial' / 'relatos-documentales.json'
@@ -81,6 +81,17 @@ def build_index(out: Path) -> dict:
     add('route', 'atlas-3d', 'De aldea a ciudad en 3D', 'Herrixkatik hirira 3Dn',
         'Maqueta histórica en 15 etapas (siglo IX–2025)', 'Hiru dimentsioko maketa 15 etapatan (IX. m.–2025)',
         '/3d?lang=es', '/3d?lang=eu', '3d maqueta relieve eras etapas')
+    add('route', 'modelos-3d', 'Edificios en 3D', 'Eraikinak 3Dn',
+        'Mendizorrotza y la Catedral Nueva, reconstruidos en 3D', 'Mendizorrotza eta Katedral Berria, 3Dn berreraikita',
+        ROUTES['modelos']['es'], ROUTES['modelos']['eu'], '3d modelo eredua maqueta maketa edificios')
+    add('route', 'modelo-mendizorrotza', 'Mendizorrotza en 3D', 'Mendizorrotza 3Dn',
+        'Diez épocas del estadio, vista desde cada asiento e interiores', 'Estadioaren hamar garai, eserleku bakoitzeko ikuspegia eta barrualdeak',
+        model_url('mendizorrotza', 'es'), model_url('mendizorrotza', 'eu'),
+        '3d mendizorroza estadio estadioa alaves futbol futbola asiento eserlekua campo zelaia')
+    add('route', 'modelo-catedral-nueva', 'La Catedral Nueva en 3D, obra a obra', 'Katedral Berria 3Dn, obraz obra',
+        'La construcción año a año, de 1907 a hoy', 'Eraikuntza urtez urte, 1907tik gaur arte',
+        model_url('catedral', 'es'), model_url('catedral', 'eu'),
+        '3d maria inmaculada catedral katedrala torres dorreak proyecto original')
     add('route', 'atlas-2d', 'Atlas histórico 2D', 'Atlas historikoa 2Dn',
         'Compara mapas y vuelos de 1848 a 2025', 'Alderatu 1848tik 2025era bitarteko mapak eta hegaldiak',
         '/atlas-02?lang=es', '/atlas-02?lang=eu', 'mapa plano ortofoto comparar vuelo')

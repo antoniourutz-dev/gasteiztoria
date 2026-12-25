@@ -25,7 +25,7 @@
   return a;
  };
  const thumb=(entry,description)=>{
-  const img=el('img');img.src=entry.aerial||'city/photos/'+entry.photo+'.webp';img.alt=description;return img;
+  const img=el('img');img.loading='lazy';img.alt=description;return Pictures.set(img,entry.aerial||'city/photos/'+entry.photo+'.webp','(max-width:700px) 92vw, 600px');
  };
  let language='',active,returnFocus,focusId;
  function render(languageCode){

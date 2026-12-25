@@ -373,7 +373,7 @@ function renderChapters() {
   for (const ch of chapters) {
     const href = withLang(ch.href);
     const link = el('a', { className: 'chapterCard', href }, [
-      el('img', {src:ch.cover, alt:'', loading:'lazy'}),
+      Pictures.set(el('img', {alt:'', loading:'lazy'}), ch.cover),
       el('div', { className: 'chapterTop' }, [
         el('span', { className: 'chapterNum', textContent: ch.number }),
         el('span', { className: 'chapterPeriod', textContent: tVal(ch.period) })
@@ -526,7 +526,7 @@ function renderJumps() {
     }
 
     grid.append(el('li', { className: 'jumpCard' }, [
-      el('img', {src: ['city/photos/portalon-1955.webp','1888.webp','city/photos/zaramaga-primera-piedra.webp'][grid.children.length],alt:'',loading:'lazy'}),
+      Pictures.set(el('img', {alt:'', loading:'lazy'}), ['city/photos/portalon-1955.webp','1888.webp','city/photos/zaramaga-primera-piedra.webp'][grid.children.length]),
       el('div', { className: 'jumpHead' }, [
         el('span', { className: 'jumpNum', textContent: jump.number }),
         el('span', { className: 'jumpPeriod', textContent: tVal(jump.period) })

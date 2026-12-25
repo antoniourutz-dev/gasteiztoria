@@ -10,7 +10,7 @@ from html import escape as h
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
-from build_records import ORIGIN, ROUTES, frame
+from build_records import ORIGIN, ROUTES, frame, model_button
 
 DATA = Path(__file__).resolve().parents[1] / 'editorial' / 'relatos-documentales.json'
 ROUTES['documentos'] = {'es': '/es/documentos', 'eu': '/eu/dokumentuak'}
@@ -157,6 +157,7 @@ def generate(out):
                 f'{"Ver este momento en 3D" if lang == "es" else "Ikusi une hau 3Dn"} ({h(era3d)}) ↗︎</a>'
                 f'<a class="gt-action-btn" href="{url_atlas}">'
                 f'{"Explorar en el Atlas 2D" if lang == "es" else "Arakatu 2D Atlasean"} ↗︎</a>'
+                f'{model_button(place3d, lang)}'
                 f'</div>'
             )
             guides = ''

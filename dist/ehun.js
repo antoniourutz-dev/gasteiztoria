@@ -74,7 +74,7 @@ const Ehun=(()=>{
   byId('dailyLead').textContent=item.lead[l];
   byId('featuredStory').href=href(item,l);
   const img=document.querySelector('.heroImage img');
-  img.src=image(item);img.alt=item.alt?.[l]||item.name[l];
+  Pictures.set(img,image(item),'(max-width:700px) 92vw, 640px');img.alt=item.alt?.[l]||item.name[l];
   img.style.objectPosition=item.xy?item.xy.join('% ')+'%':'50% 50%';
   const cap=document.querySelector('.heroImage figcaption');
   cap.replaceChildren(item.date?item.date[l]+' · ':'',creditText(item.credit,l));
@@ -108,7 +108,7 @@ const Ehun=(()=>{
    [...tabs.children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)));
    const [id,date,paper,es,basque,numbers]=press[n],s=find(id);
    const detail=node('div'),facsimile=node('div');
-   const pic=node('img');pic.alt=n?s.alt[l]:paper+' · '+date;pic.loading='lazy';pic.src=n?image(s):'cronica-1880.jpg';
+   const pic=node('img');pic.alt=n?s.alt[l]:paper+' · '+date;pic.loading='lazy';Pictures.set(pic,n?image(s):'cronica-1880.jpg');
    facsimile.append(pic);
    detail.append(node('small',date+' · '+paper),node('h3',eu?basque:es),link(tr('Leer el relato','Irakurri kontakizuna')+' →',href(s,l)));
    const links=node('div','','paperLinks');
@@ -146,7 +146,7 @@ const Ehun=(()=>{
   for(const s of matches.slice(0,n)){
    const card=node('article','','tile'),a=link('',href(s,l));
    const frame=node('div','','tileImage'),img=node('img');
-   img.loading='lazy';img.src=image(s);img.alt='';
+   img.loading='lazy';img.alt='';Pictures.set(img,image(s));
    if(s.xy)img.style.objectPosition=s.xy.join('% ')+'%';
    frame.append(img);
    const type=s.aerial?(eu?' · Aireko ikuspegia':' · Vista aérea'):s.cover?(eu?' · Istorio irudiduna':' · Historia ilustrada'):'';

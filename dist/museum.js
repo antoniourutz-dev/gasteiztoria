@@ -69,7 +69,7 @@ const Museum = (() => {
       if(!opened){
         bar.replaceChildren(...pictures.map((id,i)=>{
           const btn=make('button'),img=make('img');
-          img.alt='';img.src=photoSrc(id);
+          img.alt='';img.loading='lazy';Pictures.set(img,photoSrc(id),'120px');
           btn.append(img);btn.onclick=()=>select(i);
           return btn;
         }));
@@ -81,7 +81,7 @@ const Museum = (() => {
       });
       by('showStories').replaceChildren(...stories.map((s,i)=>{
         const row=link(storyURL(s)),img=make('img'),copy=make('div'),arr=make('i');
-        img.alt='';img.src=s.cover;arr.innerHTML=icon('arrow');
+        img.alt='';img.loading='lazy';Pictures.set(img,s.cover,'240px');arr.innerHTML=icon('arrow');
         copy.append(make('small',pad(i+1)+' · '+s.name[lang]),make('strong',s.title[lang]));
         row.append(img,copy,arr);return row;
       }));
@@ -162,7 +162,7 @@ const Museum = (() => {
         if(item.gallery)for(const p of item.gallery)body.append(readingPlate(p,lang));
         else if(getFeature(item.id)){
           const photo=getFeature(item.id),a=link(photoHash(photo.id)),img=make('img');
-          img.loading='lazy';img.src=photoSrc(photo.id);img.alt=photo.caption[lang];
+          img.loading='lazy';Pictures.set(img,photoSrc(photo.id),'(max-width:700px) 92vw, 560px');img.alt=photo.caption[lang];
           a.append(img,make('small',photo.title[lang]+' · '+photo.date[lang]+' · '+creditText(photo.author,lang)+' · Photo Araba · '+photo.ref+' · CC BY-NC-SA 4.0'));
           body.append(a);
         }
@@ -227,7 +227,7 @@ const Museum = (() => {
         count+=rows.length;
         const section=make('section','','recordSection'),aside=make('div','','topicCard'),items=make('div');
         if(g.image){
-          const image=make('img');image.alt='';image.src=photoSrc(g.image);image.loading='lazy';
+          const image=make('img');image.alt='';image.loading='lazy';Pictures.set(image,photoSrc(g.image));
           const a=link(photoHash(g.image));a.setAttribute('aria-label',getPhoto(g.image)?.title[lang]||g.name[lang]);a.append(image);aside.append(a);
           const p=getPhoto(g.image);
           if(p)aside.append(make('small',tr('Imagen del tema','Gaiaren irudia')+' · '+creditText(p.author,lang)+' · Photo Araba · '+p.ref+' · CC BY-NC-SA 4.0'));

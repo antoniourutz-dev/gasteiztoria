@@ -29,6 +29,7 @@ ROUTES = {
     'notebooks': {'es':'/es/cuadernos', 'eu':'/eu/koadernoak'},
     'walks': {'es':'/es/paseos', 'eu':'/eu/ibilaldiak'},
     'documentos': {'es':'/es/documentos', 'eu':'/eu/dokumentuak'},
+    'modelos': {'es':'/es/modelos-3d', 'eu':'/eu/3d-ereduak'},
 }
 BASE = ROUTES['records']
 PILLARS = [
@@ -36,6 +37,7 @@ PILLARS = [
         ('atlas-02','Explorar el atlas','Arakatu atlasa'),
         ('streets','Callejero histórico','Kale-izendegi historikoa'),
         ('/3d','De aldea a ciudad en 3D','Herrixkatik hirira 3Dn'),
+        ('modelos','Edificios en 3D','Eraikinak 3Dn'),
         ('/esquina','La biografía de tu esquina','Zure izkinaren biografia'),
         ('#lehen','Antes y ahora','Lehen eta orain')]),
     ('Historias','Istorioak',[
@@ -56,6 +58,33 @@ PILLARS = [
     ('Cuadernos y paseos','Koadernoak eta ibilaldiak',[
         ('#koadernoak','Cuadernos','Koadernoak'),('#ibilaldiak','Paseos','Ibilaldiak')])
 ]
+
+# Ficha del lugar y modelo 3D que la acompaña. `build_modelos.py` publica las páginas.
+MODEL_SLUGS = {
+    'catedral': {'es': 'catedral-nueva', 'eu': 'katedral-berria'},
+    'mendizorrotza': {'es': 'mendizorrotza', 'eu': 'mendizorrotza'},
+}
+MODEL_RECORDS = {
+    'catedral-nueva': 'catedral',
+    'estadio-mendizorrotza': 'mendizorrotza',
+    'piscinas-mendizorrotza-recinto-1976': 'mendizorrotza',
+}
+
+MODEL_STORIES = {'vg-catedral-nueva': 'catedral', 'vg-estadio-mendizorrotza': 'mendizorrotza'}
+
+
+def model_url(key, lang):
+    return ROUTES['modelos'][lang] + '/' + MODEL_SLUGS[key][lang]
+
+
+def model_button(record_id, lang):
+    """Botón hacia el modelo 3D del edificio, o nada si el lugar no tiene."""
+    key = MODEL_RECORDS.get(record_id)
+    if not key:
+        return ''
+    label = 'Recorrer el modelo 3D' if lang == 'es' else 'Ibili 3D ereduan'
+    return f'<a class="gt-action-btn" href="{model_url(key, lang)}">{label} →</a>'
+
 
 PHASE_3D_ERA = {
     'origenes': '1025',
@@ -222,7 +251,7 @@ def record(lang,phase,row,sources,photo,names,guide=None,route_return=False):
         f'<a class="gt-action-btn" href="/esquina?lang={lang}&amp;place={slug}">{t("Biografía de esta esquina","Izkina honen biografia")} →</a>'
         f'</div>'
     )
-    actions=[]
+    actions=[model_button(slug,lang)] if slug in MODEL_RECORDS else []
     if row.get('compareYear'):
         year=row['compareYear']
         actions.append(f'<a class="gt-action-btn" href="/atlas-02?lang={lang}&amp;place={slug}&amp;left={year}&amp;right=2025&amp;compare=1">{t("Comparar","Alderatu")} {year} / 2025</a>')

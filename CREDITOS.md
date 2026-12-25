@@ -148,3 +148,15 @@ Recortes de ejemplares históricos localizados en [Vitoria en fotos](https://vit
 Las 31 reproducciones de `dist/archivo/` proceden de [Photo Araba](https://photo.araba.eus/). El [inventario bilingüe](editorial/archivo.json) identifica la ficha, el fondo, la signatura, la fecha de catálogo cuando está disponible, el registro original y la licencia individual. Se conservan las versiones de consulta sin modificar. Las imágenes de Baraibar-Elorza 94729 y 94756 se publican bajo [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Las 29 restantes se publican bajo [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
 
 [Inbentario elebidunean](editorial/archivo.json) jaso ditugu Photo Arabako 31 irudien jatorrizko erregistroak, funtsak, signaturak, katalogoko datak eta lizentziak. Kontsultarako kopiak bere horretan gorde ditugu. Irudi bakoitzaren oinean daude jatorrirako esteka eta erabilera baldintzak.
+
+## Edificios en 3D · Eraikinak 3Dn
+
+Los dos modelos (`modelos3d/`) son reconstrucciones aproximadas hechas para esta web. Dentro de cada uno se explica qué está documentado y qué es una estimación. / Bi ereduak webgune honetarako egindako gutxi gorabeherako berreraikuntzak dira. Eredu bakoitzak azaltzen du zer dagoen dokumentatuta eta zer den estimazioa.
+
+- **Fotografías de Mendizorrotza / Mendizorrotzako argazkiak:** [Photo Araba](https://photo.araba.eus/), Archivo del Territorio Histórico de Álava, [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Registros / Erregistroak: 26276, 26277, 26278, 32642, 34558, 99596, 99703, 100900, 160189, 160190, 160192, 220017, 283907 y/eta 874880. Autoría, signatura y enlace figuran junto a cada foto. / Egiletza, signatura eta esteka argazki bakoitzaren ondoan daude.
+- **Fachada de Cervantes, 2019 / Cervantes kaleko fatxada, 2019:** Zarateman, Wikimedia Commons, CC0.
+- **Ortofotos / Ortoargazkiak:** Eusko Jaurlaritza / Gobierno Vasco. geoEuskadi.
+- **Texturas y cielos / Testurak eta zeruak:** [Poly Haven](https://polyhaven.com/), CC0.
+- **Calles de la Catedral / Katedralaren inguruko kaleak:** © colaboradores de [OpenStreetMap](https://www.openstreetmap.org/copyright), ODbL.
+- **Código y tipografía / Kodea eta letra-tipoa:** [three.js](https://threejs.org/) 0.147, MIT; Barlow, SIL Open Font License 1.1.
+- **Sonidos de ambiente / Giro-soinuak:** `estadio`, `brisa`, `pasos` y `pasos-tabla` proceden del modelo original de Mendizorrotza, que no indica su origen. / Mendizorrotzako jatorrizko eredutik datoz, eta hark ez du jatorria zehazten.

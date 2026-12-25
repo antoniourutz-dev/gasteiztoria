@@ -2,7 +2,7 @@
 (() => {
   'use strict';
 
-  const CACHE_NAME = 'gasteiztoria-v1';
+  const CACHE_NAME = 'gasteiztoria-paseos'; // el mismo que WALKS_CACHE en sw.js
 
   function announce(msg) {
     let live = document.getElementById('gtLiveRegion');

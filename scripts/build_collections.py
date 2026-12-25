@@ -11,7 +11,7 @@ import unicodedata
 from urllib.parse import urlsplit
 import xml.etree.ElementTree as ET
 
-from build_records import ORIGIN, ROUTES, frame
+from build_records import MODEL_STORIES, ORIGIN, ROUTES, frame, model_url
 from check_record_pages import Document
 
 LANGS=('es','eu')
@@ -169,8 +169,10 @@ def publish(out, *, story_total=138):
                     image=candidate
                     figure=reading.figure(reading.photograph(meta,pictures[photo]),lang,lazy=False)
                 else:raise ValueError('Missing photograph '+photo)
+            model=MODEL_STORIES.get(key) if kind=='stories' else None
+            three=' · '+a(model_url(model,lang),t('Recorrer el modelo 3D','Ibili 3D ereduan')+' →') if model else ''
             content=('<article>'+a(page(kind,lang),'← '+heading)+'<h1>'+h(title)+'</h1>'
-                     +a(original,t('Abrir en la aplicación','Ireki aplikazioan')+' →')+figure+content+'</article>')
+                     +a(original,t('Abrir en la aplicación','Ireki aplikazioan')+' →')+three+figure+content+'</article>')
             intro=' '.join(intro.split())
             if len(intro)>165:intro=intro[:162].rsplit(' ',1)[0]+'…'
             html=frame(lang,key,title,intro,content,image,family=kind)
