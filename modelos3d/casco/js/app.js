@@ -24,7 +24,7 @@ const HITOS=[
  [1932,'Desde el aire','El primer vuelo fotográfico muestra la almendra rodeada por el Ensanche. Bajo el modelo se ve esa misma fotografía.','cielo'],
  [1965,'Fuera los arcos','La restauración de los años sesenta retira los arcos del miedo y abre ventanas para dar luz al templo. Sin ese apoyo, las grietas vuelven a crecer.','interior'],
  [2003,'Abierta por obras','Cerrada en 1994, la catedral se estudia piedra a piedra. Las excavaciones retiran el suelo de las naves y encuentran la aldea. El público entra con casco a ver la obra.','excavacion'],
- [2026,'El Casco Viejo, hoy','La almendra conserva las calles de los siglos XI al XIII y buena parte de sus parcelas. Cada edificio de esta vista tiene la planta y la altura que se han medido.','casco']
+ [2026,'El Casco Viejo, hoy','La almendra conserva las calles de los siglos XI al XIII y buena parte de sus parcelas. Cada edificio tiene la planta del catastro y, salvo unos pocos, la altura medida en 2017.','casco']
 ];
 // La línea de tiempo amplía las etapas con más cambios.
 const BP=[[740,0],[1020,.10],[1181,.24],[1300,.44],[1430,.55],[1600,.68],[1780,.75],[1900,.84],[1990,.92],[2026,1]];
