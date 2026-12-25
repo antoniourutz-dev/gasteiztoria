@@ -138,7 +138,9 @@ function readFronts(records,atWall,L,H,hei,wall){
 function footprint(data){
  let [born,x,z,area,id,ps,len,ix,dx,dz]=data;if(born>era||era===2&&abs(x+16-.12*z)>65)return;
  // Los edificios del catastro que ya existían en esta época se dibujan con su medida real.
- if(era>=9&&catastro[id]&&catastro[id]<=year)return;
+ // Fuera del Casco y el Ensanche el año va en negativo: allí no se supone una casa anterior.
+ const hecho=era>=9&&catastro[id];
+ if(hecho&&hecho<=year)return;
  seed=id*1009+13;evidence=era>=7?1:0;
  let y=ground(x,z),modern=born>=11,old=born<=6,hei=modern?range(13,28):old?range(7,13.7):range(9,17);
  if(era<5)hei*=.70;
@@ -382,10 +384,7 @@ function landmarks(){
    let m=pt(x,z,y,a);for(let j=-6;j<=6;j++)box(...m(j*4.3,6.8,-2),1.15,1.8,7.3,0xefddb8,a)
   }
  }
- if(era>=10){
-  if(era<12){home(-394,410,ground(-394,410),83,33,10,-.32,0x97826e,0xd6c6b0);home(151,386,ground(151,386),53,32,12,.1,0x6a766d,0xcbb896)}
-  else church(-394,410,-.33,1.58,false,3)
- }
+ if(era===10||era===11)home(151,386,ground(151,386),53,32,12,.1,0x6a766d,0xcbb896);
 }
 // Recreaciones a escala de la maqueta. Posiciones aproximadas y
 // siluetas inspiradas en las fotografías del catálogo municipal / foral.

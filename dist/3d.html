@@ -373,7 +373,7 @@ function capasListas(){
  click('fichaX',cerrarFicha)
 }
 function cerrarFicha(){if($('ficha').hidden)return;$('ficha').hidden=true;elegido=null;motor.elegir(-1)}
-const FICHAS={santa:'catedral-vieja',pedro:'san-pedro',miguel:'san-miguel',vicente:'san-vicente',blanca:'virgen-blanca',plaza:'plaza-nueva',arquillos:'arquillos',estacion:'estacion'};
+const FICHAS={santa:'catedral-vieja',pedro:'san-pedro',miguel:'san-miguel',vicente:'san-vicente',nueva:'catedral-nueva',blanca:'virgen-blanca',plaza:'plaza-nueva',arquillos:'arquillos',estacion:'estacion'};
 function pulsar(x,y){
  if(!motor||document.body.classList.contains('guided'))return;
  const hit=motor.pick(x,y);
@@ -388,10 +388,10 @@ function fichaEdificio(h){
  let html;
  if(h.tipo==='edificio'){
   const hoy=eras[h.era][0]==='2025',grado={documentado:tr('Altura medida','Neurtutako altuera'),interpretado:tr('Altura interpretada','Interpretatutako altuera'),conjetural:tr('Hipótesis','Hipotesia')}[f.evidencia];
-  const origen={lidar:'LiDAR 2017',plantas:tr('por número de plantas','solairu kopuruaren arabera'),rasante:tr('rasante supuesta','ustezko sestra'),envolvente:tr('LiDAR, envolvente','LiDAR, inguratzailea')}[f.altura_fuente];
+  const origen={lidar:'LiDAR 2017',lidar2012:'LiDAR 2012',supuesta:tr('supuesta, una planta','ustezkoa, solairu bat'),plantas:tr('por número de plantas','solairu kopuruaren arabera'),rasante:tr('rasante supuesta','ustezko sestra'),envolvente:tr('LiDAR, envolvente','LiDAR, inguratzailea')}[f.altura_fuente];
   html='<div class="over">'+(hoy?grado:tr('Edificio conservado','Kontserbatutako eraikina'))+'</div><h2>'+(f.anio?tr('Edificio de ','Eraikina: ')+f.anio:tr('Edificio sin fecha','Datarik gabeko eraikina'))+'</h2><dl>'+
-   [[tr('Altura actual','Gaurko altuera'),m(f.altura)+' · '+origen],f.plantas&&[tr('Plantas','Solairuak'),f.plantas],[tr('Cota del suelo','Lurraren kota'),m(f.cota)],[tr('Referencia','Erreferentzia'),safe(f.ref)]].filter(Boolean).map(([a,b])=>'<dt>'+a+'</dt><dd>'+b+'</dd>').join('')+'</dl><p>'+
-   (hoy?tr('Planta del catastro y altura del levantamiento aéreo. El dibujo de tejado y ventanas es interpretado.','Katastroko oinplanoa eta aireko neurketaren altuera. Teilatua eta leihoak interpretazioa dira.'):tr('Su fecha catastral es anterior a esta época. Se muestra con la forma que tiene hoy.','Katastroko data garai hau baino lehenagokoa da. Gaur duen itxurarekin erakusten da.'))+'</p>'+esquina+
+   [[tr('Altura actual','Gaurko altuera'),m(f.altura)+' · '+origen],f.plantas&&[tr('Plantas','Solairuak'),f.plantas],f.cota&&[tr('Cota del suelo','Lurraren kota'),m(f.cota)],[tr('Referencia','Erreferentzia'),safe(f.ref)]].filter(Boolean).map(([a,b])=>'<dt>'+a+'</dt><dd>'+b+'</dd>').join('')+'</dl><p>'+
+   (hoy?f.evidencia!=='documentado'?tr('Planta del catastro. La altura, el tejado y las ventanas son interpretados.','Katastroko oinplanoa. Altuera, teilatua eta leihoak interpretazioa dira.'):tr('Planta del catastro y altura del levantamiento aéreo. El dibujo de tejado y ventanas es interpretado.','Katastroko oinplanoa eta aireko neurketaren altuera. Teilatua eta leihoak interpretazioa dira.'):tr('Su fecha catastral es anterior a esta época. Se muestra con la forma que tiene hoy.','Katastroko data garai hau baino lehenagokoa da. Gaur duen itxurarekin erakusten da.'))+'</p>'+esquina+
    '<a target="_blank" rel="noopener" href="https://geo.araba.eus/atom/BU/Buildings.atom">GeoAraba · CC BY 4.0</a>'
  }else if(h.tipo==='hito')html='<div class="over">'+tr('Modelo interpretado','Eredu interpretatua')+'</div><h2>'+safe(tr(f.es,f.eu))+'</h2><p>'+safe(f.detalle[+(lang==='eu')])+'</p><a target="_blank" rel="noopener" href="'+f.doc+'">'+tr('Documento de referencia','Erreferentzia dokumentua')+'</a>';
  else html='<div class="over">'+eraText(h.era)[0]+'</div><h2>'+(h.evidencia?tr('Construcción interpretada','Interpretatutako eraikina'):tr('Construcción hipotética','Eraikin hipotetikoa'))+'</h2><p>'+(h.evidencia?tr('La planta sigue el parcelario conocido. La altura y las fachadas son estimadas.','Oinplanoak ezagutzen den lursail banaketa jarraitzen du. Altuera eta fatxadak estimazioak dira.'):tr('No se conserva información de esta casa concreta. La forma sigue lo que se sabe de las construcciones de la época.','Ez dago etxe honi buruzko informaziorik. Itxurak garaiko eraikinei buruz dakiguna jarraitzen du.'))+'</p>'+esquina;

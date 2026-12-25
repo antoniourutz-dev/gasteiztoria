@@ -8,7 +8,7 @@ const keys=new Set()
 for(const h of groups){
   assert(h.es&&h.eu&&h.detalle.length===2&&h.doc.startsWith('https://'))
   const hit=data.edificios.filter(([ref])=>h.refs?.includes(ref.slice(4))||h.prefijos?.some(k=>ref.slice(4).startsWith(k)))
-  assert(hit.length||h.id==='blanca')
+  assert(hit.length||h.id==='blanca'||h.propio)
   for(const [ref] of hit){assert(!keys.has(ref));keys.add(ref)}
 }
 console.log(groups.length,'modelos,',keys.size,'huellas reemplazadas en la vista actual')
@@ -31,4 +31,22 @@ for(const d of ['2026-03-29','2026-10-25']){
  assert.equal(solar(d,35).time,'00:35')
  assert.equal(solar(d,100).time,'01:40')
  assert.equal(solar(d,200).time,'03:20')
+}
+// Resto de la ciudad: censo legible, sin repetir el levantamiento, y zonas ordenadas por año.
+{
+  const {leerEntorno,zonas,PRIMERA}=await import('./web/entorno.mjs')
+  const e=leerEntorno(file(new URL('./entorno.bin',import.meta.url))),centro=new Set(data.edificios.map(([ref])=>ref))
+  assert(e.n>17000&&PRIMERA+e.n<32768&&new Set(e.refs).size>e.n*.95&&!e.refs.some(k=>centro.has(k)))
+  const medidas=e.modo.reduce((a,b)=>a+b),nueva=e.refs.filter(k=>k==='59590747000001').length
+  assert(medidas/e.n>.7&&nueva===1)
+  e.anio.forEach((y,i)=>assert((y===0||y>1000&&y<2027)&&e.alto[i]>=20&&e.alto[i]<900,e.refs[i]))
+  let casas=0,triangulos=0
+  for(const z of zonas(e,()=>0,k=>k==='59590747000001')){
+    assert(z.anios.every((y,i)=>!i||y>z.anios[i-1])&&z.fines.every((n,i)=>n>(z.fines[i-1]||0))&&z.fines.at(-1)===z.index.length)
+    assert(z.index.every(i=>i<z.pos.length/4)&&z.pos.every(v=>Math.abs(v)<32000))
+    const ids=new Set();for(let i=3;i<z.muro.length;i+=4)ids.add(z.muro[i])
+    casas+=ids.size;triangulos+=z.index.length/3
+  }
+  assert.equal(casas,e.n-1)
+  console.log(e.n,'edificios fuera del centro,',medidas,'con altura LiDAR,',triangulos,'triángulos')
 }

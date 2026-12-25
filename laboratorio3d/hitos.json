@@ -44,7 +44,11 @@
    "Arbelezko txapitelaren eta pinakuluen interpretazioa Errementari kaleko atariaren gainean. Goialdeko datuak ez dira osoak."
   ],
   "barrio": "casco",
-  "nace": 1791, "obra": [1322,1390]
+  "nace": 1791,
+  "obra": [
+   1322,
+   1390
+  ]
  },
  {
   "id": "miguel",
@@ -67,7 +71,11 @@
    "Atariak eta eskailerek Andre Maria Zuriaren plazara ematen dute. Dorrearen profila eta baoak interpretatu dira."
   ],
   "barrio": "casco",
-  "nace": 1791, "obra": [1378,1450]
+  "nace": 1791,
+  "obra": [
+   1378,
+   1450
+  ]
  },
  {
   "id": "vicente",
@@ -90,7 +98,11 @@
    "Antzeko altuerako nabeak eta dorre neobizantziarra. Arku-ilarek eta orratzak silueta irudikatzen dute."
   ],
   "barrio": "casco",
-  "nace": 1872, "obra": [1484,1560]
+  "nace": 1872,
+  "obra": [
+   1484,
+   1560
+  ]
  },
  {
   "id": "palacio",
@@ -113,7 +125,11 @@
    "Lau hormarte, patioa, galeria eta izkinako dorreak. Fatxada modu sinplifikatuan irudikatu da."
   ],
   "barrio": "casco",
-  "nace": 1524, "obra": [1520,1524]
+  "nace": 1524,
+  "obra": [
+   1520,
+   1524
+  ]
  },
  {
   "id": "arquillos",
@@ -137,7 +153,11 @@
    "Galeriek muinoaren eta Zabalgunearen arteko desnibela gainditzen dute. Bao kopurua gutxi gorabeherakoa da."
   ],
   "barrio": "casco",
-  "nace": 1802, "obra": [1787,1802]
+  "nace": 1802,
+  "obra": [
+   1787,
+   1802
+  ]
  },
  {
   "id": "plaza",
@@ -160,7 +180,11 @@
    "Arkupeak eta udaletxea multzo gisa irudikatu dira, baita katastroak geroagoko eraberritzeak jasotzen dituen lekuetan ere."
   ],
   "barrio": "ensanche",
-  "nace": 1791, "obra": [1781,1791]
+  "nace": 1791,
+  "obra": [
+   1781,
+   1791
+  ]
  },
  {
   "id": "blanca",
@@ -180,7 +204,11 @@
    "Gasteizko guduaren monumentua. Oinarria eta eskultura multzoak modu eskematikoan irudikatu dira. Egungo zoladura ez da aurreko garaietara eraman."
   ],
   "barrio": "ensanche",
-  "nace": 1917, "obra": [1916,1917]
+  "nace": 1917,
+  "obra": [
+   1916,
+   1917
+  ]
  },
  {
   "id": "estacion",
@@ -203,6 +231,38 @@
    "Hogeita hamarreko hamarkadako bidaiarien eraikina 1957ko ikuspegitik aurrera ageri da. Aurreko geltokia ez da berreraiki."
   ],
   "barrio": "ensanche",
-  "nace": 1934, "obra": [1929,1934]
+  "nace": 1934,
+  "obra": [
+   1929,
+   1934
+  ]
+ },
+ {
+  "id": "nueva",
+  "es": "Catedral de María Inmaculada",
+  "eu": "Andre Maria Sortzez Garbiaren katedrala",
+  "centro": [
+   -366,
+   30,
+   103
+  ],
+  "dist": 190,
+  "giro": -0.7,
+  "desde": 1932,
+  "censo": [
+   "59590747000001"
+  ],
+  "doc": "https://es.wikipedia.org/wiki/Catedral_de_Mar%C3%ADa_Inmaculada_(Vitoria)",
+  "detalle": [
+   "Planta del catastro y alturas del LiDAR. La obra avanza por fases, de 1907 a 1973. Ventanas y contrafuertes son interpretados.",
+   "Katastroko oinplanoa eta LiDARreko altuerak. Obrak fasez fase egiten du aurrera, 1907tik 1973ra. Leihoak eta kontrahormak interpretazioa dira."
+  ],
+  "barrio": "ensanche",
+  "nace": 1907,
+  "obra": [
+   1907,
+   1973
+  ],
+  "propio": true
  }
 ]
