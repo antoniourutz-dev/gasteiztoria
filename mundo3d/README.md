@@ -19,7 +19,7 @@ Abre `http://127.0.0.1:8080/3d.html?lang=es`. Para probar la navegación general
 
 - `web/data/almendra.json` conserva la presentación, los guiones y los diez destinos del recorrido. Las coordenadas y los encuadres son los del atlas. En `web/app.mjs`, cada pista avanza cuando se recibe el evento de fin de audio. El reproductor usa la duración real del archivo. Los desplazamientos de cámara se calculan aparte.
 - `engine/start.js` define las posiciones transitables y la orientación de la cámara. El modelo de calle tiene una geometría distinta. La línea del tiempo peatonal incluye 1911 entre 1888 y 1932.
-- `engine/ensanche.js` contiene dos escenas interpretativas acotadas para la calle de la Estación y la Catedral Nueva. Se accede a ellas por la ruta. La visita respeta el modo elegido. En el atlas la cámara se eleva, cambia de época y se aproxima al destino. En la calle se encadenan las dos escenas mediante un fundido. La cámara de seguimiento recorre unos metros solo si hay paso libre y se detiene al recibir entrada manual. La vista en primera persona conserva el control del visitante. El modo de movimiento reducido desactiva estas animaciones. El traslado entre áreas aisladas no simula un paseo continuo.
+- `engine/ensanche.js` contiene dos escenas interpretativas acotadas para la calle de la Estación y la Catedral Nueva. Se accede a ellas por la ruta. La visita respeta el modo elegido. En el atlas la cámara se eleva, cambia de época y se aproxima al destino. En la calle se encadenan las dos escenas mediante un fundido. La cámara de seguimiento recorre unos metros solo si hay paso libre y se detiene al recibir entrada manual. El modo de movimiento reducido desactiva estas animaciones. El traslado entre áreas aisladas no simula un paseo continuo.
 - `web/src/voice.mjs` resuelve nombres de pista contra copias de escucha autorizadas en Supabase Storage. Utiliza una clave publicable y solicita enlaces de duración limitada. Las pistas de distribución se pueden escuchar públicamente. Los originales permanecen en rutas privadas. Para incorporar otra pista hay que subir y verificar su copia, permitir su nombre exacto en la política de lectura y registrar el nombre aquí. No se incluyen originales, claves de servicio ni enlaces firmados en Git.
 
 ## Fichas y épocas
@@ -81,7 +81,39 @@ The data used in this project was obtained from mocap.cs.cmu.edu. The database w
 
 Se han usado las tomas 02_01 y 02_03 de CMU Graphics Lab en la [conversión BVH de Bruce Hahne](https://github.com/una-dinosauria/cmu-mocap/tree/09a07f54f3bbb58797325f009282d0b2048a2871/data/002). Para rehacer el módulo con NumPy y SciPy, ejecuta `python3 mundo3d/tools/mocap.py /ruta/a/002`. Las muestras se expresan en milímetros y milirradianes.
 
-En Luz y clima se alternan Automática, Física y Clásica. Con WebGL 2 acelerado, los exteriores diurnos emplean color lineal, un modelo de reflexión Cook–Torrance con GGX, sombra solar con filtrado PCF y luz ambiente hemisférica. Se estiman relieve y rugosidad de las texturas a partir del albedo. La orientación del sol sigue el reloj de la simulación. No hay trazado de rayos ni calibración fotométrica de cada material. Las habitaciones, la noche y las partículas de lluvia y nieve usan el motor clásico. En dispositivos con WebGL por software se prioriza el motor clásico y se permite probar la luz física.
+En Luz y clima se alternan Automática, Realista y Clásica. La luz realista necesita WebGL 2 y se ocupa de los exteriores a cualquier hora y con cualquier tiempo. Está repartida así:
+
+- `engine/shaders.js` contiene los sombreadores: atmósfera con dispersión de Rayleigh y Mie, nubes, estrellas, luna, materiales Cook–Torrance, sombra solar en tres cascadas con penumbra variable, ventanas con cortinas y luz, suelo mojado con charcos y reflejos, nieve, hierba, lluvia, oclusión ambiental, resplandor y exposición automática con curva AgX.
+- `engine/sunlight.js` prepara las texturas, descarta los bloques fuera del encuadre y ordena las pasadas. El relieve y la rugosidad se estiman a partir del color. No hay trazado de rayos ni calibración fotométrica de cada material.
+- `engine/horizon.js` guarda el perfil de los montes que rodean la Llanada, calculado por `horizonte.py` desde el centro del Casco. No incluye los edificios actuales.
+- `engine/climate.js` y el módulo WebAssembly siguen siendo el motor clásico. Se usa en las habitaciones, en el taller de personajes y en equipos sin tarjeta gráfica.
+
+`?luz=pbr` fuerza la luz realista y `?calidad=alta|baja|prueba` fija la calidad. Sin ese parámetro, `keepPace` en `engine/immersion.js` ajusta la resolución para mantener el ritmo de imágenes. `?prueba=1` expone `window.PASEO` y `window.GLOBO` para las pruebas.
+
+## Presencia a pie
+
+- El paseo empieza en primera persona. La sombra propia se ve en el suelo. V cambia a la cámara de seguimiento.
+- `engine/immersion.js` aparta los mandos al caminar, presenta cada época al llegar y enciende el sonido con el primer gesto. Los mandos vuelven al mover el ratón, al tocar la pantalla o con Tab. La elección de silencio se recuerda.
+- `engine/soundscape.js` sintetiza el ambiente en el navegador, sin grabaciones: viento, lluvia, pasos según el suelo, conversaciones sin palabras, aves, animales, oficios, campanas y tráfico desde 1956. Cada fuente se oye desde su lugar. La elección de sonidos por época es una interpretación.
+- `engine/attire.js` viste a los vecinos según la fecha. Tejidos, colores y prendas son una interpretación general de cada siglo, no retratos documentados.
+
+## Vuelo en globo
+
+`/3d?lang=es&modo=globo` abre el vuelo directamente. El dibujo está en `laboratorio3d/web/globo.mjs` y los mandos, el viento y el sonido en `web/src/balloon.mjs`. El globo es un mirador de esta web. No representa un vuelo real en esas fechas: el primero tripulado se hizo en París en 1783. El viento de la escena rodea el casco para que nadie se pierda. «Bajar aquí a pie» funciona donde el modelo peatonal tiene calles.
+
+## Ventana al pasado
+
+`/ventana` y `/leihoa` abren el modo para el móvil. `web/src/window.mjs` lee la cámara, el GPS y la orientación, y `engine/lens.js` dibuja la calle de la época con esa misma mirada. Un mando mezcla la cámara con la recreación.
+
+- El paseo está en metros ETRS89 / UTM 30N. `web/src/geo.mjs` convierte la latitud y la longitud a ese encuadre.
+- El GPS de un móvil se equivoca entre cinco y quince metros entre casas altas. `lensSpot` lo corrige hacia el eje de la calle más próxima y deja libres las plazas. También se puede elegir el punto en el plano.
+- La brújula se desvía unos grados cerca de metal. Se corrige arrastrando la escena. En iOS el rumbo solo se toma con el móvil algo inclinado, que es cuando es fiable.
+- El campo de visión se supone de 65 grados en el lado largo de la imagen. Se ajusta con dos dedos y se recuerda.
+- La imagen y la posición se tratan en el teléfono y no se envían. La cabecera `Permissions-Policy` permite la cámara solo a esta web.
+- La luz sigue el sol de ese momento. El botón de luz la cambia por la de la tarde.
+- Fuera de Vitoria se puede probar desde tres calles. En el ordenador se mira con el ratón.
+
+Falta probarlo en la calle con varios teléfonos. En las pruebas automáticas se simulan la cámara, el GPS y la brújula.
 
 ## Concordancia de las dos vistas
 

@@ -1,0 +1,308 @@
+/* Ventana al pasado: la cámara del móvil detrás y la calle de la época delante. */
+#lensVideo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -4;
+  display: none;
+}
+#walk.lens #lensVideo:not([hidden]) {
+  display: block;
+}
+#walk.lens > :not(#street):not(#lens):not(#lensVideo) {
+  display: none !important;
+}
+#walk.lens #street {
+  filter: none;
+}
+#lens {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  color: #fffaf0;
+  --pd: max(16px, env(safe-area-inset-left));
+}
+#lTouch {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+}
+#lens button {
+  width: 48px;
+  height: 48px;
+  min-height: 48px;
+  padding: 0;
+  border-radius: 50%;
+  background: #11231fb8;
+  backdrop-filter: blur(12px);
+  border: 1px solid #fff4d940;
+  color: #fffaf0;
+}
+#lens svg {
+  width: 22px;
+  height: 22px;
+}
+#lHead {
+  position: absolute;
+  top: calc(14px + env(safe-area-inset-top));
+  left: var(--pd);
+  right: var(--pd);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  pointer-events: none;
+  text-shadow: 0 1px 10px #06120fd9;
+}
+#lHead button {
+  pointer-events: auto;
+}
+#lHead b {
+  display: block;
+  font: 600 24px/1.15 var(--s);
+  letter-spacing: -0.03em;
+}
+#lHead span {
+  display: block;
+  margin-top: 4px;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+#lTip {
+  position: absolute;
+  left: 50%;
+  top: calc(84px + env(safe-area-inset-top));
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: min(430px, calc(100% - 40px));
+  margin: 0;
+  padding: 11px 17px;
+  border-radius: 18px;
+  background: #11231fd1;
+  font-size: 14.5px;
+  line-height: 1.42;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+#lTip.on {
+  opacity: 1;
+}
+#lSide {
+  position: absolute;
+  right: var(--pd);
+  bottom: calc(158px + env(safe-area-inset-bottom));
+  display: grid;
+  gap: 10px;
+}
+#lFoot {
+  position: absolute;
+  left: var(--pd);
+  right: var(--pd);
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 10px 14px 14px;
+  border-radius: 24px;
+  background: #11231fb8;
+  backdrop-filter: blur(14px);
+}
+#lEra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+#lEra button {
+  background: none;
+  border: none;
+  backdrop-filter: none;
+}
+#lEra output {
+  font: 500 40px/1 var(--s);
+  letter-spacing: -0.04em;
+}
+#lMix {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  font-size: 13.5px;
+  font-weight: 650;
+}
+#lMix input {
+  width: 100%;
+  height: 30px;
+  accent-color: #ffc27a;
+  margin: 0;
+}
+#lPlan {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(88vw, 62vh, 480px);
+  padding: 12px;
+  border-radius: 22px;
+  background: #11231ff0;
+  text-align: center;
+}
+#lPlan canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 14px;
+  touch-action: none;
+  cursor: grab;
+}
+#lPlan p {
+  margin: 10px 4px;
+  font-size: 14px;
+  line-height: 1.35;
+}
+#lPlan div {
+  display: flex;
+  gap: 8px;
+}
+#lens #lPlan button {
+  width: auto;
+  flex: 1;
+  border-radius: 26px;
+  padding: 0 14px;
+}
+#lens #lPlan #lHere {
+  background: #fffaf0;
+  color: #122722;
+}
+#lensIntro {
+  width: min(540px, calc(100vw - 28px));
+  border: none;
+  border-radius: 26px;
+  padding: 28px 28px 24px;
+  color: var(--ink);
+  background: var(--paper);
+  box-shadow: var(--shadow);
+}
+#lensIntro::backdrop {
+  background: #0c1f1b99;
+}
+#lensIntro .close {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+}
+#lensIntro h2 {
+  font: 560 31px/1.12 var(--s);
+  letter-spacing: -0.04em;
+  margin: 0 46px 12px 0;
+}
+#lensIntro p,
+#lensIntro li {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.48;
+}
+#lensIntro ul {
+  padding-left: 20px;
+  margin: 14px 0 20px;
+  display: grid;
+  gap: 7px;
+}
+#lensIntro .liRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+#lensIntro button:not(.close) {
+  min-height: 48px;
+  padding: 0 20px;
+  border-radius: 28px;
+  font-weight: 680;
+  border: 1.5px solid var(--ink);
+}
+#lensIntro button.primary {
+  background: var(--ink);
+  color: var(--paper);
+}
+#lensIntro .liPc {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 22px;
+  align-items: center;
+  margin-top: 18px;
+}
+#lensIntro .liPc svg {
+  width: 150px;
+  height: 150px;
+  fill: #122722;
+  stroke: none;
+}
+#lensIntro .liPc button {
+  margin-top: 14px;
+}
+@media (max-height: 520px) {
+  #lFoot {
+    display: grid;
+    grid-template-columns: 210px 1fr;
+    align-items: center;
+    gap: 18px;
+    padding: 6px 18px;
+  }
+  #lSide {
+    bottom: 92px;
+    grid-auto-flow: column;
+  }
+  #lTip {
+    top: 64px;
+  }
+  #lPlan {
+    display: grid;
+    grid-template-columns: min(74vh, 44vw) 190px;
+    grid-template-rows: 1fr auto;
+    column-gap: 16px;
+    width: auto;
+  }
+  #lPlan[hidden] {
+    display: none;
+  }
+  #lPlan canvas {
+    grid-row: 1 / 3;
+  }
+  #lPlan p {
+    align-self: end;
+  }
+  #lPlan div {
+    flex-direction: column-reverse;
+  }
+  #lens #lPlan button {
+    flex: none;
+    height: 46px;
+  }
+  #lens:has(#lPlan:not([hidden])) :is(#lFoot, #lSide) {
+    visibility: hidden;
+  }
+}
+/* Seis modos no caben en un móvil: la fila se desliza. */
+@media (max-width: 700px) {
+  #tools #modes3d {
+    max-width: calc(100vw - 20px);
+    overflow-x: auto;
+    justify-content: flex-start;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+  #modes3d button {
+    flex-shrink: 0;
+    padding: 0 14px;
+  }
+  #modes3d #walkBack {
+    order: -3;
+  }
+  #modes3d #fly {
+    order: -2;
+  }
+  #modes3d #past {
+    order: -1;
+  }
+}

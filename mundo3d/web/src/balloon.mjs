@@ -346,7 +346,7 @@ export function installBalloon(atlas, { land }) {
       state.x += sin(c.angle) * back;
       state.z += cos(c.angle) * back;
       state.yaw = -c.angle;
-    } else state.yaw = from.a ?? 0;
+    } else state.yaw = hypot(HOME[0] - c.x, HOME[1] - c.z) > 60 ? Math.atan2(HOME[0] - c.x, c.z - HOME[1]) : (from.a ?? 0);
     state.pitch = -0.32;
     // La barquilla ofrece su lado largo a lo que se viene a ver.
     state.turn = state.yaw + 0.12;

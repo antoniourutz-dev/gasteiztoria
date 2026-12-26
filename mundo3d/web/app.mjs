@@ -2,6 +2,7 @@ import { length as pathLength, sample as pointOnRoute, distance as legLength } f
 import { installDiscovery } from "./src/discover.mjs";
 import { voiceURL } from "./src/voice.mjs";
 import { installBalloon } from "./src/balloon.mjs";
+import { installWindow } from "./src/window.mjs";
 import { walkToAtlas } from "./src/geo.mjs";
 const atlas = window.GT,
   { $, icon, clamp } = atlas;
@@ -119,7 +120,7 @@ async function toStreet(stop, lane = null) {
     if (request !== id) return;
     balloon.leave();
     engine.enter(stop);
-    if (lane?.point) engine.visitPoint(lane.point);
+    if (lane?.point) engine.landAt(lane.point);
     else if (lane?.spot != null) engine.visitPhoto(lane.spot);
     else if (lane !== null) engine.visitLane(lane);
     if (stop && guided()) display();
@@ -741,6 +742,13 @@ const balloon = installBalloon(atlas, {
   },
 });
 $("fly").onclick = () => balloon.enter();
+const pastWindow = installWindow(atlas, {
+  async open(point) {
+    await toStreet(null, { point });
+    return onStreet() ? engine : null;
+  },
+  close: toAir,
+});
 window.addEventListener("gt-fly", () => {
   const { x, z, a } = engine.whereAmI(),
     [X, Z] = walkToAtlas(x, z);
@@ -778,6 +786,7 @@ if (await atlas.ready) {
   const requested = input.get("tour");
   if (input.get("modo") === "pie" && !requested) discovery.walk();
   if (input.get("modo") === "globo" && !requested) balloon.enter();
+  if (input.get("modo") === "ventana" && !requested) pastWindow.presentation();
   await Promise.all(
     ["almendra", "defensa"].map(async (key) => {
       $(key).disabled = true;

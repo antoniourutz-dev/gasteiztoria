@@ -26,7 +26,7 @@
         },
         {
           "key": "Permissions-Policy",
-          "value": "geolocation=(self), camera=(), microphone=(), payment=()"
+          "value": "geolocation=(self), camera=(self), microphone=(), payment=()"
         },
         {
           "key": "Content-Security-Policy",
@@ -121,6 +121,16 @@
     { "source": "/", "destination": "/inicio-eu" }
   ],
   "redirects": [
+    {
+      "source": "/ventana",
+      "destination": "/3d?modo=ventana",
+      "permanent": false
+    },
+    {
+      "source": "/leihoa",
+      "destination": "/3d?lang=eu&modo=ventana",
+      "permanent": false
+    },
     {
       "source": "/ciudad-3d",
       "destination": "/3d?desde=ciudad",

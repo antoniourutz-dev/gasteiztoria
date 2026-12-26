@@ -621,7 +621,7 @@ function createSunPass(existing) {
     const { hour, weather, strength: s } = env;
     const q = ((hour - 7) * PI) / 13,
       up = sin(q);
-    const sun = norm([cos(q), up * 1.52 - 0.02, 0.15 + 0.73 * max(up, 0)]),
+    const sun = env.sun || norm([cos(q), up * 1.52 - 0.02, 0.15 + 0.73 * max(up, 0)]),
       moon = norm([-0.52, 0.72, 0.46]);
     const cover = [0.4, 0.5 + 0.25 * s, 0.86 + 0.3 * s, 0.86 + 0.3 * s, 0.55][weather],
       density = [0.05, 0.25 + 0.3 * s, 0.62 + 0.3 * s, 0.5 + 0.2 * s, 0.4][weather],
@@ -643,7 +643,7 @@ function createSunPass(existing) {
       weather: [cover, density, fog, night],
       turbid,
       night,
-      key: [hour.toFixed(2), weather, s.toFixed(2)].join("/"),
+      key: [hour.toFixed(2), weather, s.toFixed(2), env.sun ? env.sun.map((x) => x.toFixed(3)) : ""].join("/"),
     };
   }
   function bakeSky(state, time) {
@@ -726,8 +726,12 @@ function createSunPass(existing) {
     const L = state.light,
       gale = env.weather === 2 ? 0.4 + 0.6 * env.strength : env.weather === 3 ? 0.3 : 0.12;
     const forward = [sin(a) * cos(b), sin(b), -cos(a) * cos(b)],
-      right = [cos(a), 0, sin(a)],
-      upward = [-sin(a) * sin(b), cos(b), cos(a) * sin(b)],
+      level = [cos(a), 0, sin(a)],
+      plumb = [-sin(a) * sin(b), cos(b), cos(a) * sin(b)],
+      // El móvil puede ir inclinado: la imagen gira con él.
+      tilt = cam.roll || 0,
+      right = level.map((v, i) => v * cos(tilt) - plumb[i] * sin(tilt)),
+      upward = plumb.map((v, i) => v * cos(tilt) + level[i] * sin(tilt)),
       scale = [(2 * f) / w, (2 * f) / h];
     g.enable(g.DEPTH_TEST);
     g.depthFunc(g.LEQUAL);
@@ -930,7 +934,7 @@ function createSunPass(existing) {
     const s = state.sun,
       depth = s[0] * forward[0] + s[1] * forward[1] + s[2] * forward[2];
     const on = [
-      (((s[0] * right[0] + s[2] * right[2]) / max(depth, 0.01)) * scale[0]) / 2 + 0.5,
+      (((s[0] * right[0] + s[1] * right[1] + s[2] * right[2]) / max(depth, 0.01)) * scale[0]) / 2 + 0.5,
       (((s[0] * upward[0] + s[1] * upward[1] + s[2] * upward[2]) / max(depth, 0.01)) * scale[1]) / 2 + 0.5,
       depth > 0.2 && s[1] > 0 && env.weather < 2 ? tween((depth - 0.2) / 0.5) * (1 - 0.6 * state.weather[1]) : 0,
     ];

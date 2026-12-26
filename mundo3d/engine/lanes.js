@@ -192,8 +192,20 @@ export function visitLane(index) {
   travelLane(index, epoch);
 }
 // Bajada desde el globo o llegada por GPS: el punto transitable más próximo.
-export function visitPoint({ x, z, a = cam.a }, when = epoch) {
+export function landAt({ x, z, a = cam.a }, when = epoch) {
   locate([x, z, a, 0.066], when);
+  // Se mira hacia donde hay más calle por delante, lo más cerca posible del rumbo que se traía.
+  let best = -1;
+  for (let i = 0; i < 24; i++) {
+    const q = a + (i * ring) / 24;
+    let d = 0.6;
+    while (d < 34 && openAt(cam.x + sin(q) * d, cam.z - cos(q) * d)) d += 0.8;
+    const score = d + 8 * cos(q - a);
+    if (score > best) {
+      best = score;
+      cam.a = player.face = q;
+    }
+  }
 }
 export const whereAmI = () => ({ x: cam.x, z: cam.z, a: cam.a });
 export function visitPhoto(spot, when = epoch) {

@@ -43,7 +43,8 @@ cambiarlo también en `eu.json`: si no, la publicación se detiene.
 
 El Casco Viejo siglo a siglo y el atlas `/3d` comparten motor, relieve y datos en
 `laboratorio3d/`. Los publica `scripts/build_city.py`. La antigua `/ciudad-3d`
-redirige a `/3d`.
+redirige a `/3d`. El paseo a pie, el vuelo en globo (`/3d?modo=globo`) y la
+Ventana al pasado del móvil (`/ventana`) se explican en `mundo3d/README.md`.
 
 ```sh
 python3 scripts/build_local.py          # genera la web en site-output/

@@ -6,6 +6,7 @@ function tick(t) {
   }
   let dt = clamp((t - last) / 1000, 0, 0.14);
   last = t;
+  if (lens) return lensTick(t, dt);
   let [gx, gy, ga, gb, fast] = gamepadInput(dt);
   let hit = (x) => (keys.has(x) ? 1 : 0),
     F = hit("KeyW") + hit("ArrowUp") - hit("KeyS") - hit("ArrowDown") + joyY + gy,
