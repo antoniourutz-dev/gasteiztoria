@@ -269,6 +269,10 @@ function parche(mat,{lineal=false,fachada=false,piezas=false,vida=false,sombra=f
 export const materia=(o={})=>parche(new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide,...o.extra}),o)
 export const sombraVida=(corte=false)=>parche(new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking,side:T.DoubleSide}),{vida:true,sombra:true,corte})
 
+// Una vez en la tarjeta gráfica, la copia de JavaScript sobra. Se conserva la de lo que se puede señalar con el dedo.
+function alSubir(){this.array=null}
+export const soltar=(...atributos)=>atributos.forEach(a=>a.onUpload(alSubir))
+
 export function malla({pos,col,nor=normales(pos),vida,cota},mat){
   const g=new T.BufferGeometry()
   g.setAttribute('position',new T.BufferAttribute(pos,3))
@@ -288,7 +292,7 @@ export function zonaCenso({pos,nor,col,muro,index,x,y,z},mat){
   g.setAttribute('normal',new T.BufferAttribute(nor,4,true))
   g.setAttribute('color',new T.BufferAttribute(col,4,true))
   g.setAttribute('muro',new T.BufferAttribute(muro,4))
-  g.setIndex(new T.BufferAttribute(index,1));g.computeBoundingSphere()
+  g.setIndex(new T.BufferAttribute(index,1));g.computeBoundingSphere();soltar(g.attributes.color)
   const m=new T.Mesh(g,mat)
   m.position.set(x,y,z);m.scale.setScalar(.1);m.castShadow=m.receiveShadow=true
   return m

@@ -1,5 +1,5 @@
 // La ciudad en quince épocas sobre un solo motor. La página /3d pone la interfaz; aquí solo hay escena.
-import {T,anotar,arboles,escenario,leer,malla,mallas,materia,movil,sombraVida,uniformes,zonaCenso} from './nucleo.mjs'
+import {T,anotar,arboles,escenario,leer,malla,mallas,materia,movil,soltar,sombraVida,uniformes,zonaCenso} from './nucleo.mjs'
 import {aAtlas,aMetros,matriz} from './marco.mjs'
 import {anios,ground,preparar} from './epocas.mjs'
 import {posiciones} from './suelo.mjs'
@@ -22,6 +22,8 @@ const TEJAS=new Set(['bc6749','ab523d','ce7250','ad604b','b85741','c17551','ae50
 
 export async function ciudad(canvas,{base,paseo,G,fotos,capas,aviso}){
   const world=escenario(canvas,{soles:2}),{renderer,scene,camera}=world
+  // Si el navegador retira la tarjeta gráfica, casi todo vive solo allí: al volver al atlas se carga de nuevo la página, en el mismo sitio.
+  let perdido=false;canvas.addEventListener('webglcontextrestored',()=>{perdido=true;aviso(true)})
   const [grid,relief,catastro,streetBlocks,index,records]=await Promise.all([
     leer(paseo,'assets/h.bin').then(b=>new Uint16Array(b)),leer(base,'relieve.bin').then(relieve),
     leer(base,'catastro.json','json'),leer(paseo,'data/atlas.json','json'),
@@ -93,7 +95,7 @@ export async function ciudad(canvas,{base,paseo,G,fotos,capas,aviso}){
     g.setAttribute('color',new T.BufferAttribute(data.colores,4,true));g.boundingSphere=base3.boundingSphere
     const floor=new T.Mesh(g,materia({foto:vista}));floor.receiveShadow=true
     const flats=malla(data.flats,materia({velo,extra:{transparent:true,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-6}}))
-    flats.castShadow=false
+    flats.castShadow=false;soltar(g.attributes.color,...Object.values(flats.geometry.attributes))
     const solids=malla(data.solids,solido),trees=arboles(data.trees)
     group.add(floor,flats,solids,trees);group.visible=false;scene.add(group)
     asked.delete(k)
@@ -132,7 +134,7 @@ export async function ciudad(canvas,{base,paseo,G,fotos,capas,aviso}){
       }
     })
     const m=malla(data,medido);m.geometry.setAttribute('pieza',new T.BufferAttribute(ids,1))
-    m.geometry.computeBoundingSphere()
+    m.geometry.computeBoundingSphere();soltar(m.geometry.attributes.color)
     const [i,j]=id.split('_').map(Number)
     metros.add(m);tiles.push({mesh:m,rows,win,geos:new Map(),x:(i-2)*350,z:(j-3)*350,base:m.geometry})
   }
@@ -299,6 +301,7 @@ export async function ciudad(canvas,{base,paseo,G,fotos,capas,aviso}){
   }
   let last=null
   function draw(o){
+    if(perdido){location.reload();return {year:-1}}
     last=o
     const {w,h,cam,year,left,split,cut=50,high}=o
     Object.assign(state,{year,left,split})
@@ -333,7 +336,8 @@ export async function ciudad(canvas,{base,paseo,G,fotos,capas,aviso}){
   medir().catch(e=>{console.error(e);aviso(true)})
   return {
     height:ground,draw,
-    dormir(){renderer.setPixelRatio(1);renderer.setSize(2,2,false)},
+    // Con el paseo o el globo abiertos, su memoria hace más falta allí.
+    dormir(){renderer.setPixelRatio(1);renderer.setSize(2,2,false);real?.vaciar();finas.vaciar()},
     project(cam,w,h,x,z,dh=0){
       encuadrar(cam,w,h);v.set(x,ground(x,z)+dh,z).project(camera)
       return [(v.x+1)*w/2,(1-v.y)*h/2,v.z]

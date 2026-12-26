@@ -4,12 +4,12 @@
 import * as T from 'three'
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js'
 import {aAtlas,matriz} from './marco.mjs'
-import {leer,movil,uniformes} from './nucleo.mjs'
+import {leer,movil,soltar,uniformes} from './nucleo.mjs'
 import {HUELLA} from './tapiz.mjs'
 
 const {abs,hypot,max,min,tan,PI}=Math
 const ERROR={6:28.4,4:7.1,3:3.55,2:1.77,1:.89,0:.44}
-const MEMORIA=(movil?110:420)*2**20,A_LA_VEZ=movil?4:7
+const MEMORIA=(movil?72:420)*2**20,A_LA_VEZ=movil?4:7
 
 function material(map,huella){
   const mat=new T.MeshLambertMaterial({map,side:T.DoubleSide,flatShading:true})
@@ -65,12 +65,17 @@ export async function foto3d({scene,renderer,base,aviso}){
     const g=new T.BufferGeometry()
     g.setAttribute('position',new T.BufferAttribute(new Int16Array(pos.buffer),4));g.setAttribute('uv',new T.BufferAttribute(new Uint16Array(uv.buffer),2,true))
     g.setIndex(new T.BufferAttribute(h.vertices<65536?Uint16Array.from(new Uint32Array(ids.buffer)):new Uint32Array(ids.buffer),1))
-    await montar(n,g,new Blob([trozo(h.foto)],{type:'image/webp'}),h.paso);n.fija=true
+    await montar(n,g,new Blob([trozo(h.foto)],{type:'image/webp'}),h.paso);n.fija=!movil
+  }
+  // A la mitad con un lienzo: `createImageBitmap` con `resizeWidth` gasta más memoria en Safari.
+  async function reducir(im){
+    const c=document.createElement('canvas'),x=c.getContext('2d',{alpha:false});c.width=im.width/2;c.height=im.height/2
+    x.imageSmoothingQuality='high';x.drawImage(im,0,0,c.width,c.height);im.close()
+    const chica=await createImageBitmap(c);c.width=c.height=0;return chica
   }
   async function montar(n,g,blob,escala){
-    const lado=movil?.5:1
     let im=await createImageBitmap(blob,{colorSpaceConversion:'none',premultiplyAlpha:'none'})
-    if(lado<1){const chica=await createImageBitmap(im,{resizeWidth:im.width*lado,resizeHeight:im.height*lado,resizeQuality:'high'});im.close();im=chica}
+    if(movil)im=await reducir(im)
     const t=new T.Texture(im);t.flipY=false;t.colorSpace=T.SRGBColorSpace;t.anisotropy=min(movil?2:8,renderer.capabilities.getMaxAnisotropy());t.needsUpdate=true
     t.onUpdate=()=>{im.close();t.onUpdate=null}
     g.computeBoundingSphere()
@@ -78,6 +83,7 @@ export async function foto3d({scene,renderer,base,aviso}){
     m.matrixAutoUpdate=false;m.updateMatrix();grupo.add(m);m.updateMatrixWorld(true)
     n.mesh=m;n.bytes=im.width*im.height*5.4+g.attributes.position.array.byteLength+g.attributes.uv.array.byteLength+g.index.array.byteLength
     memoria+=n.bytes
+    soltar(...Object.values(g.attributes),g.index)
   }
   let memoria=0,cuadro=0,activas=0,fallos=0,caido=false
   const cola=new Map()
@@ -134,6 +140,8 @@ export async function foto3d({scene,renderer,base,aviso}){
     if(!plano.intersectsBox(n.caja))return true
     n.visto=cuadro
     const d=max(1,n.caja.distanceToPoint(ojo)),px=n.error*K/d
+    // Sin el servicio, la base vista muy de cerca parece derretida: ahí es mejor la maqueta del catastro.
+    if(caido&&px>70)return false
     if(px>limite&&!caido){
       if(n.hondo===0)abrir(n)
       if(n.hijos.length){
@@ -150,11 +158,14 @@ export async function foto3d({scene,renderer,base,aviso}){
     if(n.hijos.length&&n.hijos.every(h=>h.mesh)){lista.push(...n.hijos);return true}
     return false
   }
+  function retirar(n){
+    n.mesh.removeFromParent();n.mesh.geometry.dispose();n.mesh.material.map.dispose();n.mesh.material.dispose();memoria-=n.bytes;n.mesh=null;n.estado=0
+  }
   function limpiar(){
     if(memoria<=MEMORIA)return
     for(const n of nodos.filter(n=>n.mesh&&!n.fija&&n.visto<cuadro-1&&!n.mesh.visible).sort((a,b)=>a.visto-b.visto)){
       if(memoria<=MEMORIA*.8)break
-      n.mesh.removeFromParent();n.mesh.geometry.dispose();n.mesh.material.map.dispose();n.mesh.material.dispose();memoria-=n.bytes;n.mesh=null;n.estado=0
+      retirar(n)
     }
   }
   return {
@@ -175,6 +186,7 @@ export async function foto3d({scene,renderer,base,aviso}){
       return cubre&&lista.length>0
     },
     quitar(){grupo.visible=false},
+    vaciar(){lista=[];for(const n of nodos)if(n.mesh)retirar(n)},
     firma(){return lista.map(n=>n.ruta).join()},
     stats:()=>({teselas:lista.length,memoria:Math.round(memoria/2**20),activas,cola:cola.size,niveles:lista.reduce((a,n)=>(a[n.nivel]=(a[n.nivel]||0)+1,a),{})})
   }

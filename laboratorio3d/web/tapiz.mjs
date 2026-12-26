@@ -3,7 +3,7 @@
 // en otros, la huella de los edificios que ya existían en la época.
 import * as T from 'three'
 import {aAtlas,aMetros,matriz} from './marco.mjs'
-import {movil} from './nucleo.mjs'
+import {movil,soltar} from './nucleo.mjs'
 import {COLOREAR} from './color.mjs'
 
 const {ceil,floor,log2,max,min,PI}=Math
@@ -111,24 +111,26 @@ export function suelos(renderer,aviso){
       void main(){vec3 f=texture2D(map,q).rgb;f=${gris?'colorear(f,calma)':'f'};
       // Grano de tierra donde la fotografía ya no tiene más detalle.
       f*=1.+calma*.30*(.5*ruido(m*1.7)+.3*ruido(m*5.1)+.2*ruido(m*13.)-.5);gl_FragColor=vec4(f,1.);}`})
+  function retirar(h){h.tex.dispose();h.mesh.geometry.dispose();h.mesh.material.dispose();hojas.delete(h.id)}
   function atender(){
     while(activas<(movil?3:6)&&espera.length){const h=espera.pop();if(h.estado===0&&performance.now()-h.uso<1500)traer(h);else if(h.estado===0)hojas.delete(h.id)}
-    if(hojas.size>(movil?50:130))for(const h of [...hojas.values()].filter(h=>h.tex&&performance.now()-h.uso>4000).sort((a,b)=>a.uso-b.uso).slice(0,30)){h.tex.dispose();h.mesh.geometry.dispose();h.mesh.material.dispose();hojas.delete(h.id)}
+    if(hojas.size>(movil?50:130))for(const h of [...hojas.values()].filter(h=>h.tex&&performance.now()-h.uso>4000).sort((a,b)=>a.uso-b.uso).slice(0,30))retirar(h)
   }
   return {
     // El plano llega triangulado del obrador: una malla por clase, y la época alarga lo que se dibuja.
     dibujar({pos,index,tramos,epocas}){
       const p=new Float32Array(pos.length/2*3);for(let i=0;i<pos.length/2;i++){p[i*3]=pos[i*2];p[i*3+2]=pos[i*2+1]}
-      const posicion=new T.BufferAttribute(p,3),indice=new T.BufferAttribute(index,1)
+      const posicion=new T.BufferAttribute(p,3),indice=new T.BufferAttribute(index,1);soltar(posicion,indice)
       // El orden es el del dibujo: primero el verde y el agua, encima la calle y la calzada.
       plano={epocas,clases:[6,7,8,10,3,1,9,2,5,4].map((c,o)=>{
-        const g=new T.BufferGeometry();g.setAttribute('position',posicion);g.setIndex(indice)
+        const g=new T.BufferGeometry();g.setAttribute('position',posicion);g.setIndex(indice);g.boundingSphere=new T.Sphere(new T.Vector3(),1e4)
         const m=new T.Mesh(g,new T.MeshBasicMaterial({side:T.DoubleSide,transparent:true,depthTest:false,depthWrite:false,toneMapped:false,fog:false}))
         m.frustumCulled=false;m.renderOrder=200+o;m.matrixAutoUpdate=false;m.matrix.fromArray(matriz);return {c,m,...tramos[c]}
       })}
       aviso(true)
     },
     hay:n=>n>=9,
+    vaciar(){for(const h of [...hojas.values()])if(h.tex)retirar(h)},
     get pendiente(){return activas},
     // Compone los dos recuadros cercanos: la foto fina, si la hay, y encima las calles del plano.
     pintar(sol,n,marcos,conFoto){
