@@ -270,7 +270,7 @@ function vestibule(w, base, course, r, shade, hue, near) {
         box(u + 0.145 * j, 0.767, 0.209, 0.029, min(1.81, base - 1.12), 0.036, iron);
     }
 }
-function modelFront(u, w, h, D, force = false) {
+function modelFront(u, w, h, D, force = false, real = null) {
   let use = force || availableShape(u),
     scan = use && u.relief,
     manual = use && u.manual;
@@ -283,7 +283,9 @@ function modelFront(u, w, h, D, force = false) {
     cordonFront(w, h, true);
     return true;
   }
-  const { base, n, step, rows } = planOf(u, w, h, use),
+  const plan = planOf(u, w, h, use),
+    { n, step, rows } = plan,
+    base = real ? real.base : plan.base,
     close = D < 19,
     detail = D < 30;
   seed = u.id * 1391;
@@ -310,28 +312,28 @@ function modelFront(u, w, h, D, force = false) {
     insetPortal(u, w, min(h - 0.16, 4.32), trim, close);
     return true;
   }
-  panel(0, -1.3, 0.051, w, base + 1.31, stone, u.id % 4 ? 9 : 7);
-  panel(0, base, 0.058, w, h - base, wall, plaster);
+  panel(0, -1.3, 0.051, w, base + 1.31, real ? blendPaint(0xd2cbc0, real.color, 0.4) : stone, u.id % 4 ? 9 : 7);
+  if (!real) panel(0, base, 0.058, w, h - base, wall, plaster);
   box(0, base - 0.155, 0.113, w, 0.168, 0.294, stone, 9);
-  box(0, h - 0.149, 0.24, w + 0.13, 0.185, 0.74, wood, 18);
-  for (let j = 0; j < n; j++) {
+  if (!real) box(0, h - 0.149, 0.24, w + 0.13, 0.185, 0.74, wood, 18);
+  for (let j = 0; j < (real ? 0 : n); j++) {
     if ((u.id + j) % 3 === 0) box(0, base + j * step, 0.102, w, 0.108, 0.216, stone, 9);
     for (let [k, x, y, W, H, kind] of rows[j]) {
       if (!detail) windowF(x, y, 0.12, W, H, trim, shut, 0);
       else inset(x, y, W, H, kind, trim, shut, close, u.id + k);
     }
   }
-  for (let s of [-1, 1]) box(s * (w - 0.133) * 0.5, base, 0.086, 0.128, h - base, 0.127, stone, 9);
+  if (!real) for (let s of [-1, 1]) box(s * (w - 0.133) * 0.5, base, 0.086, 0.128, h - base, 0.127, stone, 9);
   if (detail) {
-    for (let i = 0.27; i < w; i += 0.57) box(i - w / 2, h - 0.31, 0.29, 0.102, 0.164, 0.561, wood, 18);
+    if (!real) for (let i = 0.27; i < w; i += 0.57) box(i - w / 2, h - 0.31, 0.29, 0.102, 0.164, 0.561, wood, 18);
     let u0 = w / 2 - 0.105;
-    beam([u0, 0, 0.239], [u0, h - 0.167, 0.239], 0.055, 0x57534c, 7);
-    for (let j = 0.38; j < h; j += 2.63) box(u0, j, 0.252, 0.14, 0.037, 0.13, iron);
+    beam([u0, 0, 0.239], [u0, (real ? base : h) - 0.167, 0.239], 0.055, 0x57534c, 7);
+    for (let j = 0.38; j < (real ? base : h); j += 2.63) box(u0, j, 0.252, 0.14, 0.037, 0.13, iron);
     if (epoch >= 8 && (u.id % 3 === 0 || u.id == 66779)) hanging(-w / 2 + 0.175, 3.54, 0.12);
     plaque(u, w, base);
   }
-  if (close && ptr < 276000 * 17) stoneworkDetail(w, h, base, u.id, trim);
-  if (use && detail) mouldings(u, w, h, base, rows, close, trim);
+  if (close && !real && ptr < 276000 * 17) stoneworkDetail(w, h, base, u.id, trim);
+  if (use && detail && !real) mouldings(u, w, h, base, rows, close, trim);
   if (!force && epoch === 12 && u.id === 67724 && w > 4.5 && base > 2.7) {
     ochoa(w, base);
     return true;
@@ -349,7 +351,7 @@ function modelFront(u, w, h, D, force = false) {
     w > 3.8 &&
     epoch >= 8 &&
     base > 3.05 &&
-    ((manual && manual[2] === 1) || u.id % 4 === 0 || [66779, 66780, 66778, 66885].includes(u.id));
+    ((manual && manual[2] === 1) || u.id % 4 === 0 || (epoch >= 13 && u.id % 4 < 3) || [66779, 66780, 66778, 66885].includes(u.id));
   if (retail) {
     let index = epoch > 13 ? pick([12, 14, 13, 15, 0, 4]) : manual ? manual[3] : u.id % 10;
     at(0, 0.147, 0, () => shop(w, index));

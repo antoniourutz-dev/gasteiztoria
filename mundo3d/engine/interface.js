@@ -256,6 +256,7 @@ function aerial() {
   stopTour();
   wasAir = true;
   walk.hidden = true;
+  sunPass?.photo.empty();
   $("stage").inert = false;
   $("stage").style.visibility = "visible";
   if (window.GT.split) comparison(false);

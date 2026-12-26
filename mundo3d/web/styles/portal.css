@@ -67,7 +67,7 @@
   font-weight: 600;
 }
 body.guided #stage > :not(canvas):not(#veil),
-body.guided #walk > :not(canvas):not(#haze):not(#wJoy):not(#wBoot) {
+body.guided #walk > :not(canvas):not(#haze):not(#wJoy):not(#wBoot):not(#wCredit) {
   display: none !important;
 }
 body.guided #walk #wJoy {

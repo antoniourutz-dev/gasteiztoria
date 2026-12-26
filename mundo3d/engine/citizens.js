@@ -557,7 +557,10 @@ function human(p, t, g, near, medium) {
     }
   }
   if (near) {
-    if (!f && !old) {
+    if (dress.modern && !monk) {
+      // Cazadora con cremallera.
+      beam([0, 0.9 + b, 0.158], [0, 1.31 + b, 0.158], 0.006, tone(coat, 0.6), 5);
+    } else if (!f && !old) {
       for (let j = 0; j < 4; j++) ball(0, 1.056 + b + 0.065 * j, 0.143, 0.011, 0.011, 0.013, brass, 5);
       for (let s of [-1, 1]) {
         tr(
@@ -587,7 +590,12 @@ function human(p, t, g, near, medium) {
     if (dress.pack) {
       box(0, 0.98 + b, -0.218, 0.3, 0.42, 0.15, tone(dress.leg, 0.9), 62);
       for (let s of [-1, 1])
-        beam([s * 0.17, 1.399 + b, 0.114], [s * 0.143, 1.04 + b, 0.136], 0.02, 0x57432e, 6);
+        for (const [from, to] of [
+          [[0.135, 1.43, -0.07], [0.145, 1.43, 0.06]],
+          [[0.145, 1.43, 0.06], [0.142, 1.3, 0.128]],
+          [[0.142, 1.3, 0.128], [0.15, 1.05, 0.105]],
+        ])
+          beam([s * from[0], from[1] + b, from[2]], [s * to[0], to[1] + b, to[2]], 0.02, tone(dress.leg, 0.62), 6, 0.02, 62);
     }
   }
   if (near) streetClothes(p, b, coat, old, mid, monk);

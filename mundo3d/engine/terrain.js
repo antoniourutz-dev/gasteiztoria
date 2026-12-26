@@ -22,7 +22,28 @@ function terrain(x, z) {
     ) * 0.05
   );
 }
-function grade(x, z) {
+// Terrazas de San Miguel y del Machete: el terreno medido cada tres metros las convertía en cuestas.
+function terraced(h, x, z, inset) {
+  for (const t of geo.terraces) {
+    if (epoch < t.t || x < t.edge[0][0] - 3 || x > t.edge.at(-1)[0] + 3 || z > 246 || z < 174) continue;
+    // Distancia al borde del muro, positiva hacia la terraza.
+    let d = 1e9;
+    for (let j = 1; j < t.edge.length; j++) {
+      const [a, c] = [t.edge[j - 1], t.edge[j]],
+        u = c[0] - a[0],
+        v = c[1] - a[1],
+        s = fraction(((x - a[0]) * u + (z - a[1]) * v) / (u * u + v * v)),
+        far = hypot(a[0] + u * s - x, a[1] + v * s - z);
+      if (far < abs(d)) d = far * ((x - a[0]) * v - (z - a[1]) * u > 0 ? 1 : -1);
+    }
+    const beside = fraction((min(x - t.edge[0][0], t.edge.at(-1)[0] - x) + 3) / 3);
+    if (d >= inset) {
+      if (contains({ p: t.p, x, z, r: 0 }, x, z, 3)) h = mixAt(h, t.level[0] + t.level[1] * (x - t.level[2]), beside);
+    } else if (d > -11) h = mixAt(h, min(h, mixAt(t.foot, h, fraction((-d - 3) / 8))), beside);
+  }
+  return h;
+}
+function grade(x, z, inset = 0) {
   if (inside) return 0;
   if (annex()) return terrain(baseX < -289 ? -331 : -24, 390);
   let h = terrain(x, z);
@@ -40,7 +61,7 @@ function grade(x, z) {
     let f = fraction(min(x - 116, 220 - x, z - 222, 334 - z) / 9);
     h = mixAt(h, terrain(166, 275), f);
   }
-  return h;
+  return epoch >= 7 ? terraced(h, x, z, inset) : h;
 }
 function zone(x, z) {
   if (annex()) return 2;
@@ -80,11 +101,12 @@ function surface() {
       open = unbuilt(x, z, s);
     let t = open ? 13 : near,
       scale = t == 13 ? 5.4 : t == 3 ? 3.2 : t == 2 ? 3 : 3.8;
-    let color = open ? 0xb7af74 : epoch < 5 ? 0xc1aa8e : street == 3 ? 0xd4cbbc : 0xc2bbb0;
-    let a = [x, grade(x, z), z],
-      b = [x0, grade(x0, z), z],
-      c = [x0, grade(x0, z0), z0],
-      e = [x, grade(x, z0), z0];
+    let color = open ? 0xb7af74 : epoch < 5 ? 0xc1aa8e : epoch >= 13 ? (street == 3 ? 0xc6cace : 0xb4b8bb) : street == 3 ? 0xd4cbbc : 0xc2bbb0;
+    // Junto a los muros de las terrazas la malla del suelo se queda atrás; el borde lo pone terrace().
+    let a = [x, grade(x, z, s * 1.5), z],
+      b = [x0, grade(x0, z, s * 1.5), z],
+      c = [x0, grade(x0, z0, s * 1.5), z0],
+      e = [x, grade(x, z0, s * 1.5), z0];
     function tri(A, B, C) {
       let at = (ptr / 17) * 3;
       for (let q of [A, B, C]) {
@@ -112,7 +134,7 @@ const churchT = {
   },
   squares = [34693624, 34693626, 34693627];
 function availability(b, n = epoch) {
-  if (n < b.t) return false;
+  if (n < b.t || (b.i < 0 && b.i > -3 && n >= 7)) return false;
   if (n <= 8 && n >= 5 && b.t >= 5 && b.m < 12 && !b.name && b.i > 0 && !squares.includes(b.i))
     return false;
   if (n <= 12 && b.i == 671355962) return false;
@@ -142,6 +164,9 @@ function openAt(x, z, strict = true) {
   if (annex() === 9) return abs(x + 331.5) < 17.9 && z > 381.5 && z < 416;
   if (x < -278 || x > 462 || z < -460 || z > 440) return false;
   if (!strict) return true;
+  if (epoch >= 7)
+    for (const t of geo.terraces)
+      for (let j = 1; j < t.edge.length; j++) if (distSegment(x, z, t.edge[j - 1], t.edge[j]) < 0.3) return false;
   return (
     !polys.some((b) => contains(b, x, z)) &&
     !blocks.some((b) => x > b[0] - 0.21 && x < b[2] + 0.21 && z > b[1] - 0.21 && z < b[3] + 0.21)

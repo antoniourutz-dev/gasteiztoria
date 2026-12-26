@@ -1,4 +1,5 @@
-function decorate(b, w, h, D, u, k) {
+// real: ficha de la fachada fotografiada; entonces aquí solo se construyen el bajo y el alero.
+function decorate(b, w, h, D, u, k, real, hue) {
   seed = Math.imul(u ? u.id : b.i + k * 41, 1973) >>> 0;
   let [age, storeys, cn, front, rgb, axes] = u?.d || [],
     early = epoch < 7,
@@ -42,13 +43,14 @@ function decorate(b, w, h, D, u, k) {
     cordonFront(w, h, D < 36);
     return;
   }
-  if (u && modelFront(u, w, h, D)) return;
+  if (u && modelFront(u, w, h, D, false, real)) return;
+  if (real && D > REAL_LOW * 2.4) return;
   let detailed = D < 29,
     mid = D < 56,
-    shade = tint(known ? rgb : []),
+    shade = hue ?? tint(known ? rgb : []),
     shut = pick([0x625338, 0x4d6357, 0x64392c, 0x786242, 0x53402d, 0x466064]),
     trim = timber ? 0x75533a : 0xdfd2ba,
-    base = min(3.63, h * 0.48);
+    base = real ? real.base : min(3.63, h * 0.48);
   if (w < 2.1 || h < 3.65) return;
   let n = max(
       1,
@@ -72,8 +74,8 @@ function decorate(b, w, h, D, u, k) {
         ? axes
         : Array.from({ length: cols }, (_, i) => (i + 0.5) / cols);
   let gap = w / keys.length;
-  panel(0, -1.2, 0.015, w, base + 1.22, stonework || early ? 0xd8b996 : 0xe9dbc6, early ? 7 : 9);
-  panel(
+  panel(0, -1.2, 0.015, w, base + 1.22, real ? blendPaint(0xd2cbc0, real.color, 0.4) : stonework || early ? 0xd8b996 : 0xe9dbc6, early ? 7 : 9);
+  if (!real) panel(
     0,
     base,
     0.028,
@@ -82,7 +84,8 @@ function decorate(b, w, h, D, u, k) {
     stonework ? stone : shade,
     stonework ? 9 : timber ? 4 : 16,
   );
-  if (mid) {
+  if (mid && real) box(0, base - 0.13, 0.06, w, 0.13, 0.2, stone, 9);
+  else if (mid) {
     box(0, h - 0.2, 0.17, w + 0.06, 0.17, 0.48, wood, 18);
     if (detailed)
       for (let i = 0.18; i < w; i += 0.63) box(i - w / 2, h - 0.37, 0.23, 0.09, 0.19, 0.41, wood, 6);
@@ -101,7 +104,7 @@ function decorate(b, w, h, D, u, k) {
   }
   const bal = (!early && rnd() < 0.86) || (epoch === 6 && rnd() < 0.19),
     framed = known && age > 1840 && age < 1940 && keys.length >= 2 && rnd() > 0.47;
-  for (let j = 0; j < n; j++)
+  for (let j = 0; j < (real ? 0 : n); j++)
     for (let l = 0; l < keys.length; l++) {
       let x = (keys[l] - 0.5) * w,
         balc = bal && (j == 0 || (j == 1 && n >= 3)),
@@ -138,7 +141,7 @@ function decorate(b, w, h, D, u, k) {
     panel(0, 0.015, 0.07, 1.34, 2.52, wood, 6);
     return;
   }
-  let store = late && rnd() < 0.5 && w > 3.78 && w < 10 && base > 3.08;
+  let store = late && rnd() < (modern ? 0.8 : 0.5) && w > 3.78 && w < 10 && base > (real ? 2.6 : 3.08);
   if (b.i == 41575218 && w >= 7) {
     door(0, min(4, w * 0.56), 3.49, false, 0x4b3226);
     for (let i of [-1, 1]) windowF(i * w * 0.39, 1.03, 0.09, 1.1, 1.6, trim, shut, 1);
@@ -182,9 +185,31 @@ function decorate(b, w, h, D, u, k) {
   if (detailed && w > 3.8) {
     if (epoch >= 8) {
       let X = w / 2 - 0.16;
-      beam([X, 0, 0.187], [X, h - 0.2, 0.187], 0.054, 0x615b51, 6);
+      if (!real) beam([X, 0, 0.187], [X, h - 0.2, 0.187], 0.054, 0x615b51, 6);
       if ((b.i + k) % 3 === 0) hanging(X - 0.23, 3.47, 0.18);
     } else if (rnd() < 0.29) barrel(w / 2 - 0.64, 0.56);
+  }
+}
+// A lo lejos basta un hueco por ventana: sin ellos las casas parecían cajas en blanco.
+function farWindows(b, y, top, only) {
+  if (distanceFrom(b.x, b.z) - b.r > 330) return;
+  for (const [k] of b.f) {
+    if ((only !== undefined && k !== only) || realOf(b, k)) continue;
+    const A = b.p[k],
+      C = b.p[(k + 1) % b.p.length],
+      w = hypot(C[0] - A[0], C[1] - A[1]),
+      x = (A[0] + C[0]) / 2,
+      z = (A[1] + C[1]) / 2;
+    // Solo las caras vueltas hacia quien mira.
+    if (w < 3 || (baseX - x) * (A[1] - C[1]) + (baseZ - z) * (C[0] - A[0]) < 0) continue;
+    const floors = max(1, Math.round((top - y - 1) / 3.1)),
+      step = (top - y - 0.6) / floors,
+      columns = max(1, Math.round(w / 2.9));
+    at(x, z, atan2(A[1] - C[1], C[0] - A[0]), () => {
+      for (let j = 0; j < floors; j++)
+        for (let i = 0; i < columns; i++)
+          panel(((i + 0.5) / columns - 0.5) * w, y + j * step + 0.8, 0.09, 1.05, step * 0.56, white, 40, true);
+    });
   }
 }
 function building(b, D) {
@@ -193,6 +218,7 @@ function building(b, D) {
     H = b.h,
     y = grade(b.x, b.z),
     a = b.i;
+  if (church && realMark(a)) return;
   seed = b.i * 57;
   if (!church && epoch < 7)
     H = min(
@@ -222,6 +248,10 @@ function building(b, D) {
     if (heights.length) H = heights.reduce((s, n) => s + n, 0) / heights.length;
   }
   if (a == 578911086 && epoch >= 6) H = 15.3;
+  const eave = realHeight(b);
+  // Cuerpos sueltos del plano que en la malla no son un edificio aparte.
+  if (realBuilt && epoch >= REAL_FROM && !eave && !church && b.r < 4 && b.h > 7) return;
+  if (eave) H = eave - y;
   let top = y + max(H, 3.9),
     col = church ? stone : pick([0xd7cec0, 0xcebba8, 0xcfc8b2, 0xdfc79c, 0xbeb9ac]),
     mat = church || (a === 553556829 && epoch >= 7) ? 9 : epoch < 6 ? 7 : 16;
@@ -232,18 +262,29 @@ function building(b, D) {
       B = [A[0], top, A[1]],
       F = [C[0], top, C[1]],
       base = min(grade(...A), grade(...C), y) - 2;
-    quad([A[0], base, A[1]], [C[0], base, C[1]], F, B, col, mat);
+    const real = realOf(b, k);
+    if (!real) quad([A[0], base, A[1]], [C[0], base, C[1]], F, B, realHue(b, k) ?? (eave ? realColour(b, col) : col), mat);
+    else if (real.eave < top - 0.25)
+      quad([A[0], real.eave - 0.1, A[1]], [C[0], real.eave - 0.1, C[1]], F, B, real.color, 16);
     tr(B, F, apex, 0xd18c66, epoch <= 2 ? 12 : 11);
   }
-  if (D > 100 && !church) return;
+  if (D > 100 && !church) {
+    if (D > 1e2 && epoch >= 5) farWindows(b, y, top);
+    return;
+  }
   for (let [k, units] of b.f) {
+    const real = realOf(b, k);
+    if (real && !real.low) continue;
     let A = q[k],
       C = q[(k + 1) % q.length],
       dx = C[0] - A[0],
       dz = C[1] - A[1],
       w = hypot(dx, dz),
       a = atan2(-dz, dx);
-    if (distSegment(baseX, baseZ, A, C) > sq(church ? 119 : 91)) continue;
+    if (distSegment(baseX, baseZ, A, C) > sq(church ? 119 : 91)) {
+      if (!church && epoch >= 5) farWindows(b, y, top, k);
+      continue;
+    }
     let parts = units.length ? units : [[0.5, -1]];
     if (!units.length && !church && w > 12 && b.i != 41575218)
       parts = Array.from({ length: Math.round(w / 7) }, (_, j) => [(j + 0.5) / Math.round(w / 7), -1]);
@@ -273,7 +314,8 @@ function building(b, D) {
         width = (split[j + 1] - split[j]) * w,
         d = distanceFrom(x, z);
       if (d > 99 || width < 1.6) continue;
-      at(x, z, a, () => decorate(b, width, top - f, d, geo.U[parts[j][1]], k + j), f);
+      if (real) real.base = clamp(real.low - f, 1.9, 5.8);
+      at(x, z, a, () => decorate(b, width, top - f, d, geo.U[parts[j][1]], k + j, real, realHue(b, k)), f);
     }
   }
   if (church && epoch >= 5) {
@@ -307,7 +349,51 @@ function epochWall() {
     }
   }
 }
+// Muro, enlosado del borde y balaustrada de una terraza.
+function terrace(t) {
+  const up = (x) => t.level[0] + t.level[1] * (x - t.level[2]);
+  for (let j = 1; j < t.edge.length; j++) {
+    const [A, C] = [t.edge[j - 1], t.edge[j]],
+      w = hypot(C[0] - A[0], C[1] - A[1]),
+      ex = (C[0] - A[0]) / w,
+      ez = (C[1] - A[1]) / w,
+      back = t.back,
+      y0 = up(A[0]),
+      y1 = up(C[0]);
+    quad([A[0], t.foot - 2, A[1]], [C[0], t.foot - 2, C[1]], [C[0], y1, C[1]], [A[0], y0, A[1]], 0xcfc5b4, 9);
+    quad(
+      [A[0], y0 + 0.02, A[1]],
+      [C[0], y1 + 0.02, C[1]],
+      [C[0] + ez * back, y1 + 0.02, C[1] - ex * back],
+      [A[0] + ez * back, y0 + 0.02, A[1] - ex * back],
+      0xc6cace,
+      epoch >= 14 ? 3 : 2,
+    );
+    if (distanceFrom((A[0] + C[0]) / 2, (A[1] + C[1]) / 2) > 130) continue;
+    const near = distanceFrom((A[0] + C[0]) / 2, (A[1] + C[1]) / 2) - w / 2 < 45;
+    at(A[0] + ex * (w / 2), A[1] + ez * (w / 2), atan2(-ez, ex), () => {
+      const rise = (x) => (y0 + y1) / 2 + ((y1 - y0) * x) / w,
+        n = Math.round(w / 4.6);
+      for (let i = 0; i <= n; i++) {
+        const x = (i / n - 0.5) * w,
+          y = rise(x);
+        box(x, y, -0.22, 0.5, 1.12, 0.5, stone, 9);
+        box(x, y + 1.12, -0.22, 0.62, 0.13, 0.62, stone, 9);
+        ball(x, y + 1.44, -0.22, 0.2, 0.22, 0.2, 0xcfc4b2, 7);
+        if (i === n) break;
+        const m = x + w / n / 2,
+          q = rise(m);
+        box(m, q, -0.22, w / n - 0.5, 0.2, 0.34, stone, 9);
+        box(m, q + 0.9, -0.22, w / n - 0.5, 0.16, 0.36, stone, 9);
+        const k = near ? 11 : 0;
+        for (let l = 0; l < k; l++) box(x + 0.42 + (l * (w / n - 0.84)) / (k - 1), q + 0.2, -0.22, 0.13, 0.7, 0.13, stone, 9);
+        if (!near) panel(m, q + 0.2, -0.2, w / n - 0.5, 0.7, 0x8d867a, 9);
+      }
+    });
+  }
+}
 function surroundings() {
+  for (const t of geo.terraces) if (epoch >= t.t && distanceFrom(t.edge[0][0] + 20, t.edge[0][1]) < 170) terrace(t);
   if (epoch < 2 && distanceFrom(18, -134) < 148) atGrade(18, -134, 0, village);
   if (epoch >= 2 && epoch <= 5) epochWall();
   if (epoch === 15) recoveredGarden();
@@ -405,6 +491,24 @@ function surroundings() {
     }
 }
 
+// Bajos exteriores de la Plaza Nueva, delante del muro que levanta square().
+function outerFronts() {
+  for (const i of squares)
+    for (const f of Object.values(realTable.get(i) || {})) {
+      if (!f.low || !outward(f) || distanceFrom(f.x, f.z) - f.w / 2 > REAL_LOW * 2) continue;
+      const n = max(1, Math.round(f.w / 7)),
+        turn = atan2(f.out[0], f.out[1]);
+      for (let j = 0; j < n; j++) {
+        const s = ((j + 0.5) / n - 0.5) * f.w,
+          x = f.x + f.out[1] * s + f.out[0] * REAL_OUTER,
+          z = f.z - f.out[0] * s + f.out[1] * REAL_OUTER,
+          y = grade(x, z);
+        f.base = clamp(f.low - y, 1.9, 5.8);
+        at(x, z, turn, () => decorate(f.b, f.w / n, f.eave - y, distanceFrom(x, z), undefined, f.k * 7 + j, f, f.color), y);
+      }
+    }
+}
+
 // Volúmenes sencillos del resto del casco: cierran la vista de plazas y calles largas.
 function farHouses() {
   for (const b of active) {
@@ -412,7 +516,7 @@ function farHouses() {
     if (D < b.r + 140 || D > 720 || squares.includes(b.i) || ptr > 330000 * 17) continue;
     building(b, 1e3);
     const church = churchT[b.i];
-    if (church && epoch >= 5 && (b.i != 41719930 || epoch >= 9))
+    if (church && !realMark(b.i) && epoch >= 5 && (b.i != 41719930 || epoch >= 9))
       atGrade(church[0], church[1], -0.11, () => tower(0, 0), church[2]);
   }
 }
@@ -422,6 +526,8 @@ function build(n, cam = { x: 173, z: 113 }) {
   baseZ = cam.z;
   loaded = true;
   epoch = n;
+  realBuilt = realReady && realWanted();
+  marksBuilt = realBuilt ? realMarks.size : 0;
   seed = 202;
   bulbList = [];
   blocks = [];
@@ -445,6 +551,7 @@ function build(n, cam = { x: 173, z: 113 }) {
   engine.workarea(workAt, ptr / 17);
   let ordered = polys.map((b) => [b, distanceFrom(b.x, b.z) - b.r]).sort((a, b) => a[1] - b[1]);
   for (let [b, d] of ordered) if (ptr < 298000 * 17) building(b, d);
+  if (realBuilt && epoch >= REAL_FROM && distanceFrom(40, 295) < 170) outerFronts();
   if (!annex() && gpuReady()) farHouses();
   solid = ptr / 17;
   staticVersion++;
@@ -454,6 +561,7 @@ function build(n, cam = { x: 173, z: 113 }) {
 let ownShadow = 0;
 function render(cam, time, w, h, high = 1) {
   if (!cam.actor && distanceFrom(cam.x, cam.z) > 13.5) build(epoch, cam);
+  else if (!inside && realWanted() && realReady && (!realBuilt || (marksBuilt !== realMarks.size && !marksLoading))) build(epoch, { x: baseX, z: baseZ });
   if (!inside) setClimate(time);
   ptr = solid * 17;
   bends.fill(0, solid * 3);

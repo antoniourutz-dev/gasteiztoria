@@ -129,11 +129,12 @@ const glslDepth = `precision highp sampler2DArray;
  uniform sampler2DArray albedo;in vec2 uv;in vec3 pos;in vec3 soft;flat in int id;flat in vec3 tint;
  void main(){if(id==44&&texture(albedo,vec3(uv,44.)).a<.4)discard;}`;
 
+// Planta: rojo, hay edificio en esta época; verde, ese edificio lo dibuja el motor.
 const glslSurface = `${glslCommon}
  precision highp sampler2DArray;precision highp sampler2DArrayShadow;
  uniform sampler2DArray albedo,relief,topView;
  uniform sampler2DArrayShadow shadow;
- uniform sampler2D ambientSky,noise,lamps,lastColor,lastDepth,ground;
+ uniform sampler2D ambientSky,noise,lamps,lastColor,lastDepth,ground;uniform sampler2D paving;uniform vec4 pavingGrid;
  uniform vec3 eye,light,lightColor,lampColor,fogColor,bounce,forward,rightAxis,upAxis;
  uniform vec2 scale;
  uniform mat3 cascades[4];uniform vec3 centres[4];uniform vec4 reach;
@@ -148,6 +149,9 @@ const glslSurface = `${glslCommon}
  in vec2 uv;in vec3 pos;in vec3 soft;
  flat in vec3 tint;flat in int id;
  out vec4 pixel;
+ #ifdef FOTO
+ uniform sampler2D photo;uniform float kind;// material que presta su grano: 9 sillería, 16 revoco
+ #endif
  float groundAt(vec2 p){vec2 q=(p-groundGrid.xy)/groundGrid.z;return texture(ground,(q+.5)/vec2(textureSize(ground,0))).r;}
  vec3 shadowPoint(int k,vec3 p){return .5+.5*cascades[k]*(p-centres[k]);}
  float cascadeLight(int k,vec3 N,float soften){
@@ -263,6 +267,16 @@ const glslSurface = `${glslCommon}
   vec2 st=uv;
   vec4 tex=vec4(1.);
   float grain=1.;
+  #ifdef FOTO
+  tex=texture(photo,st);if(tex.a<.5)discard;
+  // La foto llega a 5 cm por punto: de cerca se apoya en el grano y el relieve del material.
+  bool side=abs(G.x)>abs(G.z);
+  vec2 wall=(abs(G.y)>.7?pos.xz:side?pos.zy:pos.xy)/(kind<10.?2.7:2.3);
+  float seen=dot(pow(tex.rgb,vec3(2.2)),vec3(.3,.59,.11)),close=1.-smoothstep(5.,30.,dist);
+  float pane=kind<10.||abs(G.y)>.3?0.:1.-smoothstep(.022,.07,seen);
+  tex.a=mix(.5,texture(albedo,vec3(wall,kind)).a,close);
+  grain=mix(1.,.78+.44*texture(albedo,vec3(wall,kind)).a,close*(1.-pane)*(kind<10.?1.:.6));
+  #else
   if(mineral||id>=24){
    tex=texture(albedo,vec3(st,float(id)));
    if(mineral){
@@ -277,13 +291,44 @@ const glslSurface = `${glslCommon}
     }
    }
   }
-  if(leaf){float a=tex.a;a=clamp((a-.42)/max(fwidth(a),.05)+.5,0.,1.);if(a<.04)discard;pixel.a=a;}
+  #endif
+  // Un ramillete visto de canto se estira en rayas: se borra según se pone de perfil.
+  if(leaf){float a=tex.a*smoothstep(.08,.34,abs(dot(normalize(cross(dFdx(pos),dFdy(pos))),normalize(pos-eye))));a=clamp((a-.42)/max(fwidth(a),.05)+.5,0.,1.);if(a<.04)discard;pixel.a=a;}
   vec3 base=tint;
   if(mineral||id>=24)base*=tex.rgb*(mineral?1.36:skin?1.12:cloth?1.45:leaf?1.25:1.1);
   base=pow(clamp(base,vec3(.004),vec3(.96)),vec3(2.2))*grain;
-  base=mix(vec3(dot(base,vec3(.3,.59,.11))),base,mineral?.80:.86);
+  base=mix(vec3(dot(base,vec3(.3,.59,.11))),base,mineral?mix(.80,.62,step(8.5,surfaceState.w)):.86);
+  #ifndef FOTO
+  // Suelo de hoy: color, dibujo y calzadas de la ortofoto; el grano lo sigue poniendo el material.
+  float soft0=1.;
+  if(pavingGrid.z>0.&&floorLike&&indoors==0&&(id<4||id==13)){
+   vec2 q=(pos.xz-pavingGrid.xy)*pavingGrid.zw;
+   if(min(q.x,q.y)>0.&&max(q.x,q.y)<1.){
+    vec3 real=pow(texture(paving,q).rgb,vec3(2.2));
+    float lawn=smoothstep(1.06,1.35,real.g*2./(real.r+real.b+.001)),road=(1.-lawn)*(1.-smoothstep(.10,.17,dot(real,vec3(.333))));
+    vec4 leaves=texture(albedo,vec3(pos.xz/5.4,13.));
+    float usual=dot(pow(textureLod(albedo,vec3(st,float(id)),9.).rgb*1.36*tint,vec3(2.2)),vec3(.3,.59,.11));
+    float own=clamp(dot(base,vec3(.3,.59,.11))/max(usual,.01),.35,1.8);
+    own=mix(own,.72+.56*hash12(floor(pos.xz*150.)),road*(1.-smoothstep(3.,14.,dist)));
+    own=mix(own,mix(1.,.8+.4*texture(noise,pos.xz*.6).r,.8),road*smoothstep(3.,14.,dist));
+    own=mix(own,.35+1.3*leaves.g,lawn);
+    base=mix(vec3(dot(real,vec3(.3,.59,.11))),real,1.15)*own;
+    soft0=1.-.85*max(road,lawn*.4);
+   }
+  }
+  #endif
+  #ifdef FOTO
+  base=pow(clamp(tex.rgb,vec3(.004),vec3(.97)),vec3(2.2))*grain;
+  base=max(mix(vec3(seen),base,1.28),vec3(.002))*pow(clamp(seen,.01,1.)/.24,.24);
+  #endif
   // Normal del relieve, con su base tangente deducida de la posición y la textura.
   float bump=0.,cavity=1.;
+  #ifdef FOTO
+  if(close>0.&&pane<1.&&abs(G.y)<.7){
+   vec2 n=texture(relief,vec3(wall,kind)).xy*2.-1.;
+   N=normalize(N-((side?vec3(0.,0.,1.):vec3(1.,0.,0.))*n.x+vec3(0.,1.,0.)*n.y)*close*(1.-pane)*(kind<10.?.8:.4));
+  }
+  #endif
   if(mineral&&dist<60.){
    vec2 du=dFdx(st),dv=dFdy(st);
    vec3 a=cross(dq,G),b=cross(G,dp);
@@ -292,7 +337,10 @@ const glslSurface = `${glslCommon}
    vec4 r=texture(relief,vec3(st,float(id)));
    vec2 n=(r.xy*2.-1.);
    if(dist<9.)n+=(texture(relief,vec3(st*5.3,float(id))).xy*2.-1.)*.34*(1.-smoothstep(3.,9.,dist));
-   bump=(1.-smoothstep(26.,60.,dist))*(id==16||id==19||id==20?.55:grassy?1.2:1.);
+   #ifndef FOTO
+   n*=soft0;
+   #endif
+   bump=(1.-smoothstep(26.,60.,dist))*(id==16||id==19||id==20?.55:grassy?1.2:id==9?.62:1.);
    N=normalize(N-(T*n.x+B*n.y)*inv*bump);
    cavity=mix(1.,r.z,.75*(1.-smoothstep(22.,60.,dist)));
   }else if(cloth&&dist<7.){
@@ -303,6 +351,12 @@ const glslSurface = `${glslCommon}
   if(id==9||id==1||id==21||id==2||id==3)rough-=.08;
   if(id==6||id==17||id==18)rough=.68;
   vec3 f0=vec3(.04);
+  #ifdef FOTO
+  // Lo muy oscuro de una fachada son cristales: reflejan el cielo, cada hoja un poco girada.
+  rough=mix(kind<10.?.88:.84,.09,pane);
+  vec2 leafCell=floor(vec2(side?pos.z:pos.x,pos.y)/vec2(.62,1.3));
+  if(pane>0.)N=normalize(mix(N,G+(vec3(hash12(leafCell),hash12(leafCell+7.),hash12(leafCell+19.))-.5)*.05,pane));
+  #endif
   // Suelo y fachada: manchas de uso, humedad junto al suelo y musgo en las épocas antiguas.
   float covered=0.,sky=1.;
   if(indoors==0)sky=dist<reach.w*.98?skyVisible(G,covered):.62;
@@ -373,11 +427,18 @@ const glslSurface = `${glslCommon}
     rough=.06;f0=vec3(.045);
    }
   }
+  #ifdef FOTO
+  {vec2 room=floor(vec2(side?pos.z:pos.x,pos.y)/vec2(2.4,3.1));float who=hash12(room+.37);
+  emissive=pane*step(.62,who)*smoothstep(.15,.75,weather.w);glow=mix(vec3(1.,.62,.3),vec3(1.,.8,.55),fract(who*17.))*lampColor.g*(.25+.5*fract(who*31.));}
+  #endif
   if(id==47){glow=lampColor*1.9;emissive=smoothstep(.05,.5,weather.w);base*=.6;}
   float nv=max(dot(N,V),.02);
   // Luz directa del sol o de la luna.
   float visible=dot(G,light)>-.15||leaf||skin||dot(soft,soft)>.1?(indoors==1?1.:sunVisible(G)):0.;
   float wrap=skin?.30:cloth?.12:leaf?.35:0.;
+  #ifdef FOTO
+  wrap=.06;
+  #endif
   vec3 color=lobe(base,f0,rough,N,V,light,wrap)*lightColor*visible*mix(1.,cavity,.5);
   if(skin)color+=base*vec3(.5,.10,.05)*lightColor*visible*max(0.,.22-abs(dot(N,light)-.06))*.35;
   if(leaf)color+=base*vec3(1.1,1.15,.35)*lightColor*visible*pow(max(dot(-V,light),0.),2.)*.22;
@@ -388,7 +449,7 @@ const glslSurface = `${glslCommon}
    float low=clamp(.55-.55*N.y,0.,1.);
    fill+=bounce*(.30+low)*(1.-covered*.35)*exp(-max(height,0.)*.055)*mix(.35,1.,sky);
    // La parte del cielo tapada la ocupan fachadas que también devuelven luz.
-   vec3 walls=(skyAlong(vec3(0.,1.,0.),1.)*.40+bounce*1.15)*vec3(1.06,1.,.90);
+   vec3 walls=(skyAlong(vec3(0.,1.,0.),1.)*.56+bounce*1.55)*vec3(1.05,1.,.93);
    fill+=walls*(1.-sky)*mix(1.,.5,covered);
    if(leaf)fill*=vec3(1.02,1.12,.62);
    color+=base*fill*cavity;
@@ -400,6 +461,10 @@ const glslSurface = `${glslCommon}
    if(puddle>.12||(wet>.3&&floorLike&&dist<30.)){vec4 s=screenReflection(pos+G*.02,R);mirror=mix(mirror,s.rgb,s.a);blocked=mix(blocked,1.,s.a);}
    // Lo casi negro suele ser un hueco: no devuelve el azul del cielo.
    if(!glass&&puddle<.12)blocked*=mix(smoothstep(0.,.045,dot(base,vec3(.333))),1.,wet*.8);
+   #ifdef FOTO
+   blocked=mix(blocked,sky,pane);
+   #endif
+   if(leaf)blocked*=.2;
    color+=F*mirror*blocked*mix(1.,.0,rough*rough*rough*.8);
   }else{
    color+=base*mix(vec3(.10,.078,.058),vec3(.21,.19,.17),N.y*.5+.5)*cavity*ambientScale;
@@ -511,18 +576,19 @@ const glslBlade = `${glslCommon}
 const glslShade = `${glslCommon}
  uniform sampler2D depth;uniform vec2 scale;uniform float reachAO;in vec2 uv;out vec4 color;
  float far(vec2 p){float d=textureLod(depth,p,0.).r*2.-1.;return .12/max(1.00012-d,1e-6);}
- vec3 place(vec2 p){float z=far(p);return vec3((p*2.-1.)/scale*z,z);}
+ // Siempre en el centro de un punto del búfer: a media resolución la muestra caería justo entre dos y saldrían rayas.
+ vec3 place(vec2 p){vec2 n=vec2(textureSize(depth,0));p=(floor(p*n+.001)+.5)/n;float z=far(p);return vec3((p*2.-1.)/scale*z,z);}
  void main(){
-  vec3 P=place(uv);if(P.z>90.){color=vec4(1.,P.z,0.,1.);return;}
-  vec2 t=1./vec2(textureSize(depth,0));
-  vec3 r=place(uv+vec2(t.x,0.))-P,l=P-place(uv-vec2(t.x,0.)),u=place(uv+vec2(0.,t.y))-P,d=P-place(uv-vec2(0.,t.y));
+  vec2 t=1./vec2(textureSize(depth,0)),o=(floor(uv/t+.001)+.5)*t;
+  vec3 P=place(o);if(P.z>90.){color=vec4(1.,P.z,0.,1.);return;}
+  vec3 r=place(o+vec2(t.x,0.))-P,l=P-place(o-vec2(t.x,0.)),u=place(o+vec2(0.,t.y))-P,d=P-place(o-vec2(0.,t.y));
   vec3 a=abs(r.z)<abs(l.z)?r:l,b=abs(u.z)<abs(d.z)?u:d;vec3 N=normalize(cross(b,a));if(N.z>0.)N=-N;
   float turn=interleaved(gl_FragCoord.xy)*6.2831853,sum=0.,R=reachAO;
   vec2 radius=min(scale*.5*R/P.z,vec2(.16));
   const int n=14;
   for(int i=0;i<n;i++){
    float f=(float(i)+.5)/float(n),an=turn+float(i)*2.39996;
-   vec3 q=place(uv+vec2(cos(an),sin(an))*radius*f)-P;
+   vec3 q=place(o+vec2(cos(an),sin(an))*radius*f)-P;
    float dd=dot(q,q),v=dot(q,N)/sqrt(dd+1e-5);
    sum+=max(v-.09,0.)*(1.-smoothstep(R*R*.35,R*R*1.6,dd));
   }

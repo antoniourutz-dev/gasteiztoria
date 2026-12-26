@@ -39,8 +39,8 @@ def version(out: Path) -> int:
 
         def tag(match):
             address = match[2]
-            # Lo externo no se toca, y /3d-assets/ ya lleva la versión en la carpeta.
-            if '//' in address or address.startswith('/3d-assets/'):
+            # Lo externo no se toca, y las carpetas de /3d-assets/ ya llevan la versión en el nombre.
+            if '//' in address or address.startswith('/3d-assets/') and address.count('/') > 2:
                 return match[0]
             mark = fingerprint(posixpath.normpath(posixpath.join(folder, address)))
             return f'{match[1]}{address}?v={mark}{match[3]}' if mark else match[0]

@@ -212,6 +212,8 @@ function createSunPass(existing) {
   };
   const flat = g.TEXTURE_2D,
     bank = g.TEXTURE_2D_ARRAY;
+  const photo = createRealFacades(g, link, light);
+  let photoOn = false;
   function texture(target, unit, filter, wrap = g.CLAMP_TO_EDGE) {
     const t = g.createTexture();
     g.activeTexture(g.TEXTURE0 + unit);
@@ -605,6 +607,19 @@ function createSunPass(existing) {
       return true;
     });
     if (people) drawPeople(people);
+    if (photoOn) {
+      use(photo.depth, { photo: 12, depthOnly: 1, cascade: M, cascadeCentre: C });
+      photo.draw(photo.depth.u, (n) => {
+        const x = n.b[0] - C[0],
+          y = n.b[1] - C[1],
+          z = n.b[2] - C[2];
+        return [0, 1].every(
+          (j) =>
+            abs(M[j] * x + M[j + 3] * y + M[j + 6] * z) <=
+            1 + abs(M[j]) * n.b[3] + abs(M[j + 3]) * n.b[4] + abs(M[j + 6]) * n.b[5],
+        );
+      });
+    }
   }
   const screen = (fb, w, h) => {
     g.bindFramebuffer(g.FRAMEBUFFER, fb);
@@ -731,8 +746,20 @@ function createSunPass(existing) {
     g.enable(g.DEPTH_TEST);
     g.depthFunc(g.LEQUAL);
     g.disable(g.BLEND);
+    const planes = [
+      norm([0, 1, 2].map((i) => forward[i] + right[i] * scale[0])),
+      norm([0, 1, 2].map((i) => forward[i] - right[i] * scale[0])),
+      norm([0, 1, 2].map((i) => forward[i] + upward[i] * scale[1])),
+      norm([0, 1, 2].map((i) => forward[i] - upward[i] * scale[1])),
+    ];
+    const shown = photoOn;
+    photoOn = realWanted() && photo.choose(eye, f, planes);
+    if (photoOn !== shown) {
+      $("wCredit").hidden = !photoOn;
+      if (epoch < REAL_SINCE) photo.empty();
+    }
     // Las sombras lejanas y el mapa de cubiertas solo cambian con la escena o con el sol.
-    const key = L.map((x) => x.toFixed(3)).join() + staticVersion;
+    const key = L.map((x) => x.toFixed(3)).join() + staticVersion + "/" + (photoOn ? photo.revision : 0);
     if (fresh || key !== shadowKey) {
       shadowKey = key;
       const base = [baseX, grade(baseX, baseZ) + 4, baseZ];
@@ -775,7 +802,9 @@ function createSunPass(existing) {
       wet = env.weather === 2 ? 0.55 + 0.45 * env.strength : 0,
       snow = env.weather === 3 ? 0.45 + 0.55 * env.strength : 0;
     const electric = epoch >= 10;
-    use(pass.surface, {
+    const look = {
+      paving: 13,
+      pavingGrid: photo.ground(13),
       ...view,
       depthOnly: 0,
       albedo: 0,
@@ -812,14 +841,9 @@ function createSunPass(existing) {
       hasPast: frame.past ? 1 : 0,
       ...(frame.past || {}),
       indoors: 0,
-    });
+    };
+    use(pass.surface, look);
     if (samples) g.enable(g.SAMPLE_ALPHA_TO_COVERAGE);
-    const planes = [
-      norm([0, 1, 2].map((i) => forward[i] + right[i] * scale[0])),
-      norm([0, 1, 2].map((i) => forward[i] - right[i] * scale[0])),
-      norm([0, 1, 2].map((i) => forward[i] + upward[i] * scale[1])),
-      norm([0, 1, 2].map((i) => forward[i] - upward[i] * scale[1])),
-    ];
     drawStatic((i) => {
       for (const p of planes) {
         const x = (p[0] > 0 ? chunks[i + 3] : chunks[i]) - eye[0],
@@ -831,6 +855,10 @@ function createSunPass(existing) {
     });
     drawPeople(crowd, ownShadow);
     g.disable(g.SAMPLE_ALPHA_TO_COVERAGE);
+    if (photoOn) {
+      use(photo.program, { ...look, photo: 12 });
+      photo.draw(photo.program.u, (n) => !photo.outside(n));
+    }
     if (tufts) {
       g.bindVertexArray(grassVAO);
       use(pass.grass, {
@@ -1005,5 +1033,5 @@ function createSunPass(existing) {
   g.enableVertexAttribArray(0);
   g.vertexAttribPointer(0, 2, g.FLOAT, false, 0, 0);
   g.bindVertexArray(null);
-  return { draw, upload: uploadLayer, software, context: g };
+  return { draw, upload: uploadLayer, software, context: g, photo };
 }

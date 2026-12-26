@@ -103,6 +103,9 @@ if (lightQuery.has("prueba"))
     get cam() {
       return cam;
     },
+    get photo() {
+      return sunPass?.photo || null;
+    },
     get counts() {
       return { solid, people: ptr / 17 - solid, epoch, w: cvs.width, h: cvs.height, light: cvs.dataset.light };
     },

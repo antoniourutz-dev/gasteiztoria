@@ -131,6 +131,16 @@
 #walk input {
   pointer-events: auto;
 }
+#walk #wCredit {
+  position: absolute;
+  right: 8px;
+  bottom: 3px;
+  font: 500 10px/1.3 DM;
+  color: #fff;
+  opacity: 0.78;
+  text-decoration: none;
+  text-shadow: 0 1px 3px #000c;
+}
 #walk .hud {
   display: flex;
   align-items: end;

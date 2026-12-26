@@ -314,6 +314,23 @@ function detailedHead(p, t, f, old, mid, walk, aim) {
   );
   let hat = env.weather == 3 || (env.weather == 2 && epoch < 8);
   const dress = attire(p);
+  // La malla del peinado solo cubre la frente y la coronilla: la nuca se cierra aquí.
+  form(
+    0,
+    -0.012,
+    [
+      [f ? 0.012 : 0.038, 0.058, 0.036, -0.054],
+      [0.07, 0.081, 0.056, -0.045],
+      [0.105, 0.089, 0.067, -0.037],
+      [0.15, 0.091, 0.087, -0.016],
+      [0.19, 0.087, 0.095, -0.006],
+      [0.224, 0.066, 0.075, -0.004],
+      [0.24, 0, 0, -0.004],
+    ],
+    gray ? 0x8f8a84 : p.i % 4 == 0 ? 0x2c211a : 0x392d25,
+    14,
+    62,
+  );
   if (p.role == 1 && epoch < 8) {
     form(
       0,
