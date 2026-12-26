@@ -275,7 +275,7 @@ export async function ciudad(canvas,{base,paseo,G,fotos,capas,aviso}){
       if(quiere){
         if(!hoyMismo(e.n)){
           const planta=new Set([...tiles,...zonas].map(t=>t.mesh));for(const m of monuments)if(real_(m))planta.add(m)
-          const h=huella(sol,scene,marcos,e.n+'|'+tiles.length+'|'+zonas.length+'|'+monuments.length+'|'+uniformes.elegida.value,uniformes.elegida.value,planta)
+          const h=huella(sol,scene,marcos,e.n+'|'+tiles.length+'|'+zonas.length+'|'+monuments.length+'|'+uniformes.elegida.value,uniformes.elegida.value,planta,new Set(monuments))
           h.rt.forEach((t,q)=>{real.huella['huella'+q].value=t.texture;real.huella.marcoH.value[q].copy(h.marcos[q])})
         }
         encima=real.ver(camera,o3d.h,{recorte:!hoyMismo(e.n),vieja:e.n<13?.12:0});pleno=encima&&hoyMismo(e.n)

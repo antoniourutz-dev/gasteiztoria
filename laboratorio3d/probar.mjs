@@ -50,3 +50,18 @@ for(const d of ['2026-03-29','2026-10-25']){
   assert.equal(casas,e.n-1)
   console.log(e.n,'edificios fuera del centro,',medidas,'con altura medida,',triangulos,'triángulos')
 }
+// Calles, nombres y malla fotográfica.
+{
+  const {triangular}=await import('./web/plano.mjs'),here=f=>new URL(f,import.meta.url)
+  const plano=triangular(file(here('./plano.bin')))
+  assert(plano.index.length>300000&&plano.index.every(i=>i<plano.pos.length/2),'plano')
+  const {calles,barrios}=JSON.parse(file(here('./rotulos.json')))
+  assert(calles.length>800&&calles.some(([es,eu])=>/Cuchillería/.test(es)&&/Aiztogile/.test(eu)))
+  assert(calles.every(([es,,rango,anio,ejes])=>es&&rango>=0&&rango<5&&anio>=0&&anio<2027&&ejes.length&&ejes.every(e=>e.length>3&&e.length%2===0)))
+  assert(barrios.length>70&&barrios.every(([es,,x,z,anio])=>es&&Math.abs(x)<7000&&Math.abs(z)<7000&&anio<2027))
+  const malla=JSON.parse(file(here('./fotogrametria.json'))),n=malla.rutas.length
+  assert(n>9000&&malla.padre.length===n&&malla.origen.length===n*3&&malla.caja.length===n*6&&malla.base.length===33)
+  assert(malla.padre.every((p,i)=>p<n&&p!==i)&&malla.base.every(b=>malla.rutas.includes(b.ruta)&&b.indices%3===0))
+  assert.equal(malla.base.at(-1).foto[0]+malla.base.at(-1).foto[1]<=file(here('./fotogrametria.bin')).length,true)
+  console.log(calles.length,'calles con nombre,',barrios.length,'barrios,',n,'teselas de la malla de 2026')
+}

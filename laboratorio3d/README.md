@@ -78,17 +78,36 @@ La serie de comprobación del Ensanche pide imágenes de los diez portales a la 
 
 ## El resto de la ciudad
 
-`entorno.py` prepara los edificios que quedan fuera del Casco y el Ensanche, a partir de `BU_25830_GML.zip` de GeoAraba y de las hojas `mds_112_*` (2012) y `mdt_112_*` (2017) de geoEuskadi, de 1 m. Se descargan de `geo.araba.eus` y `www.geo.euskadi.eus`. Requiere numpy, shapely, lxml y rasterio.
+`entorno.py` prepara los edificios que quedan fuera del Casco y el Ensanche. Son todos los del municipio, 21.968. Necesita un directorio con `BU_25830_GML.zip` de GeoAraba, las hojas `mds_112_*` (2012) y `mdt_112_*` (2017) de geoEuskadi, de 1 m, y `mds2026.i16`, que sale de la malla de 2026. Requiere lo que indica `requirements.txt`.
 
 ```sh
+node mds2026.mjs teselas-L4 fotogrametria.json directorio-de-datos/mds2026.i16
 python3 entorno.py directorio-de-datos   # escribe entorno.bin
 node probar.mjs
 ```
 
-- La altura es la diferencia entre los dos modelos dentro de la planta: el percentil 92, o el 55 si la cubierta es plana. Solo se usa en edificios con fecha hasta 2011 y si cuadra con sus plantas. En los demás se calcula con 3,1 m por planta. La ficha de cada edificio dice cuál de las dos es.
-- Contraste: en 432 edificios del Casco y el Ensanche con una sola parte, la diferencia con la altura LiDAR de 2017 es de 0,2 m en la mediana y de 1,1 m en el percentil 90.
+- La altura es la de la malla de 2026 sobre el terreno de 2017. Si falta, la del LiDAR de 2012. En los pueblos que quedan fuera de la malla se calcula con 3,1 m por planta. La ficha de cada edificio dice cuál se ha usado.
+- Una planta se parte por los saltos de altura de más de 1,8 m. Los bajos, las torres y los patios salen como cuerpos distintos. Los cortes son paralelos al edificio, con una precisión de 1 m.
+- Contraste: en 9.103 edificios de un solo cuerpo, la diferencia entre la malla de 2026 y el LiDAR de 2012 es de 0,2 m en la mediana y de 0,7 m en el percentil 90.
 - Cada zona de 700 m es una malla con los edificios ordenados por año. Cambiar de época solo cambia cuántos triángulos se dibujan. Las ventanas las dibuja el sombreado y son de ambiente.
 - La Catedral Nueva se dibuja aparte (`web/catedralnueva.mjs`), por fases de obra.
+
+## La malla fotográfica de 2026
+
+geoEuskadi publica Vitoria-Gasteiz como 3D Tiles en `3d_tiles_VITORIA_2026`. `web/foto3d.mjs` pide al servicio las teselas que hacen falta para cada mirada, con un tope de memoria. El nivel más lejano (L6) va con la web, para que la ciudad aparezca enseguida y siga ahí si el servicio no responde.
+
+```sh
+python3 fotogrametria.py directorio-de-datos     # índice de L6 a L2 y descarga de L6
+node fotogrametria.mjs directorio-de-datos/malla-L6   # fotogrametria.bin y las posiciones en el json
+```
+
+`partir.mjs` reparte ese archivo en uno por tesela al compilar. En 1932, 1956, 1977 y 1991 la malla se recorta con la planta de los edificios que ya existían. Lo que se ve es el edificio de hoy, no su aspecto de entonces. La malla se tomó desde el aire: a pie de calle se deforma.
+
+## Las calles y el suelo
+
+`plano.py` escribe `plano.bin`, con calles, calzadas, parques, pistas y agua, y `rotulos.json`, con los nombres de 858 calles y 86 barrios. La calle es el espacio que el catastro deja entre parcelas. Los ejes y los nombres son de OpenStreetMap, a través de Overture Maps. La época de una calle es una estimación: la de los edificios que dan a ella. Un barrio aparece cuando existía una cuarta parte de los edificios de su alrededor; las aldeas, desde 1256.
+
+`web/tapiz.mjs` compone el suelo en tres recuadros centrados en la vista: la ortofoto de cada época, pedida a geoEuskadi con el detalle que cabe en pantalla, y las calles dibujadas encima. `web/color.mjs` da color a los vuelos en blanco y negro. Es una interpretación por luminosidad y textura, no el color real.
 
 ## Datos y geometría
 

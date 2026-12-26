@@ -165,7 +165,7 @@ if(fotoK>.001||finaK>.5){
   vec2 c=(q-marcoCentro.xy)/marcoCentro.zw;
   vec2 dentro=smoothstep(vec2(0.),vec2(.04),c)*smoothstep(vec2(0.),vec2(.04),1.-c);
   vista=mix(vista,texture2D(fotoCentro,vec2(c.x,1.-c.y)).rgb,dentro.x*dentro.y);
-  if(fotoGris>.5)vista=pow(colorear(pow(vista,vec3(1./2.2))),vec3(2.2));
+  if(fotoGris>.5)vista=pow(colorear(pow(vista,vec3(1./2.2)),0.),vec3(2.2));
   float peso=fotoK*orilla.x*orilla.y;
   if(fotoK<.001)vista=tono;
   #ifdef TERRENO

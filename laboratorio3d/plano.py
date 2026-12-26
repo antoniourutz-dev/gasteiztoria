@@ -32,6 +32,27 @@ MARCO = sh.box(-6200, -5400, 5600, 5600)
 BARRIO_NO = re.compile(r'[Pp]laza|lekua|Comunidad|Barrio|Rotonda|garaiak')
 BARRIOS = {'Casco Viejo': 1181, 'Ensanche': 1812, 'Barrio de la Estación': 1888}
 ALDEAS = ('Ali', 'Armentia', 'Betoño', 'Adurza', 'Arechavaleta', 'Arriaga', 'Lasarte', 'Gardélegui', 'Elorriaga', 'Gobeo', 'Abechuco')
+# Calles que OpenStreetMap solo tiene en un idioma. Las que llevan None son accesos sin nombre propio.
+NOMBRES = {
+    'Tanis Agirrebengoa kalea': 'Calle Tanis Aguirrebengoa', 'Alaba Jeneralaren kalea': 'Calle General Álava', 'Arantzabela plaza': 'Plaza Aranzabela',
+    'Astulezko gazteluaren kalea': 'Calle Castillo de Astúlez', 'Bukarest kalea': 'Calle Bucarest', 'Diputazio kalea': 'Calle Diputación',
+    'Kolonbia kalea': 'Calle Colombia', 'Santa Katalina kalea': 'Calle Santa Catalina', 'Trebinuko Konderriaren kalea': 'Calle Condado de Treviño',
+    'Trenbide kalea': 'Calle Ferrocarril', 'Uragana ibaiaren kalea': 'Calle Río Uragana', 'Zaia ibaiaren kalea': 'Calle Río Zaya',
+    'Zubialde ibaiaren kalea': 'Calle Río Zubialde', 'Urkiola mendatearen kalea': 'Calle Puerto de Urkiola', 'Martin Olabe kalea': 'Calle Martín Olabe',
+    'Maite Zuñiga Kalea': 'Calle Maite Zúñiga', 'Avenida de Olarambe': ('Avenida de Olarambe', 'Olaranbe hiribidea'),
+    'Carretera de Gamarra': ('Carretera de Gamarra', 'Gamarrako errepidea'), 'Paseo de la música': ('Paseo de la Música', 'Musikaren ibilbidea'),
+    **dict.fromkeys(['Acceso al cementerio', 'Camiones', 'Entrada Academia Ertzaintza', 'McDrive', 'Turismo', 'Mendateen zidorra'])}
+
+
+def bilingue(name):
+    """Pareja (castellano, euskera) de una calle que solo viene en un idioma."""
+    if name in NOMBRES:
+        other = NOMBRES[name]
+        return other if other is None or isinstance(other, tuple) else (other, name.replace('Kalea', 'kalea'))
+    match = re.fullmatch(r'(.+) [Kk]alea', name)
+    return (f'Calle {match[1]}', f'{match[1]} kalea') if match else (name, name)
+
+
 EPOCAS = [1888, 1932, 1956, 1977, 1991, 2026]
 # Anchura de calzada en metros, según el tipo de vía de OpenStreetMap.
 ANCHO = dict(motorway=11, trunk=10, primary=9.5, secondary=8.5, tertiary=7.5, residential=6.6, unclassified=5.5, living_street=5,
@@ -199,6 +220,11 @@ def main():
         streets[whole[key[1]]] += streets.pop(key)
     labels = []
     for (es, eu), rows in streets.items():
+        if es == eu:
+            both = bilingue(es)
+            if not both:
+                continue
+            es, eu = both
         joined = linemerge(list(lines[rows])) if len(rows) > 1 else lines[rows[0]]
         parts = [p for p in getattr(joined, 'geoms', [joined]) if p.length > 24]
         if not parts:

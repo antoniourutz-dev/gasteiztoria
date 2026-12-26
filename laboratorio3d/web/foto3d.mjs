@@ -20,8 +20,9 @@ function material(map,huella){
       .replace('#include <clipping_planes_fragment>',`#include <clipping_planes_fragment>
         // Al recortar, el tejado llega al alero y la fachada admite más holgura que el suelo.
         float llano=abs(normalize(cross(dFdx(vMundo),dFdy(vMundo))).y);
-        vec2 casa=huella(vMundo.xz,mix(1.3,.35,smoothstep(.45,.8,llano)));
-        if(recorte>.5&&casa.x<.5)discard;`)
+        vec3 casa=huella(vMundo.xz,mix(1.3,.35,smoothstep(.45,.8,llano)));
+        // Lo que sobresale por encima es la medianera de un edificio posterior.
+        if(recorte>.5&&(casa.x<.5||vMundo.y>casa.z*140.-17.5))discard;`)
       .replace('#include <opaque_fragment>',`
         // La foto ya trae su propia luz: el sol del reloj la modula sin borrarla.
         vec3 l=(reflectedLight.directDiffuse+reflectedLight.indirectDiffuse)/max(diffuseColor.rgb,vec3(.004));

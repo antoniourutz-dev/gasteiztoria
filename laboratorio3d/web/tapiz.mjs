@@ -6,17 +6,17 @@ import {aAtlas,aMetros,matriz} from './marco.mjs'
 import {movil} from './nucleo.mjs'
 import {COLOREAR} from './color.mjs'
 
-const {ceil,floor,log2,max,min}=Math
+const {ceil,floor,log2,max,min,PI}=Math
 const N=movil?1024:2048
-// Lectura de la huella desde cualquier material: x, hay edificio; y, es el elegido.
+// Lectura de la huella desde cualquier material: x, hay edificio; y, es el elegido; z, su altura en 140 m desde la cota -20.
 export const HUELLA=`
 uniform sampler2D huella0,huella1,huella2; uniform vec3 marcoH[3]; uniform float recorte,vieja;
-vec2 lee(sampler2D t,vec3 m,vec2 p,float r){
+vec3 lee(sampler2D t,vec3 m,vec2 p,float r){
   vec2 q=(p-m.xy)/(2.*m.z)+.5,d=vec2(r/(2.*m.z),0.);q.y=1.-q.y;
-  return max(texture2D(t,q).rg,max(max(texture2D(t,q+d.xy).rg,texture2D(t,q-d.xy).rg),max(texture2D(t,q+d.yx).rg,texture2D(t,q-d.yx).rg)));
+  return max(texture2D(t,q).rgb,max(max(texture2D(t,q+d.xy).rgb,texture2D(t,q-d.xy).rgb),max(texture2D(t,q+d.yx).rgb,texture2D(t,q-d.yx).rgb)));
 }
-vec2 huella(vec2 p,float r){
-  if(recorte<.5)return vec2(1.,0.);
+vec3 huella(vec2 p,float r){
+  if(recorte<.5)return vec3(1.,0.,1.);
   vec2 a=abs(p-marcoH[0].xy)/marcoH[0].z,b=abs(p-marcoH[1].xy)/marcoH[1].z;
   if(max(a.x,a.y)<.97)return lee(huella0,marcoH[0],p,r);
   if(max(b.x,b.y)<.97)return lee(huella1,marcoH[1],p,r);
@@ -37,12 +37,13 @@ const casa=(a,b)=>a&&Math.abs(a.x-b.x)<b.z*.12&&Math.abs(a.y-b.y)<b.z*.12&&a.z<b
 
 // Huella de lo que está puesto en la escena, vista desde arriba.
 export function huellas(renderer){
-  const blanco=new T.ShaderMaterial({side:T.DoubleSide,uniforms:{elegida:{value:-1}},
-    vertexShader:'attribute float pieza; attribute vec4 muro; uniform float elegida; varying float v; void main(){float id=muro.w>1.5?muro.w:pieza;v=abs(id-elegida)<.5&&id>.5?1.:0.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-    fragmentShader:'varying float v; void main(){gl_FragColor=vec4(1.,v,0.,1.);}'})
+  const blanco=new T.ShaderMaterial({side:T.DoubleSide,blending:T.CustomBlending,blendEquation:T.MaxEquation,transparent:true,uniforms:{elegida:{value:-1},libre:{value:0},mueve:{value:new T.Vector2()}},
+    vertexShader:'attribute float pieza; attribute vec4 muro; uniform float elegida; uniform vec2 mueve; varying float v,alto; void main(){alto=(modelMatrix*vec4(position,1.)).y;float id=muro.w>1.5?muro.w:pieza;v=abs(id-elegida)<.5&&id>.5?1.:0.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);gl_Position.xy+=mueve;}',
+    fragmentShader:'varying float v,alto; uniform float libre; void main(){gl_FragColor=vec4(1.,v,max(libre,(alto+20.)/140.),1.);}'})
   const cam=new T.OrthographicCamera(),lados=[]
-  return (sol,scene,marcos,sello,elegida,mallas)=>{
-    const l=lados[sol]??={rt:[0,1,2].map(()=>new T.WebGLRenderTarget(N,N,{format:T.RGFormat,type:T.UnsignedByteType,depthBuffer:false,generateMipmaps:false,minFilter:T.LinearFilter,magFilter:T.LinearFilter})),marcos:[],sello:''}
+  // De los monumentos no se limita la altura: su maqueta es más sencilla que la malla.
+  return (sol,scene,marcos,sello,elegida,mallas,monumentos)=>{
+    const l=lados[sol]??={rt:[0,1,2].map(()=>new T.WebGLRenderTarget(N,N,{type:T.UnsignedByteType,depthBuffer:false,generateMipmaps:false,minFilter:T.LinearFilter,magFilter:T.LinearFilter})),marcos:[],sello:''}
     const cambia=l.sello!==sello;l.sello=sello
     marcos.forEach((m,i)=>{
       if(!cambia&&casa(l.marcos[i],m))return
@@ -50,7 +51,15 @@ export function huellas(renderer){
       const antes=[renderer.getRenderTarget(),scene.overrideMaterial,scene.background,scene.fog,renderer.shadowMap.enabled],color=new T.Color(),alfa=renderer.getClearAlpha(),tijera=renderer.getScissorTest()
       renderer.getClearColor(color);const ocultas=[];scene.traverse(o=>{if((o.isMesh||o.isSprite||o.isPoints)&&o.visible&&!mallas.has(o)){o.visible=false;ocultas.push(o)}})
       scene.overrideMaterial=blanco;scene.fog=null;renderer.shadowMap.enabled=false;blanco.uniforms.elegida.value=elegida
-      renderer.setScissorTest(false);renderer.setClearColor(0,0);renderer.setRenderTarget(l.rt[i]);renderer.clear();renderer.render(scene,cenital(cam,m))
+      renderer.setScissorTest(false);renderer.setClearColor(0,0);renderer.setRenderTarget(l.rt[i]);renderer.clear();const auto=renderer.autoClear,vistos=[...mallas].filter(o=>o.visible);renderer.autoClear=false
+      for(const libre of[0,1]){
+        const grupo=vistos.filter(o=>monumentos.has(o)===!libre);for(const o of grupo)o.visible=false
+        blanco.uniforms.libre.value=libre
+        // El contorno de su maqueta deja huecos: se engorda tres metros.
+        for(let k=0;k<(libre?9:1);k++){blanco.uniforms.mueve.value.set(k?Math.cos(k*PI/4)*3/m.z:0,k?Math.sin(k*PI/4)*3/m.z:0);renderer.render(scene,cenital(cam,m))}
+        for(const o of grupo)o.visible=true
+      }
+      renderer.autoClear=auto
       ;[,scene.overrideMaterial,scene.background,scene.fog,renderer.shadowMap.enabled]=antes;renderer.setRenderTarget(antes[0]);renderer.setClearColor(color,alfa);renderer.setScissorTest(tijera)
       for(const o of ocultas)o.visible=true
     })
@@ -73,7 +82,7 @@ function direccion(v,x,z,t){
 }
 export function suelos(renderer,aviso){
   let plano=null
-  const grises=new Set([10,11,12]),cam=new T.OrthographicCamera(),mesa=new T.Scene(),hojas=new Map(),lados=[],espera=[];let activas=0
+  const calma={value:0},grises=new Set([10,11,12]),cam=new T.OrthographicCamera(),mesa=new T.Scene(),hojas=new Map(),lados=[],espera=[];let activas=0
   mesa.matrixWorldAutoUpdate=true
   function hoja(n,k,i,j){
     const id=[n,k,i,j].join('_');let h=hojas.get(id)
@@ -94,9 +103,14 @@ export function suelos(renderer,aviso){
     }catch{h.estado=3;setTimeout(()=>{if(h.estado===3)hojas.delete(h.id)},45000)}
     activas--;aviso(true)
   }
-  const foto=(map,gris)=>new T.ShaderMaterial({uniforms:{map:{value:map}},side:T.DoubleSide,depthTest:false,depthWrite:false,
-    vertexShader:'varying vec2 q;void main(){q=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-    fragmentShader:'uniform sampler2D map;varying vec2 q;'+COLOREAR+'void main(){vec3 f=texture2D(map,q).rgb;gl_FragColor=vec4('+(gris?'colorear(f)':'f')+',1.);}'})
+  const foto=(map,gris)=>new T.ShaderMaterial({uniforms:{map:{value:map},calma},side:T.DoubleSide,depthTest:false,depthWrite:false,
+    vertexShader:'varying vec2 q,m;void main(){q=uv;m=position.xz;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+    fragmentShader:'uniform sampler2D map;uniform float calma;varying vec2 q,m;'+COLOREAR+`
+      float azar(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.y);}
+      float ruido(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(azar(i),azar(i+vec2(1.,0.)),f.x),mix(azar(i+vec2(0.,1.)),azar(i+1.),f.x),f.y);}
+      void main(){vec3 f=texture2D(map,q).rgb;f=${gris?'colorear(f,calma)':'f'};
+      // Grano de tierra donde la fotografía ya no tiene más detalle.
+      f*=1.+calma*.30*(.5*ruido(m*1.7)+.3*ruido(m*5.1)+.2*ruido(m*13.)-.5);gl_FragColor=vec4(f,1.);}`})
   function atender(){
     while(activas<(movil?3:6)&&espera.length){const h=espera.pop();if(h.estado===0&&performance.now()-h.uso<1500)traer(h);else if(h.estado===0)hojas.delete(h.id)}
     if(hojas.size>(movil?50:130))for(const h of [...hojas.values()].filter(h=>h.tex&&performance.now()-h.uso>4000).sort((a,b)=>a.uso-b.uso).slice(0,30)){h.tex.dispose();h.mesh.geometry.dispose();h.mesh.material.dispose();hojas.delete(h.id)}
@@ -148,6 +162,8 @@ export function suelos(renderer,aviso){
             m.material.opacity=!conFoto||n===9?1:n===13?.35:.72;mesa.add(m)
           }
         }
+        // Cuántos píxeles de pantalla ocupa cada uno de la fotografía.
+        calma.value=v&&n<14?min(1,max(0,log2(v.grano/paso)/2.6))*.85:0
         renderer.shadowMap.enabled=false;renderer.setScissorTest(false);renderer.setClearColor(0,0);renderer.setRenderTarget(l.rt[q]);renderer.clear()
         renderer.render(mesa,cenital(cam,lleva));renderer.setRenderTarget(antes);renderer.setClearColor(color,alfa);renderer.setScissorTest(tijera);renderer.shadowMap.enabled=sombra
       }
