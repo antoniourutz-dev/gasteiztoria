@@ -661,8 +661,9 @@ dialog#seatDialog{inset:0;margin:auto;height:fit-content;max-width:none;border:0
 header .glorioso{display:none;position:absolute;top:calc(100% + 13px);left:0;border-radius:14px;box-shadow:0 3px 14px #05152733;border:1px solid #ffffff50}
 .immersive header .glorioso{display:inline-flex}
 .chapterActions{display:flex;align-items:center;gap:10px;flex:none}
-html.listening body.modelo-mendizorrotza{padding-bottom:0}
-html.listening .modelo-mendizorrotza #viewer{height:calc(100dvh - var(--player-height,0px))}
+html.listening:not(.reading-along) body.modelo-mendizorrotza{display:flex;flex-direction:column;height:100dvh;padding-bottom:0}
+html.listening:not(.reading-along) .modelo-mendizorrotza #viewer{flex:1;min-height:0;height:auto}
+html.listening:not(.reading-along) .modelo-mendizorrotza>.sound-player{position:relative;flex:none}
 html.listening .modelo-mendizorrotza #stage{height:auto}
 .modelo-mendizorrotza .sound-player,.modelo-mendizorrotza .sound-bar select{background:#102e50}
 .modelo-mendizorrotza .sound-bar button:hover:enabled{background:#ffffff24;color:#fff}

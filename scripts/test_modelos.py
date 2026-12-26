@@ -62,6 +62,19 @@ class ModelTests(unittest.TestCase):
         for page in self.out.rglob('*.html'):
             self.assertNotIn('"/ciudad-3d', page.read_text(encoding='utf-8'), page.name)
 
+    def test_mendizorrotza_shares_one_episode_across_views(self):
+        for lang in LANGS:
+            model = self.html(model_url('mendizorrotza', lang))
+            record = self.html(ROUTES['records'][lang] + '/estadio-mendizorrotza')
+            story = self.html(ROUTES['stories'][lang] + '/vg-estadio-mendizorrotza')
+            for html in (model, record, story):
+                self.assertEqual(html.count('src="/podcast.mjs'), 1)
+                self.assertIn('data-episode="31"', html)
+                self.assertNotIn('episodes-31-', html)
+            self.assertIn('data-episode="31"', model.split('</header>')[0])
+            self.assertIn('data-episode="31"', model.split('class="dock"')[1])
+            self.assertIn('Podcasta (ES)' if lang == 'eu' else 'Pódcast', model)
+
     def test_models_load_nothing_from_other_sites(self):
         for page in (self.out / 'es/modelos-3d').glob('*.html'):
             self.assertNotRegex(page.read_text(encoding='utf-8'), r'<(?:script|link rel="stylesheet"|img)[^>]*(?:src|href)="https?:')

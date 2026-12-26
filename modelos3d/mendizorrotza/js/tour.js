@@ -88,12 +88,11 @@ function controlSound(){
 }
 document.addEventListener('visibilitychange',controlSound);
 // El audio editorial y el ambiente comparten la visita, nunca suenan a la vez.
-document.addEventListener('DOMContentLoaded',()=>{
-  const narration=window.gtAudio?.audio;
-  narration?.addEventListener('play',()=>{
-    if(ambience){ambience=false;controlSound()}
-  })
-});
+function muteStadium(){
+  if(ambience){ambience=false;controlSound()}
+}
+window.addEventListener('pageshow',()=>window.gtAudio?.audio.addEventListener('play',muteStadium));
+window.addEventListener('pagehide',()=>window.gtAudio?.audio.removeEventListener('play',muteStadium));
 $('#ambient').onclick=()=>{
   ambience=!ambience;
   if(ambience)window.gtAudio?.audio.pause();
