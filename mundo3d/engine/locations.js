@@ -77,8 +77,9 @@ const walks = [
   [
     "Plaza de los Fueros",
     15,
-    [219, 354, 3.32, 0.154],
-    [216, 365, 3.14, 0.215],
+    // Las casas de 1934 cierran hoy el sitio desde donde se veía el mercado: se mira ya dentro de la plaza.
+    [215, 373, 3.0, 0.08],
+    [216, 383, 2.8, 0.1],
     "El mismo lugar, hoy",
     9,
   ],
