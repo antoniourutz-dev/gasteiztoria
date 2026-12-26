@@ -6,8 +6,8 @@ function heritage(b, k, w, h, D, u) {
     panel(0, -2, 0.052, w, h + 2.01, 0xdac6a8, 9);
     let y = 6.01,
       r = ww * 0.5;
-    panel(-0.7, -0.51, 0.07, ww, y + 0.51, 0x231e19);
-    arch(-0.7, y, 0.13, ww, 4.52, 0.34, stone, 9, true, 0x292522);
+    panel(-0.7, -0.51, 0.07, ww, y + 0.51, 0x857762, 9);
+    arch(-0.7, y, 0.13, ww, 4.52, 0.34, stone, 9, true, 0x6b5f4e);
     for (let j = 0; j < 5; j++) {
       let x = ww + j * 0.45;
       arch(-0.7, y, 0.24 + j * 0.092, x, 4.52 + j * 0.253, 0.22, j % 2 ? 0xc0ad95 : stone, 9, true);
@@ -17,7 +17,7 @@ function heritage(b, k, w, h, D, u) {
           [X, -0.51, 0.24 + j * 0.092],
           [X, y, 0.24 + j * 0.092],
           0.127,
-          j % 2 ? 0xcab9a5 : stone,
+          j % 2 ? 0xa8977f : 0xb5a48b,
           8,
         );
         box(X, y - 0.31, 0.25 + j * 0.092, 0.38, 0.31, 0.41, stone, 9);
@@ -58,7 +58,7 @@ function heritage(b, k, w, h, D, u) {
               [5.94, 0.214],
               [6.02, 0.216],
             ],
-            0xe9d4b8,
+            0xb9a78c,
             9,
             9,
           );

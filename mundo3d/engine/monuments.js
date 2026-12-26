@@ -332,7 +332,8 @@ function stall(x, z, a, c, canopy = true) {
       for (let j = 0; j < 9; j++) {
         let l = (j - 4.5) * 0.325,
           r = l + 0.326,
-          d = j % 2 ? 0xe4cf9f : c;
+          // Lona de lino sin teñir hasta que las rayas de color son corrientes.
+          d = epoch < 7 ? (j % 3 ? 0xcbbd9d : 0xc0b08c) : j % 2 ? 0xe4cf9f : c;
         quad([l, 2.02, 0.96], [r, 2.02, 0.96], [r, 2.59, -0.57], [l, 2.59, -0.57], d);
         panel(l + 0.162, 1.88, 0.96, 0.325, 0.15, d);
         tr([l, 1.89, 0.965], [r, 1.89, 0.965], [l + 0.162, 1.76, 0.965], d);

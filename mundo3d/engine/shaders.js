@@ -398,6 +398,8 @@ const glslSurface = `${glslCommon}
    float blocked=mix(sky,1.,puddle);
    if(glass||puddle>.12){float open=openAlong(pos+G*.3,R);mirror=mix(walls*mix(.45,.9,interleaved(floor(R.xz*9.))),mirror,open);blocked=1.;}
    if(puddle>.12||(wet>.3&&floorLike&&dist<30.)){vec4 s=screenReflection(pos+G*.02,R);mirror=mix(mirror,s.rgb,s.a);blocked=mix(blocked,1.,s.a);}
+   // Lo casi negro suele ser un hueco: no devuelve el azul del cielo.
+   if(!glass&&puddle<.12)blocked*=mix(smoothstep(0.,.045,dot(base,vec3(.333))),1.,wet*.8);
    color+=F*mirror*blocked*mix(1.,.0,rough*rough*rough*.8);
   }else{
    color+=base*mix(vec3(.10,.078,.058),vec3(.21,.19,.17),N.y*.5+.5)*cavity*ambientScale;
