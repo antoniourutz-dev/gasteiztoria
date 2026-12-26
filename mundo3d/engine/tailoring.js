@@ -1,6 +1,6 @@
 // Cada perfil comparte coordenadas textiles con el siguiente. Las costuras
 // se mueven con el paño y el dibujo no vuelve a empezar en cada triángulo.
-function clothStrip(lo, hi, color, tu, tv0, tv1, material = 62) {
+function clothStrip(lo, hi, color, tu, tv0, tv1, material = 62, smooth = null) {
   const count = lo.length - 1;
   const way = lo.map((_, j) => {
     const l = max(0, j - 1),
@@ -14,7 +14,9 @@ function clothStrip(lo, hi, color, tu, tv0, tv1, material = 62) {
     way[0] = way[count] = way[0].map((x, k) => x + way[count][k]);
   for (let j = 0; j < count; j++) {
     let at = (ptr / 17) * 3;
-    for (const k of [j, j + 1, j + 1, j, j + 1, j]) bend(at++, way[k]);
+    if (smooth) {
+      for (const [side, k] of [[0, j], [0, j + 1], [1, j + 1], [0, j], [1, j + 1], [1, j]]) bend(at++, smooth[side][k]);
+    } else for (const k of [j, j + 1, j + 1, j, j + 1, j]) bend(at++, way[k]);
     const u = (j * tu) / count,
       v = ((j + 1) * tu) / count,
       c = typeof color === "number" ? color : color((j + 0.5) / count);
@@ -246,13 +248,13 @@ function hairLocks(f, mane, t, pace) {
     let head = strand(0);
     for (let k = 1; k <= 4; k++) {
       let next = strand(k / 4);
-      beam(head, next, 0.011 - (k - 1) * 0.0017, shade, 5, k === 4 ? 0.001 : 0.011 - k * 0.0017);
+      beam(head, next, 0.011 - (k - 1) * 0.0017, shade, 5, k === 4 ? 0.001 : 0.011 - k * 0.0017, maneMaterial());
       head = next;
     }
   }
 }
 function gatheredHair(mane, ribbon) {
-  ball(0, 0.098, -0.128, 0.074, 0.065, 0.067, tone(mane, 0.85), 16);
+  ball(0, 0.098, -0.128, 0.074, 0.065, 0.067, tone(mane, 0.85), 16, maneMaterial());
   for (let j = 0; j < 20; j++) {
     const u = (j * ring) / 20;
     const path = (k) => [

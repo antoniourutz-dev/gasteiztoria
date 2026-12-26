@@ -45,6 +45,10 @@ function decorate(b, w, h, D, u, k, real, hue) {
   }
   if (u && modelFront(u, w, h, D, false, real)) return;
   if (real && D > REAL_LOW * 2.4) return;
+  if (recent(b, real)) {
+    recentFront(b, w, h, D, k, real, hue);
+    return;
+  }
   let detailed = D < 29,
     mid = D < 56,
     shade = hue ?? tint(known ? rgb : []),
@@ -55,7 +59,7 @@ function decorate(b, w, h, D, u, k, real, hue) {
   let n = max(
       1,
       min(
-        7,
+        b.y === undefined ? 7 : 24,
         known && storeys && h / (storeys + 1) > 2.13 && h / (storeys + 1) < 4.8
           ? storeys
           : Math.round((h - base) / 2.94),
@@ -232,7 +236,9 @@ function building(b, D) {
             : 9.55 + rnd() * 2.5,
     );
   if (church && epoch < 5) H = min(H, 8.5 + (epoch - 2) * 3.35);
-  if (epoch >= 7 && epoch <= 8 && !church) H = min(H, 14.2);
+  // Con `y`, edificio del catastro con año y altura medida: mundo3d/tools/alrededores.py.
+  const dated = b.y !== undefined;
+  if (epoch >= 7 && epoch <= 8 && !church && !dated) H = min(H, 14.2);
   if (epoch >= 9 && !church) {
     let heights = b.f
       .flatMap((f) => f[1])
@@ -248,14 +254,17 @@ function building(b, D) {
     if (heights.length) H = heights.reduce((s, n) => s + n, 0) / heights.length;
   }
   if (a == 578911086 && epoch >= 6) H = 15.3;
+  // Antes de la obra actual había casas más bajas en el mismo solar.
+  if (epoch >= 7 && epoch < b.e) H = min(H, 9.5 + (b.i % 7) * 0.8);
   const eave = realHeight(b);
   // Cuerpos sueltos del plano que en la malla no son un edificio aparte.
   if (realBuilt && epoch >= REAL_FROM && !eave && !church && b.r < 4 && b.h > 7) return;
   if (eave) H = eave - y;
   let top = y + max(H, 3.9),
-    col = church ? stone : pick([0xd7cec0, 0xcebba8, 0xcfc8b2, 0xdfc79c, 0xbeb9ac]),
+    col = church ? stone : pick(dated && b.y > 1950 ? [0xb58a6d, 0xd6c6ab, 0xc4a183, 0xdcd3c2, 0xa87a5e] : [0xd7cec0, 0xcebba8, 0xcfc8b2, 0xdfc79c, 0xbeb9ac]),
     mat = church || (a === 553556829 && epoch >= 7) ? 9 : epoch < 6 ? 7 : 16;
-  let apex = [b.x, top + (church ? 4.7 : 2.1), b.z];
+  const flat = dated && !b.n;
+  let apex = [b.x, top + (church ? 4.7 : flat ? 0.12 : 2.1), b.z];
   for (let k = 0; k < q.length; k++) {
     let A = q[k],
       C = q[(k + 1) % q.length],
@@ -266,7 +275,7 @@ function building(b, D) {
     if (!real) quad([A[0], base, A[1]], [C[0], base, C[1]], F, B, realHue(b, k) ?? (eave ? realColour(b, col) : col), mat);
     else if (real.eave < top - 0.25)
       quad([A[0], real.eave - 0.1, A[1]], [C[0], real.eave - 0.1, C[1]], F, B, real.color, 16);
-    tr(B, F, apex, 0xd18c66, epoch <= 2 ? 12 : 11);
+    tr(B, F, apex, flat ? 0xaaa59b : 0xd18c66, flat ? 16 : epoch <= 2 ? 12 : 11);
   }
   if (D > 100 && !church) {
     if (D > 1e2 && epoch >= 5) farWindows(b, y, top);

@@ -56,7 +56,7 @@ for (const [part, control] of [
   $("mini" + part).onclick = () => $("gt" + control).click();
 function translate() {
   const home = tr("← Inicio", "← Hasiera");
-  $("homeText").textContent = home + " · Gasteiztoria";
+  $("homeText").textContent = home + tr(" · Paseo a pie", " · Oinezko ibilaldia");
   $("guideHome").textContent = home;
   for (const id of ["wHome", "guideHome"]) {
     $(id).href = "/?lang=" + atlas.lang;

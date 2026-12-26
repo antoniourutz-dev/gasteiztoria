@@ -160,8 +160,8 @@ def fill(html: str, key: str, lang: str, base: str) -> str:
     values = {
         'recursos': base,
         'modelos': ROUTES['modelos'][lang],
-        'marca': f'<a class="marca" href="{ROUTES["modelos"][lang]}"><img src="/favicon.svg" width="28" height="28" alt="">'
-                 'Gasteiztoria · 3D</a>',
+        'marca': f'<a class="marca" href="{ROUTES["modelos"][lang]}"><img class="gt-logo claro" src="/logo.svg" width="189" height="35" alt="Gasteiztoria">'
+                 f'<small class="gt-lugar">← {"Edificios en 3D" if lang == "es" else "Eraikinak 3Dn"}</small></a>',
         'idioma': f'<a class="idioma" lang="{other}" hreflang="{other}" href="{url(key, other)}" aria-label="{label}" '
                   f'title="{label}">{other.upper()}</a>',
         'enlaces': links_html(key, lang),
@@ -226,7 +226,7 @@ def page(key: str, lang: str, base: str) -> str:
 <meta property="og:url" content="{here}"><meta property="og:type" content="website"><meta property="og:locale" content="{'es_ES' if lang == 'es' else 'eu_ES'}">
 <meta property="og:image" content="{image}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#122722">
-<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/favicon.svg">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icono-180.png"><link rel="icon" href="/favicon.svg">
 <link rel="preload" href="/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/tokens.css"><link rel="stylesheet" href="{base}marco.css"><link rel="stylesheet" href="{base}{key}.css">
 <script src="{base}marco.js"></script>{tags}{jsonld_tag(ld)}

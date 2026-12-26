@@ -302,7 +302,7 @@ function costume(t, body) {
         }
         const B = capturedArm(A, D, s, wave, capture, body.mounted ? 0 : damp * (1 - wave));
         let arm = n < 3 ? tone(ivory, 0.84) : coat;
-        ball(A[0], 1.349, A[2], 0.081, 0.087, 0.104, arm, 14);
+        if (!lit()) ball(A[0], 1.349, A[2], 0.081, 0.087, 0.104, arm, 14);
         sleeves(A, B, 0.084, 0.073, arm);
         sleeves(B, D, 0.077, 0.055, arm, true);
         let cuff = D.map((v, j) => mixAt(v, B[j], 0.161));
@@ -460,9 +460,9 @@ function costume(t, body) {
             false,
             w > 0.23,
           );
-          skinLayer(m[2], 55 + ind, ind == 2 || ind === 3 ? 0xebd4bf : 0x806454, 0, pitch, 1, 0, true);
-
           let mane = [0x36241c, 0x543328, 0x716966, 0x9d8b7b, 0x211916, 0x282222][ind];
+          skinLayer(m[2], 55 + ind, lit() ? mane : ind == 2 || ind === 3 ? 0xebd4bf : 0x806454, 0, pitch, 1, 0, true);
+
           hairLocks(f, mane, t, w);
           if (!f) {
             form(

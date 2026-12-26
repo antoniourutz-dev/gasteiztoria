@@ -1,6 +1,6 @@
 import {strict as assert} from 'node:assert'
 import {marks,solar} from './web/sol.mjs'
-import {readFileSync as file} from 'node:fs'
+import {readFileSync as file,readdirSync} from 'node:fs'
 import {inflateSync} from 'node:zlib'
 const data=JSON.parse(inflateSync(Buffer.from(file(new URL('./ciudad.deflate64',import.meta.url),'utf8'),'base64')))
 const groups=JSON.parse(file(new URL('./hitos.json',import.meta.url)))
@@ -60,8 +60,14 @@ for(const d of ['2026-03-29','2026-10-25']){
   assert(calles.every(([es,,rango,anio,ejes])=>es&&rango>=0&&rango<5&&anio>=0&&anio<2027&&ejes.length&&ejes.every(e=>e.length>3&&e.length%2===0)))
   assert(barrios.length>70&&barrios.every(([es,,x,z,anio])=>es&&Math.abs(x)<7000&&Math.abs(z)<7000&&anio<2027))
   const malla=JSON.parse(file(here('./fotogrametria.json'))),n=malla.rutas.length
-  assert(n>9000&&malla.padre.length===n&&malla.origen.length===n*3&&malla.caja.length===n*6&&malla.base.length===33)
-  assert(malla.padre.every((p,i)=>p<n&&p!==i)&&malla.base.every(b=>malla.rutas.includes(b.ruta)&&b.indices%3===0))
-  assert.equal(malla.base.at(-1).foto[0]+malla.base.at(-1).foto[1]<=file(here('./fotogrametria.bin')).length,true)
+  assert(n>9000&&malla.padre.length===n&&malla.origen.length===n*3&&malla.caja.length===n*6)
+  assert(malla.padre.every((p,i)=>p<n&&p!==i))
+  // Toda la ciudad tiene su tesela propia más gruesa, y cada archivo cuadra con su cabecera.
+  const propias=new Set(readdirSync(here('./malla/')).map(f=>parseInt(f)))
+  assert(malla.rutas.every((r,i)=>!r.startsWith('L6/')||propias.has(i))&&[...propias].every(i=>/^L[643]/.test(malla.rutas[i])))
+  for(const i of [...propias].slice(0,40)){
+    const b=file(here('./malla/'+i+'.bin')),[vertices,indices,,,,geo]=[4,8,12,16,20,24].map(k=>b.readUInt32LE(k))
+    assert(b.readFloatLE(0)>0&&vertices>3&&indices%3===0&&b.subarray(32+geo+1,32+geo+7).toString()==='KTX 20',malla.rutas[i])
+  }
   console.log(calles.length,'calles con nombre,',barrios.length,'barrios,',n,'teselas de la malla de 2026')
 }

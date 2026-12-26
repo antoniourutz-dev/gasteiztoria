@@ -1,7 +1,7 @@
 /* Gasteiztoria PWA Service Worker — Offline-ready walks & resilient static shell */
 'use strict';
 
-const CACHE_NAME = 'gasteiztoria-v5';
+const CACHE_NAME = 'gasteiztoria-v6';
 // Archivos cuya dirección cambia cuando cambia su contenido, y las fotos: no hace falta volver a pedirlos.
 const MEDIA_CACHE = 'gasteiztoria-media-v1';
 const MEDIA_LIMIT = 150;
@@ -18,6 +18,7 @@ const CORE_SHELL = [
   '/global-search.js',
   '/evidence.js',
   '/favicon.svg',
+  '/logo.svg',
   '/manifest.webmanifest',
 ];
 

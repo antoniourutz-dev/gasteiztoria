@@ -147,6 +147,9 @@ function prepareHead(mesh, id) {
   headCache.set(mesh, data);
   return data;
 }
+// Con luz calculada el pelo lleva su propio material y el color de cada persona.
+const lit = () => !inside && gpuReady();
+const maneMaterial = () => (lit() ? 63 : 62);
 function skinLayer(mesh, id, tint, yaw, pitch, fit = 1, blink = 0, hair = false, expression = null) {
   let [v, f] = mesh,
     m = transform,
@@ -205,12 +208,13 @@ function skinLayer(mesh, id, tint, yaw, pitch, fit = 1, blink = 0, hair = false,
       y = 0.114 + dy * expression.cu + depth * expression.su;
       z = 0.077 + depth * expression.cu - dy * expression.su - 0.0045 * blink;
     }
-    if (hair && z > 0.048 && y > 0.038 && y < 0.218) {
+    // Sin transparencia, los mechones de la frente se apartaban para no tapar la cara.
+    if (hair && !lit() && z > 0.048 && y > 0.038 && y < 0.218) {
       let push = fraction((z - 0.048) * 20) * fraction((0.218 - y) * 16);
       x += (x < 0 ? -1 : 1) * 0.055 * push * fraction((0.085 - abs(x)) / 0.06);
       y += 0.041 * push;
     }
-    if (hair) {
+    if (hair && !lit()) {
       if (y > 0.164) y = 0.164 + (y - 0.164) * 0.78;
       if (z > 0.073 && y > 0.067) y += 0.026 * fraction((z - 0.073) * 36) * fraction((0.205 - y) * 18);
     }
@@ -228,7 +232,13 @@ function skinLayer(mesh, id, tint, yaw, pitch, fit = 1, blink = 0, hair = false,
     P[i + 3] = v[i + 3] * 0.00005;
     P[i + 4] = v[i + 4] * 0.00005;
   }
+  // El flequillo ladeado de la media melena es de hoy: antes la frente queda despejada.
+  const parted = hair && lit() && epoch < 12 && (id === 56 || id === 58);
   for (let i = 0; i < f.length; i += 3) {
+    if (parted) {
+      const [a, b, c] = [f[i] * 5, f[i + 1] * 5, f[i + 2] * 5];
+      if (v[a + 2] + v[b + 2] + v[c + 2] > 3300 && v[a + 1] + v[b + 1] + v[c + 1] < 9900) continue;
+    }
     const at = (ptr / 17) * 3;
     for (let j = 0; j < 3; j++) {
       let k = f[i + j] * 5;
@@ -302,10 +312,11 @@ function detailedHead(p, t, f, old, mid, walk, aim) {
   pitch += smile * 0.036 * sin(6.7 * greet);
   portraitMotion(ind, t, phase, pickTint(p), pitch, width, smile, talking, walk);
   let gray = ind == 2 || ind === 3;
+  const mane = gray ? [0x877e72, 0x9c9384, 0x6d645a][i % 3] : p.hair;
   skinLayer(
     m[2],
     55 + ind,
-    gray ? 0xffead5 : p.i % 4 == 0 ? 0x71533d : 0xa59486,
+    lit() ? mane : gray ? 0xffead5 : p.i % 4 == 0 ? 0x71533d : 0xa59486,
     0,
     pitch,
     width,
@@ -315,7 +326,7 @@ function detailedHead(p, t, f, old, mid, walk, aim) {
   let hat = env.weather == 3 || (env.weather == 2 && epoch < 8);
   const dress = attire(p);
   // La malla del peinado solo cubre la frente y la coronilla: la nuca se cierra aquí.
-  form(
+  drape(
     0,
     -0.012,
     [
@@ -327,9 +338,10 @@ function detailedHead(p, t, f, old, mid, walk, aim) {
       [0.224, 0.066, 0.075, -0.004],
       [0.24, 0, 0, -0.004],
     ],
-    gray ? 0x8f8a84 : p.i % 4 == 0 ? 0x2c211a : 0x392d25,
-    14,
-    62,
+    lit() ? mane : gray ? 0x8f8a84 : p.i % 4 == 0 ? 0x2c211a : 0x392d25,
+    lit() ? 22 : 14,
+    0.012,
+    maneMaterial(),
   );
   if (p.role == 1 && epoch < 8) {
     form(
@@ -537,6 +549,10 @@ function sleeves(a, b, r1, r2, c, second = false) {
   const v = [y * u[2] - z * u[1], z * u[0] - x * u[2], x * u[1] - y * u[0]];
   const rows = second
     ? [
+        // El codo se cierra en redondo dentro de la manga de arriba.
+        [(-0.9 * r1) / L, 0.05],
+        [(-0.7 * r1) / L, 0.66],
+        [(-0.35 * r1) / L, 0.92],
         [0, 1],
         [0.06, 1.08],
         [0.14, 0.984],
@@ -551,8 +567,13 @@ function sleeves(a, b, r1, r2, c, second = false) {
         [1, 0.93],
       ]
     : [
-        [0, 0.89],
-        [0.135, 1.06],
+        // El hombro se cierra en redondo con la misma tela de la manga.
+        [(-0.78 * r1) / L, 0.05],
+        [(-0.69 * r1) / L, 0.42],
+        [(-0.44 * r1) / L, 0.71],
+        [(-0.1 * r1) / L, 0.88],
+        [0.1, 0.98],
+        [0.17, 1.03],
         [0.24, 1.065],
         [0.32, 1.04],
         [0.48, 1.013],
@@ -564,31 +585,43 @@ function sleeves(a, b, r1, r2, c, second = false) {
         [0.925, 1.093],
         [1, 1],
       ];
+  const radius = ([d, factor]) => mixAt(r1, r2, d) * factor;
   let prev,
+    before,
     last = 0;
-  for (let [d, factor] of rows) {
-    const next = [];
+  rows.forEach(([d, factor], row) => {
+    const next = [],
+      way = [],
+      low = rows[max(0, row - 1)],
+      high = rows[min(rows.length - 1, row + 1)],
+      // La normal acompaña el perfil, así la manga no se parte en anillos.
+      slope = clamp((radius(high) - radius(low)) / ((high[0] - low[0]) * L), -6, 6) * (d < 0 ? 1 : 0.55);
     for (let i = 0; i <= 16; i++) {
       const angle = (i * ring) / 16;
-      const t = d + 0.038 * sin(PI * d) * cos(angle + 4 * d);
+      const t = d + 0.038 * sin(PI * max(0, d)) * cos(angle + 4 * d);
       const rad =
         mixAt(r1, r2, t) *
         factor *
         (1 + 0.035 * sin(5 * angle + 3 * t) + 0.024 * cos(3 * angle - 5 * t));
-      next.push(a.map((q, k) => q + t * vec[k] + rad * (u[k] * sin(angle) + v[k] * cos(angle))));
+      const out = u.map((q, k) => q * sin(angle) + v[k] * cos(angle));
+      next.push(a.map((q, k) => q + t * vec[k] + rad * out[k]));
+      way.push(out.map((q, k) => q - (slope * vec[k]) / L));
     }
     if (prev)
       clothStrip(
         prev,
         next,
-        (k) => tone(c, (0.94 + pleat(0.056) * sin(k * ring * 5 + d * 3)) * (factor < 1 ? 1 - pleat(0.11) : 1)),
+        (k) => tone(c, (0.94 + pleat(0.056) * sin(k * ring * 5 + d * 3)) * (factor < 1 && d > 0 ? 1 - pleat(0.11) : 1)),
         0.67,
         last * 0.41,
         d * 0.41,
+        62,
+        lit() ? [before, way] : null,
       );
     prev = next;
+    before = way;
     last = d;
-  }
+  });
 }
 function kerchief(b, coat, linen, old) {
   const t = old ? 0x724935 : tone(coat, 0.6);

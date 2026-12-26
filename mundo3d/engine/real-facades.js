@@ -40,7 +40,8 @@ let realReady = false,
 const realMarks = new Set();
 const realTable = new Map();
 const realMark = (id) => realBuilt && realMarks.has(id) && epoch >= REAL_CHURCH[id];
-const realFace = (b, k) => (realBuilt && epoch >= REAL_FROM ? realTable.get(b.i)?.[k] : undefined);
+const realFrom = (b) => max(REAL_FROM, b.e || 0);
+const realFace = (b, k) => (realBuilt && epoch >= realFrom(b) ? realTable.get(b.i)?.[k] : undefined);
 const realHue = (b, k) => (realBuilt ? realTable.get(b.i)?.[k]?.color : undefined);
 const realOf = (b, k) => {
   const f = realFace(b, k);
@@ -48,7 +49,7 @@ const realOf = (b, k) => {
 };
 // El alero medido manda sobre la altura del plano: el de la mayoría de los metros de fachada.
 function realHeight(b) {
-  const list = realBuilt && epoch >= REAL_FROM && realTable.get(b.i);
+  const list = realBuilt && epoch >= realFrom(b) && realTable.get(b.i);
   if (!list) return 0;
   const all = Object.values(list).sort((p, q) => p.eave - q.eave),
     half = all.reduce((s, f) => s + f.w, 0) / 2;
@@ -121,7 +122,7 @@ function createRealFacades(g, link, light) {
   }
   function arrange(table) {
     side = table.lado;
-    rows = table.lejos[1] / 512;
+    rows = (table.lejos[1] * side) / table.lejos[0];
     const byId = new Map(geo.B.map((b) => [b.i, b])),
       xyz = [],
       st = [],
@@ -218,7 +219,7 @@ function createRealFacades(g, link, light) {
     for (const s of sheets) {
       s.start = all.length;
       for (const f of s.faces) {
-        if (epoch < REAL_FROM || !availability(f.b) || f.open < REAL_STREET) continue;
+        if (epoch < realFrom(f.b) || !availability(f.b) || f.open < REAL_STREET) continue;
         // La Plaza Nueva la levanta el motor, arcos incluidos; por fuera lleva sus fachadas.
         if (squares.includes(f.b.i)) {
           if (outward(f)) all.push(...f.high, ...(distanceFrom(f.x, f.z) - f.w / 2 > REAL_LOW * 2 ? f.ground : []));
@@ -306,12 +307,24 @@ function createRealFacades(g, link, light) {
     m.b = [0, 1, 2].map((i) => (o[i] + hi[i]) / 2).concat([0, 1, 2].map((i) => (hi[i] - o[i]) / 2));
   }
   // El suelo de hoy, sacado de la ortofoto verdadera: color por punto, solo para la última época.
-  const paving = { state: 0, map: null, x: -290, z: -472, w: 764, h: 924 };
+  // Junto a ella, el plano de calzadas y césped: un punto por metro, 128 en el borde y 32 por metro.
+  const paving = { state: 0, map: null, kind: null, lawns: null, x: -290, z: -472, w: 764, h: 924 };
   async function loadPaving() {
     paving.state = 1;
     try {
-      const image = await picture("../suelo-2025");
+      const [image, plan] = await Promise.all([
+        picture("../suelo-2025"),
+        fetch(folder + "../suelo-clases.webp").then(async (r) => createImageBitmap(await r.blob(), { colorSpaceConversion: "none" })),
+      ]);
       if (g.isContextLost()) return;
+      const sheet = document.createElement("canvas");
+      sheet.width = plan.width;
+      sheet.height = plan.height;
+      const pen = sheet.getContext("2d", { willReadFrequently: true });
+      pen.drawImage(plan, 0, 0);
+      const px = pen.getImageData(0, 0, plan.width, plan.height).data;
+      paving.lawns = Uint8Array.from({ length: plan.width * plan.height }, (_, i) => px[i * 4 + 1]);
+      paving.kind = texture(plan, 1);
       paving.map = texture(image, 9);
       need = true;
     } catch (error) {
@@ -322,7 +335,8 @@ function createRealFacades(g, link, light) {
   const marks = Object.keys(churchT).map((id) => ({ id: +id, at: churchT[id], state: 0 }));
   function release(s) {
     g.deleteTexture(s.map);
-    s.map = null;
+    if (s.kind) g.deleteTexture(s.kind);
+    s.map = s.kind = null;
     s.state = 0;
   }
   let planes = [],
@@ -351,6 +365,9 @@ function createRealFacades(g, link, light) {
     get revision() {
       return revision;
     },
+    get lawns() {
+      return epoch === 15 && !!paving.map;
+    },
     get stats() {
       return { sheets: sheets.length, sharp: sheets.filter((s) => s.map).length, running, faces: sheets.reduce((n, s) => n + (s.count || 0), 0) / 6 };
     },
@@ -361,7 +378,16 @@ function createRealFacades(g, link, light) {
       if (!paving.map) return [0, 0, 0, 0];
       g.activeTexture(g.TEXTURE0 + unit);
       g.bindTexture(g.TEXTURE_2D, paving.map);
+      g.activeTexture(g.TEXTURE0 + unit + 1);
+      g.bindTexture(g.TEXTURE_2D, paving.kind);
       return [paving.x, paving.z, 1 / paving.w, 1 / paving.h];
+    },
+    // Césped de hoy: la hierba crece también en los jardines, no solo en el campo.
+    lawn(x, z) {
+      if (epoch !== 15 || !paving.map) return false;
+      const i = floor(x - paving.x),
+        j = floor(z - paving.z);
+      return i >= 0 && j >= 0 && i < paving.w && j < paving.h && paving.lawns[j * paving.w + i] > 134;
     },
     choose(from, _, sides) {
       if (!asked) open().catch((e) => console.warn("Fachadas reales", e.message));

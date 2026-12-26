@@ -114,8 +114,9 @@ export async function ciudad(canvas,{base,paseo,G,fotos,capas,aviso}){
 
   // Edificios medidos: un solo juego de vértices y un índice por época.
   // La ciudad real en 3D y las fotografías aéreas finas llegan después, sin frenar la maqueta.
-  const finas=suelos(renderer,aviso),huella=huellas(renderer);let real=null,pedida=false
-  function pedirReal(){if(!pedida){pedida=true;foto3d({scene,renderer,base,aviso}).then(m=>{real=m;aviso(true)}).catch(e=>console.error(e))}}
+  const finas=suelos(renderer,aviso),huella=huellas(renderer);let real=null,pedida=0
+  const tapado=[]
+  function pedirReal(){if(!pedida){pedida=performance.now();foto3d({scene,renderer,base,aviso}).then(m=>{real=m;aviso(true)}).catch(e=>console.error(e))}}
   const tiles=[],partes=[],monuments=[],medido=materia({lineal:true,piezas:true})
   const refs=records.flatMap(r=>(r.refs||[]).map(k=>[k,r])),prefijos=records.flatMap(r=>(r.prefijos||[]).map(k=>[k,r]))
   const singular=ref=>refs.find(([k])=>k===ref)?.[1]||prefijos.find(([k])=>ref.startsWith(k))?.[1]
@@ -252,7 +253,9 @@ export async function ciudad(canvas,{base,paseo,G,fotos,capas,aviso}){
     const cat=e.n>=NOVENTA,near=cam.span<1500,[mx,mz]=aMetros(cam.x,cam.z)
     // Recuadros que siguen a la mirada, para la fotografía aérea y para la huella de los edificios.
     const marcos=recuadros(cam.vuelo?target.x:cam.x,cam.vuelo?target.z:cam.z,(cam.vuelo?d*.9:cam.span*.66)*1.06)
-    const fina=finas.hay(e.n)?finas.pintar(sol,e.n,marcos,cubre):null
+    // Hoy la malla real tapa el suelo entero: la fotografía aérea solo se pide si la malla tarda o no llega.
+    const espera=hoyMismo(e.n)&&cubre&&(tapado[sol]||!real?.caido&&performance.now()-(pedida||performance.now())<20000)
+    const fina=finas.hay(e.n)?finas.pintar(sol,e.n,marcos,cubre&&!espera):null
     e.vista.finaK.value=+!!fina
     if(fina)for(const q of[0,1]){e.vista['fina'+q].value=fina.rt[q].texture;e.vista['marcoF'+q].value.copy(fina.marcos[q])}
     if(fina&&im&&e.n>9)e.vista.fotoK.value=1
@@ -283,6 +286,7 @@ export async function ciudad(canvas,{base,paseo,G,fotos,capas,aviso}){
         encima=real.ver(camera,o3d.h,{recorte:!hoyMismo(e.n),vieja:e.n<13?.12:0});pleno=encima&&hoyMismo(e.n)
       }else real.quitar()
     }
+    tapado[sol]=pleno
     uniformes.encoge.value=encima&&!pleno?.35:0;uniformes.sobrio.value=encima&&!pleno?.42:0
     e.vista.hundir.value=pleno?14:0
     e.solids.visible=e.trees.visible=!pleno

@@ -8,15 +8,13 @@ body,.reader{font-family:var(--sans)}
 .saveItem.compact{width:44px;flex-shrink:0;padding:0}
 .saveItem.compact span{display:none}
 .reader header{background:var(--paper);color:var(--green);border-bottom:1px solid var(--line)}
-.reader .wordmark{display:flex;gap:10px;align-items:center;font:550 30px/1 var(--serif);padding-top:6px}
-.reader .wordmark:before{content:'';width:42px;height:40px;margin-top:-6px;background:url(favicon.svg) center/contain no-repeat}
 .reader nav a{border:none}
 .reader nav [aria-current=true]{background:var(--green);color:white;border-radius:4px}
 .reader .crumb a{margin-right:auto}
 .reader .copy{min-width:0;overflow-wrap:anywhere}
 .reader .copy p:not(.label){font:400 21px/1.58 var(--serif)}
 .reader .copy p.lead{font-size:clamp(23px,2.1vw,30px);line-height:1.32}
-@media(max-width:520px){.reader .wordmark{font-size:24px;gap:6px}.reader .wordmark:before{width:32px}.reader .crumb{gap:4px}.reader nav a{padding:9px}.reader .crumb>span{display:none}}
+@media(max-width:520px){.reader .crumb{gap:4px}.reader nav a{padding:9px}.reader .crumb>span{display:none}}
 /* Reading position for both the standalone articles and the in-page reader. */
 @supports (animation-timeline:scroll()){
  @keyframes readAlong{from{transform:scaleX(0)}to{transform:scaleX(1)}}
@@ -57,7 +55,6 @@ body:has(.scan[open]){overflow:hidden}
 /* Keep both article formats connected to the public archive. */
 .reader header{position:sticky;top:0;z-index:4}
 .reader header .shell{width:min(1280px,91%);min-height:74px;flex-wrap:nowrap;gap:12px}
-.reader .wordmark{font-size:33px;letter-spacing:-.052em;text-decoration:none}
 .reader header nav a,.reader header nav a[aria-current=true],.reader .readingShelf{position:relative;display:flex;align-items:center;justify-content:center;min-height:44px;min-width:38px;border:none;text-decoration:none;font:550 14px/1.3 var(--sans);padding:0 6px;background:none;color:var(--green)}
 .reader header nav a[aria-current=true]{font-weight:800;text-decoration:underline;text-underline-offset:7px}
 .reader header .readingNav{display:flex;margin:0 auto;gap:clamp(10px,1.3vw,26px)}
@@ -83,8 +80,6 @@ body:has(.scan[open]){overflow:hidden}
  .reader .readingNav a[aria-current]{font-weight:700;text-decoration:none}
  .reader .readingShelf{margin-left:auto}
  .reader .readingToggle{display:grid;place-items:center}
- .reader .wordmark{font-size:26px;gap:5px}
- .reader .wordmark:before{width:31px}
 }
 @media(max-width:850px){
  .reader .readingTitle h1{font-size:clamp(33px,7vw,46px);margin:8px 0}
@@ -93,7 +88,6 @@ body:has(.scan[open]){overflow:hidden}
  .reader .crumb>span{display:none}
 }
 @media(max-width:540px){
- .reader .wordmark{font-size:clamp(21px,6.1vw,25px)}
  .reader header .shell{width:91%;gap:0}
  .reader header nav a,.reader header nav a[aria-current=true]{min-width:32px;padding:0 4px}
 }
@@ -103,4 +97,4 @@ body:has(.scan[open]){overflow:hidden}
 .reader .documents a:hover strong,.reader .returnShow:hover{text-decoration:underline}
 .reader .documents small{color:var(--muted);overflow-wrap:anywhere}
 .reader .documents .returnShow{border:0;font-weight:650}
-@media(min-width:1051px) and (max-width:1220px){.reader .readingNav a{font-size:14px}.reader header .readingNav{gap:12px}.reader .wordmark{font-size:28px}}
+@media(min-width:1051px) and (max-width:1220px){.reader .readingNav a{font-size:14px}.reader header .readingNav{gap:12px}}

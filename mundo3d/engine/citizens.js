@@ -260,6 +260,15 @@ function locationAt(p, t) {
     t * speed * 5.32 + offset * 25,
   ];
 }
+// Pechera que sigue la curva del torso: cada fila da altura, semiancho y fondo.
+function shirtFront(rows, b, color) {
+  for (let k = 1; k < rows.length; k++) {
+    const [y0, x0, z0] = rows[k - 1],
+      [y1, x1, z1] = rows[k];
+    tr([-x0, y0 + b, z0], [x0, y0 + b, z0], [x1, y1 + b, z1], color, 62);
+    tr([-x0, y0 + b, z0], [x1, y1 + b, z1], [-x1, y1 + b, z1], color, 62);
+  }
+}
 function human(p, t, g, near, medium) {
   let { female: f, skin, shirt, col, hair, i } = p,
     N = near ? 12 : medium ? 8 : 5;
@@ -458,12 +467,32 @@ function human(p, t, g, near, medium) {
       );
   } else if (dress.modern) {
     // Cuello abierto sobre camiseta o camisa.
-    tr([-0.062, 1.446 + b, 0.092], [0.062, 1.446 + b, 0.092], [0, 1.3 + b, 0.156], shirt);
+    shirtFront([
+      [1.45, 0.064, 0.092],
+      [1.412, 0.05, 0.112],
+      [1.36, 0.027, 0.141],
+      [1.3, 0.002, 0.167],
+    ], b, shirt);
     for (const s of [-1, 1])
-      beam([s * 0.07, 1.452 + b, 0.07], [s * 0.006, 1.3 + b, 0.158], 0.013, tone(coat, 0.8), 6, 0.009, 62);
+      {
+        beam([s * 0.072, 1.452 + b, 0.078], [s * 0.042, 1.385 + b, 0.127], 0.014, tone(coat, 0.8), 6, 0.012, 62);
+        beam([s * 0.042, 1.385 + b, 0.127], [s * 0.004, 1.295 + b, 0.166], 0.012, tone(coat, 0.8), 6, 0.008, 62);
+      }
   } else if (mid) {
-    tr([-0.097, 1.426 + b, 0.12], [0.098, 1.426 + b, 0.12], [0, 1.142 + b, 0.16], 0xe9ddd0);
-    tr([-0.024, 1.401 + b, 0.13], [0.024, 1.401 + b, 0.13], [0, 1.18 + b, 0.17], 0x592f2d);
+    shirtFront([
+      [1.45, 0.07, 0.092],
+      [1.392, 0.075, 0.122],
+      [1.32, 0.054, 0.164],
+      [1.249, 0.031, 0.161],
+      [1.142, 0.002, 0.153],
+    ], b, 0xe9ddd0);
+    shirtFront([
+      [1.428, 0.02, 0.108],
+      [1.392, 0.013, 0.129],
+      [1.32, 0.019, 0.169],
+      [1.249, 0.02, 0.167],
+      [1.19, 0.002, 0.162],
+    ], b, 0x592f2d);
   }
   beam([0, 1.37 + b, 0], [0, 1.548 + b, 0.012], 0.059, skin, N);
   for (let s of [-1, 1]) {
@@ -522,8 +551,7 @@ function human(p, t, g, near, medium) {
     if (near) {
       let cuff = D.map((a, i) => mixAt(a, B[i], 0.14));
       beam(cuff, D, 0.063, old ? shirt : tone(arm, 0.79), 8, 0.056);
-
-      ball(A[0], A[1] - 0.027, A[2], 0.08, 0.079, 0.086, arm, 11);
+      if (!lit()) ball(A[0], A[1] - 0.027, A[2], 0.08, 0.079, 0.086, arm, 11);
     }
     if (near) handPose(B, D, s, skin, load || p.job || p.role >= 2, wave);
     else ball(D[0], D[1] - 0.044, D[2], 0.043, 0.069, 0.049, skin, N);
@@ -559,7 +587,9 @@ function human(p, t, g, near, medium) {
   if (near) {
     if (dress.modern && !monk) {
       // Cazadora con cremallera.
-      beam([0, 0.9 + b, 0.158], [0, 1.31 + b, 0.158], 0.006, tone(coat, 0.6), 5);
+      const zip = [[0.86, 0.161], [0.93, 0.149], [1.036, 0.145], [1.126, 0.148], [1.249, 0.157], [1.3, 0.164]];
+      for (let k = 1; k < zip.length; k++)
+        beam([0, zip[k - 1][0] + b, zip[k - 1][1]], [0, zip[k][0] + b, zip[k][1]], 0.005, tone(coat, 0.6), 5);
     } else if (!f && !old) {
       for (let j = 0; j < 4; j++) ball(0, 1.056 + b + 0.065 * j, 0.143, 0.011, 0.011, 0.013, brass, 5);
       for (let s of [-1, 1]) {

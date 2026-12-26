@@ -129,12 +129,12 @@ const glslDepth = `precision highp sampler2DArray;
  uniform sampler2DArray albedo;in vec2 uv;in vec3 pos;in vec3 soft;flat in int id;flat in vec3 tint;
  void main(){if(id==44&&texture(albedo,vec3(uv,44.)).a<.4)discard;}`;
 
-// Planta: rojo, hay edificio en esta época; verde, ese edificio lo dibuja el motor.
-const glslSurface = `${glslCommon}
+// Luz, sombras y cielo de todo lo que se dibuja en la escena: calles, fachadas reales y alrededores.
+const glslScene = `${glslCommon}
  precision highp sampler2DArray;precision highp sampler2DArrayShadow;
  uniform sampler2DArray albedo,relief,topView;
  uniform sampler2DArrayShadow shadow;
- uniform sampler2D ambientSky,noise,lamps,lastColor,lastDepth,ground;uniform sampler2D paving;uniform vec4 pavingGrid;
+ uniform sampler2D ambientSky,noise,lamps,lastColor,lastDepth,ground;uniform sampler2D paving,pavingKind;uniform vec4 pavingGrid;
  uniform vec3 eye,light,lightColor,lampColor,fogColor,bounce,forward,rightAxis,upAxis;
  uniform vec2 scale;
  uniform mat3 cascades[4];uniform vec3 centres[4];uniform vec4 reach;
@@ -254,8 +254,17 @@ const glslSurface = `${glslCommon}
   }
   return vec4(0.);
  }
+ // El aire que hay hasta el punto: calima, niebla y resplandor del sol.
+ vec3 throughAir(vec3 color,vec3 toward,float dist){
+  float air=1.-exp(-dist*(.00105+weather.z*weather.z*.055)*exp(-max(pos.y-eye.y,0.)*.012));
+  vec3 far=skyAlong(normalize(vec3(toward.x,.05,toward.z)),.45)/max(ambientScale,.01);
+  far=mix(far,fogColor,weather.z);
+  far+=lightColor*pow(max(dot(toward,light),0.),9.)*.022*(1.-weather.z*.6);
+  return mix(color,far,air);
+ }`;
+const glslSurface = `${glslScene}
  void main(){
-  bool mineral=id>0&&id<23,skin=id>=49&&id<=54,glass=id>=40&&id<=43,leaf=id==44,cloth=id==62||id==20;
+  bool mineral=id>0&&id<23,skin=id>=49&&id<=54,glass=id>=40&&id<=43||id==45||id==46,leaf=id==44,cloth=id==62||id==20,locks=id>=55&&id<=60,mane=locks||id==63;
   bool grassy=id==13||id==15,earth=id==14;
   float dist=length(eye-pos);
   vec3 dp=dFdx(pos),dq=dFdy(pos),V=(eye-pos)/dist;
@@ -294,8 +303,15 @@ const glslSurface = `${glslCommon}
   #endif
   // Un ramillete visto de canto se estira en rayas: se borra según se pone de perfil.
   if(leaf){float a=tex.a*smoothstep(.08,.34,abs(dot(normalize(cross(dFdx(pos),dFdy(pos))),normalize(pos-eye))));a=clamp((a-.42)/max(fwidth(a),.05)+.5,0.,1.);if(a<.04)discard;pixel.a=a;}
+  // Los mechones están recortados en la fotografía: lo transparente no se dibuja.
+  if(locks){float a=clamp((tex.a-.45)/max(fwidth(tex.a),.05)+.5,0.,1.);if(a<.04)discard;pixel.a=a;}
   vec3 base=tint;
-  if(mineral||id>=24)base*=tex.rgb*(mineral?1.36:skin?1.12:cloth?1.45:leaf?1.25:1.1);
+  if(mane){
+   // El color es el de cada persona; la fotografía o el ruido solo ponen las hebras.
+   float usual=id==55?.10:id==56||id==58?.59:id==57?.24:id==59?.14:.22;
+   float strand=locks?dot(tex.rgb,vec3(.3,.59,.11))/usual:.55+.55*texture(noise,vec2(st.x*7.,st.y*.45)).r+.35*texture(noise,vec2(st.x*19.,st.y*.9+.3)).r;
+   base*=mix(1.,clamp(strand,.35,1.8),.62*(1.-smoothstep(9.,24.,dist)));
+  }else if(mineral||id>=24)base*=tex.rgb*(mineral?1.36:skin?1.12:cloth?1.45:leaf?1.25:1.1);
   base=pow(clamp(base,vec3(.004),vec3(.96)),vec3(2.2))*grain;
   base=mix(vec3(dot(base,vec3(.3,.59,.11))),base,mineral?mix(.80,.62,step(8.5,surfaceState.w)):.86);
   #ifndef FOTO
@@ -305,7 +321,13 @@ const glslSurface = `${glslCommon}
    vec2 q=(pos.xz-pavingGrid.xy)*pavingGrid.zw;
    if(min(q.x,q.y)>0.&&max(q.x,q.y)<1.){
     vec3 real=pow(texture(paving,q).rgb,vec3(2.2));
-    float lawn=smoothstep(1.06,1.35,real.g*2./(real.r+real.b+.001)),road=(1.-lawn)*(1.-smoothstep(.10,.17,dot(real,vec3(.333))));
+    // Metros hacia dentro de la calzada y del césped, según el plano; el bordillo sigue la línea.
+    vec2 zone=(texture(pavingKind,q).rg-.50196)*7.97;float rim=(texture(noise,pos.xz*.41).g-.5);
+    float crisp=max(fwidth(zone.x),.02),lawn=smoothstep(-.12,.12,zone.y+rim*.7),road=(1.-lawn)*clamp(zone.x/crisp+.5,0.,1.);
+    float curb=(1.-lawn)*clamp((.16-abs(zone.x+.16))/crisp+.5,0.,1.);
+    float grey=dot(real,vec3(.3,.59,.11));
+    real=mix(real,mix(vec3(.082,.083,.086),vec3(grey),smoothstep(.16,.34,grey)*.8+.2),road);
+    real=mix(real,vec3(.075,.105,.032)*(.7+.9*texture(noise,pos.xz*.021).g)+real*.18,lawn);
     vec4 leaves=texture(albedo,vec3(pos.xz/5.4,13.));
     float usual=dot(pow(textureLod(albedo,vec3(st,float(id)),9.).rgb*1.36*tint,vec3(2.2)),vec3(.3,.59,.11));
     float own=clamp(dot(base,vec3(.3,.59,.11))/max(usual,.01),.35,1.8);
@@ -313,7 +335,9 @@ const glslSurface = `${glslCommon}
     own=mix(own,mix(1.,.8+.4*texture(noise,pos.xz*.6).r,.8),road*smoothstep(3.,14.,dist));
     own=mix(own,.35+1.3*leaves.g,lawn);
     base=mix(vec3(dot(real,vec3(.3,.59,.11))),real,1.15)*own;
-    soft0=1.-.85*max(road,lawn*.4);
+    base=mix(base,vec3(.36,.35,.33)*(.82+.36*hash12(floor(pos.xz*90.)))*mix(.55,1.,smoothstep(0.,.05,abs(fract((pos.x+pos.z)*.62)-.5))),curb);
+    base*=1.-.45*road*exp(-max(zone.x,0.)*9.);
+    soft0=1.-max(max(road,lawn),curb);
    }
   }
   #endif
@@ -343,11 +367,20 @@ const glslSurface = `${glslCommon}
    bump=(1.-smoothstep(26.,60.,dist))*(id==16||id==19||id==20?.55:grassy?1.2:id==9?.62:1.);
    N=normalize(N-(T*n.x+B*n.y)*inv*bump);
    cavity=mix(1.,r.z,.75*(1.-smoothstep(22.,60.,dist)));
-  }else if(cloth&&dist<7.){
-   vec2 w=st*vec2(210.,210.);float f=(1.-smoothstep(1.5,7.,dist));
-   base*=1.+.10*f*(sin(w.x)*sin(w.y));
+   #ifndef FOTO
+   cavity=mix(1.,cavity,soft0);
+   #endif
+  }else if(cloth&&dist<22.){
+   // Pliegues amplios y arrugas: la normal sigue la pendiente de un ruido estirado hacia abajo.
+   vec2 w=st*vec2(210.,210.),q=st*vec2(1.35,.55),e=vec2(.012,0.);float f=(1.-smoothstep(1.5,7.,dist))*(1.-smoothstep(.4,1.4,max(fwidth(w.x),fwidth(w.y)))),far=1.-smoothstep(9.,22.,dist);
+   float h=texture(noise,q).r+.26*texture(noise,q*2.7+.3).r,hx=texture(noise,q+e.xy).r+.26*texture(noise,(q+e.xy)*2.7+.3).r,hy=texture(noise,q+e.yx).r+.26*texture(noise,(q+e.yx)*2.7+.3).r;
+   vec2 du=dFdx(st),dv=dFdy(st);vec3 a=cross(dq,N),b=cross(N,dp);vec3 T=a*du.x+b*dv.x,B=a*du.y+b*dv.y;
+   float inv=inversesqrt(max(max(dot(T,T),dot(B,B)),1e-20));
+   N=normalize(N+(T*(h-hx)+B*(h-hy)*.6)*inv*2.6*far);if(dot(N,V)<.02)N=normalize(N+V*(.04-dot(N,V)));
+   base*=mix(1.,.62+.62*smoothstep(.38,.9,h),far)*(1.+.08*f*(sin(w.x)*sin(w.y)));
+   base=mix(vec3(dot(base,vec3(.3,.59,.11))),base,.80);
   }
-  float rough=glass?.08:skin?.52:mineral?clamp(.93-tex.a*.22,.5,.96):leaf?.62:cloth?.92:.55;
+  float rough=glass?.08:skin?.52:mineral?clamp(.93-tex.a*.22,.5,.96):leaf?.62:cloth?.92:mane?.78:.55;
   if(id==9||id==1||id==21||id==2||id==3)rough-=.08;
   if(id==6||id==17||id==18)rough=.68;
   vec3 f0=vec3(.04);
@@ -408,9 +441,9 @@ const glslSurface = `${glslCommon}
   if(!glass){vec3 nx=dFdx(N),ny=dFdy(N);float a2=rough*rough;a2=sqrt(a2*a2+min(.55*(dot(nx,nx)+dot(ny,ny)),.30));rough=sqrt(min(a2,1.));}
   float emissive=0.;vec3 glow=vec3(0.);
   if(glass){
-   float cols=id==42?4.:2.,rows=4.;
+   float cols=id==42?4.:id==45?1.:2.,rows=id>43?1.:4.;
    vec2 c=abs(fract(st*vec2(cols,rows)+.5)-.5)/vec2(cols,rows);
-   bool bar=id!=43&&min(c.x-.0137,c.y-.0098)<0.;
+   bool bar=id<43&&min(c.x-.0137,c.y-.0098)<0.;
    vec2 du=dFdx(st),dv=dFdy(st);float det=du.x*dv.y-du.y*dv.x;
    vec3 origin=abs(det)>1e-12?pos-((dp*dv.y-dq*du.y)*st.x+(dq*du.x-dp*dv.x)*st.y)/det:pos;
    float who=hash12(floor(origin.xz*1.7+.31)+floor(origin.y*1.3+.17)*7.);
@@ -419,12 +452,28 @@ const glslSurface = `${glslCommon}
     float curtain=step(who,.52)*smoothstep(.24+.2*who,.20+.2*who,min(st.x,1.-st.x))*(id==43?0.:1.);
     base=id==43?tex.rgb*tex.rgb*.35:mix(vec3(.012,.014,.016),vec3(.42,.38,.31)*(.8+.2*sin(st.x*90.)),curtain*.55);
     // Cada cristal antiguo queda algo desviado.
-    vec2 pane=floor(st*vec2(cols,rows));float w=id==42?.004:.022;
+    vec2 pane=floor(st*vec2(cols,rows));float w=id==42||id>43?.004:.022;
     N=normalize(N+(vec3(hash12(pane+who*31.),hash12(pane+who*77.),hash12(pane+who*13.))-.5)*w*2.);
-    float on=id==41?1.:id==42||id==40?step(.80,who):id==43?.35:0.;
+    float on=id==41||id==45?1.:id==43?.35:step(id==46?.62:.80,who);
     emissive=on*smoothstep(.15,.75,weather.w)*(id==43?.6:1.);
     glow=(id==43?tex.rgb*tex.rgb*1.6:mix(vec3(1.,.55,.21),vec3(1.,.72,.42),step(11.,surfaceState.w))*(.55+.45*smoothstep(1.,.1,st.y)))*lampColor.g*.55*(.55+.8*curtain+.5*who);
     rough=.06;f0=vec3(.045);
+    if(id==45&&abs(det)>1e-12){
+     // Interior del local: la vista entra por el cristal y toca suelo, techo, costados o estanterías del fondo.
+     vec3 across=(dp*dv.y-dq*du.y)/det,rise=(dq*du.x-dp*dv.x)/det;vec2 size=vec2(length(across),length(rise));
+     vec3 ray=vec3(dot(-V,across)/size.x,dot(-V,rise)/size.y,max(dot(V,G),.02));
+     vec3 room=vec3(max(size.x,3.2),max(size.y,2.7),3.2+1.6*who),from=vec3(st*size+vec2((room.x-size.x)*.5,.15),0.);
+     vec3 reachable=(mix(vec3(0.),room,step(0.,ray))-from)/(abs(ray)*sign(ray)+1e-5);
+     float t=min(reachable.x,min(reachable.y,reachable.z));vec3 hit=from+ray*t;
+     vec3 seen=vec3(.42,.39,.34);float lamp=.5;
+     if(t==reachable.z){
+      vec2 shelf=vec2(hit.x/.34,hit.y/.42);float goods=hash12(floor(shelf)+who*37.);
+      seen=mix(vec3(.36,.33,.29),.12+.55*vec3(goods,fract(goods*7.3),fract(goods*13.7)),step(.18,fract(shelf.y))*step(.12,fract(shelf.x))*step(.35,who)*step(hit.y,2.1));
+     }else if(t==reachable.y)seen=ray.y>0.?mix(vec3(.55),vec3(5.),step(.72,fract(hit.z*.8))*step(.35,fract(hit.x*.6))):vec3(.20,.17,.14);
+     else seen=vec3(.40,.37,.33)*(.75+.25*step(.2,fract(hit.y/.42)));
+     base=vec3(.012);glow=seen*mix(vec3(1.,.86,.68),vec3(1.),fract(who*9.))*exp(-t*.16)*(.05*dot(skyAlong(vec3(0.,1.,0.),1.),vec3(.33))+lampColor.g*.32*smoothstep(.15,.75,weather.w));
+     emissive=1.;
+    }
    }
   }
   #ifdef FOTO
@@ -441,6 +490,11 @@ const glslSurface = `${glslCommon}
   #endif
   vec3 color=lobe(base,f0,rough,N,V,light,wrap)*lightColor*visible*mix(1.,cavity,.5);
   if(skin)color+=base*vec3(.5,.10,.05)*lightColor*visible*max(0.,.22-abs(dot(N,light)-.06))*.35;
+  if(mane){
+   // El brillo del pelo corre atravesado a la hebra, no como en una superficie lisa.
+   vec3 T=normalize(vec3(0.,1.,0.)-N*N.y+vec3(0.,0.,1e-3));float th=dot(T,normalize(light+V)),up=dot(T,normalize(vec3(0.,1.,0.)+V));
+   color+=(base*.9+.012)*(lightColor*visible*pow(max(1.-th*th,0.),24.)*.5*smoothstep(-.1,.4,dot(N,light))+skyAlong(N,1.)*pow(max(1.-up*up,0.),14.)*.18);
+  }
   if(leaf)color+=base*vec3(1.1,1.15,.35)*lightColor*visible*pow(max(dot(-V,light),0.),2.)*.22;
   if(cloth)color+=base*lightColor*visible*pow(1.-nv,4.)*.10;
   // Luz del cielo según la parte visible y rebote del pavimento soleado.
@@ -496,13 +550,9 @@ const glslSurface = `${glslCommon}
   }
   color+=glow*emissive;
   if(indoors==0){
-   float air=1.-exp(-dist*(.00105+weather.z*weather.z*.055)*exp(-max(pos.y-eye.y,0.)*.012));
-   vec3 toward=-V;vec3 far=skyAlong(normalize(vec3(toward.x,.05,toward.z)),.45)/max(ambientScale,.01);
-   far=mix(far,fogColor,weather.z);
-   far+=lightColor*pow(max(dot(toward,light),0.),9.)*.022*(1.-weather.z*.6);
-   color=mix(color,far,air);
+   color=throughAir(color,-V,dist);
   }
-  pixel.rgb=min(max(color,vec3(0.)),vec3(48.));if(!leaf)pixel.a=1.;
+  pixel.rgb=min(max(color,vec3(0.)),vec3(48.));if(!leaf&&!locks)pixel.a=1.;
  }`;
 
 const glslRain = `

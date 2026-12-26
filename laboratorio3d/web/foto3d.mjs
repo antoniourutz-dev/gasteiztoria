@@ -1,15 +1,20 @@
-// Malla fotogramétrica de Vitoria-Gasteiz (vuelo de 2026, geoEuskadi). El nivel que cubre toda la ciudad viaja con la web;
-// al acercarse, las teselas finas se piden al servicio público del Gobierno Vasco. Si no responde, queda la base.
+// Malla fotogramétrica de Vitoria-Gasteiz (vuelo de 2026, geoEuskadi). El nivel que cubre toda la ciudad (L6), el siguiente en la
+// parte edificada (L4) y el del centro (L3) viajan con la web, comprimidos. Lo más fino, y las afueras, se piden al servicio
+// público del Gobierno Vasco. Si no responde, queda lo propio.
 // En las épocas anteriores solo se dibuja lo que cae sobre un edificio que ya existía: lo decide la huella del catastro.
 import * as T from 'three'
+import {KTX2Loader} from 'three/addons/loaders/KTX2Loader.js'
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js'
+import {unzlibSync} from 'fflate'
 import {aAtlas,matriz} from './marco.mjs'
 import {leer,movil,soltar,uniformes} from './nucleo.mjs'
 import {HUELLA} from './tapiz.mjs'
 
 const {abs,hypot,max,min,tan,PI}=Math
-const ERROR={6:28.4,4:7.1,3:3.55,2:1.77,1:.89,0:.44}
-const MEMORIA=(movil?72:420)*2**20,A_LA_VEZ=movil?4:7
+const ERROR={6:22,4:7.1,3:3.55,2:1.77,1:.89,0:.44}
+const MEMORIA=(movil?72:420)*2**20
+// El servicio público responde de seis en seis; la web propia, todo a la vez por la misma conexión.
+const A_LA_VEZ=movil?4:7,PROPIAS=movil?6:14
 
 function material(map,huella){
   const mat=new T.MeshLambertMaterial({map,side:T.DoubleSide,flatShading:true})
@@ -45,6 +50,7 @@ export async function foto3d({scene,renderer,base,aviso}){
   await MeshoptDecoder.ready
   const grupo=new T.Group();grupo.matrixAutoUpdate=false;grupo.matrix.fromArray(matriz);scene.add(grupo)
   const tabla=await leer(base,'fotogrametria.json','json')
+  const ktx=new KTX2Loader().setTranscoderPath(base).setWorkerLimit(movil?1:3).detectSupport(renderer)
   const huella={huella0:{value:null},huella1:{value:null},huella2:{value:null},marcoH:{value:[new T.Vector3(),new T.Vector3(),new T.Vector3()]},recorte:{value:0},vieja:{value:0}}
   const raices=[],nodos=tabla.rutas.map((ruta,i)=>{
     const o=tabla.origen.slice(i*3,i*3+3).map(v=>v/10),[x,y,z,a,b,c]=tabla.caja.slice(i*6,i*6+6).map(v=>v/10)
@@ -56,16 +62,21 @@ export async function foto3d({scene,renderer,base,aviso}){
     const caja=new T.Box3(new T.Vector3(x-medio[0]-2,centro[1]-medio[1],z-medio[2]-2),new T.Vector3(x+medio[0]+2,centro[1]+medio[1],z+medio[2]+2))
     return {ruta,nivel,o,caja,error:ERROR[nivel],hijos:[],mesh:null,bytes:0,visto:0,estado:0,hondo:nivel===2?0:2}
   }
-  // Base de toda la ciudad, ya comprimida: un archivo por tesela.
-  tabla.base.forEach((h,i)=>{Object.assign(nodos[tabla.rutas.indexOf(h.ruta)],{propia:h,archivo:'tiles/malla-'+i+'.bin'})})
+  // Teselas propias: geometría con meshopt e imagen KTX2, que la tarjeta gráfica guarda comprimida.
+  for(const i of tabla.propias)nodos[i].propia='tiles/malla-'+i+'.bin'
   async function descomprimir(n){
-    const h=n.propia,bytes=new Uint8Array(await leer(base,n.archivo)),trozo=([a,l])=>bytes.subarray(a,a+l)
-    const pos=new Uint8Array(h.vertices*8),uv=new Uint8Array(h.vertices*4),ids=new Uint8Array(h.indices*4)
-    MeshoptDecoder.decodeVertexBuffer(pos,h.vertices,8,trozo(h.pos));MeshoptDecoder.decodeVertexBuffer(uv,h.vertices,4,trozo(h.uv));MeshoptDecoder.decodeIndexBuffer(ids,h.indices,4,trozo(h.index))
-    const g=new T.BufferGeometry()
-    g.setAttribute('position',new T.BufferAttribute(new Int16Array(pos.buffer),4));g.setAttribute('uv',new T.BufferAttribute(new Uint16Array(uv.buffer),2,true))
-    g.setIndex(new T.BufferAttribute(h.vertices<65536?Uint16Array.from(new Uint32Array(ids.buffer)):new Uint32Array(ids.buffer),1))
-    await montar(n,g,new Blob([trozo(h.foto)],{type:'image/webp'}),h.paso);n.fija=!movil
+    const b=await leer(base,n.propia),v=new DataView(b),paso=v.getFloat32(0,true),[vertices,indices,lp,lu,li,lg]=[1,2,3,4,5,6].map(k=>v.getUint32(k*4,true))
+    const geo=unzlibSync(new Uint8Array(b,32,lg)),pos=new Uint8Array(vertices*8),uv=new Uint8Array(vertices*4),ids=new Uint8Array(indices*4)
+    MeshoptDecoder.decodeVertexBuffer(pos,vertices,8,geo.subarray(0,lp));MeshoptDecoder.decodeVertexBuffer(uv,vertices,4,geo.subarray(lp,lp+lu));MeshoptDecoder.decodeIndexBuffer(ids,indices,4,geo.subarray(lp+lu,lp+lu+li))
+    // Las coordenadas de la imagen llegan en 4096 pasos.
+    const tex=new Uint16Array(uv.buffer);for(let i=0;i<tex.length;i++)tex[i]=tex[i]*65535/4095+.5
+    const g=new T.BufferGeometry(),largos=new Uint32Array(ids.buffer)
+    g.setAttribute('position',new T.BufferAttribute(new Int16Array(pos.buffer),4));g.setAttribute('uv',new T.BufferAttribute(tex,2,true))
+    g.setIndex(new T.BufferAttribute(vertices<65536?Uint16Array.from(largos):largos,1))
+    const t=await new Promise((si,no)=>ktx.parse(b.slice(32+lg),si,no))
+    const peso=t.mipmaps.reduce((a,m)=>a+m.data.byteLength,0)
+    t.onUpdate=()=>{for(const m of t.mipmaps)m.data=null;t.onUpdate=null}
+    colgar(n,g,t,paso,peso);n.fija=n.nivel===6&&!movil
   }
   // A la mitad con un lienzo: `createImageBitmap` con `resizeWidth` gasta más memoria en Safari.
   async function reducir(im){
@@ -76,24 +87,29 @@ export async function foto3d({scene,renderer,base,aviso}){
   async function montar(n,g,blob,escala){
     let im=await createImageBitmap(blob,{colorSpaceConversion:'none',premultiplyAlpha:'none'})
     if(movil)im=await reducir(im)
-    const t=new T.Texture(im);t.flipY=false;t.colorSpace=T.SRGBColorSpace;t.anisotropy=min(movil?2:8,renderer.capabilities.getMaxAnisotropy());t.needsUpdate=true
+    const t=new T.Texture(im),peso=im.width*im.height*5.4;t.flipY=false;t.colorSpace=T.SRGBColorSpace;t.needsUpdate=true
     t.onUpdate=()=>{im.close();t.onUpdate=null}
-    g.computeBoundingSphere()
+    colgar(n,g,t,escala,peso)
+  }
+  function colgar(n,g,t,escala,peso){
+    t.anisotropy=min(movil?2:8,renderer.capabilities.getMaxAnisotropy());g.computeBoundingSphere()
     const m=new T.Mesh(g,material(t,huella));m.position.fromArray(n.o);m.scale.setScalar(escala);m.visible=false;m.castShadow=m.receiveShadow=true
     m.matrixAutoUpdate=false;m.updateMatrix();grupo.add(m);m.updateMatrixWorld(true)
-    n.mesh=m;n.bytes=im.width*im.height*5.4+g.attributes.position.array.byteLength+g.attributes.uv.array.byteLength+g.index.array.byteLength
+    n.mesh=m;n.bytes=peso+g.attributes.position.array.byteLength+g.attributes.uv.array.byteLength+g.index.array.byteLength
     memoria+=n.bytes
     soltar(...Object.values(g.attributes),g.index)
   }
-  let memoria=0,cuadro=0,activas=0,fallos=0,caido=false
+  let memoria=0,cuadro=0,activas=0,propias=0,fallos=0,caido=false
   const cola=new Map()
   // Las teselas del servicio son GLB sencillos: una malla, sus coordenadas y una imagen JPEG.
   async function pedir(n){
-    activas++;n.estado=1
+    n.estado=1
     if(n.propia){
-      try{await descomprimir(n);n.estado=2}catch(e){console.error(e);n.estado=3}
-      activas--;aviso(true);return
+      propias++
+      try{await descomprimir(n);n.estado=2}catch(e){console.error(e);n.propia=null;n.estado=n.nivel===6?3:0}
+      propias--;aviso(true);return
     }
+    activas++
     try{
       const r=await fetch(tabla.servicio+n.ruta+'.glb',{signal:n.corte=(new AbortController()).signal,credentials:'omit'})
       if(!r.ok)throw Error(n.ruta+' '+r.status)
@@ -142,19 +158,19 @@ export async function foto3d({scene,renderer,base,aviso}){
     const d=max(1,n.caja.distanceToPoint(ojo)),px=n.error*K/d
     // Sin el servicio, la base vista muy de cerca parece derretida: ahí es mejor la maqueta del catastro.
     if(caido&&px>70)return false
-    if(px>limite&&!caido){
-      if(n.hondo===0)abrir(n)
+    if(px>limite&&(!caido||n.hijos.some(h=>h.propia))){
+      if(n.hondo===0&&!caido)abrir(n)
       if(n.hijos.length){
         const antes=lista.length;let todo=true
         for(const h of n.hijos)todo=mirar(h)&&todo
         if(todo)return true
         if(n.mesh){lista.length=antes;lista.push(n);return true}
-        if(n.propia&&n.estado===0)cola.set(n,1e6-d)
+        if(n.nivel===6&&n.estado===0)cola.set(n,1e6-d)
         return false
       }
     }
     if(n.mesh){lista.push(n);return true}
-    if(n.estado===0)cola.set(n,n.propia?1e6-d:px/(1+d/2000))
+    if(n.estado===0)cola.set(n,n.nivel===6?1e6-d:px/(1+d/2000))
     if(n.hijos.length&&n.hijos.every(h=>h.mesh)){lista.push(...n.hijos);return true}
     return false
   }
@@ -170,24 +186,25 @@ export async function foto3d({scene,renderer,base,aviso}){
   }
   return {
     grupo,huella,
-    get pendiente(){return activas+cola.size},
+    get pendiente(){return activas+propias+cola.size},
+    get caido(){return caido},
     // Elige las teselas de esta mirada. Devuelve falso si aún no cubren lo que se ve.
     ver(camera,h,{fino=1,recorte=false,vieja=0}={}){
       cuadro++;lista=[];cola.clear();K=h/(2*tan(camera.fov*PI/360));// Si no cabe, afina menos, y tarda en volver a intentarlo para no cargar y soltar lo mismo.
-      freno=memoria>MEMORIA?min(4,freno*1.3):max(1,freno*.99);limite=(movil?15:21)/fino*freno
+      freno=memoria>MEMORIA?min(4,freno*1.3):max(1,freno*.99);limite=21/fino*freno
       huella.recorte.value=+recorte;huella.vieja.value=vieja
       ojo.setFromMatrixPosition(camera.matrixWorld);plano.setFromProjectionMatrix(vp.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse))
       let cubre=true;for(const r of raices)cubre=mirar(r)&&cubre
       const puestas=new Set(lista);for(const n of nodos)if(n.mesh)n.mesh.visible=puestas.has(n)
       grupo.visible=true
       const orden=[...cola].sort((a,b)=>b[1]-a[1])
-      for(const [n]of orden){if(activas>=A_LA_VEZ)break;if(n.propia||!caido)pedir(n)}
+      for(const [n]of orden)if(n.propia?propias<PROPIAS:!caido&&activas<A_LA_VEZ)pedir(n)
       limpiar()
       return cubre&&lista.length>0
     },
     quitar(){grupo.visible=false},
     vaciar(){lista=[];for(const n of nodos)if(n.mesh)retirar(n)},
     firma(){return lista.map(n=>n.ruta).join()},
-    stats:()=>({teselas:lista.length,memoria:Math.round(memoria/2**20),activas,cola:cola.size,niveles:lista.reduce((a,n)=>(a[n.nivel]=(a[n.nivel]||0)+1,a),{})})
+    stats:()=>({teselas:lista.length,memoria:Math.round(memoria/2**20),activas:activas+propias,cola:cola.size,niveles:lista.reduce((a,n)=>(a[n.nivel]=(a[n.nivel]||0)+1,a),{})})
   }
 }

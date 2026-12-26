@@ -9,8 +9,6 @@ button,select{font-family:inherit;color:inherit}
 .skip:focus{top:12px}
 .mast{position:sticky;z-index:25;top:0;background:var(--paper);color:var(--green);box-shadow:0 1px 0 #22392e18}
 .bar{height:76px;gap:28px}
-.brand{font:560 34px/1 var(--serif);letter-spacing:-.052em;gap:9px}
-.brand span{padding-top:8px}
 .bar nav{gap:clamp(18px,2.1vw,36px);margin:0 auto;height:100%}
 .bar nav a{display:flex;align-items:center;font:550 15px var(--sans);position:relative}
 .bar nav a:is(:hover,[aria-current]){text-decoration:none;color:#985035}
@@ -127,7 +125,7 @@ a[href*="creativecommons.org"]{white-space:nowrap}
 footer .wrap{align-items:center;justify-content:flex-start;gap:12px 30px;padding:8px 0}
 footer a{text-decoration:none;font-size:14px}
 footer a:hover{text-decoration:underline}
-.footBrand{font:500 26px var(--serif);letter-spacing:-.04em;margin-right:auto}
+.footBrand{margin-right:auto}
 [data-page]:not([data-page=home]){min-height:68vh}
 [data-page=press]{padding:18px 0 52px}
 #egunez{background:#f2ecde}
@@ -200,7 +198,6 @@ body:has(dialog[open]){overflow:hidden}
 @media(max-width:1100px){
  :root{--gutter:4vw}
  .bar{gap:16px}.bar nav{gap:18px}.bar nav a{font-size:14px}
- .brand{font-size:30px;gap:6px}.brand img{width:38px}
  .lang{margin-left:2px}.lang:before{margin-right:5px}
  .portals,.tiles{gap:16px}
  .portals a{padding:14px;aspect-ratio:auto;min-height:180px}
@@ -228,7 +225,6 @@ body:has(dialog[open]){overflow:hidden}
 @media(max-width:760px){
  :root{--gutter:5vw}
  html{scroll-padding-top:72px}
- .brand{font-size:27px}.brand img{width:35px}
  .bar .lang{margin-inline:2px}
  .lang:before{display:none}
  .lang button{padding-inline:6px;min-width:34px;font-size:13px}
@@ -261,15 +257,12 @@ body:has(dialog[open]){overflow:hidden}
 }
 @media(max-width:540px){
  .portals a>i:last-of-type{display:none}
- .brand img{width:31px}
- .brand{font-size:25px;gap:4px}
  .utilities .iconBtn{width:35px}
  .utilities .iconBtn svg{width:20px;height:20px}
  .lang button{min-width:30px;padding:0 4px}
  .lang button[aria-pressed=true]:after{inset-inline:6px}
 }
 @media(max-width:380px){
- .brand{font-size:23px}.brand img{width:26px}
  .coverLinks a{font-size:13px;padding:9px}
  .coverLinks i{display:none}
  .lang button{min-width:26px}

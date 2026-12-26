@@ -9,7 +9,6 @@
 #main [hidden],#main [data-page="guide"]>:is(section,article):not(.openPage){display:none!important}
 footer .wrap{gap:6px 24px;padding-block:12px}
 footer .wrap a{display:inline-flex;align-items:center;min-height:42px}
-footer .footBrand img{filter:brightness(0) invert(1);margin:-5px 8px 0 0}
 .pageLinks,.viewChoices{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px}
 .pageLinks a,.clearFilter,#industryStory,#guideBar a,.shelfEmpty a{font:650 15px/1.35 var(--sans);text-decoration:none;min-height:44px;display:inline-flex;align-items:center;color:var(--rust);border:0;background:none}
 .pageLinks a+a{margin-left:10px}
@@ -51,7 +50,6 @@ footer .footBrand img{filter:brightness(0) invert(1);margin:-5px 8px 0 0}
 #main .tile a:focus-visible{border-radius:6px}
 @media(min-width:981px) and (max-width:1250px){
  .mast .bar{gap:12px}
- .mast .brand{font-size:29px;gap:6px}
  #navigation{gap:14px}
  #navigation a{font-size:14px}
  #openSearch kbd{display:none}
@@ -67,7 +65,6 @@ footer .footBrand img{filter:brightness(0) invert(1);margin:-5px 8px 0 0}
  footer .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
  footer .footBrand{grid-column:1/-1;margin-bottom:8px}
  footer .wrap a{font-size:15px;line-height:1.25}
- footer .wrap .footBrand{font-size:26px}
 }
 @media(max-width:760px){
  #main .pressHead{margin-top:14px;display:block}
@@ -98,13 +95,10 @@ footer .footBrand img{filter:brightness(0) invert(1);margin:-5px 8px 0 0}
  .utilities .lang button{min-width:32px;min-height:44px}
  .utilities .lang{margin:0}
  .mast .bar{min-height:64px;height:64px}
- .brand{font-size:clamp(21px,6.1vw,25px)}
 }
 @media(max-width:360px){
  .utilities .iconBtn,#openSearch{width:34px}
  .utilities .lang button{min-width:29px}
- .brand img{width:22px}
- .brand{gap:3px;font-size:20px}
  .viewChoices{gap:4px}
  .viewChoices button{padding-inline:9px;font-size:13px}
 }

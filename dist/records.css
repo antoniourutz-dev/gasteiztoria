@@ -34,7 +34,6 @@
 .record-bar nav{gap:20px}
 .record-actions{gap:12px;flex-shrink:0}
 .record-actions .gt-search-trigger{min-height:38px;padding:0 11px;font-size:13.5px}
-.record-page .wordmark{font:600 30px/1 RecordSerif,var(--gt-serif,Georgia,serif);color:inherit;letter-spacing:-.045em;gap:8px;text-decoration:none}
 .record-page .switch,.record-page .return{font-size:.95rem;font-weight:650}
 .record-page main{max-width:750px;margin:clamp(2rem,6vw,5rem) auto;padding:0 5% 6rem;box-sizing:content-box;overflow-wrap:anywhere}
 .record-page .era{color:var(--rust);font:700 .86rem/1.5 var(--sans);letter-spacing:.07em;text-transform:uppercase;margin:2.5rem 0 .8rem}
@@ -64,7 +63,6 @@
  .record-bar #navigation details:last-child>div{left:auto;right:0}
  .record-actions .gt-search-trigger span{display:none}
  .record-actions .gt-search-trigger{padding:0 10px}
- .record-page .wordmark{font-size:25px}
  .record-page{font-size:1.06rem}
 }
 

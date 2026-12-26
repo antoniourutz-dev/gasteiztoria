@@ -1,8 +1,8 @@
 #lab{--ink:var(--gt-ink,#122722);--paper:var(--gt-surface,#fffdf5);--shadow:var(--gt-shadow-md,0 3px 14px #061e2036,0 1px 2px #091a1a1f)}
 #lab button,#lab input,#lab select,#lab a,#lab .glass{font-family:var(--sans)}
 #lab .glass,#restore,#issue{border-radius:var(--gt-r-md,12px);box-shadow:var(--shadow)}
-#lab #find a{font:550 24px/1 var(--serif);letter-spacing:-.05em;gap:6px;padding:4px 8px}
-#find span{padding-top:6px}
+#lab #find a{padding:4px 8px}
+@media(max-width:1179px),(max-height:560px){#lab #find .gt-logo{width:32px;height:30px;aspect-ratio:auto}}
 #lab #find input{font-size:16px}
 #lab #go{background:var(--ink);color:var(--paper);width:42px;padding:0;flex-shrink:0}
 #lab #options{gap:1px}
@@ -47,16 +47,13 @@
  #lab #find{width:calc(50vw - 202px)}
  #lab #discover{left:50%;top:14px;transform:translateX(-50%)}
  #lab #explore{top:78px}
- #lab #find span{display:none}
  #lab #discover button{padding-inline:7px;font-size:13px}
 }
 @media(min-width:761px) and (max-width:1050px){
  #lab #find{width:calc(100% - 396px)}
- #lab #find span{display:none}
  #lab #drawer{top:74px}
 }
 @media(max-width:760px){
- #lab #find span{display:none}
  #lab #find{padding:4px;top:max(8px,env(safe-area-inset-top));left:8px;width:calc(100% - 16px)}
  #lab #options{padding:3px;top:calc(max(8px,env(safe-area-inset-top)) + 56px);left:8px;right:auto;gap:0;max-width:calc(100% - 16px);width:max-content}
  #lab #options>:is(button,a){font-size:14px;padding-inline:9px;min-height:40px}
@@ -76,7 +73,6 @@
 @media(max-width:360px){#lab #options>:is(button,a){padding-inline:7px;font-size:13px}}
 @media(max-height:560px){
  #lab #find{top:5px;width:49%;left:5px}
- #lab #find span{display:none}
  #lab #options{top:5px;left:auto;right:5px;max-width:49%;padding:4px}
  #lab #options>:is(button,a){padding-inline:7px;font-size:13px}
  #lab #drawer{top:60px;width:min(360px,95vw);max-height:calc(100dvh - 66px)}
@@ -90,7 +86,6 @@
  #yearLabels{bottom:66px}
  #lab.storyOpen #yearLabels{display:none}
 }
-@media(min-width:1180px) and (min-height:561px){#lab #find span{display:inline}}
 @media(max-width:760px) and (min-height:561px){
  #lab .maplibregl-ctrl-bottom-left{bottom:169px;left:auto;right:3px}
  #lab.comparing .maplibregl-ctrl-bottom-left{right:calc(50% - 45px)}

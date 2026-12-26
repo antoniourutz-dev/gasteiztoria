@@ -17,13 +17,10 @@ svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.75;strok
 #veil{pointer-events:none;background:linear-gradient(180deg,#f8f6e8ac,transparent 23%,transparent 77%,#2933293d),linear-gradient(92deg,#fcfaeeec 0%,#fcfaeed6 13%,#fcfaee00 36%)}
 #pins{pointer-events:none}
 #load{display:grid;place-items:center;background:#f6f2e3;z-index:15;font:500 24px var(--s);text-align:center}
-header,nav,.row,.pill,.tool,.brand,.controls,.timing,.floatbar,.split-picker{display:flex;align-items:center}
+header,nav,.row,.pill,.tool,.controls,.timing,.floatbar,.split-picker{display:flex;align-items:center}
 header{position:absolute;top:0;left:0;right:0;justify-content:space-between;padding:24px var(--pad) 0;pointer-events:none}
 header>*{pointer-events:auto}
-.brand{gap:13px;font:600 clamp(21px,2.1vw,32px)/1.1 var(--s);letter-spacing:-.05em}
-.brand>svg{width:49px;height:49px;stroke-width:1.6}
-.brand small,.over{display:block;font:750 12px/1.35 DM,sans-serif;text-transform:uppercase;letter-spacing:.14em}
-.brand small{margin-top:5px;font-size:11.5px;letter-spacing:.18em}
+.over{display:block;font:750 12px/1.35 DM,sans-serif;text-transform:uppercase;letter-spacing:.14em}
 nav,.floatbar{gap:6px;border-radius:30px;background:#fffdf5f5;box-shadow:var(--shadow);padding:5px}
 nav button,.pill,.tool{display:flex;justify-content:center;align-items:center;gap:8px;font-size:14px;font-weight:650;border-radius:32px;min-height:40px;padding:0 16px}
 nav button svg,.pill svg{width:18px;height:18px}
@@ -101,6 +98,7 @@ button[aria-pressed=true]:not(.pin){background:var(--ink);color:var(--paper)}
 #leyenda i{width:20px;height:13px;border-radius:3px;background:linear-gradient(90deg,#b85741 50%,#e6d6ba 50%)}
 #leyenda li:nth-child(2) i{background:#b5b09f}#leyenda li:nth-child(3) i{background:#8f98b5}
 .oscuro #veil{background:linear-gradient(180deg,#0d1719cc,transparent 25%,transparent 77%,#0d1719aa),linear-gradient(92deg,#0d1719d9 0%,#0d1719a8 14%,transparent 38%)}
+.oscuro .gt-logo{filter:brightness(0) invert(1)}
 .oscuro .brand,.oscuro #summary{color:#f6f1e3}
 .oscuro #summary :is(p,small,.over){color:#dcd8ca}
 @media(max-width:700px) and (orientation:portrait){
@@ -168,7 +166,6 @@ dialog .over{color:var(--accent);padding-right:36px}
 @media(max-width:700px) and (orientation:portrait){
  :root{--pad:16px}
  header{top:0;padding:12px var(--pad) 0;gap:8px}
- .brand{gap:6px;font-size:17px}.brand>svg{width:30px;height:30px}.brand small{font-size:8.5px;letter-spacing:.1em;margin-top:2px}
  nav{gap:0;padding:3px}nav button{min-width:32px;min-height:34px;padding:0 6px}nav .tool{min-width:32px;width:32px;height:32px}
  #full{display:none}
  #veil{background:linear-gradient(#fcfaeef5,#fcfaeedb 17%,#fcfaee00 38%,transparent 67%,#24312255)}
@@ -198,7 +195,7 @@ dialog .over{color:var(--accent);padding-right:36px}
  #go{font-size:13px;min-height:34px}
 }
 @media(max-height:650px) and (orientation:landscape){
- header{padding:10px 16px 0}.brand{font-size:19px}.brand svg{width:34px}.brand small{font-size:9px}
+ header{padding:10px 16px 0}
  #summary{top:18%;left:18px;width:200px}#headline{font-size:23px;margin:6px 0}
  #year{font-size:51px}#description{font-size:13px;line-height:1.3}
  #detail{margin-top:9px;min-height:31px;height:31px;font-size:12px}

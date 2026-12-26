@@ -7,7 +7,7 @@ export const bytes = async (p) => new Uint8Array(await (await resource(p)).array
 export const data = async (name) => (await resource("/3d-assets/paseo/data/" + name + ".json")).json();
 export const assets = await data("assets");
 export async function world() {
-  const [geo, heads, faces, binary, books, tours, h, land, survey] = await Promise.all([
+  const [geo, heads, faces, binary, books, tours, h, land, survey, near] = await Promise.all([
     data("city"),
     data("heads"),
     data("meshes").then((meshes) =>
@@ -21,6 +21,10 @@ export async function world() {
     bytes("/3d-assets/paseo/assets/h.bin"),
     bytes("/3d-assets/paseo/assets/land.bin"),
     data("survey"),
+    data("cercanos"),
   ]);
+  // `e`: época en la que se levantó el edificio actual. Antes de ella no sirve su fachada de hoy.
+  for (const b of geo.B) b.e = near.obra[b.i] || 0;
+  geo.B.push(...near.edificios);
   return { ...assets, geo: { ...geo, h, land, survey }, heads, faces, binary, books, tours };
 }

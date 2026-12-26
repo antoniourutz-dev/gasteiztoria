@@ -11,6 +11,7 @@ esbuild="$dir/node_modules/.bin/esbuild"
 "$esbuild" "$dir/web/obrador.mjs" "$dir/web/obrador-casco.mjs" --bundle --format=iife --minify --target=es2022 \
   --outdir="$out" --legal-comments=none --log-level=warning
 cp "$dir/relieve.bin" "$dir/entorno.bin" "$dir/plano.bin" "$dir/rotulos.json" "$out/"
+node "$dir/transcodificador.mjs" "$out"
 cp "$dir/node_modules/three/LICENSE" "$out/three-LICENSE.txt"
 cp "$dir/node_modules/meshoptimizer/LICENSE.md" "$out/meshoptimizer-LICENSE.txt"
 cp "$dir/node_modules/fflate/LICENSE" "$out/fflate-LICENSE.txt"

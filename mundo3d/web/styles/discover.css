@@ -5,11 +5,6 @@
   color: #fff4d8;
   text-decoration: none;
 }
-#walk #wHome #homeText {
-  display: block;
-  color: #ffdfa7;
-  letter-spacing: 0.11em;
-}
 #walk #wHome:hover #homeText,
 #gtGuide #guideHome:hover {
   text-decoration: underline;
@@ -256,10 +251,6 @@
   }
 }
 @media (max-width: 700px) {
-  #walk #wHome #homeText {
-    font-size: 9px;
-    letter-spacing: 0.04em;
-  }
   #tools #modes3d button {
     font-size: 13px;
     gap: 5px;
@@ -312,12 +303,6 @@
   }
   #tools #modes3d #findCity svg {
     display: none;
-  }
-  #walk #wHome b {
-    font-size: 15px;
-  }
-  #walk #wHome #homeText {
-    font-size: 8px;
   }
 }
 @media (max-height: 560px) and (orientation: landscape) {
@@ -405,10 +390,6 @@
   text-shadow:
     0 0 5px #fff,
     0 0 10px #fff;
-}
-#walk #wHome #homeText {
-  color: #ffe0a6;
-  font-weight: 750;
 }
 @media (min-width: 701px) and (max-width: 835px) {
   #discover {

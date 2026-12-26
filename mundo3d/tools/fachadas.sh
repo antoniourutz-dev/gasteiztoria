@@ -16,3 +16,7 @@ cp -r "$T/fachadas" $D/fachadas
 cp -r "$T/hitos" $D/hitos
 python3 $H/suelo.py "$T/orto-2025.png" "$T/huella.png" $D/suelo-2025.webp
 python3 $H/movil.py $D
+# Antes de enderezar fachadas, los edificios que faltan en el plano y el fondo: necesita los datos de su cabecera.
+#   python3 $H/alrededores.py DATOS
+# Calzadas y césped del suelo de 2025, con el plano que descomprime laboratorio3d (ver la cabecera de suelo.py):
+#   python3 $H/suelo.py clases LAND.bin $D/suelo-clases.webp

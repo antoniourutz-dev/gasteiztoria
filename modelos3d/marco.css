@@ -1,8 +1,8 @@
 /* Marco común de los modelos 3D: tipografía del sitio, marca y contenido de reserva. */
 @font-face{font-family:Newsreader;src:url(/fonts/newsreader-latin-standard-normal.woff2) format("woff2");font-weight:200 800;font-display:swap}
 @font-face{font-family:"DM Sans";src:url(/fonts/dm-sans-latin-wght-normal.woff2) format("woff2");font-weight:100 1000;font-display:swap}
-.marca{display:inline-flex;align-items:center;gap:9px;margin-bottom:7px;color:inherit;font:600 15px/1 var(--gt-sans);text-decoration:none}
-.marca:hover{text-decoration:underline}
+.marca{display:inline-block;margin-bottom:9px;color:inherit;text-decoration:none}
+.marca:hover .gt-lugar{text-decoration:underline}
 .reserva{position:fixed;inset:0;z-index:100;overflow:auto;padding:max(48px,12vh) max(24px,calc(50vw - 340px)) 48px;background:var(--gt-paper);color:var(--gt-ink);font:17px/1.55 var(--gt-sans);user-select:text}
 .reserva h1{margin:0 0 16px;font:600 clamp(32px,6vw,52px)/1.05 var(--gt-serif);letter-spacing:-.02em;text-transform:none}
 .reserva p{margin:0 0 16px}

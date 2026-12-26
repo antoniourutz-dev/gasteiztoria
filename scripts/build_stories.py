@@ -114,10 +114,10 @@ def article(s, lang, number):
 <meta property="og:title" content="{heading}"><meta property="og:description" content="{t('lead')}">
 <meta property="og:image" content="{BASE}/{image(s['photos'][0])}">
 <link rel="alternate" hreflang="{other}" href="{url(other)[:-5]}">
-<link rel="icon" href="../favicon.svg"><link rel="stylesheet" href="../stories.css"><link rel="stylesheet" href="../type.css">
+<link rel="icon" href="../favicon.svg"><link rel="stylesheet" href="/tokens.css"><link rel="stylesheet" href="../stories.css"><link rel="stylesheet" href="../type.css">
 </head>
 <body class="reader" data-story="{s['id']}">
-<header><div class="shell"><a class="wordmark" href="../?lang={lang}">Gasteiztoria</a>
+<header><div class="shell"><a class="wordmark" href="../?lang={lang}"><img class="gt-logo" src="/logo.svg" width="189" height="35" alt="Gasteiztoria"></a>
 <nav aria-label="{tr('Hizkuntza','Idioma')}">{lang_links}</nav></div></header>
 <main class="shell">
 <div class="crumb"><a href="{home}">← {tr('Istorio guztiak','Todas las historias')}</a><span>{number:02} / {len(stories):02}</span></div>

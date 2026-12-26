@@ -6,8 +6,6 @@
 .reader header{background:var(--green);color:white}
 .reader header .shell,.reader .crumb,.reader footer,.collectionTop{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .reader header .shell{min-height:70px}
-.reader .wordmark{font:bold 29px var(--serif);text-decoration:none;letter-spacing:-.04em}
-.reader .wordmark i{color:var(--gold)}
 .reader nav{display:flex}
 .reader nav a{padding:9px 13px;border:1px solid #ffffff70;font-weight:650;font-size:14px;text-decoration:none}
 .reader nav [aria-current=true]{background:var(--gold);color:var(--green)}
@@ -44,7 +42,6 @@
  .reader header .shell{min-height:58px}
  .reader figcaption{margin-bottom:4px;font-size:13px}
  .reader .lead{font-size:1.18em}
- .reader .wordmark{font-size:24px}
 }
 .stories{padding-block:46px}
 .collectionTop{margin-bottom:22px}

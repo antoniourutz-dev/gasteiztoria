@@ -49,7 +49,8 @@ function clickView(e) {
       property(links[0][1]);
       return;
     }
-    note((b.name ? b.name + " · " : "") + "Sin ficha asociada. Volumen interpretado.", 2600);
+    if (b.y !== undefined) note((b.y ? "Edificio de " + b.y + ". " : "") + "Planta y año del catastro, altura medida.", 2600);
+    else note((b.name ? b.name + " · " : "") + "Sin ficha asociada. Volumen interpretado.", 2600);
     return;
   }
   if (!readAtCenter()) note("Pulsa el mapa para elegir un destino.", 2000);
@@ -302,7 +303,6 @@ click("wSkip", () => beginTour(max(route, pause) + 1));
 click("wExpand", () => $("full").click());
 $("wExpand").hidden = !document.fullscreenEnabled;
 $("wSound").innerHTML = mute;
-$("wEmblem").innerHTML = document.querySelector(".brand svg").outerHTML;
 
 dates.forEach((v, i) => {
   let b = document.createElement("button");

@@ -605,7 +605,10 @@
 
     ctx.fillStyle = '#8b462f';
     ctx.font = '700 15px "DM Sans", system-ui, sans-serif';
-    ctx.fillText('GASTEIZTORIA · ' + (lang === 'es' ? 'LA BIOGRAFÍA DE TU ESQUINA' : 'ZURE IZKINAREN BIOGRAFIA'), 44, 56);
+    ctx.fillText(lang === 'es' ? 'LA BIOGRAFÍA DE TU ESQUINA' : 'ZURE IZKINAREN BIOGRAFIA', 44, 56);
+    const logo = new Image(270, 50);
+    logo.src = '/logo.svg';
+    await logo.decode().then(() => ctx.drawImage(logo, W - 44 - 238, 36, 238, 44), () => {});
 
     ctx.fillStyle = '#122722';
     ctx.font = '600 38px Georgia, "Newsreader", serif';

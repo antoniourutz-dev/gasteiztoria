@@ -94,14 +94,19 @@ node probar.mjs
 
 ## La malla fotográfica de 2026
 
-geoEuskadi publica Vitoria-Gasteiz como 3D Tiles en `3d_tiles_VITORIA_2026`. `web/foto3d.mjs` pide al servicio las teselas que hacen falta para cada mirada, con un tope de memoria. El nivel más lejano (L6) va con la web, para que la ciudad aparezca enseguida y siga ahí si el servicio no responde.
+geoEuskadi publica Vitoria-Gasteiz como 3D Tiles en `3d_tiles_VITORIA_2026`. `web/foto3d.mjs` elige las teselas que hacen falta para cada mirada, con un tope de memoria. Las que más se usan van con la web, en `malla/`, comprimidas: el nivel más lejano (L6) de toda la ciudad, L4 donde hay edificios y L3 en el Casco y el Ensanche. Solo lo más cercano y las afueras se piden al servicio, así que la ciudad se ve aunque no responda.
 
 ```sh
-python3 fotogrametria.py directorio-de-datos     # índice de L6 a L2 y descarga de L6
-node fotogrametria.mjs directorio-de-datos/malla-L6   # fotogrametria.bin y las posiciones en el json
+python3 fotogrametria.py directorio-de-datos     # índice de L6 a L2 y descarga de las teselas propias
+npm install --no-save ktx2-encoder@0.6.0
+node fotogrametria.mjs directorio-de-datos       # malla/<número en el índice>.bin; admite repartir el trabajo
 ```
 
-`partir.mjs` reparte ese archivo en uno por tesela al compilar. En 1932, 1956, 1977 y 1991 la malla se recorta con la planta de los edificios que ya existían. Lo que se ve es el edificio de hoy, no su aspecto de entonces. La malla se tomó desde el aire: a pie de calle se deforma.
+- La geometría va en enteros con meshopt y la imagen en KTX2 (ETC1S). Una tesela L4 pasa de unos 700 KB a unos 220, y en la tarjeta gráfica ocupa entre cuatro y ocho veces menos, porque no hace falta descomprimirla. El navegador la adapta a cada tarjeta en un Web Worker con el transcodificador de Basis Universal que trae three.js.
+- El servicio oficial contesta por HTTP/1.1, con la geometría sin comprimir. Por eso conviene pedirle lo menos posible.
+- En 2025 la malla tapa todo el suelo, y la fotografía aérea de `web/tapiz.mjs` solo se pide si la malla tarda más de veinte segundos.
+
+`partir.mjs` copia las teselas al compilar. En 1932, 1956, 1977 y 1991 la malla se recorta con la planta de los edificios que ya existían. Lo que se ve es el edificio de hoy, no su aspecto de entonces. La malla se tomó desde el aire: a pie de calle se deforma.
 
 ## Las calles y el suelo
 

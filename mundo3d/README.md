@@ -96,11 +96,13 @@ Las superficies se guardan como imágenes comprimidas en `surfaceStore`. El moto
 
 La malla fotográfica de 2026 de geoEuskadi se ve bien desde el aire y deformada a pie de calle. Por eso el paseo no la dibuja: la usa para medir.
 
-- `tools/fachadas.py` endereza la malla sobre cada cara a la calle del plano, a 5 cm por píxel, quita la luz del día del vuelo y mide el alero, la línea del bajo, los miradores y los balcones. De 2.817 caras acepta 2.265; casi todas las rechazadas son medianeras. `tools/hitos.py` recorta con su volumen Santa María, San Miguel, San Vicente y San Pedro. `tools/suelo.py` saca el suelo de la ortofoto verdadera de 2025.
+- `tools/fachadas.py` endereza la malla sobre cada cara a la calle del plano, a 5 cm por píxel, quita la luz del día del vuelo y mide el alero, la línea del bajo, los miradores y los balcones. De 4.082 caras acepta 2.897; rechaza las medianeras y las que tienen huecos grandes sin fotografiar, que dibuja el motor. `tools/hitos.py` recorta con su volumen Santa María, San Miguel, San Vicente y San Pedro. `tools/suelo.py` saca el suelo de la ortofoto verdadera de 2025 y, en `suelo-clases.webp`, la distancia a cada calzada y a cada césped del plano de `laboratorio3d` (OpenStreetMap a través de Overture): con ella el sombreador dibuja asfalto, bordillo y hierba nítidos.
 - `sh mundo3d/tools/fachadas.sh` repite todo el proceso. Después de cambiarlo, volver a compilar.
 - `engine/real-facades.js` lo dibuja. Los bajos a menos de 58 m y las calles de menos de 8,5 m los construye el motor, con el color y la altura medidos, porque desde el aire esas zonas no se ven bien.
 - Las imágenes tienen una copia a media resolución para el móvil (`-m.webp`). Al volver a la vista aérea se sueltan de la memoria.
 - Desde 1888 los edificios que ya existían llevan su fachada de hoy. Cada iglesia aparece desde que tuvo su torre actual (`REAL_CHURCH`).
+- `tools/alrededores.py` completa la ciudad con `laboratorio3d/entorno.bin`. En `cercanos.json` van los 687 edificios que faltaban donde se puede andar y la época de construcción de 209 del plano; en `alrededores.bin`, las paredes, cubiertas, suelo y árboles que se ven hasta 7 km. Cada edificio aparece desde la época de su año en el catastro; los derribados antes de hoy no constan y faltan. Dentro del Casco ese año suele ser el de la rehabilitación, así que ahí no se usa.
+- `engine/outskirts.js` dibuja ese fondo y `engine/blocks.js` los bajos de los bloques recientes: escaparates con interior calculado en el sombreador, portales, persianas y garajes.
 - `?sinfotos` enseña el paseo sin estos datos, para comparar.
 - La autoría «Eusko Jaurlaritza / Gobierno Vasco. geoEuskadi» se ve en pantalla mientras se usan (`#wCredit`).
 

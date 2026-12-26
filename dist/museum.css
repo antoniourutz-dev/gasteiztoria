@@ -87,7 +87,6 @@
  #openSearch span,#openSearch kbd{display:none}
  #openSearch{padding:0;width:40px;border:0;margin:0}
  .mast .bar{gap:10px;width:95%}
- .mast .brand{font-size:29px;gap:5px}
  .mast .lang:before{margin-right:0}
 }
 @media(min-width:981px) and (max-width:1080px){#navigation a:first-child{display:none}}

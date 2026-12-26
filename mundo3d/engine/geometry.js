@@ -374,7 +374,7 @@ function form(x, z, rows, c, n = 9, t = 0) {
     last = [r, d];
   });
 }
-function ball(x, y, z, r, h, d, c, n = 7) {
+function ball(x, y, z, r, h, d, c, n = 7, t = 0) {
   form(
     x,
     z,
@@ -387,6 +387,7 @@ function ball(x, y, z, r, h, d, c, n = 7) {
     ],
     c,
     n,
+    t,
   );
 }
 function arch(x, y, z, w, h, b, col, t = 9, goth = false, fill = 0, glass = 0, n = 12) {

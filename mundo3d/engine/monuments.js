@@ -234,7 +234,7 @@ function tower(x, z, y = 0) {
 function tree(x, z, h) {
   at(x, z, 0, () => {
     const trunk = [transform[0], transform[4] + h * 0.68 * transform[5], transform[1]];
-    beam([0, 0, 0], [0.1, h * 0.72, 0], 0.22, 0x92745b, 7, 0.102, 6);
+    beam([0, 0, 0], [0.1, h * 0.72, 0], 0.22, 0x8d8272, 9, 0.102, 14);
     block(0, 0, 0.46, 0.46);
     for (let i = 0; i < 8; i++) {
       let a = i * 2.4,
@@ -242,7 +242,7 @@ function tree(x, z, h) {
         v = h * (0.64 + rnd() * 0.3),
         X = r * cos(a),
         Z = r * sin(a);
-      beam([0, h * 0.39, 0], [X, v, Z], 0.08, 0x705238, 5, 0.04);
+      beam([0, h * 0.39, 0], [X, v, Z], 0.08, 0x857a69, 6, 0.04, 14);
       for (let j = 0; j < 10; j++) {
         let p = (0.21 + rnd() * 0.12) * h;
         at(X + (rnd() - 0.5) * r, Z + (rnd() - 0.5) * r, rnd() * PI, () => {

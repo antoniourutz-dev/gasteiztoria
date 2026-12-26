@@ -93,32 +93,14 @@
 }
 #walk .logo {
   margin-right: auto;
-  display: flex;
-  gap: 12px;
-  align-items: center;
   filter: drop-shadow(0 1px 5px #0519195e);
   pointer-events: none;
 }
-#walk .logo svg {
-  width: 51px;
-  height: 51px;
-  stroke-width: 1.95;
-}
-#walk .logo b {
-  display: block;
-  font: 550 clamp(21px, 1.9vw, 36px)/1.07 var(--s);
-  letter-spacing: -0.04em;
-}
-#walk .logo span,
 .tran {
   display: block;
   font: 670 10px/1.45 DM;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-}
-#walk .logo span {
-  margin-top: 5px;
-  color: #ffe4b2;
 }
 #walk .dock {
   position: absolute;
@@ -529,13 +511,6 @@
     padding: 0;
     width: 44px;
   }
-  #walk .logo svg {
-    width: 40px;
-    height: 40px;
-  }
-  #walk .logo {
-    gap: 7px;
-  }
   #walk .line {
     gap: 6px;
   }
@@ -546,17 +521,6 @@
 @media (max-width: 660px) {
   #walk {
     --pd: 16px;
-  }
-  #walk .logo b {
-    font-size: 20px;
-  }
-  #walk .logo span {
-    font-size: 8px;
-    letter-spacing: 0.1em;
-    margin-top: 2px;
-  }
-  #walk .logo svg {
-    display: none;
   }
   #walk .bar {
     gap: 5px;
@@ -669,12 +633,6 @@
   }
 }
 @media (max-width: 389px) {
-  #walk .logo b {
-    font-size: 16px;
-  }
-  #walk .logo span {
-    display: none;
-  }
   #walk .acts .glass:not(#wGo) {
     width: 33px !important;
   }
@@ -689,7 +647,6 @@
   #walk .bar {
     top: 10px;
   }
-  #walk .logo span,
   #walk #wHint {
     display: none;
   }
@@ -745,7 +702,6 @@
     display: none;
   }
 }
-
 #airNote {
   pointer-events: none;
   position: absolute;
@@ -791,9 +747,6 @@
   }
 }
 @media (max-width: 365px) {
-  #walk .logo b {
-    font-size: 14px;
-  }
   #walk .bar {
     gap: 3px;
   }
@@ -1240,7 +1193,6 @@
     max-width: 67vw;
   }
 }
-
 #wd .docCol {
   flex: 1 1 270px;
   min-width: 0;

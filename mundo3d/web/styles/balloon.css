@@ -36,6 +36,9 @@ body.ballooning #searchBtn {
 body.ballooning #stage > header {
   z-index: 5;
 }
+body.ballooning .gt-logo {
+  filter: brightness(0) invert(1) drop-shadow(0 1px 8px #0c1f1b99);
+}
 body.ballooning .brand {
   color: #fffaf0;
   text-shadow: 0 1px 10px #0c1f1bb3;
@@ -249,9 +252,6 @@ body.ballooning .lang-switch button[aria-pressed="true"] {
   }
   #balloon #gView {
     padding: 0;
-  }
-  body.ballooning .brand div {
-    font-size: 19px;
   }
   body.ballooning #layersTxt {
     display: none;

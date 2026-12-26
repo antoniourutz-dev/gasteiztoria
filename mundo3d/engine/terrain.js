@@ -71,7 +71,13 @@ function zone(x, z) {
 function unbuilt(x, z, s) {
   if (epoch >= 4 && epoch <= 10 && x > 118 && x < 207 && z > 220 && z < 325) return false;
   if (epoch < 2) return !((abs(x - 17) < 4 && abs(z + 134) < 39) || (abs(x - 17) < 30 && abs(z + 131) < 3));
-  return epoch < floor(zone(x + s * 0.5, z + s * 0.5) / 4);
+  const since = floor(zone(x + s * 0.5, z + s * 0.5) / 4);
+  // Fuera de las murallas el plano no distingue: decide la edad de los edificios de alrededor.
+  if (since === 5 && epoch >= 5 && epoch < 15) {
+    const code = plainCode(x + s * 0.5, z + s * 0.5);
+    if (code >= 0) return !(code & 15) || (code & 15) > epoch;
+  }
+  return epoch < since;
 }
 const wild = (x, z) => unbuilt(floor(x / 3) * 3, floor(z / 3) * 3, 3);
 function openField(x, z, r) {

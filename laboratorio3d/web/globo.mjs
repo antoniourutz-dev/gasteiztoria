@@ -29,8 +29,8 @@ void main(){
 }`
 
 function lienzo(w,h,draw){
-  const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h)
-  const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=4;return t
+  const c=document.createElement('canvas');c.width=w;c.height=h
+  const t=new T.CanvasTexture(c);draw(c.getContext('2d'),w,h,t);t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=4;return t
 }
 // Azar repetible: el mismo cielo en cada visita.
 const azar=(s=>()=>(s=(s*16807)%2147483647)/2147483647)(4217)
@@ -44,7 +44,7 @@ const mimbre=()=>lienzo(256,256,(x,w,h)=>{
   }
   for(let c=0;c<8;c++){x.fillStyle='#2c1a0c66';x.fillRect(c*32+27,0,3,h)}
 })
-const tela=()=>lienzo(1024,512,(x,w,h)=>{
+const tela=()=>lienzo(1024,512,(x,w,h,t)=>{
   // Dieciséis gajos crudos y verdes con una faja dorada, los colores de la web.
   for(let i=0;i<16;i++){
     const u=i*w/16;x.fillStyle=i%2?'#e9dfc4':'#24493f';x.fillRect(u,0,w/16+1,h)
@@ -52,9 +52,10 @@ const tela=()=>lienzo(1024,512,(x,w,h)=>{
     x.fillStyle=g;x.fillRect(u,0,w/16+1,h)
   }
   x.fillStyle='#c9974a';x.fillRect(0,h*.44,w,h*.13);x.fillStyle='#9b3f22';x.fillRect(0,h*.425,w,h*.018);x.fillRect(0,h*.567,w,h*.018)
-  x.fillStyle='#24493f';x.font='600 46px Georgia,serif';x.textAlign='center'
-  for(let i=0;i<2;i++)x.fillText('GASTEIZTORIA',w*(i+.5)/2,h*.532)
   x.strokeStyle='#0000001f';for(let v=0;v<h;v+=34){x.beginPath();x.moveTo(0,v);x.lineTo(w,v);x.stroke()}
+  // El logotipo de la web, dos veces alrededor de la faja; llega un instante después que la tela.
+  const l=new Image(270,50);l.src='/logo.svg'
+  l.decode().then(()=>{for(let i=0;i<2;i++)x.drawImage(l,w*(i+.5)/2-137,h*.4545,274,51);t.needsUpdate=true},()=>{})
 })
 const vapor=()=>lienzo(256,256,(x,w)=>{
   const im=x.createImageData(w,w),n=24,g=Array.from({length:n*n},azar)

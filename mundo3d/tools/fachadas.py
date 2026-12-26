@@ -201,7 +201,11 @@ def segunda(q):
     H, W = ok.shape
     y = hi - (np.arange(H) + 0.5) * PASO
     sobre = m["dentro"] & (y[:, None] > max(g) + 3.2)
-    if sobre.sum() < 60 or m["alero"] - np.mean(g) < 3 or (ok & sobre).sum() < 0.66 * sobre.sum():
+    if sobre.sum() < 60 or m["alero"] - np.mean(g) < 3 or (ok & sobre).sum() < 0.8 * sobre.sum():
+        return None
+    # Un hueco grande rellenado se ve como una mancha: mejor la fachada dibujada que esa.
+    faltan, cuantos = nd.label((sobre & ~ok)[::4, ::4])
+    if cuantos and np.bincount(faltan.ravel())[1:].max() * 16 > 0.13 * sobre.sum():
         return None
     a, ref = aclara(c, ok, m["dentro"])
     t = T[int(rumbo(A, C) / 5) % 72]
@@ -303,7 +307,7 @@ def pinta(q):
 def main(indice, cache, terreno, trabajo, salida):
     t = time.time()
     D = json.load(open(os.path.join(DATOS, "city.json")))
-    B = D["B"]
+    B = D["B"] + json.load(open(os.path.join(DATOS, "cercanos.json")))["edificios"]
     motor = open(os.path.join(AQUI, "..", "engine", "terrain.js")).read()
     iglesias = {int(n) for n in re.findall(r"(\d{5,})\s*:", motor[motor.index("const churchT") : motor.index("squares = [")])}
     caras = [(b, k, b["p"][k], b["p"][(k + 1) % len(b["p"])], os.path.join(trabajo, f"{b['i']}_{k}.npz")) for b in B if b["i"] not in iglesias for k, _ in b["f"]]
@@ -325,10 +329,12 @@ def main(indice, cache, terreno, trabajo, salida):
         F.sort(key=lambda f: (f["i"], f["k"]))
         hojas = reparte(F)
         G = list(p.imap_unordered(pinta, [(n, h, salida) for n, h in enumerate(hojas)]))
-    lado = 8
-    lejos = np.zeros((-(-len(hojas) // lado) * 512, lado * 512, 4), np.uint8)
+    # La lámina general no pasa de 4096 px de alto: es lo que admite cualquier móvil.
+    lado = 10
+    celda = min(512, 4096 // lado, 4096 // -(-len(hojas) // lado))
+    lejos = np.zeros((-(-len(hojas) // lado) * celda, lado * celda, 4), np.uint8)
     for n, im, _ in G:
-        lejos[n // lado * 512 : (n // lado + 1) * 512, n % lado * 512 : (n % lado + 1) * 512] = im
+        lejos[n // lado * celda : (n // lado + 1) * celda, n % lado * celda : (n % lado + 1) * celda] = Image.fromarray(im).resize((celda, celda), Image.LANCZOS)
     Image.fromarray(lejos).save(os.path.join(salida, "lejos.webp"), quality=70, method=5, alpha_quality=50)
     calles = Calles(B)
     cm = lambda v: int(round(v * 100))

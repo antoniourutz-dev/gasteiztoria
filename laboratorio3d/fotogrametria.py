@@ -2,20 +2,20 @@
 
 Uso: python3 fotogrametria.py directorio-de-datos
 Recorre el árbol del servicio y escribe fotogrametria.json: de cada tesela, su dirección, la tesela que la contiene y su caja
-en metros. Descarga además el nivel L6, el que cubre toda la ciudad, y pasa sus texturas a WebP; fotogrametria.mjs lo empaqueta.
+en metros. Descarga además las teselas que viajan con la web: L6 en toda la ciudad, L4 donde hay edificios y L3 en el Casco y el
+Ensanche. fotogrametria.mjs las comprime.
 Fuente: Eusko Jaurlaritza / Gobierno Vasco. geoEuskadi.
 """
 import concurrent.futures as cf
-import io
 import json
+import math
 import struct
 import sys
 import time
 import urllib.parse
 import urllib.request
+import zlib
 from pathlib import Path
-
-from PIL import Image
 
 SERVICIO = 'https://www.geo.euskadi.eus/server/rest/services/3d_tiles_VITORIA_2026/3DTilesServer/'
 X, Y, Z = 526750, 4743800, 510
@@ -66,9 +66,23 @@ def abrir(entry):
     return rows, later
 
 
+def elegir(table):
+    """Teselas propias: las que alojan bastantes edificios de entorno.bin, y todas las del centro."""
+    raw = zlib.decompress((HERE / 'entorno.bin').read_bytes())
+    size = struct.unpack('<I', raw[:4])[0]
+    rings = json.loads(raw[4:4 + size])['anillos']
+    flat = struct.unpack(f'<{rings * 2}i', raw[4 + size:4 + size + rings * 8])
+    points = list(zip(flat[::2], flat[1::2]))
+    for i, path in enumerate(table['rutas']):
+        x, _, z, w, _, d = table['caja'][i * 6:i * 6 + 6]
+        level, far = path[:2], math.hypot(x, z) / 10
+        if level == 'L6' or level in ('L4', 'L3') and far < 900 or level == 'L4' and sum(
+                abs(p[0] - x) < w and abs(p[1] - z) < d for p in points) >= 30:
+            yield path
+
+
 def main():
-    folder = Path(sys.argv[1]) / 'malla-L6'
-    folder.mkdir(parents=True, exist_ok=True)
+    folder = Path(sys.argv[1])
     rows, queue = {}, [(SERVICIO + 'tileset.json', [0, 0, 0], None)]
     with cf.ThreadPoolExecutor(12) as pool:
         while queue:
@@ -80,23 +94,23 @@ def main():
                 queue += [e for e in later if int(e[0][len(SERVICIO) + 1]) > 2]
         paths = sorted(rows, key=lambda p: (-rows[p][0], p))
         number = {p: i for i, p in enumerate(paths)}
-        bases = [p for p in paths if rows[p][0] == 6]
-        blobs = list(pool.map(lambda p: pedir(SERVICIO + p + '.glb'), bases))
     dm = lambda v: round(v * 10)
     table = dict(servicio=SERVICIO, rutas=paths, padre=[number.get(rows[p][1], -1) for p in paths],
                  # Origen de cada tesela y caja, en decímetros: x al este, z al sur, y sobre la cota de 510 m.
                  origen=[v for p in paths for o in [rows[p][4]] for v in (dm(o[0] - X), dm(o[2] - Z), dm(Y - o[1]))],
                  caja=[v for p in paths for c, h in [rows[p][2:4]] for v in (dm(c[0] - X), dm(c[2] - Z), dm(Y - c[1]), dm(h[0]) + 1, dm(h[2]) + 1, dm(h[1]) + 1)])
     (HERE / 'fotogrametria.json').write_text(json.dumps(table, separators=(',', ':')))
-    for path, blob in zip(bases, blobs):
-        size = struct.unpack('<I', blob[12:16])[0]
-        model = json.loads(blob[20:20 + size])
-        view = model['bufferViews'][model['images'][0]['bufferView']]
-        start = 28 + size + view.get('byteOffset', 0)
-        name = path.split('/')[-1]
-        (folder / (name + '.glb')).write_bytes(blob)
-        Image.open(io.BytesIO(blob[start:start + view['byteLength']])).convert('RGB').save(folder / (name + '.webp'), quality=66, method=6)
-    print({n: sum(r[0] == n for r in rows.values()) for n in NIVELES}, len(bases), sum(map(len, blobs)))
+    own = list(elegir(table))
+
+    def bajar(path):
+        file = folder / path[:2] / (path.split('/')[-1] + '.glb')
+        file.parent.mkdir(parents=True, exist_ok=True)
+        if not file.exists():
+            file.write_bytes(pedir(SERVICIO + path + '.glb'))
+        return file.stat().st_size
+
+    with cf.ThreadPoolExecutor(5) as pool:
+        print({n: sum(r[0] == n for r in rows.values()) for n in NIVELES}, len(own), 'teselas propias', sum(pool.map(bajar, own)), 'bytes')
 
 
 if __name__ == '__main__':

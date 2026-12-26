@@ -112,8 +112,8 @@ def publish(out, rows):
         alt = 'eu' if es else 'es'
         snippets[lang]={k:card(k,v,lang,aliases.get(k)) for k,v in data.items()}
         page=[f'<!doctype html><html lang="{lang}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">',
-              f'<title>{title} · Gasteiztoria</title><link rel="stylesheet" href="/toponimia.css"><style>{PAGE}</style>',
-              f'<body id="top"><header><a href="/?lang={lang}#bilduma">← Gasteiztoria</a>',
+              f'<title>{title} · Gasteiztoria</title><link rel="stylesheet" href="/tokens.css"><link rel="stylesheet" href="/toponimia.css"><style>{PAGE}</style>',
+              f'<body id="top"><header><a href="/?lang={lang}#bilduma"><img class="gt-logo" src="/logo.svg" width="189" height="35" alt="Gasteiztoria"></a>',
               f'<a id="other" hreflang="{alt}" href="/toponimia-{alt}">'+('Euskara' if es else 'Castellano')+'</a></header>',
               f'<main><h1>{title}</h1><nav>']
         for group,names in GROUPS.items():

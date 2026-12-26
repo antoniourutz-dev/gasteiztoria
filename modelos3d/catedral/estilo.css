@@ -46,8 +46,7 @@ dialog h2{font-size:32px}dialog h3{margin:18px 0 4px;font-size:18px}dialog p,dia
 .seguir{display:flex;flex-wrap:wrap;gap:8px;padding:0!important;list-style:none}
 .seguir a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:var(--gt-r-pill);background:var(--gt-surface);color:var(--ink);text-decoration:none}
 .seguir a:hover{border-color:var(--red);color:var(--red)}
-.marca img{filter:brightness(0) invert(1)}
-@media(max-width:760px){.marca{margin-bottom:2px;font-size:14px}.marca img{width:24px;height:24px}#tools{top:74px}#north{top:180px}#load{top:182px}#views{display:contents}.idioma{position:fixed;right:12px;top:12px;min-height:40px}#yr{min-width:0;font-size:42px}#ctl button{padding:0 11px}#ctl #play{min-width:88px}}
+@media(max-width:760px){.marca{margin-bottom:4px}#tools{top:74px}#north{top:180px}#load{top:182px}#views{display:contents}.idioma{position:fixed;right:12px;top:12px;min-height:40px}#yr{min-width:0;font-size:42px}#ctl button{padding:0 11px}#ctl #play{min-width:88px}}
 @media(max-width:350px){#yr{font-size:32px}#today{display:none}}
 @media(min-width:761px){#tools div:first-child,#views{max-width:none;flex-wrap:nowrap}}
 @media(min-width:761px) and (max-width:1180px){header{max-width:36vw}#tools button,.idioma{padding:0 10px;font-size:14px}}

@@ -213,7 +213,9 @@ function createSunPass(existing) {
   const flat = g.TEXTURE_2D,
     bank = g.TEXTURE_2D_ARRAY;
   const photo = createRealFacades(g, link, light);
-  let photoOn = false;
+  const outskirts = createOutskirts(g, link, light);
+  let photoOn = false,
+    farOn = false;
   function texture(target, unit, filter, wrap = g.CLAMP_TO_EDGE) {
     const t = g.createTexture();
     g.activeTexture(g.TEXTURE0 + unit);
@@ -607,6 +609,7 @@ function createSunPass(existing) {
       return true;
     });
     if (people) drawPeople(people);
+    if (farOn && k) outskirts.depth(use, M, C);
     if (photoOn) {
       use(photo.depth, { photo: 12, depthOnly: 1, cascade: M, cascadeCentre: C });
       photo.draw(photo.depth.u, (n) => {
@@ -710,6 +713,7 @@ function createSunPass(existing) {
     }
     bind(0, bank, albedo);
     bind(1, bank, relief2);
+    if (photo.lawns !== lawnSeen && revision === staticVersion) grassNow();
     let fresh = false;
     if (revision !== staticVersion) {
       packet(staticVBO, 0, solid, false);
@@ -758,6 +762,9 @@ function createSunPass(existing) {
       $("wCredit").hidden = !photoOn;
       if (epoch < REAL_SINCE) photo.empty();
     }
+    const near = farOn;
+    farOn = outskirts.ready;
+    if (farOn !== near) fresh = true;
     // Las sombras lejanas y el mapa de cubiertas solo cambian con la escena o con el sol.
     const key = L.map((x) => x.toFixed(3)).join() + staticVersion + "/" + (photoOn ? photo.revision : 0);
     if (fresh || key !== shadowKey) {
@@ -804,6 +811,7 @@ function createSunPass(existing) {
     const electric = epoch >= 10;
     const look = {
       paving: 13,
+      pavingKind: 14,
       pavingGrid: photo.ground(13),
       ...view,
       depthOnly: 0,
@@ -859,6 +867,7 @@ function createSunPass(existing) {
       use(photo.program, { ...look, photo: 12 });
       photo.draw(photo.program.u, (n) => !photo.outside(n));
     }
+    if (farOn) outskirts.draw(use, look, planes, eye);
     if (tufts) {
       g.bindVertexArray(grassVAO);
       use(pass.grass, {
@@ -991,7 +1000,8 @@ function createSunPass(existing) {
   const bladeVBO = g.createBuffer(),
     tuftVBO = g.createBuffer(),
     grassVAO = g.createVertexArray();
-  let tufts = 0;
+  let tufts = 0,
+    lawnSeen = false;
   g.bindVertexArray(grassVAO);
   g.bindBuffer(g.ARRAY_BUFFER, bladeVBO);
   g.bufferData(g.ARRAY_BUFFER, new Float32Array(blades), g.STATIC_DRAW);
@@ -1006,7 +1016,9 @@ function createSunPass(existing) {
     const data = [],
       R = light ? 18 : 30,
       gap = light ? 0.36 : 0.23;
-    if (!annex() && openField(baseX, baseZ, R)) {
+    lawnSeen = photo.lawns;
+    const lawns = lawnSeen && [-R, -R / 2, 0, R / 2, R].some((i) => [-R, -R / 2, 0, R / 2, R].some((j) => photo.lawn(baseX + i, baseZ + j)));
+    if (!annex() && (lawns || openField(baseX, baseZ, R))) {
       const near = polys.filter((b) => distanceFrom(b.x, b.z) < b.r + R);
       for (let i = floor((baseX - R) / gap); i < (baseX + R) / gap; i++)
         for (let j = floor((baseZ - R) / gap); j < (baseZ + R) / gap; j++) {
@@ -1015,7 +1027,7 @@ function createSunPass(existing) {
           const x = (i + h) * gap,
             z = (j + k) * gap,
             d = distanceFrom(x, z);
-          if (d > R || h * 1.15 < d / R - 0.35 || !wild(x, z)) continue;
+          if (d > R || h * 1.15 < d / R - 0.35 || !(wild(x, z) || (lawns && photo.lawn(x, z)))) continue;
           if (near.some((b) => contains(b, x, z, 0.1)) || blocks.some((b) => x > b[0] && x < b[2] && z > b[1] && z < b[3]))
             continue;
           data.push(x, grade(x, z) - 0.02, z, (0.08 + 0.16 * h * k + (h > 0.96 ? 0.18 : 0)) * (1 - 0.35 * (d / R)));
@@ -1033,5 +1045,5 @@ function createSunPass(existing) {
   g.enableVertexAttribArray(0);
   g.vertexAttribPointer(0, 2, g.FLOAT, false, 0, 0);
   g.bindVertexArray(null);
-  return { draw, upload: uploadLayer, software, context: g, photo };
+  return { draw, upload: uploadLayer, software, context: g, photo, outskirts };
 }

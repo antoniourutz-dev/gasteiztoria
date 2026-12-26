@@ -181,11 +181,11 @@ def frame(lang,slug,title,summary,body,image='',family='records',route_return=Fa
 <meta property="og:title" content="{title}"><meta property="og:description" content="{summary}">
 <meta property="og:url" content="{canonical}"><meta property="og:locale" content="{locale}"><meta property="og:type" content="{'article' if slug and family not in ('walks','councils','notebooks') else 'website'}">{meta}
 <meta name="twitter:card" content="{tw_card}">
-<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/tokens.css"><link rel="stylesheet" href="/toponimia.css">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icono-180.png"><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/tokens.css"><link rel="stylesheet" href="/toponimia.css">
 <link rel="stylesheet" href="/records.css"><script defer src="/pillars.js"></script><script defer src="/global-search.js"></script><script defer src="/evidence.js"></script>{return_script}{jsonld_tag(ld_json)}
 </head><body class="record-page">
 <a href="#content" class="jump">{t('Saltar al contenido','Edukira joan')}</a>
-<header><div class="record-bar"><a class="wordmark" href="/?lang={lang}#hasiera"><img src="/favicon.svg" width="38" height="38" alt="">Gasteiztoria</a>
+<header><div class="record-bar"><a class="wordmark" href="/?lang={lang}#hasiera"><img class="gt-logo" src="/logo.svg" width="189" height="35" alt="Gasteiztoria"></a>
 <nav id="navigation" aria-label="{t('Navegación','Nabigazioa')}">{nav(lang)}</nav>
 <div class="record-actions"><button type="button" class="gt-search-trigger" data-global-search aria-label="{t('Buscar en Gasteiztoria','Bilatu Gasteiztorian')}" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><span>{t('Buscar','Bilatu')}</span><kbd>Ctrl K</kbd></button><a class="switch" hreflang="{other}" lang="{other}" href="{urls[other]}">{t('Euskara','Castellano')}</a></div></div></header>
 <main id="content">{body}</main></body></html>
