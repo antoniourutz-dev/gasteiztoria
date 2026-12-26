@@ -8,6 +8,9 @@ import {calles} from './calles.mjs'
 import {marks} from './sol.mjs'
 import {PRIMERA} from './entorno.mjs'
 import {globo} from './globo.mjs'
+import {foto3d} from './foto3d.mjs'
+import {huellas,recuadros,suelos} from './tapiz.mjs'
+import {rotulos} from './rotulos.mjs'
 
 const NOVENTA=9 // 1888: primera época con edificios del catastro
 const CENTRO=[.28,.33,.4,.4] // parte de la imagen aérea con segunda textura
@@ -81,8 +84,9 @@ export async function ciudad(canvas,{base,paseo,G,fotos,capas,aviso}){
   worker.addEventListener('message',({data})=>{
     if(data.censo||data.zona||data.censado){censar(data);return}
     if(data.suelo)return
+    if(data.plano){finas.dibujar(data.plano);return}
     const k=data.n+(data.foto?'f':''),group=new T.Group()
-    const vista={foto:{value:blank},fotoCentro:{value:blank},marcoCentro:{value:new T.Vector4(...CENTRO)},fotoK:{value:0},fotoGris:{value:+(data.n<13&&data.n>9)}}
+    const vista={foto:{value:blank},fotoCentro:{value:blank},marcoCentro:{value:new T.Vector4(...CENTRO)},fotoK:{value:0},fina0:{value:blank},fina1:{value:blank},marcoF0:{value:new T.Vector3(0,0,1)},marcoF1:{value:new T.Vector3(0,0,1)},finaK:{value:0},hundir:{value:0},fotoGris:{value:+(data.n<13&&data.n>9)}}
     const velo={velo:{value:1}}
     const g=new T.BufferGeometry()
     g.setAttribute('position',base3.attributes.position);g.setAttribute('normal',base3.attributes.normal);g.setIndex(base3.index)
@@ -107,6 +111,9 @@ export async function ciudad(canvas,{base,paseo,G,fotos,capas,aviso}){
   })
 
   // Edificios medidos: un solo juego de vértices y un índice por época.
+  // La ciudad real en 3D y las fotografías aéreas finas llegan después, sin frenar la maqueta.
+  const finas=suelos(renderer,aviso),huella=huellas(renderer);let real=null,pedida=false
+  function pedirReal(){if(!pedida){pedida=true;foto3d({scene,renderer,base,aviso}).then(m=>{real=m;aviso(true)}).catch(e=>console.error(e))}}
   const tiles=[],partes=[],monuments=[],medido=materia({lineal:true,piezas:true})
   const refs=records.flatMap(r=>(r.refs||[]).map(k=>[k,r])),prefijos=records.flatMap(r=>(r.prefijos||[]).map(k=>[k,r]))
   const singular=ref=>refs.find(([k])=>k===ref)?.[1]||prefijos.find(([k])=>ref.startsWith(k))?.[1]
@@ -152,6 +159,8 @@ export async function ciudad(canvas,{base,paseo,G,fotos,capas,aviso}){
     pedido=true
     leer(base,'entorno.bin').then(b=>worker.postMessage({entorno:b,singulares:records.flatMap(r=>r.censo||[])},[b])).catch(e=>{console.error(e);completo=true})
   }
+  let calles_=false
+  function pedirPlano(){if(!calles_){calles_=true;leer(base,'plano.bin').then(b=>worker.postMessage({plano:b},[b])).catch(console.error)}}
   let avisada=0
   function censar(data){
     if(data.censo){censo=data.censo;return}
@@ -227,6 +236,7 @@ export async function ciudad(canvas,{base,paseo,G,fotos,capas,aviso}){
   world.luz(fecha.dia,fecha.min)
   let dirty=true,noche=0
   const luzFija=[0,0]
+  const hoyMismo=n=>n===14,o3d={h:1}
   function lado(n,sol,cam,d,quick){
     pedir(n)
     const e=eras.get(key(n))||[...eras.values()].find(e=>e.shown?.[sol])||null
@@ -235,28 +245,54 @@ export async function ciudad(canvas,{base,paseo,G,fotos,capas,aviso}){
     e.used=performance.now()
     const cubre=capas(e.n),im=cubre&&imagen(e.n),k=im?.62+.35*suave(240,640,cam.span)*(e.n<10?.7:1):0
     e.vista.fotoK.value=k;if(im){e.vista.foto.value=im[0];e.vista.fotoCentro.value=im[1]}
-    const via=im&&e.n>9?1-suave(300,800,cam.span):im?0:1
-    e.velo.velo.value=via*.8+.2*+!im;e.flats.visible=via>.02
     const year=anios[e.n]===2025?2026:anios[e.n]
     uniformes.anio.value=year;uniformes.rebaja.value=year===2026?0:1
     const cat=e.n>=NOVENTA,near=cam.span<1500,[mx,mz]=aMetros(cam.x,cam.z)
+    // Recuadros que siguen a la mirada, para la fotografía aérea y para la huella de los edificios.
+    const marcos=recuadros(cam.vuelo?target.x:cam.x,cam.vuelo?target.z:cam.z,(cam.vuelo?d*.9:cam.span*.66)*1.06)
+    const fina=finas.hay(e.n)?finas.pintar(sol,e.n,marcos,cubre):null
+    e.vista.finaK.value=+!!fina
+    if(fina)for(const q of[0,1]){e.vista['fina'+q].value=fina.rt[q].texture;e.vista['marcoF'+q].value.copy(fina.marcos[q])}
+    if(fina&&im&&e.n>9)e.vista.fotoK.value=1
     for(const t of tiles){
-      t.mesh.visible=cat
+      t.activa=t.mesh.visible=cat
       if(!cat)continue
       const g=t.mesh.geometry=indice(t,e.n),full=near&&Math.hypot(t.x-mx,t.z-mz)<cam.span*.6+330
       g.setDrawRange(0,full?g.userData.todo:g.userData.cuerpo)
     }
-    if(cat)pedirCenso()
+    if(cat){pedirCenso();pedirPlano()}
     for(const t of zonas){
       let k=0;while(k<t.anios.length&&t.anios[k]<=(year===2026?9999:year))k++
-      t.mesh.visible=cat&&k>0;if(t.mesh.visible)t.mesh.geometry.setDrawRange(0,t.fines[k-1])
+      t.activa=t.mesh.visible=cat&&k>0;if(t.mesh.visible)t.mesh.geometry.setDrawRange(0,t.fines[k-1])
     }
-    for(const m of monuments)m.visible=m.userData.ficha.nace<=year
+    for(const m of monuments)m.userData.activa=m.visible=m.userData.ficha.nace<=year
+    // Imagen real: hoy, la malla entera; antes, solo los edificios que siguen en pie desde entonces.
+    const quiere=cat&&cubre;if(quiere)pedirReal()
+    // San Pedro, San Miguel y demás hitos son hoy como en 1932; la Catedral Nueva, desde que se acabó en 1969.
+    const real_=m=>!m.userData.propia||m.userData.ficha.id==='santa'&&e.n>=10||m.userData.ficha.id==='nueva'&&e.n>=12
+    let pleno=false,encima=false
+    if(real){
+      if(quiere){
+        if(!hoyMismo(e.n)){
+          const planta=new Set([...tiles,...zonas].map(t=>t.mesh));for(const m of monuments)if(real_(m))planta.add(m)
+          const h=huella(sol,scene,marcos,e.n+'|'+tiles.length+'|'+zonas.length+'|'+monuments.length+'|'+uniformes.elegida.value,uniformes.elegida.value,planta)
+          h.rt.forEach((t,q)=>{real.huella['huella'+q].value=t.texture;real.huella.marcoH.value[q].copy(h.marcos[q])})
+        }
+        encima=real.ver(camera,o3d.h,{recorte:!hoyMismo(e.n),vieja:e.n<13?.12:0});pleno=encima&&hoyMismo(e.n)
+      }else real.quitar()
+    }
+    uniformes.encoge.value=encima&&!pleno?.35:0;uniformes.sobrio.value=encima&&!pleno?.42:0
+    e.vista.hundir.value=pleno?14:0
+    e.solids.visible=e.trees.visible=!pleno
+    if(encima)for(const m of monuments)if(real_(m))m.visible=false
+    if(pleno)for(const m of [...tiles.map(t=>t.mesh),...zonas.map(t=>t.mesh),...monuments])m.visible=false
+    const via=pleno?0:im&&e.n>9?1-suave(300,800,cam.span):im?0:1
+    e.velo.velo.value=via*.8+.2*+!im;e.flats.visible=via>.02&&!fina
     if(hoy){
-      hoy.parent.visible=e.n===14;hoy.tram.visible=cam.span<1500
+      hoy.parent.visible=e.n===14&&!pleno;hoy.tram.visible=cam.span<1500
       hoy.poolsMesh.visible=noche>.03;hoy.poolsMesh.material.opacity=noche*.64
     }
-    const stamp=e.n+'|'+tiles.length+'|'+zonas.length+'|'+monuments.length+'|'+!!hoy+'|'+cubre
+    const stamp=e.n+'|'+tiles.length+'|'+zonas.length+'|'+monuments.length+'|'+!!hoy+'|'+cubre+(pleno?real.firma():'')
     world.sombra(target,cam.vuelo?d:Math.min(d*.8,cam.span*.86),{sol,forzar:dirty||luzFija[sol]!==stamp,margen:cam.vuelo?.2:quick?.4:.06})
     luzFija[sol]=stamp
     return e.n
@@ -269,7 +305,7 @@ export async function ciudad(canvas,{base,paseo,G,fotos,capas,aviso}){
     const dpr=cam.vuelo?Math.min(devicePixelRatio,2,Math.sqrt(cam.vuelo.pixeles/(w*h))):high?Math.min(devicePixelRatio,movil?1.7:2,Math.sqrt(5200000/(w*h))):Math.min(devicePixelRatio,1,Math.sqrt(1500000/(w*h)))
     if(renderer.getPixelRatio()!==dpr)renderer.setPixelRatio(dpr)
     renderer.getSize(size);if(size.x!==w||size.y!==h)renderer.setSize(w,h,false)
-    const d=encuadrar(cam,w,h),shown={}
+    const d=encuadrar(cam,w,h),shown={};o3d.h=h
     nave.ver(cam.vuelo,camera)
     renderer.info.autoReset=false;renderer.info.reset()
     if(split){
@@ -289,9 +325,11 @@ export async function ciudad(canvas,{base,paseo,G,fotos,capas,aviso}){
   await ready
   // Las dos catedrales, con cada fase en su fecha. Santa María es la misma malla que en la página del Casco Viejo.
   for(const id in obras){
-    const m=malla(obras[id],materia({vida:true}));m.customDepthMaterial=sombraVida()
+    const m=malla(obras[id],materia({vida:true}));m.customDepthMaterial=sombraVida();m.userData.propia=true
     m.userData.ficha=records.find(r=>r.id===id);metros.add(m);monuments.push(m)
   }
+  let nombres=null
+  leer(base,'rotulos.json','json').then(d=>{nombres=rotulos(d,ground);aviso(true)}).catch(console.error)
   medir().catch(e=>{console.error(e);aviso(true)})
   return {
     height:ground,draw,
@@ -299,6 +337,13 @@ export async function ciudad(canvas,{base,paseo,G,fotos,capas,aviso}){
     project(cam,w,h,x,z,dh=0){
       encuadrar(cam,w,h);v.set(x,ground(x,z)+dh,z).project(camera)
       return [(v.x+1)*w/2,(1-v.y)*h/2,v.z]
+    },
+    // Nombres de calle de la última vista dibujada.
+    rotular(lienzo,{lang,evitar}){
+      if(!last||!nombres)return 0
+      const {w,h,cam,year}=last,d=encuadrar(cam,w,h)
+      return nombres(lienzo,camera,{w,h,lang,evitar,dpr:Math.min(devicePixelRatio,2),anio:anios[year]===2025?2026:anios[year],
+        span:cam.vuelo?d*1.5:cam.span,x:cam.vuelo?target.x:cam.x,z:cam.vuelo?target.z:cam.z})
     },
     // El búfer de WebGL no se conserva entre fotogramas: se repinta justo antes de copiarlo.
     copia(to){
@@ -314,7 +359,7 @@ export async function ciudad(canvas,{base,paseo,G,fotos,capas,aviso}){
       ray.setFromCamera({x:2*px/w-1,y:1-2*py/h},camera)
       const e=[...eras.values()].find(e=>e.group.visible)
       if(!e)return null
-      const hit=ray.intersectObjects([e.floor,e.solids,...tiles.map(t=>t.mesh),...zonas.map(t=>t.mesh),...monuments].filter(m=>m.visible),false)[0]
+      const hit=ray.intersectObjects([e.floor,e.solids,...[...tiles,...zonas].filter(t=>t.activa).map(t=>t.mesh),...monuments.filter(m=>m.userData.activa)].filter(m=>m.visible||m!==e.solids),false)[0]
       if(!hit||hit.object===e.floor)return null
       const place={era:e.n,x:hit.point.x,z:hit.point.z,metros:aMetros(hit.point.x,hit.point.z)}
       if(hit.object===e.solids)return {tipo:'maqueta',...place,evidencia:hit.object.geometry.attributes.color.array[hit.face.a*4+3]>>4}
@@ -331,6 +376,7 @@ export async function ciudad(canvas,{base,paseo,G,fotos,capas,aviso}){
     refrescar(){dirty=true;aviso()},
     tranvia(s){if(hoy){hoy.update(s);dirty=true;aviso()}},
     get cargado(){return cargado&&(!pedido||completo)},
+    get real(){return real?.stats()||null},get pendiente(){return (real?.pendiente||0)+finas.pendiente},
     stats:()=>({...renderer.info.render,geometrias:renderer.info.memory.geometries,texturas:renderer.info.memory.textures,dpr:renderer.getPixelRatio()})
   }
 }

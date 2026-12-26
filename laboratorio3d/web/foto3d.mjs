@@ -1,0 +1,179 @@
+// Malla fotogramétrica de Vitoria-Gasteiz (vuelo de 2026, geoEuskadi). El nivel que cubre toda la ciudad viaja con la web;
+// al acercarse, las teselas finas se piden al servicio público del Gobierno Vasco. Si no responde, queda la base.
+// En las épocas anteriores solo se dibuja lo que cae sobre un edificio que ya existía: lo decide la huella del catastro.
+import * as T from 'three'
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js'
+import {aAtlas,matriz} from './marco.mjs'
+import {leer,movil,uniformes} from './nucleo.mjs'
+import {HUELLA} from './tapiz.mjs'
+
+const {abs,hypot,max,min,tan,PI}=Math
+const ERROR={6:28.4,4:7.1,3:3.55,2:1.77,1:.89,0:.44}
+const MEMORIA=(movil?110:420)*2**20,A_LA_VEZ=movil?4:7
+
+function material(map,huella){
+  const mat=new T.MeshLambertMaterial({map,side:T.DoubleSide,flatShading:true})
+  mat.onBeforeCompile=s=>{
+    Object.assign(s.uniforms,{lamparas:uniformes.lamparas},huella)
+    s.vertexShader='varying vec3 vMundo;\n'+s.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nvMundo=(modelMatrix*vec4(transformed,1.)).xyz;')
+    s.fragmentShader='varying vec3 vMundo; uniform float lamparas;\n'+HUELLA+s.fragmentShader
+      .replace('#include <clipping_planes_fragment>',`#include <clipping_planes_fragment>
+        // Al recortar, el tejado llega al alero y la fachada admite más holgura que el suelo.
+        float llano=abs(normalize(cross(dFdx(vMundo),dFdy(vMundo))).y);
+        vec2 casa=huella(vMundo.xz,mix(1.3,.35,smoothstep(.45,.8,llano)));
+        if(recorte>.5&&casa.x<.5)discard;`)
+      .replace('#include <opaque_fragment>',`
+        // La foto ya trae su propia luz: el sol del reloj la modula sin borrarla.
+        vec3 l=(reflectedLight.directDiffuse+reflectedLight.indirectDiffuse)/max(diffuseColor.rgb,vec3(.004));
+        float noche=clamp(lamparas,0.,1.),tono=dot(diffuseColor.rgb,vec3(.3,.59,.11));
+        vec3 base=mix(diffuseColor.rgb,vec3(tono),vieja);
+        outgoingLight=base*mix(mix(vec3(1.),vec3(.2,.24,.4),noche),l,.62);
+        // De noche se encienden parte de los huecos oscuros de las fachadas.
+        vec3 cara=inverseTransformDirection(normal,viewMatrix);
+        float hueco=smoothstep(.035,.012,tono)*step(abs(cara.y),.35);
+        vec3 c=floor(vMundo/vec3(3.1,3.,3.1));
+        outgoingLight+=vec3(1.,.58,.22)*hueco*noche*step(fract(sin(dot(c,vec3(12.99,78.23,37.72)))*43758.5),.45)*.9;
+        outgoingLight=mix(outgoingLight,vec3(.03,.42,.38),casa.y*.55);
+        #include <opaque_fragment>`)
+  }
+  mat.customProgramCacheKey=()=>'gt-foto3d'
+  return mat
+}
+
+export async function foto3d({scene,renderer,base,aviso}){
+  await MeshoptDecoder.ready
+  const grupo=new T.Group();grupo.matrixAutoUpdate=false;grupo.matrix.fromArray(matriz);scene.add(grupo)
+  const tabla=await leer(base,'fotogrametria.json','json')
+  const huella={huella0:{value:null},huella1:{value:null},huella2:{value:null},marcoH:{value:[new T.Vector3(),new T.Vector3(),new T.Vector3()]},recorte:{value:0},vieja:{value:0}}
+  const raices=[],nodos=tabla.rutas.map((ruta,i)=>{
+    const o=tabla.origen.slice(i*3,i*3+3).map(v=>v/10),[x,y,z,a,b,c]=tabla.caja.slice(i*6,i*6+6).map(v=>v/10)
+    return nodo(ruta,o,[x,y,z],[a,b,c])
+  })
+  nodos.forEach((n,i)=>{const p=tabla.padre[i];if(p<0)raices.push(n);else nodos[p].hijos.push(n)})
+  function nodo(ruta,o,centro,medio){
+    const nivel=+ruta[1],[x,z]=aAtlas(centro[0],centro[2])
+    const caja=new T.Box3(new T.Vector3(x-medio[0]-2,centro[1]-medio[1],z-medio[2]-2),new T.Vector3(x+medio[0]+2,centro[1]+medio[1],z+medio[2]+2))
+    return {ruta,nivel,o,caja,error:ERROR[nivel],hijos:[],mesh:null,bytes:0,visto:0,estado:0,hondo:nivel===2?0:2}
+  }
+  // Base de toda la ciudad, ya comprimida: un archivo por tesela.
+  tabla.base.forEach((h,i)=>{Object.assign(nodos[tabla.rutas.indexOf(h.ruta)],{propia:h,archivo:'tiles/malla-'+i+'.bin'})})
+  async function descomprimir(n){
+    const h=n.propia,bytes=new Uint8Array(await leer(base,n.archivo)),trozo=([a,l])=>bytes.subarray(a,a+l)
+    const pos=new Uint8Array(h.vertices*8),uv=new Uint8Array(h.vertices*4),ids=new Uint8Array(h.indices*4)
+    MeshoptDecoder.decodeVertexBuffer(pos,h.vertices,8,trozo(h.pos));MeshoptDecoder.decodeVertexBuffer(uv,h.vertices,4,trozo(h.uv));MeshoptDecoder.decodeIndexBuffer(ids,h.indices,4,trozo(h.index))
+    const g=new T.BufferGeometry()
+    g.setAttribute('position',new T.BufferAttribute(new Int16Array(pos.buffer),4));g.setAttribute('uv',new T.BufferAttribute(new Uint16Array(uv.buffer),2,true))
+    g.setIndex(new T.BufferAttribute(h.vertices<65536?Uint16Array.from(new Uint32Array(ids.buffer)):new Uint32Array(ids.buffer),1))
+    await montar(n,g,new Blob([trozo(h.foto)],{type:'image/webp'}),h.paso);n.fija=true
+  }
+  async function montar(n,g,blob,escala){
+    const lado=movil?.5:1
+    let im=await createImageBitmap(blob,{colorSpaceConversion:'none',premultiplyAlpha:'none'})
+    if(lado<1){const chica=await createImageBitmap(im,{resizeWidth:im.width*lado,resizeHeight:im.height*lado,resizeQuality:'high'});im.close();im=chica}
+    const t=new T.Texture(im);t.flipY=false;t.colorSpace=T.SRGBColorSpace;t.anisotropy=min(movil?2:8,renderer.capabilities.getMaxAnisotropy());t.needsUpdate=true
+    t.onUpdate=()=>{im.close();t.onUpdate=null}
+    g.computeBoundingSphere()
+    const m=new T.Mesh(g,material(t,huella));m.position.fromArray(n.o);m.scale.setScalar(escala);m.visible=false;m.castShadow=m.receiveShadow=true
+    m.matrixAutoUpdate=false;m.updateMatrix();grupo.add(m);m.updateMatrixWorld(true)
+    n.mesh=m;n.bytes=im.width*im.height*5.4+g.attributes.position.array.byteLength+g.attributes.uv.array.byteLength+g.index.array.byteLength
+    memoria+=n.bytes
+  }
+  let memoria=0,cuadro=0,activas=0,fallos=0,caido=false
+  const cola=new Map()
+  // Las teselas del servicio son GLB sencillos: una malla, sus coordenadas y una imagen JPEG.
+  async function pedir(n){
+    activas++;n.estado=1
+    if(n.propia){
+      try{await descomprimir(n);n.estado=2}catch(e){console.error(e);n.estado=3}
+      activas--;aviso(true);return
+    }
+    try{
+      const r=await fetch(tabla.servicio+n.ruta+'.glb',{signal:n.corte=(new AbortController()).signal,credentials:'omit'})
+      if(!r.ok)throw Error(n.ruta+' '+r.status)
+      const b=await r.arrayBuffer(),v=new DataView(b),size=v.getUint32(12,true),m=JSON.parse(new TextDecoder().decode(new Uint8Array(b,20,size))),at=28+size
+      const p=m.meshes[0].primitives[0],lee=(i,K,k)=>{const a=m.accessors[i],w=m.bufferViews[a.bufferView];return new K(b.slice(at+(w.byteOffset||0)+(a.byteOffset||0),at+(w.byteOffset||0)+(a.byteOffset||0)+a.count*k*K.BYTES_PER_ELEMENT))}
+      const xyz=lee(p.attributes.POSITION,Float32Array,3),uv=lee(p.attributes.TEXCOORD_0,Float32Array,2),ids=lee(p.indices,m.accessors[p.indices].componentType===5123?Uint16Array:Uint32Array,1)
+      const c=xyz.length/3,pos=new Int16Array(c*4),tex=new Uint16Array(c*2)
+      let lejos=1;for(const q of xyz)lejos=max(lejos,abs(q))
+      const paso=lejos/32000
+      for(let i=0;i<c;i++){pos[i*4]=xyz[i*3]/paso;pos[i*4+1]=xyz[i*3+2]/paso;pos[i*4+2]=-xyz[i*3+1]/paso;tex[i*2]=min(1,max(0,uv[i*2]))*65535;tex[i*2+1]=min(1,max(0,uv[i*2+1]))*65535}
+      const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(pos,4));g.setAttribute('uv',new T.BufferAttribute(tex,2,true))
+      g.setIndex(new T.BufferAttribute(c<65536?Uint16Array.from(ids):ids,1))
+      const w=m.bufferViews[m.images[0].bufferView]
+      await montar(n,g,new Blob([new Uint8Array(b,at+(w.byteOffset||0),w.byteLength)],{type:m.images[0].mimeType}),paso)
+      n.estado=2;fallos=0
+    }catch(e){
+      n.estado=3;if(++fallos>5&&!caido){caido=true;console.warn('geoEuskadi no responde; se mantiene la malla base',e.message);setTimeout(()=>{caido=false;fallos=0;for(const q of nodos)if(q.estado===3)q.estado=0},60000)}
+    }
+    activas--;aviso(true)
+  }
+  // Por debajo de L2 cada tesela tiene su índice en el servidor.
+  async function abrir(n){
+    n.hondo=1
+    try{
+      const url=tabla.servicio+n.ruta+'.json',r=await fetch(url,{credentials:'omit'});if(!r.ok)throw Error(r.status)
+      const baja=(j,o,padre)=>{
+        const e=j.extensions?.ESRI_crs,t=e?.transform;if(t)o=[o[0]+t[12],o[1]+t[14],o[2]-t[13]]
+        const u=j.content?.uri
+        if(u&&/glb$/.test(u)){
+          const b=e.boundingVolume.box,h=i=>abs(b[3+i])+abs(b[6+i])+abs(b[9+i])
+          const k=nodo(new URL(u,url).href.slice(tabla.servicio.length,-4),o,[o[0]+b[0],o[1]+b[2],o[2]-b[1]],[h(0),h(2),h(1)])
+          if(k.nivel>=2)return
+          padre.hijos.push(k);nodos.push(k);padre=k
+        }
+        for(const c of j.children||[])baja(c,o,padre)
+      }
+      baja((await r.json()).root,n.o,n);n.hondo=2
+    }catch{n.hondo=3}
+    aviso(true)
+  }
+  const plano=new T.Frustum(),vp=new T.Matrix4(),ojo=new T.Vector3()
+  let lista=[],K=1,limite=1
+  function mirar(n){
+    if(!plano.intersectsBox(n.caja))return true
+    n.visto=cuadro
+    const d=max(1,n.caja.distanceToPoint(ojo)),px=n.error*K/d
+    if(px>limite&&!caido){
+      if(n.hondo===0)abrir(n)
+      if(n.hijos.length){
+        const antes=lista.length;let todo=true
+        for(const h of n.hijos)todo=mirar(h)&&todo
+        if(todo)return true
+        if(n.mesh){lista.length=antes;lista.push(n);return true}
+        if(n.propia&&n.estado===0)cola.set(n,1e6-d)
+        return false
+      }
+    }
+    if(n.mesh){lista.push(n);return true}
+    if(n.estado===0)cola.set(n,n.propia?1e6-d:px/(1+d/2000))
+    if(n.hijos.length&&n.hijos.every(h=>h.mesh)){lista.push(...n.hijos);return true}
+    return false
+  }
+  function limpiar(){
+    if(memoria<=MEMORIA)return
+    for(const n of nodos.filter(n=>n.mesh&&!n.fija&&n.visto<cuadro-1&&!n.mesh.visible).sort((a,b)=>a.visto-b.visto)){
+      if(memoria<=MEMORIA*.8)break
+      n.mesh.removeFromParent();n.mesh.geometry.dispose();n.mesh.material.map.dispose();n.mesh.material.dispose();memoria-=n.bytes;n.mesh=null;n.estado=0
+    }
+  }
+  return {
+    grupo,huella,
+    get pendiente(){return activas+cola.size},
+    // Elige las teselas de esta mirada. Devuelve falso si aún no cubren lo que se ve.
+    ver(camera,h,{fino=1,recorte=false,vieja=0}={}){
+      cuadro++;lista=[];cola.clear();K=h/(2*tan(camera.fov*PI/360));limite=(movil?30:21)/fino*(memoria>MEMORIA?1.8:1)
+      huella.recorte.value=+recorte;huella.vieja.value=vieja
+      ojo.setFromMatrixPosition(camera.matrixWorld);plano.setFromProjectionMatrix(vp.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse))
+      let cubre=true;for(const r of raices)cubre=mirar(r)&&cubre
+      const puestas=new Set(lista);for(const n of nodos)if(n.mesh)n.mesh.visible=puestas.has(n)
+      grupo.visible=true
+      const orden=[...cola].sort((a,b)=>b[1]-a[1])
+      for(const [n]of orden){if(activas>=A_LA_VEZ)break;if(n.propia||!caido)pedir(n)}
+      limpiar()
+      return cubre&&lista.length>0
+    },
+    quitar(){grupo.visible=false},
+    firma(){return lista.map(n=>n.ruta).join()},
+    stats:()=>({teselas:lista.length,memoria:Math.round(memoria/2**20),activas,cola:cola.size,niveles:lista.reduce((a,n)=>(a[n.nivel]=(a[n.nivel]||0)+1,a),{})})
+  }
+}

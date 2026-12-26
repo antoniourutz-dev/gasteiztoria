@@ -61,6 +61,7 @@ a.brand:hover{opacity:.86}
 <main id="stage">
 <canvas id="map" aria-label="Maqueta histórica tridimensional de Vitoria-Gasteiz" tabindex="0"></canvas>
 <canvas id="fade" aria-hidden="true"></canvas>
+<canvas id="rotulos" aria-hidden="true"></canvas>
 <div id="veil"></div><div id="pins"></div>
 <div id="cut" hidden role="slider" tabindex="0" aria-label="Corte entre las dos épocas" aria-valuenow="50" aria-valuemin="5" aria-valuemax="95"><span data-icon="cut"></span></div>
 <header>
@@ -101,6 +102,7 @@ a.brand:hover{opacity:.86}
 <div class="momentos"><button data-momento="dawn">Mañana</button><button data-momento="noon">Mediodía</button><button data-momento="dusk">Tarde</button><button data-momento="night">Noche</button></div>
 <label class="fila"><span id="diaT"></span><input id="dia" type="date" min="2020-01-01" max="2040-12-31" value="2026-09-21"></label>
 <label class="fila"><span id="fotoT"></span><input id="foto" type="checkbox" role="switch"></label>
+<label class="fila"><span id="callesT"></span><input id="calles" type="checkbox" role="switch" checked></label>
 <label class="fila"><span id="evT"></span><input id="ev" type="checkbox" role="switch"></label>
 <ul id="leyenda" hidden><li><i></i><span></span></li><li><i></i><span></span></li><li><i></i><span></span></li></ul>
 <button id="tranvia" class="chip">Mover el tranvía</button>
@@ -194,7 +196,7 @@ if(params.get('desde')==='ciudad'){
 }
 let year=parseEraParam(params.get('era')),left=2,auto=true,split=false,names=true,playing=false,timer,paused=false,cam={},frame=0,settle=0,moving=false;
 // Motor de la ciudad (laboratorio3d/web/ciudad.mjs). `foto` vacío: imagen aérea en las épocas que la tienen.
-let motor=null,shown={},corte=50,foto=null,vuelo=null;
+let motor=null,shown={},corte=50,foto=null,vuelo=null,calles=true;
 const capas=n=>n>=8&&(foto??n>=10);
 const W=()=>$('stage').clientWidth,H=()=>$('stage').clientHeight;
 const pressed=(id,b)=>$(id).setAttribute('aria-pressed',String(b));
@@ -231,6 +233,13 @@ function pinLayout(){
   let btn=document.createElement('button');btn.className='pin';btn.textContent=t;btn.style.left=u+'px';btn.style.top=v+'px';btn.onclick=()=>place(id);$('pins').append(btn);used.push([u,v,w])
  }
 }
+// Los nombres de calle van en su propio lienzo, debajo de los paneles y sin pisarlos.
+function rotular(){
+ const c=$('rotulos'),ver=calles&&!split&&(!vuelo||vuelo.rotulos!==false);c.hidden=!ver;if(!ver)return;
+ const evitar=['summary','right','timeline','modes3d','tools','badge'].map($).filter(e=>e&&!e.hidden&&e.offsetParent!==null).map(e=>e.getBoundingClientRect());
+ for(const p of $('pins').children){const q=p.getBoundingClientRect();evitar.push({left:q.left,right:q.right,top:q.top,bottom:q.bottom+26})}
+ motor.rotular(c,{lang,evitar})
+}
 function draw(high){
  if(!motor)return;
  // Durante el paseo a pie el atlas no se ve: suelta su lienzo y lo rehace al volver.
@@ -239,7 +248,7 @@ function draw(high){
  if(cross)motor.copia($('fade'));
  shown=motor.draw({w:W(),h:H(),cam:vuelo||cam,year,left,split,cut:corte,high});
  if(cross)$('fade').animate([{opacity:1},{opacity:0}],{duration:520,easing:'ease-out'});
- pinLayout();window.GT?.onPaint?.();$('needle').style.transform='rotate('+cam.angle+'rad)';
+ pinLayout();rotular();window.GT?.onPaint?.();$('needle').style.transform='rotate('+cam.angle+'rad)';
  if(shown.year>=0)$('load').hidden=true
 }
 function refresh(quick=false){
@@ -351,8 +360,9 @@ function capasTexto(){
  setAttr('reloj','aria-label',tr('Hora del día','Eguneko ordua'));
  [['Mañana','Goiza'],['Mediodía','Eguerdia'],['Tarde','Arratsa'],['Noche','Gaua']].forEach((t,i)=>document.querySelectorAll('[data-momento]')[i].textContent=tr(...t));
  $('diaT').textContent=tr('Fecha de la luz','Argiaren data');
- $('fotoT').textContent=year<8?tr('Plano o foto aérea (desde 1848)','Planoa edo aireko argazkia (1848tik)'):year<10?tr('Plano de ','Planoa: ')+docs[year-8][1]+tr(' sobre el terreno',' lurraren gainean'):tr('Foto aérea sobre el terreno','Aireko argazkia lurraren gainean');
+ $('fotoT').textContent=year<8?tr('Plano o foto aérea (desde 1848)','Planoa edo aireko argazkia (1848tik)'):year<10?tr('Plano de ','Planoa: ')+docs[year-8][1]+tr(' sobre el terreno',' lurraren gainean'):year===14?tr('Ciudad fotografiada en 3D (2026)','Hiria argazkitan, 3Dn (2026)'):tr('Foto aérea y edificios que siguen en pie','Aireko argazkia eta zutik dirauten eraikinak');
  $('foto').disabled=year<8;$('foto').checked=capas(year);
+ $('callesT').textContent=tr('Nombres de calle actuales','Gaur egungo kale-izenak');
  $('evT').textContent=tr('Colorear por evidencia','Koloreztatu ebidentziaren arabera');
  [['Documentado o medido','Dokumentatua edo neurtua'],['Interpretado con datos','Datuekin interpretatua'],['Hipótesis','Hipotesia']].forEach((t,i)=>$('leyenda').children[i].lastElementChild.textContent=tr(...t));
  $('tranvia').hidden=year!==14;$('tranvia').textContent=viaje?tr('Parar el tranvía','Gelditu tranbia'):tr('Mover el tranvía','Mugitu tranbia');
@@ -365,6 +375,7 @@ function capasListas(){
  $('reloj').oninput=luz;$('dia').onchange=luz;
  document.querySelectorAll('[data-momento]').forEach(b=>b.onclick=()=>{$('reloj').value=motor.marcas($('dia').value)[b.dataset.momento];luz()});
  $('foto').onchange=()=>{foto=$('foto').checked;motor.refrescar()};
+ $('calles').onchange=()=>{calles=$('calles').checked;rotular()};
  $('ev').onchange=()=>{motor.evidencia($('ev').checked);$('leyenda').hidden=!$('ev').checked};
  click('tranvia',()=>{
   if(viaje){cancelAnimationFrame(viaje);viaje=0;capasTexto();return}

@@ -4,6 +4,7 @@ import {santaMaria} from './santamaria.mjs'
 import {catedralNueva} from './catedralnueva.mjs'
 import {coloresSuelo,nodos,normales,sobreMalla} from './suelo.mjs'
 import {leerEntorno,zonas} from './entorno.mjs'
+import {triangular} from './plano.mjs'
 let mesh,start
 const ready=new Promise(resolve=>start=resolve)
 onmessage=async({data})=>{
@@ -13,6 +14,7 @@ onmessage=async({data})=>{
     for(const o of Object.values(obras))o.nor=normales(o.pos)
     postMessage({suelo:mesh,obras},Object.values(obras).flatMap(o=>Object.values(o).map(a=>a.buffer)));start();return
   }
+  if(data.plano){const plano=triangular(data.plano);postMessage({plano},[plano.pos.buffer,plano.index.buffer]);return}
   await ready
   if(data.entorno){
     const e=leerEntorno(data.entorno),{refs,anio,plantas,alto,base,modo}=e

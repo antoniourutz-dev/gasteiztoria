@@ -5,6 +5,7 @@ import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js'
 import {unzlibSync} from 'fflate'
 import {solar} from './sol.mjs'
 import {normales} from './suelo.mjs'
+import {COLOREAR} from './color.mjs'
 
 export {T}
 const sat=n=>Math.min(1,Math.max(0,n))
@@ -13,9 +14,15 @@ export const movil=matchMedia('(pointer:coarse),(max-width:760px)').matches
 
 // La marca (canal alfa) lleva el tipo de superficie en los 4 bits bajos y la evidencia en los altos.
 // 1 terreno, 2 camino, 3 teja, 6 hueco, 7 madera y piedra menuda. Evidencia: 0 conjetural, 1 interpretada, 2 documentada.
-export const uniformes={evidencia:{value:0},lamparas:{value:0},elegida:{value:-1},rebaja:{value:0},anio:{value:2026},edad:{value:0},vuelo:{value:0},plano:{value:new T.Vector4(0,0,0,1e6)},aFoto:{value:new T.Matrix3().set(1/9300,0,.48,0,1/9040,.53,0,0,1)}}
+export const uniformes={evidencia:{value:0},lamparas:{value:0},elegida:{value:-1},rebaja:{value:0},anio:{value:2026},edad:{value:0},encoge:{value:0},sobrio:{value:0},vuelo:{value:0},plano:{value:new T.Vector4(0,0,0,1e6)},aFoto:{value:new T.Matrix3().set(1/9300,0,.48,0,1/9040,.53,0,0,1)}}
 const VERTEX=`
 varying vec3 vMundo; varying float vPieza;
+#ifdef FOTO
+uniform float hundir;
+#endif
+#if defined(PIEZAS)||defined(FACHADA)
+uniform float encoge;
+#endif
 #ifdef PIEZAS
 attribute float pieza; uniform float elegida;
 #endif
@@ -31,9 +38,14 @@ attribute float urbe; varying float vUrbe;
 `
 const FRAGMENT=`
 varying vec3 vMundo; varying float vPieza;
-uniform float evidencia, lamparas, rebaja, edad, anio, vuelo; uniform vec4 plano; uniform mat3 aFoto;
+uniform float evidencia, lamparas, rebaja, edad, anio, vuelo, sobrio;
+#if defined(PIEZAS)||defined(FACHADA)
+uniform float encoge;
+#endif
+ uniform vec4 plano; uniform mat3 aFoto;
 #ifdef FOTO
-uniform sampler2D foto, fotoCentro; uniform vec4 marcoCentro; uniform float fotoK, fotoGris;
+${COLOREAR}
+uniform sampler2D foto, fotoCentro, fina0, fina1; uniform vec4 marcoCentro; uniform vec3 marcoF0, marcoF1; uniform float fotoK, fotoGris, finaK;
 #endif
 #ifdef VELO
 uniform float velo;
@@ -61,6 +73,9 @@ varying vec3 vMuro; varying float vCasa;
 const COLOR=`
 float marca=floor(vColor.a*255.+.5), prueba=floor(marca/16.);
 tipo=marca-prueba*16.;
+#if defined(PIEZAS)||defined(FACHADA)
+if(encoge>0.&&(tipo==2.||tipo==3.))discard;
+#endif
 vec3 tono=vColor.rgb;
 #ifndef LINEAL
 tono=pow(tono,vec3(2.2));
@@ -143,25 +158,34 @@ if(tipo==2.)tono=mix(tono,tono*vec3(.82,.86,.92),smoothstep(1750.,1950.,anio));
 if(edad>.5&&tipo!=2.&&tipo!=6.)tono=siglo(vEdad)*(tipo==3.?.86:1.12);
 #endif
 #ifdef FOTO
-if(fotoK>.001){
+if(fotoK>.001||finaK>.5){
   vec2 q=(aFoto*vec3(vMundo.xz,1.)).xy;
   vec2 orilla=smoothstep(vec2(0.),vec2(.05),q)*smoothstep(vec2(0.),vec2(.05),1.-q);
   vec3 vista=texture2D(foto,vec2(q.x,1.-q.y)).rgb;
   vec2 c=(q-marcoCentro.xy)/marcoCentro.zw;
   vec2 dentro=smoothstep(vec2(0.),vec2(.04),c)*smoothstep(vec2(0.),vec2(.04),1.-c);
   vista=mix(vista,texture2D(fotoCentro,vec2(c.x,1.-c.y)).rgb,dentro.x*dentro.y);
-  vista*=mix(vec3(1.),vec3(1.05,1.,.90),fotoGris);
+  if(fotoGris>.5)vista=pow(colorear(pow(vista,vec3(1./2.2))),vec3(2.2));
   float peso=fotoK*orilla.x*orilla.y;
+  if(fotoK<.001)vista=tono;
   #ifdef TERRENO
   // A ras de calle la fotografía aérea no tiene detalle: dentro de la ciudad manda el pavimento.
   peso*=mix(1.,.3+.7*smoothstep(.05,.42,fino),smoothstep(vUrbe,vUrbe+30.,anio));
   #endif
   tono=mix(tono,vista,peso);
+  if(finaK>.5){
+    // Encima, el suelo a la definición de la pantalla: primero el recuadro medio y luego el cercano.
+    vec2 r=(vMundo.xz-marcoF1.xy)/marcoF1.z;vec4 f=texture2D(fina1,vec2(r.x,-r.y)*.5+.5);
+    float b=f.a*(1.-smoothstep(.94,.99,max(abs(r.x),abs(r.y))));tono=mix(tono,pow(f.rgb/max(f.a,.01),vec3(2.2)),b);
+    r=(vMundo.xz-marcoF0.xy)/marcoF0.z;f=texture2D(fina0,vec2(r.x,-r.y)*.5+.5);
+    b=f.a*(1.-smoothstep(.94,.99,max(abs(r.x),abs(r.y))));tono=mix(tono,pow(f.rgb/max(f.a,.01),vec3(2.2)),b);
+  }
 }
 #endif
 #if defined(PIEZAS)||defined(FACHADA)
 prueba=max(0.,prueba-rebaja);
 #endif
+if(sobrio>0.&&tipo!=1.)tono=mix(tono,vec3(dot(tono,vec3(.42,.5,.08)))*vec3(1.10,1.,.86),sobrio);
 if(evidencia>.5&&tipo!=1.){
   float gris=dot(tono,vec3(.3,.6,.1));
   tono=prueba>1.5?tono:prueba>.5?mix(tono,vec3(gris)*vec3(1.02,1.,.94),.86):mix(vec3(gris)*vec3(.80,.86,1.08)+.10,vec3(.42,.47,.60),.42);
@@ -190,12 +214,21 @@ const VIDA_VERTEX=`
  vUrbe=urbe;
 #endif
 `
+const HUNDE=`
+#ifdef FOTO
+ if(hundir>0.){vec2 b=(modelMatrix*vec4(transformed,1.)).xz;transformed.y-=hundir*step(-5300.,b.x)*step(b.x,5300.)*step(-3500.,b.y)*step(b.y,3300.);}
+#endif
+#if defined(PIEZAS)||defined(FACHADA)
+ // La maqueta queda justo por dentro de la malla fotográfica y tapa las medianeras que esta no tiene.
+ transformed-=objectNormal*encoge/length(modelMatrix[0].xyz);
+#endif
+`
 function parche(mat,{lineal=false,fachada=false,piezas=false,vida=false,sombra=false,foto=null,velo=null,terreno=false,corte=false}){
   mat.defines={...mat.defines,...(lineal&&{LINEAL:1}),...(piezas&&{PIEZAS:1}),...(fachada&&{FACHADA:1}),...(vida&&{VIDA:1}),...(foto&&{FOTO:1}),...(velo&&{VELO:1}),...(terreno&&{TERRENO:1}),...(corte&&{CORTE:1})}
   mat.onBeforeCompile=s=>{
     Object.assign(s.uniforms,uniformes,foto,velo)
     s.vertexShader=(VERTEX+s.vertexShader)
-      .replace('#include <begin_vertex>','#include <begin_vertex>\n'+VIDA_VERTEX)
+      .replace('#include <begin_vertex>','#include <begin_vertex>\n'+VIDA_VERTEX+HUNDE)
       .replace('#include <project_vertex>','#include <project_vertex>\nvMundo=(modelMatrix*vec4(transformed,1.)).xyz;'
         +(sombra?'':'transformedNormal=faceforward(transformedNormal,mvPosition.xyz,transformedNormal);')
         +(piezas?'vPieza=abs(pieza-elegida)<.5?1.:0.;':fachada?'vPieza=abs(muro.w-elegida)<.5?1.:0.;vMuro=muro.xyz*vec3(.1,.1,.01);vCasa=muro.w;':'vPieza=0.;'))

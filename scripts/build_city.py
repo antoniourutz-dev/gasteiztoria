@@ -150,7 +150,7 @@ def publish(output):
         for f in (stage / 'tiles').iterdir():
             if f.is_file() and f.suffix in ('.z', '.json'):
                 files['tiles/' + (f.stem + '.bin' if f.suffix == '.z' else f.name)] = f.read_bytes()
-        if sum(k.startswith('tiles/') and k.endswith('.bin') for k in files) != 14:
+        if sum(k.startswith('tiles/') and k.endswith('.bin') and 'malla-' not in k for k in files) != 14:
             raise ValueError('Faltan sectores o monumentos')
         years = cadastre()
         files['casco.json'] = dated()
