@@ -22,7 +22,7 @@ import xml.etree.ElementTree as ET
 from html import escape as h
 from pathlib import Path
 
-from build_front import themed
+from build_front import PLAYER, themed
 from build_records import ORIGIN, ROUTES, frame, jsonld_tag, model_url as url
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -70,9 +70,11 @@ MODELS = {
                   'auzoan zehar, 1922ko garisorotik 2026ko estadiora.'},
         'points': {
             'es': ['Diez épocas con el mismo encuadre', 'Vista real desde cada sector, fila y asiento',
-                   'Vestuarios, palcos y sala de prensa', 'Fotografías de archivo de cada momento'],
+                   'Vestuarios, palcos y sala de prensa', 'Fotografías de archivo de cada momento',
+                   'El Glorioso, pódcast sobre la historia del Deportivo Alavés'],
             'eu': ['Hamar garai, enkoadraketa berarekin', 'Sektore, ilara eta eserleku bakoitzeko ikuspegia',
-                   'Aldagelak, palkoak eta prentsa-aretoa', 'Une bakoitzeko artxiboko argazkiak']},
+                   'Aldagelak, palkoak eta prentsa-aretoa', 'Une bakoitzeko artxiboko argazkiak',
+                   'El Glorioso, Deportivo Alavesen historiari buruzko podcasta gaztelaniaz']},
         'links': [
             ('/es/fichas/estadio-mendizorrotza', '/eu/fitxak/estadio-mendizorrotza',
              'Ficha del estadio', 'Estadioaren fitxa'),
@@ -229,7 +231,7 @@ def page(key: str, lang: str, base: str) -> str:
 <link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icono-180.png"><link rel="icon" href="/favicon.svg">
 <link rel="preload" href="/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/tokens.css"><link rel="stylesheet" href="{base}marco.css"><link rel="stylesheet" href="{base}{key}.css">
-<script src="{base}marco.js"></script>{tags}{jsonld_tag(ld)}
+<script src="{base}marco.js"></script>{tags}{PLAYER if key == 'mendizorrotza' else ''}{jsonld_tag(ld)}
 </head><body class="modelo-{key}"{m.get("body", "")}>
 <noscript><div class="reserva">{spare}</div></noscript>
 <template id="reserva">{spare}</template>

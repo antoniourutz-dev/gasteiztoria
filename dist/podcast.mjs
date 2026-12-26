@@ -1,5 +1,5 @@
 // On-demand playback for two editorial collections. Tour stops stay in the 3D viewer.
-import catalogue, {specials,topics,eras} from './podcast/catalogue.mjs?v=3';
+import catalogue, {specials,topics,eras} from './podcast/catalogue.mjs?v=4';
 
 import {keepListening} from './listening.mjs';
 
@@ -134,7 +134,13 @@ function updateControls(){
     if(!e)continue;
     b.disabled=busy&&e===current;
     const desc=action(e)+' · '+nameOf(e);
-    if(b.classList.contains('play-round'))setIcon(b,playing&&current===e,desc);
+    const caption=b.querySelector('[data-audio-action]');
+    if(caption){
+      b.hidden=!e.available;
+      caption.textContent=busy&&current===e?tr('Cargando…','Kargatzen…'):action(e);
+      b.setAttribute('aria-label',desc+tr(' · Pódcast en castellano',' · Podcasta gaztelaniaz'));
+      b.classList.toggle('is-playing',!!playing&&current===e);
+    }else if(b.classList.contains('play-round'))setIcon(b,playing&&current===e,desc);
     else{
       const t=positions.get(e.id)||e.duration;
       b.textContent=action(e)+(t?' · '+clock(t):'');
@@ -200,7 +206,7 @@ async function toggle(e,at) {
   state='';
   try{
     if(change){
-      const {voiceURL}=isSpecial(e)?await import('./podcast/special-voice.mjs?v=3'):await import('./podcast/voice.mjs?v=3');
+      const {voiceURL}=isSpecial(e)?await import('./podcast/special-voice.mjs?v=3'):await import('./podcast/voice.mjs?v=4');
       if(ticket!==revision)return;
       const url=await voiceURL(isSpecial(e)?e.id:'episodes/'+pad(e.id)+'.mp3',true);
       if(ticket!==revision)return;
@@ -385,6 +391,11 @@ function renderLibrary(){
   const controls=playControls(e);
   info.append(node('small',tr('Episodio ','Atala · ')+pad(e.id)+' / '+catalogue.length+' · '+clock(e.duration)),heading,controls);
   hero.replaceChildren(info);
+  if(e.places.includes('estadio-mendizorrotza')){
+    const model=node('a',tr('Viajar por las diez épocas de Mendizorrotza en 3D →','Ikusi Mendizorrotzako hamar garaiak 3Dn →'),'place-from-episode');
+    model.href=tr('/es/modelos-3d/','/eu/3d-ereduak/')+'mendizorrotza#2026/tiempo/tribuna';
+    hero.append(model);
+  }
   if(e.places.length){
     const link=node('a',tr('Leer la ficha del lugar →','Irakurri lekuaren fitxa →'),'place-from-episode');
     link.href=tr('/es/fichas/','/eu/fitxak/')+e.places[0];

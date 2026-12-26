@@ -87,7 +87,18 @@ function controlSound(){
   el.innerHTML=icon(on?'speaker':'mute');pressed(el,on);ambienceMix()
 }
 document.addEventListener('visibilitychange',controlSound);
-$('#ambient').onclick=()=>{ambience=!ambience;controlSound()};
+// El audio editorial y el ambiente comparten la visita, nunca suenan a la vez.
+document.addEventListener('DOMContentLoaded',()=>{
+  const narration=window.gtAudio?.audio;
+  narration?.addEventListener('play',()=>{
+    if(ambience){ambience=false;controlSound()}
+  })
+});
+$('#ambient').onclick=()=>{
+  ambience=!ambience;
+  if(ambience)window.gtAudio?.audio.pause();
+  controlSound()
+};
 function matchButton(){
   pressed($('#matchDay'),crowd);
   title('#matchDay',crowd?'Ver el estadio vacío':'Añadir público y jugadores');

@@ -19,6 +19,10 @@
     </div>
     <header>
       <a class="brand" href="{{modelos}}" title="Ver todos los modelos 3D"><img class="gt-logo" src="/logo.svg" width="189" height="35" alt="Gasteiztoria"><h1>Mendizorrotza</h1></a>
+      <button type="button" class="glorioso" data-episode="31" title="El Glorioso — Historia del Deportivo Alavés" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15v-3a9 9 0 0 1 18 0v3M3 14a2 2 0 0 1 2-2h2v9H5a2 2 0 0 1-2-2zM21 14a2 2 0 0 0-2-2h-2v9h2a2 2 0 0 0 2-2z"/></svg>
+          <span><strong lang="es">El Glorioso</strong><small><span data-audio-action>Escuchar</span> · <span>Pódcast</span></small></span>
+        </button>
       <nav class="actions">
         <button id="enterTour" data-icon="walk" class="primary" title="Entrar en la visita inmersiva" aria-label="Visita inmersiva"><span>Visita inmersiva</span></button>
         <button id="findSeat" data-icon="seat" title="Ver el campo desde un asiento concreto" aria-label="Elegir asiento"><span>Asiento</span></button>
@@ -115,7 +119,13 @@
   <section class="dock" aria-label="Historia de Mendizorrotza">
     <div class="chapter">
       <div id="era" aria-live="polite"><div id="date"></div><div class="storyname"><h2 id="storyTitle"></h2><p id="subtitle"></p></div></div>
-      <button class="primary" data-icon="book" id="read"><span>Ver historia</span></button>
+      <div class="chapterActions">
+        <button type="button" class="glorioso" data-episode="31" title="El Glorioso — Historia del Deportivo Alavés" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15v-3a9 9 0 0 1 18 0v3M3 14a2 2 0 0 1 2-2h2v9H5a2 2 0 0 1-2-2zM21 14a2 2 0 0 0-2-2h-2v9h2a2 2 0 0 0 2-2z"/></svg>
+          <span><strong lang="es">El Glorioso</strong><small><span data-audio-action>Escuchar</span> · <span>Pódcast</span></small></span>
+        </button>
+        <button class="primary" data-icon="book" id="read"><span>Ver historia</span></button>
+      </div>
     </div>
     <div class="tracker">
       <button id="play" data-icon="play" class="icon" aria-label="Reproducir la evolución" title="Reproducir la evolución"></button>

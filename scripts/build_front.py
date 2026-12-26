@@ -9,6 +9,7 @@ from build_records import ORIGIN, ROUTES
 
 WEB = Path(__file__).resolve().parents[1] / 'mundo3d/web'
 RECORDS = {
+    'estadio-mendizorrotza':31,
     'capital-verde':29, 'fournier-primer-taller-plaza-nueva':30,
     'fabrica-fournier-san-cristobal-1948':30, 'fournier-manuel-iradier':30,
     'plazuela-de-los-naipes-adurtza':30,
@@ -19,6 +20,7 @@ RECORDS = {
     'basilica-san-prudencio-san-andres-armentia':22, 'machete':25, 'zaramaga':26,
 }
 STORIES = {
+    'vg-estadio-mendizorrotza':31,
     'vg-muralla':3, 'vg-francisco':5, 'vg-convento-san-francisco-restos':5,
     'vg-hospital-santiago-olaguibel':7, 'vg-hospital':7, 'vg-magdalena':12,
     'vg-plaza-nueva':13, 'vg-montehermoso':14, 'vg-florida':18,

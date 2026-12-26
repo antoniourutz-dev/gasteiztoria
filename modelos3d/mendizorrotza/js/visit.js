@@ -367,6 +367,7 @@ function idle(){dx=dz=0;keys.clear();joy.firstChild.style.transform='none';reque
 joy.onlostpointercapture=joy.onpointerup=joy.onpointercancel=idle;
 window.addEventListener('blur',idle);
 window.onkeydown=e=>{
+  if(e.target.closest?.('.sound-player,.glorioso'))return;
   const flecha={arrowleft:[1,0],arrowright:[-1,0],arrowup:[0,1],arrowdown:[0,-1]}[e.key.toLowerCase()];
   if(flecha&&!stroll&&!document.querySelector('dialog[open]')&&!e.target.closest?.('input,select,textarea,[role=slider],#years,#vantage,#timeDates')){
     if(mode===0&&!viewMatch){e.preventDefault();desplazar(flecha[0]*60,flecha[1]*60);return}

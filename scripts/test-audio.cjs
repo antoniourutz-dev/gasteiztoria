@@ -22,7 +22,10 @@ async function check() {
   }
   for(const route of read('mundo3d/web/data/tours.json'))
     for(const stop of route.stops) clips.push('freetours/'+route.id+'/'+stop.clip+'.mp3');
-  assert.equal(episodes.length,30);
+  assert.equal(episodes.length,31);
+  const glorioso = episodes.find(e=>e.id===31);
+  assert.ok(glorioso.places.includes('estadio-mendizorrotza'));
+  assert.ok(glorioso.title.includes('El Glorioso') && glorioso.eu.includes('Alavesen'));
   assert.equal(specials.length,2);
   assert.equal(clips.length,28);
   assert.ok([...episodes,...specials].every(e=>e.available && e.eu && e.duration>0));
@@ -61,6 +64,6 @@ async function check() {
     else await assert.rejects(story(s.id));
   }
   assert.equal(requested.size, clips.length+[...episodes,...specials].filter(r=>r.available).length);
-  console.log('Audio collections OK · 30 episodes, 2 specials, 28 stops');
+  console.log('Audio collections OK · 31 episodes, 2 specials, 28 stops');
 }
 check().finally(()=>fs.rmSync(temp,{recursive:true,force:true})).catch(e=>{console.error(e);process.exitCode=1;});

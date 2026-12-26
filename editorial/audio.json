@@ -29,7 +29,8 @@
     "episodes/27.mp3": "freetours/web-v1/episodes-27-4ac9333918.mp3",
     "episodes/28.mp3": "freetours/web-v1/episodes-28-b5151aa502.mp3",
     "episodes/29.mp3": "episodes/29.mp3",
-    "episodes/30.mp3": "episodes/30.mp3"
+    "episodes/30.mp3": "episodes/30.mp3",
+    "episodes/31.mp3": "freetours/web-v1/episodes-31-df8fb39002.mp3"
   },
   "newEpisodes": [
     {
@@ -55,6 +56,12 @@
           0
         ]
       ]
+    },
+    {
+      "id": 31,
+      "title": "El Glorioso — Historia del Deportivo Alavés",
+      "duration": 729,
+      "parts": [["El Glorioso", "", 0]]
     }
   ],
   "specials": [
@@ -163,6 +170,7 @@
     "27": {"topic": "sucesos", "eras": ["xix"], "eu": "Gasteizko gudua (atal pilotua)", "tags": "1813 guerra gerra breve laburra"},
     "28": {"topic": "ciudad", "eras": ["medieval", "actual"], "eu": "Santa Maria katedrala (bertsio laburra)", "tags": "catedral vieja katedral zaharra breve"},
     "29": {"topic": "origenes", "eras": ["actual"], "eu": "Hiriburutza eta hiri berdea", "tags": "Euskadi Green Capital 1980 2012"},
-    "30": {"topic": "vida", "eras": ["xix", "actual"], "eu": "Fournier eta kartak, mundua karta-sorta bat bezala nahasi zuen hiria", "tags": "baraja naiperas fábrica industria lantegia 1870"}
+    "30": {"topic": "vida", "eras": ["xix", "actual"], "eu": "Fournier eta kartak, mundua karta-sorta bat bezala nahasi zuen hiria", "tags": "baraja naiperas fábrica industria lantegia 1870"},
+    "31": {"topic": "vida", "eras": ["actual"], "eu": "El Glorioso — Deportivo Alavesen historia", "tags": "Mendizorrotza Mendizorroza fútbol futbol zelaia estadio albiazules babazorros"}
   }
 }
