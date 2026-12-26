@@ -476,6 +476,7 @@ function render(cam, time, w, h, high = 1) {
   let f = max(w * 0.64, h * 0.84) * (cam.zoom || 1);
   const lit = sunFrame(cam, w, h, f, time);
   if (lit) return lit;
+  wakeClassic();
   engine.draw(
     ptr / 17,
     w,

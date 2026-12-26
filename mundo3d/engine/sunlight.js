@@ -1,14 +1,11 @@
 // Motor de luz del paseo. Usa la misma escena en metros que el motor clásico en WebAssembly,
 // que sigue disponible para equipos sin tarjeta gráfica.
-const sunTextures = new Map();
 let sunPass = null,
   lightMode = 0,
   glDisabled = false;
 const lightQuery = new URLSearchParams(location.search);
-function keepSurface(id, c) {
-  if (glDisabled) return;
-  if (sunPass?.upload) sunPass.upload(id, c);
-  else sunTextures.set(id, c);
+function keepSurface(id, img) {
+  if (!glDisabled) sunPass?.upload?.(id, img);
 }
 const lightSwitch = $("lightMode");
 try {
@@ -45,7 +42,6 @@ function gpuReady() {
 function dropLight(error) {
   glDisabled = true;
   sunPass = null;
-  sunTextures.clear();
   lightCaption();
   console.warn("Luz clásica", error.message);
 }
@@ -156,7 +152,7 @@ function createSunPass(existing) {
   const size = light ? 256 : 512,
     shadowSize = light ? 1024 : 2048,
     samples = min(
-      wish === "prueba" ? 0 : 4,
+      wish === "prueba" ? 0 : light ? 2 : 4,
       g.getInternalformatParameter(g.RENDERBUFFER, g.RGBA16F, g.SAMPLES)?.[0] || 0,
     );
   function link(vs, fs) {
@@ -290,8 +286,7 @@ function createSunPass(existing) {
     g.texSubImage3D(bank, 0, 0, 0, id, size, size, 1, g.RGBA, g.UNSIGNED_BYTE, bytes);
     mip = true;
   }
-  for (const [id, img] of sunTextures) uploadLayer(id, img);
-  sunTextures.clear();
+  for (const [id, x] of surfaceStore) uploadLayer(id, x.img);
 
   const shadow = texture(bank, 2, g.NEAREST);
   g.texStorage3D(bank, 1, g.DEPTH_COMPONENT24, shadowSize, shadowSize, 4);

@@ -233,6 +233,8 @@ function pinLayout(){
 }
 function draw(high){
  if(!motor)return;
+ // Durante el paseo a pie el atlas no se ve: suelta su lienzo y lo rehace al volver.
+ if($('stage').style.visibility==='hidden'){motor.dormir();$('fade').width=$('fade').height=1;return}
  const cross=high&&!split&&shown.year>=0&&shown.year!==year&&motor.listo(year)&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
  if(cross)motor.copia($('fade'));
  shown=motor.draw({w:W(),h:H(),cam:vuelo||cam,year,left,split,cut:corte,high});

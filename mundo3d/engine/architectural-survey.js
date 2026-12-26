@@ -419,6 +419,7 @@ function prepareFront(u, draw = true) {
 function drawFront({ w, h }, W, H, yaw = -0.29, zoom = 1, shift = 0, pan = 0) {
   let f = 0.916 * W,
     r = (max((h * f) / H, (w * f) / W) * 1.13 + 1.6) / zoom;
+  wakeClassic();
   engine.draw(
     solid,
     W,

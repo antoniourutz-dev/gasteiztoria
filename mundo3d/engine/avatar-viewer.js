@@ -250,6 +250,7 @@ function styleScene(az, faceOnly = false, motion = 0, t = 0.2) {
   } finally {
     Object.assign(player, saved);
   }
+  wakeClassic();
   engine.draw(
     ptr / 17,
     w,

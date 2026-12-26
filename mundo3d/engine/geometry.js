@@ -65,11 +65,46 @@ function curved(a, b, c, d, na, nb, nc, nd, col, t) {
   bend(i++, nc);
   bend(i, nd);
 }
-function upload(id, c) {
-  keepSurface(id, c);
-  let v = c.getContext("2d").getImageData(0, 0, c.width, c.height).data;
+// Cada superficie se guarda comprimida, como imagen. El motor clásico necesita su propia copia,
+// de 1,4 MB por superficie, y solo se hace la primera vez que ese motor va a dibujar.
+const surfaceStore = new Map();
+let classicAwake = false;
+function toClassic(id, img) {
+  const w = img.naturalWidth || img.width,
+    h = img.naturalHeight || img.height,
+    a = document.createElement("canvas");
+  a.width = w;
+  a.height = h;
+  const c = a.getContext("2d", { willReadFrequently: true });
+  c.drawImage(img, 0, 0);
+  const v = c.getImageData(0, 0, w, h).data;
   new Uint8Array(mem, engine.texture(id), v.length).set(v);
   if (id > 0) engine.mips(id);
+  a.width = a.height = 0;
+}
+function wakeClassic() {
+  if (classicAwake) return;
+  classicAwake = true;
+  for (const [id, x] of surfaceStore) toClassic(id, x.img);
+}
+function upload(id, img) {
+  const entry = { img };
+  surfaceStore.set(id, entry);
+  keepSurface(id, img);
+  if (classicAwake) toClassic(id, img);
+  if (img instanceof HTMLCanvasElement)
+    img.toBlob(async (blob) => {
+      if (!blob || surfaceStore.get(id) !== entry) return;
+      const photo = new Image(),
+        url = URL.createObjectURL(blob);
+      photo.src = url;
+      try {
+        await photo.decode();
+        if (surfaceStore.get(id) === entry) entry.img = photo;
+      } catch {
+        URL.revokeObjectURL(url);
+      }
+    });
 }
 const shops = [
   "PANADERÍA",

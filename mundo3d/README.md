@@ -88,6 +88,8 @@ En Luz y clima se alternan Automática, Realista y Clásica. La luz realista nec
 - `engine/horizon.js` guarda el perfil de los montes que rodean la Llanada, calculado por `horizonte.py` desde el centro del Casco. No incluye los edificios actuales.
 - `engine/climate.js` y el módulo WebAssembly siguen siendo el motor clásico. Se usa en las habitaciones, en el taller de personajes y en equipos sin tarjeta gráfica.
 
+Las superficies se guardan como imágenes comprimidas en `surfaceStore`. El motor clásico hace su copia, de 1,4 MB cada una, la primera vez que dibuja (`wakeClassic`). Mientras se pasea, el atlas suelta su lienzo con `dormir` y lo rehace al volver. El código fuente de `world.wasm` no está en este repositorio.
+
 `?luz=pbr` fuerza la luz realista y `?calidad=alta|baja|prueba` fija la calidad. Sin ese parámetro, `keepPace` en `engine/immersion.js` ajusta la resolución para mantener el ritmo de imágenes. `?prueba=1` expone `window.PASEO` y `window.GLOBO` para las pruebas.
 
 ## Presencia a pie

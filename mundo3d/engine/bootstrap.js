@@ -12,9 +12,7 @@ async function boot() {
         let photo = new Image();
         photo.src = src;
         await photo.decode();
-        let a = create(photo.naturalWidth, photo.naturalHeight);
-        a.getContext("2d").drawImage(photo, 0, 0);
-        upload(id == 0 ? -1 : id, a);
+        upload(id == 0 ? -1 : id, photo);
       }),
     );
     await Promise.all(
@@ -22,9 +20,7 @@ async function boot() {
         let photo = new Image();
         photo.src = src;
         await photo.decode();
-        let a = create(512, 512);
-        a.getContext("2d").drawImage(photo, 0, 0);
-        upload(49 + j, a);
+        upload(49 + j, photo);
       }),
     );
     extras(create);

@@ -295,6 +295,7 @@ export async function ciudad(canvas,{base,paseo,G,fotos,capas,aviso}){
   medir().catch(e=>{console.error(e);aviso(true)})
   return {
     height:ground,draw,
+    dormir(){renderer.setPixelRatio(1);renderer.setSize(2,2,false)},
     project(cam,w,h,x,z,dh=0){
       encuadrar(cam,w,h);v.set(x,ground(x,z)+dh,z).project(camera)
       return [(v.x+1)*w/2,(1-v.y)*h/2,v.z]

@@ -284,6 +284,7 @@ function walking() {
   else sync();
   if (sound && audio && !document.body.classList.contains("guided")) audio.resume();
   need = true;
+  window.GT.paint();
   cvs.focus({ preventScroll: true });
 }
 function toneAt(f, t, len, v, fall = 1, shape = "sine") {
