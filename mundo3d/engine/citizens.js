@@ -540,8 +540,8 @@ function human(p, t, g, near, medium) {
         ? 0
         : amount * (1 - wave),
     );
+    const slim = epoch >= 10 ? 0.86 : 0.95;
     if (near) {
-      const slim = epoch >= 10 ? 0.86 : 0.95;
       sleeves(A, B, 0.084 * slim, 0.071 * slim, arm);
       sleeves(B, D, 0.073 * slim, 0.054 * slim, arm, true);
     } else {
@@ -550,7 +550,7 @@ function human(p, t, g, near, medium) {
     }
     if (near) {
       let cuff = D.map((a, i) => mixAt(a, B[i], 0.14));
-      beam(cuff, D, 0.063, old ? shirt : tone(arm, 0.79), 8, 0.056);
+      beam(cuff, D, 0.062 * slim, old ? shirt : tone(arm, 0.86), 12, 0.057 * slim, 62);
       if (!lit()) ball(A[0], A[1] - 0.027, A[2], 0.08, 0.079, 0.086, arm, 11);
     }
     if (near) handPose(B, D, s, skin, load || p.job || p.role >= 2, wave);
