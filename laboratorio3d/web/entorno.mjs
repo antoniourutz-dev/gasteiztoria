@@ -1,4 +1,5 @@
 // Edificios del catastro fuera del Casco y el Ensanche. De cada uno se conocen la planta, el año y la altura.
+// Uno puede tener varios cuerpos: los bajos, la torre o las naves de distinta altura.
 // Cada zona es una sola malla con los edificios ordenados por año: cambiar de época solo mueve el final del
 // rango que se dibuja. Las ventanas no son geometría, las pinta el sombreado a partir de `muro`.
 import earcut from 'earcut'
@@ -21,13 +22,13 @@ export function leerEntorno(buffer){
   const head=JSON.parse(new TextDecoder().decode(raw.subarray(4,4+size)))
   let at=4+size
   const take=(Kind,n)=>{const a=new Kind(raw.buffer,raw.byteOffset+at,n);at+=a.byteLength;return a}
-  const {n,anillos,puntos}=head,inicio=take(Int32Array,anillos*2)
-  const base=take(Int16Array,n),alto=take(Int16Array,n),giro=take(Int16Array,n),anio=take(Int16Array,n),largo=take(Uint16Array,anillos)
-  const plantas=take(Uint8Array,n),uso=take(Uint8Array,n),subida=take(Uint8Array,n),modo=take(Uint8Array,n),partes=take(Uint8Array,n)
+  const {n,cuerpos,anillos,puntos}=head,inicio=take(Int32Array,anillos*2)
+  const base=take(Int16Array,n),anio=take(Int16Array,n),altos=take(Int16Array,cuerpos),giro=take(Int16Array,cuerpos),largo=take(Uint16Array,anillos)
+  const plantas=take(Uint8Array,n),uso=take(Uint8Array,n),modo=take(Uint8Array,n),piezas=take(Uint8Array,n),subida=take(Uint8Array,cuerpos),partes=take(Uint8Array,cuerpos)
   const paso=puntos-anillos,split=()=>{const l=take(Uint8Array,paso),h=take(Uint8Array,paso);return Int16Array.from(l,(v,i)=>v|h[i]<<8)}
   const dx=split(),dz=split()
   const anillosDe=[]
-  for(let i=0,ring=0,k=0;i<n;i++){
+  for(let i=0,ring=0,k=0;i<cuerpos;i++){
     const set=[]
     for(let j=0;j<partes[i];j++,ring++){
       let x=inicio[ring*2],z=inicio[ring*2+1];const p=[[x/10,z/10]]
@@ -36,7 +37,13 @@ export function leerEntorno(buffer){
     }
     anillosDe.push(set)
   }
-  return {n,lado:head.lado,refs:head.refs,base,alto,giro,anio,plantas,uso,subida,modo,anillos:anillosDe}
+  // Primer cuerpo de cada edificio, y su altura mayor.
+  const primero=new Uint32Array(n+1),alto=new Int16Array(n)
+  for(let i=0;i<n;i++){
+    primero[i+1]=primero[i]+piezas[i]
+    for(let k=primero[i];k<primero[i+1];k++)alto[i]=max(alto[i],altos[k])
+  }
+  return {n,lado:head.lado,refs:head.refs,base,alto,anio,plantas,uso,modo,primero,altos,giro,subida,anillos:anillosDe}
 }
 // Recorte por el plano de la cumbrera.
 function mitad(p,d,s){
@@ -69,19 +76,22 @@ function lienzo(ox,oz,oy){
 }
 const area=p=>p.reduce((s,[x,z],i)=>{const [u,v]=p[(i+1)%p.length];return s+x*v-u*z},0)
 function edificio(out,e,i,suelo){
-  const rings=e.anillos[i],id=PRIMERA+i,uso=USOS[e.uso[i]],year=e.anio[i],alto=e.alto[i]/10,nave=uso==='industrial'||uso==='agriculture'||uso==='ancillary'
-  const rise=rings.length>1?0:e.subida[i]/10,alero=max(2,alto-rise)
-  let plantas=nave?max(1,round(alero/5)):e.plantas[i]||max(1,round(alero/PASO))
-  if(!nave&&(alero/plantas<2.5||alero/plantas>4.6))plantas=max(1,round(alero/PASO))
-  const paso=alero/plantas
   // El edificio se apoya en el terreno que se dibuja; la altura es la medida sobre el suelo.
-  const cotas=rings[0].map(([x,z])=>suelo(...aAtlas(x,z)))
-  const piso=cotas.reduce((a,b)=>a+b,0)/cotas.length,bajo=min(...cotas)-1.2,peak=piso+alto,eave=piso+alero
+  const cotas=[];for(let k=e.primero[i];k<e.primero[i+1];k++)for(const [x,z]of e.anillos[k][0])cotas.push(suelo(...aAtlas(x,z)))
+  const piso=cotas.reduce((a,b)=>a+b,0)/cotas.length,bajo=min(...cotas)-1.2
+  for(let k=e.primero[i];k<e.primero[i+1];k++)cuerpo(out,e,i,k,piso,bajo)
+}
+function cuerpo(out,e,i,pieza,piso,bajo){
+  const rings=e.anillos[pieza],id=PRIMERA+i,uso=USOS[e.uso[i]],year=e.anio[i],alto=e.altos[pieza]/10,nave=uso==='industrial'||uso==='agriculture'||uso==='ancillary'
+  const rise=rings.length>1?0:e.subida[pieza]/10,alero=max(2,alto-rise),varios=e.primero[i+1]-e.primero[i]>1
+  let plantas=nave?max(1,round(alero/5)):!varios&&e.plantas[i]||max(1,round(alero/PASO))
+  if(!nave&&(alero/plantas<2.5||alero/plantas>4.6))plantas=max(1,round(alero/PASO))
+  const paso=alero/plantas,peak=piso+alto,eave=piso+alero
   const azar=(i*2654435761>>>8)%997
   const tonos=nave?NAVE:uso!=='residential'&&uso?OTRA:year<1945?VIEJA:year<1985?LADRILLO:CLARA
-  const teja=!nave&&(rise||year&&year<1945),pared=tonos[azar%tonos.length],techo=(teja?TEJA:nave?CHAPA:PLANA)[azar%4]
+  const teja=!nave&&(rise&&(uso==='residential'||year<1945)||year&&year<1945),pared=tonos[azar%tonos.length],techo=(teja?TEJA:nave?CHAPA:PLANA)[azar%4]
   const grado=e.modo[i]?2:e.plantas[i]?1:0,marcaMuro=grado<<4,marcaTecho=(teja?3:2)|min(1,grado)<<4
-  const nx=cos(e.giro[i]/1e4),nz=sin(e.giro[i]/1e4)
+  const nx=cos(e.giro[pieza]/1e4),nz=sin(e.giro[pieza]/1e4)
   const pr=rings[0].map(([x,z])=>nx*x+nz*z),lo=min(...pr),hi=max(...pr),medio=(lo+hi)/2,half=max(.5,(hi-lo)/2)
   const dist=([x,z])=>nx*x+nz*z-medio,top=p=>rise?peak-abs(dist(p))*rise/half:peak
   for(const p of rings){
@@ -121,7 +131,7 @@ export function* zonas(e,suelo,fuera){
   const sets=new Map()
   for(let i=0;i<e.n;i++){
     if(fuera(e.refs[i]))continue
-    const [x,z]=e.anillos[i][0][0],k=floor(x/e.lado)+'_'+floor(z/e.lado)
+    const [x,z]=e.anillos[e.primero[i]][0][0],k=floor(x/e.lado)+'_'+floor(z/e.lado)
     if(!sets.has(k))sets.set(k,[])
     sets.get(k).push(i)
   }

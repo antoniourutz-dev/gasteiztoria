@@ -128,7 +128,7 @@ export async function foto3d({scene,renderer,base,aviso}){
     aviso(true)
   }
   const plano=new T.Frustum(),vp=new T.Matrix4(),ojo=new T.Vector3()
-  let lista=[],K=1,limite=1
+  let lista=[],K=1,limite=1,freno=1
   function mirar(n){
     if(!plano.intersectsBox(n.caja))return true
     n.visto=cuadro
@@ -161,7 +161,8 @@ export async function foto3d({scene,renderer,base,aviso}){
     get pendiente(){return activas+cola.size},
     // Elige las teselas de esta mirada. Devuelve falso si aún no cubren lo que se ve.
     ver(camera,h,{fino=1,recorte=false,vieja=0}={}){
-      cuadro++;lista=[];cola.clear();K=h/(2*tan(camera.fov*PI/360));limite=(movil?30:21)/fino*(memoria>MEMORIA?1.8:1)
+      cuadro++;lista=[];cola.clear();K=h/(2*tan(camera.fov*PI/360));// Si no cabe, afina menos, y tarda en volver a intentarlo para no cargar y soltar lo mismo.
+      freno=memoria>MEMORIA?min(4,freno*1.3):max(1,freno*.99);limite=(movil?15:21)/fino*freno
       huella.recorte.value=+recorte;huella.vieja.value=vieja
       ojo.setFromMatrixPosition(camera.matrixWorld);plano.setFromProjectionMatrix(vp.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse))
       let cubre=true;for(const r of raices)cubre=mirar(r)&&cubre

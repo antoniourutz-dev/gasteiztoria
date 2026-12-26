@@ -36,10 +36,10 @@ for(const d of ['2026-03-29','2026-10-25']){
 {
   const {leerEntorno,zonas,PRIMERA}=await import('./web/entorno.mjs')
   const e=leerEntorno(file(new URL('./entorno.bin',import.meta.url))),centro=new Set(data.edificios.map(([ref])=>ref))
-  assert(e.n>17000&&PRIMERA+e.n<32768&&new Set(e.refs).size>e.n*.95&&!e.refs.some(k=>centro.has(k)))
-  const medidas=e.modo.reduce((a,b)=>a+b),nueva=e.refs.filter(k=>k==='59590747000001').length
+  assert(e.n>21000&&PRIMERA+e.n<32768&&new Set(e.refs).size>e.n*.95&&!e.refs.some(k=>centro.has(k)))
+  const medidas=e.modo.filter(Boolean).length,nueva=e.refs.filter(k=>k==='59590747000001').length
   assert(medidas/e.n>.7&&nueva===1)
-  e.anio.forEach((y,i)=>assert((y===0||y>1000&&y<2027)&&e.alto[i]>=20&&e.alto[i]<900,e.refs[i]))
+  e.anio.forEach((y,i)=>assert((y===0||y>1000&&y<2027)&&e.alto[i]>=20&&e.alto[i]<1100,e.refs[i]))
   let casas=0,triangulos=0
   for(const z of zonas(e,()=>0,k=>k==='59590747000001')){
     assert(z.anios.every((y,i)=>!i||y>z.anios[i-1])&&z.fines.every((n,i)=>n>(z.fines[i-1]||0))&&z.fines.at(-1)===z.index.length)
@@ -48,5 +48,5 @@ for(const d of ['2026-03-29','2026-10-25']){
     casas+=ids.size;triangulos+=z.index.length/3
   }
   assert.equal(casas,e.n-1)
-  console.log(e.n,'edificios fuera del centro,',medidas,'con altura LiDAR,',triangulos,'triángulos')
+  console.log(e.n,'edificios fuera del centro,',medidas,'con altura medida,',triangulos,'triángulos')
 }

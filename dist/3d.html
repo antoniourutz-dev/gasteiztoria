@@ -238,7 +238,7 @@ function rotular(){
  const c=$('rotulos'),ver=calles&&!split&&(!vuelo||vuelo.rotulos!==false);c.hidden=!ver;if(!ver)return;
  const evitar=['summary','right','timeline','modes3d','tools','badge'].map($).filter(e=>e&&!e.hidden&&e.offsetParent!==null).map(e=>e.getBoundingClientRect());
  for(const p of $('pins').children){const q=p.getBoundingClientRect();evitar.push({left:q.left,right:q.right,top:q.top,bottom:q.bottom+26})}
- motor.rotular(c,{lang,evitar})
+ motor.rotular(c,{lang,evitar,omitir:[...$('pins').children].map(p=>p.textContent)})
 }
 function draw(high){
  if(!motor)return;
@@ -401,7 +401,7 @@ function fichaEdificio(h){
  let html;
  if(h.tipo==='edificio'){
   const hoy=eras[h.era][0]==='2025',grado={documentado:tr('Altura medida','Neurtutako altuera'),interpretado:tr('Altura interpretada','Interpretatutako altuera'),conjetural:tr('Hipótesis','Hipotesia')}[f.evidencia];
-  const origen={lidar:'LiDAR 2017',lidar2012:'LiDAR 2012',supuesta:tr('supuesta, una planta','ustezkoa, solairu bat'),plantas:tr('por número de plantas','solairu kopuruaren arabera'),rasante:tr('rasante supuesta','ustezko sestra'),envolvente:tr('LiDAR, envolvente','LiDAR, inguratzailea')}[f.altura_fuente];
+  const origen={lidar:'LiDAR 2017',lidar2012:'LiDAR 2012',malla2026:tr('malla fotográfica de 2026','2026ko argazki-sarea'),supuesta:tr('supuesta, una planta','ustezkoa, solairu bat'),plantas:tr('por número de plantas','solairu kopuruaren arabera'),rasante:tr('rasante supuesta','ustezko sestra'),envolvente:tr('LiDAR, envolvente','LiDAR, inguratzailea')}[f.altura_fuente];
   html='<div class="over">'+(hoy?grado:tr('Edificio conservado','Kontserbatutako eraikina'))+'</div><h2>'+(f.anio?tr('Edificio de ','Eraikina: ')+f.anio:tr('Edificio sin fecha','Datarik gabeko eraikina'))+'</h2><dl>'+
    [[tr('Altura actual','Gaurko altuera'),m(f.altura)+' · '+origen],f.plantas&&[tr('Plantas','Solairuak'),f.plantas],f.cota&&[tr('Cota del suelo','Lurraren kota'),m(f.cota)],[tr('Referencia','Erreferentzia'),safe(f.ref)]].filter(Boolean).map(([a,b])=>'<dt>'+a+'</dt><dd>'+b+'</dd>').join('')+'</dl><p>'+
    (hoy?f.evidencia!=='documentado'?tr('Planta del catastro. La altura, el tejado y las ventanas son interpretados.','Katastroko oinplanoa. Altuera, teilatua eta leihoak interpretazioa dira.'):tr('Planta del catastro y altura del levantamiento aéreo. El dibujo de tejado y ventanas es interpretado.','Katastroko oinplanoa eta aireko neurketaren altuera. Teilatua eta leihoak interpretazioa dira.'):tr('Su fecha catastral es anterior a esta época. Se muestra con la forma que tiene hoy.','Katastroko data garai hau baino lehenagokoa da. Gaur duen itxurarekin erakusten da.'))+'</p>'+esquina+

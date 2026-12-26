@@ -9,6 +9,7 @@ Escribe plano.bin (polígonos por clase y época) y rotulos.json (ejes con nombr
 import base64
 import json
 import math
+import re
 import sys
 import zipfile
 import zlib
@@ -28,6 +29,9 @@ from build_city import census  # noqa: E402
 X, Y = 526750, 4743800
 HERE = Path(__file__).resolve().parent
 MARCO = sh.box(-6200, -5400, 5600, 5600)
+BARRIO_NO = re.compile(r'[Pp]laza|lekua|Comunidad|Barrio|Rotonda|garaiak')
+BARRIOS = {'Casco Viejo': 1181, 'Ensanche': 1812, 'Barrio de la Estación': 1888}
+ALDEAS = ('Ali', 'Armentia', 'Betoño', 'Adurza', 'Arechavaleta', 'Arriaga', 'Lasarte', 'Gardélegui', 'Elorriaga', 'Gobeo', 'Abechuco')
 EPOCAS = [1888, 1932, 1956, 1977, 1991, 2026]
 # Anchura de calzada en metros, según el tipo de vía de OpenStreetMap.
 ANCHO = dict(motorway=11, trunk=10, primary=9.5, secondary=8.5, tertiary=7.5, residential=6.6, unclassified=5.5, living_street=5,
@@ -209,8 +213,27 @@ def main():
             paths.append([int(v) for v in np.concatenate([points[:1], np.diff(points, axis=0)]).ravel()])
         labels.append([es, eu if eu != es else 0, rank, year, paths])
     labels.sort(key=lambda r: (r[2], r[0]))
+    # Barrios y pueblos. Un barrio aparece cuando ya existe una cuarta parte de los edificios de alrededor; las aldeas, medievales, desde 1256.
+    points, table = leer(folder / 'over/barrios.parquet', 'subtype', 'names', 'local_type')
+    where = sh.points([np.mean(p, axis=0) for p, _ in census()])
+    built = np.array([y or 9999 for _, y in census()])
+    tree, places = sh.STRtree(where), {}
+    for point, kind_, name, local in zip(points, table['subtype'], table['names'], table['local_type']):
+        main = name['primary']
+        common = dict(name['common'] or {})
+        if kind_ == 'county' or common.get('es', '').startswith('Vitoria') or BARRIO_NO.search(main) or not sh.intersects(point, MARCO):
+            continue
+        es = common.get('es') or main
+        eu = main if '/' not in main and main != es else common.get('eu') or main
+        near = built[tree.query(point, 'dwithin', 320)]
+        if len(near) > 5 and (es, eu) not in places and 'Cuadrilla' not in es:
+            village = dict(local or []).get('en') in ('hamlet', 'village') or es in ALDEAS
+            year = 1256 if village else BARRIOS.get(es) or int(np.sort(near)[len(near) // 4])
+            places[es, eu] = [es, eu if eu != es else 0, *np.round([point.x, point.y]).astype(int).tolist(), year, len(near)]
+    districts = sorted(places.values(), key=lambda r: -r[5])
+    labels = dict(calles=labels, barrios=[r[:5] for r in districts])
     (HERE / 'rotulos.json').write_text(json.dumps(labels, ensure_ascii=False, separators=(',', ':')))
-    print(len(layers), len(rings), 'puntos', head[:120], (HERE / 'plano.bin').stat().st_size, 'calles', len(labels), (HERE / 'rotulos.json').stat().st_size)
+    print(len(layers), len(rings), 'puntos', head[:120], (HERE / 'plano.bin').stat().st_size, 'calles', len(labels['calles']), 'barrios', len(districts), (HERE / 'rotulos.json').stat().st_size)
     print({e: int(np.isin(date[ids], range(0, y + 1)).sum()) for e, y in enumerate(EPOCAS)})
     from collections import Counter
     print(Counter((a, b) for a, b, _ in layers))

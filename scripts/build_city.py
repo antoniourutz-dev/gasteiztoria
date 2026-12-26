@@ -51,16 +51,20 @@ def census():
         return values
     n, rings, steps = head['n'], head['anillos'], head['puntos'] - head['anillos']
     start = take('i', rings * 2)
-    columns = [take('h', n) for _ in range(4)]
+    solids = head['cuerpos']
+    years = [take('h', n) for _ in range(2)][1]
+    take('h', solids * 2)
     length = take('H', rings)
-    parts = [take('B', n) for _ in range(5)][4]
+    pieces = [take('B', n) for _ in range(4)][3]
+    parts = [take('B', solids) for _ in range(2)][1]
     deltas = []
     for _ in range(2):
         low, high = take('B', steps), take('b', steps)
         deltas.append([v | h << 8 for v, h in zip(low, high)])
     assert at == len(raw)
     ring = step = 0
-    for year, count in zip(columns[3], parts):
+    each = (year for year, count in zip(years, pieces) for _ in range(count))
+    for year, count in zip(each, parts):
         x, z = start[ring * 2:ring * 2 + 2]
         points = [(x / 10, z / 10)]
         for k in range(step, step + length[ring] - 1):

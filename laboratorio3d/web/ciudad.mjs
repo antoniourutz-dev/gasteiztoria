@@ -172,7 +172,7 @@ export async function ciudad(canvas,{base,paseo,G,fotos,capas,aviso}){
   function fichaCenso(i){
     const h=censo.alto[i]/10,base=censo.base[i]
     return {ref:censo.refs[i],anio:censo.anio[i],plantas:censo.plantas[i],altura:h,cota:base>-32768?510+base/10:null,
-      evidencia:censo.modo[i]?'documentado':censo.plantas[i]?'interpretado':'conjetural',altura_fuente:censo.modo[i]?'lidar2012':censo.plantas[i]?'plantas':'supuesta'}
+      evidencia:censo.modo[i]?'documentado':censo.plantas[i]?'interpretado':'conjetural',altura_fuente:censo.modo[i]===2?'malla2026':censo.modo[i]?'lidar2012':censo.plantas[i]?'plantas':'supuesta'}
   }
   let hoy=null,cargado=false
   async function medir(){
@@ -339,10 +339,10 @@ export async function ciudad(canvas,{base,paseo,G,fotos,capas,aviso}){
       return [(v.x+1)*w/2,(1-v.y)*h/2,v.z]
     },
     // Nombres de calle de la última vista dibujada.
-    rotular(lienzo,{lang,evitar}){
+    rotular(lienzo,{lang,evitar,omitir}){
       if(!last||!nombres)return 0
       const {w,h,cam,year}=last,d=encuadrar(cam,w,h)
-      return nombres(lienzo,camera,{w,h,lang,evitar,dpr:Math.min(devicePixelRatio,2),anio:anios[year]===2025?2026:anios[year],
+      return nombres(lienzo,camera,{w,h,lang,evitar,omitir,dpr:Math.min(devicePixelRatio,2),anio:anios[year]===2025?2026:anios[year],
         span:cam.vuelo?d*1.5:cam.span,x:cam.vuelo?target.x:cam.x,z:cam.vuelo?target.z:cam.z})
     },
     // El búfer de WebGL no se conserva entre fotogramas: se repinta justo antes de copiarlo.
