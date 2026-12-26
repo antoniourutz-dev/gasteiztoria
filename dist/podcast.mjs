@@ -57,7 +57,20 @@ const back=button('−15',()=>seek(audio.currentTime-15));
 const forward=button('+15',()=>seek(audio.currentTime+15));
 const range=node('input');
 range.type='range';range.min='0';range.step='1';
-range.oninput=()=>seek(+range.value);
+// Let the native slider handle touch and keyboard input. While scrubbing,
+// show the proposed time without repeatedly seeking the network stream.
+let scrubbing=false;
+range.oninput=()=>{
+  scrubbing=true;
+  showPosition(range.valueAsNumber,audio.duration);
+};
+function finishSeek(){
+  if(!scrubbing)return;
+  scrubbing=false;
+  seek(range.valueAsNumber);
+}
+range.onchange=range.onblur=finishSeek;
+range.onpointercancel=()=>{scrubbing=false;progress();};
 const time=node('span',null,'sound-time');
 const speed=node('select');
 for (const value of [.75,1,1.25,1.5,2]) speed.add(new Option(value+'×',value));
@@ -65,6 +78,7 @@ speed.value='1';
 speed.onchange=()=>{audio.playbackRate=Number(speed.value);};
 const close=button('×',()=>{
   revision++;
+  scrubbing=false;
   save();
   current=null;
   busy=false;
@@ -102,14 +116,18 @@ function seek(t) {
   progress();
   save();
 }
+function showPosition(t,end){
+  time.textContent=clock(t)+(end?' / '+clock(end):'');
+  range.style.setProperty('--played',(100*t/Number(range.max))+'%');
+  range.setAttribute('aria-valuetext',time.textContent);
+}
 function progress(){
-  if(!current)return;
+  if(!current || scrubbing)return;
   const t=busy?pendingTime:audio.currentTime;
   const end=Number.isFinite(audio.duration)?audio.duration:current.duration;
-  time.textContent=clock(t)+(end?' / '+clock(end):'');
   range.max=Math.ceil(end||t||1);
   range.value=Math.floor(t);
-  range.setAttribute('aria-valuetext',time.textContent);
+  showPosition(t,end);
   if(!audio.paused && Math.abs(lastSaved-t)>4)save();
 }
 function setIcon(b,playing,description){
@@ -190,6 +208,7 @@ async function toggle(e,at) {
     return;
   }
   if(change){
+    scrubbing=false;
     save();
     audio.pause();
     pendingTime=at??positions.get(e.id)??0;
