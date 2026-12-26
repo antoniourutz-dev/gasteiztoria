@@ -1,5 +1,5 @@
 const player = {
-  mode: 0,
+  mode: 2,
   persona: 0,
   palette: 0,
   side: 1,
@@ -234,12 +234,23 @@ function frameEye(p, w, h, dt = 0.016, reduced = false, freeze = false) {
     s = sin(p.a),
     c = cos(p.a);
   let highMount = rideType == 1 ? 0.692 : rideType ? 0.365 : 0;
-  if (a.mode == 2)
+  if (a.mode == 2) {
+    // El balanceo del paso: dos subidas por zancada y un vaivén lateral de un centímetro.
+    const gait = reduced || rideType || a.air > 0 ? 0 : a.pace,
+      sway = gait * sin(a.phase) * (0.011 + a.run * 0.012);
     return {
       ...p,
-      y: (rideType ? 1.64 + highMount : p.y || 1.64) + a.air - (reduced ? 0 : a.impact * 0.043),
+      x: p.x + c * sway,
+      z: p.z + s * sway,
+      y:
+        (rideType ? 1.64 + highMount : p.y || 1.64) +
+        a.air +
+        gait * cos(a.phase * 2) * (0.013 + a.run * 0.024) -
+        (reduced ? 0 : a.impact * 0.043),
+      zoom: (p.zoom || 1) * (1 - (reduced ? 0 : a.run * 0.05)),
       body: false,
     };
+  }
   if (castVersion !== staticVersion) prepBoom();
   let over = a.mode === 1,
     scale = max((w * 0.64) / h, 0.84),

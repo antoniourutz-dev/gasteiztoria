@@ -177,7 +177,8 @@ function jugAndLens(role, s, b) {
   return [s * 0.11, 1.218 + b, 0.345];
 }
 function streetClothes(p, b, coat, old, mid, monk) {
-  const k = p.i % 5;
+  const k = p.i % 5,
+    dress = attire(p);
   if (monk) return;
   if (old || mid) {
     const trim = k % 2 ? 0xa47643 : 0x805136;
@@ -185,7 +186,7 @@ function streetClothes(p, b, coat, old, mid, monk) {
       beam([s * 0.027, 1.041 + b, 0.151], [s * 0.027, 1.069 + b, 0.151], 0.005, 0xe1b16e, 5);
     for (let y of [1.041, 1.069])
       beam([-0.027, y + b, 0.151], [0.027, y + b, 0.151], 0.005, 0xe1b16e, 5);
-    if (!p.female && k !== 1) {
+    if (!p.female && old && k !== 1) {
       form(
         -0.134,
         0.115,
@@ -205,8 +206,9 @@ function streetClothes(p, b, coat, old, mid, monk) {
       for (let y of [1.16, 1.216, 1.272, 1.328])
         ball(0.05, y + b, 0.153, 0.008, 0.008, 0.005, 0xd1ad7c, 5);
   }
-  if ((!old && !mid) || (old && k === 1) || (mid && k === 3)) {
-    const toneScarf = [0xa74532, 0xc0ad8e, 0x234444, 0x455b70, 0x96673b][k];
+  const cold = env.weather >= 2;
+  if (dress.modern ? cold && k < 3 : cold ? k < 2 : k === 3 && !p.female) {
+    const toneScarf = [0x7a3f34, 0xa39a86, 0x34423f, 0x47535f, 0x6e5a3f][k];
     drape(
       0,
       0,

@@ -2,7 +2,19 @@
 // se mueven con el paño y el dibujo no vuelve a empezar en cada triángulo.
 function clothStrip(lo, hi, color, tu, tv0, tv1, material = 62) {
   const count = lo.length - 1;
+  const way = lo.map((_, j) => {
+    const l = max(0, j - 1),
+      r = min(count, j + 1);
+    const a = [0, 1, 2].map((k) => lo[r][k] + hi[r][k] - lo[l][k] - hi[l][k]),
+      b = [0, 1, 2].map((k) => hi[j][k] - lo[j][k]);
+    return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  });
+  // En un tubo cerrado, la primera y la última costura comparten normal.
+  if (hypot(...lo[0].map((x, k) => x - lo[count][k])) < 1e-4)
+    way[0] = way[count] = way[0].map((x, k) => x + way[count][k]);
   for (let j = 0; j < count; j++) {
+    let at = (ptr / 17) * 3;
+    for (const k of [j, j + 1, j + 1, j, j + 1, j]) bend(at++, way[k]);
     const u = (j * tu) / count,
       v = ((j + 1) * tu) / count,
       c = typeof color === "number" ? color : color((j + 0.5) / count);

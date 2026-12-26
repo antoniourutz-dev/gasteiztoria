@@ -44,6 +44,27 @@ function start(bytes) {
   arr = new Float32Array(mem, engine.scene(), 468000 * 17);
   buf = new Uint32Array(mem, engine.scene(), arr.length);
 }
+// Normales suaves por vértice, empaquetadas en 10 bits por eje. Cero: cara plana.
+const bends = new Uint32Array(468000 * 3);
+function bend(at, n) {
+  const m = transform,
+    x = n[0] * m[2] + n[2] * m[3],
+    y = n[1] * m[5],
+    z = n[2] * m[2] - n[0] * m[3],
+    k = 511 / (sqrt(x * x + y * y + z * z) || 1);
+  bends[at] = ((x * k) & 1023) | (((y * k) & 1023) << 10) | (((z * k) & 1023) << 20) | 0x40000000;
+}
+// Igual que quad, con la normal de cada esquina.
+function curved(a, b, c, d, na, nb, nc, nd, col, t) {
+  let i = (ptr / 17) * 3;
+  quad(a, b, c, d, col, t);
+  bend(i++, na);
+  bend(i++, nb);
+  bend(i++, nc);
+  bend(i++, na);
+  bend(i++, nc);
+  bend(i, nd);
+}
 function upload(id, c) {
   keepSurface(id, c);
   let v = c.getContext("2d").getImageData(0, 0, c.width, c.height).data;
@@ -251,7 +272,8 @@ function beam(a, b, w, c, n = 5, r = w, t = 0) {
     D = hypot(dx, dz),
     u = D ? dz / D : 1,
     v = D ? -dx / D : 0;
-  let prev, q, p, g, one, two;
+  let prev, q, p, g, one, two, way, before;
+  const taper = (w - r) / L;
   for (let i = 0; i <= n; i++) {
     let ca = cos((i * ring) / n),
       sa = sin((i * ring) / n),
@@ -260,8 +282,9 @@ function beam(a, b, w, c, n = 5, r = w, t = 0) {
       Y = (D * sa) / L;
     p = [x + w * X, y + w * Y, z + w * Z];
     q = [b[0] + r * X, b[1] + r * Y, b[2] + r * Z];
+    way = [X + (taper * dx) / L, Y + (taper * dy) / L, Z + (taper * dz) / L];
     if (i) {
-      quad(prev, p, q, g, c, t);
+      curved(prev, p, q, g, before, way, way, before, c, t);
       if (i > 1 && i < n) {
         tr(one, prev, p, c);
         tr(two, g, q, c);
@@ -272,21 +295,49 @@ function beam(a, b, w, c, n = 5, r = w, t = 0) {
     }
     prev = p;
     g = q;
+    before = way;
   }
 }
+// Pendiente de un perfil de revolución en cada anillo. En un canto vivo no se promedia.
+function profileSlope(rows) {
+  const out = [];
+  for (let i = 0; i < rows.length; i++) {
+    const side = (a, b) => {
+      if (!a || !b) return null;
+      const dy = b[0] - a[0],
+        dr = b[1] - a[1],
+        l = hypot(dy, dr) || 1;
+      return [dy / l, -dr / l];
+    };
+    const low = side(rows[i - 1], rows[i]),
+      high = side(rows[i], rows[i + 1]);
+    const smooth = low && high && low[0] * high[0] + low[1] * high[1] > 0.45;
+    const both = smooth ? [low[0] + high[0], low[1] + high[1]] : null;
+    out.push([both || low || high, both || high || low]);
+  }
+  return out;
+}
 function form(x, z, rows, c, n = 9, t = 0) {
-  let a;
-  for (let [y, r, d = r, off = 0, side = 0] of rows) {
+  let a, last;
+  const slopes = profileSlope(rows);
+  rows.forEach(([y, r, d = r, off = 0, side = 0], row) => {
     let b = [];
     for (let i = 0; i < n; i++)
       b.push([x + r * sin((i * ring) / n) + side, y, z + d * cos((i * ring) / n) + off]);
-    if (a)
+    if (a) {
+      const [h0, v0] = slopes[row - 1][1],
+        [h1, v1] = slopes[row][0],
+        wide = max(r, last[0], 1e-4),
+        deep = max(d, last[1], 1e-4);
+      const way = (i, h, v) => [sin((i * ring) / n) * h * deep, v * max(wide, deep), cos((i * ring) / n) * h * wide];
       for (let i = 0; i < n; i++) {
         let j = (i + 1) % n;
-        quad(a[i], a[j], b[j], b[i], c, t);
+        curved(a[i], a[j], b[j], b[i], way(i, h0, v0), way(j, h0, v0), way(j, h1, v1), way(i, h1, v1), c, t);
       }
+    }
     a = b;
-  }
+    last = [r, d];
+  });
 }
 function ball(x, y, z, r, h, d, c, n = 7) {
   form(

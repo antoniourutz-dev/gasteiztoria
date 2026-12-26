@@ -405,6 +405,17 @@ function surroundings() {
     }
 }
 
+// Volúmenes sencillos del resto del casco: cierran la vista de plazas y calles largas.
+function farHouses() {
+  for (const b of active) {
+    const D = distanceFrom(b.x, b.z);
+    if (D < b.r + 140 || D > 720 || squares.includes(b.i) || ptr > 330000 * 17) continue;
+    building(b, 1e3);
+    const church = churchT[b.i];
+    if (church && epoch >= 5 && (b.i != 41719930 || epoch >= 9))
+      atGrade(church[0], church[1], -0.11, () => tower(0, 0), church[2]);
+  }
+}
 function build(n, cam = { x: 173, z: 113 }) {
   if (inside) return roomBuild();
   baseX = cam.x;
@@ -415,6 +426,7 @@ function build(n, cam = { x: 173, z: 113 }) {
   bulbList = [];
   blocks = [];
   people = [];
+  bends.fill(0);
   ptr = 0;
   transform = [0, 0, 1, 0, 0, 1];
   active = geo.B.filter((b) => availability(b));
@@ -433,27 +445,36 @@ function build(n, cam = { x: 173, z: 113 }) {
   engine.workarea(workAt, ptr / 17);
   let ordered = polys.map((b) => [b, distanceFrom(b.x, b.z) - b.r]).sort((a, b) => a[1] - b[1]);
   for (let [b, d] of ordered) if (ptr < 298000 * 17) building(b, d);
+  if (!annex() && gpuReady()) farHouses();
   solid = ptr / 17;
   staticVersion++;
   if (solid > 362000) throw Error("Escena excesiva " + solid);
   setClimate(0, true);
 }
+let ownShadow = 0;
 function render(cam, time, w, h, high = 1) {
   if (!cam.actor && distanceFrom(cam.x, cam.z) > 13.5) build(epoch, cam);
   if (!inside) setClimate(time);
   ptr = solid * 17;
+  bends.fill(0, solid * 3);
+  ownShadow = 0;
   if (rideType) {
     if (!cam.body) engine.actor(0, 0, 0, 0, 0, 0, 0, 0, 0);
     conveyance(cam.actor, time, rideType, player.face, cam.body, axle, speedNow);
   } else if (cam.body) drawPlayer(cam.actor, time);
-  else engine.actor(0, 0, 0, 0, 0, 0, 0, 0, 0);
-  if (!inside && parked && hypot(cam.x - parked.x, cam.z - parked.z) < 39)
+  else if (cam.actor && !inside && gpuReady()) {
+    // En primera persona no se ve el cuerpo, pero sí su sombra.
+    player.face = cam.a;
+    drawPlayer(cam.actor, time);
+    ownShadow = ptr / 17 - solid;
+  } else engine.actor(0, 0, 0, 0, 0, 0, 0, 0, 0);
+  if (!inside && hitched() && hypot(cam.x - parked.x, cam.z - parked.z) < 39)
     conveyance(parked, time, parked.kind, parked.a, false);
   if (inside) roomMotion(cam, time);
   else animate(cam, time);
   if (ptr > arr.length) throw Error("capacity");
   let f = max(w * 0.64, h * 0.84) * (cam.zoom || 1);
-  const lit = sunFrame(cam, w, h, f);
+  const lit = sunFrame(cam, w, h, f, time);
   if (lit) return lit;
   engine.draw(
     ptr / 17,

@@ -120,6 +120,7 @@ function tick(t) {
       weatherUI();
     }
   }
+  presence(t, !!(F || L || drag?.m || dist > 0.001));
   worldSound(tm);
   if (!inside) nature(dt, player.air > 0 || rideType ? 0 : dist);
   let moving =
@@ -129,8 +130,14 @@ function tick(t) {
       route >= 0 ||
       t - lastAction < 240 ||
       drag,
-    interval = moving
-      ? 16
+    live = !inside && gpuReady(),
+    interval = moving || (live && !still)
+      ? // Con tarjeta gráfica la calle sigue viva: hierba, nubes y gente a ritmo completo.
+        moving || t - lastAction < 45000
+        ? coarse && !moving
+          ? 30
+          : 12
+        : 48
       : still
         ? 1200
         : env.auto ||
@@ -142,18 +149,20 @@ function tick(t) {
   if (!need && t - painted < interval) return;
   if (still && !moving && !need && lastAction < painted - 360) return;
   let r = innerWidth / innerHeight,
-    pixels = hiRes
-      ? moving
-        ? 840000
-        : 1750000
-      : moving
-        ? coarse
-          ? 315000
-          : 740000
-        : coarse
-          ? 650000
-          : 1620000;
-  let height = min(Math.round(innerHeight * min(devicePixelRatio, 1.67)), Math.floor(sqrt(pixels / r))),
+    pixels = live
+      ? (hiRes ? 3600000 : coarse ? 1150000 : 2100000) * keepPace(t, interval > 16 ? 1e3 : t - painted) ** 2
+      : hiRes
+        ? moving
+          ? 840000
+          : 1750000
+        : moving
+          ? coarse
+            ? 315000
+            : 740000
+          : coarse
+            ? 650000
+            : 1620000;
+  let height = min(Math.round(innerHeight * min(devicePixelRatio, live ? 2 : 1.67)), Math.floor(sqrt(pixels / r))),
     width = max(2, floor(height * r));
   height = max(2, height);
   if (width != cvs.width || height != cvs.height) {

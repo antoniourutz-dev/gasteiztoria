@@ -28,6 +28,8 @@ export function enter(stop) {
   if (!ready) throw Error("No se pudo cargar la ciudad");
   walking();
   if (stop) arrive(stop, false);
+  hudAt = performance.now();
+  if (navigator.userActivation?.hasBeenActive) wakeSound();
 }
 export { aerial };
 export function restoreSound() {
@@ -70,7 +72,6 @@ export function arrive(stop, walkIn = true) {
     flash = false;
     return;
   }
-  if (player.mode === 2) return;
   const ax = sin(cam.a),
     az = -cos(cam.a);
   let metres = 0;
@@ -96,3 +97,46 @@ function approachStep(dt) {
   if (u === 1) endApproach();
   return actorStep(player, dt, vx, vz, false);
 }
+// Acceso para las pruebas automáticas y para medir el rendimiento.
+if (lightQuery.has("prueba"))
+  window.PASEO = {
+    get cam() {
+      return cam;
+    },
+    get counts() {
+      return { solid, people: ptr / 17 - solid, epoch, w: cvs.width, h: cvs.height, light: cvs.dataset.light };
+    },
+    env,
+    player,
+    go(x, z, a, p = 0.05, n = epoch) {
+      locate([x, z, a, p], n);
+      need = true;
+    },
+    mode(m) {
+      setMode(m, cam);
+      spawnAt(cam);
+      need = true;
+    },
+    build(n = epoch) {
+      const t = performance.now();
+      build(n, cam);
+      return performance.now() - t;
+    },
+    frame(w, h, t = 1) {
+      const a = performance.now();
+      playFrame(cam, t, w, h, 0, 0.016, true);
+      return performance.now() - a;
+    },
+    // Coste de la gente en el procesador, sin contar la tarjeta gráfica.
+    crowd(n = 20) {
+      const eye = { ...cam, body: false, actor: cam };
+      const a = performance.now();
+      for (let i = 0; i < n; i++) {
+        ptr = solid * 17;
+        animate(eye, 1 + i * 0.016);
+      }
+      return { ms: (performance.now() - a) / n, triangles: ptr / 17 - solid };
+    },
+    openAt,
+    walks,
+  };

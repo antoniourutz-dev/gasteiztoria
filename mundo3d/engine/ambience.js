@@ -1,4 +1,4 @@
-function soundToggle() {
+function soundToggle(chosen = true) {
   if (!audio)
     try {
       audio = new (window.AudioContext || window.webkitAudioContext)();
@@ -29,56 +29,19 @@ function soundToggle() {
       return;
     }
   sound = !sound;
+  if (chosen) {
+    soundWanted = sound;
+    try {
+      localStorage.setItem("gt-sound-v1", sound ? "1" : "0");
+    } catch {}
+  }
   audio.resume();
-  mixBus.gain.setTargetAtTime(sound ? 1 : 0, audio.currentTime, 0.04);
+  mixBus.gain.setTargetAtTime(sound ? 1 : 0, audio.currentTime, chosen ? 0.04 : 0.9);
   $("wSound").innerHTML = sound ? volume : mute;
   $("wSound").setAttribute("aria-pressed", String(sound));
   $("wSound").ariaLabel = $("wSound").title = sound ? "Silenciar ambiente" : "Activar sonido ambiente";
   ambient();
-  if (sound) bell(392, 0.061);
-}
-function step() {
-  if (!sound || !audio) return;
-  let o = audio.createBufferSource(),
-    g = audio.createGain(),
-    f = audio.createBiquadFilter(),
-    now = audio.currentTime;
-  o.buffer = amb;
-  f.type = "lowpass";
-  f.frequency.value = epoch < 4 ? 1380 : 790;
-  g.gain.setValueAtTime(0.14, now);
-  g.gain.exponentialRampToValueAtTime(0.001, now + 0.129);
-  o.connect(f);
-  f.connect(g);
-  g.connect(mixBus);
-  o.start(now, Math.random());
-  o.stop(now + 0.16);
-  toneAt(134, now, 0.139, 0.04, 0.48);
-}
-let nextBird = 0,
-  nextBell = 0;
-function nature(dt, dist) {
-  if (!sound || !audio) return;
-  if (onBelt(cam.x, cam.z) && player.pace < 0.1) dist = 0;
-  distance += dist;
-  if (distance - prevFoot > 0.79 + 0.61 * player.run) {
-    prevFoot = distance;
-    step();
-  }
-  nextBird -= dt;
-  nextBell -= dt;
-  if (nextBird < 0 && dusk < 0.49 && ![2, 3].includes(env.weather)) {
-    let t = audio.currentTime;
-    for (let i = 0; i < 3; i++) {
-      toneAt(2620 + i * 70, t + i * 0.184, 0.16, 0.012, 1.31);
-      toneAt(3650, t + i * 0.184 + 0.046, 0.11, 0.008, 0.78);
-    }
-    nextBird = 7 + Math.random() * 6;
-  }
-  if (nextBell < 0 && env.hour >= 6 && env.hour < 22) {
-    if (epoch >= 2) bell(293.66);
-    nextBell = 22 + Math.random() * 14;
-  }
+  if (sound && chosen) bell(392, 0.061);
 }
 function selectPlace() {
   if (laneHere) return laneDetails(laneHere.lane);

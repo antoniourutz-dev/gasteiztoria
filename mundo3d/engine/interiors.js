@@ -307,6 +307,7 @@ function roomBuild() {
   blocks = [];
   people = [];
   polys = [];
+  bends.fill(0);
   ptr = 0;
   transform = [0, 0, 1, 0, 0, 1];
   centerPeople = [-3.29, -3.227, 0.6];

@@ -13,7 +13,7 @@ export const movil=matchMedia('(pointer:coarse),(max-width:760px)').matches
 
 // La marca (canal alfa) lleva el tipo de superficie en los 4 bits bajos y la evidencia en los altos.
 // 1 terreno, 2 camino, 3 teja, 6 hueco, 7 madera y piedra menuda. Evidencia: 0 conjetural, 1 interpretada, 2 documentada.
-export const uniformes={evidencia:{value:0},lamparas:{value:0},elegida:{value:-1},rebaja:{value:0},anio:{value:2026},edad:{value:0},plano:{value:new T.Vector4(0,0,0,1e6)},aFoto:{value:new T.Matrix3().set(1/9300,0,.48,0,1/9040,.53,0,0,1)}}
+export const uniformes={evidencia:{value:0},lamparas:{value:0},elegida:{value:-1},rebaja:{value:0},anio:{value:2026},edad:{value:0},vuelo:{value:0},plano:{value:new T.Vector4(0,0,0,1e6)},aFoto:{value:new T.Matrix3().set(1/9300,0,.48,0,1/9040,.53,0,0,1)}}
 const VERTEX=`
 varying vec3 vMundo; varying float vPieza;
 #ifdef PIEZAS
@@ -31,7 +31,7 @@ attribute float urbe; varying float vUrbe;
 `
 const FRAGMENT=`
 varying vec3 vMundo; varying float vPieza;
-uniform float evidencia, lamparas, rebaja, edad, anio; uniform vec4 plano; uniform mat3 aFoto;
+uniform float evidencia, lamparas, rebaja, edad, anio, vuelo; uniform vec4 plano; uniform mat3 aFoto;
 #ifdef FOTO
 uniform sampler2D foto, fotoCentro; uniform vec4 marcoCentro; uniform float fotoK, fotoGris;
 #endif
@@ -88,6 +88,19 @@ if(tipo==3.){
     tono*=mix(1.,(.72+.28*junta)*(.88+.24*azar(vec3(floor(largo),floor(hilada),1.))),cerca);
   }
 }else tono*=.92+.16*grano(vMundo*.23);
+#ifdef FOTO
+// Desde el globo el campo se ve de cerca y al sesgo: surcos, matas y un verde menos vivo.
+if(vuelo>.5){
+  float verde=smoothstep(-.02,.06,tono.g-tono.r);
+  vec2 finca=floor(vMundo.xz/vec2(74.,58.)+.35*grano(vec3(vMundo.xz*.02,1.)));
+  float giro=azar(vec3(finca,4.))*3.14,surco=sin(dot(vMundo.xz,vec2(cos(giro),sin(giro)))*2.1);
+  float mata=grano(vec3(vMundo.xz*.55,2.))*.6+grano(vec3(vMundo.xz*1.7,5.))*.4;
+  float cerca=smoothstep(1.1,.12,fino);
+  tono*=mix(1.,(.80+.42*mata)*(1.+.09*surco*verde*step(.35,azar(vec3(finca,9.)))),cerca);
+  tono*=.86+.28*grano(vec3(vMundo.xz*.035,7.));
+  tono=mix(vec3(dot(tono,vec3(.3,.58,.12))),tono,mix(1.,.74,verde))*mix(vec3(1.),vec3(1.02,.90,.80),verde);
+}
+#endif
 #ifdef FACHADA
 // Ventanas dibujadas por el sombreado: una fila por planta y un hueco cada tres metros. Son de ambiente.
 if(tipo==0.&&abs(vMuro.y)>1.){
@@ -272,10 +285,19 @@ export function anotar(mesh,mark){
   mark(col,pos)
   return {pos,col}
 }
+// Copa de follaje: en ordenador, una bola abollada; en el móvil basta el icosaedro.
+function copa(){
+  const g=new T.IcosahedronGeometry(1,movil?0:1),p=g.attributes.position
+  if(!movil)for(let i=0;i<p.count;i++){
+    const x=p.getX(i),y=p.getY(i),z=p.getZ(i),k=.93+.17*Math.sin(x*5.1+y*3.7)*Math.sin(z*4.3-y*2.9)+.07*Math.sin(x*11+z*9)
+    p.setXYZ(i,x*k,y*k,z*k)
+  }
+  return g
+}
 export function arboles(rows,color=[0x829151,0x697f4b,0x9a9c58,0x697b55,0x5d7442]){
   // Cada fila: x, y, z, altura, radio, azar, 1 si es de porte columnar.
   const n=rows.length/7,o=new T.Object3D(),tint=new T.Color()
-  const crown=new T.InstancedMesh(new T.IcosahedronGeometry(1,0),new T.MeshLambertMaterial({flatShading:true}),n)
+  const crown=new T.InstancedMesh(copa(),new T.MeshLambertMaterial({flatShading:true}),n)
   const trunk=new T.InstancedMesh(new T.CylinderGeometry(.6,1,1,4,1,true),new T.MeshLambertMaterial({color:0x735637}),n)
   for(let i=0;i<n;i++){
     const [x,y,z,h,r,a,slim]=rows.subarray(i*7,i*7+7)
@@ -301,7 +323,7 @@ export function escenario(canvas,{fov=27,soles:count=1}={}){
     scene.add(sun,sun.target);return sun
   })
   scene.add(sky);scene.fog=new T.Fog(0xece7d8,420,890)
-  const direction=new T.Vector3(.5,.7,.5)
+  const direction=new T.Vector3(.5,.7,.5),cielo={alto:new T.Color(),bajo:new T.Color(),papel:new T.Color(),tinte:new T.Color(),dia:1}
   let phase
   function luz(date,minutes){
     phase=solar(date,minutes)
@@ -317,6 +339,9 @@ export function escenario(canvas,{fov=27,soles:count=1}={}){
     const top=mix(0x112341,0x9fc3d4,day).lerp(new T.Color(0xc3acbd),sunset)
     const horizon=mix(0x364467,0xe9e6d8,day).lerp(new T.Color(0xffc694),sunset)
     scene.fog.color.copy(horizon)
+    cielo.alto.copy(mix(0x0b1836,0x3f82c4,day)).lerp(new T.Color(0x5f76a8),sunset*.6)
+    cielo.papel.copy(horizon);cielo.bajo.copy(mix(0x2c3b60,0xc4d6e2,day)).lerp(new T.Color(0xf2bf98),sunset*.8)
+    cielo.tinte.copy(mix(0xff8a3c,0xfff0d2,high));cielo.dia=day
     uniformes.lamparas.value=(1-day)*1.1+sunset*.12
     canvas.style.background='linear-gradient(#'+top.getHexString()+',#'+horizon.getHexString()+' 46%)'
     document.body.classList.toggle('oscuro',phase.angle<0)
@@ -334,5 +359,5 @@ export function escenario(canvas,{fov=27,soles:count=1}={}){
     sun.shadow.normalBias=Math.min(2.6,r/900)
     sun.shadow.camera.updateProjectionMatrix();sun.shadow.needsUpdate=true
   }
-  return {renderer,scene,camera,luz,sombra,direction,get fase(){return phase}}
+  return {renderer,scene,camera,luz,sombra,direction,cielo,get fase(){return phase}}
 }

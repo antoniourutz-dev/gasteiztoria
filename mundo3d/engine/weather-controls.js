@@ -1,7 +1,6 @@
 let studio = null,
   airFilter,
   airVolume,
-  prevBeat = -10,
   prevMin = -1;
 const climateNames = ["Sol", "Nubes", "Lluvia", "Nieve", "Niebla"];
 const cloudShape = "M6 16a4 4 0 0 1-1-8 6 6 0 0 1 11.6-.6A4.4 4.4 0 1 1 18 16Z";
@@ -73,24 +72,6 @@ function meetLife() {
     stories[epoch][0] + " · " + daily[epoch] + "   /   Pulsa sobre el personaje para leer su relato.",
     4700,
   );
-}
-function worldSound(t) {
-  if (inside) return;
-  if (!audio || !sound || still || !centerPeople || dusk > 0.78) return;
-  let near = 1 - fraction(hypot(cam.x - centerPeople[0], cam.z - centerPeople[1]) / 15);
-  let strike = floor((t * 3.54 + 0.71) / ring);
-  if (near > 0.02 && strike !== prevBeat) {
-    let j = audio.currentTime;
-    prevBeat = strike;
-    if ([2, 4, 5].includes(epoch)) {
-      toneAt(epoch === 2 ? 431 : 1240, j, 0.38, 0.086 * near, 0.83, "triangle");
-      toneAt(1879, j, 0.71, 0.027 * near, 1.001);
-      toneAt(240, j, 0.179, 0.059 * near, 0.51);
-    } else if (epoch === 0 || epoch === 6 || epoch === 11) {
-      for (let q of [0, 0.28]) toneAt(210 + q * 234, j + q, 0.129, 0.054 * near, 0.35, "triangle");
-    } else if (epoch === 13)
-      for (let k = 0; k < 8; k++) toneAt(858, j + k * 0.053, 0.052, 0.014 * near, 0.69, "triangle");
-  }
 }
 $("skyList").innerHTML = climateNames
   .map((name, i) => '<button data-climate="' + i + '">' + climateIcons[i] + name + "</button>")

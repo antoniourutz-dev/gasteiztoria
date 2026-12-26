@@ -1,6 +1,8 @@
 import { length as pathLength, sample as pointOnRoute, distance as legLength } from "./src/route.mjs";
 import { installDiscovery } from "./src/discover.mjs";
 import { voiceURL } from "./src/voice.mjs";
+import { installBalloon } from "./src/balloon.mjs";
+import { walkToAtlas } from "./src/geo.mjs";
 const atlas = window.GT,
   { $, icon, clamp } = atlas;
 const tr = (es, eu) => (atlas.lang === "eu" ? eu : es);
@@ -115,8 +117,10 @@ async function toStreet(stop, lane = null) {
   try {
     engine = await (pending ??= import("./world.mjs"));
     if (request !== id) return;
+    balloon.leave();
     engine.enter(stop);
-    if (lane?.spot != null) engine.visitPhoto(lane.spot);
+    if (lane?.point) engine.visitPoint(lane.point);
+    else if (lane?.spot != null) engine.visitPhoto(lane.spot);
     else if (lane !== null) engine.visitLane(lane);
     if (stop && guided()) display();
     if (stop) engine.pauseApproach(paused);
@@ -728,6 +732,21 @@ $("gtFoot").onclick = async () => {
 };
 const discovery = installDiscovery(atlas, (i) => toStreet(null, i));
 $("walkBack").onclick = () => discovery.walk();
+const balloon = installBalloon(atlas, {
+  // Se baja a pie donde el paseo tiene calles: el casco y su primer ensanche.
+  async land(point) {
+    if (point.x < -270 || point.x > 455 || point.z < -450 || point.z > 432) return false;
+    await toStreet(null, { point });
+    return onStreet();
+  },
+});
+$("fly").onclick = () => balloon.enter();
+window.addEventListener("gt-fly", () => {
+  const { x, z, a } = engine.whereAmI(),
+    [X, Z] = walkToAtlas(x, z);
+  toAir();
+  balloon.enter({ x: X, z: Z, a });
+});
 for (const id of ["almendra", "defensa"]) $(id).onclick = () => start(id);
 window.addEventListener("gt-start", (e) => start(e.detail || "almendra"));
 window.addEventListener("gt-lang", translate);
@@ -758,6 +777,7 @@ if (await atlas.ready) {
   const input = new URLSearchParams(location.search);
   const requested = input.get("tour");
   if (input.get("modo") === "pie" && !requested) discovery.walk();
+  if (input.get("modo") === "globo" && !requested) balloon.enter();
   await Promise.all(
     ["almendra", "defensa"].map(async (key) => {
       $(key).disabled = true;

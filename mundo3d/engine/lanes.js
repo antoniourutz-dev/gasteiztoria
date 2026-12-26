@@ -191,6 +191,11 @@ function travelLane(index, year = epoch, auto = false, down = false) {
 export function visitLane(index) {
   travelLane(index, epoch);
 }
+// Bajada desde el globo o llegada por GPS: el punto transitable más próximo.
+export function visitPoint({ x, z, a = cam.a }, when = epoch) {
+  locate([x, z, a, 0.066], when);
+}
+export const whereAmI = () => ({ x: cam.x, z: cam.z, a: cam.a });
 export function visitPhoto(spot, when = epoch) {
   if (spot === "corcuera" || spot === "ochoa") {
     const house = spot === "corcuera";

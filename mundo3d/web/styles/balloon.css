@@ -1,0 +1,309 @@
+/* Vuelo en globo: la escena ocupa todo y solo quedan los mandos del vuelo y la línea de tiempo. */
+#balloon {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  color: #fffaf0;
+  overflow: hidden;
+}
+#gLook {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+  cursor: grab;
+  outline: none;
+}
+#gLook:active {
+  cursor: grabbing;
+}
+body.ballooning #summary,
+body.ballooning #right,
+body.ballooning #tools,
+body.ballooning #splitbar,
+body.ballooning #veil,
+body.ballooning #pins,
+body.ballooning #ficha,
+body.ballooning #cityOverlay,
+body.ballooning #discover,
+body.ballooning .site-nav,
+body.ballooning #brandSub,
+body.ballooning #compare,
+body.ballooning #docs,
+body.ballooning #sources,
+body.ballooning #searchBtn {
+  display: none !important;
+}
+body.ballooning #stage > header {
+  z-index: 5;
+}
+body.ballooning .brand {
+  color: #fffaf0;
+  text-shadow: 0 1px 10px #0c1f1bb3;
+}
+body.ballooning #stage > header > nav,
+body.ballooning #timeline {
+  --paper: #11231fc7;
+  --ink: #fffaf0;
+  --sub: #e6e3d2;
+  --line: #ffffff3d;
+  --accent: #ffc27a;
+  background: #11231fb8;
+  color: #fffaf0;
+  backdrop-filter: blur(14px);
+}
+body.ballooning #timeline {
+  z-index: 5;
+}
+body.ballooning #timeline button:hover,
+body.ballooning header nav button:hover {
+  background: #ffffff24;
+}
+body.ballooning #capas {
+  z-index: 16;
+}
+body.ballooning .lang-switch button[aria-pressed="true"] {
+  background: #fffaf0;
+  color: #122722;
+}
+#balloon button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 14px;
+  border-radius: 30px;
+  background: #11231fb8;
+  backdrop-filter: blur(14px);
+  border: 1px solid #fff4d938;
+  font-weight: 650;
+  font-size: 14px;
+  color: #fffaf0;
+  white-space: nowrap;
+}
+#balloon button:hover {
+  background: #183c37eb;
+  color: #ffdd96;
+}
+#gTitle {
+  position: absolute;
+  left: var(--pad);
+  top: 96px;
+  pointer-events: none;
+  text-shadow: 0 1px 12px #0c1f1bcc;
+}
+#gTitle b {
+  display: block;
+  font: 500 clamp(44px, 4.6vw, 76px) / 1 var(--s);
+  letter-spacing: -0.05em;
+}
+#gTitle span {
+  font-size: 14px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+#gTop {
+  position: absolute;
+  right: var(--pad);
+  top: 96px;
+  display: flex;
+  gap: 8px;
+}
+#balloon #gSound,
+#balloon #gExit {
+  padding: 0;
+}
+#gNames button {
+  position: absolute;
+  left: 0;
+  top: 0;
+  min-height: 28px;
+  min-width: 0;
+  padding: 0 11px;
+  font-size: 13px;
+  background: #11231f8f;
+  transition: none;
+}
+#gNames button::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  height: 16px;
+  border-left: 1px solid #fff9e6b3;
+}
+#gCard {
+  position: absolute;
+  inset: 26vh 0 auto;
+  text-align: center;
+  pointer-events: none;
+  visibility: hidden;
+  text-shadow: 0 2px 24px #06120fc2;
+}
+#gCard.on {
+  visibility: visible;
+  animation: balloonCard 3.4s ease both;
+}
+#gCard b {
+  display: block;
+  font: 500 clamp(64px, 10vw, 150px) / 0.96 var(--s);
+  letter-spacing: -0.05em;
+}
+#gCard span {
+  display: block;
+  margin-top: 12px;
+  font-weight: 650;
+  font-size: clamp(15px, 1.5vw, 21px);
+}
+@keyframes balloonCard {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  18%,
+  70% {
+    opacity: 1;
+  }
+}
+#gHint {
+  position: absolute;
+  left: 50%;
+  bottom: 142px;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: min(560px, calc(100% - 40px));
+  text-align: center;
+  padding: 10px 18px;
+  border-radius: 22px;
+  background: #11231fc7;
+  font-size: 14px;
+  line-height: 1.4;
+  opacity: 0;
+  transition: opacity 0.5s;
+  pointer-events: none;
+}
+#gHint.on {
+  opacity: 1;
+}
+#balloon #gLand {
+  position: absolute;
+  left: var(--pad);
+  bottom: 140px;
+}
+#gLift {
+  position: absolute;
+  right: var(--pad);
+  bottom: 140px;
+  display: grid;
+  gap: 10px;
+}
+#balloon #gLift button {
+  width: 62px;
+  height: 62px;
+  padding: 0;
+  touch-action: none;
+  user-select: none;
+}
+#balloon #gLift svg {
+  width: 27px;
+  height: 27px;
+}
+#balloon #gFire {
+  background: #a8481fd9;
+  border-color: #ffcf8f80;
+}
+#balloon #gFire:active {
+  background: #e0752f;
+}
+#gPad {
+  display: none;
+  position: absolute;
+  left: 20px;
+  bottom: 200px;
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  border: 1px solid #fff6;
+  background: #11231f59;
+  touch-action: none;
+}
+#gPad i {
+  position: absolute;
+  inset: 31px;
+  border-radius: 50%;
+  background: #fffaf0b3;
+}
+@media (pointer: coarse) {
+  #gPad {
+    display: block;
+  }
+}
+@media (max-width: 700px) {
+  #gTitle,
+  #gTop {
+    top: 74px;
+  }
+  #gView span {
+    display: none;
+  }
+  #balloon #gView {
+    padding: 0;
+  }
+  body.ballooning .brand div {
+    font-size: 19px;
+  }
+  body.ballooning #layersTxt {
+    display: none;
+  }
+  #balloon #gLand,
+  #gLift {
+    bottom: 116px;
+  }
+  #gPad {
+    bottom: 178px;
+  }
+  #gHint {
+    bottom: 306px;
+  }
+}
+@media (max-height: 520px) {
+  #gTitle,
+  #gTop {
+    top: 62px;
+  }
+  #gTitle b {
+    font-size: 34px;
+  }
+  #balloon #gLand {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  #balloon #gLand,
+  #gLift {
+    bottom: 90px;
+  }
+  #gLift {
+    grid-auto-flow: column;
+  }
+  #gPad {
+    bottom: 88px;
+  }
+  #gHint {
+    bottom: 146px;
+  }
+}
+body.ballooning #ticks button:not(.active) {
+  color: #eeead9;
+}
+body.ballooning #play {
+  background: #fffaf0;
+  color: #122722;
+}
+body.ballooning .lang-switch button:not([aria-pressed="true"]) {
+  background: none;
+  color: #fffaf0;
+}
+body.ballooning .lang-switch {
+  background: #ffffff1f;
+}

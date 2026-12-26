@@ -8,6 +8,8 @@ let inside = 0,
   social = [],
   oldCam = 0,
   enterIndex = -1;
+// El carro que espera en la Plaza Nueva desaparece cuando el motor sustituye a los caballos.
+const hitched = () => parked && !(parked.street && epoch > 11);
 const rooms = [
   null,
   [

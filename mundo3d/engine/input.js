@@ -90,7 +90,11 @@ cvs.onpointerup = (e) => {
   if (drag?.id != e.pointerId) return;
   let prev = drag;
   drag = null;
-  if (!prev.m && prev.button === 0) clickView(e);
+  if (!prev.m && prev.button === 0) {
+    // Con los mandos ocultos, el primer toque los devuelve.
+    if (calm) reveal();
+    else clickView(e);
+  }
   if (prev.m && prev.straight != null && player.pace > 0.32 && player.mode !== 2) {
     viewHold = prev.straight;
     backTime = 0.59;
@@ -247,6 +251,7 @@ document.addEventListener("keydown", (e) => {
     stopTour();
     reset();
     if (compact) toggleHUD();
+    reveal();
     turnBack(false);
   }
   if (e.code == "BracketLeft") moveEra(-1);
@@ -286,8 +291,9 @@ click("wPlace", selectPlace);
 click("wRecord", () => archiveWalk());
 click("wMap", selectPlace);
 click("wAir", aerial);
+click("wFly", () => window.dispatchEvent(new Event("gt-fly")));
 click("wGo", tourButton);
-click("wSound", soundToggle);
+click("wSound", () => soundToggle());
 click("wStory", resident);
 click("wNext", () => moveEra(1));
 click("wPrev", () => moveEra(-1));

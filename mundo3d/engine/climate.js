@@ -1,7 +1,8 @@
 let env = { hour: 18.47, weather: 0, strength: 0.84, auto: false, volume: 0.64 },
   sunHour = -12,
   bulbList = [],
-  dusk = 0;
+  dusk = 0,
+  bakePending = false;
 function addLight(x, y, z, p = 1) {
   const m = transform;
   bulbList.push([m[0] + x * m[2] + z * m[3], m[4] + y * m[5], m[1] + z * m[2] - x * m[3], p]);
@@ -33,6 +34,14 @@ function setClimate(t, rebuild = false) {
   const b = ((sunHour - 7) * PI) / 13,
     m = max(0.26, sin(b) * 1.52);
   dusk = 1 - day;
+  // Con la tarjeta gráfica no hace falta calcular la luz de cada triángulo en el procesador.
+  if (!inside && gpuReady()) {
+    if (rebuild) bulbList.sort((a, b) => distanceFrom(a[0], a[2]) - distanceFrom(b[0], b[2]));
+    bakePending = true;
+    return;
+  }
+  const again = rebuild || bakePending;
+  bakePending = false;
   engine.climate(
     cos(b) / m,
     (0.15 + 0.73 * sin(b)) / m,
@@ -47,9 +56,9 @@ function setClimate(t, rebuild = false) {
     t,
     1270 + hour * 4 + t * (weather == 2 ? 1.87 : 0.32),
   );
-  if (changed) {
+  if (changed || again) {
     engine.bake(solid, baseX, baseZ);
-    if (rebuild) {
+    if (again) {
       engine.lightSource(0, 0, 0, 0);
       bulbList.sort((a, b) => distanceFrom(a[0], a[2]) - distanceFrom(b[0], b[2]));
       for (let L of bulbList.slice(0, 188)) engine.lightSource(...L);

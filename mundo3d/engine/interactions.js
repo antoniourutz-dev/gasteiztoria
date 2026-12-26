@@ -31,7 +31,7 @@ function rail() {
     ? "Salir a la calle"
     : rideType
       ? "Bajar"
-      : parked && hypot(parked.x - cam.x, parked.z - cam.z) < 5
+      : hitched() && hypot(parked.x - cam.x, parked.z - cam.z) < 5
         ? parked.kind == 1
           ? "Montar"
           : "Subir al carruaje"
@@ -46,7 +46,7 @@ function rail() {
 function stepThrough() {
   if (inside) leaveHall();
   else if (rideType) offHorse();
-  else if (parked && hypot(parked.x - cam.x, parked.z - cam.z) < 5) saddle(parked.kind);
+  else if (hitched() && hypot(parked.x - cam.x, parked.z - cam.z) < 5) saddle(parked.kind);
   else if (enterIndex > 0) enterHall(enterIndex);
   else explore();
 }
@@ -192,7 +192,7 @@ function saddle(k) {
   let origin = { ...cam },
     pt = null;
   if (
-    parked &&
+    hitched() &&
     parked.kind === k &&
     hypot(cam.x - parked.x, cam.z - parked.z) < 6 &&
     canDrive(parked.x, parked.z, parked.a, k)
@@ -296,6 +296,7 @@ function explore() {
       button("travelMusic", podcastText("Pódcast", "Podcastak"), true) +
       button("neighbors", "Vida del barrio") +
       button("shortTour", "Paseo breve") +
+      button("riseUp", say("Subir en globo", "Igo globora")) +
       '</div><h3>Interiores visitables</h3><div class="album">' +
       highlights +
       '</div><p class="foot">Accede desde la calle con I o elige una estancia. Si aún no existe en tu época, viajarás a una fecha compatible. Son escenas interpretadas. Haz clic dentro para descubrir su historia.</p></div>',
@@ -309,6 +310,7 @@ function explore() {
     if (inside) leaveHall();
     if (rideType) offHorse();
   });
+  click("riseUp", () => window.dispatchEvent(new Event("gt-fly")));
   click("neighbors", neighborhood);
   click("travelMusic", bookMenu);
   click("shortTour", () => {

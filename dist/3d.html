@@ -194,7 +194,7 @@ if(params.get('desde')==='ciudad'){
 }
 let year=parseEraParam(params.get('era')),left=2,auto=true,split=false,names=true,playing=false,timer,paused=false,cam={},frame=0,settle=0,moving=false;
 // Motor de la ciudad (laboratorio3d/web/ciudad.mjs). `foto` vacío: imagen aérea en las épocas que la tienen.
-let motor=null,shown={},corte=50,foto=null;
+let motor=null,shown={},corte=50,foto=null,vuelo=null;
 const capas=n=>n>=8&&(foto??n>=10);
 const W=()=>$('stage').clientWidth,H=()=>$('stage').clientHeight;
 const pressed=(id,b)=>$(id).setAttribute('aria-pressed',String(b));
@@ -222,7 +222,7 @@ function fit(n=year){
 }
 function project(x,z,dh=0){return motor?motor.project(cam,W(),H(),x,z,dh):[0,0]}
 function pinLayout(){
- $('pins').replaceChildren();if(split||!names||!motor)return;
+ $('pins').replaceChildren();if(split||!names||!motor||vuelo)return;
  let used=[],s=$('summary').getBoundingClientRect();
  for(let id of eras[year][5].split(' ')){
   let [n,x,z]=G.F[id],h=({'catedral-vieja':29,'san-pedro':22,'san-miguel':22,'san-vicente':23,'convento-san-francisco-restos':16,muralla:9,hallazgos:7,estacion:13,'catedral-nueva':22})[id]||3;
@@ -235,13 +235,13 @@ function draw(high){
  if(!motor)return;
  const cross=high&&!split&&shown.year>=0&&shown.year!==year&&motor.listo(year)&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
  if(cross)motor.copia($('fade'));
- shown=motor.draw({w:W(),h:H(),cam,year,left,split,cut:corte,high});
+ shown=motor.draw({w:W(),h:H(),cam:vuelo||cam,year,left,split,cut:corte,high});
  if(cross)$('fade').animate([{opacity:1},{opacity:0}],{duration:520,easing:'ease-out'});
  pinLayout();window.GT?.onPaint?.();$('needle').style.transform='rotate('+cam.angle+'rad)';
  if(shown.year>=0)$('load').hidden=true
 }
 function refresh(quick=false){
- clearTimeout(settle);
+ clearTimeout(settle);if(vuelo)return;
  moving=quick;
  if(!frame)frame=requestAnimationFrame(()=>{frame=0;draw(!moving)});
  if(quick)settle=setTimeout(()=>refresh(),155)
@@ -429,6 +429,7 @@ function xzToEsquinaUrl(x,z,placeId=null){
 }
 // Lugares con modelo propio en «Edificios en 3D».
 const MODELOS={'catedral-vieja':['casco-viejo','alde-zaharra'],muralla:['casco-viejo','alde-zaharra'],'catedral-nueva':['catedral-nueva','katedral-berria']};
+window.G3D_PLACES=G.F;
 window.G3D_BRIDGE={xzToUv,uvToXz,xzToAtlasUrl,xzToEsquinaUrl};
 function place(id){
  let [name,x,z,desc,src,date]=placeInfo(id),u=T();
@@ -441,7 +442,7 @@ function place(id){
   link(src)+
   '<div class="wrap"><button id="focus" class="chip">'+u.placeFocus+'</button><button class="chip" id="back">'+u.placeBack+'</button></div>',
   {type:'place',id});
- click('focus',()=>{auto=false;Object.assign(cam,{x,z,span:year>11&&abs(x)+abs(z)>1500?1320:360,py:.48});$('modal').close();refresh()});
+ click('focus',()=>{window.GT.landBalloon?.();auto=false;Object.assign(cam,{x,z,span:year>11&&abs(x)+abs(z)>1500?1320:360,py:.48});$('modal').close();refresh()});
  click('back',detail)
 }
 function detail(){
@@ -578,6 +579,10 @@ function applyInitialFocus(){
 }
 window.GT={ $,icon,clamp,click,eras,docs,maps,loadMap,drawLayers,stop,change,comparison,fit,project,refresh,syncUrl,
  get lang(){return lang},get year(){return year},get split(){return split},get cam(){return {...cam}},resetAtlas(){auto=true},
+ get motor(){return motor},place,eraText,
+ places:n=>eras[n][5].split(' ').map(id=>{const [,x,z]=G.F[id];return {id,x,z,name:short(id,n)}}),
+ // El vuelo en globo pone su propia cámara y su propio ritmo.
+ fly(c){vuelo=c;$('fade').getAnimations().forEach(x=>x.cancel());if(!c)refresh()},paint(){draw(true)},
  snapshot(){motor?.copia($('fade'))},
  frame(view,quick=false){auto=false;Object.assign(cam,view);refresh(quick)}
 };

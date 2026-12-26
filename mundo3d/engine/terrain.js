@@ -46,20 +46,38 @@ function zone(x, z) {
   if (annex()) return 2;
   return ground[(Math.round(z) + 537) * 1000 + Math.round(x) + 428] || 20;
 }
+// Suelo sin urbanizar en la época elegida, por parcelas del tamaño de la malla.
+function unbuilt(x, z, s) {
+  if (epoch >= 4 && epoch <= 10 && x > 118 && x < 207 && z > 220 && z < 325) return false;
+  if (epoch < 2) return !((abs(x - 17) < 4 && abs(z + 134) < 39) || (abs(x - 17) < 30 && abs(z + 131) < 3));
+  return epoch < floor(zone(x + s * 0.5, z + s * 0.5) / 4);
+}
+const wild = (x, z) => unbuilt(floor(x / 3) * 3, floor(z / 3) * 3, 3);
+function openField(x, z, r) {
+  for (let i = -r; i <= r; i += 6)
+    for (let j = -r; j <= r; j += 6) if (wild(x + i, z + j)) return true;
+  return false;
+}
 function surface() {
   let l = floor(baseX / 3) * 3,
     d = floor(baseZ / 3) * 3;
+  const known = new Map();
+  function groundWay(x, z) {
+    const key = x * 4096 + z;
+    if (!known.has(key)) {
+      const dx = grade(x + 1.5, z) - grade(x - 1.5, z),
+        dz = grade(x, z + 1.5) - grade(x, z - 1.5),
+        k = 511 / hypot(dx, 3, dz);
+      known.set(key, ((-dx * k) & 1023) | (((3 * k) & 1023) << 10) | (((-dz * k) & 1023) << 20) | 0x40000000);
+    }
+    return known.get(key);
+  }
   let near = epoch < 2 ? 14 : epoch < 5 ? 15 : epoch < 8 ? 1 : epoch >= 14 ? 3 : 2;
   function patch(x, z, s) {
     let x0 = x + s,
       z0 = z + s,
-      m = zone(x + s * 0.5, z + s * 0.5),
-      street = m & 3,
-      open = epoch < floor(m / 4),
-      rural = epoch < 2;
-    if (rural)
-      open = !((abs(x - 17) < 4 && abs(z + 134) < 39) || (abs(x - 17) < 30 && abs(z + 131) < 3));
-    if (epoch >= 4 && epoch <= 10 && x > 118 && x < 207 && z > 220 && z < 325) open = false;
+      street = zone(x + s * 0.5, z + s * 0.5) & 3,
+      open = unbuilt(x, z, s);
     let t = open ? 13 : near,
       scale = t == 13 ? 5.4 : t == 3 ? 3.2 : t == 2 ? 3 : 3.8;
     let color = open ? 0xb7af74 : epoch < 5 ? 0xc1aa8e : street == 3 ? 0xd4cbbc : 0xc2bbb0;
@@ -68,7 +86,11 @@ function surface() {
       c = [x0, grade(x0, z0), z0],
       e = [x, grade(x, z0), z0];
     function tri(A, B, C) {
-      for (let q of [A, B, C]) vertex(q, q[0] / scale, q[2] / scale);
+      let at = (ptr / 17) * 3;
+      for (let q of [A, B, C]) {
+        bends[at++] = groundWay(q[0], q[2]);
+        vertex(q, q[0] / scale, q[2] / scale);
+      }
       buf[ptr++] = color;
       buf[ptr++] = t;
     }

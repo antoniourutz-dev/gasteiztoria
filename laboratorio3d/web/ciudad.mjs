@@ -7,6 +7,7 @@ import {relieve} from './relieve.mjs'
 import {calles} from './calles.mjs'
 import {marks} from './sol.mjs'
 import {PRIMERA} from './entorno.mjs'
+import {globo} from './globo.mjs'
 
 const NOVENTA=9 // 1888: primera época con edificios del catastro
 const CENTRO=[.28,.33,.4,.4] // parte de la imagen aérea con segunda textura
@@ -194,7 +195,18 @@ export async function ciudad(canvas,{base,paseo,G,fotos,capas,aviso}){
 
   const target=new T.Vector3(),eye=new T.Vector3(),v=new T.Vector3()
   let framed=''
+  // Mirada desde el globo: posición y orientación propias, sin punto de giro sobre el suelo.
+  function volar(v,w,h){
+    framed='';if(camera.view)camera.clearViewOffset()
+    camera.fov=v.fov;camera.aspect=w/h;camera.near=v.fuera?1:3;camera.far=42000
+    camera.up.set(0,1,0);camera.position.set(v.ojo[0],v.ojo[1],v.ojo[2]);camera.rotation.set(v.alza,-v.giro,0,'YXZ')
+    camera.updateProjectionMatrix();camera.updateMatrixWorld()
+    target.set(v.mira[0],ground(...v.mira),v.mira[1])
+    scene.fog.near=500;scene.fog.far=13200
+    return camera.userData.d=v.radio
+  }
   function encuadrar(cam,w,h){
+    if(cam.vuelo)return volar(cam.vuelo,w,h)
     const {x,z,span,tilt,angle,px=.5,py=.5}=cam,id=[x,z,span,tilt,angle,px,py,w,h].join()
     if(id===framed)return camera.userData.d
     framed=id
@@ -245,7 +257,7 @@ export async function ciudad(canvas,{base,paseo,G,fotos,capas,aviso}){
       hoy.poolsMesh.visible=noche>.03;hoy.poolsMesh.material.opacity=noche*.64
     }
     const stamp=e.n+'|'+tiles.length+'|'+zonas.length+'|'+monuments.length+'|'+!!hoy+'|'+cubre
-    world.sombra(target,Math.min(d*.8,cam.span*.86),{sol,forzar:dirty||luzFija[sol]!==stamp,margen:quick?.4:.06})
+    world.sombra(target,cam.vuelo?d:Math.min(d*.8,cam.span*.86),{sol,forzar:dirty||luzFija[sol]!==stamp,margen:cam.vuelo?.2:quick?.4:.06})
     luzFija[sol]=stamp
     return e.n
   }
@@ -254,10 +266,11 @@ export async function ciudad(canvas,{base,paseo,G,fotos,capas,aviso}){
     last=o
     const {w,h,cam,year,left,split,cut=50,high}=o
     Object.assign(state,{year,left,split})
-    const dpr=high?Math.min(devicePixelRatio,movil?1.7:2,Math.sqrt(5200000/(w*h))):Math.min(devicePixelRatio,1,Math.sqrt(1500000/(w*h)))
+    const dpr=cam.vuelo?Math.min(devicePixelRatio,2,Math.sqrt(cam.vuelo.pixeles/(w*h))):high?Math.min(devicePixelRatio,movil?1.7:2,Math.sqrt(5200000/(w*h))):Math.min(devicePixelRatio,1,Math.sqrt(1500000/(w*h)))
     if(renderer.getPixelRatio()!==dpr)renderer.setPixelRatio(dpr)
     renderer.getSize(size);if(size.x!==w||size.y!==h)renderer.setSize(w,h,false)
     const d=encuadrar(cam,w,h),shown={}
+    nave.ver(cam.vuelo,camera)
     renderer.info.autoReset=false;renderer.info.reset()
     if(split){
       const at=Math.round(w*cut/100)
@@ -266,13 +279,13 @@ export async function ciudad(canvas,{base,paseo,G,fotos,capas,aviso}){
       shown.year=lado(year,0,cam,d,!high);renderer.setScissor(at,0,w-at,h);renderer.render(scene,camera)
       renderer.setScissorTest(false)
     }else{
-      shown.year=lado(year,0,cam,d,!high);renderer.render(scene,camera)
+      shown.year=lado(year,0,cam,d,!high);renderer.render(scene,camera);nave.barquilla(cam.vuelo,camera)
       if(high){pedir(year+1);pedir(year-1)}
     }
     dirty=false
     return shown
   }
-  const size=new T.Vector2(),ray=new T.Raycaster()
+  const nave=globo(world,ground),size=new T.Vector2(),ray=new T.Raycaster()
   await ready
   // Las dos catedrales, con cada fase en su fecha. Santa María es la misma malla que en la página del Casco Viejo.
   for(const id in obras){
@@ -284,7 +297,7 @@ export async function ciudad(canvas,{base,paseo,G,fotos,capas,aviso}){
     height:ground,draw,
     project(cam,w,h,x,z,dh=0){
       encuadrar(cam,w,h);v.set(x,ground(x,z)+dh,z).project(camera)
-      return [(v.x+1)*w/2,(1-v.y)*h/2]
+      return [(v.x+1)*w/2,(1-v.y)*h/2,v.z]
     },
     // El búfer de WebGL no se conserva entre fotogramas: se repinta justo antes de copiarlo.
     copia(to){

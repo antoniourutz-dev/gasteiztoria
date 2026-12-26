@@ -120,7 +120,30 @@ function prepareHead(mesh, id) {
       shapes[i + 4] = weight(ex, 0.133, 0.035, 0.01);
     }
   }
-  const data = { light, shapes, points: new Float32Array(v.length) };
+  // Normales de la malla, soldando los vértices duplicados por la costura de la textura.
+  const weld = new Map(),
+    share = new Uint32Array(v.length / 5),
+    ways = new Float32Array(v.length / 5 * 3);
+  for (let i = 0; i < share.length; i++) {
+    const key = v[i * 5] + "," + v[i * 5 + 1] + "," + v[i * 5 + 2];
+    if (!weld.has(key)) weld.set(key, i);
+    share[i] = weld.get(key);
+  }
+  for (let i = 0; i < f.length; i += 3) {
+    const [a, b, c] = [f[i] * 5, f[i + 1] * 5, f[i + 2] * 5];
+    const ux = v[b] - v[a],
+      uy = v[b + 1] - v[a + 1],
+      uz = v[b + 2] - v[a + 2],
+      wx = v[c] - v[a],
+      wy = v[c + 1] - v[a + 1],
+      wz = v[c + 2] - v[a + 2];
+    const n = [uy * wz - uz * wy, uz * wx - ux * wz, ux * wy - uy * wx];
+    for (let j = 0; j < 3; j++)
+      for (let k = 0; k < 3; k++) ways[share[f[i + j]] * 3 + k] += n[k] * 1e-6;
+  }
+  for (let i = 0; i < share.length; i++)
+    for (let k = 0; k < 3; k++) ways[i * 3 + k] = ways[share[i] * 3 + k];
+  const data = { light, shapes, points: new Float32Array(v.length), ways, turned: new Uint32Array(share.length) };
   headCache.set(mesh, data);
   return data;
 }
@@ -132,7 +155,19 @@ function skinLayer(mesh, id, tint, yaw, pitch, fit = 1, blink = 0, hair = false,
     si = sin(pitch),
     A = cos(yaw) * m[2] - sin(yaw) * m[3],
     B = cos(yaw) * m[3] + sin(yaw) * m[2];
-  let { points: P, light, shapes } = headCache.get(mesh) || prepareHead(mesh, id);
+  let { points: P, light, shapes, ways, turned } = headCache.get(mesh) || prepareHead(mesh, id);
+  for (let i = 0; i < turned.length; i++) {
+    const X = ways[i * 3],
+      Y = ways[i * 3 + 1],
+      Z = ways[i * 3 + 2],
+      h = Y * co - Z * si,
+      l = Z * co + Y * si,
+      nx = X * A + l * B,
+      nz = l * A - X * B,
+      ny = h * m[5],
+      k = 511 / (sqrt(nx * nx + ny * ny + nz * nz) || 1);
+    turned[i] = ((nx * k) & 1023) | (((ny * k) & 1023) << 10) | (((nz * k) & 1023) << 20) | 0x40000000;
+  }
   for (let i = 0; i < v.length; i += 5) {
     let x = v[i] * 0.00005 * fit,
       y = v[i + 1] * 0.00005,
@@ -194,8 +229,10 @@ function skinLayer(mesh, id, tint, yaw, pitch, fit = 1, blink = 0, hair = false,
     P[i + 4] = v[i + 4] * 0.00005;
   }
   for (let i = 0; i < f.length; i += 3) {
+    const at = (ptr / 17) * 3;
     for (let j = 0; j < 3; j++) {
       let k = f[i + j] * 5;
+      bends[at + j] = turned[f[i + j]];
       arr[ptr++] = P[k];
       arr[ptr++] = P[k + 1];
       arr[ptr++] = P[k + 2];
@@ -276,6 +313,7 @@ function detailedHead(p, t, f, old, mid, walk, aim) {
     true,
   );
   let hat = env.weather == 3 || (env.weather == 2 && epoch < 8);
+  const dress = attire(p);
   if (p.role == 1 && epoch < 8) {
     form(
       0,
@@ -291,9 +329,25 @@ function detailedHead(p, t, f, old, mid, walk, aim) {
       13,
       62,
     );
-  } else if (f && epoch < 12) {
-    let cloth = p.i % 3 == 0 ? 0xc5ac87 : 0xe6dfcb;
-    if (i % 3 || old) {
+  } else if (dress.cloche) {
+    form(
+      0,
+      0.004,
+      [
+        [0.112, 0.121, 0.138],
+        [0.124, 0.116, 0.131],
+        [0.166, 0.108, 0.122],
+        [0.214, 0.101, 0.114],
+        [0.248, 0.066, 0.079],
+        [0.257, 0],
+      ],
+      tone(dress.coat, 0.9),
+      20,
+      62,
+    );
+  } else if (f && epoch < 11) {
+    let cloth = epoch >= 7 ? [0x3a3634, 0x6a5a4c, 0xcfc6b4, 0x4a4f5a][i % 4] : dress.linen;
+    if (i % 5 || old) {
       form(
         0,
         -0.009,
@@ -347,12 +401,12 @@ function detailedHead(p, t, f, old, mid, walk, aim) {
           [0.283, 0.048, 0.095, -0.038],
           [0.29, 0],
         ],
-        tone(p.col, 1.34),
+        tone(dress.coat, 0.92),
         14,
         62,
       );
-  } else if (mid || hat || i % 4 == 0) {
-    if (mid && i % 3 == 1 && epoch <= 11)
+  } else if (!f && (dress.beret || dress.topper || hat)) {
+    if (dress.topper)
       form(
         0,
         0,
@@ -376,7 +430,7 @@ function detailedHead(p, t, f, old, mid, walk, aim) {
           [0.238, 0.078, 0.092],
           [0.25, 0],
         ],
-        p.col,
+        tone(dress.coat, 0.85),
         14,
         62,
       );
@@ -401,14 +455,19 @@ function pickTint(p) {
   return tone(0xc9b7ac, 0.95 + p.offset * 0.12);
 }
 function drape(x, z, rows, color, N = 16, folds = 0, t = 62) {
-  let p;
-  for (let [y, rx, rz = rx, off = 0, tilt = 0] of rows) {
-    let r = [];
+  let p, before;
+  const slopes = profileSlope(rows);
+  rows.forEach(([y, rx, rz = rx, off = 0, tilt = 0], row) => {
+    let r = [],
+      way = [];
     for (let i = 0; i <= N; i++) {
       let a = (i * ring) / N,
         twist = tilt * sin(a),
         factor = 1 + folds * (0.55 * cos(7 * a + 0.6 * y) + 0.45 * sin(11 * a - 2 * y));
       r.push([x + rx * sin(a) * factor, y + twist, z + off + rz * cos(a) * factor]);
+      // El pliegue inclina la normal en el sentido contrario a su derivada.
+      const turn = folds * (-3.85 * sin(7 * a + 0.6 * y) + 4.95 * cos(11 * a - 2 * y));
+      way.push([sin(a) * rz - turn * cos(a) * rx, 0, cos(a) * rx + turn * sin(a) * rz]);
     }
     if (p)
       for (let i = 0; i < N; i++) {
@@ -426,16 +485,29 @@ function drape(x, z, rows, color, N = 16, folds = 0, t = 62) {
           buf[ptr++] = tone(
             color,
             1.016 +
-              0.089 * cos(((i * ring) / N) * 7 + 0.74 * a[1]) +
-              0.048 * sin(((i * ring) / N) * 13 - a[1] * 3),
+              pleat(0.089) * cos(((i * ring) / N) * 7 + 0.74 * a[1]) +
+              pleat(0.048) * sin(((i * ring) / N) * 13 - a[1] * 3),
           );
           buf[ptr++] = t;
         }
+        const at = (ptr / 17) * 3,
+          low = slopes[row - 1][1],
+          high = slopes[row][0],
+          size = max(rx, rz, 0.01);
+        const lean = ([X, , Z], [h, v]) => [X * h, v * size, Z * h];
+        const corners = [
+          lean(before[i], low),
+          lean(before[i + 1], low),
+          lean(way[i + 1], high),
+          lean(way[i], high),
+        ];
+        [0, 1, 2, 0, 2, 3].forEach((k, j) => bend(at + j, corners[k]));
         st(a, b, c);
         st(a, c, d);
       }
     p = r;
-  }
+    before = way;
+  });
 }
 function sleeves(a, b, r1, r2, c, second = false) {
   // Sección perpendicular al brazo, incluso al saludar o sujetar las riendas.
@@ -492,7 +564,7 @@ function sleeves(a, b, r1, r2, c, second = false) {
       clothStrip(
         prev,
         next,
-        (k) => tone(c, (0.94 + 0.056 * sin(k * ring * 5 + d * 3)) * (factor < 1 ? 0.89 : 1)),
+        (k) => tone(c, (0.94 + pleat(0.056) * sin(k * ring * 5 + d * 3)) * (factor < 1 ? 1 - pleat(0.11) : 1)),
         0.67,
         last * 0.41,
         d * 0.41,

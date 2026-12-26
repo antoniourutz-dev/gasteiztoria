@@ -36,7 +36,7 @@ async function boot() {
     build(realYear, cam);
     safe(cam);
     spawnAt(cam);
-    parked = { x: 51.1, z: 308.86, a: -1.18, kind: 2 };
+    parked = { x: 51.1, z: 308.86, a: -1.18, kind: 2, street: true };
     ready = true;
     sync();
     updateGuide();

@@ -233,6 +233,7 @@ function tower(x, z, y = 0) {
 }
 function tree(x, z, h) {
   at(x, z, 0, () => {
+    const trunk = [transform[0], transform[4] + h * 0.68 * transform[5], transform[1]];
     beam([0, 0, 0], [0.1, h * 0.72, 0], 0.22, 0x92745b, 7, 0.102, 6);
     block(0, 0, 0.46, 0.46);
     for (let i = 0; i < 8; i++) {
@@ -246,6 +247,9 @@ function tree(x, z, h) {
         let p = (0.21 + rnd() * 0.12) * h;
         at(X + (rnd() - 0.5) * r, Z + (rnd() - 0.5) * r, rnd() * PI, () => {
           let y = v + (rnd() - 0.5) * r;
+          const at0 = (ptr / 17) * 3,
+            m = transform,
+            out = [m[0] - trunk[0], (m[4] + y * m[5] - trunk[1]) * 0.8 + h * 0.06, m[1] - trunk[2]];
           quad(
             [-p / 2, y - p / 2, -0.32],
             [p / 2, y - p / 2, -0.32],
@@ -256,6 +260,11 @@ function tree(x, z, h) {
             1,
             1,
           );
+          // La copa se ilumina como un volumen: normales hacia fuera desde su centro.
+          const t0 = transform;
+          transform = [0, 0, 1, 0, 0, 1];
+          for (let q = 0; q < 6; q++) bend(at0 + q, out);
+          transform = t0;
         });
       }
     }
@@ -452,7 +461,7 @@ function village() {
   box(-2.36, 1.26, 3.55, 0.029, 1.16, 0.028, 0x956941);
   for (let j = 0; j < 32; j++)
     tree(rnd() * 69 - 33, (j % 2 ? 1 : -1) * (36 + rnd() * 20), 4 + rnd() * 9);
-  for (let j = 0; j < 5000; j++) {
+  for (let j = 0; j < (gpuReady() ? 0 : 5000); j++) {
     let x = (rnd() < 0.5 ? 1 : -1) * (2.7 + rnd() * 18),
       z = rnd() * 55 - 28;
     if (abs(z - 3) < 2.57) continue;

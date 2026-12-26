@@ -263,12 +263,15 @@ function locationAt(p, t) {
 function human(p, t, g, near, medium) {
   let { female: f, skin, shirt, col, hair, i } = p,
     N = near ? 12 : medium ? 8 : 5;
+  const dress = attire(p);
+  col = dress.coat;
+  shirt = dress.linen;
   let skinTone = faceId(p);
   skin = skinTone == 4 ? 0x865640 : skinTone == 2 || skinTone === 3 ? 0xb88366 : 0xce9779;
   let monk = (p.role == 1 || (p.role == 4 && epoch >= 5 && epoch < 8)) && epoch < 8,
     old = epoch <= 6,
     mid = epoch >= 7 && epoch <= 12,
-    skirt = monk || (f && epoch < 13),
+    skirt = monk || dress.hem !== null,
     coat = monk ? 0x705038 : col;
   let amount = p.lastFoot?.amount ?? (p.len ? 1 : 0),
     capture = capturedPose(g, 0),
@@ -277,8 +280,10 @@ function human(p, t, g, near, medium) {
     stride = (1.34 + 0.1 * p.offset) * (1 - min(0.27, 0.63 * abs(p.slope))),
     hip = 0.899 + amount * capture[0],
     b = hip - 0.89 + 0.003 * sin(t * 3 + i),
-    pant = epoch >= 13 ? 0x38485a : old ? 0x554330 : 0x343338;
-  if (!skirt || medium)
+    pant = dress.leg,
+    hem = monk ? 0.112 : (dress.hem ?? 0.112),
+    short = hem > 0.25;
+  if (!skirt || medium || short)
     for (let s of [-1, 1]) {
       const {
         z: off,
@@ -297,8 +302,10 @@ function human(p, t, g, near, medium) {
         knee = hingePoint(thigh, foot, [pole, 0, 1], 0.401 + 0.012 * amount, 0.383 + 0.014 * amount);
       if (near && !skirt) trouserLeg(thigh, knee, foot, pant, 0.096, 0.056, 8);
       else {
-        beam(thigh, knee, 0.099, pant, N, 0.078);
-        beam(knee, foot, 0.079, pant, N, 0.051);
+        // Bajo una falda solo asoma la pantorrilla; con falda larga, el zapato.
+        const thin = skirt ? 0.72 : 1;
+        if (!skirt) beam(thigh, knee, 0.099, pant, N, 0.078);
+        if (!skirt || short) beam(knee, foot, 0.079 * thin, pant, N, 0.051 * thin);
       }
       at(
         x,
@@ -324,8 +331,11 @@ function human(p, t, g, near, medium) {
       );
     }
   if (skirt) {
-    const apron = f && !monk && epoch < 13;
-    if (!near && medium)
+    const apron = !monk && dress.apron;
+    // Largo y vuelo de la falda: del tobillo en el XIX a la rodilla en 1956.
+    const fall = (y) => hem + ((y - 0.112) * (1.044 - hem)) / (1.044 - 0.112),
+      flare = short ? 0.66 : 1;
+    if (!near && medium && !short)
       for (let k = 0; k < 6; k++) {
         let a = (k * ring) / 6,
           c = cos(a),
@@ -344,10 +354,10 @@ function human(p, t, g, near, medium) {
       0,
       0,
       [
-        [0.112 + b, 0.33, 0.338 + 0.114 * amount, 0.043 * sweep, 0.012 * sweep],
-        [0.157 + b, 0.331, 0.337 + 0.107 * amount, 0.044 * sweep, 0.012 * sweep],
-        [0.33 + b, 0.296, 0.298 + 0.084 * amount, 0.039 * sweep],
-        [0.53 + b, 0.261, 0.234 + 0.067 * amount, 0.019 * sweep],
+        [fall(0.112) + b, 0.33 * flare, 0.338 * flare + 0.114 * amount, 0.043 * sweep, 0.012 * sweep],
+        [fall(0.157) + b, 0.331 * flare, 0.337 * flare + 0.107 * amount, 0.044 * sweep, 0.012 * sweep],
+        [fall(0.33) + b, 0.296 * (short ? 0.75 : 1), 0.298 * (short ? 0.74 : 1) + 0.084 * amount, 0.039 * sweep],
+        [fall(0.53) + b, 0.261 * (short ? 0.86 : 1), 0.234 * (short ? 0.88 : 1) + 0.067 * amount, 0.019 * sweep],
         [0.83 + b, 0.219, 0.186],
         [0.94 + b, 0.199, 0.161],
         [1.044 + b, 0.157, 0.127],
@@ -367,7 +377,10 @@ function human(p, t, g, near, medium) {
         const angle = atan2(x * m[2] - z * m[3], x * m[3] + z * m[2]);
         if (abs(angle) > 0.94) continue;
         const low = min(arr[j + 1], arr[j + 6], arr[j + 11]);
-        if (low < m[4] + (0.32 + b) * m[5]) continue;
+        if (low < m[4] + (max(0.32, hem + 0.05) + b) * m[5]) continue;
+        const to = (ptr / 17) * 3,
+          from = (j / 17) * 3;
+        for (let k = 0; k < 3; k++) bends[to + k] = bends[from + k];
         for (let k = j; k < j + 15; k += 5) {
           arr[ptr++] = m[0] + (arr[k] - m[0]) * 1.038;
           arr[ptr++] = arr[k + 1];
@@ -389,24 +402,25 @@ function human(p, t, g, near, medium) {
       ...(skirt
         ? [[0.985 + b, 0.143, 0.112]]
         : [
-            [hip - (old ? 0.23 : 0.09), 0.201, 0.155],
+            [hip - (old ? 0.31 : dress.modern ? 0.05 : 0.15), old ? 0.236 : 0.2, old ? 0.19 : 0.157],
             [hip - 0.044, 0.193, 0.162],
             [hip + 0.03, 0.184, 0.146],
           ]),
-      [1.036 + b, f ? 0.15 : 0.173, 0.131],
-      [1.095 + b, f ? 0.164 : 0.18, 0.139],
-      [1.126 + b, f ? 0.158 : 0.174, 0.132],
+      [1.036 + b, dress.straight ? 0.186 : f ? 0.15 : 0.173, dress.straight ? 0.143 : 0.131],
+      [1.095 + b, dress.straight ? 0.189 : f ? 0.164 : 0.18, dress.straight ? 0.145 : 0.139],
+      [1.126 + b, dress.straight ? 0.191 : f ? 0.158 : 0.174, dress.straight ? 0.146 : 0.132],
       [1.249 + b, 0.198, 0.148, 0.007],
       [1.311 + b, 0.218, 0.153, 0.008],
       [1.392 + b, 0.227, 0.115],
       [1.432 + b, 0.172, 0.095],
       [1.456 + b, 0.092, 0.084],
     ],
-    tone(coat, 1.25),
+    tone(coat, 1.1),
     near ? 26 : N + 2,
     0.039,
   );
-  form(
+  if (dress.belted || monk)
+    form(
     0,
     0,
     [
@@ -416,16 +430,16 @@ function human(p, t, g, near, medium) {
     monk ? 0xd9c38b : 0x49352c,
     N + 2,
   );
-  if (f && near && epoch < 13 && !monk) {
+  if (dress.shawl && near && !monk) {
     kerchief(b, coat, shirt, old);
-  } else if (old || (f && epoch < 13) || monk) {
+  } else if (old || dress.shawl || monk) {
     drape(
       0,
       0,
       [
-        [1.366 + b, 0.251, 0.142],
-        [1.41 + b, 0.221, 0.131],
-        [1.459 + b, 0.127, 0.097],
+        [1.35 + b, 0.262, 0.182],
+        [1.41 + b, 0.238, 0.156],
+        [1.459 + b, 0.137, 0.112],
         [1.49 + b, 0.078, 0.075],
       ],
       monk ? 0x563e32 : f ? shirt : tone(coat, 0.64),
@@ -442,6 +456,11 @@ function human(p, t, g, near, medium) {
         0.021,
         62,
       );
+  } else if (dress.modern) {
+    // Cuello abierto sobre camiseta o camisa.
+    tr([-0.062, 1.446 + b, 0.092], [0.062, 1.446 + b, 0.092], [0, 1.3 + b, 0.156], shirt);
+    for (const s of [-1, 1])
+      beam([s * 0.07, 1.452 + b, 0.07], [s * 0.006, 1.3 + b, 0.158], 0.013, tone(coat, 0.8), 6, 0.009, 62);
   } else if (mid) {
     tr([-0.097, 1.426 + b, 0.12], [0.098, 1.426 + b, 0.12], [0, 1.142 + b, 0.16], 0xe9ddd0);
     tr([-0.024, 1.401 + b, 0.13], [0.024, 1.401 + b, 0.13], [0, 1.18 + b, 0.17], 0x592f2d);
@@ -451,7 +470,7 @@ function human(p, t, g, near, medium) {
     let swing = walk
         ? -s * sweep * 0.252
         : 0.025 * sin(t * 1.8 + p.offset * 8) + (!f && s == 1 ? 0.037 : 0),
-      load = (!p.job && p.role < 2 && !walk && f && s == 1 && epoch < 13) || monk,
+      load = (!p.job && p.role < 2 && !walk && f && s == 1 && epoch < 12) || monk,
       arm = old && !monk ? shirt : coat,
       A = [
         s * 0.2,
@@ -493,14 +512,9 @@ function human(p, t, g, near, medium) {
         : amount * (1 - wave),
     );
     if (near) {
-      if (!monk)
-        for (let k of [0.126, 0.158]) {
-          let u = D.map((a, i) => mixAt(a, B[i], k)),
-            v = D.map((a, i) => mixAt(a, B[i], k + 0.018));
-          beam(u, v, 0.066, k < 0.14 ? 0xd3c6aa : tone(arm, 0.54), 8, 0.066, 62);
-        }
-      sleeves(A, B, 0.084, 0.071, arm);
-      sleeves(B, D, 0.073, 0.054, arm, true);
+      const slim = epoch >= 10 ? 0.86 : 0.95;
+      sleeves(A, B, 0.084 * slim, 0.071 * slim, arm);
+      sleeves(B, D, 0.073 * slim, 0.054 * slim, arm, true);
     } else {
       beam(A, B, 0.086, arm, N, 0.073);
       beam(B, D, 0.078, arm, N, 0.06);
@@ -509,7 +523,7 @@ function human(p, t, g, near, medium) {
       let cuff = D.map((a, i) => mixAt(a, B[i], 0.14));
       beam(cuff, D, 0.063, old ? shirt : tone(arm, 0.79), 8, 0.056);
 
-      ball(A[0], A[1] - 0.027, A[2], 0.085, 0.081, 0.09, arm, 9);
+      ball(A[0], A[1] - 0.027, A[2], 0.08, 0.079, 0.086, arm, 11);
     }
     if (near) handPose(B, D, s, skin, load || p.job || p.role >= 2, wave);
     else ball(D[0], D[1] - 0.044, D[2], 0.043, 0.069, 0.049, skin, N);
@@ -554,7 +568,7 @@ function human(p, t, g, near, medium) {
         );
         beam([s * 0.089, 1.389 + b, 0.106], [s * 0.025, 1.33 + b, 0.155], 0.022, shirt, 6);
       }
-    } else if (!monk && old) {
+    } else if (!monk && old && !dress.apron) {
       box(0, 1.023 + b, 0.145, 0.076, 0.067, 0.017, brass);
       box(0, 1.037 + b, 0.157, 0.054, 0.041, 0.013, 0x56352c);
       form(
@@ -570,8 +584,8 @@ function human(p, t, g, near, medium) {
         9,
       );
     }
-    if (epoch >= 13 && i % 3 == 0) {
-      box(0, 0.93 + b, -0.218, 0.348, 0.47, 0.17, 0x514735, 20);
+    if (dress.pack) {
+      box(0, 0.98 + b, -0.218, 0.3, 0.42, 0.15, tone(dress.leg, 0.9), 62);
       for (let s of [-1, 1])
         beam([s * 0.17, 1.399 + b, 0.114], [s * 0.143, 1.04 + b, 0.136], 0.02, 0x57432e, 6);
     }
@@ -670,7 +684,7 @@ function human(p, t, g, near, medium) {
       );
       if (f) {
         ball(0, 0.121, -0.077, 0.091, 0.112, 0.085, hair, 9);
-        if (epoch <= 11) {
+        if (epoch <= 10) {
           form(
             0,
             -0.008,
@@ -699,8 +713,8 @@ function human(p, t, g, near, medium) {
             tone(col, 0.9),
             10,
           );
-      } else if (mid || i % 4 == 0) {
-        if (i % 3 == 1 && epoch <= 11)
+      } else if (dress.beret || dress.topper) {
+        if (dress.topper)
           form(
             0,
             0,
@@ -754,6 +768,16 @@ function animate(cam, t) {
     if (cam.actor) {
       let a = cam.actor,
         pd = hypot(a.x - x, a.z - z);
+      // Nadie se pega a la cara de quien mira: los vecinos guardan algo más de un metro.
+      if (!cam.body && !rideType && pd > 0.02 && pd < 2.6) {
+        const room = hypot(pd, 1.25 * (1 - pd / 2.6) + 0.02) / pd,
+          X = a.x + (x - a.x) * room,
+          Z = a.z + (z - a.z) * room;
+        if (!openAt(X, Z)) continue;
+        x = X;
+        z = Z;
+        pd *= room;
+      }
       if (rideType && pd < 5) {
         let u = (x - a.x) * sin(player.face) - (z - a.z) * cos(player.face),
           v = (x - a.x) * cos(player.face) + (z - a.z) * sin(player.face);
@@ -779,19 +803,67 @@ function animate(cam, t) {
     if (D > 43 || D < 0.53 || view < -0.3 || view < D * 0.3) continue;
     queue.push({ x, z, a, g, p, D });
   }
-  for (let { x, z, a, g, p, D } of queue.sort((a, b) => a.D - b.D).slice(0, 22)) {
+  // Con tarjeta gráfica, la figura lejana se recalcula cada dos a cuatro imágenes y entre
+  // medias solo se desplaza: se ve igual y deja libre el procesador.
+  const spare = !inside && gpuReady() && !reduced,
+    detail = spare ? (coarse ? 5 : 8) : 10.5;
+  for (let { x, z, a, g, p, D } of queue.sort((a, b) => a.D - b.D).slice(0, coarse ? 14 : 22)) {
     if (ptr > 437000 * 17) break;
     p.slope = D < 15 ? inclineAt(x, z, sin(a), cos(a)) : 0;
     g = paceCitizen(p, x, z, t, g);
-    if (D < 19 && closePedestrians.length < 24) closePedestrians.push(x, pavementAt(x, z), z, 0.34);
+    const floorY = pavementAt(x, z);
+    if (D < 19 && closePedestrians.length < 96) closePedestrians.push(x, floorY, z, 0.34);
+    const lod = D < detail ? 2 : D < 19 ? 1 : 0,
+      hold = p.held;
+    if (
+      spare &&
+      hold &&
+      hold.lod === lod &&
+      hold.epoch === epoch &&
+      hold.age < (D < 4 ? 0 : D < 9 ? 1 : D < 16 ? 2 : 3) &&
+      hypot(hold.x - x, hold.z - z) < 0.3
+    ) {
+      hold.age++;
+      const from = ptr,
+        dx = x - hold.x,
+        dy = floorY - hold.y,
+        dz = z - hold.z;
+      arr.set(hold.mesh, ptr);
+      bends.set(hold.bends, (ptr / 17) * 3);
+      ptr += hold.mesh.length;
+      for (let i = from; i < ptr; i += 17) {
+        arr[i] += dx;
+        arr[i + 1] += dy;
+        arr[i + 2] += dz;
+        arr[i + 5] += dx;
+        arr[i + 6] += dy;
+        arr[i + 7] += dz;
+        arr[i + 10] += dx;
+        arr[i + 11] += dy;
+        arr[i + 12] += dz;
+      }
+      continue;
+    }
+    const from = ptr;
     at(
       x,
       z,
       a + (p.job ? 0 : p.len ? 0.059 * cos(g) * p.lastFoot.amount : 0.018 * sin(t * 2 + p.i)),
-      () => human(p, t, g, D < 10.5 && ptr < 395000 * 17, D < 19),
-      pavementAt(x, z) + 0.023,
+      () => human(p, t, g, lod === 2 && ptr < 395000 * 17, lod > 0),
+      floorY + 0.023,
       p.scale,
     );
+    if (spare)
+      p.held = {
+        lod,
+        epoch,
+        x,
+        y: floorY,
+        z,
+        age: hold ? 0 : p.i % 3,
+        mesh: arr.slice(from, ptr),
+        bends: bends.slice((from / 17) * 3, (ptr / 17) * 3),
+      };
   }
   beyond(t);
   if (dusk > 0.47 || env.weather == 2 || env.weather == 3) return;

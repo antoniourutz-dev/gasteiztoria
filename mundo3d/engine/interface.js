@@ -199,8 +199,6 @@ function setEra(n, i = -1, guide = false) {
     elapsed = 0;
     note(guideText[route], 6400);
   }
-  if (!guide && n != old && i < 0 && $("wNote").hidden)
-    note(n == 10 ? "1911 · La ciudad del mercado" : dates[n] + " · " + eras[cutYear(n)][1], 2500);
   if (!guide && i < 0 && n < 5 && spot === 5) spot = 4;
   if (!guide && n < 4 && hypot(cam.x - 18, cam.z + 134) > 66)
     note("Conservas tu posición. Pulsa el botón bajo el mapa para visitar el núcleo habitado.", 4600);

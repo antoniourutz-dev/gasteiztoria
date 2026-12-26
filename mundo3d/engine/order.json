@@ -4,6 +4,7 @@
   "craft",
   "facades",
   "monuments",
+  "attire",
   "citizens",
   "correria",
   "heritage",
@@ -11,6 +12,8 @@
   "ensanche",
   "garden",
   "streets",
+  "horizon",
+  "shaders",
   "sunlight",
   "climate",
   "tailoring",
@@ -34,6 +37,7 @@
   "maps",
   "interface",
   "ambience",
+  "soundscape",
   "lanes",
   "loop",
   "input",
@@ -46,5 +50,6 @@
   "library",
   "interactions",
   "tour-adapter",
+  "immersion",
   "start"
 ]
