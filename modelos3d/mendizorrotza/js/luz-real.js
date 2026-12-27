@@ -33,37 +33,44 @@ function sunVector(hour=sunHour,day=sunDay){
   const east=-cos(dec)*sin(H),north=cos(lat)*sin(dec)-sin(lat)*cos(dec)*cos(H);
   return [-.9928*east+.1197*north,up,.1197*east+.9928*north]
 }
-function seatMesh(profile,cols,beam){
-  // [height, depth, half width]. A moulded shell swept from lip to backrest.
-  const v=[];
-  const at=(i,j)=>{
-    const [y,z,w]=profile[i],s=j/cols*2-1;
-    const back=clamp((y-.36)/.2,0,1);
-    return [s*w,y+(1-back)*.028*s*s-back*0,z-back*.045*s*s]
-  };
-  const nor=(i,j)=>{
-    const a=at(Math.max(0,i-1),j),b=at(Math.min(profile.length-1,i+1),j),c=at(i,Math.max(0,j-1)),d=at(i,Math.min(cols,j+1));
-    const u=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],w=[d[0]-c[0],d[1]-c[1],d[2]-c[2]];
-    const n=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]],l=Math.hypot(...n)||1;
-    return n.map(k=>k/l)
-  };
-  for(let i=0;i<profile.length-1;i++)for(let j=0;j<cols;j++)
-    for(const [a,b] of [[i,j],[i+1,j],[i+1,j+1],[i,j],[i+1,j+1],[i,j+1]])v.push(...at(a,b),...nor(a,b),1);
+function seatMesh(profile,cols,beam,shell=true){
+  // [height, depth, half width] of the face people sit on, from lip to the top
+  // of the backrest. The shell has thickness and rolled edges: every section is
+  // a closed ring. The seventh value darkens the paint where light is blocked.
+  const v=[],n=profile.length,N=shell?2*(cols+1):cols+1,P=[],K=[];
+  profile.forEach(([y,z,w],i)=>{
+    const a=profile[Math.max(0,i-1)],b=profile[Math.min(n-1,i+1)],l=Math.hypot(b[0]-a[0],b[1]-a[1]),ny=(b[1]-a[1])/l,nz=-(b[0]-a[0])/l;
+    const back=clamp((y-.4)/.08,0,1),end=i===0||i===n-1;
+    for(let c=0;c<(shell?2:1);c++)for(let k=0;k<=cols;k++){
+      const j=c?cols-k:k,s=cols>3?-cos(PI*j/cols):j/cols*2-1,g=c?(end?.011:.025)*(1-.35*s*s):0;
+      P.push([s*w*(c?.985:1),y+(1-back)*.022*s*s-ny*g,z-back*1.35*(s*w)**2-nz*g]);
+      K.push(c?mix(.72,.96,back*clamp((y-.45)/.3,0,1)):back?mix(.8,1.06,clamp((y-.42)/.2,0,1)):mix(1.04,.82,clamp((z+.02)/.16,0,1)))
+    }
+  });
+  const faces=[],M=P.map(()=>[0,0,0]);
+  for(let i=0;i<n-1;i++)for(let j=0;j<(shell?N:cols);j++){const a=i*N+j,b=i*N+(j+1)%N,c=a+N,d=b+N;faces.push([a,c,d],[a,d,b])}
+  for(const f of faces){
+    const [a,b,c]=f.map(q=>P[q]),u=b.map((q,k)=>q-a[k]),w=c.map((q,k)=>q-a[k]),m=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]];
+    for(const q of f)for(let k=0;k<3;k++)M[q][k]+=m[k]
+  }
+  for(const f of faces)for(const q of f){const l=Math.hypot(...M[q])||1;v.push(...P[q],...M[q].map(k=>k/l),K[q])}
   if(beam){
     const box=(x0,x1,y0,y1,z0,z1)=>{
       for(const [n,q] of [[[0,0,-1],[[x0,y0,z0],[x0,y1,z0],[x1,y1,z0],[x1,y0,z0]]],[[0,-1,0],[[x0,y0,z0],[x1,y0,z0],[x1,y0,z1],[x0,y0,z1]]],
-        [[-1,0,0],[[x0,y0,z0],[x0,y0,z1],[x0,y1,z1],[x0,y1,z0]]],[[1,0,0],[[x1,y0,z0],[x1,y1,z0],[x1,y1,z1],[x1,y0,z1]]]])
+        [[0,0,1],[[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]]],[[-1,0,0],[[x0,y0,z0],[x0,y0,z1],[x0,y1,z1],[x0,y1,z0]]],[[1,0,0],[[x1,y0,z0],[x1,y1,z0],[x1,y1,z1],[x1,y0,z1]]]])
         for(const k of [0,1,2,0,2,3])v.push(...q[k],...n,.34)
     };
-    box(-.16,-.12,.02,.37,-.02,.05);box(.12,.16,.02,.37,-.02,.05);
-    box(-.255,.255,.3,.345,.0,.06)
+    box(-.05,.05,.02,.36,.03,.1);
+    box(-.15,.15,.33,.365,.0,.12)
   }
   return new Float32Array(v)
 }
+const seatFull=[[.355,-.236,.18],[.38,-.232,.203],[.396,-.208,.216],[.394,-.12,.226],[.382,0,.23],[.38,.1,.232],[.396,.165,.232],[.44,.2,.232],[.52,.216,.231],[.62,.232,.228],[.665,.239,.221],[.7,.245,.206],[.722,.25,.184],[.735,.254,.155],[.741,.259,.11]];
 const seatShapes=[
-  seatMesh([[.355,-.225,.17],[.392,-.215,.205],[.398,-.15,.216],[.385,-.03,.218],[.383,.07,.216],[.405,.135,.212],[.475,.17,.214],[.6,.198,.215],[.72,.222,.208],[.765,.232,.187],[.782,.236,.14]],8,true),
-  seatMesh([[.36,-.225,.19],[.396,-.2,.214],[.383,.07,.216],[.43,.155,.212],[.68,.214,.212],[.782,.236,.15]],2,false),
-  seatMesh([[.39,-.22,.2],[.385,.12,.214],[.775,.234,.195]],1,false)
+  seatMesh(seatFull,8,true),
+  seatMesh([0,2,4,6,8,10,12,14].map(i=>seatFull[i]),3,false),
+  // Far away it stands in for the shell, its bracket and their shadows.
+  seatMesh([[.36,-.236,.225],[.38,0,.24],[.4,.17,.245],[.77,.25,.235]],1,false,false)
 ];
 // A seated supporter in local axes, -Z towards the pitch. The seventh value
 // selects cloth, skin, hair or trousers in the vertex shader.
@@ -101,7 +108,57 @@ function fanMesh(level,cheer=false){
   if(level<2)tube([0,y+.40,-.005],[0,y+.475,-.012],.115,.085,5,n+1,.85);
   return new Float32Array(v)
 }
-const fanShapes=[fanMesh(0),fanMesh(1),fanMesh(2)],cheerShapes=[fanMesh(0,true),fanMesh(1,true),fanMesh(2)];
+// The supporters sitting next to the visitor: smooth limbs, shoulders, a jaw,
+// nose, ears and hair cut to a hairline. Generic figures, nobody in particular.
+function nearFan(cheer=false){
+  const v=[];
+  // Rings [x, y, z, half width, half depth] along a limb, with welded normals.
+  const loft=(rings,k,m=12,shape)=>{
+    const P=[],n=rings.length;
+    rings.forEach((q,i)=>{
+      const a=rings[Math.max(0,i-1)],b=rings[Math.min(n-1,i+1)],d=[0,1,2].map(j=>b[j]-a[j]),l=Math.hypot(...d)||1,w=d.map(x=>x/l);
+      const up=Math.abs(w[1])>.72;let e=up?[1,0,0]:[0,1,0];const o=e[0]*w[0]+e[1]*w[1]+e[2]*w[2];e=e.map((x,j)=>x-w[j]*o);const L=Math.hypot(...e);e=e.map(x=>x/L);
+      const f=[w[1]*e[2]-w[2]*e[1],w[2]*e[0]-w[0]*e[2],w[0]*e[1]-w[1]*e[0]];
+      for(let j=0;j<m;j++){const t=j*2*PI/m,p=[0,1,2].map(c=>q[c]+e[c]*cos(t)*q[3]+f[c]*sin(t)*(q[4]||q[3]));P.push(shape?shape(p,i/(n-1),t):p)}
+    });
+    weld(P,n,m,k)
+  };
+  const weld=(P,n,m,k)=>{
+    const M=P.map(()=>[0,0,0]),T=[];
+    for(let i=0;i<n-1;i++)for(let j=0;j<m;j++){const a=i*m+j,b=i*m+(j+1)%m;T.push([a,b,a+m],[b,b+m,a+m])}
+    let out=0;const c=[0,1,2].map(q=>P.reduce((a,p)=>a+p[q],0)/P.length);
+    for(const t of T){const [a,b,d]=t.map(q=>P[q]),u=b.map((x,q)=>x-a[q]),w=d.map((x,q)=>x-a[q]),N=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]];
+      out+=N[0]*(a[0]-c[0])+N[1]*(a[1]-c[1])+N[2]*(a[2]-c[2]);for(const q of t)for(let j=0;j<3;j++)M[q][j]+=N[j]}
+    const g=out<0?-1:1;
+    for(const t of T)for(const q of g<0?[t[0],t[2],t[1]]:t){const l=Math.hypot(...M[q])||1;v.push(...P[q],...M[q].map(x=>g*x/l),k)}
+  };
+  const y=.42,H=y+.655;
+  loft([[0,y-.02,.05,.13,.09],[0,y+.02,.05,.175,.125],[0,y+.14,.035,.172,.122],[0,y+.27,.015,.182,.122],[0,y+.37,0,.2,.12],[0,y+.43,-.004,.198,.105],[0,y+.468,-.006,.155,.085],[0,y+.495,-.01,.095,.068],[0,y+.51,-.012,.06,.058]],1,16);
+  loft([[0,y+.47,-.012,.056,.056],[0,y+.53,-.02,.05,.052],[0,y+.58,-.025,.05,.055]],2,12);
+  // Head: narrow chin, cheekbones and rounded skull.
+  loft([[0,H-.128,-.062,.012,.014],[0,H-.12,-.056,.034,.036],[0,H-.095,-.044,.052,.06],[0,H-.06,-.034,.063,.078],[0,H-.02,-.028,.071,.088],[0,H+.025,-.024,.075,.093],[0,H+.065,-.02,.071,.089],[0,H+.098,-.016,.055,.07],[0,H+.118,-.014,.03,.04],[0,H+.123,-.013,.004,.005]],2,16);
+  loft([[0,H+.018,-.112,.005,.004],[0,H-.004,-.12,.009,.009],[0,H-.022,-.126,.013,.012],[0,H-.032,-.12,.008,.008]],2,8);
+  for(const s of [-1,1])loft([[s*.071,H-.026,-.012,.005,.01],[s*.077,H-.012,-.01,.008,.016],[s*.08,H+.01,-.006,.008,.019],[s*.075,H+.026,-.004,.004,.012]],2,8);
+  // Hair follows the skull and ends at a hairline: high in front, low behind.
+  {const m=20,n=8,P=[];for(let i=0;i<n;i++)for(let j=0;j<m;j++){
+    const t=j*2*PI/m,front=(1-cos(t))/2,edge=mix(-.075,.062,Math.pow(clamp(front*1.12,0,1),.75)),a=i/(n-1);
+    const h=mix(edge,.1365,Math.pow(a,.8)),q=Math.sqrt(Math.max(0,1-Math.pow((h-.02)/(h>.02?.1165:.19),2))),e=i?1:.93;
+    P.push([sin(t)*.082*q*e,H+h,-.018+cos(t)*.1*q*e])}
+  weld(P,n,m,3)}
+  for(const s of [-1,1]){
+    loft([[s*.075,y+.03,.05,.06],[s*.088,y+.045,-.02,.082],[s*.1,y+.05,-.2,.076],[s*.108,y+.052,-.33,.066],[s*.111,y+.035,-.39,.062],[s*.113,y-.02,-.405,.058],[s*.116,y-.14,-.385,.056],[s*.12,y-.3,-.35,.05],[s*.12,y-.345,-.345,.05]],4,12);
+    loft([[s*.12,y-.372,-.285,.03,.02],[s*.12,y-.366,-.31,.036,.04],[s*.12,y-.368,-.38,.035,.04],[s*.122,y-.38,-.46,.027,.042],[s*.123,y-.388,-.5,.014,.026]],3,10);
+    const arm=cheer?[[s*.165,y+.43,0,.05],[s*.205,y+.44,-.01,.058],[s*.245,y+.5,-.04,.054],[s*.285,y+.6,-.08,.049],[s*.297,y+.655,-.1,.046]]:[[s*.165,y+.43,0,.05],[s*.21,y+.41,0,.06],[s*.232,y+.33,-.012,.055],[s*.247,y+.23,-.035,.05],[s*.25,y+.185,-.055,.048]];
+    const fore=cheer?[[s*.292,y+.63,-.092,.04],[s*.3,y+.68,-.11,.04],[s*.275,y+.76,-.125,.036],[s*.235,y+.87,-.14,.027],[s*.225,y+.9,-.144,.03,.022],[s*.215,y+.945,-.15,.036,.018],[s*.205,y+1,-.155,.03,.012],[s*.2,y+1.03,-.155,.012,.006]]
+      :[[s*.249,y+.215,-.045,.04],[s*.247,y+.165,-.075,.041],[s*.21,y+.145,-.15,.037],[s*.15,y+.135,-.24,.028],[s*.125,y+.132,-.27,.026,.032],[s*.095,y+.128,-.305,.022,.036],[s*.06,y+.122,-.33,.014,.026]];
+    loft(arm,1,12);loft(fore,2,10)
+  }
+  // Scarf, lying on the shoulders and hanging down the chest.
+  loft([[0,y+.452,-.012,.122,.094],[0,y+.478,-.014,.118,.092],[0,y+.505,-.018,.092,.08],[0,y+.52,-.02,.07,.066],[0,y+.512,-.02,.056,.056]],5,16);
+  for(const s of [-1,1])loft([[s*.058,y+.48,-.098,.035,.012],[s*.062,y+.4,-.128,.036,.013],[s*.066,y+.26,-.125,.037,.012],[s*.068,y+.17,-.112,.036,.01]],5,8);
+  return new Float32Array(v)
+}
+const fanShapes=[nearFan(),fanMesh(1),fanMesh(2)],cheerShapes=[nearFan(true),fanMesh(1,true),fanMesh(2)];
 const HDCOMMON=`#version 300 es
 precision highp float;precision highp int;precision highp sampler2D;precision highp sampler2DArray;precision highp sampler3D;precision highp sampler2DShadow;
 `;
@@ -317,6 +374,7 @@ void main(){
       metal=.55;rough=.42;F0=.5;
     }else if(kind==2.){rough=.04;F0=.09;}
     else if(kind==3.){rough=.36;F0=.045;}
+    else if(kind==28.){rough=.3;F0=.05;}
     else if(kind==4.){
       vec3 w=pow(abs(n),vec3(4.));w/=w.x+w.y+w.z;
       vec3 t=texture(surfaces,vec3(wp.zy*.337,3.)).rgb*w.x+texture(surfaces,vec3(wp.xz*.337,3.)).rgb*w.y+texture(surfaces,vec3(wp.xy*.337,3.)).rgb*w.z;
@@ -402,6 +460,9 @@ void main(){
   if(current>.5&&wp.z<-56.55&&wp.z>-62.4&&abs(wp.x)<56.&&(wp.y>13.6&&wp.y<17.||abs(wp.x)<18.&&wp.y>10.1&&wp.y<13.05))E+=vec3(1.05,.95,.80)*(.50+.22*n.y)*(kind==5.?0.:1.);
   float ndl=dot(n,sun),shade=1.;
   if(day>.5){
+    // Light that reaches the covered seats after several bounces between the
+    // pitch, the opposite stand and the underside of the roofs.
+    E+=bowl*(skyE*.55+sunColor*max(sun.y,.2)*vec3(.16,.17,.15))*mix(.95,.18,open)*(.86+.14*n.y);
     float g=max(dot(gn,sun),leaf>0.?1.:0.);
     if(ndl>0.&&(g>0.||leaf>0.||kind==1.)||through>0.)shade=sunlight(wp,gn);
     float d=leaf>.5?clamp(ndl*.62+.38,0.,1.):max(ndl,0.);
@@ -421,7 +482,7 @@ void main(){
         float cone=smoothstep(-.12,.42,-dot(l,normalize(vec3(0.,.42,s))) *-1.);
         E+=vec3(1.,1.02,1.08)*bowl*cone*max(dot(n,l)*.92+.08,0.)*590./(d2+160.);
       }
-      E+=vec3(.15,.21,.12)*bowl*(.7-.3*n.y)*(.45+.6*open);
+      E+=vec3(.27,.31,.27)*bowl*(.7-.3*n.y)*(.45+.6*open);
       E+=vec3(.30,.25,.17)*(1.-bowl)*.24*exp(-max(wp.y,0.)*.11);
     }
   }
@@ -445,6 +506,8 @@ void main(){
     float matte=pitch||leaf>.4||slot==-1.&&wp.y<.15&&!water?.12:1.;
     color+=sunColor*min(D*F*.25/max(max(nv,ndl),.12),14.)*max(ndl,0.)*shade*tintF*matte;
   }
+  // The open sky over the pitch, mirrored softly on the moulded plastic.
+  if(kind==28.&&day>.5){float o=smoothstep(.45,.98,dot(r,normalize(vec3(-wp.x*.55,24.-wp.y*.4,-wp.z*.55))));color+=skyHorizon*o*o*(.05+.5*F)*(1.-.6*open)*exp(-dist*.05);}
   color+=emit;
   float mist=1.-exp(-max(0.,dist-30.)*(overcast>.5?.0011:.00062));
   mist*=mix(1.,.45,smoothstep(40.,160.,eye.y));
@@ -496,8 +559,8 @@ function makeHD(g){
   const outs='out vec3 wp,tint,vn;out vec2 tex;flat out float slot,kind;\n';
   const main=build(HDCOMMON+attributes+outs+camera+HDDECODE+'void main(){decode(uv,tex,slot,kind);wp=sway(p,uv,slot);tint=col/255.;vn=vec3(0.);gl_Position=place(wp);}',HDFRAG);
   const seatP=build(HDCOMMON+seatAttributes+outs+camera+`uniform float kindSet;uniform vec3 mine;void main(){mat3 m=spin(ip.w);wp=ip.xyz+m*sp;vn=m*sn;vec3 base=unpackColor(ic);float q=fract(sin(dot(ip.xz,vec2(12.99,78.23)))*4375.5);
-    tint=sk<.5?vec3(.36,.38,.40):sk<1.5?base:sk<2.5?mix(vec3(.93,.74,.61),vec3(.66,.46,.34),q*q):sk<3.5?mix(vec3(.13,.10,.08),vec3(.58,.47,.33),fract(q*7.)*fract(q*3.)):sk<4.5?mix(vec3(.10,.12,.19),vec3(.30,.30,.32),fract(q*5.)):q<.42?vec3(.93,.95,.98):q<.72?vec3(.08,.30,.72):base;
-    if(kindSet>.5){float a=(q-.5)*.5;mat3 t=spin(a);wp=ip.xyz+m*(t*(sp*vec3(1.,.94+.1*fract(q*11.),1.)));vn=m*(t*sn);}slot=0.;kind=kindSet>.5?0.:3.;tex=vec2(0.);if(distance(ip.xyz,mine)<.44)wp.y-=60.;gl_Position=place(wp);}`,HDFRAG);
+    tint=sk<.5?vec3(.30,.32,.34):sk<1.5?base*(kindSet>.5?1.:sk):sk<2.5?mix(vec3(.93,.74,.61),vec3(.66,.46,.34),q*q):sk<3.5?mix(vec3(.13,.10,.08),vec3(.58,.47,.33),fract(q*7.)*fract(q*3.)):sk<4.5?mix(vec3(.10,.12,.19),vec3(.30,.30,.32),fract(q*5.)):q<.42?vec3(.93,.95,.98):q<.72?vec3(.08,.30,.72):base;
+    if(kindSet>.5){float a=(q-.5)*.5;mat3 t=spin(a);wp=ip.xyz+m*(t*(sp*vec3(1.,.94+.1*fract(q*11.),1.)));vn=m*(t*sn);}slot=0.;kind=kindSet>.5?0.:28.;tex=vec2(0.);if(distance(ip.xyz,mine)<.44)wp.y-=60.;gl_Position=place(wp);}`,HDFRAG);
   const depthP=build(HDCOMMON+attributes+'out vec2 tex;flat out float slot,kind;out vec3 wp;uniform mat4 light;\n'+HDDECODE+'void main(){decode(uv,tex,slot,kind);wp=p;gl_Position=light*vec4(p,1.);}',HDDEPTHFRAG);
   const depthS=build(HDCOMMON+seatAttributes+'uniform mat4 light;void main(){gl_Position=light*vec4(ip.xyz+spin(ip.w)*sp,1.);}',HDCOMMON+'void main(){}');
   const flatP=build(HDCOMMON+attributes+camera+'uniform vec3 sun;uniform float level;out vec3 wp;void main(){vec3 w=p;w.xz-=sun.xz/max(sun.y,.12)*max(0.,p.y-level);w.y=level;wp=w;gl_Position=place(w);gl_Position.z-=.00002*gl_Position.w;}',
@@ -719,7 +782,7 @@ function makeHD(g){
     v3('skyZenith',grey?[.62,.68,.76]:[mix(.17,.20,low),mix(.25,.37,low),mix(.42,.72,low)]);
     v3('skyHorizon',grey?[.80,.84,.88]:[mix(.78,.66,low),mix(.60,.78,low),mix(.48,.92,low)]);
     f('night',Number(weather===2));f('lampsOn',Number(weather===2||crowd&&weather===1));f('overcast',Number(grey));f('current',Number(m.year===2026));f('terrain',Number(!!survey&&m.year===2026));
-    f('exposure',weather===2?.86:grey?.74:.52);f('quality',tier>1&&quality?1:0);f('clock',sceneTime);f('blade',0);f('strength',grey?.2:weather===2?.28:.62);
+    f('exposure',weather===2?.92:grey?.78:.58);f('quality',tier>1&&quality?1:0);f('clock',sceneTime);f('blade',0);f('strength',grey?.2:weather===2?.28:.62);
     i('surfaces',4);i('paint',5);i('aerial',6);i('signs',7);i('sunNear',8);i('ambient',9);i('sunFar',10);
     f('indoor',Number(!!m.indoor));f('pane',0);f('maqueta',Number(!cam.near&&!m.indoor));
     if(m.indoor){f('exposure',.82);f('lampsOn',1);const R=Object.values(SALAS);

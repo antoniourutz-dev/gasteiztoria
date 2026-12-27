@@ -341,12 +341,12 @@ function salaVip(m){
 }
 /* Sillas de pista: una fila tapizada tras la publicidad, frente a los banquillos. */
 function sillasDePista(m){
-  m.target(m.inner,'tela');m.quad([-12.6,.02,-10.72],[12.6,.02,-10.72],[12.6,.02,-11.62],[-12.6,.02,-11.62],0x2a2f37,1,'moqueta');
-  for(let i=0;i<42;i++){
-    if(i===20||i===21)continue;const p=[(i-20.5)*.585,.02,-11.24];
-    m.panel(p,.52,.13,.5,0,0x23272e,.44);m.panel(site(p,0,.78,-.24),.52,.62,.1,0,0x23272e,0,'tela',.95);m.panel(site(p,0,.94,-.183),.5,.2,.012,0,i%2?0xa61f38:0x17336b,0,'tela');
-    for(const x of [-.22,.22])for(const z of [-.2,.2])m.rod(site(p,x,0,z),site(p,x,.4,z),.03,0xb9bec2);
+  // Tres filas de sillas plegables con cojín negro entre la valla y la grada, en grupos separados por pasillos.
+  m.target(m.inner,'tela');const fila=MOVIL||LIGERO?2:3;
+  for(let j=0;j<fila;j++)for(let i=0;i<48;i++){
+    if(i%12===11||j===0&&(i===28||i===29))continue;sillaPlegable(m,[(i-23.5)*.585,0,-11.22-j*.82],0,(i%12<2||i%12>8)&&j===2?0x2a3550:0x202226);
   }
+  for(const x of [-14.35,-7.35,-.32,6.7,14.1])for(const s of [0])m.rail([x,0,-11],[x,0,-13.05],.98,2,0x8c96a3);
   m.flush();
 }
 /* Lonas de los títulos, colgadas del techo desde diciembre de 2024. */

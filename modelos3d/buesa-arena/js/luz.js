@@ -11,9 +11,9 @@ const memoria={
 };
 const pedida=new URLSearchParams(location.search).get('calidad');
 const LIGERO=pedida==='baja'||pedida!=='alta'&&memoria.leer('abriendo')==='1';
-const CALIDAD=LIGERO?{pixeles:1100000,msaa:0,sombra:1024,suelo:1024,reflejo:0,oclusion:false,tomas:1,cerca:9}:
-  MOVIL?{pixeles:1500000,msaa:2,sombra:1024,suelo:1024,reflejo:.4,oclusion:true,tomas:6,cerca:12}:
-  {pixeles:3000000,msaa:4,sombra:2048,suelo:2048,reflejo:.5,oclusion:true,tomas:pedida==='prueba'?1:14,cerca:22};
+const CALIDAD=LIGERO?{pixeles:1100000,msaa:0,sombra:1024,suelo:1024,reflejo:0,oclusion:false,tomas:1,cerca:9,detalle:0,focos:2}:
+  MOVIL?{pixeles:1500000,msaa:2,sombra:1024,suelo:1024,reflejo:.4,oclusion:true,tomas:8,cerca:14,detalle:7.5,focos:2}:
+  {pixeles:3000000,msaa:4,sombra:2048,suelo:2048,reflejo:.5,oclusion:true,tomas:pedida==='prueba'?1:24,cerca:34,detalle:15,focos:4};
 
 /* Texturas: ruido repetible y relieves dibujados a partir de una altura. */
 function semilla(n){return()=>{n=n*16807%2147483647;return n/2147483647}}
@@ -54,6 +54,11 @@ const recetas={
       return v*.45+b[i]*.35-junta-agujero;
     });
     return{map:gris(n,a.map((v,i)=>v*.6+b[i]*.25+.1-((i/n|0)%128<2?.25:0)),.72,1.06),normalMap:relieve(n,h,1.3),metros:4.8,roughness:.86};
+  },
+  grada(){
+    // Hormigón de las gradas: visto, claro, con poros y manchas suaves.
+    const n=512,r=semilla(37),a=ruido(n,4,r,5),b=ruido(n,64,r,3),c=ruido(n,256,r,1);
+    return{map:gris(n,a.map((v,i)=>v*.5+b[i]*.25+c[i]*.25-(b[i]>.7&&c[i]>.6?.3:0)),.68,1.2),normalMap:relieve(n,b.map((v,i)=>v*.5+c[i]*.3),.9),metros:3.1,roughness:.8};
   },
   chapa(){
     const n=256,r=semilla(7),a=ruido(n,6,r,3),h=new Float32Array(n*n).map((_,i)=>{
@@ -116,6 +121,17 @@ const recetas={
   acero(){return{metros:1,roughness:.38,metalness:.35}},
   blanco(){return{metros:1,roughness:.7}},
   plastico(){return{metros:1,roughness:.36}},
+  butaca(){return{metros:1,roughness:.27,envMapIntensity:1.3}},
+  parque(){
+    // Tablillas de 6 cm con la testa al tresbolillo; repite cada 2,4 m.
+    const n=1024,r=semilla(29),f=ruido(n,256,r,2),g=ruido(n,16,r,3),filas=40,h=new Float32Array(n*n),alto=n/filas;
+    const cortes=Array.from({length:filas},()=>{const l=[];let x=r()*.3;while(x<1){l.push([x,r()]);x+=.16+r()*.3}return l});
+    for(let y=0;y<n;y++){const j=Math.min(filas-1,y/alto|0),l=cortes[j],canto=y%alto<1;for(let x=0;x<n;x++){
+      let k=l.length-1;while(k>=0&&l[k][0]*n>x)k--;const [x0,tono]=k<0?l.at(-1):l[k],junta=canto?.2:k>=0&&x-x0*n<1.4?.3:0;
+      h[y*n+x]=.5+(tono-.5)*.42+(f[((y*5+j*37)%n)*n+(x>>4)%n]-.5)*.34+(g[((y*3+j*53)%n)*n+(x>>2)%n]-.5)*.25-junta;
+    }}
+    return{map:gris(n,h,.84,1.12),metros:2.4};
+  },
   cristal(){return{metros:1,roughness:.05,transparent:true,opacity:.12,envMapIntensity:.5}},
   vidrio(){return{metros:1,roughness:.06,metalness:.1,transparent:true,opacity:.34}},
   cristalera(){
@@ -246,10 +262,12 @@ class Espejo{
     this.plane=new THREE.Vector4();this.q=new THREE.Vector4();
   }
   material(mat){
+    const veta=recetas.parque().map;veta.anisotropy=16;mat.addEventListener('dispose',()=>veta.dispose());
     mat.onBeforeCompile=s=>{
+      s.uniforms.veta={value:veta};
       s.uniforms.espejo=this.tex;s.uniforms.matriz={value:this.matrix};s.uniforms.hay=this.on;
-      s.vertexShader='uniform mat4 matriz;varying vec4 vE;\n'+s.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nvE=matriz*modelMatrix*vec4(transformed,1.);');
-      s.fragmentShader='uniform sampler2D espejo;uniform float hay;varying vec4 vE;\n'+s.fragmentShader.replace('#include <output_fragment>',`
+      s.vertexShader='uniform mat4 matriz;varying vec4 vE;varying vec2 vP;\n'+s.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nvP=(modelMatrix*vec4(transformed,1.)).xz;vE=matriz*modelMatrix*vec4(transformed,1.);');
+      s.fragmentShader='uniform sampler2D espejo,veta;uniform float hay;varying vec4 vE;varying vec2 vP;\n'+s.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\ndiffuseColor.rgb*=texture2D(veta,vP/2.4).rgb;').replace('#include <output_fragment>',`
         if(hay>0.){
           vec2 q=vE.xy/vE.w;float f=.035+.75*pow(1.-clamp(dot(normalize(vViewPosition),normal),0.,1.),4.);
           vec3 r=textureLod(espejo,q,1.2).rgb*.45+textureLod(espejo,q,2.6).rgb*.35+textureLod(espejo,q+vec2(0.,.006),4.).rgb*.2;
@@ -340,7 +358,7 @@ class Iluminacion{
     this.out=new THREE.Group();this.out.add(this.sun,this.sun.target,this.sky);
     this.inn=new THREE.Group();this.spots=[];
     for(let i=0;i<4;i++){
-      const s=new THREE.SpotLight(0xf4f7ff,1,0,.72,.75);s.castShadow=i<2;
+      const s=new THREE.SpotLight(0xf4f7ff,1,0,.72,.75);s.castShadow=i<CALIDAD.focos;
       s.shadow.mapSize.setScalar(CALIDAD.sombra);s.shadow.camera.near=6;s.shadow.camera.far=80;s.shadow.normalBias=.04;s.shadow.bias=-.0006;s.shadow.radius=3;
       this.spots.push(s);this.inn.add(s,s.target);
     }
@@ -369,9 +387,10 @@ class Iluminacion{
   interior(name,high,jitter=[0,0]){
     const show=name==='show',calma=name==='calma';
     this.spots.forEach((s,i)=>{
-      const a=TAU*(i+.5)/4+.32,r=high*1.12;
+      // En reposo, cada toma pone los focos en otro punto de la pasarela: sumadas, la luz llega de todo el anillo.
+      const a=TAU*(i+.5+(show?0:jitter[0]*.96))/4+.32,r=high*(1.02+(show?0:jitter[1]*.42));
       s.distance=0;s.decay=1;s.shadow.camera.near=6;s.shadow.camera.far=80;s.shadow.bias=-.0006;s.shadow.normalBias=.04;s.target.position.set(0,0,0);s.target.updateMatrixWorld();
-      s.position.fromArray(polar(r,a,high));s.position.x+=jitter[0]*1.4;s.position.z+=jitter[1]*1.4;
+      s.position.fromArray(polar(r,a,high));if(show){s.position.x+=jitter[0]*1.4;s.position.z+=jitter[1]*1.4}
       s.angle=show?.36:Math.min(1.05,.62*27/high*.9);s.penumbra=show?.35:.85;
       s.color.setHex(show?(i%2?0xbfd0ff:0xffffff):calma?0xffe9cf:0xf6f8ff);s.intensity=show?.55:calma?.3:.4;
     });

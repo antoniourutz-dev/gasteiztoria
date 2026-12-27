@@ -406,7 +406,7 @@ dialog{position:fixed;inset:0 0 0 auto;overflow:auto;max-height:none;max-width:m
 .immersive #stage{background:#13202c}
 
 .immersive header{align-items:center}
-.immersive #tourUI{display:block;position:absolute;inset:0;pointer-events:none;z-index:2;background:linear-gradient(180deg,rgba(8,21,34,.59),rgba(8,21,34,.12) 16%,transparent 29%,transparent 57%,rgba(5,16,24,.29) 72%,rgba(4,14,22,.86) 100%)}
+.immersive #tourUI{display:block;position:absolute;inset:0;pointer-events:none;z-index:2;background:linear-gradient(180deg,rgba(8,21,34,.4),rgba(8,21,34,.06) 13%,transparent 20%,transparent 68%,rgba(5,16,24,.16) 80%,rgba(4,14,22,.7) 100%)}
 .immersive .tourBar{display:flex;pointer-events:auto;gap:8px;align-items:center}
 .tourBar button,#tourFull.icon{background:#0b1c2d6e;backdrop-filter:blur(14px);border:1px solid #ffffff47;color:#fff;min-height:42px;border-radius:26px;font-size:.84rem;padding:0 16px}
 .tourBar svg,#tourFull svg{width:18px;height:18px}

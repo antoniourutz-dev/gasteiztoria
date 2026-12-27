@@ -35,7 +35,7 @@ function estadioActual({hd,add,mat,seats,solids,co,si,roof,crowd,pick,rand,local
     return false
   }
   function chair(x,y,z,a,pale){
-    const c=pale?pick([0xf2f4f5,0xeceff1,0xf6f7f8]):pick([0x1e55b4,0x2059ba,0x1c50ab,0x2460c2,0x1f57b6,0x2a66c4]);
+    const c=pale?pick([0xf2f4f5,0xeceff1,0xf6f7f8]):pick([0x2a64d6,0x2d69dc,0x275fcd,0x316fe2,0x2b66d8,0x3673e4]);
     seats.push(x,y,z,a,c);if(hd)return;
     local(a,x,z);finish(15,()=>face(pt(.23,y+.77,.26),pt(.24,y+.26,.13),pt(-.24,y+.26,.13),pt(-.23,y+.77,.26),c,uv));local()
   }
@@ -353,10 +353,10 @@ function estadioActual({hd,add,mat,seats,solids,co,si,roof,crowd,pick,rand,local
     }
     openings=access;const span=main?W/2-1.9:W/2;
     for(let a of [-1,1]){
-      box(a*(W/2-span/2),.65,F-.22,span,1.18,.27,0x383e47);
+      box(a*(W/2-span/2),.65,F-.22,span,1.18,.27,0x7b838a);
       if(main)rail(a<0?-W/2:1.9,a<0?-1.9:W/2,1.19,F-.28,.61)
     }
-    slab(3,0,4.22,F+8*R-.027,W,.84,.098,0x2c62bd);for(let q=0;q<W/14-1;q++)signal((q-(Math.floor(W/14)-1)/2)*14,4.24,F+8*R-.085,6.4,.52,q%2?'aup':'dep','#2c62bd',[q%2?'AUPA ALAVÉS':'DEPORTIVO ALAVÉS'],'#ffffff',-1);
+    slab(3,0,4.22,F+8*R-.027,W,.84,.098,0xeef1f4);{const n=Math.round(W/7);for(let q=0;q<n;q++)signal((q-(n-1)/2)*W/n,4.24,F+8*R-.085,4.6,.5,q%2?'aup':'dep','#eef1f4',[q%2?'AUPA ALAVÉS':'DEPORTIVO ALAVÉS'],'#1f4fa8',-1)}
     box(0,4.72,F+8*R-.102,W,.108,.13,alum);
     for(let k of [-1,1])box(k*(W/2-.138),9.36,B-.42,.27,14.4,.61,steel);
     for(let x=-W/2;x<W/2-1;x+=8)rail(x,Math.min(x+8,W/2),4.54,F+8*R-.111,.69);
@@ -449,11 +449,11 @@ function estadioActual({hd,add,mat,seats,solids,co,si,roof,crowd,pick,rand,local
     }
     if(end){
       slab(3,0,18.86,F-.2,12.3,4.0,.5,0x161c24);
-      const live=letrero('pantalla',1024,340,(g,w,h)=>{
+      const live=letrero(crowd?'marcador':'pantalla',1024,340,(g,w,h)=>{
         const s=g.createLinearGradient(0,0,w,0);s.addColorStop(0,'#0c3fae');s.addColorStop(.5,'#2a7be0');s.addColorStop(1,'#0c3fae');g.fillStyle=s;g.fillRect(-4,-4,w+8,h+8);
-        g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';g.font='800 150px "Barlow",Arial';g.fillText('0  –  0',w/2,h*.42);
+        g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';g.font='800 150px "Barlow",Arial';g.fillText(crowd?'0  –  0':'1921',w/2,h*.42);
         g.font='800 62px "Barlow",Arial';g.fillText('MENDIZORROTZA',w/2,h*.82)});
-      if(crowd||true)panel(0,18.86,F-.47,11.7,3.75,crowd?0xffff00:0x20242a,live,-1);
+      panel(0,18.86,F-.47,11.7,3.75,0xffff00,live,-1);
       for(let s of [-1,1]){
         slab(3,s*8.1,18.86,F-.16,3.7,4,.34,0x2459b8);
         signal(s*8.1,19.6,F-.35,3.3,1,'ps'+s,'#2459b8',[s<0?'1921':'ALAVÉS'],'#ffffff',-1);
@@ -489,8 +489,9 @@ function estadioActual({hd,add,mat,seats,solids,co,si,roof,crowd,pick,rand,local
     }else{
       // Navy valance along the front line of posts.
       slab(3,0,16.05,F+.3,W,1.02,.12,0x152a55);
-      const texts=end?['DEPORTIVO ALAVÉS 1921','MENDIZORROTZA','DEPORTIVO ALAVÉS 1921']:['DEPORTIVO ALAVÉS 1921','MENDIZORROTZA','DEPORTIVO ALAVÉS 1921','MENDIZORROTZA','DEPORTIVO ALAVÉS 1921'];
-      texts.forEach((t,k)=>signal((k-(texts.length-1)/2)*W/texts.length,16.05,F+.23,t.length>14?11:7.5,.78,t,'#152a55',[t],'#dfe8f4',-1));
+      // White and blue panels alternate along it, as in the club's seat viewer.
+      const n=end?11:17,w=W/n;
+      for(let k=0;k<n;k++)signal((k-(n-1)/2)*w,16.05,F+.23,w-.05,.94,'faja'+k%4,k%2?'#1b3f96':'#eef1f4',[k%4===3?'MENDIZORROTZA':'DEPORTIVO ALAVÉS'],k%2?'#ffffff':'#1b3f96',-1);
       slab(3,0,16.62,F+.25,W,.1,.22,0x8fa0aa)
     }
     local()
@@ -530,7 +531,7 @@ function estadioActual({hd,add,mat,seats,solids,co,si,roof,crowd,pick,rand,local
     // Parapet of the lower tier and the cross-aisle rail.
     for(let k=0;k<N;k++){
       const t=M(k),v=M(k,1),f=(q,y)=>position(q,8/29,y);
-      mat(3,()=>{quad(f(t,4.62),f(v,4.62),f(v,3.86),f(t,3.86),0x2c62bd);for(const h of [4.7,5.0,5.3])tie(f(t,h),f(v,h),.022,0xc4ccd0);tie(f(t,4.6),f(t,5.3),.022,0xc4ccd0)});
+      mat(3,()=>{quad(f(t,4.62),f(v,4.62),f(v,3.86),f(t,3.86),0xeef1f4);for(const h of [4.7,5.0,5.3])tie(f(t,h),f(v,h),.022,0xc4ccd0);tie(f(t,4.6),f(t,5.3),.022,0xc4ccd0)});
       mat(4,()=>quad(position(t,0,1.35),position(v,0,1.35),position(v,0,.1),position(t,0,.1),0x4d545b))
     }
     if(north){
@@ -653,33 +654,51 @@ function estadioActual({hd,add,mat,seats,solids,co,si,roof,crowd,pick,rand,local
   function dugouts(){
     local(PI);
     for(let s of [-1,1]){
-      for(let [center,w,n] of [[4.8,4.83,7],[17.31,17.93,27]]){
-        let X=center*s,Z=37.32;
-        box(X,.194,Z,w,.139,2.38,0x1d4086);
-        box(X,1.228,Z+.99,w,2.21,.06,0x2f6fe0);
-        for(let j=0;j<n;j++){
-          const x=X-w/2+(j+.5)*w/n;
-          box(x,.51,Z,.465,.52,.52,0x141d2a);
-          box(x,.721,Z-.089,.561,.183,.67,0x2a55a3);
-          finish(15,()=>face(pt(x+.279,1.517,Z+.527),pt(x+.29,.738,Z+.167),pt(x-.29,.738,Z+.167),pt(x-.279,1.517,Z+.527),0x2152bc,uv));
-          box(x,1.587,Z+.546,.387,.239,.149,0x193e87);
-          panel(x,1.594,Z+.463,.207,.062,white,label('ALAVÉS','#16377a'),-1);
-          box(x+.302,.905,Z-.026,.074,.102,.592,0x141827);
-          if(!(j%4))box(x,1.16,Z+.898,.036,2.1,.048,0x728798)
-        }
-        for(let a of [-1,1]){
-          let x=X+a*w*.5;
-          box(x,1.23,Z,.106,2.19,2.15,0x233d6f);
-          box(x,1.23,Z-1.071,.102,2.16,.11,steel)
-        }
-        box(X,2.332,Z,w+.119,.156,2.33,0xb9bec2);
-        box(X,2.284,Z-1.143,w+.16,.252,.106,zinc);
-        for(let j=0;j<Math.ceil(w/2.5)+1;j++){
-          let x=X+w*(j/Math.ceil(w/2.5)-.5);
-          box(x,2.428,Z,.055,.033,2.29,alum)
-        }
-        if(w>6)for(let k of [-1,1])plane(X+k*w*.25,2.457,Z,w*.39,1.51,white,label('A L A V É S','#1644a2'))
+      // One continuous body on each side of the tunnel, measured on the 2026
+      // orthophoto, which also shows the navy roof and its lettering. Frame,
+      // perforated ends, glazing and padded seats follow the 2016 photograph.
+      const w=16.5,n=24,X=10.2*s,Z=37.42,brushed=0x9aa0a4;
+      box(X,.175,Z,w,.1,2.38,0x1c49ad);
+      finish(13,()=>plane(X,.23,Z,w,2.36,0x1f50b8));
+      box(X,.62,Z+1.03,w,.86,.05,0x1f4fb4);
+      mat(27,()=>box(X,1.68,Z+1.03,w,1.26,.03,0x3a6cf0));
+      for(let y of [1.05,1.68,2.3])box(X,y,Z+.99,w,.05,.05,brushed);
+      for(let j=0;j<n;j++){
+        const x=X-w/2+(j+.5)*w/n,p=(a,y,z)=>pt(x+a,y,Z+z);
+        box(x,.33,Z+.05,.36,.2,.42,0x15181d);
+        mat(3,()=>{
+          // Padded cushion and back with a rounded front edge and side bolsters.
+          const cut=[[-.33,.47],[-.345,.53],[-.3,.585],[.05,.555],[.2,.6],[.3,.92],[.38,1.2],[.42,1.33]];
+          for(let q=0;q<cut.length-1;q++){
+            const [z0,y0]=cut[q],[z1,y1]=cut[q+1],h=q>5?.2:.25,c=q>5?0x1c43a0:0x2456c4;
+            quad(p(h,y1,z1),p(h,y0,z0),p(-h,y0,z0),p(-h,y1,z1),c);
+            for(const e of [-1,1])quad(p(e*h,y1,z1),p(e*h,y0,z0),p(e*(h+.035),y0-.05,z0+.02),p(e*(h+.035),y1-.05,z1+.02),0x1b47a6)
+          }
+          quad(p(.24,1.33,.43),p(-.24,1.33,.43),p(-.27,.45,.32),p(.27,.45,.32),0x101318);
+          quad(p(.26,.5,-.33),p(-.26,.5,-.33),p(-.26,.42,-.3),p(.26,.42,-.3),0x101318)
+        });
+        slab(3,x,1.42,Z+.45,.34,.2,.11,0x2050b8);
+        panel(x,1.43,Z+.392,.19,.07,white,label('ALAVÉS','#2050b8'),-1);
+        for(const e of j?[1]:[-1,1])slab(3,x+e*w/n/2,.8,Z-.02,.07,.07,.5,0x14171c);
+        if(j%4===0&&j)box(X-w/2+j*w/n,1.22,Z-1.02,.055,2.1,.055,brushed)
       }
+      for(let a of [-1,1]){
+        const x=X+a*w*.5;
+        mat(16,()=>box(x,1.2,Z,.05,2.04,1.98,0x7d8a99));
+        for(const z of [-1.02,1.02])box(x,1.2,Z+z,.1,2.14,.1,brushed)
+      }
+      // Lean-to roof: brushed steel edge, navy skin and grey standing joints.
+      const top=z=>2.42-(z+1.3)*.045,E=w/2+.12;
+      mat(3,()=>quad(pt(X-E,top(-1.3),Z-1.3),pt(X-E,top(1.2),Z+1.2),pt(X+E,top(1.2),Z+1.2),pt(X+E,top(-1.3),Z-1.3),0x1f3f98));
+      mat(3,()=>quad(pt(X-E,top(-1.3)-.17,Z-1.3),pt(X+E,top(-1.3)-.17,Z-1.3),pt(X+E,top(1.2)-.12,Z+1.2),pt(X-E,top(1.2)-.12,Z+1.2),0x24509f));
+      box(X,2.335,Z-1.3,w+.26,.19,.05,brushed);box(X,2.25,Z+1.2,w+.26,.14,.05,brushed);
+      for(const a of [-1,1])mat(3,()=>quad(pt(X+a*E,top(-1.3)+.01,Z-1.3),pt(X+a*E,top(1.2)+.01,Z+1.2),pt(X+a*E,top(1.2)-.13,Z+1.2),pt(X+a*E,top(-1.3)-.17,Z-1.3),brushed));
+      for(let j=0;j<=8;j++){const x=X-w/2+j*w/8;mat(3,()=>beam(x,top(-1.27)+.012,Z-1.27,x,top(1.17)+.012,Z+1.17,.022,0xa8b2c0))}
+      const T=letrero('banquillo',1024,160,(g,W,D)=>{g.fillStyle='#1f3f98';g.fillRect(-4,-4,W+8,D+8);g.fillStyle='#eef2fa';g.textAlign='center';g.textBaseline='middle';g.font='700 118px "Barlow",Arial';g.fillText('araba  álava',W/2,D*.53)});
+      plane(X,top(0)+.06,Z+.05,7.4,1.15,white,T);
+      // Dashed technical area, one metre behind the touchline.
+      for(let j=0;j<16;j++)plane((4.4+j)*s,.135,35.1,.55,.09,white);
+      for(const x of [4,19.7])for(let j=0;j<2;j++)plane(x*s,.135,35.35+j*.7,.09,.45,white)
     }
     // Hollow telescopic player tunnel. Individual hoops and fabric panels.
     const curve=(j,z)=>[-1.71*cos(j*PI/32),1.985+.85*sin(j*PI/32),-z];

@@ -80,10 +80,10 @@ function verAsiento(year,id,fila,n){
   roof=true;eligiendo=false;viewer.classList.remove('picking');
   if(!immersed){startVisit()}
   asientoActual={year,id:String(id),fila:+fila,n:+n,s,z};
-  const h=s.pie?1.62:1.19;
+  const h=s.pie?1.62:1.27;
   goToStop({id:'asiento',short:'',name:tuSitio(year,z.nombre,fila,n),
     detail:texto(year!==2026?'{grada}. A {lejos} m del centro del campo y a {alto} m de altura. Numeración orientativa.':z.bajo?'{grada}, grada baja. A {lejos} m del centro del campo y a {alto} m de altura.':'{grada}, grada alta. A {lejos} m del centro del campo y a {alto} m de altura.',{grada:z.tribuna,lejos:Math.round(Math.hypot(s.x,s.z)),alto:decimal(s.y+h)}),
-    eye:[s.x*.998,s.y+h,s.z*.998,Math.atan2(s.x,s.z),-Math.atan2(s.y+h-1.2,Math.hypot(s.x,s.z))*-1],photo:0});
+    eye:[s.x*.998,s.y+h,s.z*.998,Math.atan2(s.x,s.z),Math.atan2(s.y+h-.1,Math.hypot(s.x,s.z)*.62)],photo:0});
   miAsiento=[s.x,s.y,s.z];
   guardarVista(null,'','#'+year+'/asiento/'+id+'/'+fila+'/'+n);requestDraw();return true
 }

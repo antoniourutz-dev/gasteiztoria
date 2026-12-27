@@ -57,8 +57,8 @@ function makeLayout(epoch){
           const aisle=tier===4?(j?1.5:.18):tier===3&&split&&j?.25:1.04;
           const gate=(tier===2&&n>=count-4&&i%3===0)||(tier===4&&n<4&&j===1);
           const margin=aisle+(gate?1.65:0);
-          // Filas que faltan sobre la boca del túnel de jugadores y delante de la sala VIP.
-          const hueco=epoch.capacity===15504&&(tier===2&&i===3&&n<2||tier===3&&i<=3&&n<5);
+          // Filas que faltan detrás de las sillas de pista y de los banquillos, sobre el túnel de jugadores y ante la sala VIP.
+          const hueco=epoch.capacity===15504&&(tier===1&&[0,1,11,12,13,23].includes(i)&&n<2||tier===2&&i===3&&n<2||tier===3&&i<=3&&n<5);
           const weight=press||hueco?0:Math.max(.5,width-margin-.14);
           const row={a,b,c,d,angle,n,s,margin,width,gate,rise,weight,hueco,places:[]};
           rows.push(row);s.rows.push(row);total+=weight;
@@ -85,23 +85,37 @@ function makeLayout(epoch){
   layouts.set(epoch.capacity,layout);
   return layout;
 }
-/* Butaca: una sola lámina curva, con más divisiones de cerca. Origen en el suelo de la fila y +z hacia la pista. */
-function butaca(fine){
-  const side=[[.235,.4],[.2,.445],[.05,.44],[-.1,.43],[-.17,.47],[-.205,.56],[-.235,.7],[-.262,.845],[-.285,.86]];
-  const pts=fine?side:[side[0],side[1],side[3],side[7]],W=fine?6:1,pos=[],uv=[],col=[],idx=[];
-  pts.forEach(([z,y],j)=>{for(let i=0;i<=W;i++){
-    const x=i/W-.5,e=4*x*x,back=y>.5;
-    pos.push(x*(j===pts.length-1||!j?.94:1),y-(back?e*.02:-e*.022),z+(back?e*.05:0));uv.push(x,y);
-    const k=(back?.78+.3*(y-.45)/.4:.62+.25*(z+.2))*(1-.12*e);col.push(k,k,k);
-  }});
-  for(let j=0;j<pts.length-1;j++)for(let i=0;i<W;i++){const a=j*(W+1)+i,b=a+W+1;idx.push(a,a+1,b,b,a+1,b+1)}
-  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));
+/* Butaca: carcasa moldeada con grosor, canto redondeado y soportes. Origen en el suelo de la fila y +z hacia la pista.
+   nivel 2, de cerca; 1, a media distancia; 0, una lámina para el fondo de la sala. */
+function butaca(nivel){
+  // [z, y, ancho] de la cara que se usa, del borde delantero a lo alto del respaldo.
+  const todo=[[.236,.404,.84],[.23,.424,.92],[.205,.438,.965],[.12,.436,1],[.0,.426,1],[-.1,.424,1],[-.158,.442,1],[-.19,.49,.995],[-.21,.575,.985],[-.23,.675,.98],[-.246,.76,.965],[-.255,.806,.925],[-.262,.836,.84],[-.27,.846,.72]];
+  const perfil=nivel===2?todo:nivel?[0,2,4,6,8,10,13].map(i=>todo[i]):[1,4,6,11].map(i=>todo[i]),W=[1,3,8][nivel],pos=[],col=[],idx=[];
+  const caras=nivel?2:1,N=caras*(W+1);
+  perfil.forEach(([z,y,w],j)=>{
+    const a=perfil[Math.max(0,j-1)],b=perfil[Math.min(perfil.length-1,j+1)],l=Math.hypot(b[0]-a[0],b[1]-a[1]),nz=(b[1]-a[1])/l,ny=-(b[0]-a[0])/l;
+    const sube=clamp((y-.43)/.09,0,1),borde=j===0||j===perfil.length-1;
+    for(let c=0;c<caras;c++)for(let k=0;k<=W;k++){
+      const i=c?W-k:k,u=W>3?-Math.cos(Math.PI*i/W)/2:i/W-.5,e=4*u*u,g=c?(borde?.012:.026)*(1-.35*e):0;
+      // Los lados se levantan en el asiento y abrazan en el respaldo.
+      pos.push(u*w*(c?.985:1),y+(1-sube)*.02*e-ny*g*(nivel?1:0),z+sube*.045*e-nz*g);
+      const luz=c?mix(.42,.8,sube*clamp((y-.45)/.35,0,1)):mix(.74,1,sube>0?clamp((y-.44)/.22,0,1):clamp((z+.12)/.2,0,1));col.push(luz,luz,luz);
+    }
+  });
+  for(let j=0;j<perfil.length-1;j++)for(let i=0;i<(nivel?N:W);i++){const a=j*N+i,b=j*N+(i+1)%N,c=a+N,d=b+N;idx.push(a,b,c,c,b,d)}
+  if(nivel===2){
+    // Soporte de acero negro bajo el asiento.
+    const caja=(x0,x1,y0,y1,z0,z1)=>{for(const f of [[[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]],[[x1,y0,z0],[x0,y0,z0],[x0,y1,z0],[x1,y1,z0]],[[x1,y0,z1],[x1,y0,z0],[x1,y1,z0],[x1,y1,z1]],[[x0,y0,z0],[x0,y0,z1],[x0,y1,z1],[x0,y1,z0]]]){const o=pos.length/3;for(const v of f){pos.push(...v);col.push(.09,.09,.1)}idx.push(o,o+1,o+2,o,o+2,o+3)}};
+    for(const x of [-.27,.27]){caja(x-.035,x+.035,0,.4,-.13,-.07);caja(x-.035,x+.035,.36,.4,-.13,.13)}
+    caja(-.5,.5,.33,.38,-.125,-.085);
+  }
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));
   g.setIndex(idx);g.computeVertexNormals();return g;
 }
 let butacas;
 function buildStands(m,epoch,layout){
-  const {levels,rows,seats}=layout,year=epoch.year,modern=year>=2012,final=year===2019;
-  m.target(m.inner,'hormigon');
+  const {levels,rows,seats}=layout,year=epoch.year,modern=year>=2012,final=year===2019,riel=modern?0x8b95a1:0xd3d8d9;
+  m.target(m.inner,'grada');
   for(const level of levels){
     const {tier,edge,count}=level;
     if(tier===3)for(const s of levels[1].pieces){
@@ -112,16 +126,20 @@ function buildStands(m,epoch,layout){
     if(tier===4)m.ring(43,16.4,37,16.4,0x9a958b);
     for(const s of level.pieces){
       const first=s.rows.find(r=>!r.hueco),last=s.rows[count-1],{a,b,angle,width}=first,boca=first.n>0;
-      const fascia=boca&&tier===2?.16:tier===1?.26:tier===2?1.1:1.4,mid=between(a,b,.5),mark=site(mid,0,-fascia/2,.09,angle);
-      m.panel(mid,width+.02,fascia,.14,angle,tier===2?0x1a2740:0x2a3038,-fascia/2);
+      const fascia=boca&&tier===2?.16:tier===1?(boca?a[1]+.02:.26):tier===2?1.1:1.4,mid=between(a,b,.5),mark=site(mid,0,-fascia/2,.09,angle);
+      m.panel(mid,width+.02,fascia,.14,angle,tier===1&&boca?0xbdb9b1:tier===2?0x1a2740:0x2a3038,-fascia/2);if(tier===1&&boca)m.rail(site(a,.1,.02),site(b,-.1,.02),.92,2,0x75808e);
       if(tier===2){
         // Lona del foso, con el nombre de cada época.
         const drop=Math.min(first.a[1]-.05,1.9);
         if(boca);else if(s.corner||s.index%6===0||drop>1){
           const copy=final?'#F4GLORY':year<1998?'TAUGRES':year<2010?'TAU CERÁMICA':'BASKONIA',alt='VITORIA-GASTEIZ';
-          m.sign(site(mid,0,-drop/2,.1,angle),width-.05,drop,angle,s.index%2?copy:alt,'#f8f4e6',final?(s.index%2?'#d9482b':'#6d1a24'):s.index%2?'#a61f38':'#17315f');
+          if(modern&&!final){
+            // Muro de hormigón claro y, junto a las salidas, paneles negros con el escudo.
+            m.panel(site(mid,0,-drop/2,.09,angle),width+.02,drop,.04,angle,0xc4c0b7);
+            if(s.corner)m.sign(site(mid,0,-drop/2,.125,angle),width-.3,drop-.16,angle,'foso'+s.index%2,'#fff','#18171a',0,(g,w,h)=>{g.fillStyle='#1b1a1d';g.fillRect(0,0,w,h);if(s.index%2)escudo(g,w/2,h*.47,h*.3);else{g.fillStyle='#4a5878';g.textAlign='center';g.textBaseline='middle';letra(g,h*.42,900);g.fillText('BASKONIA',w/2,h*.53,w*.9)}});
+          }else m.sign(site(mid,0,-drop/2,.1,angle),width-.05,drop,angle,s.index%2?copy:alt,'#f8f4e6',final?(s.index%2?'#d9482b':'#6d1a24'):s.index%2?'#a61f38':'#17315f');
         }
-        m.rail(site(a,0,.02),site(b,0,.02),.62,2,0xc3cacd);
+        m.rail(site(a,0,.02),site(b,0,.02),.62,2,riel);
       }
       if(tier>=3){
         if(tier===3&&year>=1998&&!boca){
@@ -139,7 +157,7 @@ function buildStands(m,epoch,layout){
         // Faja de led o de lona.
         const led=modern,copy=final?['VITORIA-GASTEIZ 2019','FINAL FOUR']:year<2012?['TAU CERÁMICA','BASKONIA']:['BASKONIA','VITORIA-GASTEIZ'];
         const w=width-1.5,line=copy[s.index%4<2?0:1];
-        if(w>1.6&&!s.press)m.sign(site(mid,.6,-fascia/2,.095,angle),w,.82,angle,line,'#fff6e6',final?'#d1431f':s.index%4<2?'#b01c38':'#173a86',led?.95:0);
+        if(w>1.6&&!s.press)m.sign(site(mid,.6,-fascia/2,.095,angle),w,.82,angle,line,'#fff6e6',final?'#d1431f':modern?(s.index%4<2?'#8d1830':'#10295e'):s.index%4<2?'#b01c38':'#173a86',led?.95:0);
         m.rod(site(a,0,.98),site(b,0,.98),.05,0xc6cdd0);
         for(let x=0;x<=width;x+=1.55){const p=between(a,b,x/width);m.rod(p,site(p,0,.98),.036,0xaab3b7)}
         m.quad(site(a,0,.06,.02,angle),site(b,0,.06,.02,angle),site(b,0,.88,.02,angle),site(a,0,.88,.02,angle),0x9fc0cc,1,'vidrio');
@@ -148,7 +166,8 @@ function buildStands(m,epoch,layout){
       m.quad(last.c,last.d,site(last.d,0,base-last.d[1]),site(last.c,0,base-last.c[1]),0x75726b);
       // Paredes laterales de cada bloque.
       if(tier===1||tier===4)for(const k of [0,1])for(const r of s.rows){
-        const p=k?r.b:r.a,q=k?r.d:r.c,y=Math.max(0,p[1]-(tier===4?2.2:1.3));m.quad([p[0],y,p[2]],[q[0],y,q[2]],[q[0],p[1],q[2]],p,0x9b978d,1,'hormigon');
+        if(r.hueco)continue;
+        const p=k?r.b:r.a,q=k?r.d:r.c,y=Math.max(0,p[1]-(tier===4?2.2:1.3));m.quad([p[0],y,p[2]],[q[0],y,q[2]],[q[0],p[1],q[2]],p,0xb7b3aa,1,'grada');
       }
       if(tier===levels.length&&tier>1&&tier<4){
         const top=between(last.c,last.d,.5),w=length(last.c,last.d)+.12;
@@ -160,16 +179,16 @@ function buildStands(m,epoch,layout){
   for(const r of rows){
     if(r.hueco)continue;
     const {a,b,c,d,angle,rise,gate,width,margin,n,s}=r,u=site(c,0,-rise),v=site(d,0,-rise),shade=.8+.13*((s.index*7+n*3)%5)/5;
-    m.quad(a,b,v,u,0x8f8c86,shade);m.quad(u,v,d,c,0x7b7873,shade);
+    m.quad(a,b,v,u,0xbab6ad,shade);m.quad(u,v,d,c,0xa9a59c,shade);
     if(margin>.9){
       // Peldaños intermedios con canto antideslizante.
       const x=margin/2,w=margin-.06,h=rise/2;
-      m.panel(site(a,x,h*.5,-.56,angle),w,h,.4,angle,0xb9b5ab);
-      for(const [y,z] of [[h+.004,-.375],[.004,.0]])m.panel(site(a,x,y,z,angle),w,.012,.05,angle,0xe6c14c);
+      m.panel(site(a,x,h*.5,-.56,angle),w,h,.4,angle,0xc6c2b8);
+      for(const [y,z] of [[h+.004,-.375],[.004,.0]])m.panel(site(a,x,y,z,angle),w,.012,.045,angle,modern?0x8d8a82:0xd8bb5c);
       if(n%3===1&&s.rows[n+2]){
         const e=s.rows[n+2].a,p=site(a,x,0,-.05,angle),q=site(e,x,0,-.05,angle);
-        for(const z of [p,q])m.rod(z,site(z,0,.92),.045,0xd3d8d9);
-        m.rod(site(p,0,.92),site(q,0,.92),.048,0xd3d8d9);m.rod(site(p,0,.5),site(q,0,.5),.03,0xd3d8d9);
+        for(const z of [p,q])m.rod(z,site(z,0,.92),.045,riel);
+        m.rod(site(p,0,.92),site(q,0,.92),.048,riel);m.rod(site(p,0,.5),site(q,0,.5),.03,riel);
       }
     }
     if(gate&&(s.tier===2?n===s.rows.length-4:n===0)){
@@ -183,8 +202,8 @@ function buildStands(m,epoch,layout){
   }
   if(!seats.length)return;
   /* Butacas y público por zonas: cada zona cambia de detalle según la distancia. */
-  butacas||(butacas={high:butaca(true),low:butaca(false)});
-  const people=espectador(),mat=materia('plastico'),zones=new Map(),home=[0x23407f,0xa82038,0xa82038,0x16264a,0x23407f,0xc5c7c9];
+  butacas||(butacas={ultra:butaca(2),high:butaca(1),low:butaca(0)});
+  const people=espectador(),mat=materia('butaca'),zones=new Map(),home=[0x23407f,0xa82038,0xa82038,0x16264a,0x23407f,0xc5c7c9];
   const wear=[0x1b2436,0x2b2d33,0x565b63,0xa9adb0,0x6d2530,0x31456b,0x4a3b32,0xcfc9bd,0x3e5142,0x111316];
   for(const seat of seats){
     const key=seat.row.s.tier+'/'+(seat.row.s.index>>1);
@@ -195,10 +214,11 @@ function buildStands(m,epoch,layout){
     const mid=list.reduce((s,v)=>s.map((q,i)=>q+v.p[i]/list.length),[0,0,0]);
     const shell=m.instances(butacas.low,mat,list.length);let here=[];
     list.forEach((seat,i)=>{
-      const {p,angle,row:r}=seat,red=r.s.tier===1||r.s.tier===2&&r.n<4||r.s.tier>=3&&(r.n%6===0||r.s.index%6===0);
-      const col=year<1998?(r.s.index%3?0x2f7099:0xc24c2d):red?0xa82a36:0x274d8a;
+      const {p,angle,row:r}=seat,{tier,index:q}=r.s,red=tier===4?q%6===0:q%3===0,lado=tier===1&&(q<3||q>21||Math.abs(q-12)<3);
+      // Colores por sectores, como en el visor de localidades del club: uno rojo de cada tres y los retráctiles en azul claro y carmesí.
+      const col=year<1998?(q%3?0x2f7099:0xc24c2d):lado?(red?0xb3273c:0x3f86b4):red?(tier===1?0x9a2029:0xcc4a34):0x34509f;
       const w=clamp((r.width-r.margin-.10)/r.places.length-.03,.31,.47);
-      m.put(shell,i,site(p,0,.0,.0,angle),[w,1,1],angle,col,.86+.22*m.rand());
+      m.put(shell,i,site(p,0,.0,.0,angle),[w,1,1],angle,col,.93+.12*m.rand());
       if(m.rand()<.94)here.push([seat,w]);
     });
     const crowd=m.instances(people.low,people.mat,here.length,m.public),trait=new Float32Array(here.length*2);
@@ -208,7 +228,7 @@ function buildStands(m,epoch,layout){
       trait[i*2]=m.rand();trait[i*2+1]=m.rand();
     });
     const rasgo=new THREE.InstancedBufferAttribute(trait,2);
-    m.lods.push({mesh:shell,sitios:list,at:new THREE.Vector3(...mid),high:butacas.high,low:butacas.low});
+    m.lods.push({mesh:shell,sitios:list,at:new THREE.Vector3(...mid),ultra:butacas.ultra,high:butacas.high,low:butacas.low});
     const pair={};for(const k of ['high','low','lejos']){const g=people[k].clone();g.setAttribute('rasgo',rasgo);m.assets.add(g);pair[k]=g}
     crowd.geometry=pair.low;m.lods.push({mesh:crowd,gente:true,at:new THREE.Vector3(...mid),...pair});
   }

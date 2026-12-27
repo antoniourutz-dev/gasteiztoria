@@ -59,7 +59,7 @@ function stops(e){
     ['corte',t('El pabellón','Pabilioia'),e.year>=2011?[64,92,98]:[50,72,76],[0,8,0],55,true],
     ...(e.year>=2011?[['cupula',t('La antigua cúpula','Kupula zaharra'),[110,168,250],[99,4,0],52,true]]:[]),
     ['aire',t('Vista aérea','Aireko ikuspegia'),[0,180,61],[0,4,0],55,true],
-    ...(seat&&e.capacity?[['asiento',t('Tu asiento','Zure eserlekua'),site(seat.p,0,1.22,.025,seat.angle),[0,1.9,0],64]]:[])
+    ...(seat&&e.capacity?[['asiento',t('Tu asiento','Zure eserlekua'),site(seat.p,0,1.3,-.06,seat.angle),[seat.p[0]*.3,.2,seat.p[2]*.3],70]]:[])
   ];
 }
 function stop(){return stops(current.e).find(s=>s[0]===place)}
@@ -104,7 +104,7 @@ function detail(m,all,near=CALIDAD.cerca){
   frustum.setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));
   for(const l of m.lods){
     ball.center.copy(l.at);l.mesh.visible=all||frustum.intersectsSphere(ball);
-    const d=l.at.distanceTo(camera.position);l.mesh.geometry=d<(l.gente?near*.62:near)?l.high:l.lejos&&(!near||d>45)?l.lejos:l.low;
+    const d=l.at.distanceTo(camera.position);l.mesh.geometry=l.ultra&&near&&d<CALIDAD.detalle?l.ultra:d<(l.gente?near*.5:near)?l.high:l.lejos&&(!near||d>45)?l.lejos:l.low;
   }
 }
 function draw(){
@@ -135,7 +135,7 @@ function draw(){
   let look;
   for(const m of [current,alternate])if(m){m.scene.fog||(m.scene.fog=new THREE.FogExp2(0));m.scene.fog.density=outside?.00023:0;m.scene.fog.color.setHex(MOMENTOS[luzFuera].bajo).multiplyScalar(MOMENTOS[luzFuera].noche>.7?.6:.8)}
   if(outside){const e=luz.exterior(luzFuera);luz.aim(place==='cupula'||place==='aire'?40:0,0,j);if(mezcla)luces=luz.salas(current,now.at,true,j);look={exposicion:e.exposicion,brillo:.06+.1*e.noche,radio:wide?3.2:1.6,viveza:1.2-(luzFuera==='tarde'?.2:.1*e.noche)};encendida=e.noche>.7&&opened&&!!current.e.capacity;if(encendida){luz.interior('partido',26.6,j);luz.fill.intensity=.12}}
-  else look={...luz.interior(luzDentro,current.e.year>=2012?26.6:current.e.year>=1998?18:10,j),radio:1.15};
+  else look={...luz.interior(luzDentro,current.e.year>=2012?26.6:current.e.year>=1998?18:10,j),radio:[1.15,.45,2.8][toma%3]};
   if(!outside&&conSalas(current.e)&&(cerrada||['tunel','vip','palco'].includes(lugar))&&(cerrada||luzDentro!=='show')){
     luces=luz.salas(current,now.at,cerrada,j);if(cerrada){look.exposicion=1.12;look.brillo=.1}
     if(mezcla){const e=luz.exterior(luzFuera);luz.aim(0,0,j);look.exposicion=mix(.74,1.15,e.noche)}
