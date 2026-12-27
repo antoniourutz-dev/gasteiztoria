@@ -160,7 +160,7 @@ function buildStands(m,epoch,layout){
         if(w>1.6&&!s.press)m.sign(site(mid,.6,-fascia/2,.095,angle),w,.82,angle,line,'#fff6e6',final?'#d1431f':modern?(s.index%4<2?'#8d1830':'#10295e'):s.index%4<2?'#b01c38':'#173a86',led?.95:0);
         m.rod(site(a,0,.98),site(b,0,.98),.05,0xc6cdd0);
         for(let x=0;x<=width;x+=1.55){const p=between(a,b,x/width);m.rod(p,site(p,0,.98),.036,0xaab3b7)}
-        m.quad(site(a,0,.06,.02,angle),site(b,0,.06,.02,angle),site(b,0,.88,.02,angle),site(a,0,.88,.02,angle),0x9fc0cc,1,'vidrio');
+        m.quad(site(a,0,.06,.02,angle),site(b,0,.06,.02,angle),site(b,0,.88,.02,angle),site(a,0,.88,.02,angle),0x9fc0cc,1,'cristal');
       }
       const base=modern?[0,0,3.7,8.15,16.4][tier]:0;
       m.quad(last.c,last.d,site(last.d,0,base-last.d[1]),site(last.c,0,base-last.c[1]),0x75726b);

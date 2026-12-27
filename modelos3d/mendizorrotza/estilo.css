@@ -448,7 +448,8 @@ dialog{position:fixed;inset:0 0 0 auto;overflow:auto;max-height:none;max-width:m
  .immersive .walk{bottom:calc(133px + env(safe-area-inset-bottom));right:calc(var(--g) + 3px)}.immersive #joy{width:65px;height:65px}
  .immersive .tourBar{gap:5px}.tourBar button:not(#allYears),.tourBar button#allYears{height:37px;min-height:0;width:37px;padding:0}#allYears strong{display:none}
  .tourBar button#allYears{width:auto;padding:0 11px}.tourBar #allYears strong{display:block;font-size:.74rem}.tourBar #allYears svg{display:none}
- .immersive #tourUI{background:linear-gradient(#06172794,transparent 23%,transparent 46%,#07172542 59%,#071523de 87%,#06131ff7)}
+ .immersive #tourUI{background:linear-gradient(#06172794,transparent 23%,transparent 54%,#0717252e 63%,#071523ac 86%,#06131fd9)}
+ .immersive .brand img{display:none}
 }
 @media(max-width:540px){.actions #full{display:none}.actions #enterTour{width:36px}}
 @media(max-width:375px){.tourBar button:not(#allYears),.tourBar button#allYears{height:33px;width:33px}.tourBar #allYears svg{display:block}.tourBar #allYears strong{display:none}#route button{font-size:.75rem}#locationInfo{font-size:.75rem}.actions #enterTour{width:33px}}
