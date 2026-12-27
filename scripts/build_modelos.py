@@ -1,4 +1,4 @@
-"""Modelos 3D de edificios: el Casco Viejo, la Catedral Nueva y Mendizorrotza, en ES/EU.
+"""Modelos 3D de edificios: el Casco Viejo, la Catedral Nueva, Mendizorrotza y el Buesa Arena, en ES/EU.
 
 Publica a partir de `modelos3d/`:
 
@@ -89,6 +89,30 @@ MODELS = {
         'vendor': [],
         'html_class': 'opening',
         'record': 'estadio-mendizorrotza',
+    },
+    'buesa-arena': {
+        'title': {'es': 'Fernando Buesa Arena en 3D, 1989–2026', 'eu': 'Fernando Buesa Arena 3Dn, 1989–2026'},
+        'name': {'es': 'Fernando Buesa Arena', 'eu': 'Fernando Buesa Arena'},
+        'years': '1989–2026',
+        'summary': {
+            'es': 'De la feria de ganado a la cancha del Baskonia. Elige un asiento, compara dos épocas y sigue '
+                  'el viaje de la antigua cúpula hasta el aparcamiento.',
+            'eu': 'Abere-azokatik Baskoniaren jokalekura. Aukeratu eserlekua, alderatu bi garai eta ikusi '
+                  'kupula zaharrak aparkalekuraino egin zuen bidea.'},
+        'points': {
+            'es': ['Cuatro niveles de grada y vistas desde el parqué', 'La Recopa de 1996 y la Final Four de 2019',
+                   'Fotografías, vuelos históricos y medidas documentadas'],
+            'eu': ['Lau harmaila-maila eta kantxatik ikusitako irudiak', '1996ko Errekopa eta 2019ko Lauko Finala',
+                   'Argazkiak, aireko irudi historikoak eta neurri dokumentatuak']},
+        'links': [
+            ('https://buesa-arena.com/historia/', 'https://buesa-arena.com/historia/',
+             'Historia del recinto', 'Pabilioiaren historia (ES)'),
+            ('/es/modelos-3d/mendizorrotza', '/eu/3d-ereduak/mendizorrotza', 'Mendizorrotza', 'Mendizorrotza'),
+        ],
+        'scripts': ['historia', 'grada', 'arquitectura', 'pista', 'visita'],
+        'vendor': ['/vendor/three-0.147.0/three.min.js'],
+        'html_class': '',
+        'about_url': 'https://buesa-arena.com/',
     },
     'catedral': {
         'title': {'es': 'La Catedral Nueva en 3D, obra a obra', 'eu': 'Katedral Berria 3Dn, obraz obra'},
@@ -208,7 +232,7 @@ def page(key: str, lang: str, base: str) -> str:
     ld = {'@context': 'https://schema.org', '@graph': [
         {'@type': '3DModel', 'name': m['title'][lang], 'description': m['summary'][lang], 'url': here, 'inLanguage': lang,
          'image': image, 'about': {'@type': 'LandmarksOrHistoricalBuildings', 'name': m['name'][lang],
-                                   'url': ORIGIN + FICHA[lang] + m['record']}},
+                                   'url': m.get('about_url') or ORIGIN + FICHA[lang] + m['record']}},
         {'@type': 'BreadcrumbList', 'itemListElement': [
             {'@type': 'ListItem', 'position': 1, 'name': 'Gasteiztoria', 'item': ORIGIN + '/'},
             {'@type': 'ListItem', 'position': 2, 'name': 'Edificios en 3D' if lang == 'es' else 'Eraikinak 3Dn',

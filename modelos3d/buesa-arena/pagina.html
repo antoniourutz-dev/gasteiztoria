@@ -1,0 +1,54 @@
+<main id="viewer">
+  <header>
+    <a class="brand" href="{{modelos}}" title="Edificios en 3D"><img class="gt-logo" src="/logo.svg" width="172" height="32" alt="Gasteiztoria"><h1>Buesa Arena</h1></a>
+    <nav>
+      <button id="chair" data-icon="seat">Asiento</button>
+      <button id="compare" data-icon="compare" aria-pressed="false">Comparar</button>
+      <button id="photo" data-icon="photo">Archivo</button>
+      <button id="help" data-icon="help" aria-label="Ayuda y fuentes"></button>
+      {{idioma}}
+    </nav>
+  </header>
+  <section id="stage" aria-label="Visita en 3D">
+    <canvas id="scene" tabindex="0" aria-label="Arrastra para mirar alrededor. Usa la rueda o dos dedos para acercarte."></canvas>
+    <div id="wait">Preparando el modelo…</div>
+    <div class="top">
+      <div class="glass places">
+        <button id="back" data-icon="prev" aria-label="Vista anterior"></button>
+        <label><select id="where" aria-label="Punto de vista"></select></label>
+        <button id="next" data-icon="next" aria-label="Vista siguiente"></button>
+      </div>
+      <div id="tools" class="glass">
+        <button id="full" data-icon="full" aria-label="Pantalla completa"></button>
+        <button id="reset" data-icon="reset" aria-label="Restablecer vista"></button>
+        <button id="fans" data-icon="people" aria-label="Público" aria-pressed="false"></button>
+        <button id="zoomIn" data-icon="plus" aria-label="Acercar"></button>
+        <button id="zoomOut" data-icon="minus" aria-label="Alejar"></button>
+      </div>
+    </div>
+    <div id="split" hidden>
+      <select class="glass" id="compareYear" aria-label="Año de la izquierda"></select>
+      <b class="glass" id="rightYear"></b>
+      <label id="curtain"><input id="seam" aria-label="Separación entre épocas" type="range" min="5" max="95" value="50"></label>
+    </div>
+    <div id="readings" hidden></div>
+    <div id="work" class="glass" hidden><label for="travel">Traslado de la cúpula</label><input id="travel" type="range" min="0" max="100" value="48"><output id="distance"></output></div>
+    <small id="credit" class="glass" hidden></small>
+    <div id="caption" class="glass" hidden></div>
+  </section>
+  <footer>
+    <div id="story">
+      <button id="read" aria-haspopup="dialog"><strong id="year"></strong><span id="event"></span><i data-icon="next"></i></button>
+      <small id="capacity"></small>
+      <button id="listen" data-icon="audio" aria-pressed="false">Escuchar</button>
+      <button id="guide" data-icon="play" aria-pressed="false">Ruta</button>
+    </div>
+    <div id="rail"><button id="earlier" data-icon="prev" aria-label="Época anterior"></button><div id="timeline" role="group" aria-label="Épocas"></div><button id="later" data-icon="next" aria-label="Época siguiente"></button></div>
+  </footer>
+  <dialog id="modal" aria-labelledby="heading">
+    <div class="hd"><h2 id="heading"></h2><button id="close" data-icon="close" aria-label="Cerrar"></button></div>
+    <div id="panel"></div>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+</main>
+<script src="{{recursos}}marco.js"></script>

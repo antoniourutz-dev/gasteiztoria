@@ -90,6 +90,37 @@ class ModelTests(unittest.TestCase):
             for file in (f'{name}.webp', f'{name}-min.webp'):
                 self.assertTrue((stock / file).is_file(), file)
 
+    def test_buesa_eras_and_seat_layout(self):
+        for lang in LANGS:
+            page = self.html(model_url('buesa-arena', lang))
+            for control in ('scene', 'chair', 'compare', 'timeline', 'photo', 'travel'):
+                self.assertIn(f'id="{control}"', page)
+            self.assertNotIn('data-episode="31"', page)
+        src = ROOT / 'modelos3d/buesa-arena'
+        js = '\n'.join((src / 'js' / f'{name}.js').read_text(encoding='utf-8')
+                       for name in ('historia', 'grada'))
+        subprocess.run(['node', '-'], input="const document={documentElement:{lang:'es'}};\n" + js + """
+            const assert = require('node:assert/strict');
+            const hasImage = id => assert(require('node:fs').existsSync(
+                'modelos3d/buesa-arena/fotos/buesa-'+id+'.jpg'), id);
+            photos.forEach(([id]) => hasImage(id));
+            for (const epoch of epochs) {
+                hasImage(epoch.air);
+                assert(epoch.refs.every(i => sources[i]));
+                const layout = makeLayout(epoch);
+                assert.equal(layout.seats.length, epoch.capacity);
+                assert.equal(new Set(layout.sections.map(s=>s.code)).size, layout.sections.length);
+                assert(layout.sections.every(s => s.rows.every(r=>r.places.length)));
+                assert(layout.seats.every(s => s.p.every(Number.isFinite)));
+                if(epoch.year === 2026) {
+                    assert.equal(layout.levels.length,4);
+                    assert.equal(layout.seats.length,15504);
+                    for (const code of ['102','108','114','120','202','214','313a','413b','423a'])
+                        assert(layout.sections.some(s=>s.code===code),code);
+                }
+            }
+        """, cwd=ROOT, check=True, text=True, encoding='utf-8')
+
     def test_generated_scripts_are_valid(self):
         scripts = sorted((self.out / '3d-assets').glob('modelos-*/**/*.js'))
         self.assertTrue(scripts)

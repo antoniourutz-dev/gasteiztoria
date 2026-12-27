@@ -88,6 +88,10 @@ def build_index(out: Path) -> dict:
         'Diez épocas del estadio, vista desde cada asiento e interiores', 'Estadioaren hamar garai, eserleku bakoitzeko ikuspegia eta barrualdeak',
         model_url('mendizorrotza', 'es'), model_url('mendizorrotza', 'eu'),
         '3d mendizorroza estadio estadioa alaves futbol futbola asiento eserlekua campo zelaia')
+    add('route', 'modelo-buesa-arena', 'Fernando Buesa Arena en 3D', 'Fernando Buesa Arena 3Dn',
+        'Del recinto ferial a la cancha del Baskonia', 'Azoka-esparrutik Baskoniaren jokalekura',
+        model_url('buesa-arena', 'es'), model_url('buesa-arena', 'eu'),
+        'baskonia tau taugres baloncesto saskibaloia betoño zurbano zurbao pabellon araba pabilioia cupula kupula recopa')
     add('route', 'modelo-catedral-nueva', 'La Catedral Nueva en 3D, obra a obra', 'Katedral Berria 3Dn, obraz obra',
         'La construcción año a año, de 1907 a hoy', 'Eraikuntza urtez urte, 1907tik gaur arte',
         model_url('catedral', 'es'), model_url('catedral', 'eu'),

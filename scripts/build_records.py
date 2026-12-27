@@ -63,6 +63,7 @@ PILLARS = [
 MODEL_SLUGS = {
     'casco': {'es': 'casco-viejo', 'eu': 'alde-zaharra'},
     'catedral': {'es': 'catedral-nueva', 'eu': 'katedral-berria'},
+    'buesa-arena': {'es': 'buesa-arena', 'eu': 'buesa-arena'},
     'mendizorrotza': {'es': 'mendizorrotza', 'eu': 'mendizorrotza'},
 }
 MODEL_RECORDS = {
