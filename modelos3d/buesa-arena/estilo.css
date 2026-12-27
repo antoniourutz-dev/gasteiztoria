@@ -362,3 +362,9 @@ html.listening .modelo-buesa-arena #stage{height:auto}
   html.listening .modelo-buesa-arena .sound-bar select{grid-area:1/5/2/6}
   html.listening .modelo-buesa-arena .sound-bar button:last-child{grid-area:1/6/2/7}
 }
+
+/* En modo rápido los mandos no desenfocan el fondo: obligaría a rehacerlos en cada imagen. */
+.rapido *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+@media(max-width:1240px){.tourBar .realismo span{display:none}.tourBar .realismo{width:42px;padding:0}}
+@media(max-width:700px){.tourBar .realismo{display:none!important}}
+@media(max-width:790px) and (min-height:541px){.fileOn .tools{gap:4px;top:calc((100% - var(--card))*.52 - 14px)}.fileOn .tools .icon{height:32px}}

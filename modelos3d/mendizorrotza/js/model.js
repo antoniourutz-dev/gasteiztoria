@@ -1109,7 +1109,7 @@ function createModel(year,roof=true,crowd=true){
     const cloth=[0x1b59ad,0x1b59ad,0x0f4aa3,0xf1f3f6,0xe4ecf6,0x1a2a3e,0x23272d,0x2a3440,0x3567a6,0x5a5f66,0x7a2f2a,0x8d8a80,0x43484f,0xc9ccd0,0x2c4a34];
     for(let i=0;i<seats.length;i+=5){
       const [x,y,z,a]=seats.slice(i,i+4),j=Math.round((y-.79)/.442);
-      if(rand()<.085||z>39&&Math.abs(x)<56&&(j===7||j===9))continue;
+      if(rand()<.085||!hd&&z>39&&Math.abs(x)<56&&(j===7||j===9))continue;
       const end=x< -56&&j<9,up=rand()<(end?.34:.06);
       (up?model.cheer:model.fans).push(x,y+(up?.12:0),z,a+(rand()-.5)*.12,end&&rand()<.5?0x1b59ad:pick(cloth))
     }

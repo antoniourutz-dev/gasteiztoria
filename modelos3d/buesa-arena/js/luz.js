@@ -9,11 +9,21 @@ const memoria={
   leer(k){try{return localStorage.getItem('buesa-'+k)}catch{return null}},
   poner(k,v){try{v===null?localStorage.removeItem('buesa-'+k):localStorage.setItem('buesa-'+k,v)}catch{}}
 };
-const pedida=new URLSearchParams(location.search).get('calidad');
+const {pedida}=calidad3d;
 const LIGERO=pedida==='baja'||pedida!=='alta'&&memoria.leer('abriendo')==='1';
-const CALIDAD=LIGERO?{pixeles:1100000,msaa:0,sombra:1024,suelo:1024,reflejo:0,oclusion:false,tomas:1,cerca:9,detalle:0,focos:2}:
-  MOVIL?{pixeles:1500000,msaa:2,sombra:1024,suelo:1024,reflejo:.4,oclusion:true,tomas:8,cerca:14,detalle:7.5,focos:2}:
-  {pixeles:3000000,msaa:4,sombra:2048,suelo:2048,reflejo:.5,oclusion:true,tomas:pedida==='prueba'?1:24,cerca:34,detalle:15,focos:4};
+// La visita empieza en modo rápido. «Más realismo» añade sombras, reflejos y muestras.
+let realismo=!LIGERO&&calidad3d.realismo;
+const MODOS={
+  ligero:{pixeles:1100000,msaa:0,sombra:1024,suelo:1024,reflejo:0,oclusion:false,tomas:1,cerca:9,detalle:0,focos:2,rapido:true},
+  rapido:MOVIL?{pixeles:1200000,msaa:2,sombra:1024,suelo:1024,reflejo:.3,oclusion:true,tomas:4,cerca:10,detalle:5,focos:2,rapido:true}:
+    {pixeles:2100000,msaa:2,sombra:2048,suelo:2048,reflejo:.3,oclusion:true,tomas:6,cerca:15,detalle:7,focos:2,rapido:true},
+  realista:MOVIL?{pixeles:1500000,msaa:2,sombra:1024,suelo:1024,reflejo:.4,oclusion:true,tomas:8,cerca:14,detalle:7.5,focos:2,rapido:false}:
+    {pixeles:3000000,msaa:4,sombra:2048,suelo:2048,reflejo:.5,oclusion:true,tomas:pedida==='prueba'?1:24,cerca:34,detalle:15,focos:4,rapido:false}
+};
+const CALIDAD={...MODOS[LIGERO?'ligero':realismo?'realista':'rapido']};
+/* Si el equipo no llega mientras algo se mueve, se quita primero el reflejo, después la sombra de contacto
+   y al final se dibuja a menor tamaño. En reposo vuelve la imagen completa. */
+const ritmo=calidad3d.ritmo(4),ESCALAS=[1,1,.82,.68,.55];
 
 /* Texturas: ruido repetible y relieves dibujados a partir de una altura. */
 function semilla(n){return()=>{n=n*16807%2147483647;return n/2147483647}}
@@ -236,17 +246,17 @@ class Revelado{
     this.quad.material=mat;this.r.setRenderTarget(target);this.r.render(this.scene,this.cam);
   }
   // paint dibuja las escenas en this.hdr. toma es el número de la imagen que se acumula en reposo.
-  show(paint,camera,{exposicion=1,brillo=.12,radio=1.1,toma=0,viveza=1.06}={}){
+  show(paint,camera,{exposicion=1,brillo=.12,radio=1.1,toma=0,viveza=1.06,contacto=true}={}){
     const r=this.r;
     if(!this.ok){r.outputEncoding=THREE.sRGBEncoding;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=exposicion;r.setRenderTarget(null);paint(null);return}
     paint(this.hdr);
     this.hdr.scissorTest=false;r.autoClear=false;
-    const half=Math.tan(camera.fov*Math.PI/360),{w,h}=this;
-    if(this.occ)this.pass(this.ao,this.occ,{z:this.hdr.depthTexture,paso:[2/w,2/h],lente:[camera.near,camera.far,half*camera.aspect,half],giro:toma*.618,radio});
+    const half=Math.tan(camera.fov*Math.PI/360),{w,h}=this,sombra=this.occ&&contacto;
+    if(sombra)this.pass(this.ao,this.occ,{z:this.hdr.depthTexture,paso:[2/w,2/h],lente:[camera.near,camera.far,half*camera.aspect,half],giro:toma*.618,radio});
     let from=this.hdr;
     this.chain.forEach((to,i)=>{this.pass(this.baja,to,{t:from.texture,paso:[1/from.width,1/from.height],corte:i?0:1.15});from=to});
     for(let i=this.chain.length-1;i>0;i--)this.pass(this.sube,this.chain[i-1],{t:this.chain[i].texture,paso:[1/this.chain[i].width,1/this.chain[i].height],k:1.15});
-    const last={t:this.hdr.texture,b:this.chain[0].texture,o:this.occ?this.occ.texture:null,hayAO:this.occ?1:0,paso:[2/w,2/h],exposicion,brillo,viveza};
+    const last={t:this.hdr.texture,b:this.chain[0].texture,o:sombra?this.occ.texture:null,hayAO:sombra?1:0,paso:[2/w,2/h],exposicion,brillo,viveza};
     if(!this.sum){this.pass(this.fin,null,last);r.autoClear=true;return}
     this.pass(this.fin,this.one,last);
     this.pass(this.suma,this.sum,{t:this.one.texture,a:1/(toma+1)});
@@ -365,6 +375,10 @@ class Iluminacion{
     this.fill=new THREE.HemisphereLight();this.inn.add(this.fill);
     this.color=[new THREE.PointLight(0x2a55ff,0,75,1.6),new THREE.PointLight(0xe01640,0,75,1.6)];
     this.color[0].position.set(-30,15,0);this.color[1].position.set(30,15,0);this.inn.add(...this.color);
+  }
+  // Al cambiar de modo cambian los focos con sombra y el tamaño de sus mapas.
+  ajustar(){
+    this.spots.forEach((s,i)=>{s.castShadow=i<CALIDAD.focos;s.shadow.mapSize.setScalar(CALIDAD.sombra);s.shadow.map?.dispose();s.shadow.map=null});
   }
   exterior(name){
     const e=MOMENTOS[name],dir=rumbo(...e.sol).applyAxisAngle(new THREE.Vector3(0,1,0),GIRO),u=cielo.material.uniforms;

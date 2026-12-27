@@ -1,6 +1,6 @@
 /* Interfaz común con Mendizorrotza: textos de las paradas, archivo, historia, plano de asientos y ayuda. */
 const $=id=>document.getElementById(id);
-const icons={seat:'M6 13V5Q6 3 8 3H16Q18 3 18 5V13M4 10V16H20V10M7 16V21M17 16V21M5 12H19',
+const icons={spark:'M12 3l1.9 5.6L19.5 10.5 13.9 12.4 12 18l-1.9-5.6L4.5 10.5l5.6-1.9z M19 16v5 M16.5 18.5h5',seat:'M6 13V5Q6 3 8 3H16Q18 3 18 5V13M4 10V16H20V10M7 16V21M17 16V21M5 12H19',
  compare:'M12 2V22M8 5H3V19H8M16 5H21V19H16',
  photo:'M3 4H21V20H3ZM3 17L9 11L13 15L16 12L21 17M16 8H16.1',
  help:'M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12M9 9A3 3 0 1 1 14 11Q12 12 12 14M12 17H12.1',
@@ -140,6 +140,7 @@ $('help').onclick=()=>{
   const p=s=>'<p>'+s+'</p>',h=s=>'<h3>'+s+'</h3>';
   display('1989–2026',t('Cómo hacer la visita','Nola egin bisita'),
     p(t('Arrastra para mirar alrededor y acércate con la rueda o con dos dedos. En la visita inmersiva toca el suelo para caminar hasta ese punto, o usa el mando redondo o las teclas WASD. Con Mayúsculas vas más deprisa.','Arrastatu ingurura begiratzeko eta hurbildu gurpilarekin edo bi hatzekin. Bisita murgiltzailean ukitu lurra puntu horretaraino ibiltzeko, edo erabili aginte biribila edo WASD teklak. Maiuskularekin azkarrago zoaz.'))+
+    p(t('El modelo se abre en modo rápido. El botón de la estrella, «Más realismo», añade detalle, aunque el movimiento puede ir más lento.','Eredua modu azkarrean irekitzen da. Izarraren botoiak, «Errealismo gehiago», xehetasuna gehitzen du, baina mugimendua motelagoa izan daiteke.'))+
     p(t('En Asiento, toca una butaca sobre el propio edificio o elígela en el plano: un vuelo de dron te lleva hasta ella. En Comparar, arrastra el círculo para ver dos épocas con la misma cámara. En 2011, en Cúpula, mueves tú la pieza original.','Eserlekua atalean, ukitu eserleku bat eraikinean bertan edo aukeratu planoan: dron-hegaldi batek haraino eramango zaitu. Alderatu atalean, arrastatu zirkulua bi garai kamera berarekin ikusteko. 2011n, Kupula ikuspegian, zuk mugitzen duzu jatorrizko pieza.'))+
     h(t('Qué está medido','Zer dago neurtuta'))+
     p(t('Las dimensiones de la cancha, los diámetros y la elevación publicados de las cubiertas, las doce torres y el aforo de cada ampliación. La altura y la posición de torres, tambores y cubierta se han medido sobre la malla 3D de Vitoria-Gasteiz de geoEuskadi (2026). Los edificios vecinos son del Catastro de Álava y los árboles salen de la misma malla. Desde 2012, el color de las butacas por sectores sigue el visor de asientos del club.','Kantxaren neurriak, estalkien diametro eta altxatze argitaratuak, hamabi dorreak eta handitze bakoitzeko edukiera. Dorreen, danborren eta estalkiaren garaiera eta kokapena geoEuskadiren Gasteizko 2026ko 3D sarean neurtu dira. Inguruko eraikinak Arabako Katastrokoak dira, eta zuhaitzak sare beretik atera dira. 2012tik aurrera, sektoreen besaulkien koloreak klubaren eserleku-bisorearen araberakoak dira.'))+

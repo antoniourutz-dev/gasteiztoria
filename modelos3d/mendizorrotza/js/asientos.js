@@ -157,7 +157,7 @@ canvas.addEventListener('pointerup',e=>{
   if(best)verAsiento(live().year,...best);else guide('Pulsa sobre una grada',1500)
 });
 // ---- pan, zoom and image quality ------------------------------------------------
-let encuadre=[0,0],mano=false,maxima=false;
+let encuadre=[0,0],mano=false;
 function suelo(cx,cy){
   // Ground point beneath a screen position in the model view.
   const b=canvas.getBoundingClientRect(),W=b.width,H=b.height,f=canvas.width/W,cam=buildCamera(ix,canvas.width,canvas.height,f),x=((cx-b.left)*f-cam.w*.5)/cam.scale,y=(cam.cy-(cy-b.top)*f)/cam.scale;
@@ -176,8 +176,12 @@ new MutationObserver(()=>{if(eligiendo&&(mode||district||comparison)){eligiendo=
 function modoMano(on){mano=on;pressed($('#pan'),on);canvas.style.cursor=on?'move':'';title('#pan',on?'Volver a girar la maqueta':'Desplazar la imagen');if(on)guide('Arrastra para desplazar la imagen',1800)}
 $('#pan').onclick=()=>modoMano(!mano);
 canvas.addEventListener('contextmenu',e=>e.preventDefault());
-function mejorar(on){maxima=on;for(const id of ['#enhance','#enhance2'])pressed($(id),on);guide(on?'Imagen en máxima calidad':'Calidad automática',1600);requestDraw()}
-for(const id of ['#enhance','#enhance2'])$(id).onclick=()=>mejorar(!maxima);
+function mejorar(on,aviso=true){
+  calidad3d.elegir(on);ritmo.cero();for(const id of ['#enhance','#enhance2'])pressed($(id),on);viewer.classList.toggle('rapido',!on);
+  if(aviso)guide(on?'Más realismo: la imagen se afina al parar':'Modo rápido: movimiento fluido',2200);requestDraw()
+}
+for(const id of ['#enhance','#enhance2']){pressed($(id),calidad3d.realismo);$(id).onclick=()=>mejorar(!calidad3d.realismo)}
+viewer.classList.toggle('rapido',!calidad3d.realismo);
 // ---- interior route ------------------------------------------------------------
 const INTERIORES=[
   ['tunelvest','Vestuarios','El pasillo de vestuarios','Azul de lado a lado. A la izquierda, el vestuario local. Al fondo, las puertas que llevan al césped. El trazado del pasillo es una suposición.',[-3,1.66,0,1.571,-.02]],

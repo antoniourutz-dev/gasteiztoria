@@ -103,6 +103,8 @@ function terraces({volumen=false,year:Y,people,roof,crowd,g,rand,pick,local,pt,f
     // stand they are replaced by figures that look at the pitch.
     const cerca=TELEFONO?9:17;
     function vecinos(x,y,z,w,standing){
+      // In 2026 every seat already has its own supporter.
+      if(Y===2026)return;
       const n=Math.max(1,Math.round(w/.6));
       for(let k=0;k<n;k++){
         const px=x-w/2+(k+.5)*w/n,seed=(Math.round(z*100)*7919+Math.round(px*100)*104729+Y*31)>>>0;
@@ -114,7 +116,7 @@ function terraces({volumen=false,year:Y,people,roof,crowd,g,rand,pick,local,pt,f
       local()
     }
     if(old)grandstand();
-    if(Y===2026)homeSupport();
+    if(Y===2026&&!volumen)homeSupport();
     for(let i=0;i<4;i++){
       local(PI*i/2);
       if(old){

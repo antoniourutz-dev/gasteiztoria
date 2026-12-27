@@ -70,7 +70,9 @@ const seatShapes=[
   seatMesh(seatFull,8,true),
   seatMesh([0,2,4,6,8,10,12,14].map(i=>seatFull[i]),3,false),
   // Far away it stands in for the shell, its bracket and their shadows.
-  seatMesh([[.36,-.236,.225],[.38,0,.24],[.4,.17,.245],[.77,.25,.235]],1,false,false)
+  seatMesh([[.36,-.236,.225],[.38,0,.24],[.4,.17,.245],[.77,.25,.235]],1,false,false),
+  // The fourth, between the first two, keeps the shell with fewer facets.
+  seatMesh([0,2,4,6,8,10,12,14].map(i=>seatFull[i]),4,true)
 ];
 // A seated supporter in local axes, -Z towards the pitch. The seventh value
 // selects cloth, skin, hair or trousers in the vertex shader.
@@ -110,11 +112,11 @@ function fanMesh(level,cheer=false){
 }
 // The supporters sitting next to the visitor: smooth limbs, shoulders, a jaw,
 // nose, ears and hair cut to a hairline. Generic figures, nobody in particular.
-function nearFan(cheer=false){
+function nearFan(cheer=false,round=1){
   const v=[];
   // Rings [x, y, z, half width, half depth] along a limb, with welded normals.
   const loft=(rings,k,m=12,shape)=>{
-    const P=[],n=rings.length;
+    m=Math.max(5,Math.round(m*round));const P=[],n=rings.length;
     rings.forEach((q,i)=>{
       const a=rings[Math.max(0,i-1)],b=rings[Math.min(n-1,i+1)],d=[0,1,2].map(j=>b[j]-a[j]),l=Math.hypot(...d)||1,w=d.map(x=>x/l);
       const up=Math.abs(w[1])>.72;let e=up?[1,0,0]:[0,1,0];const o=e[0]*w[0]+e[1]*w[1]+e[2]*w[2];e=e.map((x,j)=>x-w[j]*o);const L=Math.hypot(...e);e=e.map(x=>x/L);
@@ -140,7 +142,7 @@ function nearFan(cheer=false){
   loft([[0,H+.018,-.112,.005,.004],[0,H-.004,-.12,.009,.009],[0,H-.022,-.126,.013,.012],[0,H-.032,-.12,.008,.008]],2,8);
   for(const s of [-1,1])loft([[s*.071,H-.026,-.012,.005,.01],[s*.077,H-.012,-.01,.008,.016],[s*.08,H+.01,-.006,.008,.019],[s*.075,H+.026,-.004,.004,.012]],2,8);
   // Hair follows the skull and ends at a hairline: high in front, low behind.
-  {const m=20,n=8,P=[];for(let i=0;i<n;i++)for(let j=0;j<m;j++){
+  {const m=Math.round(20*round),n=round<1?5:8,P=[];for(let i=0;i<n;i++)for(let j=0;j<m;j++){
     const t=j*2*PI/m,front=(1-cos(t))/2,edge=mix(-.075,.062,Math.pow(clamp(front*1.12,0,1),.75)),a=i/(n-1);
     const h=mix(edge,.1365,Math.pow(a,.8)),q=Math.sqrt(Math.max(0,1-Math.pow((h-.02)/(h>.02?.1165:.19),2))),e=i?1:.93;
     P.push([sin(t)*.082*q*e,H+h,-.018+cos(t)*.1*q*e])}
@@ -158,7 +160,8 @@ function nearFan(cheer=false){
   for(const s of [-1,1])loft([[s*.058,y+.48,-.098,.035,.012],[s*.062,y+.4,-.128,.036,.013],[s*.066,y+.26,-.125,.037,.012],[s*.068,y+.17,-.112,.036,.01]],5,8);
   return new Float32Array(v)
 }
-const fanShapes=[nearFan(),fanMesh(1),fanMesh(2)],cheerShapes=[nearFan(true),fanMesh(1,true),fanMesh(2)];
+// The fourth shape stands between the first and the second.
+const fanShapes=[nearFan(),fanMesh(1),fanMesh(2),nearFan(false,.5)],cheerShapes=[nearFan(true),fanMesh(1,true),fanMesh(2),nearFan(true,.5)];
 const HDCOMMON=`#version 300 es
 precision highp float;precision highp int;precision highp sampler2D;precision highp sampler2DArray;precision highp sampler3D;precision highp sampler2DShadow;
 `;
@@ -644,6 +647,47 @@ function makeHD(g){
     return new Float32Array([axes[0][0]*m[0],axes[1][0]*m[1],axes[2][0]*m[2],0,axes[0][1]*m[0],axes[1][1]*m[1],axes[2][1]*m[2],0,axes[0][2]*m[0],axes[1][2]*m[1],axes[2][2]*m[2],0,o[0],o[1],o[2],1])
   }
   function range(m){const a=m.actors[0]?.first??m.walkers[0].first,b=m.actors.at(-1)?.end??a;return [a,b,m.walkers[0].first,m.count]}
+  // The scenery is cut into short runs with their own sphere, to skip what lies out of view.
+  // People on the move come last and are always drawn.
+  const TRAMO=1200;
+  function tramos(m){
+    const v=m.v,end=range(m)[0]/8,out=new Float32Array(Math.ceil(end/TRAMO)*4);
+    for(let k=0,o=0;k<end;k+=TRAMO,o+=4){
+      let ax=1e9,ay=1e9,az=1e9,bx=-1e9,by=-1e9,bz=-1e9;
+      for(let i=k*8,q=Math.min(end,k+TRAMO)*8;i<q;i+=8){
+        const x=v[i],y=v[i+1],z=v[i+2];
+        if(x<ax)ax=x;if(x>bx)bx=x;if(y<ay)ay=y;if(y>by)by=y;if(z<az)az=z;if(z>bz)bz=z
+      }
+      out[o]=(ax+bx)/2;out[o+1]=(ay+by)/2;out[o+2]=(az+bz)/2;out[o+3]=Math.hypot(bx-ax,by-ay,bz-az)/2
+    }
+    return out
+  }
+  function seen(cam,x,y,z,r){
+    const a=x-cam.x,b=y-cam.y,c=z-cam.z,d=a*cam.F[0]+b*cam.F[1]+c*cam.F[2];
+    if(d<-r)return false;
+    if(d>r*2){
+      const X=Math.abs(a*cam.R[0]+c*cam.R[2])-r*1.2,Y=Math.abs(a*cam.U[0]+b*cam.U[1]+c*cam.U[2])-r*1.2;
+      if(X*cam.scale/d>cam.w*.5||Y*cam.scale/d>cam.h*.5+Math.abs(cam.cy-cam.h*.5))return false
+    }
+    return true
+  }
+  function scenery(m,cam){
+    const T=m.hd.tramos,end=range(m)[0]/8,all=m.count/8;
+    // From the stands of the closed bowl, the small things on the street are behind the walls.
+    const bowl=m.year===2026&&Math.abs(cam.x)<74&&Math.abs(cam.z)<56&&cam.y<17;
+    let from=-1,to=0;
+    // Two runs with a short gap between them go in the same call.
+    for(let i=0;i<T.length;i+=4){
+      if(bowl&&T[i+3]<3&&T[i+1]<6&&(Math.abs(T[i])>98||Math.abs(T[i+2])>80))continue;
+      if(!seen(cam,T[i],T[i+1],T[i+2],T[i+3]))continue;
+      const k=i/4*TRAMO;
+      if(from<0)from=k;else if(k-to>TRAMO*2){g.drawArrays(g.TRIANGLES,from,to-from);from=k}
+      to=Math.min(end,k+TRAMO)
+    }
+    if(from>=0&&to<end){g.drawArrays(g.TRIANGLES,from,to-from);from=-1}
+    if(from<0)from=end;
+    g.drawArrays(g.TRIANGLES,from,all-from)
+  }
   function vertexLayout(b){
     g.bindBuffer(g.ARRAY_BUFFER,b);
     for(let [k,len,off] of [[0,3,0],[1,2,12],[2,3,20]]){g.enableVertexAttribArray(k);g.vertexAttribPointer(k,len,g.FLOAT,false,32,off)}
@@ -652,14 +696,22 @@ function makeHD(g){
     // Five floats per instance, grouped by neighbouring blocks.
     const groups=[],list=[];for(let i=0;i<S.length;i+=5)list.push(i);
     const key=i=>Math.floor((S[i]+90)/9)*100+Math.floor((S[i+2]+75)/9);
-    list.sort((a,b)=>key(a)-key(b));
+    // Inside each block, neighbours stay together in patches of three metres: near the visitor
+    // the detail is chosen patch by patch, and the distant blocks are drawn in one call.
+    const patch=i=>Math.floor((S[i]+90)/3)%3*3+Math.floor((S[i+2]+75)/3)%3;
+    list.sort((a,b)=>key(a)-key(b)||patch(a)-patch(b));
     const data=new Float32Array(S.length);list.forEach((i,k)=>{for(let j=0;j<5;j++)data[k*5+j]=S[i+j]});
     const ib=g.createBuffer();g.bindBuffer(g.ARRAY_BUFFER,ib);g.bufferData(g.ARRAY_BUFFER,data,g.STATIC_DRAW);
-    let start=0;
-    for(let k=1;k<=list.length;k++)if(k===list.length||key(list[k])!==key(list[k-1])){
+    const block=(from,to)=>{
       let lo=[1e9,1e9,1e9],hi=[-1e9,-1e9,-1e9];
-      for(let q=start;q<k;q++)for(let j=0;j<3;j++){lo[j]=Math.min(lo[j],data[q*5+j]);hi[j]=Math.max(hi[j],data[q*5+j])}
-      groups.push({start,n:k-start,c:lo.map((v,j)=>(v+hi[j])/2),r:Math.hypot(hi[0]-lo[0],hi[1]-lo[1],hi[2]-lo[2])/2+1});start=k
+      for(let q=from;q<to;q++)for(let j=0;j<3;j++){lo[j]=Math.min(lo[j],data[q*5+j]);hi[j]=Math.max(hi[j],data[q*5+j])}
+      return {start:from,n:to-from,c:lo.map((v,j)=>(v+hi[j])/2),r:Math.hypot(hi[0]-lo[0],hi[1]-lo[1],hi[2]-lo[2])/2+1}
+    };
+    let start=0,first=0;
+    for(let k=1,parts=[];k<=list.length;k++){
+      const last=k===list.length||key(list[k])!==key(list[k-1]);
+      if(last||patch(list[k])!==patch(list[k-1])){parts.push(block(first,k));first=k}
+      if(last){groups.push(Object.assign(block(start,k),{parts}));start=k;parts=[]}
     }
     const sv=shapes.map(s=>{
       const v=g.createVertexArray();g.bindVertexArray(v);g.bindBuffer(g.ARRAY_BUFFER,s.b);
@@ -702,7 +754,7 @@ function makeHD(g){
       // In pieces, so that the browser does not hold a second full copy.
       for(let i=0;i<m.v.length;i+=5e5)g.bufferSubData(g.ARRAY_BUFFER,i*4,m.v,i,Math.min(5e5,m.v.length-i));
       vertexLayout(b);g.bindVertexArray(null);
-      m.hd={b,vao,paint:load(5,LIGERO&&!m.indoor?reducida(m.atlas,1024):m.atlas),stamp:'',groups:[]};
+      m.hd={b,vao,paint:load(5,LIGERO&&!m.indoor?reducida(m.atlas,1024):m.atlas),stamp:'',groups:[],tramos:tramos(m)};
       if(TACTIL&&!m.indoor)aligerar(m,range(m)[0]);
       m.hd.sets=[[m.seats,shapes,0],[m.fans,fanBuffers,1],[m.cheer,cheerBuffers,1]].filter(x=>x[0]&&x[0].length).map(x=>pack(...x))
     }
@@ -771,7 +823,6 @@ function makeHD(g){
     const t={A,B,C,color,depth,ao,free(){[A,B,C].forEach(x=>g.deleteFramebuffer(x));[rc,rd].forEach(x=>g.deleteRenderbuffer(x));[color,depth,ao].forEach(x=>g.deleteTexture(x))}};
     targets.set(key,t);return t
   }
-  let slow=0,last=0,tier=2,subidas=0;
   function uniforms(P,cam,m,dir,near){
     const {x,y,z,R,U,F,scale,w,h,cy}=cam,u=P.u;g.useProgram(P.p);
     const v3=(n,a)=>u[n]&&g.uniform3fv(u[n],a),f=(n,a)=>u[n]&&g.uniform1f(u[n],a),i=(n,a)=>u[n]&&g.uniform1i(u[n],a);
@@ -782,7 +833,7 @@ function makeHD(g){
     v3('skyZenith',grey?[.62,.68,.76]:[mix(.17,.20,low),mix(.25,.37,low),mix(.42,.72,low)]);
     v3('skyHorizon',grey?[.80,.84,.88]:[mix(.78,.66,low),mix(.60,.78,low),mix(.48,.92,low)]);
     f('night',Number(weather===2));f('lampsOn',Number(weather===2||crowd&&weather===1));f('overcast',Number(grey));f('current',Number(m.year===2026));f('terrain',Number(!!survey&&m.year===2026));
-    f('exposure',weather===2?.92:grey?.78:.58);f('quality',tier>1&&quality?1:0);f('clock',sceneTime);f('blade',0);f('strength',grey?.2:weather===2?.28:.62);
+    f('exposure',weather===2?.92:grey?.78:.58);f('quality',quality&&(calidad3d.realismo||!ciclo)?1:0);f('clock',sceneTime);f('blade',0);f('strength',grey?.2:weather===2?.28:.62);
     i('surfaces',4);i('paint',5);i('aerial',6);i('signs',7);i('sunNear',8);i('ambient',9);i('sunFar',10);
     f('indoor',Number(!!m.indoor));f('pane',0);f('maqueta',Number(!cam.near&&!m.indoor));
     if(m.indoor){f('exposure',.82);f('lampsOn',1);const R=Object.values(SALAS);
@@ -790,12 +841,8 @@ function makeHD(g){
     if(u.lightNear)g.uniformMatrix4fv(u.lightNear,false,m.hd.L1);if(u.lightFar)g.uniformMatrix4fv(u.lightFar,false,m.hd.L2)
   }
   return {
-    ritmo:()=>[.72,.86,1][tier],
     free(m){if(m.hd){g.deleteBuffer(m.hd.b);g.deleteVertexArray(m.hd.vao);g.deleteTexture(m.hd.paint);for(const s of m.hd.sets){g.deleteBuffer(s.ib);s.sv.forEach(v=>g.deleteVertexArray(v))}if(m.hd.gv){g.deleteBuffer(m.hd.gb);g.deleteVertexArray(m.hd.gv)}if(m.hd.patch){g.deleteBuffer(m.hd.patch);g.deleteVertexArray(m.hd.pv)}delete m.hd;if(volumeOwner===m)volumeOwner=null;if(mapOwner===m)mapOwner=null}},
     render(cam,parts,aerialImage){
-      const now=performance.now(),gap=now-last;last=now;
-      // A hiccup while loading must not leave the picture degraded for good.
-      if(!quality&&gap<400){slow=slow*.86+gap*.14;if(slow>70)tier=Math.max(0,tier-1),slow=30;else if(slow&&slow<21&&tier<2&&subidas<3)tier++,subidas++,slow=40}
       let dir=weather===2?[.12,.985,-.12]:sunVector();
       if(dir[1]<.035){dir[1]=.035}
       const L=Math.hypot(...dir);dir=dir.map(k=>k/L);
@@ -812,7 +859,7 @@ function makeHD(g){
         g.bindFramebuffer(g.FRAMEBUFFER,T.A);g.viewport(0,0,w,h);g.disable(g.SCISSOR_TEST);g.disable(g.BLEND);g.enable(g.DEPTH_TEST);g.depthFunc(g.LEQUAL);
         g.clearColor(0,0,0,0);g.clearStencil(0);g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT|g.STENCIL_BUFFER_BIT);
         g.activeTexture(g.TEXTURE8);g.bindTexture(g.TEXTURE_2D,nearMap.t);g.activeTexture(g.TEXTURE10);g.bindTexture(g.TEXTURE_2D,farMap.t);g.activeTexture(g.TEXTURE9);g.bindTexture(g.TEXTURE_3D,volume);
-        uniforms(main,cam,m,dir,near);g.bindVertexArray(m.hd.vao);g.drawArrays(g.TRIANGLES,0,m.count/8);
+        uniforms(main,cam,m,dir,near);g.bindVertexArray(m.hd.vao);scenery(m,cam);
         const grass=m.year>1922&&!m.indoor?sward(cam,m):null;
         if(grass&&grass.size){
           if(!m.hd.patch){m.hd.patch=g.createBuffer();m.hd.pv=g.createVertexArray();g.bindVertexArray(m.hd.pv);g.bindBuffer(g.ARRAY_BUFFER,m.hd.patch);g.bufferData(g.ARRAY_BUFFER,grass.data.byteLength,g.DYNAMIC_DRAW);vertexLayout(m.hd.patch);grass.newData=true}
@@ -822,14 +869,11 @@ function makeHD(g){
         }
         for(const set of m.hd.sets){
           uniforms(seatP,cam,m,dir,near);g.uniform1f(seatP.u.kindSet,set.person);g.uniform3fv(seatP.u.mine,typeof miAsiento!=='undefined'&&miAsiento?miAsiento:[0,-99,0]);
-          const lots=[[],[],[]],k=h/cam.scale,q=tier>1?1:.6;
+          const lots=[[],[],[],[]],k=h/cam.scale,fine=calidad3d.realismo,[A,B,C]=set.person?fine?[6,14,42]:[2.5,7,18]:crowd?fine?[3,8,24]:[1,3,10]:fine?[9,22,62]:[3,8,26];
           for(const s of set.groups){
-            const a=s.c[0]-cam.x,b=s.c[1]-cam.y,c=s.c[2]-cam.z,d=a*cam.F[0]+b*cam.F[1]+c*cam.F[2];
-            if(d<-s.r)continue;
-            if(d>s.r*2){const X=Math.abs(a*cam.R[0]+c*cam.R[2])-s.r*1.2,Y=Math.abs(a*cam.U[0]+b*cam.U[1]+c*cam.U[2])-s.r*1.2;
-              if(X*cam.scale/d>w*.5||Y*cam.scale/d>h*.5+Math.abs(cam.cy-h*.5))continue}
-            const e=Math.max(.1,Math.hypot(a,b,c)-s.r)*k;
-            lots[e<(set.person?13:17)*q?0:e<(set.person?46:62)*q?1:2].push(s)
+            if(!seen(cam,...s.c,s.r))continue;
+            if(Math.max(.1,Math.hypot(s.c[0]-cam.x,s.c[1]-cam.y,s.c[2]-cam.z)-s.r)*k>=C){lots[2].push(s);continue}
+            for(const q of s.parts){const e=Math.max(.1,Math.hypot(q.c[0]-cam.x,q.c[1]-cam.y,q.c[2]-cam.z)-q.r+1)*k;lots[e<A?0:e<B?3:e<C?1:2].push(q)}
           }
           lots.forEach((x,j)=>{if(x.length)seatsAt(set,j,x)})
         }
@@ -849,7 +893,7 @@ function makeHD(g){
         g.bindFramebuffer(g.READ_FRAMEBUFFER,T.A);g.bindFramebuffer(g.DRAW_FRAMEBUFFER,T.B);
         g.blitFramebuffer(0,0,w,h,0,0,w,h,g.COLOR_BUFFER_BIT,g.NEAREST);g.blitFramebuffer(0,0,w,h,0,0,w,h,g.DEPTH_BUFFER_BIT|g.STENCIL_BUFFER_BIT,g.NEAREST);
         g.disable(g.DEPTH_TEST);g.bindVertexArray(empty);
-        const useAO=tier>0;
+        const useAO=calidad3d.realismo||quality&&!ciclo||ritmo.nivel<2;
         g.activeTexture(g.TEXTURE11);g.bindTexture(g.TEXTURE_2D,T.depth);
         if(useAO){
           g.bindFramebuffer(g.FRAMEBUFFER,T.C);g.viewport(0,0,w,h);g.useProgram(aoP.p);

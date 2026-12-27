@@ -721,3 +721,9 @@ html.listening .modelo-mendizorrotza #stage{height:auto}
   .modelo-mendizorrotza .sound-name{display:none}
   .modelo-mendizorrotza .sound-track{grid-area:1/4/2/5}
 }
+
+/* En modo rápido los mandos no desenfocan el fondo: obligaría a rehacerlos en cada imagen. */
+.rapido *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.tourBar .solo{width:auto;padding:0 17px 0 14px}
+@media(max-width:1420px){.tourBar .solo span{display:none}.tourBar .solo{width:42px;padding:0}}
+@media(max-height:540px){.tourBar button:not(#allYears) span{display:none}}
