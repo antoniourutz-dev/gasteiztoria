@@ -400,7 +400,8 @@
         placeIndex = {streets,es:GasteizSearch.atlasIndex(sites,'es'),eu:GasteizSearch.atlasIndex(sites,'eu')};
         if (gidx && Array.isArray(gidx.items)) {
           globalExtras = gidx.items
-            .filter(r => ['doc','era3d','podcast','special'].includes(r[0]))
+            .filter(r => ['doc','era3d','podcast','special'].includes(r[0]) ||
+              (r[0] === 'route' && r[1].startsWith('modelo-')))
             .map(r => ({kind:r[0],es:r[2],eu:r[3],esSub:r[4],euSub:r[5],esUrl:r[6],euUrl:r[7],
               head:normal(r[2]+' '+r[3]),body:normal(r[2]+' '+r[3]+' '+r[4]+' '+r[5]+' '+(r[8]||''))}));
         }
