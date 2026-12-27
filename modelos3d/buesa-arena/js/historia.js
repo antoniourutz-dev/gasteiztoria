@@ -13,6 +13,9 @@ const sources = [
   ['LG · 11/11/2025','https://www.lg.com/es/acerca-de-lg/comunicados-de-prensa/lg-transforma-la-experiencia-del-aficionado-del-baskonia-con-un-/'],
   [t('Plano de abonos 2026/27','2026/27ko abonuen planoa'),'https://www.baskonistas.com/saski-baskonia-presenta-su-campana-de-abonados-26-27-con-el-lema-se-parte-de-la-historia/'],
   ['FIBA · 2024 (PDF)','https://assets.fiba.basketball/image/upload/documents-corporate-fiba-official-rules-2024-v10a.pdf'],
+  [t('Gasteiz Hoy · Los títulos, en el techo (2024)','Gasteiz Hoy · Tituluak sabaian (2024)'),'https://www.gasteizhoy.com/baskonia-palmares-buesa-arena/'],
+  [t('Gasteiz Hoy · La bandera de la Copa de 2026','Gasteiz Hoy · 2026ko Kopako bandera'),'https://www.gasteizhoy.com/baskonia-bandera-copa-2026/'],
+  [t('geoEuskadi · Malla 3D de Vitoria-Gasteiz (2026)','geoEuskadi · Gasteizko 3D sarea (2026)'),'https://www.geo.euskadi.eus/'],
   ['ACB · FIBA 2010','https://acb.com/es/liga/noticias/fiba-aprueba-cambios-importantes-de-reglas-el-triple-se-alejara-en-2010-41002']
 ];
 const epochs = [
@@ -31,7 +34,7 @@ const epochs = [
   [2000,9018,2001,[0,1],t('Un nombre para el pabellón','Izen berria pabilioiarentzat'),
     t('El 22 de febrero ETA asesinó en Vitoria a Fernando Buesa y al ertzaina Jorge Díez Elorza. Ese mes el Pabellón Araba tomó el nombre de Fernando Buesa, uno de los impulsores de la transformación del recinto ferial en cancha de baloncesto.',
       'Otsailaren 22an ETAk Fernando Buesa eta Jorge Díez Elorza ertzaina hil zituen Gasteizen. Hilabete hartan Araba pabilioiari Fernando Buesa izena jarri zioten. Azoka-esparrua saskibaloi-kantxa bihurtzeko proiektuaren bultzatzaileetako bat izan zen.')],
-  [2007,9700,2007,[0,11],t('Hasta 9.700 espectadores','9.700 ikuslerentzako lekua'),
+  [2007,9700,2007,[0,14],t('Hasta 9.700 espectadores','9.700 ikuslerentzako lekua'),
     t('Las obras de verano ganaron más sitios en las gradas sin cambiar la silueta de la cúpula. Desde un fondo se ve la antigua zona trapezoidal. En 2010 la FIBA adoptaría la zona rectangular y alejaría el triple de 6,25 a 6,75 metros.',
       'Udako lanek leku gehiago egin zuten harmailetan, kupularen itxura aldatu gabe. Saskiaren atzetik trapezio itxurako eremu zaharra ikusten da. 2010ean FIBAk eremu angeluzuzena ezarri eta hiruko lerroa 6,25 metrotik 6,75era urrunduko zuen.')],
   [2011,0,2011,[3,4,5],t('Una cubierta en el aire','Estalkia airean'),
@@ -46,7 +49,7 @@ const epochs = [
   [2020,15504,2019,[7,10],t('La pista gris y azul','Kantxa grisa eta urdina'),
     t('El nuevo parqué se fabricó a la medida del pabellón, adaptado incluso a su humedad. Mide 32,70 por 19,25 metros en total. Dentro de esa superficie, las líneas azules delimitan los 28 por 15 metros de juego. Prueba la vista cenital para distinguirlos.',
       'Parket berria pabilioiaren neurrira egin zuten, bertako hezetasunera ere egokituta. Guztira 32,70 bider 19,25 metro neurtzen du. Barruan, marra urdinek joko-eremua mugatzen dute, 28 bider 15 metro. Probatu goitiko ikuspegia bi eremuak bereizteko.')],
-  [2026,15504,2025,[8,9,10,5],t('Bajo el videomarcador','Bideomarkagailuaren azpian'),
+  [2026,15504,2026,[8,9,11,12,10,5],t('Bajo el videomarcador','Bideomarkagailuaren azpian'),
     t('Levanta la vista desde el círculo central. En 2025 se instaló un videomarcador octogonal con 144 metros cuadrados de pantalla LED. Desde el cuarto nivel se aprecia la distancia que separa el parqué del entramado de la cubierta. La cúpula de los primeros partidos sigue ahí fuera.',
       'Begiratu gora erdiko zirkulutik. 2025ean zortzi aldeko bideomarkagailua jarri zuten, 144 metro koadroko LED pantailarekin. Laugarren mailatik ondo ikusten da parketaren eta estalkiko egituraren arteko tartea. Lehen partidetako kupulak hantxe dirau, kanpoan.')]
 ].map(([year,capacity,air,refs,title,story])=>({year,capacity,air,refs,title,story}));

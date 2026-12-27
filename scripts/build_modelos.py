@@ -95,21 +95,24 @@ MODELS = {
         'name': {'es': 'Fernando Buesa Arena', 'eu': 'Fernando Buesa Arena'},
         'years': '1989–2026',
         'summary': {
-            'es': 'De la feria de ganado a la cancha del Baskonia. Elige un asiento, compara dos épocas y sigue '
-                  'el viaje de la antigua cúpula hasta el aparcamiento.',
-            'eu': 'Abere-azokatik Baskoniaren jokalekura. Aukeratu eserlekua, alderatu bi garai eta ikusi '
-                  'kupula zaharrak aparkalekuraino egin zuen bidea.'},
+            'es': 'De la feria de ganado a la cancha del Baskonia. Elige una butaca desde fuera, vuela hasta ella y '
+                  'camina por dentro del pabellón, del vestíbulo a la pista.',
+            'eu': 'Abere-azokatik Baskoniaren jokalekura. Aukeratu eserleku bat kanpotik, joan hegan haraino eta '
+                  'ibili pabilioi barruan, ataritik kantxara.'},
         'points': {
-            'es': ['Cuatro niveles de grada y vistas desde el parqué', 'La Recopa de 1996 y la Final Four de 2019',
+            'es': ['Once épocas con el mismo encuadre', 'Vuelo de dron hasta cualquiera de las 15.504 localidades',
+                   'Vestuarios, túnel, sala de prensa y zona VIP', 'El viaje de la antigua cúpula al aparcamiento',
                    'Fotografías, vuelos históricos y medidas documentadas'],
-            'eu': ['Lau harmaila-maila eta kantxatik ikusitako irudiak', '1996ko Errekopa eta 2019ko Lauko Finala',
+            'eu': ['Hamaika garai, enkoadraketa berarekin', 'Dron-hegaldia 15.504 eserlekuetako edozeinetara',
+                   'Aldagelak, tunela, prentsa-aretoa eta VIP gunea', 'Kupula zaharraren bidaia aparkalekura',
                    'Argazkiak, aireko irudi historikoak eta neurri dokumentatuak']},
         'links': [
             ('https://buesa-arena.com/historia/', 'https://buesa-arena.com/historia/',
              'Historia del recinto', 'Pabilioiaren historia (ES)'),
             ('/es/modelos-3d/mendizorrotza', '/eu/3d-ereduak/mendizorrotza', 'Mendizorrotza', 'Mendizorrotza'),
         ],
-        'scripts': ['historia', 'grada', 'arquitectura', 'pista', 'visita'],
+        'scripts': ['historia', 'grada', 'luz', 'obra', 'entorno', 'gente', 'arquitectura', 'pista', 'salas', 'dron',
+                    'paneles', 'visita'],
         'vendor': ['/vendor/three-0.147.0/three.min.js'],
         'html_class': '',
         'about_url': 'https://buesa-arena.com/',

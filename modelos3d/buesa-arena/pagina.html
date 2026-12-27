@@ -1,54 +1,101 @@
-<main id="viewer">
-  <header>
-    <a class="brand" href="{{modelos}}" title="Edificios en 3D"><img class="gt-logo" src="/logo.svg" width="172" height="32" alt="Gasteiztoria"><h1>Buesa Arena</h1></a>
-    <nav>
-      <button id="chair" data-icon="seat">Asiento</button>
-      <button id="compare" data-icon="compare" aria-pressed="false">Comparar</button>
-      <button id="photo" data-icon="photo">Archivo</button>
-      <button id="help" data-icon="help" aria-label="Ayuda y fuentes"></button>
-      {{idioma}}
-    </nav>
-  </header>
+<main id="viewer" class="fileOn">
   <section id="stage" aria-label="Visita en 3D">
-    <canvas id="scene" tabindex="0" aria-label="Arrastra para mirar alrededor. Usa la rueda o dos dedos para acercarte."></canvas>
-    <div id="wait">Preparando el modelo…</div>
-    <div class="top">
-      <div class="glass places">
-        <button id="back" data-icon="prev" aria-label="Vista anterior"></button>
-        <label><select id="where" aria-label="Punto de vista"></select></label>
-        <button id="next" data-icon="next" aria-label="Vista siguiente"></button>
+    <div id="world">
+      <canvas id="scene" tabindex="0" aria-label="Arrastra para mirar alrededor. Usa la rueda o dos dedos para acercarte."></canvas>
+      <div id="marks"></div>
+      <div id="split" hidden>
+        <label id="curtain"><input id="seam" aria-label="Separación entre épocas" type="range" min="5" max="95" value="50"></label>
+        <div class="choose">
+          <label><span>Izquierda</span><select id="compareYear" aria-label="Año de la izquierda"></select></label>
+          <label><span>Derecha</span><select id="rightYear" aria-label="Año de la derecha"></select></label>
+        </div>
       </div>
-      <div id="tools" class="glass">
-        <button id="full" data-icon="full" aria-label="Pantalla completa"></button>
-        <button id="reset" data-icon="reset" aria-label="Restablecer vista"></button>
-        <button id="fans" data-icon="people" aria-label="Público" aria-pressed="false"></button>
-        <button id="zoomIn" data-icon="plus" aria-label="Acercar"></button>
-        <button id="zoomOut" data-icon="minus" aria-label="Alejar"></button>
+      <div id="pick" role="status" hidden></div>
+    </div>
+    <header>
+      <a class="brand" href="{{modelos}}" title="Ver todos los modelos 3D"><img class="gt-logo" src="/logo.svg" width="189" height="35" alt="Gasteiztoria"><h1>Buesa Arena</h1></a>
+      <nav class="actions">
+        <button id="enterTour" data-icon="walk" class="primary" title="Entrar en la visita inmersiva"><span>Visita inmersiva</span></button>
+        <button id="chair" data-icon="seat" title="Elegir una butaca y volar hasta ella"><span>Asiento</span></button>
+        <button id="photo" data-icon="photo" aria-pressed="true" aria-controls="archive" title="Mostrar u ocultar el archivo fotográfico"><span>Archivo</span></button>
+        <button id="compare" data-icon="compare" aria-pressed="false" title="Comparar épocas"><span>Comparar</span></button>
+        {{idioma}}
+        <button id="help" class="icon" data-icon="help" aria-label="Ayuda y fuentes"></button>
+        <button class="icon full" data-icon="full" aria-label="Pantalla completa"></button>
+      </nav>
+      <nav class="tourBar" aria-label="Controles de la visita">
+        <button class="light"></button>
+        <button class="fans" data-icon="people" aria-pressed="false" aria-label="Público"><span>Público</span></button>
+        <button id="chair2" data-icon="seat" title="Elegir una butaca y volar hasta ella"><span>Asiento</span></button>
+        {{idioma}}
+        <button id="allYears" data-icon="layers" title="Todas las épocas"><span>Todas las épocas</span><strong>Épocas</strong></button>
+      </nav>
+    </header>
+    <div id="tourUI">
+      <div id="panorama">
+        <div class="journey"><i></i><span class="city">Vitoria-Gasteiz</span><b>·</b><label class="period"><span id="yearLabel"></span><select id="when" aria-label="Cambiar el año de la visita"></select></label><button id="autowalk" data-icon="play">Paseo automático</button><button id="timeJump" data-icon="time"><span>Viajar en el tiempo</span></button></div>
+        <h2 id="locationTitle" aria-live="polite"></h2>
+        <p id="locationInfo"></p>
+        <div id="seatNav" role="group" aria-label="Cambiar de asiento" hidden><button id="changeSeat" data-icon="seat">Elegir otro</button><button id="seatLeft" data-icon="prev" aria-label="Asiento de la izquierda"></button><button id="seatRight" data-icon="next" aria-label="Asiento de la derecha"></button><button id="seatDown">Fila −</button><button id="seatUp">Fila +</button></div>
+      </div>
+      <div class="tripFoot">
+        <div id="group" class="planta" role="group" aria-label="Zonas de la visita"></div>
+        <nav id="route" aria-label="Paradas del recorrido"></nav>
+        <div class="tourTip"><span id="steering"></span><button class="icon full" data-icon="full" aria-label="Pantalla completa"></button></div>
       </div>
     </div>
-    <div id="split" hidden>
-      <select class="glass" id="compareYear" aria-label="Año de la izquierda"></select>
-      <b class="glass" id="rightYear"></b>
-      <label id="curtain"><input id="seam" aria-label="Separación entre épocas" type="range" min="5" max="95" value="50"></label>
+    <section id="timeLens" aria-label="El mismo lugar en once épocas" hidden>
+      <div id="timeReading" aria-live="polite"><strong id="timeLabel"></strong><div><h2 id="timeTitle"></h2><p id="timeText"></p></div></div>
+      <div id="timeControls"><nav id="vantage" aria-label="Punto de vista"></nav><button id="leaveTime" data-icon="walk">Seguir desde aquí</button></div>
+      <nav id="timeDates" aria-label="Cambiar de época sin mover la cámara"></nav>
+    </section>
+    <button id="stopwalk" data-icon="stop" hidden>Detener paseo</button>
+    <div class="walk" hidden><div id="joy" role="group" aria-label="Mando para caminar"><div></div></div><span>Caminar</span></div>
+    <aside id="archive" aria-label="Archivo fotográfico">
+      <div id="sheetHead"><b id="photoKind"></b><span id="counter"></span></div>
+      <button id="enlarge" aria-label="Ampliar la fotografía"><img id="picture" alt=""><b data-icon="full"></b></button>
+      <div id="caption" aria-live="polite"><div id="photoDate"></div><h3 id="photoName"></h3><p id="photoTip"></p><small id="photoCredit"></small></div>
+      <div class="archiveFoot"><div id="strip" role="group" aria-label="Imágenes de esta época"></div><button id="align" data-icon="frame">Encuadrar 3D</button></div>
+    </aside>
+    <div class="tools">
+      <div class="pair"><button id="zoomIn" class="icon" data-icon="plus" aria-label="Acercar"></button><button id="zoomOut" class="icon" data-icon="minus" aria-label="Alejar"></button></div>
+      <button class="icon light"></button>
+      <button id="roof" class="icon" data-icon="layers" aria-pressed="false" aria-label="Poner la cubierta"></button>
+      <button class="icon fans" data-icon="people" aria-pressed="false" aria-label="Público"></button>
+      <button id="reset" class="icon" data-icon="reset" aria-label="Restablecer vista"></button>
     </div>
-    <div id="readings" hidden></div>
-    <div id="work" class="glass" hidden><label for="travel">Traslado de la cúpula</label><input id="travel" type="range" min="0" max="100" value="48"><output id="distance"></output></div>
-    <small id="credit" class="glass" hidden></small>
-    <div id="caption" class="glass" hidden></div>
+    <nav class="views" aria-label="Puntos de vista"></nav>
+    <small id="credit"></small>
+    <div id="work" hidden><label for="travel">Traslado de la cúpula</label><input id="travel" type="range" min="0" max="100" value="48"><output id="distance"></output></div>
   </section>
-  <footer>
-    <div id="story">
-      <button id="read" aria-haspopup="dialog"><strong id="year"></strong><span id="event"></span><i data-icon="next"></i></button>
-      <small id="capacity"></small>
-      <button id="listen" data-icon="audio" aria-pressed="false">Escuchar</button>
-      <button id="guide" data-icon="play" aria-pressed="false">Ruta</button>
+  <section class="dock" aria-label="Historia del Buesa Arena">
+    <div class="chapter">
+      <div id="era" aria-live="polite"><div id="year"></div><div class="storyname"><h2 id="event"></h2><p id="subtitle"></p></div></div>
+      <div class="chapterActions"><button id="listen" data-icon="audio" aria-pressed="false">Escuchar</button><button id="read" class="primary" data-icon="book" aria-haspopup="dialog"><span>Ver historia</span></button></div>
     </div>
-    <div id="rail"><button id="earlier" data-icon="prev" aria-label="Época anterior"></button><div id="timeline" role="group" aria-label="Épocas"></div><button id="later" data-icon="next" aria-label="Época siguiente"></button></div>
-  </footer>
-  <dialog id="modal" aria-labelledby="heading">
-    <div class="hd"><h2 id="heading"></h2><button id="close" data-icon="close" aria-label="Cerrar"></button></div>
-    <div id="panel"></div>
-  </dialog>
+    <div class="tracker"><button id="guide" class="icon" data-icon="play" aria-pressed="false" aria-label="Reproducir la evolución"></button><div id="timeline" role="group" aria-label="Épocas"></div></div>
+  </section>
+  <div id="wait"><img class="gt-logo claro" src="/logo.svg" width="189" height="35" alt="Gasteiztoria"><b>Buesa Arena</b><span>Preparando el recorrido en 3D</span></div>
   <div id="toast" role="status" hidden></div>
 </main>
+<dialog id="modal" aria-labelledby="heading"><button id="close" class="icon" data-icon="close" aria-label="Cerrar"></button><div class="kicker" id="kicker"></div><h2 id="heading"></h2><div id="panel"></div></dialog>
+<dialog id="seatDialog" aria-labelledby="seatTitle">
+  <button class="icon shut" data-icon="close" aria-label="Cerrar"></button>
+  <div class="kicker">Buesa Arena <span id="seatYear"></span></div><h2 id="seatTitle">La vista desde tu asiento</h2>
+  <div class="seatBody">
+    <svg id="seatMap" viewBox="-54 -54 108 108" role="group" aria-label="Plano de sectores"></svg>
+    <div>
+      <div class="picks"><label>Sector<select id="section"></select></label><label>Fila<select id="row"></select></label><label>Asiento<select id="number"></select></label></div>
+      <svg id="seatGrid" aria-label="Butacas del sector. Pulsa una para elegirla."></svg>
+      <p id="seatFacts" aria-live="polite"></p>
+      <div class="seatActs"><button id="fly" class="primary" data-icon="drone">Volar hasta aquí</button><button id="sit" data-icon="stands">Ver desde aquí</button><button id="onModel" data-icon="cube">Elegir en la maqueta</button></div>
+    </div>
+  </div>
+  <p id="seatNote">Los sectores son los del plano de abonados 2026/27; en épocas anteriores orientan sobre la zona equivalente. Las filas, los asientos y las vistas son aproximados.</p>
+</dialog>
+<dialog id="lightbox" aria-label="Fotografía ampliada">
+  <div class="lbTop"><b id="lightDate"></b><div><button id="natural">100 %</button><button class="icon shut" data-icon="close" aria-label="Cerrar"></button></div></div>
+  <div id="print"><img id="large" alt=""></div>
+  <div class="lbRow"><button id="photoPrev" class="icon" data-icon="prev" aria-label="Foto anterior"></button><div><h2 id="lightName"></h2><p id="lightCredit"></p></div><button id="photoNext" class="icon" data-icon="next" aria-label="Foto siguiente"></button></div>
+</dialog>
 <script src="{{recursos}}marco.js"></script>

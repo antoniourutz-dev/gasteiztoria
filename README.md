@@ -36,7 +36,7 @@ archivos históricos y las teselas de detalle conservan sus píxeles originales.
 
 ## Edificios en 3D
 
-Los modelos del Casco Viejo, Mendizorrotza y la Catedral Nueva están en `modelos3d/`, con
+Los modelos del Casco Viejo, Mendizorrotza, el Buesa Arena y la Catedral Nueva están en `modelos3d/`, con
 el código en castellano y su traducción en `eu.json`. `scripts/build_modelos.py`
 publica las páginas en los dos idiomas. Si cambia un texto en el código, hay que
 cambiarlo también en `eu.json`: si no, la publicación se detiene.
@@ -50,6 +50,11 @@ Ventana al pasado del móvil (`/ventana`) se explican en `mundo3d/README.md`.
 python3 scripts/build_local.py          # genera la web en site-output/
 python3 scripts/test_modelos.py         # comprueba modelos, enlaces y caché
 ```
+
+El entorno del Buesa Arena (árboles, edificios vecinos, ortofotos y copias ligeras del
+archivo) lo genera `scripts/buesa_entorno.py`. Su cielo es el de Mendizorrotza
+(`materia/cielo-tarde.webp`): los recursos de todos los modelos se publican juntos, así
+que dos archivos no pueden llamarse igual.
 
 Al añadir o cambiar una foto en `dist/city/photos/`, ejecuta también
 `python3 scripts/build_thumbnails.py` (requiere Pillow) para crear la copia

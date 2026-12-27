@@ -110,7 +110,7 @@ class ModelTests(unittest.TestCase):
                 const layout = makeLayout(epoch);
                 assert.equal(layout.seats.length, epoch.capacity);
                 assert.equal(new Set(layout.sections.map(s=>s.code)).size, layout.sections.length);
-                assert(layout.sections.every(s => s.rows.every(r=>r.places.length)));
+                assert(layout.sections.every(s => s.rows.every(r=>r.hueco?!r.places.length:r.places.length)));
                 assert(layout.seats.every(s => s.p.every(Number.isFinite)));
                 if(epoch.year === 2026) {
                     assert.equal(layout.levels.length,4);
