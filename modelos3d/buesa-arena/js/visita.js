@@ -29,7 +29,7 @@ function makeWorld(e){
 let current,alternate,place='tribuna',seat=null,people=false,zoom=1,yaw=0,pitch=0;
 let inmersiva=false,enTiempo=false,techo=false,mirador='tribuna',mando=[0,0],andar=0;
 let dron=null,eligiendo=false,candidata=null,paseo=null,lugar='tribuna',reloj=0;const teclas=new Set();
-let width,height,frame=0,toma=0,sello='',vuelo=null,luzDentro='partido',luzFuera='dia',route=0,timer=0,spoken=null,walking=[0,0];
+let width,height,frame=0,toma=0,sello='',vuelo=null,luzDentro='partido',luzFuera='dia',route=0,timer=0,walking=[0,0];
 const eq=(a,b)=>a&&a.e.year===+b;
 function stops(e){
   return [
@@ -262,7 +262,7 @@ function comparison(year){
   ui();
 }
 function go(y,p=place,keep=false){
-  stopVoice();dron=null;if(!eq(current,y))candidata=null;
+  dron=null;if(!eq(current,y))candidata=null;
   const e=clampYear(y),last=place;
   const former=seat;
   if(!eq(current,y))seat=null;
@@ -368,7 +368,7 @@ function barra(){
   $('byList').onclick=choose;$('noPick').onclick=()=>{eligiendo=false;candidata=null;marcar(current,null);reset();ui()};if(candidata)$('fly2').onclick=()=>volar(candidata);
 }
 function volar(s,fijo){
-  stopVoice();stopTour();
+  stopTour();
   if(quieto.matches&&fijo===undefined)return sit(s);
   visitar();enTiempo=false;const out=ultima&&fuera();if(!out){place='exterior';reset()}
   const c=out?ultima:pose(),dir=new THREE.Vector3(sin(c.yaw)*cos(c.pitch),sin(c.pitch),-cos(c.yaw)*cos(c.pitch));
@@ -438,29 +438,6 @@ function situar(x,z,h){
   if(zone&&zone!==place&&!(zone==='centro'&&['aro','banco','marcador','silla'].includes(place)&&Math.hypot(walking[0],walking[1])<.4)&&!(zone==='vip'&&place==='palco')){place=zone;setTimeout(ui)}
   const p=stop()[2];walking=[x-p[0],z-p[2],h||1e-6];
 }
-function stopVoice(){
-  if(spoken){spoken=null;speechSynthesis.cancel()}
-  press('listen',false);$('listen').innerHTML=icon('audio')+t('Escuchar','Entzun');
-}
-$('listen').hidden=!('speechSynthesis' in window&&'SpeechSynthesisUtterance' in window);
-function noVoice(){
-  story();
-  const note=document.createElement('p');
-  note.textContent=t('No hay una voz disponible en castellano en este dispositivo.','Gailu honetan ez dago euskarazko ahotsik erabilgarri.');
-  panel.prepend(note);
-}
-$('listen').onclick=()=>{
-  stopTour();if(spoken)return stopVoice();
-  const e=current.e,utter=new SpeechSynthesisUtterance(e.year+'. '+e.title+'. '+e.story);
-  utter.lang=t('es-ES','eu-ES');utter.rate=.96;
-  const voices=speechSynthesis.getVoices(),voice=voices.find(v=>v.lang===utter.lang)||voices.find(v=>v.lang.startsWith(document.documentElement.lang));
-  if(voices.length&&!voice){noVoice();return}
-  if(voice)utter.voice=voice;
-  utter.onend=()=>{if(spoken===utter)stopVoice()};
-  utter.onerror=()=>{if(spoken===utter){stopVoice();noVoice()}};
-  spoken=utter;press('listen',true);$('listen').innerHTML=icon('stop')+t('Parar','Gelditu');
-  speechSynthesis.speak(utter);
-};
 function stopTour(){
   clearTimeout(timer);timer=0;press('guide',false);$('guide').innerHTML=icon('play');pararPaseo();
 }
@@ -509,7 +486,7 @@ const palanca=e=>{const b=joy.getBoundingClientRect(),r=b.width*.32;let x=(e.cli
 joy.onpointerdown=e=>{joy.setPointerCapture(e.pointerId);palanca(e)};joy.onpointermove=e=>{if(joy.hasPointerCapture(e.pointerId))palanca(e)};
 joy.onpointerup=joy.onpointercancel=joy.onlostpointercapture=()=>{mando=[0,0];joy.firstChild.style.transform='';requestDraw()};
 addEventListener('hashchange',restore);
-addEventListener('pagehide',()=>{stopVoice();stopTour();memoria.poner('abriendo',null)});
+addEventListener('pagehide',()=>{stopTour();memoria.poner('abriendo',null)});
 addEventListener('keydown',e=>{if(e.key==='Escape'){stopTour();viewer.classList.remove('clearView')}});
 canvas.addEventListener('webglcontextlost',e=>e.preventDefault());
 canvas.addEventListener('webglcontextrestored',()=>location.reload());

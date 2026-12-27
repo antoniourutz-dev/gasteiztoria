@@ -96,6 +96,11 @@ class ModelTests(unittest.TestCase):
             for control in ('scene', 'chair', 'compare', 'timeline', 'photo', 'travel'):
                 self.assertIn(f'id="{control}"', page)
             self.assertNotIn('data-episode="31"', page)
+            self.assertEqual(page.count('src="/podcast.mjs'), 1)
+            self.assertIn('data-episode="32"', page.split('</header>')[0])
+            self.assertIn('data-episode="32"', page.split('class="dock"')[1])
+            self.assertNotIn('episodes-32-', page)
+            self.assertNotIn('speechSynthesis', build_modelos.script('buesa-arena', lang))
         src = ROOT / 'modelos3d/buesa-arena'
         js = '\n'.join((src / 'js' / f'{name}.js').read_text(encoding='utf-8')
                        for name in ('historia', 'grada'))

@@ -26,6 +26,7 @@
       <nav class="tourBar" aria-label="Controles de la visita">
         <button class="light"></button>
         <button class="fans" data-icon="people" aria-pressed="false" aria-label="Público"><span>Público</span></button>
+        <button type="button" class="baskoniaAudio" data-icon="audio" data-episode="32" title="Carácter Baskonia — Historia del Baskonia" hidden><span data-audio-action>Escuchar</span></button>
         <button id="chair2" data-icon="seat" title="Elegir una butaca y volar hasta ella"><span>Asiento</span></button>
         {{idioma}}
         <button id="allYears" data-icon="layers" title="Todas las épocas"><span>Todas las épocas</span><strong>Épocas</strong></button>
@@ -71,7 +72,7 @@
   <section class="dock" aria-label="Historia del Buesa Arena">
     <div class="chapter">
       <div id="era" aria-live="polite"><div id="year"></div><div class="storyname"><h2 id="event"></h2><p id="subtitle"></p></div></div>
-      <div class="chapterActions"><button id="listen" data-icon="audio" aria-pressed="false">Escuchar</button><button id="read" class="primary" data-icon="book" aria-haspopup="dialog"><span>Ver historia</span></button></div>
+      <div class="chapterActions"><button id="listen" type="button" class="baskoniaAudio" data-icon="audio" data-episode="32" title="Carácter Baskonia — Historia del Baskonia" hidden><span><strong lang="es">Carácter Baskonia</strong><small><span data-audio-action>Escuchar</span> · <span>Pódcast</span></small></span></button><button id="read" class="primary" data-icon="book" aria-haspopup="dialog"><span>Ver historia</span></button></div>
     </div>
     <div class="tracker"><button id="guide" class="icon" data-icon="play" aria-pressed="false" aria-label="Reproducir la evolución"></button><div id="timeline" role="group" aria-label="Épocas"></div></div>
   </section>

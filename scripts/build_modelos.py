@@ -258,7 +258,7 @@ def page(key: str, lang: str, base: str) -> str:
 <link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icono-180.png"><link rel="icon" href="/favicon.svg">
 <link rel="preload" href="/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/tokens.css"><link rel="stylesheet" href="{base}marco.css"><link rel="stylesheet" href="{base}{key}.css">
-<script src="{base}marco.js"></script>{tags}{PLAYER if key == 'mendizorrotza' else ''}{jsonld_tag(ld)}
+<script src="{base}marco.js"></script>{tags}{PLAYER if key in ('mendizorrotza', 'buesa-arena') else ''}{jsonld_tag(ld)}
 </head><body class="modelo-{key}"{m.get("body", "")}>
 <noscript><div class="reserva">{spare}</div></noscript>
 <template id="reserva">{spare}</template>

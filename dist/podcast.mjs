@@ -1,5 +1,5 @@
 // On-demand playback for two editorial collections. Tour stops stay in the 3D viewer.
-import catalogue, {specials,topics,eras} from './podcast/catalogue.mjs?v=4';
+import catalogue, {specials,topics,eras} from './podcast/catalogue.mjs?v=5';
 
 import {keepListening} from './listening.mjs';
 
@@ -225,7 +225,7 @@ async function toggle(e,at) {
   state='';
   try{
     if(change){
-      const {voiceURL}=isSpecial(e)?await import('./podcast/special-voice.mjs?v=3'):await import('./podcast/voice.mjs?v=4');
+      const {voiceURL}=isSpecial(e)?await import('./podcast/special-voice.mjs?v=3'):await import('./podcast/voice.mjs?v=5');
       if(ticket!==revision)return;
       const url=await voiceURL(isSpecial(e)?e.id:'episodes/'+pad(e.id)+'.mp3',true);
       if(ticket!==revision)return;
@@ -410,6 +410,11 @@ function renderLibrary(){
   const controls=playControls(e);
   info.append(node('small',tr('Episodio ','Atala · ')+pad(e.id)+' / '+catalogue.length+' · '+clock(e.duration)),heading,controls);
   hero.replaceChildren(info);
+  if(e.id===32){
+    const model=node('a',tr('Recorrer el Buesa Arena en 3D →','Buesa Arena 3Dn bisitatu →'),'place-from-episode');
+    model.href=tr('/es/modelos-3d/','/eu/3d-ereduak/')+'buesa-arena#2026/visita/tribuna';
+    hero.append(model);
+  }
   if(e.places.includes('estadio-mendizorrotza')){
     const model=node('a',tr('Viajar por las diez épocas de Mendizorrotza en 3D →','Ikusi Mendizorrotzako hamar garaiak 3Dn →'),'place-from-episode');
     model.href=tr('/es/modelos-3d/','/eu/3d-ereduak/')+'mendizorrotza#2026/tiempo/tribuna';
