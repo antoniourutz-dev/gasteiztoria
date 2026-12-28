@@ -1,0 +1,44 @@
+import * as T from 'three'
+import {altura,leer,sombrear,terreno} from './terreno.mjs'
+import {cielo} from './cielo.mjs'
+import {rio} from './agua.mjs'
+import {poblado} from './poblado.mjs'
+import {arboles,mieses} from './vegetacion.mjs'
+import {tropas} from './tropas.mjs'
+import {caidos,humo} from './humo.mjs'
+import {ordenes} from './ordenes.mjs'
+import {uniforms} from './comun.mjs'
+export function escenario(canvas){
+  const movil=matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>1&&innerWidth<1100
+  const renderer=new T.WebGLRenderer({canvas,antialias:!movil,powerPreference:'high-performance',stencil:false})
+  renderer.outputColorSpace=T.LinearSRGBColorSpace;renderer.toneMapping=T.NoToneMapping;renderer.autoClear=true;renderer.info.autoReset=false
+  const scene=new T.Scene(),camera=new T.PerspectiveCamera(38,1,1,90000)
+  scene.matrixWorldAutoUpdate=false
+  const world={renderer,scene,camera,ligero:movil,realismo:false,cadaCuadro:[],hora:8,escala:1}
+  world.medida=()=>{
+    const w=canvas.clientWidth||innerWidth,h=canvas.clientHeight||innerHeight
+    const p=Math.min(devicePixelRatio||1,movil?1.5:world.realismo?2:1.25)*world.escala
+    if(world.w===w&&world.h===h&&world.p===p)return
+    Object.assign(world,{w,h,p});renderer.setPixelRatio(p);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()
+  }
+  return world
+}
+export async function mundo(world,base,avance){
+  const mapa=JSON.parse(new TextDecoder().decode(await leer(base+'mapa.json',avance)))
+  world.mapa=mapa
+  world.tierra=await terreno(world,base,mapa,avance)
+  await Promise.all([poblado(world,base,avance),arboles(world,base,avance)]);mieses(world,world.tierra.general)
+  world.tropas=tropas(world,ordenes);humo(world,world.tropas);world.caidos=caidos(world,world.tropas)
+  world.cielo=cielo(world);rio(world,mapa.rio)
+  world.dibujar=(hora,reloj)=>{
+    const c=world.camera;world.medida()
+    const suelo=altura(c.position.x,c.position.z);world.alturaCam=c.position.y-suelo
+    c.near=Math.min(18,Math.max(.4,(c.position.y-suelo)*.12));c.far=95000;c.updateProjectionMatrix();c.updateMatrixWorld()
+    uniforms.uCam.value.copy(c.position);uniforms.uReloj.value=reloj
+    world.hora=hora;world.clima=world.cielo(hora);sombrear()
+    world.parches=world.tierra.actualizar(c)
+    for(const f of world.cadaCuadro)f(hora,reloj)
+    world.renderer.info.reset();world.renderer.render(world.scene,c)
+  }
+  return world
+}
