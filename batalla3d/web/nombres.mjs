@@ -1,0 +1,23 @@
+// Nombres en los dos idiomas. Los de pueblos siguen la denominación oficial actual.
+export const LUGARES=[ // castellano, euskera, x, z, peso (1 siempre, 3 solo de cerca)
+['Vitoria','Gasteiz',0,-200,0],['La Puebla de Arganzón','Argantzun',-12920,8879,1],['Subijana de Álava','Subilla Gasteiz',-8529,4351,1],['Zumelzu','Zumeltzu',-6777,4317,2],
+['Aríñez','Ariñiz',-6654,2106,1],['Zuazo','Zuhatzu',-4167,728,1],['Gomecha','Gometxa',-4846,2137,3],['Armentia','Armentia',-2457,1599,2],['Víllodas','Billoda',-9313,1559,2],
+['Nanclares','Langraiz',-11223,3284,1],['Trespuentes','Trespuentes',-9443,99,1],['Mendoza','Mendoza',-8617,-1456,1],['Margarita','Margarita',-6756,-149,1],['Lermanda','Lermanda',-5980,32,3],
+['Crispijana','Krispiña',-4814,-774,2],['Ali','Ehari',-2481,-688,2],['Asteguieta','Asteguieta',-4748,-1620,3],['Arriaga','Arriaga',-460,-2276,2],['Abechuco','Abetxuko',-1046,-3699,1],
+['Yurre','Ihurre',-2402,-3372,3],['Gobeo','Gobeo',-3573,-1923,3],['Aránguiz','Arangiz',-2297,-4656,2],['Gamarra Mayor','Gamarra Nagusia',1270,-3525,1],['Gamarra Menor','Gamarra Gutxia',2093,-4209,3],
+['Durana','Durana',2680,-4785,1],['Betoño','Betoñu',1500,-2030,3],['Elorriaga','Elorriaga',2600,-515,2],['Arcaute','Arkauti',3058,-584,3],['Zurbano','Zurbao',4551,-2752,3],
+['Berrosteguieta','Berrostegieta',-3017,3696,3],['Estarrona','Estarrona',-6145,-2041,3],['Hueto Abajo','Otobarren',-10540,-4242,3],['Retana','Erretana',2253,-6389,3]]
+export const TERRENO=[['Montes de La Puebla','Argantzungo mendiak',-10200,6250,1],['Alto de Júndiz','Jundizko gaina',-7050,1600,2],['Río Zadorra','Zadorra ibaia',-10100,1000,2],['Camino de Francia','Frantziako bidea',2900,-6000,1],['Camino de Salvatierra','Agurainerako bidea',4300,-1000,1],['Camino real de Burgos','Burgoserako errege-bidea',-11300,4700,2]]
+const EU={maransin:['Maransin','Hegoaldeko Armada'],conroux1:['Conroux, 1. brigada','Hegoaldeko Armada'],conroux2:['Conroux, 2. brigada','Hegoaldeko Armada'],darricau:['Darricau','Hegoaldeko Armada'],leval:['Leval','Hegoaldeko Armada'],villatte:['Villatte','Hegoaldeko Armada'],
+darmagnac:['Darmagnac','Erdialdeko Armada'],cassagne:['Cassagne','Erdialdeko Armada'],guardia:['Errege Guardia','Guye'],sarrut:['Sarrut','Portugalgo Armada'],menne:['Lamartinière, Menne brigada','Portugalgo Armada'],gauthier:['Lamartinière, Gauthier brigada','Portugalgo Armada'],casapalacios:['Joseren espainiarrak','Casapalacios'],
+avy:['Avyren zalditeria','Zaldizko ehiztariak'],soultcab:['Pierre Soulten zalditeria','Hegoaldeko Armada'],tilly:['Tillyren dragoiak','Hegoaldeko Armada'],treillard:['Treillarden dragoiak','Erdialdeko Armada'],digeon:['Digeonen dragoiak','Hegoaldeko Armada'],mermet:['Mermet eta Boyerren zalditeria','Portugalgo Armada'],jose:['Jose I.a eta Jourdan','Kuartel nagusia'],
+morillo:['Dibisio espainiarra','Morillo'],cadogan:['2. dibisioa, Cadogan','71., 50. eta 92.'],ocallaghan:['2. dibisioa, O’Callaghan','28., 34. eta 39.'],byng:['2. dibisioa, Byng','3., 57. eta 31.'],ashworth:['2. dibisioa, Ashworth','Portugaldarrak'],silveira:['Silveira dibisioa','Portugaldarrak'],fane:['Alten eta Faneren zalditeria','Dragoi arinak'],
+anson4:['4. dibisioa, W. Anson','27., 40. eta 48.'],skerrett:['4. dibisioa, Skerrett','7., 20. eta 23.'],stubbs:['4. dibisioa, Stubbs','Portugaldarrak'],kempt:['Dibisio Arina, Kempt','43., 95. eta ehiztariak'],vandeleur:['Dibisio Arina, Vandeleur','52., 95. eta ehiztariak'],husares:['Husarren brigada','Colquhoun Grant'],ponsonby:['Zalditeria astuna','R. Hill, Ponsonby eta D’Urban'],
+wellington:['Wellington eta Alava','Kuartel nagusia'],zarate:['Jose Ortiz de Zarate','Trespuentesko herritarra'],brisbane:['3. dibisioa, Brisbane','45., 74. eta 88.'],power:['3. dibisioa, Power','Portugaldarrak'],colville:['3. dibisioa, Colville','5., 83., 87. eta 94.'],grant7:['7. dibisioa, Grant','51., 68. eta 82.'],barnes:['7. dibisioa, Barnes eta Le Cor','6., Brunswick eta portugaldarrak'],picton:['Picton','3. dibisioa'],
+longa:['Dibisio espainiarra','Longa'],robinson:['5. dibisioa, Robinson','4., 47. eta 59.'],hay:['5. dibisioa, Hay','1., 9. eta 38.'],spry:['5. dibisioa, Spry','Portugaldarrak'],pack:['Pack brigada','Portugaldarrak'],halkett:['1. dibisioa, Halkett','Erregearen Legio Alemana'],stopford:['1. dibisioa, Guardiak','Stopford'],bradford:['Bradford brigada','Portugaldarrak'],bock:['Anson eta Bocken zalditeria','Dragoiak'],graham:['Graham','Ezkerreko hegala'],hill:['Hill','Eskuineko hegala']}
+// Rótulo corto sobre el mapa: lo que distingue a la unidad.
+const CORTO={morillo:'Morillo',longa:'Longa',casapalacios:'Casapalacios'}
+export function nombre(u,eu){
+  const [n,m]=eu&&EU[u.id]||[u.nombre,u.mando]
+  return {n,m,corto:CORTO[u.id]??(u.personaje?n:n.replace(/^.*(dibisioa|división|Ligera|Arina), /,''))}
+}

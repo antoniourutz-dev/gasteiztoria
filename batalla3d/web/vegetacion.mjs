@@ -8,12 +8,20 @@ function copas(renderer,lado){
   const hechas=[]
   for(let e=0;e<ESPECIES;e++){
     // Quejigo, encina, chopo y espino
-    const p=[],n=[],c=[],bola=new T.IcosahedronGeometry(1,0),bp=bola.attributes.position,alto=[1,.8,1,.55][e]
-    const pon=(x,y,z,k,ey,tono)=>{for(let i=0;i<bp.count;i++){const v=[bp.getX(i),bp.getY(i),bp.getZ(i)],j=.82+.36*Math.abs(Math.sin(v[0]*7.1+v[1]*5.3+x*31)*Math.cos(v[2]*6.7+y*17));p.push(x+v[0]*k*j,y+v[1]*k*ey*j,z+v[2]*k*j);n.push(...v);const o=tono*(.62+.38*(v[1]*.5+.5));c.push(o,o,o)}}
-    const N=e===2?1100:2400
-    for(let i=0;i<N;i++){
-      const a=r()*6.283,h=Math.pow(r(),.8),y=e===2?.12+h*.84:e===3?.12+h*.36:.32+h*.58,m=e===2?.115*Math.sin(Math.PI*Math.min(1,h*.85+.12)):(e===3?.30:.34)*Math.sqrt(Math.max(.02,1-Math.pow((h-.42)/.62,2))),d=Math.sqrt(r())*m
-      pon(Math.cos(a)*d,y*(e===1?.82:1),Math.sin(a)*d,(e===2?.015:.021)*(.6+r()*.9),.7,(.42+r()*.75)*(.55+.45*Math.min(1,d/(m+.001))))
+    const p=[],n=[],c=[],alto=[1,.8,1,.55][e]
+    // Hoja: dos triángulos cruzados que toman la luz de su rama.
+    const hoja3=(x,y,z,k,v,o)=>{for(let t=0;t<2;t++){const a=r()*6.283,b=r()*3.14,X=[Math.cos(a)*k,Math.sin(b)*k,Math.sin(a)*k],Y=[-Math.sin(a)*k*Math.cos(b),k*Math.cos(b)+k*.3,Math.cos(a)*k*Math.sin(b)]
+      for(const [g,h] of [[-1,-.7],[1,-.7],[0,1.1]]){p.push(x+X[0]*g+Y[0]*h,y+X[1]*g+Y[1]*h,z+X[2]*g+Y[2]*h);n.push(v[0],v[1]+.15,v[2]);c.push(o,o,o)}}}
+    // La copa es un conjunto de ramas: cada una, un racimo de hojas con su propia luz y huecos entre ellas.
+    const ramas=e===2?26:e===3?13:21,hojas=e===2?110:e===3?130:190
+    for(let q=0;q<ramas;q++){
+      const u=(q+.5)/ramas,a=q*2.399+r()*.7,h=e===2?.1+u*.86:e===3?.12+u*.34:.36+u*.5
+      const m=e===2?.075*Math.sin(Math.PI*Math.min(1,u*.8+.16)):(e===3?.24:e===1?.29:.27)*Math.sqrt(Math.max(.03,1-Math.pow((u-.38)/.68,2))),d=m*(.55+r()*.5)
+      const cx=Math.cos(a)*d,cz=Math.sin(a)*d,cy=h*(e===1?.84:1)+(r()-.5)*.05,R=(e===2?.055:e===3?.11:.125)*(.72+r()*.55),sombra=.62+.38*u
+      for(let i=0;i<hojas;i++){
+        const f=r()*6.283,w=r()*2-1,l=Math.sqrt(1-w*w),k=R*Math.pow(r(),.36),v=[Math.cos(f)*l,w,Math.sin(f)*l]
+        hoja3(cx+v[0]*k,cy+v[1]*k*.78,cz+v[2]*k,(.007+r()*.008)*(e===2?.75:1),v,(.55+r()*.6)*sombra*(.45+.55*k/R)*(.72+.28*(w*.5+.5)))
+      }
     }
     const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('normal',new T.Float32BufferAttribute(n,3));g.setAttribute('color',new T.Float32BufferAttribute(c,3))
     const tr=new T.CylinderGeometry(.018,.03,.5,6).toNonIndexed();tr.translate(0,.25,0);hechas.push([g,tr,alto])
@@ -72,6 +80,17 @@ void main(){float y=alt(iA.xy),R=iA.z*1.1;vec3 o=vec3(iA.x,y+iA.z*.5,iA.y),v=uCa
     g.instanceCount=k;a.clearUpdateRanges();a.addUpdateRange(0,k*4);a.needsUpdate=true;m.visible=k>0;world.arbolesVistos=k
   })
 }
+// Donde hubo caminos, carros o combate no queda mies en pie.
+export function pisar(world){
+  const w=world.ligero?1024:2048,h=w*5/6,k=w/24576,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d')
+  const X=v=>(v-X0)*k,Z=v=>(v-Z0)*k
+  x.fillStyle='#000';x.fillRect(0,0,w,h);x.lineCap=x.lineJoin='round'
+  const via=(p,m)=>{x.lineWidth=Math.max(1,m*k);x.beginPath();p.forEach((q,i)=>x[i?'lineTo':'moveTo'](X(q[0]),Z(q[1])));x.stroke()}
+  x.strokeStyle='#fff';for(const p of Object.values(world.mapa.caminos))via(p,15)
+  x.fillStyle='rgba(255,255,255,.5)';for(const [px,pz] of world.convoy)x.fillRect(X(px)-.8,Z(pz)-.8,1.6,1.6)
+  x.fillStyle='rgba(255,255,255,.34)';const d=world.caidos;for(let i=0;i<d.length;i+=4){x.beginPath();x.arc(X(d[i]),Z(d[i+1]),18*k,0,7);x.fill()}
+  const t=new T.CanvasTexture(c);t.colorSpace=T.NoColorSpace;t.flipY=false;t.generateMipmaps=false;t.minFilter=T.LinearFilter;world.pisado.value=t
+}
 export function mieses(world,general){
   const {scene,ligero}=world,L=ligero?70:130,PASO=ligero?1.7:1.15,c=document.createElement('canvas');c.width=256;c.height=128;const x=c.getContext('2d')
   // Dos matas: espigas y hierba.
@@ -83,11 +102,11 @@ export function mieses(world,general){
   const t=new T.CanvasTexture(c);t.colorSpace=T.NoColorSpace;t.anisotropy=4
   const g=new T.InstancedBufferGeometry(),p=[],uv=[],ix=[];[0,1.05,2.1].forEach((a,i)=>{const u=Math.cos(a)*.75,w=Math.sin(a)*.75;p.push(-u,0,-w,u,0,w,u,1,w,-u,1,-w);uv.push(0,0,1,0,1,1,0,1);ix.push(...[0,1,2,0,2,3].map(v=>v+i*4))})
   g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(ix);g.instanceCount=L*L
-  const m=new T.Mesh(g,material({side:T.DoubleSide,uniforms:{uMapa:{value:general},uTex:{value:t}},vertex:GLSL.alt+GLSL.azar+`uniform sampler2D uMapa;uniform vec3 uCam;uniform float uReloj;out vec2 vU;out vec3 vP,vC;
+  const m=new T.Mesh(g,material({side:T.DoubleSide,uniforms:{uMapa:{value:general},uTex:{value:t},uPisado:world.pisado},vertex:GLSL.alt+GLSL.azar+`uniform sampler2D uMapa,uPisado;uniform vec3 uCam;uniform float uReloj;out vec2 vU;out vec3 vP,vC;
 void main(){float n=float(gl_InstanceID);vec2 c=vec2(mod(n,${L}.),floor(n/${L}.))-${L/2}.;vec2 k=floor(uCam.xz/${PASO})+c;vec2 q=(k+vec2(azar2(k),azar2(k+77.3)))*${PASO};
   float d=distance(q,uCam.xz),R=${(L*PASO/2).toFixed(1)};gl_Position=vec4(2.,2.,2.,1.);float y=alt(q);if(d>R||uCam.y-y>70.)return;
   vec3 col=textureLod(uMapa,(q-ORI)/vec2(24576.,20480.),0.).rgb;float se=max(col.r,max(col.g,col.b))-min(col.r,min(col.g,col.b)),oro=smoothstep(-.02,.05,col.r-col.g);
-  if(se<.14)return;float az=azar2(k+31.7);
+  if(se<.14||textureLod(uPisado,(q-ORI)/vec2(24576.,20480.),0.).r>.2+.5*azar2(k+9.1))return;float az=azar2(k+31.7);
   float h=mix(.34,.82,oro)*(.7+.5*az)*(1.-smoothstep(R*.6,R,d));if(oro<.5&&az<.35)return;
   float a=az*6.28,ca=cos(a),sa=sin(a);vec3 b=vec3(position.x*ca-position.z*sa,position.y*h,position.x*sa+position.z*ca);
   float w=(sin(uReloj*1.7+q.x*.11+q.y*.07)+.5*sin(uReloj*3.1+q.x*.31))*.09*position.y*h;b.xz+=vec2(w,w*.5);

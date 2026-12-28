@@ -3,7 +3,7 @@ import {altura,leer,sombrear,terreno} from './terreno.mjs'
 import {cielo} from './cielo.mjs'
 import {rio} from './agua.mjs'
 import {poblado} from './poblado.mjs'
-import {arboles,mieses} from './vegetacion.mjs'
+import {arboles,mieses,pisar} from './vegetacion.mjs'
 import {tropas} from './tropas.mjs'
 import {caidos,humo} from './humo.mjs'
 import {ordenes} from './ordenes.mjs'
@@ -27,8 +27,8 @@ export async function mundo(world,base,avance){
   const mapa=JSON.parse(new TextDecoder().decode(await leer(base+'mapa.json',avance)))
   world.mapa=mapa
   world.tierra=await terreno(world,base,mapa,avance)
-  await Promise.all([poblado(world,base,avance),arboles(world,base,avance)]);mieses(world,world.tierra.general)
-  world.tropas=tropas(world,ordenes);humo(world,world.tropas);world.caidos=caidos(world,world.tropas)
+  await Promise.all([poblado(world,base,avance),arboles(world,base,avance)]);world.pisado={value:null};mieses(world,world.tierra.general)
+  world.tropas=tropas(world,ordenes);humo(world,world.tropas);world.caidos=caidos(world,world.tropas);pisar(world)
   world.cielo=cielo(world);rio(world,mapa.rio)
   world.dibujar=(hora,reloj)=>{
     const c=world.camera;world.medida()

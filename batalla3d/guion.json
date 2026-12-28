@@ -1,131 +1,1461 @@
 {
-  "titulo": {"es": "La batalla de Vitoria", "eu": "Gasteizko gudua"},
-  "fecha": {"es": "21 de junio de 1813", "eu": "1813ko ekainaren 21a"},
-  "capitulos": [
-    {"id": "convoy", "nombre": {"es": "La última noche de un rey", "eu": "Errege baten azken gaua"}, "planos": [
-      {"id": "convoy-1", "hora": [4.55, 4.9], "camara": [[1500, 900, 260, 200, -300, 30], [700, 420, 150, 60, -320, 20]], "fov": [40, 36],
-       "es": "Vitoria, madrugada del 21 de junio de 1813. Ha llovido toda la noche. En una ciudad de unos 6.500 vecinos duerme, o lo intenta, la corte de José Bonaparte.",
-       "eu": "Gasteiz, 1813ko ekainaren 21eko goizaldea. Gau osoan egin du euria. 6.500 biztanle inguruko hirian lo dago, edo hala saiatzen da, Jose Bonaparteren gortea."},
-      {"id": "convoy-2", "hora": [4.9, 5.15], "camara": [[640, 120, 16, 900, -80, 3], [1450, -20, 12, 1750, -230, 3]], "fov": [42, 38],
-       "es": "Junto al camino de Francia esperan unos tres mil carruajes: archivos, familias, la paga del ejército y cientos de cuadros sacados de los palacios de España.",
-       "eu": "Frantziako bidearen ondoan hiru mila ibilgailu inguru daude zain: artxiboak, familiak, armadaren soldata eta Espainiako jauregietatik ateratako ehunka koadro."},
-      {"id": "convoy-3", "hora": [5.15, 5.6], "camara": [[-900, 700, 320, -4000, 900, 0], [-2300, 1100, 420, -8000, 2000, 0]], "fov": [40, 40],
-       "es": "José ha gobernado cinco años un país en guerra. Ahora se retira hacia la frontera, y en la llanada alavesa decide detenerse.",
-       "eu": "Josek bost urte daramatza gerran dagoen herrialde bat gobernatzen. Orain mugarantz ari da atzera egiten, eta Arabako lautadan gelditzea erabaki du."}
-    ]},
-    {"id": "llanada", "nombre": {"es": "El campo de batalla", "eu": "Gudu-zelaia"}, "planos": [
-      {"id": "llanada-1", "hora": [5.8, 6.4], "camara": [[-14300, 7300, 620, -8000, 2500, 0], [-12600, 3900, 760, -6000, 0, 0]], "fov": [42, 42], "etiquetas": "lugares",
-       "es": "Esta es la llanada en 1813: trigales, dehesas y aldeas de piedra. El Zadorra la cruza en curvas y solo se pasa cómodo por sus puentes.",
-       "eu": "Hau da lautada 1813an: garisoroak, larreak eta harrizko herrixkak. Zadorrak bihurguneka zeharkatzen du, eta zubietatik bakarrik igarotzen da eroso."},
-      {"id": "llanada-2", "hora": [6.4, 7.0], "camara": [[-10800, 3300, 330, -7600, 2200, 0], [-9300, 3300, 260, -6500, 1900, 0]], "fov": [40, 38], "etiquetas": "unidades",
-       "es": "El mariscal Jourdan, enfermo, coloca al ejército de Gazan entre el río y los montes de La Puebla. Detrás, en segunda línea, las divisiones de D’Erlon.",
-       "eu": "Jourdan mariskalak, gaixorik, ibaiaren eta Argantzungo mendien artean jarri du Gazanen armada. Atzean, bigarren lerroan, D’Erlonen dibisioak."},
-      {"id": "llanada-3", "hora": [7.0, 7.5], "camara": [[-2300, -6300, 520, 300, -2500, 0], [200, -6900, 480, 1500, -3000, 0]], "fov": [42, 40], "etiquetas": "unidades",
-       "es": "Al norte, las tropas de Reille cubren los puentes de Arriaga, Gamarra y Durana. Si caen, el camino de Francia queda cortado.",
-       "eu": "Iparraldean, Reilleren tropek Arriaga, Gamarra eta Duranako zubiak zaintzen dituzte. Galtzen badira, Frantziako bidea moztuta geratuko da."},
-      {"id": "llanada-4", "hora": [7.5, 7.95], "camara": [[-16100, 5200, 900, -9500, 1500, 0], [-15400, 3600, 1100, -7000, 0, 0]], "fov": [44, 44], "etiquetas": "unidades",
-       "es": "Enfrente, unos ochenta mil británicos, portugueses y españoles. Wellington los divide en cuatro columnas que van a golpear a la vez en veinte kilómetros.",
-       "eu": "Aurrean, laurogei mila bat britainiar, portugaldar eta espainiar. Wellingtonek lau zutabetan banatu ditu, hogei kilometroko eremuan aldi berean jotzeko."}
-    ]},
-    {"id": "puebla", "nombre": {"es": "Los montes de La Puebla", "eu": "Argantzungo mendiak"}, "planos": [
-      {"id": "puebla-1", "hora": [8.0, 8.35], "camara": [[-12950, 8350, 26, -12420, 7500, 30], [-12800, 7900, 34, -12250, 7050, 40]], "fov": [40, 36], "etiquetas": "unidades", "sigue": "morillo",
-       "es": "Hacia las ocho, la división española de Pablo Morillo deja el camino en La Puebla de Arganzón y empieza a trepar por la ladera.",
-       "eu": "Zortziak aldera, Pablo Morilloren dibisio espainiarrak bidea utzi eta mendi-hegalean gora hasi da Argantzunen."},
-      {"id": "puebla-2", "hora": [8.75, 9.4], "camara": [[-11900, 7150, 180, -11300, 6300, 0], [-10900, 6900, 150, -9900, 6100, 0]], "fov": [38, 36], "etiquetas": "unidades",
-       "es": "Suben cuatro mil quinientos hombres. Arriba choca con ellos la división de Maransin, y José comprende tarde que el ataque va en serio.",
-       "eu": "Lau mila eta bostehun gizon doaz gora. Goian Maransinen dibisioak egin die aurre, eta Josek berandu ulertu du erasoa benetakoa dela."},
-      {"id": "puebla-3", "hora": [10.9, 11.15], "camara": [[-9700, 5550, 12, -9250, 5800, 6], [-9500, 5480, 20, -9000, 5850, 6]], "fov": [40, 36], "etiquetas": "unidades",
-       "es": "Morillo cae herido y no abandona el campo. Los escoceses del 71.º suben a apoyarlo y pierden a su coronel, Henry Cadogan, que pide morir viendo la batalla.",
-       "eu": "Morillo zaurituta erori da, baina ez du zelaia utzi. 71.eko eskoziarrak igo dira laguntzera, eta Henry Cadogan koronela galdu dute; gudua ikusiz hiltzeko eskatu du."},
-      {"id": "puebla-4", "hora": [11.5, 12.05], "camara": [[-9500, 3700, 110, -8400, 4400, 0], [-9100, 3500, 90, -8250, 4500, 0]], "fov": [38, 34], "etiquetas": "unidades",
-       "es": "Abajo, la brigada de O’Callaghan toma Subijana de Álava. Los franceses contraatacan una y otra vez, y van sacando reservas del centro.",
-       "eu": "Behean, O’Callaghanen brigadak Subilla Gasteiz hartu du. Frantsesek behin eta berriz egin dute kontraerasoa, eta erdialdeko erreserbak ateratzen ari dira."}
-    ]},
-    {"id": "campesino", "nombre": {"es": "El vecino de Trespuentes", "eu": "Trespuentesko herritarra"}, "planos": [
-      {"id": "campesino-1", "hora": [11.45, 11.75], "camara": [[-10150, 2000, 40, -9950, 1300, 0], [-10300, 1500, 60, -10100, 700, 0]], "fov": [38, 36], "etiquetas": "unidades",
-       "es": "En el centro, Wellington espera noticias. Un vecino de Trespuentes, José Ortiz de Zárate, le avisa de que el puente de su pueblo está sin defensa.",
-       "eu": "Erdian, Wellington berrien zain dago. Trespuentesko herritar batek, Jose Ortiz de Zaratek, jakinarazi dio bere herriko zubia inork zaindu gabe dagoela."},
-      {"id": "campesino-2", "hora": [11.98, 12.12], "camara": [[-9620, 330, 20, -9480, 270, 5], [-9560, 390, 11, -9440, 290, 4]], "fov": [42, 38], "etiquetas": "personas",
-       "es": "Él mismo guía a la brigada ligera de Kempt. Corren con el arma cargada y cruzan sin que nadie dispare. Ya hay aliados al otro lado del río.",
-       "eu": "Berak gidatu du Kempten brigada arina. Arma kargatuta doaz korrika, eta inork tirorik egin gabe igaro dute zubia. Aliatuak ibaiaren beste aldean daude."},
-      {"id": "campesino-3", "hora": [12.2, 12.45], "camara": [[-9330, 760, 16, -8900, 650, 8], [-9450, 900, 60, -7900, 1400, 20]], "fov": [40, 38], "etiquetas": "personas",
-       "es": "Desde la altura de Júndiz responde la artillería. Una bala de cañón mata a Ortiz de Zárate poco después de haber abierto la puerta de la batalla.",
-       "eu": "Jundizko goialdetik artilleriak erantzun du. Kanoi-bala batek Ortiz de Zarate hil du, guduaren atea ireki eta handik gutxira."}
-    ]},
-    {"id": "gamarra", "nombre": {"es": "El puente de Gamarra", "eu": "Gamarrako zubia"}, "planos": [
-      {"id": "gamarra-1", "hora": [11.9, 12.6], "camara": [[-2700, -6100, 420, 300, -4300, 0], [-1300, -5900, 330, 1500, -4200, 0]], "fov": [42, 40], "etiquetas": "unidades",
-       "es": "Al norte aparece Graham con veinte mil hombres. Su misión es cortar la retirada, y lleva delante a la división de Francisco de Longa.",
-       "eu": "Iparraldean Graham agertu da hogei mila gizonekin. Erretreta moztea du eginkizun, eta Francisco Longaren dibisioa darama aurretik."},
-      {"id": "gamarra-2", "hora": [13.05, 13.16], "camara": [[1000, -3720, 22, 1220, -3400, 3], [1080, -3600, 14, 1240, -3300, 3]], "fov": [42, 36], "etiquetas": "unidades",
-       "es": "La brigada de Robinson entra en Gamarra Mayor a paso de carga y sin disparar un tiro. Toma el pueblo y tres cañones.",
-       "eu": "Robinsonen brigada Gamarra Nagusian sartu da eraso-pausoan, tirorik egin gabe. Herria eta hiru kanoi hartu ditu."},
-      {"id": "gamarra-3", "hora": [13.7, 14.1], "camara": [[1420, -3420, 20, 1230, -3240, 2], [1500, -3250, 34, 1230, -3200, 2]], "fov": [40, 36], "etiquetas": "unidades",
-       "es": "Pero el puente no cae. Durante horas se gana y se pierde sobre los mismos metros de piedra. Es el combate más sangriento del día.",
-       "eu": "Baina zubia ez da erori. Orduetan irabazi eta galdu egin da harrizko metro berberetan. Eguneko borrokarik odoltsuena da."},
-      {"id": "gamarra-4", "hora": [14.1, 14.5], "camara": [[2050, -5700, 160, 2650, -4500, 0], [2300, -5500, 120, 2750, -4000, 0]], "fov": [40, 36], "etiquetas": "unidades",
-       "es": "Más arriba, Longa toma Durana. Luchan españoles contra españoles, los suyos y los del rey José. El camino real a Francia está cortado.",
-       "eu": "Gorago, Longak Durana hartu du. Espainiarrak espainiarren aurka ari dira, bereak eta Jose erregearenak. Frantziarako errege-bidea moztuta dago."}
-    ]},
-    {"id": "centro", "nombre": {"es": "Se hunde el centro", "eu": "Erdialdea hondoratu da"}, "planos": [
-      {"id": "centro-1", "hora": [13.95, 14.2], "camara": [[-8650, -650, 60, -8350, -100, 0], [-8480, -330, 26, -8240, 60, 2]], "fov": [40, 38], "etiquetas": "unidades",
-       "es": "La niebla ha retrasado a Dalhousie. Thomas Picton, con levita azul y sombrero de copa, no espera más y lanza a la Tercera División por el puente de Mendoza.",
-       "eu": "Lainoak Dalhousie atzeratu du. Thomas Pictonek, lebita urdinez eta kapela garaiz, ez du gehiago itxaron eta Hirugarren Dibisioa Mendozako zubitik bidali du."},
-      {"id": "centro-2", "hora": [14.4, 15.0], "camara": [[-9900, 1100, 480, -8000, 1500, 0], [-9400, 2100, 420, -7300, 1700, 0]], "fov": [42, 40], "etiquetas": "unidades",
-       "es": "Los franceses del centro quedan atacados de frente y de costado. La Cuarta División cruza por Nanclares, y José ordena retroceder.",
-       "eu": "Erdialdeko frantsesak aurretik eta saihetsetik daude erasopean. Laugarren Dibisioak Langraizetik igaro du ibaia, eta Josek atzera egiteko agindu du."},
-      {"id": "centro-3", "hora": [15.35, 15.7], "camara": [[-7150, 1640, 9, -6750, 1950, 4], [-7050, 1560, 20, -6600, 2050, 4]], "fov": [40, 36], "etiquetas": "unidades",
-       "es": "Aríñez se pelea casa por casa. En estas mismas cuestas, según la tradición, ya habían combatido caballeros ingleses en 1367.",
-       "eu": "Ariñizen etxez etxe ari dira borrokan. Tradizioaren arabera, malda hauetan bertan aritu ziren zaldun ingelesak ere 1367an."},
-      {"id": "centro-4", "hora": [15.5, 15.95], "camara": [[-7500, -500, 90, -6650, 80, 0], [-7100, -650, 70, -6450, 150, 0]], "fov": [38, 36], "etiquetas": "unidades",
-       "es": "En Margarita y Lermanda resisten las divisiones de D’Erlon. Cuando ceden, toda la línea francesa se echa atrás, hacia Zuazo.",
-       "eu": "Margaritan eta Lermandan D’Erlonen dibisioek eutsi diote. Amore eman dutenean, lerro frantses osoak egin du atzera, Zuhatzu aldera."}
-    ]},
-    {"id": "canones", "nombre": {"es": "Ciento cincuenta cañones", "eu": "Ehun eta berrogeita hamar kanoi"}, "planos": [
-      {"id": "canones-1", "hora": [16.7, 17.0], "camara": [[-5400, 3300, 330, -4900, 1200, 0], [-4700, 3000, 280, -4700, 700, 0]], "fov": [42, 40], "etiquetas": "unidades",
-       "es": "Hacia las cinco, los dos ejércitos juntan sus cañones entre Júndiz y Zuazo. Es el mayor duelo de artillería de toda la guerra en la península.",
-       "eu": "Bostak aldera, bi armadek kanoiak bildu dituzte Jundiz eta Zuhatzu artean. Penintsulako gerra osoko artilleria-duelurik handiena da."},
-      {"id": "canones-2", "hora": [17.02, 17.08], "camara": [[-4335, 1220, 7, -4470, 1000, 2], [-4325, 1080, 5, -4500, 860, 2]], "fov": [44, 40], "etiquetas": "",
-       "es": "El humo tapa la llanada. El estruendo, cuentan, se oye a decenas de kilómetros.",
-       "eu": "Keak lautada estali du. Burrunba, diotenez, hamarnaka kilometrora entzun da."},
-      {"id": "canones-3", "hora": [17.1, 17.45], "camara": [[-6000, 1100, 150, -4800, 700, 0], [-5600, 900, 110, -4300, 500, 0]], "fov": [40, 38], "etiquetas": "unidades",
-       "es": "La infantería aliada avanza bajo el fuego. En la izquierda francesa, Gazan se retira sin sostener a sus vecinos y abre un hueco imposible de cerrar.",
-       "eu": "Infanteria aliatuak aurrera egin du suaren azpian. Frantsesen ezkerraldean, Gazanek alboko tropei eutsi gabe egin du atzera, eta ezin itxizko zuloa utzi du."}
-    ]},
-    {"id": "desbandada", "nombre": {"es": "La desbandada", "eu": "Ihesaldia"}, "planos": [
-      {"id": "desbandada-1", "hora": [17.35, 17.7], "camara": [[-2900, -420, 60, -2480, -680, 10], [-2750, -1000, 90, -2400, -600, 6]], "fov": [40, 38], "etiquetas": "personas",
-       "es": "Desde el campanario de Ali, José ve hundirse su ejército. A las cinco y media ordena la retirada general por el único camino libre, el de Salvatierra.",
-       "eu": "Ehariko kanpandorretik, Josek bere armada hondoratzen ikusi du. Bost eta erdietan erretreta orokorra agindu du libre dagoen bide bakarretik, Agurainekotik."},
-      {"id": "desbandada-2", "hora": [18.05, 18.5], "camara": [[-1500, 1150, 240, -300, 0, 0], [-300, 1050, 220, 600, -100, 0]], "fov": [42, 40], "etiquetas": "unidades",
-       "es": "Pero allí está el convoy, atascado en el barro. Cañones, coches y soldados se amontonan a las puertas de Vitoria, y el ejército se deshace.",
-       "eu": "Baina han dago konboia, lokatzetan trabatuta. Kanoiak, kotxeak eta soldaduak pilatu egin dira Gasteizko ateetan, eta armada desegin egin da."},
-      {"id": "desbandada-3", "hora": [18.75, 18.95], "camara": [[-250, -1150, 45, 300, -900, 2], [350, -1250, 34, 1000, -800, 2]], "fov": [42, 38], "etiquetas": "unidades",
-       "es": "Los húsares británicos entran al galope. José salta de su carruaje y huye a caballo. Deja dentro su sable, sus cartas y hasta un orinal de plata.",
-       "eu": "Husar britainiarrak lauhazka sartu dira. Josek kotxetik salto egin eta zaldiz egin du ihes. Barruan utzi ditu sablea, gutunak eta zilarrezko pixontzi bat ere."},
-      {"id": "desbandada-4", "hora": [18.95, 19.25], "camara": [[1900, -4300, 200, 1300, -3000, 0], [2300, -3600, 180, 2200, -1900, 0]], "fov": [42, 40], "etiquetas": "unidades",
-       "es": "Solo Reille se retira en orden. Su resistencia en Gamarra y Betoño da al rey el tiempo justo para escapar.",
-       "eu": "Reillek bakarrik egin du atzera ordenan. Gamarran eta Betoñun eutsi izanak eman dio erregeari ihes egiteko denbora."}
-    ]},
-    {"id": "ciudad", "nombre": {"es": "La ciudad y el botín", "eu": "Hiria eta harrapakina"}, "planos": [
-      {"id": "ciudad-1", "hora": [19.3, 19.6], "camara": [[-650, 350, 110, 0, -200, 15], [-480, -50, 90, 30, -330, 20]], "fov": [40, 36], "etiquetas": "personas",
-       "es": "Miguel Ricardo de Álava, vitoriano y ayudante de Wellington, entra con la caballería y manda cerrar las puertas. Libra a su ciudad del saqueo.",
-       "eu": "Miguel Ricardo Alava gasteiztarra, Wellingtonen laguntzailea, zalditeriarekin sartu da eta ateak ixteko agindu du. Bere hiria arpilatzetik salbatu du."},
-      {"id": "ciudad-2", "hora": [19.7, 20.0], "camara": [[950, 70, 13, 1350, -160, 2], [1500, -80, 10, 1900, -290, 2]], "fov": [42, 38], "etiquetas": "",
-       "es": "Fuera, el convoy queda a merced de todos. Soldados y paisanos revientan arcas a la luz de las antorchas, y las monedas ruedan por el barro.",
-       "eu": "Kanpoan, konboia guztien esku geratu da. Soldaduek eta herritarrek kutxak lehertu dituzte zuzien argitan, eta txanponak lokatzetan dabiltza biraka."},
-      {"id": "ciudad-3", "hora": [20.0, 20.3], "camara": [[2100, 250, 60, 1500, -200, 0], [2700, 500, 130, 900, -200, 0]], "fov": [40, 38], "etiquetas": "",
-       "es": "El ejército francés pierde casi toda su artillería, más de cuatrocientos carros de munición y el bastón de mando del mariscal Jourdan.",
-       "eu": "Armada frantsesak artilleria ia osoa, munizioz betetako laurehun gurditik gora eta Jourdan mariskalaren aginte-makila galdu ditu."}
-    ]},
-    {"id": "despues", "nombre": {"es": "Después de la batalla", "eu": "Guduaren ondoren"}, "planos": [
-      {"id": "despues-1", "hora": [19.5, 19.62], "camara": [[-7050, 1420, 7, -6850, 1750, 0], [-6950, 1560, 5, -6650, 1900, 0]], "fov": [42, 38], "etiquetas": "",
-       "es": "En doce horas de combate hay unos 12.900 muertos, heridos y desaparecidos. Cada figura caída que ves representa a una persona del parte de bajas.",
-       "eu": "Hamabi orduko borrokan 12.900 hildako, zauritu eta desagertu inguru izan dira. Ikusten duzun eroritako irudi bakoitza galeren txosteneko pertsona bat da."},
-      {"id": "despues-2", "hora": [19.62, 19.8], "camara": [[-7400, 900, 90, -5500, 1500, 0], [-8200, 300, 420, -3500, 900, 0]], "fov": [40, 42], "etiquetas": "lugares",
-       "es": "La noticia recorre Europa. Austria se une a la guerra contra Napoleón y Beethoven estrena en Viena una sinfonía dedicada a la victoria de Vitoria.",
-       "eu": "Berria Europa osoan zabaldu da. Austria Napoleonen aurkako gerran sartu da, eta Beethovenek Gasteizko garaipenari eskainitako sinfonia estreinatu du Vienan."},
-      {"id": "despues-3", "hora": [19.85, 20.15], "camara": [[-1500, 1200, 330, 20, -250, 0], [-900, 1700, 620, 200, -700, 0]], "fov": [40, 40], "etiquetas": "",
-       "es": "El dominio de José Bonaparte en España acabó aquí. Desde 1917 lo recuerda el monumento de la plaza de la Virgen Blanca, y la llanada guarda el resto.",
-       "eu": "Jose Bonaparteren agintea Espainian hementxe amaitu zen. 1917az geroztik Andre Maria Zuriaren plazako monumentuak gogorarazten du, eta lautadak gordetzen du gainerakoa."}
-    ]}
-  ]
+ "titulo": {
+  "es": "La batalla de Vitoria",
+  "eu": "Gasteizko gudua"
+ },
+ "fecha": {
+  "es": "21 de junio de 1813",
+  "eu": "1813ko ekainaren 21a"
+ },
+ "capitulos": [
+  {
+   "id": "convoy",
+   "nombre": {
+    "es": "La última noche de un rey",
+    "eu": "Errege baten azken gaua"
+   },
+   "planos": [
+    {
+     "id": "convoy-1",
+     "hora": [
+      4.62,
+      4.7
+     ],
+     "camara": [
+      [
+       1500,
+       900,
+       260,
+       200,
+       -300,
+       30
+      ],
+      [
+       700,
+       420,
+       150,
+       60,
+       -320,
+       20
+      ]
+     ],
+     "fov": [
+      40,
+      36
+     ],
+     "es": "Vitoria, madrugada del 21 de junio de 1813. Ha llovido toda la noche. En una ciudad de unos 6.500 vecinos duerme, o lo intenta, la corte de José Bonaparte.",
+     "eu": "Gasteiz, 1813ko ekainaren 21eko goizaldea. Gau osoan egin du euria. 6.500 biztanle inguruko hirian lo dago, edo hala saiatzen da, Jose Bonaparteren gortea."
+    },
+    {
+     "id": "convoy-2",
+     "hora": [
+      4.97,
+      4.974
+     ],
+     "camara": [
+      {
+       "via": "salvatierra",
+       "s": 640,
+       "c": [
+        -26,
+        -7,
+        2.6
+       ],
+       "m": [
+        40,
+        3,
+        2.2
+       ]
+      },
+      {
+       "via": "salvatierra",
+       "s": 700,
+       "c": [
+        -20,
+        -5,
+        3.4
+       ],
+       "m": [
+        50,
+        4,
+        2.4
+       ]
+      }
+     ],
+     "fov": [
+      42,
+      38
+     ],
+     "es": "A las puertas de la ciudad esperan unos tres mil carruajes: archivos, familias, la paga del ejército y cientos de cuadros sacados de los palacios de España.",
+     "eu": "Hiriko ateetan hiru mila ibilgailu inguru daude zain: artxiboak, familiak, armadaren soldata eta Espainiako jauregietatik ateratako ehunka koadro."
+    },
+    {
+     "id": "convoy-3",
+     "hora": [
+      5.15,
+      5.6
+     ],
+     "camara": [
+      [
+       -900,
+       700,
+       320,
+       -4000,
+       900,
+       0
+      ],
+      [
+       -2300,
+       1100,
+       420,
+       -8000,
+       2000,
+       0
+      ]
+     ],
+     "fov": [
+      40,
+      40
+     ],
+     "es": "José ha gobernado cinco años un país en guerra. Ahora se retira hacia la frontera, y en la llanada alavesa decide detenerse.",
+     "eu": "Josek bost urte daramatza gerran dagoen herrialde bat gobernatzen. Orain mugarantz ari da atzera egiten, eta Arabako lautadan gelditzea erabaki du."
+    }
+   ]
+  },
+  {
+   "id": "llanada",
+   "nombre": {
+    "es": "El campo de batalla",
+    "eu": "Gudu-zelaia"
+   },
+   "planos": [
+    {
+     "id": "llanada-1",
+     "hora": [
+      5.8,
+      6.4
+     ],
+     "camara": [
+      [
+       -14300,
+       7300,
+       620,
+       -8000,
+       2500,
+       0
+      ],
+      [
+       -12600,
+       3900,
+       760,
+       -6000,
+       0,
+       0
+      ]
+     ],
+     "fov": [
+      42,
+      42
+     ],
+     "etiquetas": "lugares",
+     "es": "Esta es la llanada en 1813: trigales, dehesas y aldeas de piedra. El Zadorra la cruza en curvas y solo se pasa cómodo por sus puentes.",
+     "eu": "Hau da lautada 1813an: garisoroak, larreak eta harrizko herrixkak. Zadorrak bihurguneka zeharkatzen du, eta zubietatik bakarrik igarotzen da eroso."
+    },
+    {
+     "id": "llanada-2",
+     "hora": [
+      6.4,
+      7.0
+     ],
+     "camara": [
+      [
+       -10800,
+       3300,
+       330,
+       -7600,
+       2200,
+       0
+      ],
+      [
+       -9300,
+       3300,
+       260,
+       -6500,
+       1900,
+       0
+      ]
+     ],
+     "fov": [
+      40,
+      38
+     ],
+     "etiquetas": "unidades",
+     "es": "El mariscal Jourdan, enfermo, coloca al ejército de Gazan entre el río y los montes de La Puebla. Detrás, en segunda línea, las divisiones de D’Erlon.",
+     "eu": "Jourdan mariskalak, gaixorik, ibaiaren eta Argantzungo mendien artean jarri du Gazanen armada. Atzean, bigarren lerroan, D’Erlonen dibisioak."
+    },
+    {
+     "id": "llanada-3",
+     "hora": [
+      7.0,
+      7.5
+     ],
+     "camara": [
+      [
+       -2300,
+       -6300,
+       520,
+       300,
+       -2500,
+       0
+      ],
+      [
+       200,
+       -6900,
+       480,
+       1500,
+       -3000,
+       0
+      ]
+     ],
+     "fov": [
+      42,
+      40
+     ],
+     "etiquetas": "unidades",
+     "es": "Al norte, las tropas de Reille cubren los puentes de Arriaga, Gamarra y Durana. Si caen, el camino de Francia queda cortado.",
+     "eu": "Iparraldean, Reilleren tropek Arriaga, Gamarra eta Duranako zubiak zaintzen dituzte. Galtzen badira, Frantziako bidea moztuta geratuko da."
+    },
+    {
+     "id": "llanada-4",
+     "hora": [
+      7.5,
+      7.95
+     ],
+     "camara": [
+      [
+       -16100,
+       5200,
+       900,
+       -9500,
+       1500,
+       0
+      ],
+      [
+       -15400,
+       3600,
+       1100,
+       -7000,
+       0,
+       0
+      ]
+     ],
+     "fov": [
+      44,
+      44
+     ],
+     "etiquetas": "unidades",
+     "es": "Enfrente, unos ochenta mil británicos, portugueses y españoles. Wellington los divide en cuatro columnas que van a golpear a la vez en veinte kilómetros.",
+     "eu": "Aurrean, laurogei mila bat britainiar, portugaldar eta espainiar. Wellingtonek lau zutabetan banatu ditu, hogei kilometroko eremuan aldi berean jotzeko.",
+     "flechas": [
+      [
+       "morillo",
+       7.6,
+       9.6
+      ],
+      [
+       "kempt",
+       6.4,
+       9.6
+      ],
+      [
+       "brisbane",
+       9,
+       11.6
+      ],
+      [
+       "robinson",
+       10.3,
+       12.6
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "puebla",
+   "nombre": {
+    "es": "Los montes de La Puebla",
+    "eu": "Argantzungo mendiak"
+   },
+   "planos": [
+    {
+     "id": "puebla-1",
+     "hora": [
+      7.95,
+      7.955
+     ],
+     "camara": [
+      {
+       "u": "morillo",
+       "c": [
+        46,
+        15,
+        2.4
+       ],
+       "m": [
+        -20,
+        2,
+        2
+       ]
+      },
+      {
+       "u": "morillo",
+       "c": [
+        38,
+        11,
+        1.9
+       ],
+       "m": [
+        -20,
+        1,
+        1.8
+       ]
+      }
+     ],
+     "fov": [
+      38,
+      34
+     ],
+     "etiquetas": "",
+     "es": "Hacia las ocho, la división española de Pablo Morillo deja el camino en La Puebla de Arganzón y empieza a trepar por la ladera.",
+     "eu": "Zortziak aldera, Pablo Morilloren dibisio espainiarrak bidea utzi eta mendi-hegalean gora hasi da Argantzunen."
+    },
+    {
+     "id": "puebla-2",
+     "hora": [
+      9.1,
+      10.1
+     ],
+     "camara": [
+      [
+       -11800,
+       4700,
+       420,
+       -10700,
+       6200,
+       0
+      ],
+      [
+       -11000,
+       4500,
+       380,
+       -9700,
+       6000,
+       0
+      ]
+     ],
+     "fov": [
+      40,
+      38
+     ],
+     "etiquetas": "unidades",
+     "es": "Suben cuatro mil quinientos hombres. Arriba choca con ellos la división de Maransin, y José comprende tarde que el ataque va en serio.",
+     "eu": "Lau mila eta bostehun gizon doaz gora. Goian Maransinen dibisioak egin die aurre, eta Josek berandu ulertu du erasoa benetakoa dela.",
+     "flechas": [
+      [
+       "morillo",
+       8.0,
+       10.6
+      ],
+      [
+       "maransin",
+       8.35,
+       9.1
+      ]
+     ]
+    },
+    {
+     "id": "puebla-3",
+     "hora": [
+      11.0,
+      11.005
+     ],
+     "camara": [
+      {
+       "u": "cadogan",
+       "c": [
+        12,
+        -46,
+        2.2
+       ],
+       "m": [
+        -2,
+        -8,
+        1.6
+       ],
+       "b": 1
+      },
+      {
+       "u": "cadogan",
+       "c": [
+        9,
+        -26,
+        1.9
+       ],
+       "m": [
+        -1,
+        14,
+        1.6
+       ],
+       "b": 1
+      }
+     ],
+     "fov": [
+      38,
+      34
+     ],
+     "etiquetas": "",
+     "es": "Morillo cae herido y no abandona el campo. Los escoceses del 71.º suben a apoyarlo y pierden a su coronel, Henry Cadogan, que pide morir viendo la batalla.",
+     "eu": "Morillo zaurituta erori da, baina ez du zelaia utzi. 71.eko eskoziarrak igo dira laguntzera, eta Henry Cadogan koronela galdu dute; gudua ikusiz hiltzeko eskatu du."
+    },
+    {
+     "id": "puebla-4",
+     "hora": [
+      11.55,
+      11.85
+     ],
+     "camara": [
+      [
+       -9500,
+       3700,
+       110,
+       -8400,
+       4400,
+       0
+      ],
+      [
+       -9100,
+       3500,
+       90,
+       -8250,
+       4500,
+       0
+      ]
+     ],
+     "fov": [
+      38,
+      34
+     ],
+     "etiquetas": "unidades",
+     "es": "Abajo, la brigada de O’Callaghan toma Subijana de Álava. Los franceses contraatacan una y otra vez, y van sacando reservas del centro.",
+     "eu": "Behean, O’Callaghanen brigadak Subilla Gasteiz hartu du. Frantsesek behin eta berriz egin dute kontraerasoa, eta erdialdeko erreserbak ateratzen ari dira."
+    }
+   ]
+  },
+  {
+   "id": "campesino",
+   "nombre": {
+    "es": "El vecino de Trespuentes",
+    "eu": "Trespuentesko herritarra"
+   },
+   "planos": [
+    {
+     "id": "campesino-1",
+     "hora": [
+      11.32,
+      11.324
+     ],
+     "camara": [
+      {
+       "u": "wellington",
+       "c": [
+        14,
+        -10,
+        2.3
+       ],
+       "m": [
+        0,
+        0,
+        2
+       ]
+      },
+      {
+       "u": "wellington",
+       "c": [
+        10,
+        -6,
+        2.1
+       ],
+       "m": [
+        0,
+        -0.5,
+        2.1
+       ]
+      }
+     ],
+     "fov": [
+      36,
+      32
+     ],
+     "etiquetas": "personas",
+     "es": "En el centro, Wellington espera noticias. Un vecino de Trespuentes, José Ortiz de Zárate, le avisa de que el puente de su pueblo está sin defensa.",
+     "eu": "Erdian, Wellington berrien zain dago. Trespuentesko herritar batek, Jose Ortiz de Zaratek, jakinarazi dio bere herriko zubia inork zaindu gabe dagoela."
+    },
+    {
+     "id": "campesino-2",
+     "hora": [
+      12.115,
+      12.12
+     ],
+     "camara": [
+      [
+       -9425,
+       352,
+       9,
+       -9477,
+       280,
+       3
+      ],
+      [
+       -9432,
+       362,
+       5,
+       -9478,
+       292,
+       4
+      ]
+     ],
+     "fov": [
+      42,
+      38
+     ],
+     "etiquetas": "",
+     "es": "Él mismo guía a la brigada ligera de Kempt. Corren con el arma cargada y cruzan sin que nadie dispare. Ya hay aliados al otro lado del río.",
+     "eu": "Berak gidatu du Kempten brigada arina. Arma kargatuta doaz korrika, eta inork tirorik egin gabe igaro dute zubia. Aliatuak ibaiaren beste aldean daude."
+    },
+    {
+     "id": "campesino-3",
+     "hora": [
+      12.2,
+      12.206
+     ],
+     "camara": [
+      {
+       "u": "zarate",
+       "c": [
+        -5,
+        1.8,
+        2.1
+       ],
+       "m": [
+        60,
+        0,
+        5
+       ]
+      },
+      {
+       "u": "zarate",
+       "c": [
+        -13,
+        3,
+        5
+       ],
+       "m": [
+        100,
+        0,
+        5
+       ]
+      }
+     ],
+     "fov": [
+      36,
+      40
+     ],
+     "etiquetas": "personas",
+     "es": "Desde la altura de Júndiz responde la artillería. Una bala de cañón mata a Ortiz de Zárate poco después de haber abierto la puerta de la batalla.",
+     "eu": "Jundizko goialdetik artilleriak erantzun du. Kanoi-bala batek Ortiz de Zarate hil du, guduaren atea ireki eta handik gutxira."
+    }
+   ]
+  },
+  {
+   "id": "gamarra",
+   "nombre": {
+    "es": "El puente de Gamarra",
+    "eu": "Gamarrako zubia"
+   },
+   "planos": [
+    {
+     "id": "gamarra-1",
+     "hora": [
+      11.9,
+      12.6
+     ],
+     "camara": [
+      [
+       -2700,
+       -6100,
+       420,
+       300,
+       -4300,
+       0
+      ],
+      [
+       -1300,
+       -5900,
+       330,
+       1500,
+       -4200,
+       0
+      ]
+     ],
+     "fov": [
+      42,
+      40
+     ],
+     "etiquetas": "unidades",
+     "es": "Al norte aparece Graham con veinte mil hombres. Su misión es cortar la retirada, y lleva delante a la división de Francisco de Longa.",
+     "eu": "Iparraldean Graham agertu da hogei mila gizonekin. Erretreta moztea du eginkizun, eta Francisco Longaren dibisioa darama aurretik.",
+     "flechas": [
+      [
+       "longa",
+       11.2,
+       12.9
+      ],
+      [
+       "robinson",
+       12.2,
+       13.1
+      ],
+      [
+       "halkett",
+       12.6,
+       13.7
+      ]
+     ]
+    },
+    {
+     "id": "gamarra-2",
+     "hora": [
+      13.08,
+      13.0845
+     ],
+     "camara": [
+      {
+       "u": "robinson",
+       "c": [
+        34,
+        -14,
+        2.2
+       ],
+       "m": [
+        -20,
+        4,
+        1.7
+       ],
+       "b": 1
+      },
+      {
+       "u": "robinson",
+       "c": [
+        22,
+        -7,
+        1.8
+       ],
+       "m": [
+        -20,
+        3,
+        1.6
+       ],
+       "b": 1
+      }
+     ],
+     "fov": [
+      38,
+      34
+     ],
+     "etiquetas": "",
+     "es": "La brigada de Robinson entra en Gamarra Mayor a paso de carga y sin disparar un tiro. Toma el pueblo y tres cañones.",
+     "eu": "Robinsonen brigada Gamarra Nagusian sartu da eraso-pausoan, tirorik egin gabe. Herria eta hiru kanoi hartu ditu."
+    },
+    {
+     "id": "gamarra-3",
+     "hora": [
+      13.95,
+      13.955
+     ],
+     "camara": [
+      [
+       1262,
+       -3262,
+       17,
+       1229,
+       -3243,
+       12
+      ],
+      [
+       1247,
+       -3259,
+       14,
+       1229,
+       -3241,
+       11.5
+      ]
+     ],
+     "fov": [
+      44,
+      38
+     ],
+     "etiquetas": "",
+     "es": "Pero el puente no cae. Durante horas se gana y se pierde sobre los mismos metros de piedra. Es el combate más sangriento del día.",
+     "eu": "Baina zubia ez da erori. Orduetan irabazi eta galdu egin da harrizko metro berberetan. Eguneko borrokarik odoltsuena da."
+    },
+    {
+     "id": "gamarra-4",
+     "hora": [
+      14.1,
+      14.5
+     ],
+     "camara": [
+      [
+       2050,
+       -5700,
+       160,
+       2650,
+       -4500,
+       0
+      ],
+      [
+       2300,
+       -5500,
+       120,
+       2750,
+       -4000,
+       0
+      ]
+     ],
+     "fov": [
+      40,
+      36
+     ],
+     "etiquetas": "unidades",
+     "es": "Más arriba, Longa toma Durana. Luchan españoles contra españoles, los suyos y los del rey José. El camino real a Francia está cortado.",
+     "eu": "Gorago, Longak Durana hartu du. Espainiarrak espainiarren aurka ari dira, bereak eta Jose erregearenak. Frantziarako errege-bidea moztuta dago.",
+     "flechas": [
+      [
+       "longa",
+       11.4,
+       13.1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "centro",
+   "nombre": {
+    "es": "Se hunde el centro",
+    "eu": "Erdialdea hondoratu da"
+   },
+   "planos": [
+    {
+     "id": "centro-1",
+     "hora": [
+      14.06,
+      14.065
+     ],
+     "camara": [
+      {
+       "u": "picton",
+       "c": [
+        20,
+        7,
+        2.5
+       ],
+       "m": [
+        -8,
+        0,
+        2.2
+       ]
+      },
+      {
+       "u": "picton",
+       "c": [
+        13,
+        5,
+        2.3
+       ],
+       "m": [
+        -6,
+        -0.5,
+        2.3
+       ]
+      }
+     ],
+     "fov": [
+      38,
+      34
+     ],
+     "etiquetas": "personas",
+     "es": "La niebla ha retrasado a Dalhousie. Thomas Picton, con levita azul y sombrero de copa, no espera más y lanza a la Tercera División por el puente de Mendoza.",
+     "eu": "Lainoak Dalhousie atzeratu du. Thomas Pictonek, lebita urdinez eta kapela garaiz, ez du gehiago itxaron eta Hirugarren Dibisioa Mendozako zubitik bidali du."
+    },
+    {
+     "id": "centro-2",
+     "hora": [
+      14.4,
+      15.0
+     ],
+     "camara": [
+      [
+       -9900,
+       1100,
+       480,
+       -8000,
+       1500,
+       0
+      ],
+      [
+       -9400,
+       2100,
+       420,
+       -7300,
+       1700,
+       0
+      ]
+     ],
+     "fov": [
+      42,
+      40
+     ],
+     "etiquetas": "unidades",
+     "es": "Los franceses del centro quedan atacados de frente y de costado. La Cuarta División cruza por Nanclares, y José ordena retroceder.",
+     "eu": "Erdialdeko frantsesak aurretik eta saihetsetik daude erasopean. Laugarren Dibisioak Langraizetik igaro du ibaia, eta Josek atzera egiteko agindu du.",
+     "flechas": [
+      [
+       "anson4",
+       13.9,
+       15.6
+      ],
+      [
+       "brisbane",
+       13.7,
+       15.2
+      ],
+      [
+       "darricau",
+       14,
+       15.6
+      ]
+     ]
+    },
+    {
+     "id": "centro-3",
+     "hora": [
+      15.6,
+      15.605
+     ],
+     "camara": [
+      {
+       "u": "brisbane",
+       "c": [
+        -26,
+        -34,
+        5
+       ],
+       "m": [
+        60,
+        30,
+        3
+       ],
+       "b": 1
+      },
+      {
+       "u": "brisbane",
+       "c": [
+        -15,
+        -14,
+        3
+       ],
+       "m": [
+        60,
+        34,
+        3
+       ],
+       "b": 1
+      }
+     ],
+     "fov": [
+      42,
+      38
+     ],
+     "etiquetas": "",
+     "es": "Aríñez se pelea casa por casa. En estas mismas cuestas, según la tradición, ya habían combatido caballeros ingleses en 1367.",
+     "eu": "Ariñizen etxez etxe ari dira borrokan. Tradizioaren arabera, malda hauetan bertan aritu ziren zaldun ingelesak ere 1367an."
+    },
+    {
+     "id": "centro-4",
+     "hora": [
+      15.62,
+      15.69
+     ],
+     "camara": [
+      [
+       -7250,
+       -420,
+       55,
+       -6500,
+       120,
+       0
+      ],
+      [
+       -7000,
+       -420,
+       42,
+       -6400,
+       150,
+       0
+      ]
+     ],
+     "fov": [
+      38,
+      36
+     ],
+     "etiquetas": "unidades",
+     "es": "En Margarita y Lermanda resisten las divisiones de D’Erlon. Cuando ceden, toda la línea francesa se echa atrás, hacia Zuazo.",
+     "eu": "Margaritan eta Lermandan D’Erlonen dibisioek eutsi diote. Amore eman dutenean, lerro frantses osoak egin du atzera, Zuhatzu aldera."
+    }
+   ]
+  },
+  {
+   "id": "canones",
+   "nombre": {
+    "es": "Ciento cincuenta cañones",
+    "eu": "Ehun eta berrogeita hamar kanoi"
+   },
+   "planos": [
+    {
+     "id": "canones-1",
+     "hora": [
+      16.7,
+      17.0
+     ],
+     "camara": [
+      [
+       -5400,
+       3300,
+       330,
+       -4900,
+       1200,
+       0
+      ],
+      [
+       -4700,
+       3000,
+       280,
+       -4700,
+       700,
+       0
+      ]
+     ],
+     "fov": [
+      42,
+      40
+     ],
+     "etiquetas": "unidades",
+     "es": "Hacia las cinco, los dos ejércitos juntan sus cañones entre Júndiz y Zuazo. Es el mayor duelo de artillería de toda la guerra en la península.",
+     "eu": "Bostak aldera, bi armadek kanoiak bildu dituzte Jundiz eta Zuhatzu artean. Penintsulako gerra osoko artilleria-duelurik handiena da."
+    },
+    {
+     "id": "canones-2",
+     "hora": [
+      17.04,
+      17.045
+     ],
+     "camara": [
+      {
+       "u": "fc2",
+       "c": [
+        -8,
+        15,
+        2.4
+       ],
+       "m": [
+        2,
+        2,
+        1.3
+       ],
+       "b": 0
+      },
+      {
+       "u": "fc2",
+       "c": [
+        -6,
+        12.5,
+        1.9
+       ],
+       "m": [
+        4,
+        -6,
+        1.4
+       ],
+       "b": 0
+      }
+     ],
+     "fov": [
+      42,
+      38
+     ],
+     "etiquetas": "",
+     "es": "El humo tapa la llanada. Unas setenta y cinco piezas por bando disparan a menos de dos kilómetros unas de otras.",
+     "eu": "Keak lautada estali du. Alde bakoitzean hirurogeita hamabost pieza inguru ari dira tiroka, elkarrengandik bi kilometro baino gutxiagora."
+    },
+    {
+     "id": "canones-3",
+     "hora": [
+      17.1,
+      17.3
+     ],
+     "camara": [
+      [
+       -6000,
+       1100,
+       150,
+       -4800,
+       700,
+       0
+      ],
+      [
+       -5600,
+       900,
+       110,
+       -4300,
+       500,
+       0
+      ]
+     ],
+     "fov": [
+      40,
+      38
+     ],
+     "etiquetas": "unidades",
+     "es": "La infantería aliada avanza bajo el fuego. En la izquierda francesa, Gazan se retira sin sostener a sus vecinos y abre un hueco imposible de cerrar.",
+     "eu": "Infanteria aliatuak aurrera egin du suaren azpian. Frantsesen ezkerraldean, Gazanek alboko tropei eutsi gabe egin du atzera, eta ezin itxizko zuloa utzi du.",
+     "flechas": [
+      [
+       "darricau",
+       16.6,
+       17.5
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "desbandada",
+   "nombre": {
+    "es": "La desbandada",
+    "eu": "Ihesaldia"
+   },
+   "planos": [
+    {
+     "id": "desbandada-1",
+     "hora": [
+      17.45,
+      17.456
+     ],
+     "camara": [
+      {
+       "u": "jose",
+       "c": [
+        70,
+        38,
+        20
+       ],
+       "m": [
+        0,
+        0,
+        3
+       ]
+      },
+      {
+       "u": "jose",
+       "c": [
+        22,
+        11,
+        3.6
+       ],
+       "m": [
+        0,
+        0,
+        2.4
+       ]
+      }
+     ],
+     "fov": [
+      40,
+      34
+     ],
+     "etiquetas": "personas",
+     "es": "Desde el campanario de Ali, José ve hundirse su ejército. A las cinco y media ordena la retirada general por el único camino libre, el de Salvatierra.",
+     "eu": "Ehariko kanpandorretik, Josek bere armada hondoratzen ikusi du. Bost eta erdietan erretreta orokorra agindu du libre dagoen bide bakarretik, Agurainekotik."
+    },
+    {
+     "id": "desbandada-2",
+     "hora": [
+      18.05,
+      18.5
+     ],
+     "camara": [
+      [
+       -1500,
+       1150,
+       240,
+       -300,
+       0,
+       0
+      ],
+      [
+       -300,
+       1050,
+       220,
+       600,
+       -100,
+       0
+      ]
+     ],
+     "fov": [
+      42,
+      40
+     ],
+     "etiquetas": "unidades",
+     "es": "Pero allí está el convoy, atascado en el barro. Cañones, coches y soldados se amontonan a las puertas de Vitoria, y el ejército se deshace.",
+     "eu": "Baina han dago konboia, lokatzetan trabatuta. Kanoiak, kotxeak eta soldaduak pilatu egin dira Gasteizko ateetan, eta armada desegin egin da.",
+     "flechas": [
+      [
+       "guardia",
+       17.2,
+       19.6
+      ]
+     ]
+    },
+    {
+     "id": "desbandada-3",
+     "hora": [
+      18.75,
+      18.754
+     ],
+     "camara": [
+      {
+       "u": "husares",
+       "c": [
+        40,
+        -14,
+        2.4
+       ],
+       "m": [
+        -20,
+        5,
+        2.2
+       ],
+       "b": 0
+      },
+      {
+       "u": "husares",
+       "c": [
+        23,
+        -6,
+        1.9
+       ],
+       "m": [
+        -20,
+        4,
+        2.1
+       ],
+       "b": 0
+      }
+     ],
+     "fov": [
+      38,
+      34
+     ],
+     "etiquetas": "",
+     "es": "Los húsares británicos entran al galope. José salta de su carruaje y huye a caballo. Deja dentro su sable, sus cartas y hasta un orinal de plata.",
+     "eu": "Husar britainiarrak lauhazka sartu dira. Josek kotxetik salto egin eta zaldiz egin du ihes. Barruan utzi ditu sablea, gutunak eta zilarrezko pixontzi bat ere."
+    },
+    {
+     "id": "desbandada-4",
+     "hora": [
+      18.95,
+      19.25
+     ],
+     "camara": [
+      [
+       1900,
+       -4300,
+       200,
+       1300,
+       -3000,
+       0
+      ],
+      [
+       2300,
+       -3600,
+       180,
+       2200,
+       -1900,
+       0
+      ]
+     ],
+     "fov": [
+      42,
+      40
+     ],
+     "etiquetas": "unidades",
+     "es": "Solo Reille se retira en orden. Su resistencia en Gamarra y Betoño da al rey el tiempo justo para escapar.",
+     "eu": "Reillek bakarrik egin du atzera ordenan. Gamarran eta Betoñun eutsi izanak eman dio erregeari ihes egiteko denbora.",
+     "flechas": [
+      [
+       "menne",
+       18.6,
+       20
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ciudad",
+   "nombre": {
+    "es": "La ciudad y el botín",
+    "eu": "Hiria eta harrapakina"
+   },
+   "planos": [
+    {
+     "id": "ciudad-1",
+     "hora": [
+      19.1,
+      19.11
+     ],
+     "camara": [
+      [
+       -650,
+       350,
+       110,
+       0,
+       -200,
+       15
+      ],
+      [
+       -480,
+       -50,
+       90,
+       30,
+       -330,
+       20
+      ]
+     ],
+     "fov": [
+      40,
+      36
+     ],
+     "etiquetas": "personas",
+     "es": "Miguel Ricardo de Álava, vitoriano y ayudante de Wellington, entra con la caballería y manda cerrar las puertas. Libra a su ciudad del saqueo.",
+     "eu": "Miguel Ricardo Alava gasteiztarra, Wellingtonen laguntzailea, zalditeriarekin sartu da eta ateak ixteko agindu du. Bere hiria arpilatzetik salbatu du."
+    },
+    {
+     "id": "ciudad-2",
+     "hora": [
+      19.16,
+      19.165
+     ],
+     "camara": [
+      {
+       "via": "salvatierra",
+       "s": 560,
+       "c": [
+        -16,
+        8,
+        2.2
+       ],
+       "m": [
+        30,
+        -3,
+        1.2
+       ]
+      },
+      {
+       "via": "salvatierra",
+       "s": 620,
+       "c": [
+        -12,
+        5,
+        1.9
+       ],
+       "m": [
+        30,
+        -2,
+        1.2
+       ]
+      }
+     ],
+     "fov": [
+      42,
+      38
+     ],
+     "etiquetas": "",
+     "es": "Fuera, el convoy queda a merced de todos. Soldados y paisanos revientan arcas y baúles hasta la mañana siguiente, y las monedas ruedan por el barro.",
+     "eu": "Kanpoan, konboia guztien esku geratu da. Soldaduek eta herritarrek kutxak eta kofreak lehertu dituzte biharamun goizera arte, eta txanponak lokatzetan dabiltza biraka."
+    },
+    {
+     "id": "ciudad-3",
+     "hora": [
+      19.32,
+      19.325
+     ],
+     "camara": [
+      {
+       "via": "salvatierra",
+       "s": 1500,
+       "c": [
+        26,
+        15,
+        5
+       ],
+       "m": [
+        -120,
+        -6,
+        6
+       ]
+      },
+      {
+       "via": "salvatierra",
+       "s": 1460,
+       "c": [
+        26,
+        11,
+        9
+       ],
+       "m": [
+        -160,
+        -4,
+        10
+       ]
+      }
+     ],
+     "fov": [
+      38,
+      36
+     ],
+     "etiquetas": "",
+     "es": "El ejército francés pierde casi toda su artillería, más de cuatrocientos carros de munición y el bastón de mando del mariscal Jourdan.",
+     "eu": "Armada frantsesak artilleria ia osoa, munizioz betetako laurehun gurditik gora eta Jourdan mariskalaren aginte-makila galdu ditu."
+    }
+   ]
+  },
+  {
+   "id": "despues",
+   "nombre": {
+    "es": "Después de la batalla",
+    "eu": "Guduaren ondoren"
+   },
+   "planos": [
+    {
+     "id": "despues-1",
+     "hora": [
+      19.36,
+      19.365
+     ],
+     "camara": [
+      [
+       1188,
+       -3392,
+       3.2,
+       1250,
+       -3345,
+       -1
+      ],
+      [
+       1206,
+       -3380,
+       2.2,
+       1262,
+       -3335,
+       0
+      ]
+     ],
+     "fov": [
+      40,
+      36
+     ],
+     "etiquetas": "",
+     "es": "En doce horas de combate hay unos 12.900 muertos, heridos y desaparecidos. Cada figura caída que ves representa a una persona del parte de bajas.",
+     "eu": "Hamabi orduko borrokan 12.900 hildako, zauritu eta desagertu inguru izan dira. Ikusten duzun eroritako irudi bakoitza galeren txosteneko pertsona bat da."
+    },
+    {
+     "id": "despues-2",
+     "hora": [
+      19.4,
+      19.45
+     ],
+     "camara": [
+      [
+       -7400,
+       900,
+       90,
+       -5500,
+       1500,
+       0
+      ],
+      [
+       -8200,
+       300,
+       420,
+       -3500,
+       900,
+       0
+      ]
+     ],
+     "fov": [
+      40,
+      42
+     ],
+     "etiquetas": "lugares",
+     "es": "La noticia recorre Europa. Austria se une a la guerra contra Napoleón y Beethoven estrena en Viena una sinfonía dedicada a la victoria de Vitoria.",
+     "eu": "Berria Europa osoan zabaldu da. Austria Napoleonen aurkako gerran sartu da, eta Beethovenek Gasteizko garaipenari eskainitako sinfonia estreinatu du Vienan."
+    },
+    {
+     "id": "despues-3",
+     "hora": [
+      19.52,
+      19.7
+     ],
+     "camara": [
+      [
+       -1500,
+       1200,
+       330,
+       20,
+       -250,
+       0
+      ],
+      [
+       -900,
+       1700,
+       620,
+       200,
+       -700,
+       0
+      ]
+     ],
+     "fov": [
+      40,
+      40
+     ],
+     "etiquetas": "",
+     "es": "El dominio de José Bonaparte en España acabó aquí. Desde 1917 lo recuerda el monumento de la plaza de la Virgen Blanca, y la llanada guarda el resto.",
+     "eu": "Jose Bonaparteren agintea Espainian hementxe amaitu zen. 1917az geroztik Andre Maria Zuriaren plazako monumentuak gogorarazten du, eta lautadak gordetzen du gainerakoa."
+    }
+   ]
+  }
+ ]
 }

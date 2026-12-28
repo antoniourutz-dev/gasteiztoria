@@ -17,6 +17,7 @@ const FORMAS={
   K:n=>({f:4,fs:1.4,rs:3.6,sc:.5,sigue:1}),                          // caballería en columna
   B:n=>({f:n,fs:15,rs:15,sc:1}),                                     // batería desplegada
   E:n=>({f:1,fs:3,rs:17,sc:.6,sigue:1}),                             // artillería enganchada
+  P:n=>({f:6,fs:.62,rs:1.15,sc:.14}),                                // apretados sobre un puente
   S:n=>({f:Math.ceil(Math.sqrt(n)),fs:3.2,rs:4,sc:2.2})              // estado mayor
 }
 export const TRAMO=`
@@ -42,6 +43,15 @@ Sitio sitio(int b,float idx){
   if(k>0.){puesto(int(e0.x),e0.y,e7.x,est(b,3),est(b,4),e5.xyz,idx,p2,d2);p=mix(p,p2,k);d=normalize(mix(d,d2,k)+1e-4);}
   o.p=p;o.d=d;o.ver=idx<e5.w?1.:0.;o.fila=floor(idx/max(1.,est(b,1).x));return o;
 }
+// Cota que se pisa: el terreno o, encima del río, el tablero del puente.
+uniform vec4 uTableros[39];
+float piso(vec2 p){
+  float y=alt(p);
+  for(int i=0;i<13;i++){vec4 a=uTableros[i*3];vec2 q=p-a.xy;if(dot(q,q)>4900.)continue;
+    vec4 b=uTableros[i*3+1];float t=(dot(q,a.zw)-b.x)/b.y,v=abs(q.y*a.z-q.x*a.w);if(v>2.5||t<0.||t>1.)continue;
+    float r=mix(b.z,b.w,t);y=max(y,r+max(0.,uTableros[i*3+2].x-r)*pow(max(sin(3.14159*t),0.),.7));}
+  return y;
+}
 // Postura y paso: 0 quieto, 1 marcha, 2 fuego, 3 carga, 4 huida
 void gesto(int b,float idx,float reloj,out int pose,out float fase){
   int a=int(est(b,0).w+.5);float h=hz(idx*3.1),v=est(b,6).w;
@@ -64,9 +74,15 @@ export class Ruta{
   }
 }
 // Une los puntos de una brigada; «por» toma el camino real entre dos puntos en lugar de la recta.
-function trazar(claves,caminos){
+function trazar(claves,caminos,tableros){
   const p=[],marcas=[]
-  const mete=q=>{const u=p.at(-1);if(!u||Math.hypot(u[0]-q[0],u[1]-q[1])>.5)p.push([q[0],q[1]])}
+  const mete=(q,cruza)=>{
+    // Un puente se cruza de punta a punta, no solo por su centro.
+    if(cruza)for(let i=0;i<tableros.length;i+=12){
+      const [x,z,c,s,ini,L]=tableros.slice(i,i+6),u=p.at(-1);if(!u||Math.hypot(q[0]-x,q[1]-z)>12)continue
+      const a=ini-4,b=ini+L+4,va=(u[0]-x)*c+(u[1]-z)*s<0;p.push(...(va?[a,b]:[b,a]).map(t=>[x+c*t,z+s*t]));return
+    }
+    const u=p.at(-1);if(!u||Math.hypot(u[0]-q[0],u[1]-q[1])>.5)p.push([q[0],q[1]])}
   claves.forEach((k,i)=>{
     if(i&&k.por){
       const c=caminos[k.por];if(!c)throw Error('Camino '+k.por)
@@ -74,7 +90,7 @@ function trazar(claves,caminos){
       const a=cerca(claves[i-1].p),b=cerca(k.p),d=a<b?1:-1
       if(a!==b)for(let j=a+d;j!==b;j+=d)mete(c[j])
     }
-    for(const v of k.via??[])mete(v)
+    for(const v of k.via??[])mete(v,true)
     mete(k.p);marcas.push(p.length-1)
   })
   if(p.length<2)p.push([p[0][0]+.01,p[0][1]+1])
@@ -89,7 +105,7 @@ export function tropas(world,ordenes){
   const unidades=[],bns=[]
   for(const o of ordenes){
     const claves=o.k.map(k=>({t:k[0],p:[k[1],k[2]],f:k[3],...(k[4]??{})}))
-    const u={...o,claves,ruta:trazar(claves,caminos),bns:[],i:unidades.length};unidades.push(u)
+    const u={...o,claves,ruta:trazar(claves,caminos,world.tableros),bns:[],i:unidades.length};unidades.push(u)
     const monta=o.tipo&&esJinete(o.tipo),tam=o.pieza?6:monta?420:o.bat??620,n=Math.max(1,Math.round(o.n/tam)),fondo=o.fondo??(n>4?2:1)
     for(let i=0;i<n;i++){
       const hombres=Math.round(o.n/n),tipo=Array.isArray(o.mezcla)?o.mezcla[i%o.mezcla.length]:o.tipo
@@ -102,7 +118,7 @@ export function tropas(world,ordenes){
   const rutas=new Float32Array(unidades.length*MUESTRAS*2)
   for(const u of unidades)for(let i=0;i<MUESTRAS;i++){const q=u.ruta.en(i/(MUESTRAS-1)*u.ruta.largo);rutas.set([q[0],q[1]],(u.i*MUESTRAS+i)*2)}
   const tR=new T.DataTexture(rutas,MUESTRAS,unidades.length,T.RGFormat,T.FloatType);tR.minFilter=tR.magFilter=T.NearestFilter;tR.needsUpdate=true
-  const comunes={uEst:{value:tE},uRutas:{value:tR},uPaleta:{value:pal},uCerca:{value:60},uAlto:{value:1},uMapaV:{value:0}}
+  const comunes={uEst:{value:tE},uRutas:{value:tR},uPaleta:{value:pal},uCerca:{value:60},uAlto:{value:1},uMapaV:{value:0},uTableros:{value:world.tableros}}
   // ---- Colocación de los batallones dentro de su brigada ----
   const lugar=(b,forma)=>{
     const m=b.cañon?b.hombres:b.sirve?b.sirve:b.hombres,F=FORMAS[forma](m),col=Math.ceil(b.n/b.fondo),ancho=F.f*F.fs,filas=Math.ceil(m/F.f)
@@ -140,7 +156,7 @@ export function tropas(world,ordenes){
       const e=u.e=evaluar(u,t),q=u.ruta.en(e.s),d=e.mira&&e.w>.5?e.mira:[q[2],q[3]];u.x=q[0];u.z=q[1];u.d=d
       for(const j of u.bns){
         const b=bns[j],A=sitioDe(b,e.fa),B=sitioDe(b,e.fb),o=j*COLS*4
-        estado[o]=u.i;estado[o+1]=e.s;estado[o+2]=e.k;estado[o+3]=e.modo
+        estado[o]=u.i;estado[o+1]=e.s;estado[o+2]=e.k;estado[o+3]=b.sirve&&e.modo===2?0:e.modo
         estado.set([A.F.f,A.F.fs,A.F.rs,A.F.sc,A.u,A.v,A.F.sigue??0,0,B.F.f,B.F.fs,B.F.rs,B.F.sc,B.u,B.v,B.F.sigue??0,0],o+4)
         estado[o+20]=e.mira?e.mira[0]:0;estado[o+21]=e.mira?e.mira[1]:1;estado[o+22]=e.w;estado[o+23]=e.visible?b.cañon?b.hombres:Math.round(b.hombres*e.vivos):0
         estado[o+24]=b.tipoI;estado[o+25]=b.hombres;estado[o+26]=e.fb==='E'?1:0;estado[o+27]=esJinete(b.tipo)?1.0:.95
@@ -173,7 +189,7 @@ uniform vec3 uSol;uniform float uReloj;
 out vec2 vU;out vec3 vP;flat out mat3 vB;flat out vec2 vT;
 void main(){
   int b=int(quien.x);float idx=float(quien.y);Sitio s=sitio(b,idx);
-  float y=alt(s.p);vec3 pie=vec3(s.p.x,y,s.p.y),v=uCam-pie;float d=length(v);
+  float y=piso(s.p);vec3 pie=vec3(s.p.x,y,s.p.y),v=uCam-pie;float d=length(v);
   gl_Position=vec4(2.,2.,2.,1.);
   if(s.ver<.5||d<uCerca*${sombra?'0.':'1.'})return;
   ${sombra?'if(d>900.)return;':''}
@@ -189,7 +205,7 @@ void main(){
   // La silueta vista desde el sol, tendida en el suelo.
   float t=min(length(uSol.xz)/max(uSol.y,.05),9.);vec2 h=-normalize(uSol.xz+1e-5);
   float alza=position.y*2.*R-(R-cy);vec2 q=s.p+der.xz*position.x*R+h*alza*t*(vi==1?.72:1.);
-  vP=vec3(q.x,alt(q)+.06+d*.0012,q.y);vT=vec2(1.-smoothstep(500.,900.,d));`:`
+  vP=vec3(q.x,piso(q)+.06+d*.0012,q.y);vT=vec2(1.-smoothstep(500.,900.,d));`:`
   float px=d*uAlto;                         // metros por píxel a esa distancia
   float gr=max(1.,px*4.2/(2.*R));           // nunca menos de unos píxeles de alto
   vec3 arr=normalize(cross(w,der));if(vi==0)arr=normalize(mix(arr,vec3(0.,1.,0.),.8));
@@ -205,7 +221,7 @@ void main(){
   ${sombra?`float a=texture(uAtlas,vU).a;a*=vT.x*.55*sombraTerreno(vP.xz)*smoothstep(.0,.12,uSol.y);if(a<.02)discard;salida=vec4(0.02,.02,.03,a);`:`
   vec4 c=texture(uAtlas,vU,-.6);if(c.a<mix(.34,.12,vT.y))discard;
   vec3 n=normalize(vB*(texture(uAtlasN,vU,-.6).xyz/c.a*2.-1.));
-  vec3 k=lineal(c.rgb/c.a)*vT.x*(1.25+.45*vT.y);
+  vec3 k=lineal(c.rgb/c.a)*vT.x*(1.35+.9*vT.y);k=max(mix(vec3(dot(k,vec3(.3,.5,.2))),k,1.+.55*vT.y),0.);
   k=iluminar(k,n,sombraTerreno(vP.xz));
   salida=vec4(revelar(aire(k,vP)),${world.ligero?'1.':'mix(clamp((c.a-.3)*2.4+.35,0.,1.),1.,vT.y)'});`}
 }`})
@@ -219,7 +235,7 @@ void main(){
     const m=new T.Mesh(g,material({uniforms:comunes,side:T.DoubleSide,vertex:GLSL.alt+TRAMO+POSAR+`
 uniform float uCerca,uReloj;uniform vec3 uCam;in uvec2 quien;out vec3 vP;flat out float vBr;
 void main(){
-  int b=int(quien.x);float idx=float(quien.y);Sitio s=sitio(b,idx);float y=alt(s.p);
+  int b=int(quien.x);float idx=float(quien.y);Sitio s=sitio(b,idx);float y=piso(s.p);
   gl_Position=vec4(2.,2.,2.,1.);if(s.ver<.5||distance(uCam,vec3(s.p.x,y,s.p.y))>=uCerca)return;
   int tipo=int(est(b,6).x),pose;float fase;gesto(b,idx,uReloj,pose,fase);
   vec3 n=normal,p=posar(tipo,pose,fase,n);float h=hz(idx*7.7+float(b));p*=.95+.1*h;
@@ -242,7 +258,7 @@ void main(){
   const cañones=new T.Mesh(gC,material({uniforms:comunes,side:T.DoubleSide,vertex:GLSL.alt+TRAMO+`
 uniform float uReloj;uniform vec3 uCam;in uvec2 quien;in uvec4 datos;out vec3 vP,vN;flat out vec3 vTinte;
 void main(){
-  int b=int(quien.x);float idx=float(quien.y);Sitio s=sitio(b,idx);float y=alt(s.p);float d=distance(uCam,vec3(s.p.x,y,s.p.y));
+  int b=int(quien.x);float idx=float(quien.y);Sitio s=sitio(b,idx);float y=piso(s.p);float d=distance(uCam,vec3(s.p.x,y,s.p.y));
   gl_Position=vec4(2.,2.,2.,1.);if(s.ver<.5||d>5000.)return;
   bool eng=est(b,6).z>.5;if(int(datos.z)==30&&!eng)return;
   vec3 p=position,n=normal;if(eng){p.z=-p.z;p.x=-p.x;n.xz=-n.xz;p.z-=4.;}
@@ -266,7 +282,7 @@ void main(){
     const m=new T.Mesh(g,material({uniforms:{...comunes,uTela:{value:telas()}},side:T.DoubleSide,vertex:GLSL.alt+TRAMO+`
 uniform float uReloj;uniform vec3 uCam;uniform vec2 uViento;in uvec4 quien;out vec3 vP,vN;out vec2 vU;flat out float vK,vPalo;
 void main(){
-  int b=int(quien.x);vec4 fr=est(b,3);float idx=floor(fr.x*.5)+float(int(quien.y)&3)*2.;Sitio s=sitio(b,min(idx,max(0.,est(b,5).w-1.)));float y=alt(s.p);
+  int b=int(quien.x);vec4 fr=est(b,3);float idx=floor(fr.x*.5)+float(int(quien.y)&3)*2.;Sitio s=sitio(b,min(idx,max(0.,est(b,5).w-1.)));float y=piso(s.p);
   float d=distance(uCam,vec3(s.p.x,y,s.p.y));gl_Position=vec4(2.,2.,2.,1.);if(s.ver<.5||d>3200.)return;
   float k=1.+smoothstep(80.,1400.,d)*2.2,f=uReloj*4.+float(b)*1.7;
   vec2 w=normalize(uViento+s.d*.3);vec3 q=vec3(0.,position.y*(position.z>.5?1.:1.),0.);
@@ -293,7 +309,7 @@ void main(){
   float filas=ceil(e5.w/f.x),an=f.x*f.y,fo=filas*f.z;
   vec2 c=ruta(int(e0.x),e0.y/est(b,7).x);float d=distance(uCam,vec3(c.x,alt(c),c.y)),px=d*uAlto;
   vA=smoothstep(1100.,2600.,d)*uMapaV;if(vA<.01)return;
-  an=max(an,px*9.);float extra=max(0.,px*6.-fo);
+  an=max(an,px*15.);float extra=max(0.,px*10.-fo);
   vec2 p,t;float lat=position.x*an,fon=-position.z*(fo+extra)+extra*.5;
   if(o.z>.5){float s=e0.y+o.y+fon;vec2 q=ruta(int(e0.x),s/est(b,7).x),q2=ruta(int(e0.x),s/est(b,7).x+.4)-ruta(int(e0.x),s/est(b,7).x-.4);t=normalize(q2+1e-4);p=q+vec2(-t.y,t.x)*lat;if(s<0.)p+=t*s;}
   else{vec2 q2=ruta(int(e0.x),e0.y/est(b,7).x+.4)-ruta(int(e0.x),e0.y/est(b,7).x-.4);t=normalize(q2+1e-4);t=normalize(mix(t,e5.xy,e5.z)+1e-4);p=c+t*(o.y+fon)+vec2(-t.y,t.x)*(o.x+lat);}
@@ -310,7 +326,7 @@ void main(){
     calcular(hora)
     const cam=world.camera,R=world.ligero?26:world.realismo?95:58;comunes.uCerca.value=R
     comunes.uAlto.value=2*Math.tan(cam.fov*Math.PI/360)/world.h
-    mapa+=((world.bloques??1)-mapa)*.12;comunes.uMapaV.value=mapa
+    mapa+=((world.bloques??1)-mapa)*(world.corte?1:.12);world.corte=false;comunes.uMapaV.value=mapa
     pm.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);tronco.setFromProjectionMatrix(pm)
     // Solo se envían los batallones a la vista.
     let n=0,a=0,c=0;const A=pie3.geometry.attributes.quien,C=cab3.geometry.attributes.quien

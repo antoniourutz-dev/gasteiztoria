@@ -1,0 +1,231 @@
+// El documental y la exploración libre: portada, reproducción, mandos y paneles.
+import {escenario,mundo} from './mundo.mjs'
+import {altura} from './terreno.mjs'
+import {pelicula} from './pelicula.mjs'
+import {flechas} from './flechas.mjs'
+import {libre} from './libre.mjs'
+import {rotulos} from './rotulos.mjs'
+import {nombre} from './nombres.mjs'
+import guion from '../guion.json'
+const raiz=document.documentElement,eu=raiz.lang==='eu',L=eu?'eu':'es',base=raiz.dataset.recursos,$=s=>document.querySelector(s),t=(a,b)=>eu?b:a
+const quieta=matchMedia('(prefers-reduced-motion:reduce)').matches,audios=JSON.parse($('#audios')?.textContent||'{}')
+const lienzo=$('#escena'),velo=$('#velo'),world=escenario(lienzo),peli=pelicula(guion,L,audios[L]??{},world)
+world.vias={}
+const calidad=window.calidad3d;world.realismo=!!calidad?.realismo
+const ritmo=calidad?.ritmo(4),ESCALA=[1,.86,.72,.6,.5]
+const S={modo:'portada',s:0,anda:false,vel:1,plano:-1,hora:4.6,reloj:0,horaLibre:0,ritmoHora:60,rot:true,sub:true,ficha:null,sigue:false}
+let guia,mapa,camaraLibre,previo=0,pide=true,sucio=0,voz=null,ultimoGesto=0,quietaHasta=0
+const cuerpo=document.body,pedir=()=>{if(!pide){pide=true;requestAnimationFrame(cuadro)}}
+world.pedir=()=>{sucio=Math.max(sucio,2);pedir()}
+const reloj=h=>{const m=Math.floor(h*60+1e-6);return `${Math.floor(m/60)}:${String(m%60).padStart(2,'0')}`}
+const minutos=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`
+
+// ---------------------------------------------------------------- Cuadro a cuadro
+function cuadro(ahora){
+  pide=false
+  const dt=Math.min(.1,(ahora-previo)/1000||0);previo=ahora
+  let sigue=false
+  if(S.modo==='portada'){S.reloj+=dt;S.hora=4.72+Math.min(.5,S.reloj*.0012);portada();sigue=!quieta}
+  else if(S.modo==='documental'){
+    if(S.anda){
+      S.s+=dt*S.vel;S.reloj+=dt*S.vel
+      if(voz&&!voz.paused){const p=peli.planos[S.plano],q=p.ini+.5+voz.currentTime;if(Math.abs(q-S.s)>.25)S.s=q}
+      if(S.s>=peli.total){S.s=peli.total-.01;S.anda=false;fin()}
+      sigue=S.anda
+    }
+    poner()
+  }else{
+    if(S.anda){S.horaLibre=Math.min(20.6,S.horaLibre+dt*S.ritmoHora/3600);if(S.horaLibre>=20.6)andar(false)}
+    S.reloj+=dt;S.hora=S.horaLibre
+    if(S.sigue&&S.ficha){camaraLibre.o.x=S.ficha.x??camaraLibre.o.x;camaraLibre.o.z=S.ficha.z??camaraLibre.o.z}
+    const mueve=camaraLibre.paso(dt||.016,quieta)
+    sigue=mueve||S.anda||ahora<quietaHasta||!quieta&&combate()
+    barraLibre()
+  }
+  world.escala=ESCALA[ritmo?.nivel??0]
+  const h=world.camera.position.y-altura(world.camera.position.x,world.camera.position.z)
+  world.bloques=S.modo==='portada'?0:S.modo==='libre'?1:h>105?1:0
+  world.dibujar(S.hora,S.reloj);if(sigue)ritmo?.dibujada()
+  guia?.(S.modo==='libre'?(S.rot?'todo':''):S.modo==='documental'&&S.rot?peli.planos[S.plano]?.etiquetas??'':'')
+  $('#hora').textContent=reloj(S.hora)
+  if(world.tierra.pendientes()||sucio-->0)sigue=true;if(sucio<0)sucio=0
+  if(sigue&&!document.hidden)pedir()
+}
+// Con la batalla parada, el humo y las banderas siguen vivos; de noche o sin fuego se deja descansar al equipo.
+const combate=()=>S.hora>7.8&&S.hora<20.6
+function portada(){
+  const c=world.camera,a=-.35+S.reloj*.006,x=-300+Math.cos(a)*1500,z=1250+Math.sin(a)*300
+  c.position.set(x,altura(x,z)+130,z);c.fov=c.aspect<1?58:36;c.lookAt(c.aspect<1?0:-500,altura(0,-250)+95,-420)
+}
+// ---------------------------------------------------------------- Documental
+function poner(){
+  const i=peli.en(S.s),p=peli.planos[i],s=S.s-p.ini
+  if(i!==S.plano){
+    fundir(S.plano>=0&&!quieta?p.primero?1500:900:0);S.plano=i;world.corte=true
+    const f=peli.fijas(p)[0];mapa.poner(p.flechas,Math.min(170,Math.max(45,Math.hypot(f[0]-f[3],f[1]-f[4])*.02)))
+    if(p.primero){const c=peli.capitulos[p.cap];$('#rotulo-capitulo').innerHTML='<small></small><strong></strong>';$('#rotulo-capitulo small').textContent=t('Capítulo ','')+(p.cap+1)+t('','. kapitulua');$('#rotulo-capitulo strong').textContent=c.nombre}
+    $('#capitulo').textContent=peli.capitulos[p.cap].nombre
+    document.querySelectorAll('#lista-capitulos button').forEach((b,k)=>b.toggleAttribute('aria-current',k===p.cap))
+    if(location.hash!=='#'+p.id)history.replaceState(null,'','#'+p.id)
+    locutar(p,s)
+  }
+  $('#rotulo-capitulo').classList.toggle('ver',p.primero&&s>.5&&s<5)
+  peli.camara(p,s,world.camera,quieta);S.hora=peli.hora(p,s)
+  mapa.avanzar(Math.min(1,s/(p.dur*.75)),Math.min(1,s*1.4,(p.dur-s)*1.6))
+  const f=S.sub?p.textos.find(x=>s>=x.a&&s<x.b):null,q=$('#subtitulo'),x=f?.x??''
+  if(q.dataset.x!==x){q.dataset.x=x;q.classList.toggle('ver',!!x);if(x)q.textContent=x}
+  const b=$('#linea');if(!b.matches(':active'))b.value=S.s;b.style.setProperty('--q',(S.s/peli.total*100).toFixed(2)+'%')
+  b.setAttribute('aria-valuetext',`${minutos(S.s)}, ${peli.capitulos[p.cap].nombre}`);$('#tiempo').textContent=`${minutos(S.s)} / ${minutos(peli.total)}`
+}
+// Encadenado: la última imagen se queda encima y se desvanece.
+function fundir(ms){
+  if(!ms||!world.w)return
+  const k=Math.min(1,900/world.w);velo.width=Math.round(world.w*k);velo.height=Math.round(world.h*k)
+  try{world.renderer.render(world.scene,world.camera);velo.getContext('2d').drawImage(lienzo,0,0,velo.width,velo.height)}catch{return}
+  velo.getAnimations().forEach(a=>a.cancel());velo.animate([{opacity:1},{opacity:0}],{duration:ms/S.vel,easing:'ease-in-out',fill:'both'})
+}
+// La locución se añadirá como audio/<idioma>/<plano>.mp3; mientras no exista, manda la lectura.
+function locutar(p,s=0){
+  voz?.pause();voz=null
+  if(!audios[L]?.[p.id])return
+  voz=new Audio(`${base}audio/${L}/${p.id}.mp3`);voz.playbackRate=S.vel;voz.currentTime=Math.max(0,s-.5);voz.muted=S.mudo;if(S.anda)voz.play().catch(()=>{})
+}
+function ir(s,anda=S.anda){S.s=Math.max(0,Math.min(peli.total-.01,s));S.plano=-1;S.anda=anda;estado();pedir()}
+function fin(){estado();$('#final').hidden=false;$('#final button').focus()}
+function andar(v){
+  S.anda=v;if(S.modo==='documental'&&v){$('#final').hidden=true;if(S.s>=peli.total-.1)ir(0,true)}
+  if(voz)v?voz.play().catch(()=>{}):voz.pause()
+  estado();despertar();pedir()
+}
+function modo(m,desde){
+  const antes=S.modo;S.modo=m;$('#final').hidden=true;cerrarPaneles();$('#capa').setAttribute('aria-hidden',m!=='libre')
+  if(m==='libre'){
+    voz?.pause();fundir(0);$('#subtitulo').classList.remove('ver');$('#rotulo-capitulo').classList.remove('ver');mapa.poner()
+    S.horaLibre=desde?.hora??(antes==='portada'?12.6:S.hora);S.anda=false
+    camaraLibre.entrar()
+    if(desde?.vista)camaraLibre.ir(desde.vista,true)
+    else if(antes==='portada')camaraLibre.ir({x:-5200,z:700,d:9500,giro:-.12,alza:.52},true)
+    $('#rango-hora').value=S.horaLibre
+  }else{camaraLibre.salir();cerrarFicha();S.plano=-1}
+  cuerpo.dataset.modo=m;estado();pedir()
+}
+function barraLibre(){
+  const r=$('#rango-hora');if(!r.matches(':active'))r.value=S.horaLibre;r.style.setProperty('--q',((S.horaLibre-4.5)/16.1*100).toFixed(2)+'%');r.setAttribute('aria-valuetext',reloj(S.horaLibre))
+}
+function estado(){
+  for(const b of document.querySelectorAll('.andar')){b.classList.toggle('pausa',S.anda);b.setAttribute('aria-label',S.anda?t('Pausar','Gelditu'):t('Reproducir','Abiarazi'))}
+  cuerpo.classList.toggle('anda',S.anda)
+}
+// Los mandos se retiran solos mientras corre el documental.
+function despertar(){cuerpo.classList.add('despierto');ultimoGesto=performance.now()}
+setInterval(()=>{
+  const activo=document.activeElement?.closest?.('#mandos,.panel')&&document.activeElement.matches(':focus-visible')
+  if(performance.now()-ultimoGesto>3200&&S.modo==='documental'&&S.anda&&!activo&&!document.querySelector('.panel:not([hidden])'))cuerpo.classList.remove('despierto')
+},400)
+for(const e of ['pointermove','pointerdown','keydown','focusin'])addEventListener(e,despertar,{passive:true})
+
+// ---------------------------------------------------------------- Paneles y ficha
+let abre=null
+function panel(id,boton){
+  const p=$('#panel-'+id),abierto=!p.hidden;cerrarPaneles();if(abierto)return
+  p.hidden=false;abre=boton;boton?.setAttribute('aria-expanded','true');p.querySelector('.cerrar').focus({preventScroll:true})
+}
+function cerrarPaneles(){
+  document.querySelectorAll('.panel').forEach(p=>p.hidden=true);document.querySelectorAll('[data-panel]').forEach(b=>b.setAttribute('aria-expanded','false'))
+  if(abre){abre.focus({preventScroll:true});abre=null}
+}
+const miles=n=>n.toLocaleString(eu?'eu':'es')
+const QUE=u=>u.personaje?t('Mando','Agintea'):/Fra$|cazador|dragon|husar/i.test(u.tipo)&&u.tipo!=='mayorFra'?t('Caballería','Zalditeria'):t('Infantería','Infanteria')
+function ficha(u){
+  const n=nombre(u,eu),f=$('#ficha');S.ficha=u;f.hidden=false;f.className=u.bando
+  $('#ficha h2').textContent=n.n;$('#ficha .de').textContent=n.m
+  const lucha=u.e?.fuego>.05,mueve=u.e?.mueve,huye=u.e?.modo===4
+  $('#ficha .datos').textContent=u.personaje?QUE(u):`${QUE(u)} · ${miles(u.n)} ${t('hombres al empezar','gizon hasieran')}`
+  $('#ficha .ahora').textContent=`${reloj(S.hora)}: `+(huye?t('en desbandada','ihesean'):lucha&&mueve?t('avanza combatiendo','borrokan aurrera'):lucha?t('en combate','borrokan'):mueve?t('en marcha','martxan'):t('en posición, a la espera','posizioan, zain'))
+  pedir()
+}
+function cerrarFicha(){S.ficha=null;S.sigue=false;$('#ficha').hidden=true;$('#seguir').setAttribute('aria-pressed','false')}
+function ejercitos(){
+  const caja=$('#lista-ejercitos')
+  for(const [b,titulo] of [['aliados',t('Aliados, Wellington','Aliatuak, Wellington')],['franceses',t('Ejército de José I','Jose I.aren armada')]]){
+    const us=world.tropas.unidades.filter(u=>u.bando===b&&!u.pieza),d=document.createElement('section'),n=us.reduce((s,u)=>s+u.n,0),k=world.tropas.unidades.filter(u=>u.bando===b&&u.pieza).reduce((s,u)=>s+u.n,0)
+    d.className=b;d.innerHTML='<h3></h3><p></p><ul></ul>';d.children[0].textContent=titulo;d.children[1].textContent=`${miles(n)} ${t('hombres y','gizon eta')} ${k} ${t('cañones en la escena','kanoi eszenan')}`
+    for(const u of us)if(!u.oculto){
+      const li=document.createElement('li'),e=document.createElement('button'),q=nombre(u,eu);e.type='button';e.innerHTML='<b></b><span></span><i></i>'
+      e.children[0].textContent=q.n;e.children[1].textContent=q.m;e.children[2].textContent=u.personaje?'':miles(u.n)
+      e.onclick=()=>{if(S.modo!=='libre')modo('libre');cerrarPaneles();visitar(u)};li.append(e);d.lastChild.append(li)
+    }
+    caja.append(d)
+  }
+}
+function visitar(u){
+  if(!u.e?.visible&&u.desde)S.horaLibre=u.desde+.4
+  world.tropas.calcular(S.horaLibre);const d=u.d??[0,1]
+  camaraLibre.ir({x:u.x,z:u.z,d:u.personaje?34:240,giro:Math.atan2(-d[0],-d[1])+2.5,alza:u.personaje?.14:.3});ficha(u)
+}
+// ---------------------------------------------------------------- Arranque
+function construir(){
+  const lista=$('#lista-capitulos'),marcas=$('#marcas')
+  peli.capitulos.forEach((c,i)=>{
+    const li=document.createElement('li'),b=document.createElement('button');b.type='button';b.innerHTML='<i></i><b></b><span></span>'
+    b.children[0].textContent=i+1;b.children[1].textContent=c.nombre;b.children[2].textContent=reloj(guion.capitulos[i].planos[0].hora[0])
+    b.onclick=()=>{cerrarPaneles();if(S.modo!=='documental')modo('documental');ir(c.ini,true)};li.append(b);lista.append(li)
+    if(i){const m=document.createElement('i');m.style.left=c.ini/peli.total*100+'%';marcas.append(m)}
+  })
+  $('#linea').max=peli.total
+}
+const enlace=()=>{const h=decodeURIComponent(location.hash.slice(1));if(h.startsWith('libre'))return{libre:h.split('/').slice(1).map(Number)};const p=peli.planos.find(p=>p.id===h);return p?{plano:p}:{}}
+const guardarLibre=()=>{if(S.modo!=='libre')return;const o=camaraLibre.o;history.replaceState(null,'','#libre/'+[S.horaLibre.toFixed(2),Math.round(o.x),Math.round(o.z),Math.round(o.d),o.giro.toFixed(2),o.alza.toFixed(2)].join('/'))}
+function completa(){const d=document;(d.fullscreenElement||d.webkitFullscreenElement)?(d.exitFullscreen||d.webkitExitFullscreen).call(d):(raiz.requestFullscreen||raiz.webkitRequestFullscreen)?.call(raiz)?.catch?.(()=>{})}
+function mandos(){
+  const clic=(s,f)=>document.querySelectorAll(s).forEach(b=>b.addEventListener('click',()=>f(b)))
+  clic('.andar',()=>andar(!S.anda))
+  clic('[data-ver]',()=>{modo('documental');ir(0,true);$('#mandos .andar').focus({preventScroll:true})});clic('[data-libre]',()=>modo('libre'))
+  clic('[data-volver]',()=>{modo('documental');ir(S.s,true)})
+  clic('[data-panel]',b=>panel(b.dataset.panel,b));clic('.cerrar',b=>b.closest('#ficha')?cerrarFicha():cerrarPaneles())
+  clic('#completa',completa)
+  clic('#velocidad',b=>{S.vel=S.vel===1?1.5:S.vel===1.5?2:1;b.textContent=S.vel.toLocaleString(eu?'eu':'es')+'×';if(voz)voz.playbackRate=S.vel})
+  clic('#mudo',b=>{S.mudo=!S.mudo;if(voz)voz.muted=S.mudo;b.setAttribute('aria-pressed',S.mudo)})
+  clic('#seguir',b=>{S.sigue=!S.sigue;b.setAttribute('aria-pressed',S.sigue);pedir()});clic('#ir-unidad',()=>S.ficha&&visitar(S.ficha))
+  clic('[data-camara]',b=>{
+    const o=camaraLibre.o,q=b.dataset.camara
+    if(q==='mas')camaraLibre.acercar(.6);if(q==='menos')camaraLibre.acercar(1.66);if(q==='izq')camaraLibre.girar(.4,0);if(q==='der')camaraLibre.girar(-.4,0)
+    if(q==='suelo')camaraLibre.ir({d:26,alza:.07});if(q==='aire')camaraLibre.ir({x:-5200,z:700,d:13500,giro:-.1,alza:.85});pedir()
+  })
+  const l=$('#linea');l.addEventListener('input',()=>{$('#final').hidden=true;S.s=+l.value;if(peli.en(S.s)===S.plano&&voz)locutar(peli.planos[S.plano],S.s-peli.planos[S.plano].ini);pedir()})
+  $('#rango-hora').addEventListener('input',e=>{S.horaLibre=+e.target.value;quietaHasta=performance.now()+300;if(S.ficha)ficha(S.ficha);pedir()})
+  $('#ritmo-hora').addEventListener('change',e=>{S.ritmoHora=+e.target.value;andar(true)})
+  const casilla=(s,v,f)=>{const e=$(s);e.checked=v;e.addEventListener('change',()=>{f(e.checked);pedir()})}
+  casilla('#ver-rotulos',S.rot,v=>S.rot=v);casilla('#ver-subtitulos',S.sub,v=>S.sub=v)
+  casilla('#mas-realismo',world.realismo,v=>{calidad?.elegir(v);world.realismo=v;ritmo?.cero()})
+  lienzo.addEventListener('click',()=>{if(document.querySelector('.panel:not([hidden])'))cerrarPaneles();else if(S.modo==='documental'&&matchMedia('(pointer:fine)').matches)andar(!S.anda)})
+  addEventListener('keydown',e=>{
+    if(e.target.matches('select,textarea,input[type=checkbox]')||e.ctrlKey||e.metaKey||e.altKey)return
+    if(e.key==='Escape'){if(document.querySelector('.panel:not([hidden])'))cerrarPaneles();else if(S.ficha)cerrarFicha()}
+    if(S.modo==='portada')return
+    if((e.key===' '||e.key==='k')&&!e.target.matches('button,a')){e.preventDefault();andar(!S.anda)}
+    if(e.key==='f')completa()
+    if(S.modo==='documental'&&!e.target.matches('input')&&['ArrowLeft','ArrowRight'].includes(e.key)){
+      e.preventDefault();const i=peli.en(S.s);ir(e.key==='ArrowRight'?peli.planos[Math.min(i+1,peli.planos.length-1)].ini:peli.planos[S.s-peli.planos[i].ini>2?i:Math.max(0,i-1)].ini)
+    }
+  })
+  addEventListener('resize',()=>{sucio=2;pedir()});document.addEventListener('visibilitychange',()=>{if(document.hidden){voz?.pause()}else{previo=performance.now();if(S.anda)voz?.play().catch(()=>{});pedir()}})
+  // Al cambiar de idioma se conserva el momento.
+  addEventListener('click',e=>{const a=e.target.closest?.('.idioma');if(a){guardarLibre();a.hash=location.hash}},true)
+  addEventListener('hashchange',()=>{const e=enlace();if(e.plano&&S.plano>=0&&e.plano.id!==peli.planos[S.plano]?.id){if(S.modo!=='documental')modo('documental');ir(e.plano.ini,S.anda)}})
+}
+// La barra avanza con cada archivo que llega. Si algo falla, marco.js enseña la historia por escrito.
+let hechas=0;const barra=$('#carga progress'),AVISOS=6
+construir()
+mundo(world,base+'datos/',()=>{barra.value=Math.min(.94,++hechas/AVISOS)}).then(async()=>{
+  world.hechas=hechas
+  mapa=flechas(world);camaraLibre=libre(lienzo,world.camera,()=>{quietaHasta=performance.now()+200;pedir()})
+  world.tropas.calcular(12);guia=rotulos(world,$('#capa'),eu,ficha);ejercitos();mandos()
+  portada();world.dibujar(4.72,0);barra.value=1
+  const e=enlace();raiz.dataset.listo='';$('#carga').hidden=true
+  document.querySelectorAll('#portada [disabled]').forEach(b=>b.disabled=false)
+  if(e.libre){const [h,x,z,d,giro,alza]=e.libre;modo('libre',e.libre.length===6&&e.libre.every(Number.isFinite)?{hora:h,vista:{x,z,d,giro,alza}}:undefined)}
+  else if(e.plano){modo('documental');ir(e.plano.ini,false)}
+  pide=false;pedir()
+})
+window.batalla={S,peli,world,ir,modo,andar,get camara(){return camaraLibre},cuadro(s){S.modo='documental';cuerpo.dataset.modo='documental';S.s=s;S.anda=false;poner();world.bloques=world.camera.position.y-altura(world.camera.position.x,world.camera.position.z)>105?1:0;world.dibujar(S.hora,s)}}

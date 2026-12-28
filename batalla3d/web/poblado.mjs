@@ -17,7 +17,7 @@ vec3 fachada(vec3 c,vec2 q,float d,float s){
 }`
 export async function poblado(world,base,avance){
   const {scene,mapa}=world,ciudad=await leer(base+'ciudad.bin',avance)
-  casas(scene,mapa.casas);puentes(scene,mapa.puentes);scene.add(vitoria(ciudad))
+  casas(scene,mapa.casas);world.tableros=puentes(scene,mapa.puentes);scene.add(vitoria(ciudad))
   convoy(world,mapa)
 }
 function casas(scene,lista){
@@ -55,6 +55,7 @@ void main(){float h=position.y<=1.?position.y*iB.z:iB.z+(position.y-1.)*iB.w;vec
   m.frustumCulled=false;scene.add(m)
 }
 function puentes(scene,lista){
+  const tableros=[] // para que la tropa los pise: centro y rumbo, tramo y cotas de los extremos, cota del centro
   const p=[],n=[],mete=(a,b,c,d)=>{const u=b.map((v,i)=>v-a[i]),w=d.map((v,i)=>v-a[i]);let m=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]];const l=Math.hypot(...m)||1;m=m.map(v=>v/l);for(const q of [a,b,c,a,c,d]){p.push(...q);n.push(...m)}}
   for(const [,x,z,a,arcos,agua] of lista){
     const y0=agua-BASE,c=Math.cos(a),s=Math.sin(a),e=(u,h,v)=>[x+u*c-v*s,h,z+u*s+v*c],A=2.3
@@ -63,6 +64,7 @@ function puentes(scene,lista){
     const ini=fin(-1),ter=fin(1),L=ter-ini,luz=L/arcos,pil=Math.min(1.5,luz*.24)
     const h1=altura(x+ini*c,z+ini*s)+.25,h2=altura(x+ter*c,z+ter*s)+.25
     const tab=u=>{const t=(u-ini)/L;return h1+(h2-h1)*t+Math.max(0,tab0+.5-(h1+(h2-h1)*t))*Math.sin(Math.PI*t)**.7}
+    tableros.push(x,z,c,s,ini,L,h1,h2,tab0+.5,0,0,0)
     const N=arcos*12
     for(let i=0;i<N;i++){
       const u=ini+L*i/N,w=ini+L*(i+1)/N,f=u=>{const q=((u-ini)%luz+luz)%luz-luz/2,m=luz/2-pil/2;return Math.abs(q)>=m-1e-3?y0-2.2:Math.min(tab(u)-.7,y0+.3+Math.sqrt(1-(q/m)**2)*Math.min(luz*.5,tab(u)-y0-1.1))}
@@ -76,7 +78,7 @@ function puentes(scene,lista){
   const m=new T.Mesh(g,material({side:T.DoubleSide,vertex:`out vec3 vP,vN;void main(){vP=position;vN=normal;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}`,
     fragment:GLSL.luz+GLSL.azar+`in vec3 vP,vN;void main(){vec3 n=normalize(vN);if(!gl_FrontFacing)n=-n;vec2 q=vec2(vP.x+vP.z,vP.y)*vec2(1.1,2.6);float j=ruido(q*1.3)*.5+azar2(floor(q))*.5;
   vec3 c=mix(vec3(.30,.27,.22),vec3(.46,.42,.34),j);salida=vec4(revelar(aire(iluminar(c,n,sombraTerreno(vP.xz)),vP)),1.);}`}))
-  m.frustumCulled=false;scene.add(m)
+  m.frustumCulled=false;scene.add(m);return tableros
 }
 function vitoria(b){
   const v=new DataView(b.buffer,b.byteOffset),L=v.getUint32(0,true),cab=JSON.parse(new TextDecoder().decode(b.subarray(4,4+L))),t=cab.triangulos,n=t*3,ini=4+L
@@ -100,6 +102,7 @@ function convoy(world,mapa){
     const x=q[0]-q[3]*fila,z=q[1]+q[2]*fila;if(Math.hypot((x-25)/300,(z+300)/400)<1)continue
     lista.push([x,z,Math.atan2(q[2],q[3])+j,1+Math.floor(r()*3)*1,r()])
   }
+  world.convoy=lista
   const g0=carro(),tope=world.ligero?260:900,g=new T.InstancedBufferGeometry();for(const k of ['position','normal','datos'])g.setAttribute(k,g0.attributes[k])
   const a=new T.InstancedBufferAttribute(new Float32Array(tope*4),4),b=new T.InstancedBufferAttribute(new Float32Array(tope),1);a.setUsage(T.DynamicDrawUsage);b.setUsage(T.DynamicDrawUsage);g.setAttribute('iA',a);g.setAttribute('iB',b);g.instanceCount=0
   const m=new T.Mesh(g,material({side:T.DoubleSide,vertex:GLSL.alt+GLSL.azar+`in vec4 iA;in float iB;in uvec4 datos;out vec3 vP,vN;flat out vec3 vC;

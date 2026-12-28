@@ -144,6 +144,8 @@ MODELS = {
         'record': 'catedral-nueva',
     },
 }
+# El documental de la batalla lo publica `build_batalla.py`; aquí solo se enlaza.
+BATTLE = {'es': '/es/batalla-de-vitoria-1813', 'eu': '/eu/gasteizko-gudua-1813'}
 CITY_MODELS = [
     ('/3d', 'De aldea a ciudad', 'Herrixkatik hirira', 'Siglo IX–2025', 'IX. mendea–2025',
      'La colina y la ciudad entera en quince etapas, con las murallas, los ensanches y los barrios de hoy.',
@@ -289,10 +291,19 @@ def hub(lang: str, base: str) -> str:
               'modelo explica qué está documentado y qué es una interpretación.',
               'Gasteizko eraikinak 3Dn berreraikita, plano, neurri eta argazkietatik abiatuta. Eredu bakoitzak '
               'azaltzen du zer dagoen dokumentatuta eta zer den interpretazioa.')
-    cards = []
+    points = t(('Diez capítulos con texto en castellano y euskera', '140.000 figuras colocadas brigada a brigada', 'Pausa el relato y recorre el campo a cualquier hora'),
+               ('Hamar kapitulu, testua gaztelaniaz eta euskaraz', '140.000 irudi, brigadaz brigada kokatuta', 'Gelditu kontakizuna eta ibili zelaian edozein ordutan'))
+    cards = [f'<article class="modelo"><a class="modelo-imagen" href="{BATTLE[lang]}" tabindex="-1" aria-hidden="true">'
+             f'<img src="{POSTERS}batalla.webp" srcset="{POSTERS}batalla-640.webp 640w, {POSTERS}batalla.webp 1280w" '
+             f'sizes="(max-width:760px) 100vw, 560px" width="1280" height="800" alt=""></a>'
+             f'<div><p class="era">{t("21 de junio de 1813", "1813ko ekainaren 21a")}</p>'
+             f'<h2><a href="{BATTLE[lang]}">{t("La batalla de Vitoria", "Gasteizko gudua")}</a></h2>'
+             f'<p>{t("Un documental en 3D sobre la llanada: los dos ejércitos, hora a hora, hasta la huida de José Bonaparte.", "3Dko dokumentala lautadan: bi armadak, orduz ordu, Jose Bonaparteren ihesaldira arte.")}</p>'
+             f'<ul>{"".join(f"<li>{h(p)}</li>" for p in points)}</ul>'
+             f'<a class="atlas-btn" href="{BATTLE[lang]}">{t("Ver el documental", "Ikusi dokumentala")} →</a></div></article>']
     for n, (key, m) in enumerate(MODELS.items()):
         points = ''.join(f'<li>{h(p)}</li>' for p in m['points'][lang])
-        lazy = ' loading="lazy"' if n else ''
+        lazy = ' loading="lazy"'
         cards.append(
             f'<article class="modelo"><a class="modelo-imagen" href="{url(key, lang)}" tabindex="-1" aria-hidden="true">'
             f'<img src="{POSTERS}{key}.webp" srcset="{POSTERS}{key}-640.webp 640w, {POSTERS}{key}.webp 1280w" '

@@ -16,6 +16,7 @@ export function tiempo(hora,camY=0){
   const nubes=mix(.78,.34,paso(8,11.5,hora)),tapa=mix(.45,1,paso(7.6,10.4,hora))
   const luz=mez([1,.42,.16],[1,.93,.82],paso(1,26,e)).map(v=>v*2.7*paso(-2.5,9,e)*tapa)
   const cielo=mez(mez([.022,.032,.062],[.20,.21,.27],dia),[.22,.30,.43],alto)
+  const baja=1+1.1*paso(-6,3,e)*(1-paso(5,26,e));for(let i=0;i<3;i++)cielo[i]*=baja
   const bruma=mez(mez([.026,.04,.075],[.36,.30,.30],paso(-9,3,e)),[.42,.53,.66],paso(3,34,e))
   const halo=mez([.9,.38,.12],[.35,.3,.2],paso(2,32,e)).map(v=>v*paso(-7,2,e)*(1-.4*nubes))
   const niebla=.0011*(1-paso(7.4,10.2,hora))+.00022*(1-paso(10,13,hora))+.0002*paso(15,18,hora)

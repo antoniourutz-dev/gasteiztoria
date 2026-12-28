@@ -1,0 +1,31 @@
+# La batalla de Vitoria en 3D
+
+Documental de la batalla del 21 de junio de 1813 sobre el terreno real, en castellano y euskera, y exploración libre del campo a cualquier hora.
+
+- `guion.json`: capítulos y planos. Cada plano lleva su texto en los dos idiomas, la hora de la batalla (`hora`), la cámara y los rótulos.
+- `pagina.html`, `fuentes.html`, `estilo.css`: la página. `{{castellano|euskera}}` guarda los dos idiomas juntos.
+- `web/`: el motor. `ordenes.mjs` es el orden de batalla: dónde está cada unidad, en qué formación y si combate.
+- `datos/`: relieve, suelo, árboles y ciudad ya preparados.
+- `scripts/build_batalla.py` publica las dos páginas; `scripts/test_batalla.py` las comprueba.
+
+## Añadir la locución
+
+Un MP3 por plano, con su mismo nombre: `audio/es/convoy-1.mp3`, `audio/eu/convoy-1.mp3`. No hay que tocar nada más: el plano dura lo que dure la voz, si es más larga que la lectura del texto.
+
+## Cámaras
+
+`camara` tiene dos posiciones, la del principio y la del final del plano:
+
+- `[x, z, alto, x, z, alto]`: cámara y punto al que mira, en metros. `x` hacia el este y `z` hacia el sur desde EPSG:25830 (526750, 4743800); `alto` sobre el suelo.
+- `{"u": "robinson", "b": 1, "c": [34, -14, 2.2], "m": [-20, 4, 1.7]}`: respecto a una unidad (y uno de sus batallones), en metros hacia delante, a la derecha y de alto.
+- `{"via": "salvatierra", "s": 700, …}`: respecto a un camino.
+
+Cerca de la tropa conviene que pasen pocos segundos de batalla; desde el aire pueden pasar muchos minutos.
+
+## Qué es seguro y qué no
+
+Documentados: orden de batalla, efectivos, lugares, secuencia y bajas. Las horas son solares y aproximadas, porque las fuentes difieren hasta en una hora; se sigue sobre todo a E. Larreina, «El fin de la aventura». Los caminos entre dos posiciones conocidas, los cultivos, las alturas de las casas y el tiempo hora a hora son estimaciones.
+
+## Rehacer los datos
+
+Hacen falta el vuelo de 1956-57 y el relieve de geoEuskadi, Terrain Tiles, el Catastro de Álava y Overture. En una carpeta de trabajo, por este orden: `ciudad.mjs`, `relieve.py`, `suelo.py`, `empaquetar.py`. Cada archivo explica qué lee. No hace falta para publicar.

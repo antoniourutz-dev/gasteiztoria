@@ -15,7 +15,7 @@ export function humo(world,tr){
   tr.bns.forEach((b,j)=>{
     if(b.sirve||b.u.personaje)return
     if(b.cañon)for(let i=0;i<b.hombres;i++){for(let k=0;k<(ligero?2:4);k++)q.push(j,i,1,k);q.push(j,i,4,0);q.push(j,i,5,0)}
-    else if(!esJinete(b.tipo)&&b.u.claves.some(k=>k.fuego)){for(let k=0;k<(ligero?10:34);k++)q.push(j,k,0,k);for(let k=0;k<(ligero?4:14);k++)q.push(j,k,3,k);for(let k=0;k<4;k++)q.push(j,k,2,k)}
+    else if(!esJinete(b.tipo)&&b.u.claves.some(k=>k.fuego)){const m=Math.min(1,b.hombres/600);for(let k=0;k<(ligero?10:34)*m;k++)q.push(j,k,0,k);for(let k=0;k<(ligero?4:14);k++)q.push(j,k,3,k);for(let k=0;k<(ligero?4:8)*m-1;k++)q.push(j,k,2,k)}
   })
   const g=new T.InstancedBufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute([-1,-1,0,1,-1,0,1,1,0,-1,1,0],3));g.setIndex([0,1,2,0,2,3])
   const a=new T.InstancedBufferAttribute(Uint16Array.from(q),4);a.gpuType=T.IntType;g.setAttribute('quien',a);g.instanceCount=q.length/4
@@ -28,10 +28,10 @@ void main(){
   float L=cl==0?15.:cl==1||cl==4||cl==5?18.18:cl==2?46.:3.1,t0=cl==1||cl==4||cl==5?hz(i*3.3+float(b)*1.7)*18.18:hz(sem)*L;
   float n=floor((uReloj+t0)/L),e=uReloj+t0-n*L,z=n*17.3+sem;
   vec4 fr=est(b,3);float idx=cl==1||cl==4||cl==5?i:floor(hz(z)*fr.x);Sitio s=sitio(b,idx);
-  vec2 p=s.p;float y=alt(p),R=1.,al=0.,h=1.4,brillo=0.;
-  if(cl==0){float u=e/L;p+=s.d*(1.5+2.2*(1.-exp(-e*2.5))+hz(z+3.)*1.5)+uViento*e*(.45+.4*hz(z+5.));h=1.5+e*(.16+.22*hz(z+1.));R=.8+5.2*(1.-exp(-e*.35))+e*.22;al=.78*smoothstep(0.,.3,e)*pow(1.-u,1.6);}
+  vec2 p=s.p;float y=piso(p),R=1.,al=0.,h=1.4,brillo=0.;
+  if(cl==0){float u=e/L;p+=s.d*(1.5+2.2*(1.-exp(-e*2.5))+hz(z+3.)*1.5)+uViento*e*(.45+.4*hz(z+5.));h=1.5+e*(.16+.22*hz(z+1.));R=.8+5.2*(1.-exp(-e*.35))+e*.22;al=mix(.5,.78,smoothstep(200.,600.,est(b,6).y))*smoothstep(0.,.3,e)*pow(1.-u,1.6);}
   else if(cl==1){float u=e/L;p+=s.d*(2.+(6.+k*2.6)*(1.-exp(-e*3.)))+uViento*e*(.5+.12*k);h=1.4+e*(.25+.1*k);R=1.1+k*.3+6.5*(1.-exp(-e*.55))+e*.25;al=.9*smoothstep(0.,.10,e)*pow(1.-u,1.7);}
-  else if(cl==2){float u=e/L;p+=uViento*e*.55+(vec2(hz(z+2.),hz(z+4.))-.5)*70.;h=9.+18.*hz(z+6.)+e*.25;R=26.+34.*hz(z+7.)+e*.7;al=.30*sin(3.14159*u);}
+  else if(cl==2){float u=e/L;p+=uViento*e*.55+(vec2(hz(z+2.),hz(z+4.))-.5)*70.;h=9.+18.*hz(z+6.)+e*.25;R=26.+34.*hz(z+7.)+e*.7;al=.40*sin(3.14159*u);}
   else if(cl==3){if(e>.09)return;p+=s.d*1.7;h=1.52;R=.42+.2*hz(z);al=1.;brillo=9.;}
   else if(cl==4){if(e>.13)return;p+=s.d*2.6;h=1.25;R=1.8;al=1.;brillo=12.;}
   else{float v=e-1.6;if(v<0.||v>2.6)return;p+=s.d*(700.+500.*hz(z))+vec2(-s.d.y,s.d.x)*(hz(z+1.)-.5)*160.;y=alt(p);h=.5+3.4*v-1.9*v*v*.62;R=.7+1.5*v;al=.75*(1.-v/2.6);brillo=-1.;}
@@ -81,5 +81,5 @@ void main(){gl_Position=vec4(2.,2.,2.,1.);float d=distance(uCam.xz,iA.xy);if(uHo
   vP=vec3(p.x,alt(p)+.16+d*.0012,p.y);vU=(vec2(iB.x,${NOMBRES.length*2}.)+vec2(position.x*.48+.5,.5-position.z*.48))/vec2(${at.cols}.,${at.filas}.);gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}`,
     fragment:GLSL.luz+`uniform sampler2D uAtlas;in vec2 vU;in vec3 vP;void main(){vec4 c=texture(uAtlas,vU);if(c.a<.25)discard;salida=vec4(revelar(aire(iluminar(lineal(c.rgb/c.a)*.7,vec3(0.,1.,0.),sombraTerreno(vP.xz)),vP)),1.);}`}))
   m.frustumCulled=false;m.renderOrder=2;world.scene.add(m);world.cadaCuadro.push(h=>{m.material.uniforms.uHora.value=h})
-  return datos.length/4
+  return datos
 }

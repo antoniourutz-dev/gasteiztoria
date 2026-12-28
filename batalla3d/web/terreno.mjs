@@ -83,7 +83,7 @@ void main(){
   // Cerca, el grano sustituye al detalle que el vuelo ya no tiene.
   float k=1.-smoothstep(60.,700.,d);
   if(k>0.){
-    c=mix(c,texture(uMapa,u,3.2).rgb,.42*(1.-smoothstep(40.,420.,d)));
+    c=mix(c,texture(uMapa,u,3.2).rgb,.62*(1.-smoothstep(120.,900.,d)));
     vec3 a=texture(uGrano,vP.xz*.11).rgb,b=texture(uGrano,vP.xz*.017+.37).rgb;
     float m=(a.r-.5)*1.1*(1.-smoothstep(20.,160.,d))+(b.r-.5)*.8;
     c*=1.+m*k*.85;
@@ -92,6 +92,7 @@ void main(){
   }
   c=lineal(c);c=mix(vec3(dot(c,vec3(.3,.6,.1))),c,.94);
   float nube=smoothstep(.35,.75,ruido(vP.xz*.00042+uReloj*vec2(.004,-.002))*.65+ruido(vP.xz*.0013+uReloj*vec2(.008,-.004))*.35);
+  c=mix(vec3(dot(c,vec3(.3,.5,.2))),c,.84);
   c=iluminar(c,n,sombraTerreno(vP.xz)*mix(1.,.62,nube));
   salida=vec4(revelar(aire(c,vP)),1.);
 }`})

@@ -12,13 +12,13 @@ export function rio(world,puntos){
   }
   const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(p,3));g.setAttribute('uv',new T.BufferAttribute(uv,2));g.setIndex(ix)
   const m=new T.Mesh(g,material({side:T.DoubleSide,transparent:true,
-    vertex:`out vec3 vP;out vec2 vU;void main(){vP=position;vU=uv;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}`,
+    vertex:GLSL.alt+`out vec3 vP;out vec2 vU;void main(){vP=position;vP.y=min(vP.y,alt(vP.xz)+.35+step(abs(uv.x),1.)*9.);vU=uv;gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}`,
     fragment:GLSL.luz+GLSL.azar+`in vec3 vP;in vec2 vU;
 void main(){
   float d=distance(vP,uCam),k=1.-smoothstep(150.,1500.,d);
-  vec2 q=vec2(vU.x*.35,vU.y*.12-uReloj*.22);
+  vec2 q=vP.xz*.55+vec2(ruido(vP.xz*.13),ruido(vP.zx*.13))*1.6-uReloj*vec2(.35,.12);
   float a=ruido(q)+.5*ruido(q*2.7+uReloj*.3),b=ruido(q+vec2(.4,0.))+.5*ruido(q*2.7+vec2(.4,0.)+uReloj*.3),e=ruido(q+vec2(0.,.4))+.5*ruido(q*2.7+vec2(0.,.4)+uReloj*.3);
-  vec3 n=normalize(vec3((a-b)*.5*k,1.,(a-e)*.5*k)),v=normalize(uCam-vP);
+  vec3 n=normalize(vec3((a-b)*.16*k,1.,(a-e)*.16*k)),v=normalize(uCam-vP);
   float f=.03+.97*pow(1.-max(dot(n,v),0.),5.);
   vec3 r=reflect(-v,n),c=mix(vec3(.028,.042,.026),vec3(.05,.07,.04),a*.5)*(uCielo+uLuz*.4);
   float s=sombraTerreno(vP.xz);

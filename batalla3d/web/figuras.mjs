@@ -172,6 +172,8 @@ vec3 posar(int tipo,int pose,float fase,inout vec3 n){
   int tocado=int(meta.r*255./8.+.5);bool falda=meta.g>.5,monta=meta.b>.5;
   bool apunta=pose>=2;
   if(pieza>0&&pieza<10&&pieza!=tocado)return vec3(0.);
+  // Los artilleros sirven la pieza sin fusil.
+  if((tipo==${indiceTipo('artBrit')}||tipo==${indiceTipo('artFra')})&&(pieza==20||pieza==21)&&(int(datos.x)==${P.madera}||int(datos.x)==${P.acero}))return vec3(0.);
   if(pieza==11&&!falda)return vec3(0.);
   if(pieza==20&&apunta)return vec3(0.);if(pieza==21&&!apunta)return vec3(0.);
   float f=fase*6.28318;

@@ -1,0 +1,89 @@
+<canvas id="escena" aria-label="{{La llanada alavesa en 1813, en 3D|Arabako lautada 1813an, 3Dn}}" role="img"></canvas>
+<canvas id="velo" aria-hidden="true"></canvas>
+<div id="vineta" aria-hidden="true"></div>
+<div id="capa" aria-hidden="true"></div>
+
+<header id="cabecera">
+  {{marca}}
+  <div class="derecha">
+    <p id="reloj"><strong id="hora">4:43</strong><small>{{21 de junio de 1813|1813ko ekainaren 21a}}</small></p>
+    {{idioma}}
+  </div>
+</header>
+
+<main id="portada">
+  <p class="fecha">{{21 de junio de 1813|1813ko ekainaren 21a}}</p>
+  <h1>{{La batalla de Vitoria|Gasteizko gudua}}</h1>
+  <p class="entrada">{{El día en que 140.000 hombres se enfrentaron en la llanada y José Bonaparte perdió un reino. Un documental que ocurre en el propio terreno, hora a hora.|140.000 gizonek lautadan elkarri aurre egin zioten eta Jose Bonapartek erresuma bat galdu zuen eguna. Lurraldean bertan gertatzen den dokumentala, orduz ordu.}}</p>
+  <div class="botones">
+    <button type="button" class="principal" data-ver disabled>{{Ver el documental|Ikusi dokumentala}}<small>{{8 minutos, con subtítulos|8 minutu, azpitituluekin}}</small></button>
+    <button type="button" data-libre disabled>{{Explorar por libre|Esploratu zure kabuz}}</button>
+  </div>
+  <p id="carga" role="status"><progress max="1" value="0" aria-label="{{Cargando|Kargatzen}}"></progress><span>{{Preparando el terreno y los dos ejércitos|Lurraldea eta bi armadak prestatzen}}</span></p>
+</main>
+
+<div id="rotulo-capitulo" aria-hidden="true"></div>
+<p id="subtitulo" aria-live="off"></p>
+
+<section id="mandos" aria-label="{{Mandos del documental|Dokumentalaren aginteak}}">
+  <div class="linea"><input id="linea" type="range" min="0" max="1" step="0.1" value="0" aria-label="{{Momento del documental|Dokumentalaren unea}}"><div id="marcas" aria-hidden="true"></div></div>
+  <div class="fila">
+    <button type="button" class="andar icono" aria-label="{{Reproducir|Abiarazi}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="play" d="M7 4l13 8-13 8z"/><path class="pause" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+    <p class="estado"><strong id="capitulo"></strong><span id="tiempo"></span></p>
+    <button type="button" data-panel="capitulos" aria-expanded="false">{{Capítulos|Kapituluak}}</button>
+    <button type="button" data-libre class="destaca">{{Explorar aquí|Esploratu hemen}}</button>
+    <button type="button" id="velocidad" class="corto" aria-label="{{Velocidad|Abiadura}}">1×</button>
+    <button type="button" id="mudo" class="corto" aria-pressed="false" hidden>{{Sin voz|Ahotsik gabe}}</button>
+    <button type="button" data-panel="ajustes" aria-expanded="false">{{Ajustes|Ezarpenak}}</button>
+    <button type="button" data-panel="fuentes" aria-expanded="false">{{Fuentes|Iturriak}}</button>
+    <button type="button" id="completa" class="icono" aria-label="{{Pantalla completa|Pantaila osoa}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+  </div>
+</section>
+
+<section id="mandos-libre" aria-label="{{Exploración libre|Esplorazio librea}}">
+  <div class="linea"><input id="rango-hora" type="range" min="4.5" max="20.6" step="0.01" value="12" aria-label="{{Hora de la batalla|Guduaren ordua}}"><div class="horas" aria-hidden="true"><span style="left:9.3%">6</span><span style="left:21.7%">8</span><span style="left:34.2%">10</span><span style="left:46.6%">12</span><span style="left:59%">14</span><span style="left:71.4%">16</span><span style="left:83.9%">18</span><span style="left:96.3%">20</span></div></div>
+  <div class="fila">
+    <button type="button" class="andar icono" aria-label="{{Reproducir|Abiarazi}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="play" d="M7 4l13 8-13 8z"/><path class="pause" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+    <label class="ritmo"><span>{{Ritmo|Erritmoa}}</span><select id="ritmo-hora"><option value="1">{{Tiempo real|Denbora erreala}}</option><option value="60" selected>{{1 minuto por segundo|Minutu 1 segundoko}}</option><option value="300">{{5 minutos por segundo|5 minutu segundoko}}</option></select></label>
+    <button type="button" data-panel="ejercitos" aria-expanded="false">{{Ejércitos|Armadak}}</button>
+    <button type="button" data-camara="suelo">{{A pie de campo|Zelai mailan}}</button>
+    <button type="button" data-camara="aire">{{Todo el campo|Zelai osoa}}</button>
+    <span class="grupo"><button type="button" class="icono" data-camara="mas" aria-label="{{Acercar|Hurbildu}}">+</button><button type="button" class="icono" data-camara="menos" aria-label="{{Alejar|Urrundu}}">−</button><button type="button" class="icono" data-camara="izq" aria-label="{{Girar a la izquierda|Ezkerrera biratu}}">↺</button><button type="button" class="icono" data-camara="der" aria-label="{{Girar a la derecha|Eskuinera biratu}}">↻</button></span>
+    <button type="button" data-panel="ajustes" aria-expanded="false">{{Ajustes|Ezarpenak}}</button>
+    <button type="button" data-volver class="destaca">{{Volver al documental|Itzuli dokumentalera}}</button>
+  </div>
+</section>
+
+<aside id="ficha" hidden>
+  <button type="button" class="cerrar" aria-label="{{Cerrar|Itxi}}">×</button>
+  <h2></h2><p class="de"></p><p class="datos"></p><p class="ahora"></p>
+  <button type="button" id="ir-unidad">{{Ver de cerca|Ikusi gertutik}}</button><button type="button" id="seguir" aria-pressed="false">{{Seguir|Jarraitu}}</button>
+</aside>
+
+<section class="panel" id="panel-capitulos" aria-labelledby="t-capitulos" hidden>
+  <button type="button" class="cerrar" aria-label="{{Cerrar|Itxi}}">×</button>
+  <h2 id="t-capitulos">{{Capítulos|Kapituluak}}</h2><ol id="lista-capitulos"></ol>
+</section>
+<section class="panel ancho" id="panel-ejercitos" aria-labelledby="t-ejercitos" hidden>
+  <button type="button" class="cerrar" aria-label="{{Cerrar|Itxi}}">×</button>
+  <h2 id="t-ejercitos">{{Los dos ejércitos|Bi armadak}}</h2><p>{{Elige una unidad para verla en su sitio.|Aukeratu unitate bat bere lekuan ikusteko.}}</p><div id="lista-ejercitos"></div>
+</section>
+<section class="panel" id="panel-ajustes" aria-labelledby="t-ajustes" hidden>
+  <button type="button" class="cerrar" aria-label="{{Cerrar|Itxi}}">×</button>
+  <h2 id="t-ajustes">{{Ajustes|Ezarpenak}}</h2>
+  <label class="casilla"><input type="checkbox" id="mas-realismo"><span><b>{{Más realismo|Errealismo handiagoa}}</b>{{Imagen más nítida y más figuras completas cerca. Pide un equipo potente.|Irudi zorrotzagoa eta irudi oso gehiago gertu. Ekipo indartsua behar du.}}</span></label>
+  <label class="casilla"><input type="checkbox" id="ver-rotulos"><span><b>{{Nombres en la escena|Izenak eszenan}}</b>{{Pueblos, unidades y mandos.|Herriak, unitateak eta agintariak.}}</span></label>
+  <label class="casilla"><input type="checkbox" id="ver-subtitulos"><span><b>{{Texto del documental|Dokumentalaren testua}}</b>{{El relato, frase a frase.|Kontakizuna, esaldiz esaldi.}}</span></label>
+  <p class="nota">{{Teclado: espacio para parar, flechas para cambiar de plano o moverse, + y − para acercar, Q y E para girar.|Teklatua: zuriunea gelditzeko, geziak planoz aldatzeko edo mugitzeko, + eta − hurbiltzeko, Q eta E biratzeko.}}</p>
+</section>
+<section class="panel ancho" id="panel-fuentes" aria-labelledby="t-fuentes" hidden>
+  <button type="button" class="cerrar" aria-label="{{Cerrar|Itxi}}">×</button>
+  <h2 id="t-fuentes">{{Qué se sabe y qué es estimación|Zer dakigun eta zer den estimazioa}}</h2>
+  {{fuentes}}
+</section>
+
+<div id="final" hidden>
+  <h2>{{La llanada sigue ahí|Lautada hor dago oraindik}}</h2>
+  <p>{{Puedes volver a cualquier hora de aquel día y mirarlo desde donde quieras.|Egun hartako edozein ordutara itzul zaitezke eta nahi duzun lekutik begiratu.}}</p>
+  <div class="botones"><button type="button" class="principal" data-libre>{{Explorar por libre|Esploratu zure kabuz}}</button><button type="button" data-ver>{{Verlo otra vez|Ikusi berriro}}</button></div>
+</div>

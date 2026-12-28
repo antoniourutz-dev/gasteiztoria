@@ -84,6 +84,10 @@ def build_index(out: Path) -> dict:
     add('route', 'modelos-3d', 'Edificios en 3D', 'Eraikinak 3Dn',
         'Mendizorrotza y la Catedral Nueva, reconstruidos en 3D', 'Mendizorrotza eta Katedral Berria, 3Dn berreraikita',
         ROUTES['modelos']['es'], ROUTES['modelos']['eu'], '3d modelo eredua maqueta maketa edificios')
+    add('route', 'batalla-de-vitoria', 'La batalla de Vitoria en 3D', 'Gasteizko gudua 3Dn',
+        'Documental sobre el terreno, 21 de junio de 1813', 'Dokumentala lurraldean bertan, 1813ko ekainaren 21a',
+        '/es/batalla-de-vitoria-1813', '/eu/gasteizko-gudua-1813',
+        '1813 wellington jose bonaparte napoleon guerra independencia gerra francesada frantsesak general alava gamarra puente zubia ariñez zadorra morillo longa')
     add('route', 'modelo-mendizorrotza', 'Mendizorrotza en 3D', 'Mendizorrotza 3Dn',
         'Diez épocas del estadio, vista desde cada asiento e interiores', 'Estadioaren hamar garai, eserleku bakoitzeko ikuspegia eta barrualdeak',
         model_url('mendizorrotza', 'es'), model_url('mendizorrotza', 'eu'),
