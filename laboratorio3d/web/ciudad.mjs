@@ -242,7 +242,7 @@ export async function ciudad(canvas,{base,paseo,G,fotos,capas,aviso}){
   const fecha={dia:'2026-09-21',min:690}
   world.luz(fecha.dia,fecha.min)
   let dirty=true,noche=0
-  const luzFija=[0,0]
+  const luzFija=[]
   const hoyMismo=n=>n===14,o3d={h:1}
   function lado(n,sol,cam,d,quick){
     pedir(n)
@@ -261,7 +261,9 @@ export async function ciudad(canvas,{base,paseo,G,fotos,capas,aviso}){
     const marcos=recuadros(cam.vuelo?target.x:cam.x,cam.vuelo?target.z:cam.z,(cam.vuelo?d*.9:cam.span*.66)*1.06)
     // Hoy la malla real tapa el suelo entero: la fotografía aérea solo se pide si la malla tarda o no llega.
     const espera=hoyMismo(e.n)&&cubre&&(tapado[sol]||!real?.caido&&performance.now()-(pedida||performance.now())<20000)
-    const fina=finas.hay(e.n)?finas.pintar(sol,e.n,marcos,cubre&&!espera):null
+    // Si la malla real lo tapa todo, el suelo no se compone.
+    const andando=quick&&!cam.vuelo,oculto=tapado[sol]&&hoyMismo(e.n)&&cubre
+    const fina=finas.hay(e.n)&&!oculto?finas.pintar(sol,e.n,marcos,cubre&&!espera,andando):null
     e.vista.finaK.value=+!!fina
     if(fina)for(const q of[0,1]){e.vista['fina'+q].value=fina.rt[q].texture;e.vista['marcoF'+q].value.copy(fina.marcos[q])}
     if(fina&&im&&e.n>9)e.vista.fotoK.value=1
@@ -291,7 +293,7 @@ export async function ciudad(canvas,{base,paseo,G,fotos,capas,aviso}){
       if(quiere){
         if(!hoyMismo(e.n)){
           const planta=new Set([...tiles,...zonas].map(t=>t.mesh));for(const m of monuments)if(real_(m))planta.add(m)
-          const h=huella(sol,scene,marcos,e.n+'|'+tiles.length+'|'+zonas.length+'|'+monuments.length+'|'+uniformes.elegida.value,uniformes.elegida.value,planta,new Set(monuments))
+          const h=huella(sol,scene,marcos,e.n+'|'+tiles.length+'|'+zonas.length+'|'+monuments.length+'|'+uniformes.elegida.value,uniformes.elegida.value,planta,new Set(monuments),andando)
           h.rt.forEach((t,q)=>{real.huella['huella'+q].value=t.texture;real.huella.marcoH.value[q].copy(h.marcos[q])})
         }
         encima=real.ver(camera,o3d.h,{recorte:!hoyMismo(e.n),vieja:e.n<13?.12:0});pleno=encima&&hoyMismo(e.n)
@@ -312,8 +314,10 @@ export async function ciudad(canvas,{base,paseo,G,fotos,capas,aviso}){
       hoy.poolsMesh.visible=noche>.03;hoy.poolsMesh.material.opacity=noche*.64
     }
     const stamp=e.n+'|'+tiles.length+'|'+zonas.length+'|'+monuments.length+'|'+!!hoy+'|'+cubre+(pleno?real.firma():'')
-    world.sombra(target,cam.vuelo?d:Math.min(d*.8,cam.span*.86),{sol,forzar:dirty||luzFija[sol]!==stamp,margen:cam.vuelo?.2:quick?.4:.06})
-    luzFija[sol]=stamp
+    // Al moverse valen las sombras que ya hay, aunque cambien las teselas: rehacerlas costaba más que la propia imagen.
+    const otra=luzFija[sol]!==stamp,espera_=quick&&!cam.vuelo&&luzFija[sol]!==undefined
+    world.sombra(target,cam.vuelo?d:Math.min(d*.8,cam.span*.86),{sol,forzar:dirty||otra&&!espera_,margen:cam.vuelo?.2:quick?.7:.06})
+    if(!espera_)luzFija[sol]=stamp
     return e.n
   }
   let last=null

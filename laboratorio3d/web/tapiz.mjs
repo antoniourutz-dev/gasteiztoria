@@ -33,7 +33,8 @@ export function recuadros(x,z,ancho){
   const a=max(60,ancho),b=min(TODO.z,a*4)
   return [new T.Vector3(x,z,a),new T.Vector3(x,z,b),TODO]
 }
-const casa=(a,b)=>a&&Math.abs(a.x-b.x)<b.z*.12&&Math.abs(a.y-b.y)<b.z*.12&&a.z<b.z*1.35&&a.z>b.z*.8
+// Con la cámara en marcha (`andando`) se aprovecha más tiempo el recuadro hecho: por fuera de él responde el siguiente, con menos detalle.
+const casa=(a,b,andando)=>{const k=b.z*(andando?.5:.12);return a&&Math.abs(a.x-b.x)<k&&Math.abs(a.y-b.y)<k&&a.z<b.z*(andando?2.6:1.35)&&a.z>b.z*(andando?.4:.8)}
 
 // Huella de lo que está puesto en la escena, vista desde arriba.
 export function huellas(renderer){
@@ -42,11 +43,11 @@ export function huellas(renderer){
     fragmentShader:'varying float v,alto; uniform float libre; void main(){gl_FragColor=vec4(1.,v,max(libre,(alto+20.)/140.),1.);}'})
   const cam=new T.OrthographicCamera(),lados=[]
   // De los monumentos no se limita la altura: su maqueta es más sencilla que la malla.
-  return (sol,scene,marcos,sello,elegida,mallas,monumentos)=>{
+  return (sol,scene,marcos,sello,elegida,mallas,monumentos,andando)=>{
     const l=lados[sol]??={rt:[0,1,2].map(()=>new T.WebGLRenderTarget(N,N,{type:T.UnsignedByteType,depthBuffer:false,generateMipmaps:false,minFilter:T.LinearFilter,magFilter:T.LinearFilter})),marcos:[],sello:''}
     const cambia=l.sello!==sello;l.sello=sello
     marcos.forEach((m,i)=>{
-      if(!cambia&&casa(l.marcos[i],m))return
+      if(!cambia&&casa(l.marcos[i],m,andando))return
       l.marcos[i]=m.clone()
       const antes=[renderer.getRenderTarget(),scene.overrideMaterial,scene.background,scene.fog,renderer.shadowMap.enabled],color=new T.Color(),alfa=renderer.getClearAlpha(),tijera=renderer.getScissorTest()
       renderer.getClearColor(color);const ocultas=[];scene.traverse(o=>{if((o.isMesh||o.isSprite||o.isPoints)&&o.visible&&!mallas.has(o)){o.visible=false;ocultas.push(o)}})
@@ -133,11 +134,11 @@ export function suelos(renderer,aviso){
     vaciar(){for(const h of [...hojas.values()])if(h.tex)retirar(h)},
     get pendiente(){return activas},
     // Compone los dos recuadros cercanos: la foto fina, si la hay, y encima las calles del plano.
-    pintar(sol,n,marcos,conFoto){
+    pintar(sol,n,marcos,conFoto,andando){
       const v=conFoto&&VUELOS[n]
       const l=lados[sol]??={rt:[0,1].map(()=>new T.WebGLRenderTarget(N,N,{depthBuffer:false,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter,anisotropy:min(8,renderer.capabilities.getMaxAnisotropy())})),marcos:[],sello:['','']}
       for(const q of[1,0]){
-        const m=marcos[q],lleva=l.marcos[q]&&casa(l.marcos[q],m)?l.marcos[q]:m.clone(),paso=2*lleva.z/N
+        const m=marcos[q],lleva=l.marcos[q]&&casa(l.marcos[q],m,andando)?l.marcos[q]:m.clone(),paso=2*lleva.z/N
         const puestas=[]
         if(v&&paso<PROPIA*.8){
           const k=max(ceil(log2(v.grano/.125)),Math.round(log2(paso/.125)),0),grueso=k+2

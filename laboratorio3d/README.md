@@ -94,13 +94,16 @@ node probar.mjs
 
 ## Agilidad
 
-La página se abre con la ciudad dibujada. La foto queda a un toque, se recuerda y sigue siendo lo normal en el globo.
+Desde 1932 la página se abre con la foto real. La ciudad dibujada, más ligera, queda a un toque y se recuerda. El globo empieza siempre con la foto.
 
 - `web/entorno.mjs` guarda cuatro niveles de detalle por zona en un solo índice, sin repetir vértices. `web/ciudad.mjs` elige el nivel por los metros que caben en un píxel: lo que se quita no llega a verse.
 - `web/suelo.mjs` da dos detalles del terreno sobre los mismos nodos, y `aclarar` reduce los árboles de lejos.
 - `dist/3d.html` lleva la cámara en un solo bucle (`paso`): inercia, zoom, teclas y viajes. `ritmo` ajusta los puntos que se dibujan al moverse a lo que aguante cada equipo, y la imagen nítida espera a soltar.
 
-Vista de 2025 en 390 × 700, sin tarjeta gráfica: de 894.000 a 427.000 triángulos y de 186 a 94 órdenes de dibujo. El objetivo de 300.000 triángulos aún no se cumple.
+- `partir.mjs` añade a las teselas L6 de la foto un segundo índice, con menos de la mitad de los triángulos, para cuando un píxel abarca más de seis metros.
+- Con la cámara en marcha no se rehacen ni las sombras ni los recuadros del suelo mientras valgan los que hay. Era lo que más costaba.
+
+Foto de 2025 en 390 × 700, al desplazarse: de unos 1.600.000 triángulos por imagen, con sus sombras, a 404.000. Ciudad dibujada de 2025 en 390 × 700, sin tarjeta gráfica: de 894.000 a 427.000 triángulos y de 186 a 94 órdenes de dibujo. El objetivo de 300.000 triángulos aún no se cumple.
 
 ## La malla fotográfica de 2026
 

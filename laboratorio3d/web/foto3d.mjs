@@ -12,6 +12,7 @@ import {HUELLA} from './tapiz.mjs'
 
 const {abs,hypot,max,min,tan,PI}=Math
 const ERROR={6:22,4:7.1,3:3.55,2:1.77,1:.89,0:.44}
+const LEJOS=6 // metros por píxel desde los que basta el índice claro
 const MEMORIA=(movil?72:420)*2**20
 // El servicio público responde de seis en seis; la web propia, todo a la vez por la misma conexión.
 const A_LA_VEZ=movil?4:7,PROPIAS=movil?6:14
@@ -65,7 +66,7 @@ export async function foto3d({scene,renderer,base,aviso}){
   // Teselas propias: geometría con meshopt e imagen KTX2, que la tarjeta gráfica guarda comprimida.
   for(const i of tabla.propias)nodos[i].propia='tiles/malla-'+i+'.bin'
   async function descomprimir(n){
-    const b=await leer(base,n.propia),v=new DataView(b),paso=v.getFloat32(0,true),[vertices,indices,lp,lu,li,lg]=[1,2,3,4,5,6].map(k=>v.getUint32(k*4,true))
+    const b=await leer(base,n.propia),v=new DataView(b),paso=v.getFloat32(0,true),[vertices,indices,lp,lu,li,lg,lc]=[1,2,3,4,5,6,7].map(k=>v.getUint32(k*4,true))
     const geo=unzlibSync(new Uint8Array(b,32,lg)),pos=new Uint8Array(vertices*8),uv=new Uint8Array(vertices*4),ids=new Uint8Array(indices*4)
     MeshoptDecoder.decodeVertexBuffer(pos,vertices,8,geo.subarray(0,lp));MeshoptDecoder.decodeVertexBuffer(uv,vertices,4,geo.subarray(lp,lp+lu));MeshoptDecoder.decodeIndexBuffer(ids,indices,4,geo.subarray(lp+lu,lp+lu+li))
     // Las coordenadas de la imagen llegan en 4096 pasos.
@@ -73,7 +74,12 @@ export async function foto3d({scene,renderer,base,aviso}){
     const g=new T.BufferGeometry(),largos=new Uint32Array(ids.buffer)
     g.setAttribute('position',new T.BufferAttribute(new Int16Array(pos.buffer),4));g.setAttribute('uv',new T.BufferAttribute(tex,2,true))
     g.setIndex(new T.BufferAttribute(vertices<65536?Uint16Array.from(largos):largos,1))
-    const t=await new Promise((si,no)=>ktx.parse(b.slice(32+lg),si,no))
+    if(lc){
+      const cuenta=v.getUint32(32+lg,true),claro=new Uint8Array(cuenta*4)
+      MeshoptDecoder.decodeIndexBuffer(claro,cuenta,4,new Uint8Array(b,36+lg,lc-4))
+      const l=new Uint32Array(claro.buffer);n.fino=g.index;n.claro=new T.BufferAttribute(vertices<65536?Uint16Array.from(l):l,1);soltar(n.claro)
+    }
+    const t=await new Promise((si,no)=>ktx.parse(b.slice(32+lg+lc),si,no))
     const peso=t.mipmaps.reduce((a,m)=>a+m.data.byteLength,0)
     t.onUpdate=()=>{for(const m of t.mipmaps)m.data=null;t.onUpdate=null}
     colgar(n,g,t,paso,peso);n.fija=n.nivel===6&&!movil
@@ -175,7 +181,9 @@ export async function foto3d({scene,renderer,base,aviso}){
     return false
   }
   function retirar(n){
-    n.mesh.removeFromParent();n.mesh.geometry.dispose();n.mesh.material.map.dispose();n.mesh.material.dispose();memoria-=n.bytes;n.mesh=null;n.estado=0
+    // El índice que no está puesto se libera también, colgado como un atributo más.
+    if(n.claro)n.mesh.geometry.setAttribute('otro',n.mesh.geometry.index===n.claro?n.fino:n.claro)
+    n.mesh.removeFromParent();n.mesh.geometry.dispose();n.mesh.material.map.dispose();n.mesh.material.dispose();memoria-=n.bytes;n.mesh=n.fino=n.claro=null;n.estado=0
   }
   function limpiar(){
     if(memoria<=MEMORIA)return
@@ -196,6 +204,7 @@ export async function foto3d({scene,renderer,base,aviso}){
       ojo.setFromMatrixPosition(camera.matrixWorld);plano.setFromProjectionMatrix(vp.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse))
       let cubre=true;for(const r of raices)cubre=mirar(r)&&cubre
       const puestas=new Set(lista);for(const n of nodos)if(n.mesh)n.mesh.visible=puestas.has(n)
+      for(const n of lista)if(n.claro){const i=max(1,n.caja.distanceToPoint(ojo))/K>LEJOS?n.claro:n.fino;if(n.mesh.geometry.index!==i)n.mesh.geometry.setIndex(i)}
       grupo.visible=true
       const orden=[...cola].sort((a,b)=>b[1]-a[1])
       for(const [n]of orden)if(n.propia?propias<PROPIAS:!caido&&activas<A_LA_VEZ)pedir(n)

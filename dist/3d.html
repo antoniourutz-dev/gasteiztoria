@@ -88,7 +88,7 @@ a.brand:hover{opacity:.86}
 </aside>
 <div id="tools">
 <div id="hint"><span id="dragHint" data-icon="rotate"><span class="htxt">Arrastra para girar</span></span><span id="shiftHint" data-icon="move"><span class="htxt">Mayús para mover</span></span><button id="instructions">Controles</button></div>
-<button id="fotoBtn" data-icon="foto" hidden><span id="fotoTxt">Ver con foto real</span></button>
+<button id="fotoBtn" data-icon="foto" hidden><span id="fotoTxt">Ver dibujada, más ligera</span></button>
 <button id="badge" data-icon="info" aria-label="Fuentes y método"><span id="status"></span></button>
 </div>
 <section id="timeline" aria-label="Línea de tiempo">
@@ -199,14 +199,15 @@ if(params.get('desde')==='ciudad'){
 const sereno=matchMedia('(prefers-reduced-motion: reduce)');
 let year=parseEraParam(params.get('era')),left=2,auto=true,split=false,names=true,playing=false,timer,paused=false,cam={},frame=0,settle=0,moving=false;
 // Motor de la ciudad (laboratorio3d/web/ciudad.mjs). `foto` vacío: imagen aérea en las épocas que la tienen.
-let motor=null,shown={},corte=50,plano=false,real=null,vuelo=null,calles=true;
-// La ciudad se abre dibujada, que se mueve mejor; la foto queda a un toque y se recuerda. Desde el globo, la foto es lo normal.
-const RECUERDO='gasteiztoria-ciudad-foto';
-try{real=localStorage.getItem(RECUERDO)?true:null}catch{}
-const capas=n=>n>=8&&(n<10?plano:real??!!vuelo);
+let motor=null,shown={},corte=50,plano=false,real=true,realVuelo=true,vuelo=null,calles=true;
+// Desde 1932 la ciudad se abre con la foto real. La dibujada, que se mueve mejor, queda a un toque y se recuerda; el globo lleva su propia elección.
+const RECUERDO='gasteiztoria-ciudad-dibujada';
+try{real=!localStorage.getItem(RECUERDO)}catch{}
+const capas=n=>n>=8&&(n<10?plano:vuelo?realVuelo:real);
 function verFoto(v){
  if(year<10)plano=v;
- else{real=v||(vuelo?false:null);if(!vuelo)try{v?localStorage.setItem(RECUERDO,1):localStorage.removeItem(RECUERDO)}catch{}}
+ else if(vuelo)realVuelo=v;
+ else{real=v;try{v?localStorage.removeItem(RECUERDO):localStorage.setItem(RECUERDO,1)}catch{}}
  ux();motor?.refrescar()
 }
 const W=()=>$('stage').clientWidth,H=()=>$('stage').clientHeight;
@@ -448,7 +449,7 @@ function capasTexto(){
  [['Mañana','Goiza'],['Mediodía','Eguerdia'],['Tarde','Arratsa'],['Noche','Gaua']].forEach((t,i)=>document.querySelectorAll('[data-momento]')[i].textContent=tr(...t));
  $('diaT').textContent=tr('Fecha de la luz','Argiaren data');
  $('fotoT').textContent=year<8?tr('Plano o foto aérea (desde 1848)','Planoa edo aireko argazkia (1848tik)'):year<10?tr('Plano de ','Planoa: ')+docs[year-8][1]+tr(' sobre el terreno',' lurraren gainean'):year===14?tr('Ciudad fotografiada en 3D (2026)','Hiria argazkitan, 3Dn (2026)'):tr('Foto aérea y edificios que siguen en pie','Aireko argazkia eta zutik dirauten eraikinak');
- $('fotoBtn').hidden=year<8;$('fotoTxt').textContent=year<10?capas(year)?tr('Quitar el plano','Kendu planoa'):tr('Ver sobre el plano','Ikusi planoaren gainean'):capas(year)?tr('Ver dibujada','Ikusi marraztuta'):tr('Ver con foto real','Ikusi benetako argazkiarekin');
+ $('fotoBtn').hidden=year<8;$('fotoTxt').textContent=year<10?capas(year)?tr('Quitar el plano','Kendu planoa'):tr('Ver sobre el plano','Ikusi planoaren gainean'):capas(year)?tr('Ver dibujada, más ligera','Ikusi marraztuta, arinago'):tr('Ver con foto real','Ikusi benetako argazkiarekin');
  $('foto').disabled=year<8;$('foto').checked=capas(year);
  $('callesT').textContent=tr('Nombres de calle actuales','Gaur egungo kale-izenak');
  $('evT').textContent=tr('Colorear por evidencia','Koloreztatu ebidentziaren arabera');
