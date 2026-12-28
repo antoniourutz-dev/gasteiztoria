@@ -92,6 +92,16 @@ node probar.mjs
 - Cada zona de 700 m es una malla con los edificios ordenados por año. Cambiar de época solo cambia cuántos triángulos se dibujan. Las ventanas las dibuja el sombreado y son de ambiente.
 - La Catedral Nueva se dibuja aparte (`web/catedralnueva.mjs`), por fases de obra.
 
+## Agilidad
+
+La página se abre con la ciudad dibujada. La foto queda a un toque, se recuerda y sigue siendo lo normal en el globo.
+
+- `web/entorno.mjs` guarda cuatro niveles de detalle por zona en un solo índice, sin repetir vértices. `web/ciudad.mjs` elige el nivel por los metros que caben en un píxel: lo que se quita no llega a verse.
+- `web/suelo.mjs` da dos detalles del terreno sobre los mismos nodos, y `aclarar` reduce los árboles de lejos.
+- `dist/3d.html` lleva la cámara en un solo bucle (`paso`): inercia, zoom, teclas y viajes. `ritmo` ajusta los puntos que se dibujan al moverse a lo que aguante cada equipo, y la imagen nítida espera a soltar.
+
+Vista de 2025 en 390 × 700, sin tarjeta gráfica: de 894.000 a 427.000 triángulos y de 186 a 94 órdenes de dibujo. El objetivo de 300.000 triángulos aún no se cumple.
+
 ## La malla fotográfica de 2026
 
 geoEuskadi publica Vitoria-Gasteiz como 3D Tiles en `3d_tiles_VITORIA_2026`. `web/foto3d.mjs` elige las teselas que hacen falta para cada mirada, con un tope de memoria. Las que más se usan van con la web, en `malla/`, comprimidas: el nivel más lejano (L6) de toda la ciudad, L4 donde hay edificios y L3 en el Casco y el Ensanche. Solo lo más cercano y las afueras se piden al servicio, así que la ciudad se ve aunque no responda.

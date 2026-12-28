@@ -8,7 +8,7 @@ onmessage=({data:{grid,relief,datos,west,east}})=>{
   const altura=(x,z)=>ground(...aAtlas(x,z)),templo=santaMaria()
   const c=casco(datos,altura,{west,east,rio:river})
   // Terreno: bajo la catedral se allana a la cota de la obra.
-  const mesh=nodos(altura),{pos,index}=posiciones(mesh.alturas),urbe=new Float32Array(pos.length/3)
+  const mesh=nodos(altura),{pos,fino:index}=posiciones(mesh.alturas),urbe=new Float32Array(pos.length/3)
   for(let i=0;i<urbe.length;i++){
     const [x,y,z]=[pos[i*3],pos[i*3+1],pos[i*3+2]],[u,v]=medir(x,z)
     if(u>-37&&u<17&&Math.abs(v)<13||Math.abs(u)<7&&Math.abs(v)<24||u>-9&&u<13&&v>25&&v<40)pos[i*3+1]=Math.min(y,SUELO-4.6)

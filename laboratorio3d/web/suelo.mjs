@@ -19,17 +19,38 @@ export function sobreMalla(alturas){
     return u+v<=1?a+(c-a)*u+(b-a)*v:d+(b-d)*(1-u)+(c-d)*(1-v)
   }
 }
+// Dos detalles sobre los mismos nodos. De cerca, la cuadrícula fina llega hasta `BORDE` y fuera se aclara;
+// de lejos se usa la clara en todo el terreno. Donde se juntan, cada celda grande recoge los nodos finos de su lado.
+const BORDE=660,MEDIO=(lado-1)/2,INI=eje.indexOf(-BORDE),FIN=eje.indexOf(BORDE)
+const claros=eje.map((v,i)=>i).filter(i=>{const v=Math.abs(eje[i]),k=Math.abs(i-MEDIO);return v>=BORDE||(v<276?k%4===0:v>=300&&(k-50)%3===0)})
+function indices(){
+  const fino=[],claro=[],c=claros,dentro=i=>i>=INI&&i<=FIN
+  const quad=(out,a,b,p,q)=>{const n=(i,j)=>j*lado+i;out.push(n(a,p),n(a,q),n(b,p),n(a,q),n(b,q),n(b,p))}
+  const cinta=(i,j,di,dj,k)=>Array.from({length:k},(_,t)=>(j+dj*t)*lado+i+di*t)
+  for(let j=0;j<c.length-1;j++)for(let i=0;i<c.length-1;i++){
+    const a=c[i],b=c[i+1],p=c[j],q=c[j+1],enX=dentro(a)&&dentro(b),enZ=dentro(p)&&dentro(q)
+    quad(claro,a,b,p,q)
+    if(enX&&enZ){for(let v=p;v<q;v++)for(let u=a;u<b;u++)quad(fino,u,u+1,v,v+1);continue}
+    // Vecinas del cuadrado fino: un abanico desde el lado contrario.
+    const n=(u,v)=>v*lado+u
+    let borde=null,lejos=null
+    if(enX&&p===FIN){borde=cinta(a,p,1,0,b-a+1).reverse();lejos=[n(a,q),n(b,q)]}
+    else if(enX&&q===INI){borde=cinta(a,q,1,0,b-a+1);lejos=[n(b,p),n(a,p)]}
+    else if(enZ&&a===FIN){borde=cinta(a,p,0,1,q-p+1);lejos=[n(b,q),n(b,p)]}
+    else if(enZ&&b===INI){borde=cinta(b,p,0,1,q-p+1).reverse();lejos=[n(a,p),n(a,q)]}
+    if(!borde){quad(fino,a,b,p,q);continue}
+    for(let t=0;t<borde.length-1;t++)fino.push(borde[t],borde[t+1],lejos[0])
+    fino.push(borde[0],lejos[0],lejos[1])
+  }
+  return {fino:Uint32Array.from(fino),claro:Uint32Array.from(claro)}
+}
 export function posiciones(alturas){
-  const pos=new Float32Array(lado*lado*3),uv=new Float32Array(lado*lado*2),index=new Uint32Array((lado-1)**2*6)
+  const pos=new Float32Array(lado*lado*3),uv=new Float32Array(lado*lado*2)
   for(let j=0,k=0;j<lado;j++)for(let i=0;i<lado;i++,k++){
     pos.set([eje[i],alturas[k],eje[j]],k*3)
     uv.set([.48+eje[i]/9300,.53+eje[j]/9040],k*2)
   }
-  for(let j=0,n=0;j<lado-1;j++)for(let i=0;i<lado-1;i++){
-    const a=j*lado+i,b=a+lado
-    index.set([a,b,a+1,b,b+1,a+1],n);n+=6
-  }
-  return {pos,uv,index}
+  return {pos,uv,...indices()}
 }
 const mix=(a,b,t)=>a+(b-a)*t,sat=v=>Math.min(1,Math.max(0,v))
 const {sin,cos}=Math

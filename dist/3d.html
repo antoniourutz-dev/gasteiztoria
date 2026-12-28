@@ -88,6 +88,7 @@ a.brand:hover{opacity:.86}
 </aside>
 <div id="tools">
 <div id="hint"><span id="dragHint" data-icon="rotate"><span class="htxt">Arrastra para girar</span></span><span id="shiftHint" data-icon="move"><span class="htxt">Mayús para mover</span></span><button id="instructions">Controles</button></div>
+<button id="fotoBtn" data-icon="foto" hidden><span id="fotoTxt">Ver con foto real</span></button>
 <button id="badge" data-icon="info" aria-label="Fuentes y método"><span id="status"></span></button>
 </div>
 <section id="timeline" aria-label="Línea de tiempo">
@@ -184,7 +185,7 @@ function parseEraParam(raw){
 }
 
 const $=id=>document.getElementById(id);
-const icons={sun:'M12 8a4 4 0 1 0 .01 0M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2',compare:'M10 4H4v16h6M14 4h6v16h-6M12 2v20',map:'M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3ZM9 3v15m6-12v15',book:'M12 6C9 3 5 4 2 4v15c3-1 7-1 10 1 3-2 7-2 10-1V4c-3 0-7-1-10 2Zm0 0v14',full:'M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5',info:'M12 2a10 10 0 1 0 .01 0M12 11v6m0-10v.4',target:'M12 2v4m0 12v4M2 12h4m12 0h4M12 4a8 8 0 1 0 .01 0M12 10a2 2 0 1 0 .01 0',plus:'M4 12h16M12 4v16',minus:'M4 12h16',layers:'M2 8l10-6 10 6-10 6ZM2 12l10 6 10-6M2 16l10 6 10-6',pin:'M12 22S4.5 15 4.5 9A7.5 7.5 0 0 1 19.5 9C19.5 15 12 22 12 22ZM12 6a3 3 0 1 0 .01 0',help:'M12 2a10 10 0 1 0 .01 0m-3 7a3 3 0 1 1 5 2c-2 1-2 2-2 3m0 3v.2',rotate:'M5 10c-6 4-2 9 7 9s13-5 7-9M5 15l-3 2-1-4M12 4v10m-3-3 3 3 3-3',move:'M3 12h18M12 3v18M6 9l-3 3 3 3m12-6 3 3-3 3M9 6l3-3 3 3M9 18l3 3 3-3',prev:'M15 5l-7 7 7 7',next:'M9 5l7 7-7 7',play:'M6 3l15 9-15 9Z',pause:'M6 4h4v16H6zM14 4h4v16h-4z',x:'M5 5l14 14M19 5 5 19',cut:'M7 8l-4 4 4 4M17 8l4 4-4 4M12 5v14',down:'M6 9l6 6 6-6'};
+const icons={foto:'M3 6h4l2-3h6l2 3h4v14H3ZM12 9a4 4 0 1 0 .01 0',sun:'M12 8a4 4 0 1 0 .01 0M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2',compare:'M10 4H4v16h6M14 4h6v16h-6M12 2v20',map:'M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3ZM9 3v15m6-12v15',book:'M12 6C9 3 5 4 2 4v15c3-1 7-1 10 1 3-2 7-2 10-1V4c-3 0-7-1-10 2Zm0 0v14',full:'M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5',info:'M12 2a10 10 0 1 0 .01 0M12 11v6m0-10v.4',target:'M12 2v4m0 12v4M2 12h4m12 0h4M12 4a8 8 0 1 0 .01 0M12 10a2 2 0 1 0 .01 0',plus:'M4 12h16M12 4v16',minus:'M4 12h16',layers:'M2 8l10-6 10 6-10 6ZM2 12l10 6 10-6M2 16l10 6 10-6',pin:'M12 22S4.5 15 4.5 9A7.5 7.5 0 0 1 19.5 9C19.5 15 12 22 12 22ZM12 6a3 3 0 1 0 .01 0',help:'M12 2a10 10 0 1 0 .01 0m-3 7a3 3 0 1 1 5 2c-2 1-2 2-2 3m0 3v.2',rotate:'M5 10c-6 4-2 9 7 9s13-5 7-9M5 15l-3 2-1-4M12 4v10m-3-3 3 3 3-3',move:'M3 12h18M12 3v18M6 9l-3 3 3 3m12-6 3 3-3 3M9 6l3-3 3 3M9 18l3 3 3-3',prev:'M15 5l-7 7 7 7',next:'M9 5l7 7-7 7',play:'M6 3l15 9-15 9Z',pause:'M6 4h4v16H6zM14 4h4v16h-4z',x:'M5 5l14 14M19 5 5 19',cut:'M7 8l-4 4 4 4M17 8l4 4-4 4M12 5v14',down:'M6 9l6 6 6-6'};
 const icon=i=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+icons[i]+'"/></svg>';
 document.querySelectorAll('[data-icon]').forEach(e=>e.insertAdjacentHTML('afterbegin',icon(e.dataset.icon)));
 const clamp=(x,a,b)=>min(b,max(a,x));
@@ -195,10 +196,19 @@ if(params.get('desde')==='ciudad'){
  if(!params.has('era'))params.set('era',{1932:'1932',1957:'1956',1970:'1977'}[params.get('year')]||'2025');
  if(VIEJO[params.get('view')]&&!params.has('place'))params.set('place',VIEJO[params.get('view')])
 }
+const sereno=matchMedia('(prefers-reduced-motion: reduce)');
 let year=parseEraParam(params.get('era')),left=2,auto=true,split=false,names=true,playing=false,timer,paused=false,cam={},frame=0,settle=0,moving=false;
 // Motor de la ciudad (laboratorio3d/web/ciudad.mjs). `foto` vacío: imagen aérea en las épocas que la tienen.
-let motor=null,shown={},corte=50,foto=null,vuelo=null,calles=true;
-const capas=n=>n>=8&&(foto??n>=10);
+let motor=null,shown={},corte=50,plano=false,real=null,vuelo=null,calles=true;
+// La ciudad se abre dibujada, que se mueve mejor; la foto queda a un toque y se recuerda. Desde el globo, la foto es lo normal.
+const RECUERDO='gasteiztoria-ciudad-foto';
+try{real=localStorage.getItem(RECUERDO)?true:null}catch{}
+const capas=n=>n>=8&&(n<10?plano:real??!!vuelo);
+function verFoto(v){
+ if(year<10)plano=v;
+ else{real=v||(vuelo?false:null);if(!vuelo)try{v?localStorage.setItem(RECUERDO,1):localStorage.removeItem(RECUERDO)}catch{}}
+ ux();motor?.refrescar()
+}
 const W=()=>$('stage').clientWidth,H=()=>$('stage').clientHeight;
 const pressed=(id,b)=>$(id).setAttribute('aria-pressed',String(b));
 const click=(id,fn)=>$(id).onclick=fn;
@@ -218,6 +228,7 @@ function loadMap(i){
 }
 function drawLayers(ctx,i){for(let [im,x,z,w,d] of maps[i])ctx.drawImage(im,x,z,w,d)}
 function fit(n=year){
+ detener();
  let a=eras[n],v=media.matches,aspect=W()/H(),big=aspect>1.92;
  let scale=v?(n<2?.98:n>=12?.91:.94):max(1,aspect/1.82);
  cam={x:a[7],z:a[8],span:a[6]*scale,tilt:big?.51:v?.77:n<2?.62:.595,angle:-.71,px:split?.5:v?.48:W()<890?.617:.587,py:v?.52:H()<480?.39:.444};
@@ -231,10 +242,16 @@ function pinLayout(){
   let [n,x,z]=G.F[id],h=({'catedral-vieja':29,'san-pedro':22,'san-miguel':22,'san-vicente':23,'convento-san-francisco-restos':16,muralla:9,hallazgos:7,estacion:13,'catedral-nueva':22})[id]||3;
   let [u,v]=project(x,z,h),t=short(id,year),w=t.length*(W()<880?6:7)+24;
   if(u-w/2<9||u+w/2>W()-(v>H()*.21&&v<H()*.72?80:8)||v<134||v>H()-138||u-w/2<s.right+8&&v-57<s.bottom&&v>s.top-4||used.some(([a,b,c])=>abs(a-u)<(w+c)/2+7&&abs(b-v)<51))continue;
-  let btn=document.createElement('button');btn.className='pin';btn.textContent=t;btn.style.left=u+'px';btn.style.top=v+'px';btn.onclick=()=>place(id);$('pins').append(btn);used.push([u,v,w])
+  let btn=document.createElement('button');btn.className='pin';btn.dataset.id=id;btn.dataset.h=h;btn.textContent=t;btn.style.left=u+'px';btn.style.top=v+'px';btn.onclick=()=>place(id);$('pins').append(btn);used.push([u,v,w])
  }
 }
 // Los nombres de calle van en su propio lienzo, debajo de los paneles y sin pisarlos.
+function pinMove(){
+ for(const b of $('pins').children){
+  const [,x,z]=G.F[b.dataset.id],[u,v]=project(x,z,+b.dataset.h),fuera=u<9||u>W()-9||v<134||v>H()-138;
+  b.style.left=u+'px';b.style.top=v+'px';b.style.visibility=fuera?'hidden':''
+ }
+}
 function rotular(){
  const c=$('rotulos'),ver=calles&&!split&&(!vuelo||vuelo.rotulos!==false);c.hidden=!ver;if(!ver)return;
  const evitar=['summary','right','timeline','modes3d','tools','badge'].map($).filter(e=>e&&!e.hidden&&e.offsetParent!==null).map(e=>e.getBoundingClientRect());
@@ -247,16 +264,66 @@ function draw(high){
  if($('stage').style.visibility==='hidden'){motor.dormir();$('fade').width=$('fade').height=1;return}
  const cross=high&&!split&&shown.year>=0&&shown.year!==year&&motor.listo(year)&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
  if(cross)motor.copia($('fade'));
- shown=motor.draw({w:W(),h:H(),cam:vuelo||cam,year,left,split,cut:corte,high});
+ shown=motor.draw({w:W(),h:H(),cam:vuelo||cam,year,left,split,cut:corte,high,pixeles:ritmo.pixeles});
  if(cross)$('fade').animate([{opacity:1},{opacity:0}],{duration:520,easing:'ease-out'});
- pinLayout();rotular();window.GT?.onPaint?.();$('needle').style.transform='rotate('+cam.angle+'rad)';
+ high||vuelo?pinLayout():pinMove();rotular();window.GT?.onPaint?.();$('needle').style.transform='rotate('+cam.angle+'rad)';
  if(shown.year>=0)$('load').hidden=true
 }
 function refresh(quick=false){
  clearTimeout(settle);if(vuelo)return;
  moving=quick;
  if(!frame)frame=requestAnimationFrame(()=>{frame=0;draw(!moving)});
- if(quick)settle=setTimeout(()=>refresh(),155)
+ if(quick)settle=setTimeout(asentar,155)
+}
+// La imagen nítida espera a que no quede ningún dedo sobre la ciudad.
+function asentar(){if(!agarre&&!bucle)refresh()}
+// Movimiento: la cámara va con el dedo, conserva el impulso al soltarla y frena sola. Un solo bucle para inercia, rueda, teclas y viajes.
+const parada=()=>({giro:0,alza:0,x:0,y:0,zoom:0,en:null});
+let impulso=parada(),viajeCam=null,bucle=0,antes=0,agarre=false;
+const teclas=new Set(),MANDOS={KeyW:[0,1,0],KeyS:[0,-1,0],KeyA:[1,0,0],KeyD:[-1,0,0],KeyQ:[0,0,-1],KeyE:[0,0,1]};
+// Puntos que se dibujan al moverse: suben o bajan según lo que aguante cada equipo.
+const ritmo={media:16,pixeles:media.matches||matchMedia('(pointer:coarse)').matches?1.1e6:2.4e6,tope:5.2e6,espera:0};
+function medirRitmo(ms,now){
+ if(ms>250||navigator.webdriver)return;
+ ritmo.media+=(ms-ritmo.media)*.1;
+ if(now<ritmo.espera)return;
+ if(ritmo.media>24&&ritmo.pixeles>3.5e5){ritmo.tope=ritmo.pixeles*.95;ritmo.pixeles*=ritmo.media>38?.5:.7;ritmo.espera=now+700;ritmo.media=17}
+ else if(ritmo.media<17.8&&ritmo.pixeles*1.25<ritmo.tope){ritmo.pixeles*=1.25;ritmo.espera=now+1500}
+}
+function detener(){impulso=parada();viajeCam=null}
+function animar(){if(!bucle){antes=performance.now();bucle=requestAnimationFrame(paso)}}
+function escalar(f,en){
+ const s=clamp(cam.span*f,58,16000),k=s/cam.span;cam.span=s;
+ // Lo que está bajo el cursor o entre los dedos se queda en su sitio.
+ if(en)pan(clamp(en[0]-cam.px*W(),-.4*W(),.4*W())*(1-1/k),clamp(en[1]-cam.py*H(),-.3*H(),.4*H())*(1-1/k))
+}
+function paso(now){
+ bucle=0;if(vuelo||!motor){detener();return}
+ const ms=now-antes,dt=clamp(ms/1000,.001,.1),i=impulso;antes=now;medirRitmo(ms,now);
+ let vivo=false;
+ if(viajeCam){
+  const {a,b,ms:largo}=viajeCam,t=clamp((viajeCam.t+=dt*1000)/largo,0,1),s=t*t*(3-2*t);
+  for(const k in b)cam[k]=k==='span'?a[k]*(b[k]/a[k])**s:a[k]+(b[k]-a[k])*s;
+  if(t<1)vivo=true;else viajeCam=null
+ }
+ let [kx,ky,kg]=[0,0,0];for(const t of teclas){const m=MANDOS[t];kx+=m[0];ky+=m[1];kg+=m[2]}
+ if(teclas.size){const q=1-exp(-dt*8),v=max(260,W()*.55);i.x+=(kx*v-i.x)*q;i.y+=(ky*v-i.y)*q;i.giro+=(kg*1.1-i.giro)*q;auto=false;viajeCam=null;vivo=true}
+ if(!agarre){
+  if(abs(i.x)+abs(i.y)>4){pan(i.x*dt,i.y*dt);vivo=true}else i.x=i.y=0;
+  if(abs(i.giro)+abs(i.alza)>.012){cam.angle+=i.giro*dt;cam.tilt=clamp(cam.tilt+i.alza*dt,.09,max(1.51,cam.tilt));vivo=true}else i.giro=i.alza=0;
+  if(!teclas.size){const f=exp(-dt/.3);i.x*=f;i.y*=f;i.giro*=f*exp(-dt);i.alza*=f*exp(-dt)}
+ }
+ if(abs(i.zoom)>.002){const z=i.zoom*(1-exp(-dt*11));i.zoom-=z;escalar(exp(z),i.en);vivo=true}else i.zoom=0;
+ clearTimeout(settle);cancelAnimationFrame(frame);frame=0;moving=true;
+ if(vivo)animar();
+ draw(false);if(!vivo)settle=setTimeout(asentar,90)
+}
+// Lleva la cámara a otro encuadre sin saltos.
+function viajar(b,ms=650){
+ impulso=parada();
+ if(sereno.matches||document.hidden){viajeCam=null;Object.assign(cam,b);refresh();return}
+ if('angle' in b)b.angle=cam.angle+Math.atan2(sin(b.angle-cam.angle),cos(b.angle-cam.angle));
+ viajeCam={a:{...cam},b,t:0,ms};animar()
 }
 function syncUrl(){
  const q=new URLSearchParams(location.search);
@@ -271,7 +338,7 @@ function ux(){
  $('slider').value=year;$('slider').setAttribute('aria-valuetext',a[0]+' · '+a[1]);$('rail').style.setProperty('--at',(year/14*100)+'%');
  [...$('ticks').children].forEach((b,j)=>{b.className=j===year?'active':(j<year?'past ':'')+(abs(j-year)===1?'adjacent':'');b.setAttribute('aria-current',j===year?'step':'false')});
  $('prev').disabled=year===0;$('next').disabled=year===14;$('rightYear').textContent=a[0];
- $('status').textContent=split?u.statusSplit:year<8?u.statusInterp:year<10?u.statusPlan:u.statusAerial;
+ $('status').textContent=split?u.statusSplit:year<8?u.statusInterp:year<10?u.statusPlan:capas(year)?u.statusAerial:tr('Dibujo sobre edificios medidos','Neurtutako eraikinen gaineko marrazkia');
  $('leftYear').value=left;
  capasTexto();if(elegido&&elegido.era!==year)cerrarFicha();
  $('names').disabled=split;
@@ -301,26 +368,43 @@ function comparison(on){
  ux();refresh()
 }
 function divide(f){let a=corte=clamp(f,5,95);$('cut').style.left=a+'%';$('cut').setAttribute('aria-valuenow',round(a))}
-function zoom(f){
- auto=false;cam.span=clamp(cam.span*f,58,16000);refresh(true)
+function zoom(f,en=null){
+ auto=false;viajeCam=null;
+ if(sereno.matches){escalar(f,en);refresh(true);return}
+ impulso.zoom=clamp(impulso.zoom+Math.log(f),-1.6,1.6);impulso.en=en;animar()
 }
 function pan(dx,dy){
  let x=dx*cam.span/W(),z=dy*cam.span/W()/max(.3,sin(cam.tilt));
  cam.x=clamp(cam.x-x*cos(cam.angle)-z*sin(cam.angle),-3900,3900);cam.z=clamp(cam.z+x*sin(cam.angle)-z*cos(cam.angle),-3700,3700)
 }
-function gestures(c,move,zoom,pick){
- let pts=new Map(),tap=null;
+function gestures(c,move,zoom,pick,suelta,pellizco=zoom){
+ let pts=new Map(),tap=null,rastro=[];
+ const aqui=e=>{const q=c.getBoundingClientRect();return [e.clientX-q.left,e.clientY-q.top]};
  function pair(){let [a,b]=[...pts.values()];if(!b)return [...a,0];return [(a[0]+b[0])/2,(a[1]+b[1])/2,hypot(a[0]-b[0],a[1]-b[1])]}
  c.oncontextmenu=e=>e.preventDefault();
- c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);tap=pts.size===1&&e.button===0?[e.clientX,e.clientY]:null};
+ c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);rastro=[];suelta?.(null);tap=pts.size===1&&e.button===0?[e.clientX,e.clientY]:null};
  c.onpointermove=e=>{if(!pts.has(e.pointerId))return;let a=pair();pts.set(e.pointerId,[e.clientX,e.clientY]);let b=pair();
- if(a[2]&&b[2])zoom(a[2]/b[2]);move(b[0]-a[0],b[1]-a[1],pts.size>1||e.shiftKey||e.buttons===2)};
+ if(a[2]&&b[2])pellizco(a[2]/b[2],[b[0],b[1]]);
+ const m=pts.size>1||e.shiftKey||e.buttons===2;move(b[0]-a[0],b[1]-a[1],m);
+ rastro.push([e.timeStamp,b[0]-a[0],b[1]-a[1],m]);if(rastro.length>24)rastro.shift()};
  c.addEventListener('pointerup',e=>{if(tap&&pick&&hypot(e.clientX-tap[0],e.clientY-tap[1])<5)pick(e.clientX,e.clientY);tap=null});
- c.onlostpointercapture=c.onpointerup=c.onpointercancel=e=>pts.delete(e.pointerId);
- c.addEventListener('wheel',e=>{e.preventDefault();zoom(exp(clamp(e.deltaY*.0017,-.36,.36)))},{passive:false});
- c.ondblclick=()=>zoom(.63)
+ c.onlostpointercapture=c.onpointerup=c.onpointercancel=e=>{
+  if(!pts.delete(e.pointerId)||pts.size||!suelta)return;
+  // Velocidad de las últimas centésimas: si el dedo ya se había parado, no hay impulso.
+  const now=e.timeStamp,u=rastro.filter(r=>now-r[0]<90),m=u.at(-1)?.[3],s=max(.03,u.length?(now-u[0][0])/1000:1);
+  suelta(u.length>1&&now-u.at(-1)[0]<55?[u.reduce((a,r)=>a+r[1],0)/s,u.reduce((a,r)=>a+r[2],0)/s,m]:[0,0,m]);rastro=[]
+ };
+ c.addEventListener('wheel',e=>{e.preventDefault();zoom(exp(clamp(e.deltaY*(e.deltaMode===1?.05:.0017),-.36,.36)),aqui(e))},{passive:false});
+ c.ondblclick=e=>zoom(.63,aqui(e))
 }
-gestures($('map'),(dx,dy,m)=>{auto=false;if(m||cam.tilt>1.56)pan(dx,dy);else {cam.angle-=dx*.006;cam.tilt=clamp(cam.tilt+dy*.004,.09,1.51)}refresh(true)},zoom,pulsar);
+gestures($('map'),(dx,dy,m)=>{auto=false;if(m||cam.tilt>1.56)pan(dx,dy);else {cam.angle-=dx*.006;cam.tilt=clamp(cam.tilt+dy*.004,.09,1.51)}refresh(true)},zoom,pulsar,v=>{
+ // Al tocar, la ciudad se para; al soltar, sigue con la velocidad que llevaba.
+ agarre=!v;if(!v){detener();return}
+ const tope=n=>clamp(n,-2600,2600),[x,y,m]=[tope(v[0]),tope(v[1]),v[2]];
+ if(sereno.matches||hypot(x,y)<30){refresh(true);return}
+ if(m||cam.tilt>1.56)Object.assign(impulso,{x,y});else Object.assign(impulso,{giro:clamp(-x*.006,-2.6,2.6),alza:clamp(y*.004,-1.2,1.2)});
+ animar()
+},(f,en)=>{auto=false;escalar(f,en);refresh(true)});
 $('cut').onpointerdown=e=>$('cut').setPointerCapture(e.pointerId);
 $('cut').onpointermove=e=>{if($('cut').hasPointerCapture(e.pointerId))divide(e.clientX*100/W());refresh(true)};
 $('cut').onkeydown=e=>{if(['ArrowRight','ArrowLeft'].includes(e.key)){divide(parseFloat($('cut').style.left)+(e.key==='ArrowRight'?4:-4));refresh();e.stopPropagation()}};
@@ -332,9 +416,9 @@ eras.forEach(([date,t],i)=>{
 $('slider').oninput=e=>change(+e.target.value,true,true);
 $('slider').onchange=()=>refresh();
 click('prev',()=>change(year-1));click('next',()=>change(year+1));click('play',autoplay);click('compare',()=>comparison(!split));
-click('plus',()=>zoom(.72));click('minus',()=>zoom(1.38));click('home',()=>{fit(split?max(year,left):year);refresh()});
-click('names',()=>{names=!names;pressed('names',names);pinLayout()});click('compass',()=>{cam.angle=0;auto=false;refresh()});
-click('top',()=>{auto=false;cam.tilt=cam.tilt>1.56?.61:PI/2;pressed('top',cam.tilt>1.56);refresh()});
+click('plus',()=>zoom(.72));click('minus',()=>zoom(1.38));click('home',()=>{const a={...cam};fit(split?max(year,left):year);const b=cam;cam=a;viajar({...b})});
+click('names',()=>{names=!names;pressed('names',names);pinLayout()});click('compass',()=>{auto=false;viajar({angle:0})});
+click('top',()=>{auto=false;const tilt=(viajeCam?.b.tilt??cam.tilt)>1.56?.61:PI/2;pressed('top',tilt>1.56);viajar({tilt})});
 if(!document.fullscreenEnabled)$('full').hidden=true;
 click('full',async()=>{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()});
 document.addEventListener('keydown',e=>{
@@ -342,11 +426,13 @@ document.addEventListener('keydown',e=>{
  if($('stage').inert||document.body.classList.contains('guided'))return;
  if(document.querySelector('dialog[open]')||e.target.tagName==='SELECT'||e.target.tagName==='INPUT')return;
  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){change(year+(e.key==='ArrowLeft'?-1:1));e.preventDefault()}
+ if(MANDOS[e.code]&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!vuelo){teclas.add(e.code);animar();return}
  if(e.key==='+'||e.key==='=')zoom(.78);if(e.key==='-')zoom(1.28);
  if(e.key==='Escape'&&split)comparison(false);
  if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();autoplay()}
  if(e.key==='Home')$('home').click()
 });
+document.addEventListener('keyup',e=>teclas.delete(e.code));window.addEventListener('blur',()=>teclas.clear());
 const tr=(es,eu)=>lang==='eu'?eu:es;
 // Luz, fotografía sobre el terreno, grado de evidencia y ficha de cada edificio.
 let elegido=null,viaje=0;
@@ -362,6 +448,7 @@ function capasTexto(){
  [['Mañana','Goiza'],['Mediodía','Eguerdia'],['Tarde','Arratsa'],['Noche','Gaua']].forEach((t,i)=>document.querySelectorAll('[data-momento]')[i].textContent=tr(...t));
  $('diaT').textContent=tr('Fecha de la luz','Argiaren data');
  $('fotoT').textContent=year<8?tr('Plano o foto aérea (desde 1848)','Planoa edo aireko argazkia (1848tik)'):year<10?tr('Plano de ','Planoa: ')+docs[year-8][1]+tr(' sobre el terreno',' lurraren gainean'):year===14?tr('Ciudad fotografiada en 3D (2026)','Hiria argazkitan, 3Dn (2026)'):tr('Foto aérea y edificios que siguen en pie','Aireko argazkia eta zutik dirauten eraikinak');
+ $('fotoBtn').hidden=year<8;$('fotoTxt').textContent=year<10?capas(year)?tr('Quitar el plano','Kendu planoa'):tr('Ver sobre el plano','Ikusi planoaren gainean'):capas(year)?tr('Ver dibujada','Ikusi marraztuta'):tr('Ver con foto real','Ikusi benetako argazkiarekin');
  $('foto').disabled=year<8;$('foto').checked=capas(year);
  $('callesT').textContent=tr('Nombres de calle actuales','Gaur egungo kale-izenak');
  $('evT').textContent=tr('Colorear por evidencia','Koloreztatu ebidentziaren arabera');
@@ -375,7 +462,8 @@ function capasListas(){
  click('capasX',()=>{$('capas').hidden=true;$('layers').setAttribute('aria-expanded',false);$('layers').focus()});
  $('reloj').oninput=luz;$('dia').onchange=luz;
  document.querySelectorAll('[data-momento]').forEach(b=>b.onclick=()=>{$('reloj').value=motor.marcas($('dia').value)[b.dataset.momento];luz()});
- $('foto').onchange=()=>{foto=$('foto').checked;motor.refrescar()};
+ $('foto').onchange=()=>verFoto($('foto').checked);
+ click('fotoBtn',()=>verFoto(!capas(year)));
  $('calles').onchange=()=>{calles=$('calles').checked;rotular()};
  $('ev').onchange=()=>{motor.evidencia($('ev').checked);$('leyenda').hidden=!$('ev').checked};
  click('tranvia',()=>{
@@ -596,9 +684,9 @@ window.GT={ $,icon,clamp,click,eras,docs,maps,loadMap,drawLayers,stop,change,com
  get motor(){return motor},place,eraText,
  places:n=>eras[n][5].split(' ').map(id=>{const [,x,z]=G.F[id];return {id,x,z,name:short(id,n)}}),
  // El vuelo en globo pone su propia cámara y su propio ritmo.
- fly(c){vuelo=c;$('fade').getAnimations().forEach(x=>x.cancel());if(!c)refresh()},paint(){draw(true)},
+ fly(c){vuelo=c;detener();teclas.clear();ux();$('fade').getAnimations().forEach(x=>x.cancel());if(!c)refresh()},paint(){draw(true)},
  snapshot(){motor?.copia($('fade'))},
- frame(view,quick=false){auto=false;Object.assign(cam,view);refresh(quick)}
+ frame(view,quick=false){auto=false;detener();Object.assign(cam,view);refresh(quick)}
 };
 async function iniciar(){
  const probe=document.createElement('canvas').getContext('webgl2');

@@ -55,9 +55,30 @@ function mitad(p,d,s){
   }
   return out
 }
+// De lejos sobran las esquinas que no llegan a un píxel: cada nivel quita las que se apartan menos de esos metros.
+export const NIVELES=[0,1.4,4.5,9]
+// Esquinas que se quedan al simplificar un contorno cerrado (Douglas-Peucker), sin mover ninguna.
+function esquinas(p,tolerancia,fijo=()=>false){
+  const n=p.length
+  if(n<5)return p.map((_,i)=>i)
+  let lejos=0,d=-1
+  for(let i=1;i<n;i++){const q=hypot(p[i][0]-p[0][0],p[i][1]-p[0][1]);if(q>d){d=q;lejos=i}}
+  const queda=new Set([0,lejos])
+  const partir=(a,b)=>{
+    const [x,z]=p[a],[u,w]=p[b%n],l=hypot(u-x,w-z)||1e-9;let peor=tolerancia,k=-1
+    for(let i=a+1;i<b;i++){
+      const q=fijo(p[i])?1e9:abs((u-x)*(z-p[i][1])-(x-p[i][0])*(w-z))/l
+      if(q>peor){peor=q;k=i}
+    }
+    if(k>0){queda.add(k);partir(a,k);partir(k,b)}
+  }
+  partir(0,lejos);partir(lejos,n)
+  return [...queda].sort((a,b)=>a-b)
+}
 function lienzo(ox,oz,oy){
-  let n=0,m=0,cap=4096,cai=8192
-  let pos=new Int16Array(cap*4),nor=new Int8Array(cap*4),col=new Uint8Array(cap*4),muro=new Int16Array(cap*4),index=new Uint32Array(cai)
+  let n=0,cap=4096
+  const tiras=NIVELES.map(()=>({m:0,index:new Uint32Array(8192)}))
+  let pos=new Int16Array(cap*4),nor=new Int8Array(cap*4),col=new Uint8Array(cap*4),muro=new Int16Array(cap*4)
   const grow=(a,k)=>{const b=new a.constructor(k);b.set(a);return b}
   return {
     punto(x,y,z,nx,ny,nz,c,marca,u,l,v,id){
@@ -69,9 +90,18 @@ function lienzo(ox,oz,oy){
       muro[k]=round(u*10);muro[k+1]=round(l*10);muro[k+2]=max(-3000,min(9000,round(v*100)));muro[k+3]=id
       return n++
     },
-    cara(a,b,c){if(m+3>cai){cai*=2;index=grow(index,cai)}index[m++]=a;index[m++]=b;index[m++]=c},
-    get indices(){return m},
-    fin(){return {pos:pos.slice(0,n*4),nor:nor.slice(0,n*4),col:col.slice(0,n*4),muro:muro.slice(0,n*4),index:n<65536?Uint16Array.from(index.subarray(0,m)):index.slice(0,m)}}
+    cara(nivel,a,b,c){
+      const t=tiras[nivel]
+      if(t.m+3>t.index.length)t.index=grow(t.index,t.index.length*2)
+      t.index[t.m++]=a;t.index[t.m++]=b;t.index[t.m++]=c
+    },
+    indices:()=>tiras.map(t=>t.m),
+    // Los niveles comparten vértices y van seguidos en un solo índice.
+    fin(){
+      const inicios=[];let m=0;for(const t of tiras){inicios.push(m);m+=t.m}
+      const index=new(n<65536?Uint16Array:Uint32Array)(m);tiras.forEach((t,i)=>index.set(t.index.subarray(0,t.m),inicios[i]))
+      return {inicios,pos:pos.slice(0,n*4),nor:nor.slice(0,n*4),col:col.slice(0,n*4),muro:muro.slice(0,n*4),index}
+    }
   }
 }
 const area=p=>p.reduce((s,[x,z],i)=>{const [u,v]=p[(i+1)%p.length];return s+x*v-u*z},0)
@@ -94,9 +124,12 @@ function cuerpo(out,e,i,pieza,piso,bajo){
   const nx=cos(e.giro[pieza]/1e4),nz=sin(e.giro[pieza]/1e4)
   const pr=rings[0].map(([x,z])=>nx*x+nz*z),lo=min(...pr),hi=max(...pr),medio=(lo+hi)/2,half=max(.5,(hi-lo)/2)
   const dist=([x,z])=>nx*x+nz*z-medio,top=p=>rise?peak-abs(dist(p))*rise/half:peak
+  const huella=abs(area(rings[0]))/2,niveles=NIVELES.map((t,k)=>k).filter(k=>huella>min(120,NIVELES[k]**2*3))
   for(const p of rings){
     // Hacia fuera en el contorno y hacia el patio en los huecos, con las caras giradas en el mismo sentido.
     const giro=(area(p)>0)===(p===rings[0])?1:-1
+    const cara=(nivel,s,t)=>{const [q,r]=giro>0?[t,s]:[s,t];out.cara(nivel,q[0],q[1],r[1]);out.cara(nivel,q[0],r[1],r[0])}
+    const tramos=[]
     for(let j=0;j<p.length;j++){
       const a=p[j],b=p[(j+1)%p.length],L=hypot(b[0]-a[0],b[1]-a[1])
       if(L<.05)continue
@@ -107,9 +140,17 @@ function cuerpo(out,e,i,pieza,piso,bajo){
       for(const [q,u]of cuts){
         const y=top(q)
         const s=[out.punto(q[0],y,q[1],ax,0,az,pared,marcaMuro,u,ancho,(eave-y)/paso,id),out.punto(q[0],bajo,q[1],ax,0,az,pared,marcaMuro,u,ancho,(eave-bajo)/paso,id)]
-        if(prev){const [q,r]=giro>0?[s,prev]:[prev,s];out.cara(q[0],q[1],r[1]);out.cara(q[0],r[1],r[0])}
+        if(prev)cara(0,prev,s);else tramos[j]=[s]
         prev=s
       }
+      tramos[j][1]=prev
+    }
+    for(const k of niveles)if(k&&(p===rings[0]||k<2)){
+      const e=esquinas(p,NIVELES[k])
+      e.forEach((a,i)=>{
+        const t=tramos.slice(a,e[i+1]??p.length).filter(Boolean)
+        if(t.length)cara(k,t[0][0],t.at(-1)[1])
+      })
     }
   }
   for(const s of rise?[1,-1]:[0]){
@@ -119,31 +160,36 @@ function cuerpo(out,e,i,pieza,piso,bajo){
     for(const p of polys.slice(1)){holes.push(count);count+=p.length}
     const k=s*rise/half,l=hypot(1,k),flat=polys.flat()
     const ids=flat.map(p=>out.punto(p[0],top(p),p[1],nx*k/l,1/l,nz*k/l,techo,marcaTecho,0,0,0,id))
-    const t=earcut(flat.flat(),holes)
-    for(let j=0;j<t.length;j+=3){
-      const [a,b,c]=[t[j],t[j+1],t[j+2]],sube=(flat[b][1]-flat[a][1])*(flat[c][0]-flat[a][0])-(flat[b][0]-flat[a][0])*(flat[c][1]-flat[a][1])>0
-      out.cara(ids[a],ids[sube?b:c],ids[sube?c:b])
+    for(const nivel of niveles){
+      const e=nivel&&polys.length<2?esquinas(flat,NIVELES[nivel],p=>s&&abs(dist(p))<.01):flat.map((_,i)=>i)
+      const t=earcut(e.flatMap(i=>flat[i]),holes).map(i=>e[i])
+      for(let j=0;j<t.length;j+=3){
+        const [a,b,c]=[t[j],t[j+1],t[j+2]],sube=(flat[b][1]-flat[a][1])*(flat[c][0]-flat[a][0])-(flat[b][0]-flat[a][0])*(flat[c][1]-flat[a][1])>0
+        out.cara(nivel,ids[a],ids[sube?b:c],ids[sube?c:b])
+      }
     }
   }
 }
-// Zonas de más cercana a más lejana del centro.
+// Zonas de más cercana a más lejana del centro. Las de las afueras son el doble de grandes: menos órdenes de dibujo.
+const AFUERAS=1800
 export function* zonas(e,suelo,fuera){
   const sets=new Map()
   for(let i=0;i<e.n;i++){
     if(fuera(e.refs[i]))continue
-    const [x,z]=e.anillos[e.primero[i]][0][0],k=floor(x/e.lado)+'_'+floor(z/e.lado)
+    const [x,z]=e.anillos[e.primero[i]][0][0],lejos=2*e.lado
+    const L=hypot((floor(x/lejos)+.5)*lejos,(floor(z/lejos)+.5)*lejos)>AFUERAS?lejos:e.lado,k=L+'_'+floor(x/L)+'_'+floor(z/L)
     if(!sets.has(k))sets.set(k,[])
     sets.get(k).push(i)
   }
   const fecha=i=>e.anio[i]||9999
-  const list=[...sets].map(([k,rows])=>{const [x,z]=k.split('_').map(n=>(+n+.5)*e.lado);return {x,z,rows}}).sort((a,b)=>hypot(a.x,a.z)-hypot(b.x,b.z))
+  const list=[...sets].map(([k,rows])=>{const [L,x,z]=k.split('_').map((n,i,t)=>i?(+n+.5)*t[0]:+n);return {x,z,rows}}).sort((a,b)=>hypot(a.x,a.z)-hypot(b.x,b.z))
   for(const {x,z,rows}of list){
     rows.sort((a,b)=>fecha(a)-fecha(b))
     const y=round(suelo(...aAtlas(x,z))),out=lienzo(x,z,y),anios=[],fines=[]
     for(const i of rows){
       edificio(out,e,i,suelo)
-      if(anios.at(-1)!==fecha(i)){anios.push(fecha(i));fines.push(0)}
-      fines[fines.length-1]=out.indices
+      if(anios.at(-1)!==fecha(i)){anios.push(fecha(i));fines.push([])}
+      fines[fines.length-1]=out.indices()
     }
     yield {x,y,z,anios,fines,...out.fin()}
   }

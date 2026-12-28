@@ -1,18 +1,19 @@
 // La ciudad en quince épocas sobre un solo motor. La página /3d pone la interfaz; aquí solo hay escena.
-import {T,anotar,arboles,escenario,leer,malla,mallas,materia,movil,soltar,sombraVida,uniformes,zonaCenso} from './nucleo.mjs'
+import {T,aclarar,anotar,arboles,escenario,leer,malla,mallas,materia,movil,soltar,sombraVida,uniformes,zonaCenso} from './nucleo.mjs'
 import {aAtlas,aMetros,matriz} from './marco.mjs'
 import {anios,ground,preparar} from './epocas.mjs'
 import {posiciones} from './suelo.mjs'
 import {relieve} from './relieve.mjs'
 import {calles} from './calles.mjs'
 import {marks} from './sol.mjs'
-import {PRIMERA} from './entorno.mjs'
+import {NIVELES,PRIMERA} from './entorno.mjs'
 import {globo} from './globo.mjs'
 import {foto3d} from './foto3d.mjs'
 import {huellas,recuadros,suelos} from './tapiz.mjs'
 import {rotulos} from './rotulos.mjs'
 
 const NOVENTA=9 // 1888: primera época con edificios del catastro
+const LEJOS=2.4 // metros por píxel a partir de los que basta el terreno claro
 const CENTRO=[.28,.33,.4,.4] // parte de la imagen aérea con segunda textura
 const sat=n=>Math.min(1,Math.max(0,n))
 const suave=(a,b,x)=>{const t=sat((x-a)/(b-a));return t*t*(3-2*t)}
@@ -34,16 +35,17 @@ export async function ciudad(canvas,{base,paseo,G,fotos,capas,aviso}){
   const metros=new T.Group();metros.matrixAutoUpdate=false;metros.matrix.fromArray(matriz);scene.add(metros)
 
   // Terreno: una malla de posiciones, un juego de colores por época.
-  const base3=new T.BufferGeometry();let obras
+  const base3=new T.BufferGeometry(),suelo3={};let obras
   const ready=new Promise((resolve,reject)=>{
     worker.onerror=e=>reject(Error(e.message||'obrador'))
     worker.addEventListener('message',function first({data}){
       if(!data.suelo)return
       worker.removeEventListener('message',first)
-      const {pos,uv,index}=posiciones(data.suelo.alturas)
+      const {pos,uv,fino,claro}=posiciones(data.suelo.alturas)
       base3.setAttribute('position',new T.BufferAttribute(pos,3))
       obras=data.obras
-      base3.setIndex(new T.BufferAttribute(index,1));base3.computeVertexNormals();base3.computeBoundingSphere()
+      suelo3.fino=new T.BufferAttribute(fino,1);suelo3.claro=new T.BufferAttribute(claro,1)
+      base3.setIndex(suelo3.fino);base3.computeVertexNormals();base3.computeBoundingSphere()
       resolve()
     })
   })
@@ -169,7 +171,9 @@ export async function ciudad(canvas,{base,paseo,G,fotos,capas,aviso}){
     if(data.censo){censo=data.censo;return}
     if(data.censado){completo=true;aviso(true);return}
     const mesh=zonaCenso(data.zona,fachadas);mesh.visible=false
-    metros.add(mesh);zonas.push({mesh,anios:data.zona.anios,fines:data.zona.fines})
+    metros.add(mesh);mesh.updateWorldMatrix(true,false)
+    const {center,radius}=mesh.geometry.boundingSphere,escala=mesh.matrixWorld.getMaxScaleOnAxis()
+    zonas.push({mesh,anios:data.zona.anios,fines:data.zona.fines,inicios:data.zona.inicios,centro:center.clone().applyMatrix4(mesh.matrixWorld),radio:radius*escala})
     if(performance.now()-avisada>250){avisada=performance.now();aviso(true)}
   }
   function fichaCenso(i){
@@ -202,7 +206,7 @@ export async function ciudad(canvas,{base,paseo,G,fotos,capas,aviso}){
     hoy=calles(metros,network,altura)
     const list=Object.values(rows).flat()
     const trees=arboles(Float32Array.from(list.flatMap(([x,z,y,h,d],i)=>[x/10,altura(x/10,z/10)-.2,z/10,h/10*1.05,d/20,(i*.618)%1,0])))
-    hoy.parent.add(trees);cargado=true;aviso(true)
+    hoy.parent.add(trees);hoy.arboles=trees;cargado=true;aviso(true)
   }
 
   const target=new T.Vector3(),eye=new T.Vector3(),v=new T.Vector3()
@@ -250,6 +254,8 @@ export async function ciudad(canvas,{base,paseo,G,fotos,capas,aviso}){
     e.vista.fotoK.value=k;if(im){e.vista.foto.value=im[0];e.vista.fotoCentro.value=im[1]}
     const year=anios[e.n]===2025?2026:anios[e.n]
     uniformes.anio.value=year;uniformes.rebaja.value=year===2026?0:1
+    // Metros de ciudad que caben en un píxel, por cada metro de distancia y en el punto de mira.
+    const porPixel=2*Math.tan(camera.fov*Math.PI/360)/o3d.h,lejos=(cam.vuelo?target.distanceTo(camera.position):d)*porPixel
     const cat=e.n>=NOVENTA,near=cam.span<1500,[mx,mz]=aMetros(cam.x,cam.z)
     // Recuadros que siguen a la mirada, para la fotografía aérea y para la huella de los edificios.
     const marcos=recuadros(cam.vuelo?target.x:cam.x,cam.vuelo?target.z:cam.z,(cam.vuelo?d*.9:cam.span*.66)*1.06)
@@ -262,13 +268,18 @@ export async function ciudad(canvas,{base,paseo,G,fotos,capas,aviso}){
     for(const t of tiles){
       t.activa=t.mesh.visible=cat
       if(!cat)continue
-      const g=t.mesh.geometry=indice(t,e.n),full=near&&Math.hypot(t.x-mx,t.z-mz)<cam.span*.6+330
+      const g=t.mesh.geometry=indice(t,e.n),full=near&&Math.hypot(t.x-mx,t.z-mz)<cam.span*(movil?.45:.6)+(movil?200:330)
       g.setDrawRange(0,full?g.userData.todo:g.userData.cuerpo)
     }
     if(cat){pedirCenso();pedirPlano()}
     for(const t of zonas){
       let k=0;while(k<t.anios.length&&t.anios[k]<=(year===2026?9999:year))k++
-      t.activa=t.mesh.visible=cat&&k>0;if(t.mesh.visible)t.mesh.geometry.setDrawRange(0,t.fines[k-1])
+      t.activa=t.mesh.visible=cat&&k>0
+      if(!t.mesh.visible)continue
+      // El detalle que no llega a un píxel no se dibuja.
+      const pixel=Math.max(0,camera.position.distanceTo(t.centro)-t.radio)*porPixel
+      let nivel=0;while(nivel<NIVELES.length-1&&pixel>NIVELES[nivel+1])nivel++
+      t.mesh.geometry.setDrawRange(t.inicios[nivel],t.fines[k-1][nivel])
     }
     for(const m of monuments)m.userData.activa=m.visible=m.userData.ficha.nace<=year
     // Imagen real: hoy, la malla entera; antes, solo los edificios que siguen en pie desde entonces.
@@ -290,6 +301,8 @@ export async function ciudad(canvas,{base,paseo,G,fotos,capas,aviso}){
     uniformes.encoge.value=encima&&!pleno?.35:0;uniformes.sobrio.value=encima&&!pleno?.42:0
     e.vista.hundir.value=pleno?14:0
     e.solids.visible=e.trees.visible=!pleno
+    const relieve_=lejos>LEJOS&&!cam.vuelo?suelo3.claro:suelo3.fino;if(e.floor.geometry.index!==relieve_)e.floor.geometry.setIndex(relieve_)
+    aclarar(e.trees,lejos);if(hoy)aclarar(hoy.arboles,lejos)
     if(encima)for(const m of monuments)if(real_(m))m.visible=false
     if(pleno)for(const m of [...tiles.map(t=>t.mesh),...zonas.map(t=>t.mesh),...monuments])m.visible=false
     const via=pleno?0:im&&e.n>9?1-suave(300,800,cam.span):im?0:1
@@ -307,9 +320,11 @@ export async function ciudad(canvas,{base,paseo,G,fotos,capas,aviso}){
   function draw(o){
     if(perdido){location.reload();return {year:-1}}
     last=o
-    const {w,h,cam,year,left,split,cut=50,high}=o
+    // `pixeles`: lo que esta tarjeta gráfica mueve con soltura. Si alcanza casi para la imagen quieta, se usa la misma y no hay salto.
+    const {w,h,cam,year,left,split,cut=50,high,pixeles=1500000}=o
     Object.assign(state,{year,left,split})
-    const dpr=cam.vuelo?Math.min(devicePixelRatio,2,Math.sqrt(cam.vuelo.pixeles/(w*h))):high?Math.min(devicePixelRatio,movil?1.7:2,Math.sqrt(5200000/(w*h))):Math.min(devicePixelRatio,1,Math.sqrt(1500000/(w*h)))
+    const quieto=Math.min(devicePixelRatio,movil?1.7:2,Math.sqrt(5200000/(w*h))),rapido=Math.min(quieto,Math.sqrt(pixeles/(w*h)))
+    const dpr=cam.vuelo?Math.min(devicePixelRatio,2,Math.sqrt(cam.vuelo.pixeles/(w*h))):high||rapido>quieto*.88?quieto:rapido
     if(renderer.getPixelRatio()!==dpr)renderer.setPixelRatio(dpr)
     renderer.getSize(size);if(size.x!==w||size.y!==h)renderer.setSize(w,h,false)
     const d=encuadrar(cam,w,h),shown={};o3d.h=h

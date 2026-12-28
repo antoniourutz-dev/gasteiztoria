@@ -40,15 +40,32 @@ for(const d of ['2026-03-29','2026-10-25']){
   const medidas=e.modo.filter(Boolean).length,nueva=e.refs.filter(k=>k==='59590747000001').length
   assert(medidas/e.n>.7&&nueva===1)
   e.anio.forEach((y,i)=>assert((y===0||y>1000&&y<2027)&&e.alto[i]>=20&&e.alto[i]<1100,e.refs[i]))
-  let casas=0,triangulos=0
+  let casas=0;const niveles=[0,0,0,0]
   for(const z of zonas(e,()=>0,k=>k==='59590747000001')){
-    assert(z.anios.every((y,i)=>!i||y>z.anios[i-1])&&z.fines.every((n,i)=>n>(z.fines[i-1]||0))&&z.fines.at(-1)===z.index.length)
+    assert(z.anios.every((y,i)=>!i||y>z.anios[i-1])&&z.fines.at(-1).reduce((a,b)=>a+b)===z.index.length)
+    assert(z.fines.every((f,i)=>f[0]>(z.fines[i-1]?.[0]||0)&&f.every((n,k)=>!k||n<=f[k-1])&&f.every((n,k)=>n>=(z.fines[i-1]?.[k]||0))))
+    z.fines.at(-1).forEach((n,k)=>niveles[k]+=n/3)
     assert(z.index.every(i=>i<z.pos.length/4)&&z.pos.every(v=>Math.abs(v)<32000))
     const ids=new Set();for(let i=3;i<z.muro.length;i+=4)ids.add(z.muro[i])
-    casas+=ids.size;triangulos+=z.index.length/3
+    casas+=ids.size
   }
-  assert.equal(casas,e.n-1)
-  console.log(e.n,'edificios fuera del centro,',medidas,'con altura medida,',triangulos,'triángulos')
+  assert.equal(casas,e.n-1);assert(niveles[2]<niveles[0]*.55,'detalle lejano')
+  console.log(e.n,'edificios fuera del centro,',medidas,'con altura medida,',niveles.join(' / '),'triángulos, de cerca a lejos')
+}
+// Terreno: los dos detalles cubren lo mismo, sin grietas ni caras vueltas.
+{
+  const {lado,posiciones}=await import('./web/suelo.mjs'),{pos,fino,claro}=posiciones(new Float32Array(lado*lado)),borde=pos.at(-1)
+  for(const lista of [fino,claro]){
+    const aristas=new Set();let area=0
+    for(let t=0;t<lista.length;t+=3){
+      const [a,b,c]=lista.subarray(t,t+3),s=(pos[b*3]-pos[a*3])*(pos[c*3+2]-pos[a*3+2])-(pos[c*3]-pos[a*3])*(pos[b*3+2]-pos[a*3+2])
+      assert(s<0);area-=s/2;for(const [p,q]of[[a,b],[b,c],[c,a]])aristas.add(p*1e6+q)
+    }
+    assert(Math.abs(area/(4*borde*borde)-1)<1e-6)
+    const fuera=i=>Math.max(Math.abs(pos[i*3]),Math.abs(pos[i*3+2]))>borde-1
+    for(const k of aristas){const a=Math.floor(k/1e6),b=k%1e6;assert(aristas.has(b*1e6+a)||fuera(a)&&fuera(b),'grieta')}
+  }
+  console.log('terreno de cerca y de lejos:',fino.length/3,'y',claro.length/3,'triángulos')
 }
 // Calles, nombres y malla fotográfica.
 {

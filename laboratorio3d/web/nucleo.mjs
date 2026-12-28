@@ -285,7 +285,7 @@ export function malla({pos,col,nor=normales(pos),vida,cota},mat){
   m.castShadow=m.receiveShadow=true
   return m
 }
-// Malla de una zona del censo: posiciones en decímetros y un solo índice ordenado por año.
+// Malla de una zona del censo: posiciones en decímetros y un solo índice, por nivel de detalle y dentro de él por año.
 export function zonaCenso({pos,nor,col,muro,index,x,y,z},mat){
   const g=new T.BufferGeometry()
   g.setAttribute('position',new T.BufferAttribute(pos,4))
@@ -336,16 +336,24 @@ export function arboles(rows,color=[0x829151,0x697f4b,0x9a9c58,0x697b55,0x5d7442
   const n=rows.length/7,o=new T.Object3D(),tint=new T.Color()
   const crown=new T.InstancedMesh(copa(),new T.MeshLambertMaterial({flatShading:true}),n)
   const trunk=new T.InstancedMesh(new T.CylinderGeometry(.6,1,1,4,1,true),new T.MeshLambertMaterial({color:0x735637}),n)
+  // El orden reparte cada tramo por toda la ciudad: así, de lejos, basta con dibujar los primeros.
+  const orden=Array.from({length:n},(_,i)=>i).sort((a,b)=>a*.618034%1-b*.618034%1)
   for(let i=0;i<n;i++){
-    const [x,y,z,h,r,a,slim]=rows.subarray(i*7,i*7+7)
+    const [x,y,z,h,r,a,slim]=rows.subarray(orden[i]*7,orden[i]*7+7)
     o.rotation.set(0,a*6.3,0)
     o.position.set(x,y+h*.24,z);o.scale.set(h*.022,h*.5,h*.022);o.updateMatrix();trunk.setMatrixAt(i,o.matrix)
     o.position.y=y+h*(slim?.55:.64);o.scale.set(r*1.12,h*(slim?.46:.37),r*1.12);o.updateMatrix();crown.setMatrixAt(i,o.matrix)
     crown.setColorAt(i,tint.set(color[Math.floor(a*997)%color.length]))
   }
   crown.castShadow=crown.receiveShadow=true
-  const g=new T.Group();g.add(crown,trunk)
+  const g=new T.Group();g.add(crown,trunk);g.userData.total=n
   return g
+}
+// `pixel`: metros por píxel. Los troncos se pierden enseguida y las copas, cuando no llegan a uno.
+export function aclarar(g,pixel){
+  const [copas,troncos]=g.children
+  troncos.visible=pixel<1.3
+  copas.count=Math.ceil(g.userData.total*Math.min(1,Math.max(movil?.25:.5,1.5-pixel/(movil?5:9))))
 }
 export function escenario(canvas,{fov=27,soles:count=1}={}){
   const renderer=new T.WebGLRenderer({canvas,antialias:!movil,alpha:true,powerPreference:'high-performance'})
