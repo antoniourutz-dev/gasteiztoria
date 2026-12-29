@@ -14,3 +14,5 @@ def suelo(n,sale,sat=1.,q=78):
     c=np.asarray(Image.open(f'/tmp/fig/src/{n}_diff_1k.jpg').convert('RGB').resize((1024,1024),Image.LANCZOS)).astype('f')/255;nn=np.asarray(Image.open(f'/tmp/fig/src/{n}_nor_gl_1k.jpg').convert('RGB')).astype('f')/255;ao=np.asarray(Image.open(f'/tmp/fig/src/{n}_arm_1k.jpg').convert('RGB')).astype('f')[...,0:1]/255
     Image.fromarray((c*255).astype(np.uint8)).save(D+sale+'.webp',quality=q,method=6);Image.fromarray((np.concatenate([nn[...,:2],ao],2)*255).astype(np.uint8)).resize((512,512),Image.LANCZOS).save(D+sale+'-n.webp',quality=82,method=6);l=c**2.2;print(sale,l.reshape(-1,3).mean(0))
 suelo('leafy_grass','suelo-prado',q=66);suelo('withered_grass','suelo-paja',q=66);suelo('brown_mud_02','suelo-barro',q=70)
+# Casas y puentes: teja curva, mampostería y sillería
+suelo('clay_roof_tiles','casa-teja',q=70);suelo('medieval_wall_02','casa-muro',q=70);suelo('rustic_stone_wall','casa-sillar',q=70)

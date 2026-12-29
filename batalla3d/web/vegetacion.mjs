@@ -2,48 +2,9 @@
 import * as T from 'three'
 import {foto,GLSL,X0,Z0,material} from './comun.mjs'
 import {leer} from './terreno.mjs'
-const INCL=[.05,.6,1.25],ESPECIES=4
-function copas(renderer,lado){
-  let s=99;const r=()=>(s=Math.imul(s,1664525)+1013904223>>>0)/2**32
-  const hechas=[]
-  for(let e=0;e<ESPECIES;e++){
-    // Quejigo, encina, chopo y espino
-    const p=[],n=[],c=[],alto=[1,.8,1,.55][e]
-    // Hoja: dos triángulos cruzados que toman la luz de su rama.
-    const hoja3=(x,y,z,k,v,o)=>{for(let t=0;t<2;t++){const a=r()*6.283,b=r()*3.14,X=[Math.cos(a)*k,Math.sin(b)*k,Math.sin(a)*k],Y=[-Math.sin(a)*k*Math.cos(b),k*Math.cos(b)+k*.3,Math.cos(a)*k*Math.sin(b)]
-      for(const [g,h] of [[-1,-.7],[1,-.7],[0,1.1]]){p.push(x+X[0]*g+Y[0]*h,y+X[1]*g+Y[1]*h,z+X[2]*g+Y[2]*h);n.push(v[0],v[1]+.15,v[2]);c.push(o,o,o)}}}
-    // La copa es un conjunto de ramas: cada una, un racimo de hojas con su propia luz y huecos entre ellas.
-    const ramas=e===2?26:e===3?13:21,hojas=e===2?110:e===3?130:190
-    for(let q=0;q<ramas;q++){
-      const u=(q+.5)/ramas,a=q*2.399+r()*.7,h=e===2?.1+u*.86:e===3?.12+u*.34:.36+u*.5
-      const m=e===2?.075*Math.sin(Math.PI*Math.min(1,u*.8+.16)):(e===3?.24:e===1?.29:.27)*Math.sqrt(Math.max(.03,1-Math.pow((u-.38)/.68,2))),d=m*(.55+r()*.5)
-      const cx=Math.cos(a)*d,cz=Math.sin(a)*d,cy=h*(e===1?.84:1)+(r()-.5)*.05,R=(e===2?.055:e===3?.11:.125)*(.72+r()*.55),sombra=.62+.38*u
-      for(let i=0;i<hojas;i++){
-        const f=r()*6.283,w=r()*2-1,l=Math.sqrt(1-w*w),k=R*Math.pow(r(),.36),v=[Math.cos(f)*l,w,Math.sin(f)*l]
-        hoja3(cx+v[0]*k,cy+v[1]*k*.78,cz+v[2]*k,(.007+r()*.008)*(e===2?.75:1),v,(.55+r()*.6)*sombra*(.45+.55*k/R)*(.72+.28*(w*.5+.5)))
-      }
-    }
-    const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('normal',new T.Float32BufferAttribute(n,3));g.setAttribute('color',new T.Float32BufferAttribute(c,3))
-    const tr=new T.CylinderGeometry(.018,.03,.5,6).toNonIndexed();tr.translate(0,.25,0);hechas.push([g,tr,alto])
-  }
-  const rt=new T.WebGLRenderTarget(lado*INCL.length,lado*ESPECIES,{count:2,format:T.RGBAFormat,type:T.UnsignedByteType,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter,magFilter:T.LinearFilter})
-  const frag=`in vec3 vN,vC;layout(location=1) out vec4 otra;void main(){salida=vec4(vC,1.);otra=vec4(normalize(vN)*.5+.5,1.);}`
-  const hoja=k=>material({side:T.DoubleSide,uniforms:{uK:{value:new T.Vector3(...k)}},vertex:`in vec3 color;uniform vec3 uK;out vec3 vN,vC;void main(){vN=normal;vC=uK*color;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}`,fragment:frag})
-  const palo=material({vertex:`out vec3 vN,vC;void main(){vN=normal;vC=vec3(.30,.24,.18);gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}`,fragment:frag})
-  const cam=new T.OrthographicCamera(-.55,.55,.55,-.55,.1,10),a0=renderer.getClearColor(new T.Color()).clone(),al=renderer.getClearAlpha(),au=renderer.autoClear
-  renderer.setClearColor(0,0);renderer.setRenderTarget(rt);renderer.clear();renderer.autoClear=false
-  const tonos=[[.47,.54,.29],[.34,.42,.27],[.48,.58,.31],[.44,.50,.29]]
-  hechas.forEach(([g,t],e)=>INCL.forEach((b,i)=>{
-    const esc=new T.Scene(),m=new T.Mesh(g,hoja(tonos[e])),q=new T.Mesh(t,palo);m.frustumCulled=q.frustumCulled=false;esc.add(m,q)
-    cam.position.set(0,.5+Math.sin(b)*4,Math.cos(b)*4);cam.lookAt(0,.5,0);cam.updateMatrixWorld()
-    rt.viewport.set(i*lado,e*lado,lado,lado);rt.scissor.set(i*lado,e*lado,lado,lado);rt.scissorTest=true;renderer.setRenderTarget(rt);renderer.render(esc,cam);m.material.dispose()
-  }))
-  rt.scissorTest=false;renderer.setRenderTarget(null);renderer.autoClear=au;renderer.setClearColor(a0,al)
-  for(const [g,t] of hechas){g.dispose();t.dispose()}
-  return rt
-}
+const VISTAS=6,ESPECIES=4 // quejigo, encina, chopo y espino, fotografiados desde cuatro lados, en alto y casi desde arriba
 export async function arboles(world,base,avance){
-  const {scene,renderer,ligero}=world,b=await leer(base+'arboles.bin',avance),n=world.mapa.arboles,rt=copas(renderer,ligero?128:256)
+  const {scene,ligero}=world,[b,color,normal]=await Promise.all([leer(base+'arboles.bin',avance),foto(base+'figuras/arboles.webp',{avance}),foto(base+'figuras/arboles-n.webp',{avance})]),n=world.mapa.arboles
   const at=c=>{const o=c*n*2,a=new Float32Array(n);let v=0;for(let i=0;i<n;i++){v+=(b[o+i]|b[o+n+i]<<8)<<16>>16;v&=65535;a[i]=v/2}return a}
   const x=at(0),z=at(1),tono=b.subarray(n*4,n*5)
   // Por casillas de 1 km, para enviar solo lo que se ve.
@@ -65,18 +26,24 @@ export async function arboles(world,base,avance){
   })
   const g=new T.InstancedBufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute([-.5,0,0,.5,0,0,.5,1,0,-.5,1,0],3));g.setIndex([0,1,2,0,2,3])
   const a=new T.InstancedBufferAttribute(new Float32Array(datos.length),4);a.setUsage(T.DynamicDrawUsage);g.setAttribute('iA',a);g.instanceCount=0
-  const m=new T.Mesh(g,material({side:T.DoubleSide,alphaToCoverage:!ligero,uniforms:{uC:{value:rt.textures[0]},uN:{value:rt.textures[1]}},vertex:GLSL.alt+GLSL.azar+`in vec4 iA;uniform vec3 uCam;uniform float uReloj;out vec2 vU;out vec3 vP;flat out mat3 vB;flat out vec2 vK;
+  const m=new T.Mesh(g,material({side:T.DoubleSide,alphaToCoverage:!ligero,uniforms:{uC:{value:color},uN:{value:normal}},vertex:GLSL.alt+GLSL.azar+`in vec4 iA;uniform vec3 uCam;uniform float uReloj;out vec2 vU;out vec3 vP;flat out mat3 vB;flat out vec2 vK;
 void main(){float y=alt(iA.xy),R=iA.z*1.1;vec3 o=vec3(iA.x,y+iA.z*.5,iA.y),v=uCam-o;float d=length(v);v/=d;
-  float el=asin(clamp(v.y,-1.,1.));int i=el<.32?0:el<.92?1:2;float e=floor(iA.w);
-  vec3 der=normalize(vec3(v.z,0.,-v.x)+1e-5),arr=normalize(cross(v,der));if(i==0)arr=vec3(0.,1.,0.);
+  float el=asin(clamp(v.y,-1.,1.));int i=el<.32?int(fract(iA.w*31.7)*4.):el<.92?4:5;float e=floor(iA.w);
+  vec3 der=normalize(vec3(v.z,0.,-v.x)+1e-5),arr=normalize(cross(v,der));if(i<4)arr=vec3(0.,1.,0.);
   float gira=fract(iA.w)>.5?-1.:1.;
-  vU=(vec2(float(i),e)+vec2(position.x*gira+.5,position.y)*.98+.01)/vec2(${INCL.length}.,${ESPECIES}.);
-  vP=o+der*(position.x*R+(i==0?position.y*position.y*sin(uReloj*1.3+iA.x)*.02*R:0.))+arr*(position.y-.5)*R;
+  vU=(vec2(float(i),e)+vec2(position.x*gira+.5,1.-position.y)*.98+.01)/vec2(${VISTAS}.,${ESPECIES}.);
+  vP=o+der*(position.x*R+(i<4?position.y*position.y*sin(uReloj*1.3+iA.x)*.02*R:0.))+arr*(position.y-.5)*R;
   vec3 zz=normalize(vec3(v.x,0.,v.z));vB=mat3(der*gira,vec3(0.,1.,0.),zz);vK=vec2(.8+.4*fract(iA.w*7.3),smoothstep(300.,1500.,d));
   gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);if(d<R*.7)gl_Position=vec4(2.,2.,2.,1.);}`,
-    fragment:GLSL.luz+`uniform sampler2D uC,uN;in vec2 vU;in vec3 vP;flat in mat3 vB;flat in vec2 vK;void main(){vec4 c=texture(uC,vU,-.5);if(c.a<mix(.42,.25,vK.y))discard;
-  vec3 n=normalize(vB*(texture(uN,vU).xyz/c.a*2.-1.)+vec3(0.,.25,0.));vec3 k=lineal(c.rgb/c.a)*vK.x;float s=sombraTerreno(vP.xz);
-  k=k*1.35;k=iluminar(k,n,s)+k*uCielo*.35+k*uLuz*s*.35*pow(max(dot(normalize(vP-uCam),uSol),0.),3.);salida=vec4(revelar(aire(k,vP)),${ligero?'1.':'clamp((c.a-.35)*2.2+.4,0.,1.)'});}`}))
+    fragment:GLSL.luz+`uniform sampler2D uC,uN;in vec2 vU;in vec3 vP;flat in mat3 vB;flat in vec2 vK;void main(){
+  vec4 c=texture(uC,vU);vec2 t=vec2(textureSize(uC,0)),dx=dFdx(vU)*t,dy=dFdy(vU)*t;float lod=clamp(.5*log2(max(dot(dx,dx),dot(dy,dy))),0.,7.);
+  float a=c.a*(1.+lod*.28);a=clamp((a-.45)/max(fwidth(a),.1)+.5,0.,1.);if(a<.35)discard;
+  vec3 m=texture(uN,vU).rgb;m.xy=m.xy*2.-1.;vec3 n=normalize(vB*vec3(m.xy,sqrt(max(.04,1.-dot(m.xy,m.xy))))+vec3(0.,.12,0.));
+  // El árbol se cubre a sí mismo: la luz entra por la copa y se pierde hacia dentro.
+  float oc=m.z*m.z*1.25+.12,s=sombraTerreno(vP.xz)*smoothstep(.10,.62,m.z+.25*dot(n,uSol));vec3 k=lineal(c.rgb)*vK.x*1.02;float hoja=smoothstep(-.02,.05,c.g-c.r*.97);
+  k*=mix(vec3(1.),vec3(.86,1.,.80),hoja);float tras=pow(max(dot(normalize(vP-uCam),uSol),0.),3.);
+  k=k*(uLuz*clamp(dot(n,uSol)*.75+.25,0.,1.)*s+mix(uSuelo*.8,uCielo,.5+.5*n.y)*1.5*oc)+k*vec3(1.05,1.1,.55)*uLuz*hoja*(.04+.22*tras)*oc;
+  salida=vec4(revelar(aire(k,vP)),${ligero?'1.':'a'});}`}))
   m.castShadow=true;m.frustumCulled=false;scene.add(m)
   const tronco=new T.Frustum(),pm=new T.Matrix4(),esf=new T.Sphere()
   world.cadaCuadro.push(()=>{
@@ -122,7 +89,7 @@ void main(){float n=float(gl_InstanceID);vec2 c=vec2(mod(n,${L}.),floor(n/${L}.)
   vec2 lejos=q-uCam.xz;float cerca=1.-smoothstep(.5,1.5,length(lejos));b.xz+=normalize(lejos+1e-4)*cerca*position.y*.5;b.y*=1.-.62*cerca;
   vP=vec3(q.x,y-.03,q.y)+b;float ce=(trigo?0.:2.)+step(.5,azar2(k+12.9));
   vU=vec2((ce+mix(.015,.985,uv.x))*.25,1.-uv.y*(trigo?.985:.55));vK=vec2(uv.y,trigo?1.:0.);
-  vec3 tono=lineal2(col);tono/=max(dot(tono,vec3(.3,.6,.1)),.02);vC=mix(vec3(1.),clamp(tono,vec3(.3),vec3(1.8)),trigo?.35:.6)*(.78+.44*azar2(floor(q*.11)))*(trigo?vec3(.555,.54,.50):vec3(1.15,1.08,.85));
+  vec3 tono=lineal2(col);tono/=max(dot(tono,vec3(.3,.6,.1)),.02);vC=mix(vec3(1.),clamp(tono,vec3(.3),vec3(1.8)),trigo?.18:.6)*(.78+.44*azar2(floor(q*.11)))*(trigo?vec3(.53,.53,.55):vec3(1.05,1.02,.88));
   gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}`,
       fragment:GLSL.luz+`uniform sampler2D uTex;in vec2 vU,vK;in vec3 vP,vC;void main(){
   vec4 t=texture(uTex,vU);vec2 dx=dFdx(vU)*2048.,dy=dFdy(vU)*512.;float lod=max(0.,.5*log2(max(dot(dx,dx),dot(dy,dy))));

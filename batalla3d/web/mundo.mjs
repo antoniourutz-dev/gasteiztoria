@@ -10,6 +10,7 @@ import {caidos,humo,nubesDeHumo} from './humo.mjs'
 import {ordenes} from './ordenes.mjs'
 import {optica} from './optica.mjs'
 import {sombras} from './sombras.mjs'
+import {sucesos} from './sucesos.mjs'
 import {uniforms} from './comun.mjs'
 export function escenario(canvas,world={}){
   const movil=matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>1&&innerWidth<1100
@@ -33,7 +34,7 @@ export async function mundo(world,base,avance){
   world.pisado={value:null}
   world.tierra=await terreno(world,base,mapa,avance)
   const [figuras,elCielo,nubes]=await Promise.all([cargar(base,leer,avance),cielo(world,base,avance),nubesDeHumo(base,avance),poblado(world,base,avance),arboles(world,base,avance),mieses(world,world.tierra.general,base,avance)])
-  world.tropas=tropas(world,ordenes,figuras);humo(world,world.tropas,nubes);world.caidos=caidos(world,world.tropas,figuras);pisar(world)
+  world.tropas=tropas(world,ordenes,figuras);sucesos(world);humo(world,world.tropas,nubes);world.caidos=caidos(world,world.tropas,figuras);pisar(world)
   world.cielo=elCielo;rio(world,mapa.rio)
   const luzLocal=sombras(world)
   world.fotograma=optica(world)
@@ -41,7 +42,7 @@ export async function mundo(world,base,avance){
     world.segundos=reloj
     const c=world.camera;world.medida()
     const suelo=altura(c.position.x,c.position.z);world.alturaCam=c.position.y-suelo
-    c.near=Math.min(18,Math.max(.4,(c.position.y-suelo)*.12));c.far=95000;c.updateProjectionMatrix();c.updateMatrixWorld()
+    c.near=world.dentro?.16:Math.min(18,Math.max(.3,(c.position.y-suelo)*.12));c.far=95000;c.updateProjectionMatrix();c.updateMatrixWorld()
     uniforms.uCam.value.copy(c.position);uniforms.uReloj.value=reloj
     world.hora=hora;world.clima=world.cielo(hora);sombrear()
     world.parches=world.tierra.actualizar(c)

@@ -51,7 +51,7 @@ void main(){
   int b=int(quien.x),cl=int(quien.z);float i=float(quien.y),k=float(quien.w);gl_Position=vec4(2.,2.,2.,1.);
   float fu=est(b,7).z,sem=float(b)*13.7+i*3.1+k*7.7;if(fu<.05||est(b,5).w<1.||(cl==0||cl==3)&&hz(sem+.5)>fu)return;
   vec4 fr=est(b,3);bool boca=cl==1||cl==4||cl==5,fusil=cl==0||cl==3;
-  float idx=boca?i:floor(hz(sem)*fr.x),L=boca?18.18:cl==2?46.:16.,t0=boca?hz(i*3.3+float(b)*1.7)*18.18:hz(sem)*L;
+  float idx=boca?i:floor(hz(sem)*fr.x),L=boca?18.:cl==2?46.:16.,t0=boca?fase(i,float(b))*18.:hz(sem)*L;
   float n=floor((uReloj+t0)/L),e=uReloj+t0-n*L,z=boca?n*17.3+sem:cl==2?n*17.3+sem:sem;
   if(fusil)e=mod((ciclo(b,idx,uReloj)-.0625)*16.,16.);else if(cl==2)idx=floor(hz(z)*fr.x);
   if(cl==3&&e>.09||cl==4&&e>.14||cl==5&&(e<1.6||e>5.4))return;
@@ -68,6 +68,28 @@ void main(){
   R=max(R,px*(cl==4?3.2:cl==3?1.4:cl==1?3.:1.8));al*=smoothstep(R*.15,R*1.25+.6,d);
   cartel(o,R,cl==5?0.:(hz(z+8.)-.5)*1.6+(hz(z+2.5)-.5)*e*.09,z,vec4(al,brillo,ero,brillo>1.?hz(z+4.):calor),y);
 }`,fragment:PINTA})))
+  // Balas de cañón que dan cerca: surtidor de tierra, terrones y polvo.
+  {
+    const uImp={value:world.impactos.map(v=>new T.Vector4(...v))},g=plano(),I=[];for(let i=0;i<4;i++)for(let k=0;k<9;k++)I.push(i,k)
+    const a=new T.InstancedBufferAttribute(Uint16Array.from(I),2);a.gpuType=T.IntType;g.setAttribute('cual',a);g.instanceCount=36
+    const m=mezcla(new T.Mesh(g,material({transparent:true,depthWrite:false,uniforms:{...tr.comunes,...nubes,uImp},blending:T.CustomBlending,vertex:GLSL.alt+TRAMO+CARTEL+`
+in uvec2 cual;uniform vec4 uImp[4];
+void main(){vec4 q=uImp[int(cual.x)];float k=float(cual.y),e=uReloj-q.z,z=q.w+k*3.7;gl_Position=vec4(2.,2.,2.,1.);if(e<0.||e>7.)return;
+  bool chorro=k<5.;float an=hz(z)*6.28,y=alt(q.xy),v=1.-exp(-e*(chorro?4.2:2.2)),u=e/(chorro?2.6:7.);if(u>1.)return;
+  vec2 p=q.xy+vec2(cos(an),sin(an))*(chorro?.25+.9*v*hz(z+1.):.6+2.6*v*hz(z+2.))+uViento*e*(chorro?.12:.35);
+  float h=chorro?(1.2+3.4*hz(z+3.)*(1.-k*.12))*v-2.2*e*e*.35:.5+.7*v+e*.10,R=chorro?.35+1.05*v:.7+2.1*v+e*.18;
+  cartel(vec3(p.x,y+max(.1,h),p.y),R,(hz(z+5.)-.5)*3.,z,vec4((chorro?.98:.62)*smoothstep(0.,.04,e)*pow(1.-u,1.3),-1.,u*.85,0.),y-.3);}`,fragment:PINTA})))
+    const t=new T.InstancedBufferGeometry();t.setAttribute('position',new T.Float32BufferAttribute([-1,-.7,0,1,-.8,.3,.2,1,-.2,-1,-.7,0,.2,1,-.2,-.3,-.2,1,1,-.8,.3,-.3,-.2,1,.2,1,-.2],3));const J=[];for(let i=0;i<4;i++)for(let k=0;k<70;k++)J.push(i,k)
+    const b=new T.InstancedBufferAttribute(Uint16Array.from(J),2);b.gpuType=T.IntType;t.setAttribute('cual',b);t.instanceCount=280
+    const n=new T.Mesh(t,material({side:T.DoubleSide,uniforms:{...tr.comunes,uImp},vertex:GLSL.alt+TRAMO+`in uvec2 cual;uniform vec4 uImp[4];uniform float uReloj;out vec3 vP;flat out float vK;
+void main(){vec4 q=uImp[int(cual.x)];float k=float(cual.y),e=uReloj-q.z,z=q.w+k*2.13;gl_Position=vec4(2.,2.,2.,1.);if(e<0.||e>9.)return;
+  float an=hz(z)*6.28,f=hz(z+1.),w=1.1+3.6*f*f,s=3.5+6.5*hz(z+2.),T=2.*s/9.8,te=min(e,T);vec2 p=q.xy+vec2(cos(an),sin(an))*w*te;float r=.018+.075*pow(hz(z+4.),3.);
+  float a=te*(6.+9.*hz(z+5.)),c=cos(a),d=sin(a);vec3 o=position;o.yz=mat2(c,d,-d,c)*o.yz;o.xy=mat2(c,-d,d,c)*o.xy;
+  vP=vec3(p.x,alt(p)+max(.01,s*te-4.9*te*te),p.y)+o*r;vK=hz(z+6.);gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}`,
+      fragment:GLSL.luz+`in vec3 vP;flat in float vK;void main(){vec3 n=normalize(cross(dFdx(vP),dFdy(vP)));if(dot(n,uCam-vP)<0.)n=-n;salida=vec4(revelar(aire(iluminar(mix(vec3(.10,.068,.04),vec3(.20,.15,.09),vK),n,sombraTerreno(vP.xz)),vP)),1.);}`}))
+    n.frustumCulled=false;scene.add(n)
+    world.cadaCuadro.push((h,reloj)=>{let vivo=false;world.impactos.forEach((v,i)=>{uImp.value[i].set(...v);if(reloj>=v[2]&&reloj<v[2]+9)vivo=true});m.visible=n.visible=vivo})
+  }
   // Junto a la cámara, el disparo de cada hombre: fogonazo en la boca, cebo en la cazoleta y el humo que queda.
   if(ligero)return
   const N=300,C=7,g2=plano(),qu=new T.InstancedBufferAttribute(new Uint16Array(N*C*4),4);qu.gpuType=T.IntType;qu.setUsage(T.DynamicDrawUsage);g2.setAttribute('quien',qu);g2.instanceCount=0
@@ -84,7 +106,7 @@ void main(){
   else if(cl==1){o=cebo+vec3(0.,.10,0.);R=.17;br=9.;al=1.-e*5.;}
   else if(cl==2){o=cebo+vec3(0.,.12+e*.35,0.)+vec3(uViento.x,0.,uViento.y)*e*.35;R=.12+.75*(1.-exp(-e*1.1))+e*.05;al=.75*smoothstep(0.,.05,e)*pow(max(0.,1.-e/6.),1.6);ero=e/7.;}
   else{float k=float(cl)-3.,u=e/13.,v=1.-exp(-e*(5.-k*.6));o+=vec3(d.x,0.,d.y)*(.3+v*(.6+k*.75))+vec3(uViento.x,0.,uViento.y)*e*(.32+.10*k)+vec3(hz(z+1.)-.5,.25+.5*hz(z+2.),hz(z+3.)-.5)*(.25*v+e*.16);R=.16+(.42+.13*k)*v+1.5*(1.-exp(-e*.33))+e*.07;al=.92*smoothstep(0.,.03,e)*pow(max(0.,1.-u),1.5);ero=u*.9;cal=.7*exp(-e*22.);}
-  float D=distance(uCam,o);al*=smoothstep(R*.1,R*.9+.25,D);
+  float D=distance(uCam,o);al*=smoothstep(R*.1,R*.9+.25,D);if(br>1.)al*=smoothstep(.35,2.6,D);
   cartel(o,R,(hz(z+8.)-.5)*5.+(hz(z+2.5)-.5)*e*.2,z,vec4(al,br,min(ero,.95),br>1.?hz(z+4.):cal),y);
 }`,fragment:PINTA})))
   world.cadaCuadro.push(()=>{

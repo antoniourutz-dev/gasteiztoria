@@ -44,8 +44,8 @@ void main(){
     luz+=max(a-.73,vec3(0.));
   }
   vec3 media=suma/peso;
-  vec3 c=mix(original+clamp((original-media)*.11,-.028,.028),media,coc);
-  c*=1.-.38*contacto/float(MUESTRAS);
+  vec3 c=mix(original+clamp((original-media)*.11,-.022,.028),media,coc);
+  c*=1.-.38*contacto/float(MUESTRAS)*(1.-smoothstep(.42,.66,min(original.r,min(original.g,original.b))));
   c+=luz*(.21/float(MUESTRAS));
   // Sombras frías, medios de tierra y luz de tarde. Hombro suave para el cielo.
   float y=luma(c);

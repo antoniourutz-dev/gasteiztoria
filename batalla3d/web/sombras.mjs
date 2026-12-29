@@ -15,7 +15,7 @@ export function sombras(world){
     const sombra=material({uniforms:m.uniforms,side:T.DoubleSide,
       vertex:m.vertexShader,
       fragment:(arbol?'uniform sampler2D uC;in vec2 vU;':'')+'void main(){'+
-        (arbol?'if(texture(uC,vU).a<.32)discard;':'')+'salida=vec4(1.);}'})
+        (arbol?'if(texture(uC,vU).a<.45)discard;':'')+'salida=vec4(1.);}'})
     sombra.colorWrite=false
     const copia=new T.Mesh(origen.geometry,sombra);copia.frustumCulled=false
     esc.add(copia);objetos.push([origen,copia])

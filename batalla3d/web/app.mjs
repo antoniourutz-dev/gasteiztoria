@@ -4,6 +4,9 @@ import {altura} from './terreno.mjs'
 import {pelicula} from './pelicula.mjs'
 import {flechas} from './flechas.mjs'
 import {libre} from './libre.mjs'
+import {PUESTOS,dentro} from './dentro.mjs'
+import {sonido} from './sonido.mjs'
+import {sacudir} from './sucesos.mjs'
 import {rotulos} from './rotulos.mjs'
 import {nombre} from './nombres.mjs'
 import guion from '../guion.json'
@@ -14,7 +17,7 @@ world.vias={}
 const calidad=window.calidad3d;world.realismo=!!calidad?.realismo
 const ritmo=calidad?.ritmo(4),ESCALA=[1,.86,.72,.6,.5]
 const S={modo:'portada',s:0,anda:false,vel:1,plano:-1,hora:4.6,reloj:0,horaLibre:0,ritmoHora:60,rot:true,sub:true,ficha:null,sigue:false}
-let ilustrado=false,guia,mapa,camaraLibre,previo=0,pide=true,sucio=0,voz=null,ultimoGesto=0,quietaHasta=0
+let ilustrado=false,guia,mapa,camaraLibre,ojos,son,puesto=-1,previo=0,pide=true,sucio=0,voz=null,ultimoGesto=0,quietaHasta=0
 const cuerpo=document.body,pedir=()=>{if(!pide){pide=true;requestAnimationFrame(cuadro)}}
 world.pedir=()=>{sucio=Math.max(sucio,2);pedir()}
 const reloj=h=>{const m=Math.floor(h*60+1e-6);return `${Math.floor(m/60)}:${String(m%60).padStart(2,'0')}`}
@@ -34,6 +37,10 @@ function cuadro(ahora){
       sigue=S.anda
     }
     poner()
+  }else if(S.modo==='dentro'){
+    const v=S.anda?dt:0;S.horaLibre=Math.min(20.6,S.horaLibre+v/3600);S.reloj+=v;S.hora=S.horaLibre
+    ojos.paso(dt||.016,S.hora,S.reloj,quieta);$('#a-la-fila').hidden=!ojos.suelto
+    sigue=S.anda||ahora<quietaHasta||ojos.o.suelto
   }else{
     if(S.anda){S.horaLibre=Math.min(20.6,S.horaLibre+dt*S.ritmoHora/3600);if(S.horaLibre>=20.6)andar(false)}
     S.reloj+=dt;S.hora=S.horaLibre
@@ -49,7 +56,9 @@ function cuadro(ahora){
   }
   world.escala=ESCALA[ritmo?.nivel??0]
   const h=world.camera.position.y-altura(world.camera.position.x,world.camera.position.z)
-  world.bloques=S.modo==='portada'?0:S.modo==='libre'?1:h>105?1:0
+  world.bloques=S.modo==='portada'||S.modo==='dentro'?0:S.modo==='libre'?1:h>105?1:0
+  son?.callar(S.modo!=='libre'&&!S.anda||S.modo==='portada'||cuerpo.classList.contains('apertura')&&S.modo==='documental'&&!S.anda);son?.bajar(S.modo==='documental'&&!!voz&&!voz.paused)
+  if(!quieta&&S.modo!=='libre')sacudir(world,S.modo==='documental'?S.s:S.reloj,S.modo==='dentro'?1:.7)
   try{world.dibujar(S.hora,S.modo==='documental'?S.s:S.reloj)}
   catch(e){usarFotogramas(e);return}
   if(sigue&&!cuerpo.classList.contains('apertura'))ritmo?.dibujada()
@@ -136,21 +145,35 @@ function fin(){estado();$('#final').hidden=false;$('#final [data-ver]').focus()}
 function andar(v){
   S.anda=v;if(S.modo==='documental'&&v){$('#final').hidden=true;if(S.s>=peli.total-.1)ir(0,true)}
   if(voz)v?voz.play().catch(()=>{}):voz.pause()
+  if(v)son?.encender();else if(S.modo!=='libre')son?.callar(true)
   estado();despertar();pedir()
 }
 function modo(m,desde){
   if(m==='libre'&&ilustrado)return
   quitarLamina()
-  const antes=S.modo;S.modo=m;$('#final').hidden=true;cerrarPaneles();$('#capa').setAttribute('aria-hidden',m!=='libre')
-  if(m==='libre'){
+  const antes=S.modo;S.modo=m;$('#final').hidden=true;if(antes==='dentro'&&m!=='dentro'){ojos.salir();$('#cartela').classList.remove('ver')}
+  cerrarPaneles();$('#capa').setAttribute('aria-hidden',m!=='libre')
+  if(m==='dentro'){voz?.pause();cerrarFicha();camaraLibre.salir();mapa.poner();$('#subtitulo').classList.remove('ver');delete $('#subtitulo').dataset.x}
+  else if(m==='libre'){
     voz?.pause();fundir(0);$('#subtitulo').classList.remove('ver');delete $('#subtitulo').dataset.x;$('#rotulo-capitulo').classList.remove('ver');mapa.poner()
-    S.horaLibre=desde?.hora??(antes==='portada'?12.6:S.hora);S.anda=false
+    S.horaLibre=desde?.hora??(antes==='portada'?12.6:S.hora);S.anda=false;son?.encender()
     world.camera.userData.foco=0;camaraLibre.entrar()
     if(desde?.vista)camaraLibre.ir(desde.vista,true)
     else if(antes==='portada')camaraLibre.ir({x:-5200,z:700,d:9500,giro:-.12,alza:.52},true)
     $('#rango-hora').value=S.horaLibre
   }else{camaraLibre?.salir();cerrarFicha();S.plano=-1}
   cuerpo.dataset.modo=m;estado();pedir()
+}
+// En primera persona: un puesto de la lista o la fila de la unidad elegida.
+let retiro=0
+function vivir(k,u){
+  if(ilustrado)return
+  son?.encender();fundir(S.modo==='portada'||quieta?0:900)
+  const p=k>=0?PUESTOS[k]:null;puesto=k;const sitio=p??{b:0,ancho:.5,mira:[.3,0]},un=p?world.tropas.porId[p.u]:u,hora=p?p.hora:S.hora
+  modo('dentro');S.horaLibre=S.hora=hora;S.anda=true;ojos.entrar(un,sitio,hora)
+  const n=p?p[L]:[nombre(un,eu).n,nombre(un,eu).m],c=$('#cartela');c.children[0].textContent=n[0];c.children[1].textContent=`${reloj(hora)}. ${n[1]}`;c.classList.add('ver');clearTimeout(retiro);retiro=setTimeout(()=>c.classList.remove('ver'),9500)
+  document.querySelectorAll('#lista-puestos button').forEach((b,i)=>i===k?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'))
+  history.replaceState(null,'',p?'#dentro/'+p.id:location.pathname+location.search);estado();despertar();pedir()
 }
 function barraLibre(){
   const r=$('#rango-hora');if(!r.matches(':active'))r.value=S.horaLibre;r.style.setProperty('--q',((S.horaLibre-4.5)/16.1*100).toFixed(2)+'%');r.setAttribute('aria-valuetext',reloj(S.horaLibre))
@@ -162,8 +185,8 @@ function estado(){
 // Los mandos se retiran solos mientras corre el documental.
 function despertar(){cuerpo.classList.add('despierto');ultimoGesto=performance.now()}
 setInterval(()=>{
-  const activo=document.activeElement?.closest?.('#mandos,.panel')&&document.activeElement.matches(':focus-visible')
-  if(performance.now()-ultimoGesto>3200&&S.modo==='documental'&&S.anda&&!activo&&!document.querySelector('.panel:not([hidden])'))cuerpo.classList.remove('despierto')
+  const activo=document.activeElement?.closest?.('#mandos,#mandos-dentro,.panel')&&document.activeElement.matches(':focus-visible')
+  if(performance.now()-ultimoGesto>3200&&(S.modo==='documental'||S.modo==='dentro')&&S.anda&&!activo&&!document.querySelector('.panel:not([hidden])'))cuerpo.classList.remove('despierto')
 },400)
 for(const e of ['pointermove','pointerdown','keydown','focusin'])addEventListener(e,despertar,{passive:true})
 
@@ -217,12 +240,17 @@ function construir(){
     b.onclick=()=>{cerrarPaneles();$('#final').hidden=true;if(S.modo!=='documental')modo('documental');ir(c.ini,true)};li.append(b);lista.append(li)
     if(i){const m=document.createElement('i');m.style.left=c.ini/peli.total*100+'%';marcas.append(m)}
   })
+  PUESTOS.forEach((p,i)=>{
+    const li=document.createElement('li'),b=document.createElement('button');b.type='button';b.innerHTML='<b></b><i></i><span></span>'
+    b.children[0].textContent=p[L][0];b.children[1].textContent=reloj(p.hora);b.children[2].textContent=p[L][1];b.onclick=()=>{cerrarPaneles();vivir(i)};li.append(b);$('#lista-puestos').append(li)
+  })
+  $('#ayuda-dentro').textContent=t('Arrastra para mirar. Echa a andar con W A S D; Mayús para correr.','Arrastatu begiratzeko. Ibili W A S D teklekin; Maius korrika egiteko.')
   $('#linea').max=peli.total
   $('#duracion').textContent=minutos(peli.total)
   anticipar(ruta('actos',peli.capitulos[0].id))
   if(ilustrado)anticipar(ruta('planos',peli.planos[0].id))
 }
-const enlace=()=>{const h=location.hash.slice(1);if(h.startsWith('libre'))return{libre:h.split('/').slice(1).map(Number)};const p=peli.planos.find(p=>p.id===h);return p?{plano:p}:{}}
+const enlace=()=>{const h=location.hash.slice(1);if(h.startsWith('dentro/')){const k=PUESTOS.findIndex(p=>p.id===h.slice(7));return k<0?{}:{dentro:k}}if(h.startsWith('libre'))return{libre:h.split('/').slice(1).map(Number)};const p=peli.planos.find(p=>p.id===h);return p?{plano:p}:{}}
 const guardarLibre=()=>{if(S.modo!=='libre')return;const o=camaraLibre.o;history.replaceState(null,'','#libre/'+[S.horaLibre.toFixed(2),Math.round(o.x),Math.round(o.z),Math.round(o.d),o.giro.toFixed(2),o.alza.toFixed(2)].join('/'))}
 function completa(){const d=document;(d.fullscreenElement||d.webkitFullscreenElement)?(d.exitFullscreen||d.webkitExitFullscreen).call(d):(raiz.requestFullscreen||raiz.webkitRequestFullscreen)?.call(raiz)?.catch?.(()=>{})}
 function mandos(){
@@ -232,6 +260,13 @@ function mandos(){
   clic('[data-volver]',()=>{modo('documental');ir(S.s,true)})
   clic('[data-panel]',b=>panel(b.dataset.panel,b));clic('.cerrar',b=>b.closest('#ficha')?cerrarFicha():cerrarPaneles())
   clic('#completa',completa)
+  clic('[data-dentro]',b=>panel('puestos',b));clic('#siguiente-puesto',()=>vivir((puesto+1)%PUESTOS.length));clic('#a-la-fila',()=>{ojos.volver();pedir()});clic('#entrar-fila',()=>S.ficha&&vivir(-1,S.ficha))
+  const marca=()=>document.querySelectorAll('.sonido').forEach(b=>b.setAttribute('aria-pressed',!!son?.activo));marca();clic('.sonido',()=>{son?.poner(!son.activo);marca();pedir()})
+  const vo=$('#volumen');vo.value=son?.volumen??.8;vo.style.setProperty('--q',vo.value*100+'%');vo.addEventListener('input',()=>{son?.fuerza(+vo.value);vo.style.setProperty('--q',vo.value*100+'%')})
+  // Palanca para andar con el dedo.
+  const pa=$('#palanca'),mueve=e=>{const r=pa.getBoundingClientRect(),R=r.width/2;let x=(e.clientX-r.left-R)/R,y=(e.clientY-r.top-R)/R;const l=Math.hypot(x,y);if(l>1){x/=l;y/=l}pa.firstElementChild.style.transform=`translate(${x*R*.6}px,${y*R*.6}px)`;ojos?.empujar(x,y)}
+  pa.addEventListener('pointerdown',e=>{pa.setPointerCapture(e.pointerId);mueve(e)});pa.addEventListener('pointermove',e=>pa.hasPointerCapture(e.pointerId)&&mueve(e))
+  for(const x of ['pointerup','pointercancel'])pa.addEventListener(x,()=>{pa.firstElementChild.style.transform='';ojos?.empujar(0,0)})
   clic('#velocidad',b=>{S.vel=S.vel===1?1.5:S.vel===1.5?2:1;b.textContent=S.vel.toLocaleString(eu?'eu':'es')+'×';if(voz)voz.playbackRate=S.vel})
   clic('#mudo',b=>{S.mudo=!S.mudo;if(voz)voz.muted=S.mudo;b.setAttribute('aria-pressed',S.mudo)})
   clic('#seguir',b=>{S.sigue=!S.sigue;b.setAttribute('aria-pressed',S.sigue);pedir()});clic('#ir-unidad',()=>S.ficha&&visitar(S.ficha))
@@ -250,6 +285,7 @@ function mandos(){
   addEventListener('keydown',e=>{
     if(e.key==='Escape'&&document.querySelector('.panel:not([hidden])')){cerrarPaneles();return}
     if(document.querySelector('.panel:not([hidden])'))return
+    if(S.modo==='dentro'&&e.key==='Escape'){modo('libre');return}
     if(e.target.matches('select,textarea,input[type=checkbox]')||e.ctrlKey||e.metaKey||e.altKey)return
     if(e.key==='Escape'){if(document.querySelector('.panel:not([hidden])'))cerrarPaneles();else if(S.ficha)cerrarFicha()}
     if(S.modo==='portada')return
@@ -259,7 +295,7 @@ function mandos(){
       e.preventDefault();const i=peli.en(S.s);ir(e.key==='ArrowRight'?peli.planos[Math.min(i+1,peli.planos.length-1)].ini:peli.planos[S.s-peli.planos[i].ini>2?i:Math.max(0,i-1)].ini)
     }
   })
-  addEventListener('resize',()=>{sucio=2;pedir()});document.addEventListener('visibilitychange',()=>{if(document.hidden){voz?.pause()}else{previo=performance.now();if(S.anda)voz?.play().catch(()=>{});pedir()}})
+  addEventListener('resize',()=>{sucio=2;pedir()});document.addEventListener('visibilitychange',()=>{if(document.hidden){voz?.pause();son?.callar(true)}else{previo=performance.now();if(S.anda)voz?.play().catch(()=>{});pedir()}})
   // Al cambiar de idioma se conserva el momento.
   addEventListener('click',e=>{const a=e.target.closest?.('.idioma');if(a){guardarLibre();a.hash=location.hash}},true)
   addEventListener('hashchange',()=>{const e=enlace();if(e.plano&&S.plano>=0&&e.plano.id!==peli.planos[S.plano]?.id){if(S.modo!=='documental')modo('documental');ir(e.plano.ini,S.anda)}})
@@ -276,7 +312,7 @@ function usarFotogramas(error){
   $('#formato').textContent=t('Documental ilustrado','Dokumental ilustratua')
   $('#escena').hidden=true;foto.hidden=false
   cerrarFicha();cerrarPaneles();fundir(0)
-  if(S.modo==='libre')modo('documental')
+  if(S.modo==='libre'||S.modo==='dentro')modo('documental')
   if(S.modo==='documental'){ir(S.s,S.anda);pedir()}
 }
 async function iniciar(){
@@ -290,6 +326,7 @@ async function iniciar(){
       await mundo(world,base+'datos/',()=>{barra.value=Math.min(.94,++hechas/6)})
       world.medida()
       mapa=flechas(world);camaraLibre=libre(lienzo,world.camera,()=>{quietaHasta=performance.now()+200;pedir()})
+      ojos=dentro(lienzo,world,()=>{quietaHasta=performance.now()+200;despertar();pedir()});son=sonido(world,base)
       world.tropas.calcular(12);guia=rotulos(world,$('#capa'),eu,ficha);ejercitos()
       lienzo.addEventListener('webglcontextlost',()=>usarFotogramas())
       if(gl.isContextLost?.())usarFotogramas()
@@ -298,14 +335,15 @@ async function iniciar(){
   construir();mandos()
   const e=enlace();raiz.dataset.listo='';barra.value=1;$('#carga').hidden=true
   document.querySelectorAll('#portada [disabled]').forEach(b=>b.disabled=false)
-  if(e.libre&&!ilustrado){
+  if(e.dentro>=0&&!ilustrado)vivir(e.dentro)
+  else if(e.libre&&!ilustrado){
     const [h,x,z,d,giro,alza]=e.libre
     modo('libre',e.libre.length===6&&e.libre.every(Number.isFinite)?{hora:h,vista:{x,z,d,giro,alza}}:undefined)
   }else if(e.plano){modo('documental');ir(e.plano.ini,false)}
   pide=false;pedir()
 }
 iniciar()
-window.batalla={S,peli,world,ir,modo,andar,get camara(){return camaraLibre},cuadro(s){
+window.batalla={S,peli,world,vivir,get ojos(){return ojos},get son(){return son},vista(k,s=0,giro){if(k!==undefined)vivir(k);S.anda=false;S.reloj+=s;S.horaLibre+=s/3600;S.hora=S.horaLibre;if(giro)Object.assign(ojos.o,giro);ojos.paso(.016,S.hora,S.reloj,false);world.bloques=0;world.dibujar(S.hora,S.reloj)},ir,modo,andar,get camara(){return camaraLibre},cuadro(s){
   S.modo='documental';cuerpo.dataset.modo='documental';S.s=s;S.anda=false;poner()
   if(ilustrado)return
   world.bloques=world.camera.position.y-altura(world.camera.position.x,world.camera.position.z)>105?1:0
