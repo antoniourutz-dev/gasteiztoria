@@ -69,7 +69,7 @@ export function pisar(world){
   // Las baterías y sus armones aplastan la mies donde se asientan.
   for(const u of world.tropas.unidades)if(u.pieza)for(const k of u.claves)if(k.fuego&&k.mira){
     const [a,b]=k.p,dx=k.mira[0]-a,dz=k.mira[1]-b,l=Math.hypot(dx,dz),ex=dx/l,ez=dz/l,m=u.n*8+u.bns.length*7
-    x.strokeStyle='rgba(255,255,255,.5)';for(const [v,g] of [[4,15],[2,8]])via([[a+ex*v+ez*m,b+ez*v-ex*m],[a+ex*v-ez*m,b+ez*v+ex*m]],g)
+    x.strokeStyle='rgba(255,255,255,.8)';for(const [v,g] of [[3,24],[4,13]])via([[a+ex*v+ez*m,b+ez*v-ex*m],[a+ex*v-ez*m,b+ez*v+ex*m]],g)
   }
   const t=new T.CanvasTexture(c);t.colorSpace=T.NoColorSpace;t.flipY=false;t.generateMipmaps=false;t.minFilter=T.LinearFilter;world.pisado.value=t
 }

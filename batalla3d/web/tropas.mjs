@@ -314,7 +314,10 @@ void main(){
   })
   // ---- Cañones ----
   const lista3=[];bns.forEach((b,j)=>{if(b.cañon)for(let i=0;i<b.hombres;i++)lista3.push(j,i)});total.cañones=lista3.length/2
-  const gC=figuras.mallas.canon();{const a=new T.InstancedBufferAttribute(Uint16Array.from(lista3),2);a.gpuType=T.IntType;gC.setAttribute('quien',a);gC.instanceCount=total.cañones}
+  const gC=figuras.mallas.canon(),gL=figuras.mallas.canon();for(const g of [gC,gL]){const a=new T.InstancedBufferAttribute(Uint16Array.from(lista3),2);a.gpuType=T.IntType;a.setUsage(T.DynamicDrawUsage);g.setAttribute('quien',a);g.instanceCount=0}
+  // De lejos basta una malla con los puntos agrupados cada catorce centímetros.
+  {const P=gL.attributes.pos.array,I=gL.index.array,S=gL.attributes.hueso.array,q=7.28156/32767/.14,m=new Map(),ix=[],v=i=>{const k=[Math.round(P[i*4]*q),Math.round(P[i*4+1]*q),Math.round(P[i*4+2]*q),S[i*4+3]].join();if(!m.has(k))m.set(k,i);return m.get(k)}
+  for(let i=0;i<I.length;i+=3){const a=v(I[i]),b=v(I[i+1]),c=v(I[i+2]);if(a!==b&&b!==c&&a!==c)ix.push(a,b,c)}gL.setIndex(new T.BufferAttribute(Uint16Array.from(ix),1))}
   const PIEZA=`
 // Sitio de una pieza: gira al enganchar y retrocede al disparar.
 void puestoCanon(int b,float idx,float d,inout vec3 p,inout vec3 n,Sitio s,float y,out vec3 P,out vec3 N){
@@ -342,7 +345,7 @@ void main(){
   else{c=vS.y==1?vec3(.165,.185,.19):vec3(.085,.105,.045);c*=.86+.28*veta;c=mix(c,vec3(.17,.12,.075),smoothstep(.70,.92,veta*.5+sucio*.5)*.6);}
   c=mix(c,vec3(.13,.09,.052),smoothstep(.75,.0,vO.y)*(.35+.5*sucio));
   salida=vec4(revelar(aire(figura(c,n,v,vP,vA,br,me,0.),vP)),1.);}`}))
-  cañones.frustumCulled=false;cañones.castShadow=true;scene.add(cañones)
+  const cañones2=new T.Mesh(gL,cañones.material);for(const m of [cañones,cañones2]){m.frustumCulled=false;m.castShadow=true;scene.add(m)}
   // Tiro de cuatro caballos de cada pieza enganchada.
   const gT=figuras.mallas[world.ligero?'cab3':'cab2'](),tiro=[];for(let i=0;i<lista3.length;i+=2)for(let k=0;k<4;k++)tiro.push(lista3[i],lista3[i+1],k,0)
   {const a=new T.InstancedBufferAttribute(Uint16Array.from(tiro),4);a.gpuType=T.IntType;gT.setAttribute('quien',a);gT.instanceCount=tiro.length/4}
@@ -414,14 +417,22 @@ void main(){
   })()
   const tronco=new T.Frustum(),pm=new T.Matrix4(),esfera=new T.Sphere()
   let mapa=0
+  const sube=(m,k)=>{const q=m.geometry.attributes.quien;m.geometry.instanceCount=k;m.visible=k>0;if(k){q.clearUpdateRanges();q.addUpdateRange(0,k*2);q.needsUpdate=true}}
   world.cadaCuadro.push(hora=>{
     calcular(hora)
-    const cam=world.camera,R=world.ligero?25:world.realismo?74:44,H=world.ligero?[0,9,17]:world.realismo?[13,30,52]:[7.5,17,31]
+    const cam=world.camera,R=world.ligero?25:world.realismo?74:44,H=world.ligero?[0,9,17]:world.realismo?[13,30,52]:[4.8,15,30]
     comunes.uAlto.value=2*Math.tan(cam.fov*Math.PI/360)/world.h
     mapa+=((world.bloques??1)-mapa)*(world.corte?1:.12);world.corte=false;comunes.uMapaV.value=mapa
     pm.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);tronco.setFromProjectionMatrix(pm)
     // Solo se envían los batallones a la vista.
     let n=0
+    const piezas=[0,0],cerca=world.ligero?45:world.realismo?170:95
+    bns.forEach((b,j)=>{
+      if(!b.cañon||!b.u.e.visible)return
+      esfera.center.set(b.x,altura(b.x,b.z),b.z);esfera.radius=b.radio+60;const d=cam.position.distanceTo(esfera.center);if(d>5000+esfera.radius||!tronco.intersectsSphere(esfera))return
+      for(let i=0;i<b.hombres;i++){const q=d>cerca+esfera.radius?null:enSitio(j,i),l=q&&Math.hypot(q[0]-cam.position.x,q[1]-cam.position.z)<cerca?0:1;(l?gL:gC).attributes.quien.array.set([j,i],piezas[l]++*2)}
+    })
+    ;[cañones,cañones2].forEach((m,i)=>sube(m,piezas[i]))
     const cercanos=[]
     bns.forEach((b,j)=>{
       if(b.cañon||!b.u.e.visible)return
@@ -449,14 +460,13 @@ void main(){
     const np=[0,0,0,0],nc=[0,0,0,0],ns=[0,0]
     for(const q of lista){
       const N=q[3]?nc:np,M=q[3]?cabs:pies;let l=q[0]<H[0]*lejos/R?0:q[0]<H[1]?1:q[0]<H[2]?2:3
-      while(l<3&&N[l]>=M[l].geometry.attributes.quien.count)l++
+      while(l<3&&N[l]>=(l||world.realismo?M[l].geometry.attributes.quien.count:Math.min(34,M[0].geometry.attributes.quien.count)))l++
       const G=M[l].geometry.attributes.quien;if(N[l]>=G.count)continue
       // Un jinete son dos figuras: el caballo y quien lo monta.
       G.array[N[l]*2]=q[1];G.array[N[l]*2+1]=q[2];N[l]++
       let lp=l;if(q[3]){while(lp<3&&np[lp]>=pies[lp].geometry.attributes.quien.count)lp++;const P=pies[lp].geometry.attributes.quien;if(np[lp]<P.count){P.array[np[lp]*2]=q[1];P.array[np[lp]*2+1]=q[2];np[lp]++}}
       for(const k of q[3]?[0,1]:[0]){const S=proyecta[k].geometry.attributes.quien;if(ns[k]<S.count){S.array[ns[k]*2]=q[1];S.array[ns[k]*2+1]=q[2];ns[k]++}}
     }
-    const sube=(m,k)=>{const q=m.geometry.attributes.quien;m.geometry.instanceCount=k;m.visible=k>0;if(k){q.clearUpdateRanges();q.addUpdateRange(0,k*2);q.needsUpdate=true}}
     pies.forEach((m,i)=>sube(m,np[i]));cabs.forEach((m,i)=>sube(m,nc[i]));proyecta.forEach((m,i)=>sube(m,ns[i]))
     world.cercanos=lista.length;world.vistos=n;world.junto=lista
   })
