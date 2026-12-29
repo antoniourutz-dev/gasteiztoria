@@ -55,43 +55,44 @@
      "camara": [
       {
        "via": "salvatierra",
-       "s": 640,
+       "s": 636,
        "c": [
-        -12,
-        -11,
-        3.8
+        -9,
+        -7.5,
+        2.6
        ],
        "m": [
         16,
-        2,
-        1.6
+        1,
+        1.5
        ]
       },
       {
        "via": "salvatierra",
-       "s": 660,
+       "s": 650,
        "c": [
-        -13,
-        -10,
-        5.1
+        -9,
+        -7.2,
+        2.2
        ],
        "m": [
-        30,
-        4,
-        1.8
+        20,
+        3,
+        1.6
        ]
       }
      ],
      "fov": [
-      35,
-      32
+      42,
+      38
      ],
      "es": "Fuera esperan miles de carros. Llevan familias, archivos, la paga de los soldados y cuadros de los palacios reales.",
      "eu": "Kanpoan milaka gurdi daude zain. Familiak, agiriak, soldaduen ordainsaria eta errege jauregietako margolanak daramatzate.",
      "foco": [
-      17,
-      25
-     ]
+      12,
+      15
+     ],
+     "filas": 1
     },
     {
      "id": "convoy-3",
@@ -391,44 +392,45 @@
      "camara": [
       {
        "u": "cadogan",
+       "b": 1,
        "c": [
-        9,
-        -43,
-        2.25
+        2.6,
+        -18,
+        1.72
        ],
        "m": [
-        0,
-        -4,
-        1.58
-       ],
-       "b": 1
+        0.6,
+        12,
+        1.55
+       ]
       },
       {
        "u": "cadogan",
+       "b": 1,
        "c": [
-        7,
-        -32,
-        1.78
+        2.0,
+        -12,
+        1.6
        ],
        "m": [
-        0,
-        2,
-        1.47
-       ],
-       "b": 1
+        0.4,
+        16,
+        1.6
+       ]
       }
      ],
      "fov": [
-      30,
-      25
+      44,
+      38
      ],
      "etiquetas": "",
      "es": "Morillo sigue al mando pese a estar herido. Los escoceses del 71.º regimiento acuden en su ayuda. Su coronel, Henry Cadogan, cae herido de muerte.",
      "eu": "Morillok agintean jarraitzen du, zaurituta ere. Eskoziako 71. erregimentuko soldaduak laguntzera igo dira. Henry Cadogan koronela larri zauritu da eta geroago hilko da.",
      "foco": [
-      17,
-      33
-     ]
+      7,
+      6
+     ],
+     "sigue": true
     },
     {
      "id": "puebla-4",
@@ -662,44 +664,45 @@
      "camara": [
       {
        "u": "robinson",
+       "b": 1,
        "c": [
-        28,
-        -20,
-        2.7
+        -9,
+        -1,
+        2.35
        ],
        "m": [
-        -13,
+        40,
         3,
-        1.65
-       ],
-       "b": 1
+        1.9
+       ]
       },
       {
        "u": "robinson",
+       "b": 1,
        "c": [
-        21,
-        -14,
-        2
+        -5,
+        1,
+        1.95
        ],
        "m": [
-        -12,
-        6,
-        1.52
-       ],
-       "b": 1
+        40,
+        4,
+        1.8
+       ]
       }
      ],
      "fov": [
-      31,
-      26
+      52,
+      46
      ],
      "etiquetas": "",
      "es": "La brigada de Robinson avanza bajo el fuego francés. Sin detenerse a disparar, toma Gamarra Mayor y captura tres cañones.",
      "eu": "Robinsonen brigadak aurrera egin du frantsesen supean. Tiro egiteko geratu gabe, Gamarra Nagusia eta hiru kanoi hartu ditu.",
      "foco": [
-      30,
-      22
-     ]
+      9,
+      7
+     ],
+     "sigue": true
     },
     {
      "id": "gamarra-3",
@@ -708,30 +711,48 @@
       13.955
      ],
      "camara": [
-      [
-       1275,
-       -3277,
-       21,
-       1229,
-       -3243,
-       8
-      ],
-      [
-       1254,
-       -3280,
-       17,
-       1229,
-       -3241,
-       7
-      ]
+      {
+       "u": "puenteA",
+       "c": [
+        -13,
+        0.4,
+        2.5
+       ],
+       "m": [
+        14,
+        0,
+        1.4
+       ],
+       "puente": 1
+      },
+      {
+       "u": "puenteA",
+       "c": [
+        -4,
+        -0.5,
+        1.95
+       ],
+       "m": [
+        18,
+        0.6,
+        1.5
+       ],
+       "puente": 1
+      }
      ],
      "fov": [
-      39,
-      34
+      50,
+      44
      ],
      "etiquetas": "",
      "es": "El pueblo está en manos británicas. El puente sigue en disputa. Durante horas, los dos bandos pelean por estos pocos metros sobre el Zadorra.",
-     "eu": "Britainiarren esku dago herria. Zubia, ordea, jokoan dago oraindik. Orduak daramatzate bi aldeek Zadorra gaineko metro gutxi horiengatik borrokan."
+     "eu": "Britainiarren esku dago herria. Zubia, ordea, jokoan dago oraindik. Orduak daramatzate bi aldeek Zadorra gaineko metro gutxi horiengatik borrokan.",
+     "foco": [
+      8,
+      9
+     ],
+     "sigue": true,
+     "puente": true
     },
     {
      "id": "gamarra-4",
@@ -885,44 +906,45 @@
      "camara": [
       {
        "u": "brisbane",
+       "b": 1,
        "c": [
-        -26,
-        -34,
-        5
+        -6,
+        -9,
+        2.2
        ],
        "m": [
-        60,
         30,
-        3
-       ],
-       "b": 1
+        10,
+        1.6
+       ]
       },
       {
        "u": "brisbane",
+       "b": 1,
        "c": [
-        -15,
-        -14,
-        3
+        -3.5,
+        -5,
+        1.9
        ],
        "m": [
-        60,
-        34,
-        3
-       ],
-       "b": 1
+        30,
+        12,
+        1.6
+       ]
       }
      ],
      "fov": [
-      35,
-      29
+      48,
+      42
      ],
      "etiquetas": "",
      "es": "La lucha llega a las calles de Aríñez. Para los hombres que se retiran, cada casa ofrece un abrigo desde el que frenar a sus perseguidores.",
      "eu": "Borroka Ariñizko kaleetara iritsi da. Atzera doazen gizonek etxeetan bilatu dute babesa, atzetik datozkienei bidea oztopatzeko.",
      "foco": [
-      44,
-      39
-     ]
+      8,
+      8
+     ],
+     "sigue": true
     },
     {
      "id": "centro-4",
@@ -999,55 +1021,52 @@
     },
     {
      "id": "canones-2",
-     "encuadreVertical": [
-      0.26,
-      0.31
-     ],
      "hora": [
       17.04,
       17.045
      ],
      "camara": [
       {
-       "u": "fc2",
+       "u": "ac2",
+       "b": 0,
        "c": [
-        -8,
-        8,
-        2.5
+        2.4,
+        12.2,
+        1.7
        ],
        "m": [
-        1,
-        0,
-        1.27
-       ],
-       "b": 0
+        10,
+        -4,
+        1.2
+       ]
       },
       {
-       "u": "fc2",
+       "u": "ac2",
+       "b": 0,
        "c": [
-        -6,
-        6,
-        1.65
+        3.6,
+        10.6,
+        1.58
        ],
        "m": [
-        1,
-        0,
-        1.2
-       ],
-       "b": 0
+        10.5,
+        -6,
+        1.3
+       ]
       }
      ],
      "fov": [
-      34,
-      29
+      46,
+      42
      ],
      "etiquetas": "",
      "es": "Menos de dos kilómetros separan unas baterías de otras. Tras cada descarga, el humo de la pólvora oculta un poco más el campo.",
      "eu": "Bi kilometro ere ez daude bateria batzuetatik besteetara. Tiro sorta bakoitzarekin, bolboraren keak gero eta gehiago estaltzen du zelaia.",
      "foco": [
-      12,
-      9
-     ]
+      8,
+      7
+     ],
+     "sigue": true
     },
     {
      "id": "canones-3",
@@ -1107,40 +1126,40 @@
       {
        "u": "jose",
        "c": [
-        40,
-        14,
-        9
+        17,
+        6,
+        2.7
        ],
        "m": [
         0,
-        0,
-        1.87
+        0.5,
+        2.3
        ]
       },
       {
        "u": "jose",
        "c": [
-        20,
-        8,
-        4
+        10,
+        3.2,
+        2.35
        ],
        "m": [
+        -2,
         0,
-        0,
-        2.2
+        2.35
        ]
       }
      ],
      "fov": [
-      33,
-      26
+      36,
+      31
      ],
      "etiquetas": "personas",
      "es": "Hacia las cinco y media, José ordena la retirada general. Cortada la ruta de Bayona, queda una salida hacia el este. Es el camino de Salvatierra.",
      "eu": "Bost eta erdiak aldera, denek atzera egiteko agindu du Josek. Baionarako bidea moztuta, ekialdera dute irteera bakarra. Agurainerako bidea da.",
      "foco": [
-      40,
-      20
+      17,
+      10
      ]
     },
     {
@@ -1191,44 +1210,45 @@
      "camara": [
       {
        "u": "husares",
+       "b": 0,
        "c": [
-        32,
-        -11,
-        2.48
+        13,
+        -7,
+        2.1
        ],
        "m": [
-        -2,
-        1,
-        1.8
-       ],
-       "b": 0
+        -8,
+        2,
+        1.9
+       ]
       },
       {
        "u": "husares",
+       "b": 0,
        "c": [
-        20,
-        -6,
-        1.95
+        9,
+        -2.5,
+        2.0
        ],
        "m": [
-        -6,
-        0,
-        1.87
-       ],
-       "b": 0
+        -10,
+        3,
+        1.9
+       ]
       }
      ],
      "fov": [
-      31,
-      26
+      44,
+      38
      ],
      "etiquetas": "",
      "es": "Los húsares británicos alcanzan el convoy. José abandona su carruaje y escapa a caballo. Por poco cae prisionero.",
      "eu": "Husar britainiarrek gurdi ilara harrapatu dute. Josek kotxea utzi eta zaldiz egin du ihes. Ozta-ozta libratu da preso erortzetik.",
      "foco": [
-      35,
-      22
-     ]
+      13,
+      9
+     ],
+     "sigue": true
     },
     {
      "id": "desbandada-4",
@@ -1320,44 +1340,45 @@
      "camara": [
       {
        "via": "salvatierra",
-       "s": 560,
+       "s": 562,
        "c": [
-        -10,
-        9,
-        3.2
+        -8,
+        7.6,
+        2.2
        ],
        "m": [
-        16,
-        -4,
+        14,
+        -3,
         1.35
        ]
       },
       {
        "via": "salvatierra",
-       "s": 580,
+       "s": 575,
        "c": [
         -8,
-        8,
-        2.4
+        6.9,
+        1.8
        ],
        "m": [
-        15,
+        13,
         -4,
-        1.16
+        1.3
        ]
       }
      ],
      "fov": [
-      36,
-      32
+      42,
+      38
      ],
      "etiquetas": "",
      "es": "Fuera de las murallas, soldados y vecinos abren los baúles. Muchos de los perseguidores se detienen a recoger el botín del convoy.",
      "eu": "Harresietatik kanpo, soldaduek eta herritarrek kutxak ireki dituzte. Iheslarien atzetik zihoazen asko harrapakina biltzen geratu dira.",
      "foco": [
-      17,
-      12
-     ]
+      12,
+      10
+     ],
+     "filas": 1
     },
     {
      "id": "ciudad-3",

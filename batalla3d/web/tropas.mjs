@@ -438,7 +438,7 @@ void main(){
       const vivos=Math.round(b.hombres*b.u.e.vivos),monta=esJinete(b.tipo)
       for(let i=0;i<vivos;i+=parte){
         const q=enSitio(j,i),dx=q[0]-ojo.x,dz=q[1]-ojo.z,h=dx*dx+dz*dz;if(h>(R+1)*(R+1))continue
-        const y=piso(q[0],q[1]),D=Math.sqrt(h+(y-ojo.y)**2);if(D>R+.6||h<.12&&world.dentro&&(j!==comunes.uYo.value.x||i!==comunes.uYo.value.y))continue
+        const y=piso(q[0],q[1]),D=Math.sqrt(h+(y-ojo.y)**2);if(D>R+.6||h<(world.cerca?.45:.12)&&(world.dentro||world.cerca)&&(j!==comunes.uYo.value.x||i!==comunes.uYo.value.y))continue
         esfera.center.set(q[0],y+1.2,q[1]);esfera.radius=5;if(!tronco.intersectsSphere(esfera))continue
         lista.push([D,j,i,monta,q[0],q[1]])
       }

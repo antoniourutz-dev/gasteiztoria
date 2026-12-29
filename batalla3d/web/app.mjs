@@ -116,7 +116,7 @@ function poner(){
     locutar(p,s)
   }
   ilustrar(p,s)
-  S.hora=peli.hora(p,s)
+  S.hora=peli.hora(p,s);world.cerca=!!p.sigue||!!p.filas
   if(!ilustrado){
     peli.camara(p,s,world.camera,quieta)
     mapa.avanzar(Math.max(0,Math.min(1,(s-p.intro)/((p.dur-p.intro)*.75))),S.rot?Math.min(1,s*1.4,(p.dur-s)*1.6):0)
@@ -162,6 +162,7 @@ function modo(m,desde){
     else if(antes==='portada')camaraLibre.ir({x:-5200,z:700,d:9500,giro:-.12,alza:.52},true)
     $('#rango-hora').value=S.horaLibre
   }else{camaraLibre?.salir();cerrarFicha();S.plano=-1}
+  if(m!=='documental')world.cerca=false
   cuerpo.dataset.modo=m;estado();pedir()
 }
 // En primera persona: un puesto de la lista o la fila de la unidad elegida.

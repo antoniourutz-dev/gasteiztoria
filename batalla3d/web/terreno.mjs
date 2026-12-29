@@ -92,7 +92,7 @@ void main(){
     vec2 veta=vec2(vP.x*.42+vP.z*.21,vP.z*.22-vP.x*.12);
     float hierba=ruido(veta*.58)*.6+ruido(veta*1.35)*.4;
     float surco=sin(veta.x*10.+2.*b.g+hierba)*.07*(1.-smoothstep(20.,95.,d));
-    c*=1.+(m*.60+(hierba-.5)*.51+surco)*k;
+    c*=1.+(m*.60+(hierba-.5)*.51*(1.-smoothstep(40.,190.,d))+surco)*k;
     c=mix(c,c*vec3(.93,1.05,.86),(b.g-.5)*k);
     n.xz+=(vec2(a.r,a.b)-.5)*.5*k*(1.-smoothstep(15.,120.,d));n=normalize(n);
   }
@@ -107,6 +107,15 @@ void main(){
     vec3 pasto=mix(c*dot(a,vec3(.3,.6,.1)),l*a*vec3(.92,1.12,.52),.45),rastro=mix(c*dot(b,vec3(.3,.6,.1)),l*b*vec3(1.18,.98,.58),.5)*.8,barro=e*mix(vec3(.150,.112,.070),vec3(.21,.165,.105),ruido(vP.xz*.21));
     vec3 z=mix(mix(pasto,rastro,oro),barro,pi),m=mix(mix(na,nb,oro),ne,pi);
     c=mix(c,z,q);n.xz+=(m.xy*2.-1.)*vec2(1.,-1.)*.85*q;n=normalize(n);oc=mix(1.,.45+.55*m.z,q);
+  }
+  // A media distancia siguen viéndose las matas: la misma foto, a mayor tamaño, da cuerpo al vuelo.
+  float w=smoothstep(35.,110.,d)*(1.-smoothstep(900.,2600.,d));
+  if(w>0.){
+    vec2 e=mat2(.8,.6,-.6,.8)*vP.xz;
+    vec3 a=mix(texture(uPrado,vP.xz*.057).rgb*.5+texture(uPrado,e*.0171).rgb*.5,texture(uPaja,vP.xz*.049).rgb*.5+texture(uPaja,e*.0153).rgb*.5,oro);
+    float l=dot(lineal(a),vec3(.3,.6,.1))/mix(.135,.31,oro),g=ruido(vP.xz*.09)*.5+ruido(e*.031)*.5;
+    c*=mix(1.,clamp(.35+.65*l,.4,1.8)*(.80+.40*g),w);
+    vec3 na=mix(texture(uPradoN,vP.xz*.057).xyz,texture(uPajaN,vP.xz*.049).xyz,oro);n.xz+=(na.xy*2.-1.)*vec2(1.,-1.)*.7*w;n=normalize(n);
   }
   float tierra=ruido(vP.xz*.012+.5*ruido(vP.xz*.035));
   c*=mix(vec3(.69,.71,.64),vec3(.94,.95,.92),tierra);

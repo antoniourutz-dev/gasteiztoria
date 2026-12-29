@@ -41,7 +41,7 @@ void main(){float y=alt(iA.xy),R=iA.z*1.1;vec3 o=vec3(iA.x,y+iA.z*.5,iA.y),v=uCa
   vec3 m=texture(uN,vU).rgb;m.xy=m.xy*2.-1.;vec3 n=normalize(vB*vec3(m.xy,sqrt(max(.04,1.-dot(m.xy,m.xy))))+vec3(0.,.12,0.));
   // El árbol se cubre a sí mismo: la luz entra por la copa y se pierde hacia dentro.
   float oc=m.z*m.z*1.25+.12,s=sombraTerreno(vP.xz)*smoothstep(.10,.62,m.z+.25*dot(n,uSol));vec3 k=lineal(c.rgb)*vK.x*1.02;float hoja=smoothstep(-.02,.05,c.g-c.r*.97);
-  k*=mix(vec3(1.),vec3(.86,1.,.80),hoja);float tras=pow(max(dot(normalize(vP-uCam),uSol),0.),3.);
+  k*=mix(vec3(1.),vec3(.86,1.,.80),hoja);k=mix(k,vec3(dot(k,vec3(.3,.6,.1)))*vec3(.92,1.,.78),.55*(1.-smoothstep(.08,.45,uSol.y)));float tras=pow(max(dot(normalize(vP-uCam),uSol),0.),3.);
   k=k*(uLuz*clamp(dot(n,uSol)*.75+.25,0.,1.)*s+mix(uSuelo*.8,uCielo,.5+.5*n.y)*1.5*oc)+k*vec3(1.05,1.1,.55)*uLuz*hoja*(.04+.22*tras)*oc;
   salida=vec4(revelar(aire(k,vP)),${ligero?'1.':'a'});}`}))
   m.castShadow=true;m.frustumCulled=false;scene.add(m)
@@ -66,6 +66,11 @@ export function pisar(world){
   x.strokeStyle='#fff';for(const p of Object.values(world.mapa.caminos))via(p,15)
   x.fillStyle='rgba(255,255,255,.5)';for(const [px,pz] of world.convoy)x.fillRect(X(px)-.8,Z(pz)-.8,1.6,1.6)
   x.fillStyle='rgba(255,255,255,.34)';const d=world.caidos;for(let i=0;i<d.length;i+=4){x.beginPath();x.arc(X(d[i]),Z(d[i+1]),18*k,0,7);x.fill()}
+  // Las baterías y sus armones aplastan la mies donde se asientan.
+  for(const u of world.tropas.unidades)if(u.pieza)for(const k of u.claves)if(k.fuego&&k.mira){
+    const [a,b]=k.p,dx=k.mira[0]-a,dz=k.mira[1]-b,l=Math.hypot(dx,dz),ex=dx/l,ez=dz/l,m=u.n*8+u.bns.length*7
+    x.strokeStyle='rgba(255,255,255,.5)';for(const [v,g] of [[4,15],[2,8]])via([[a+ex*v+ez*m,b+ez*v-ex*m],[a+ex*v-ez*m,b+ez*v+ex*m]],g)
+  }
   const t=new T.CanvasTexture(c);t.colorSpace=T.NoColorSpace;t.flipY=false;t.generateMipmaps=false;t.minFilter=T.LinearFilter;world.pisado.value=t
 }
 // Trigo y hierba: láminas tupidas junto a la cámara y más abiertas hasta los setenta metros.
@@ -102,5 +107,5 @@ void main(){float n=float(gl_InstanceID);vec2 c=vec2(mod(n,${L}.),floor(n/${L}.)
     world.cadaCuadro.push(()=>{m.visible=world.alturaCam<hasta})
   }
   if(ligero)capa(74,1.1,.72,0,60)
-  else{capa(120,.92,.86,9,70);capa(74,.33,.40,0,16)}
+  else{capa(104,2.3,1.7,42,95);capa(120,.92,.86,9,70);capa(74,.33,.40,0,16)}
 }

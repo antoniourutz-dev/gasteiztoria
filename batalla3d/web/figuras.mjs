@@ -5,7 +5,6 @@ import {foto,material} from './comun.mjs'
 
 // Ranuras de color: piel, casaca, vueltas, pantalón, calzado, tocado, plumero, correaje, mochila, madera, acero, caballo, crin, mantilla, falda
 const P={piel:0,casaca:1,vueltas:2,pantalon:3,bota:4,tocado:5,plumero:6,correaje:7,mochila:8,madera:9,acero:10,caballo:11,crin:12,mantilla:13,falda:14}
-const S={enganche:30}
 class Taller{
   constructor(){this.p=[];this.n=[];this.d=[]}
   tri(a,b,c,na,nb,nc,s,h,z){this.p.push(...a,...b,...c);this.n.push(...na,...nb,...nc);for(let i=0;i<3;i++)this.d.push(s,h,z,0)}
@@ -38,17 +37,6 @@ class Taller{
     const d=new T.BufferAttribute(Uint8Array.from(this.d),4,false);d.gpuType=T.IntType;g.setAttribute('datos',d);return g
   }
 }
-export function pieza(){
-  const t=new Taller()
-  const rueda=(x,y,z,r,h=0,q=0)=>{const n=12;for(let i=0;i<n;i++){const a=i/n*6.283,b=(i+1)/n*6.283;t.tubo([x,y+Math.sin(a)*r,z+Math.cos(a)*r],[x,y+Math.sin(b)*r,z+Math.cos(b)*r],.045,.045,P.madera,h,q,4,false);if(i%2)t.tubo([x,y,z],[x,y+Math.sin(a)*r,z+Math.cos(a)*r],.026,.022,P.madera,h,q,4,false)}t.tubo([x-.12,y,z],[x+.12,y,z],.08,.08,P.madera,h,q,6)}
-  rueda(-.78,.68,0,.66);rueda(.78,.68,0,.66);t.tubo([-.78,.68,0],[.78,.68,0],.055,.055,P.madera)
-  t.tubo([0,1.0,-.75],[0,1.06,.15],.155,.13,P.acero,0,0,9).tubo([0,1.06,.15],[0,1.14,1.15],.13,.095,P.acero,0,0,9).tubo([0,1.13,1.1],[0,1.14,1.2],.125,.12,P.acero,0,0,9).bola(0,1.0,-.82,.06,P.acero)
-  for(const k of [-1,1])t.caja(k*.17,.62,-.05,.09,.36,1.0,P.madera,0,0,{tf:.8})
-  t.caja(0,.12,-1.75,.26,.55,.24,P.madera,0,0,{dz:1.15,tf:2.2}).tubo([0,.15,-2.0],[0,.62,-.6],.10,.14,P.madera,0,0,6)
-  // Armón y tiro de cuatro caballos, solo en marcha
-  const e=S.enganche;rueda(-.72,.6,-3.0,.58,0,e);rueda(.72,.6,-3.0,.58,0,e);t.caja(0,.82,-3.0,1.0,.42,.62,P.madera,0,e)
-  return t.geometria()
-}
 export function carro(){
   const t=new Taller()
   const rueda=(x,z,r)=>{const n=10;for(let i=0;i<n;i++){const a=i/n*6.283,b=(i+1)/n*6.283;t.tubo([x,r+Math.sin(a)*r,z+Math.cos(a)*r],[x,r+Math.sin(b)*r,z+Math.cos(b)*r],.05,.05,P.madera,0,0,4,false);if(i%2)t.tubo([x,r,z],[x,r+Math.sin(a)*r,z+Math.cos(a)*r],.03,.025,P.madera,0,0,3,false)}}
@@ -58,21 +46,16 @@ export function carro(){
     t.caja(.785*k,.94,0,.065,.09,3.2,P.bota)
     t.caja(.785*k,1.27,0,.065,.09,3.2,P.madera)
     t.caja(.74*k,1.45,-.08,.04,.62,1.4,P.bota,0,2)
-    for(const z of [-.76,0,.6])t.caja(.775*k,1.35,z,.05,.79,.05,P.vueltas,0,2)
+    for(const z of [-.76,0,.6])t.caja(.775*k,1.35,z,.05,.79,.05,P.bota,0,2)
     t.tubo([k*.72,.92,1.24],[k*.72,1.02,3.73],.048,.033,P.madera,0,0,5)
   }
   // Toldo (1), carruaje cerrado (2) o carga a la vista (3)
-  for(let i=0;i<4;i++){const a=i/4*Math.PI,b=(i+1)/4*Math.PI,q=(u,z)=>[Math.cos(u)*.8,1.35+Math.sin(u)*.8,z];const n=[Math.cos((a+b)/2),Math.sin((a+b)/2),0];t.tri(q(a,-1.55),q(b,-1.55),q(b,1.55),n,n,n,P.correaje,0,1);t.tri(q(a,-1.55),q(b,1.55),q(a,1.55),n,n,n,P.correaje,0,1)}
+  const N=12,Z=14,q=(u,z)=>{const r=.8+.022*Math.cos(z*Math.PI*2/.775)-.03*(1-Math.abs(Math.sin(u)))*Math.sin(z*5.1+u*2);return [Math.cos(u)*r*1.02,1.33+Math.sin(u)*r*1.02,z]},m=(u,z)=>[Math.cos(u)*.97,Math.sin(u)*.97,.22*Math.sin(z*Math.PI*2/.775)]
+  for(let i=0;i<N;i++)for(let j=0;j<Z;j++){const a=i/N*Math.PI,b=(i+1)/N*Math.PI,c=-1.62+j/Z*3.24,d=-1.62+(j+1)/Z*3.24;t.tri(q(a,c),q(b,c),q(b,d),m(a,c),m(b,c),m(b,d),P.correaje,0,1);t.tri(q(a,c),q(b,d),q(a,d),m(a,c),m(b,d),m(a,d),P.correaje,0,1)}
   t.caja(0,1.2,-.1,1.4,1.05,1.9,P.casaca,0,2,{tw:1.05,tf:1.1}).caja(0,1.65,-.1,1.52,.4,1.0,P.bota,0,2)
   t.caja(-.3,1.35,-.8,.7,.55,.9,P.mochila,0,3).caja(.25,1.35,.4,.8,.42,1.1,P.vueltas,0,3).caja(-.2,1.35,1.0,.5,.7,.5,P.madera,0,3)
-  for(const x of [-.45,.45]){
-    t.tubo([x,1.3,2.14],[x,.54,1.88],.055,.019,P.crin,0,0,5)
-    t.tubo([x,1.45,3.83],[x,1.77,4.08],.105,.075,P.crin,0,0,6)
-    for(const k of [-1,1]){
-      t.caja(x+k*.054,1.83,4.14,.033,.098,.05,P.caballo,0,0,{tw:.24})
-      t.tubo([x+k*.095,1.56,4.38],[x+k*.21,1.24,1.5],.014,.016,P.bota,0,0,4,false)
-    }
-    t.tubo([x,1.15,2.35],[x,1.12,3.75],.25,.24,P.caballo,0,0,6).tubo([x,1.2,3.75],[x,1.75,4.15],.16,.1,P.caballo,0,0,5).tubo([x,1.78,4.1],[x,1.5,4.45],.1,.06,P.caballo,0,0,5);for(const z of [2.4,3.7])for(const k of [-.1,.1])t.tubo([x+k,1.0,z],[x+k,0,z],.075,.045,P.caballo,0,0,4,false)}
+  // Lanza y tiros: los caballos se ponen aparte, con su esqueleto.
+  t.tubo([0,.72,1.3],[0,1.0,4.1],.045,.035,P.madera,0,0,5);for(const x of [-.5,.5])for(const k of [-1,1])t.tubo([x+k*.27,.98,3.45],[x+k*.2,.86,1.45],.014,.016,P.bota,0,0,4,false)
   return t.geometria()
 }
 // ---- Figuras con esqueleto: mallas, huesos y movimientos de datos/figuras ----

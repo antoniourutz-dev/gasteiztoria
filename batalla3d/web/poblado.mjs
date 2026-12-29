@@ -2,7 +2,7 @@
 import * as T from 'three'
 import {BASE,GLSL,foto,material} from './comun.mjs'
 import {altura,leer} from './terreno.mjs'
-import {carro} from './figuras.mjs'
+import {CLIP,carro,POSAR,TIPO,VESTIR,indiceTipo,mascaras} from './figuras.mjs'
 import {Ruta} from './tropas.mjs'
 let semilla=1813;const r=()=>(semilla=Math.imul(semilla,1664525)+1013904223>>>0)/2**32
 
@@ -175,16 +175,23 @@ function convoy(world,mapa){
   world.convoy=lista
   const g0=carro(),tope=world.ligero?120:340,g=new T.InstancedBufferGeometry();for(const k of ['position','normal','datos'])g.setAttribute(k,g0.attributes[k])
   const a=new T.InstancedBufferAttribute(new Float32Array(tope*4),4),b=new T.InstancedBufferAttribute(new Float32Array(tope),1);a.setUsage(T.DynamicDrawUsage);b.setUsage(T.DynamicDrawUsage);g.setAttribute('iA',a);g.setAttribute('iB',b);g.instanceCount=0
-  const m=new T.Mesh(g,material({side:T.DoubleSide,uniforms:{uHoraCarro:{value:0}},vertex:GLSL.alt+GLSL.azar+`uniform float uHoraCarro;in vec4 iA;in float iB;in uvec4 datos;out vec3 vP,vN,vLocal;flat out vec3 vC;
+  const m=new T.Mesh(g,material({side:T.DoubleSide,uniforms:{uHoraCarro:{value:0}},vertex:GLSL.alt+GLSL.azar+`uniform float uHoraCarro;in vec4 iA;in float iB;in uvec4 datos;out vec3 vP,vN,vLocal,vNL;flat out vec3 vC;flat out int vT;
 void main(){int k=int(datos.z);gl_Position=vec4(2.,2.,2.,1.);if(k>0&&k!=int(iA.w+.5))return;
-  float c=cos(iA.z),s=sin(iA.z);vec3 p=position,n=normal;if(iB>.94&&uHoraCarro>18.){p.xy=vec2(p.y*.9-.6,-p.x*.9+.75);n.xy=vec2(n.y,-n.x);if(p.z>2.)return;}
-  vLocal=p;vP=vec3(iA.x,alt(iA.xy),iA.y)+vec3(p.x*c+p.z*s,p.y,-p.x*s+p.z*c);vN=vec3(n.x*c+n.z*s,n.y,-n.x*s+n.z*c);int t=int(datos.x);
-  vC=t==9?vec3(.17,.10,.05):t==7?mix(vec3(.62,.58,.48),vec3(.45,.42,.36),iB):t==1?(iB<.4?vec3(.20,.05,.04):iB<.7?vec3(.04,.07,.13):vec3(.05,.11,.06)):t==11?mix(vec3(.12,.06,.03),vec3(.25,.14,.07),fract(iB*7.)):t==2?vec3(.42,.33,.16):vec3(.09,.07,.05);
-  gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}`,fragment:GLSL.luz+GLSL.azar+`in vec3 vP,vN,vLocal;flat in vec3 vC;
+  float c=cos(iA.z),s=sin(iA.z);vec3 p=position,n=normal;if(iB>.94&&uHoraCarro>18.){p.xy=vec2(p.y*.9-.6,-p.x*.9+.75);n.xy=vec2(n.y,-n.x);if(position.z>2.)return;}
+  vLocal=position;vNL=normal;vT=int(datos.x);vP=vec3(iA.x,alt(iA.xy),iA.y)+vec3(p.x*c+p.z*s,p.y,-p.x*s+p.z*c);vN=vec3(n.x*c+n.z*s,n.y,-n.x*s+n.z*c);int t=int(datos.x);
+  vC=t==9?vec3(.17,.10,.05):t==7?mix(vec3(.62,.58,.48),vec3(.45,.42,.36),iB):t==1?(iB<.4?vec3(.125,.040,.030):iB<.7?vec3(.034,.046,.072):vec3(.040,.062,.040)):t==11?mix(vec3(.12,.06,.03),vec3(.25,.14,.07),fract(iB*7.)):t==2?vec3(.42,.33,.16):vec3(.09,.07,.05);
+  gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}`,fragment:GLSL.luz+GLSL.azar+`in vec3 vP,vN,vLocal,vNL;flat in vec3 vC;flat in int vT;
 void main(){
-  vec3 n=normalize(vN);
-  float uso=ruido(vLocal.zy*vec2(4.,38.)+vLocal.x*2.);
-  vec3 c=vC*(.71+.46*uso)*mix(.44,1.,smoothstep(.0,.69,vLocal.y));
+  vec3 n=normalize(vN);bool lona=vT==7,caja=vT==1;
+  float uso=lona?ruido(vLocal.zy*9.)*.5+ruido(vec2(vLocal.z*3.,vLocal.y*1.4)+7.)*.5:ruido(vLocal.zy*vec2(3.,34.)+vLocal.x*5.)*.6+ruido(vec2(vLocal.x*6.,vLocal.z*30.)+vLocal.y*3.)*.4;
+  float mugre=ruido(vLocal.zy*1.7+vLocal.x*1.3+vC.r*90.);
+  vec3 c=vC*(.66+.55*uso)*mix(vec3(.52,.42,.32),vec3(1.),smoothstep(.0,.9,vLocal.y+.5*mugre));
+  if(vT==9||vT==11||vT==2){float tabla=abs(fract(vLocal.y*6.3)-.5);c*=mix(.45,1.,smoothstep(.0,.07,.5-tabla));c=mix(c,vec3(dot(c,vec3(.34)))*vec3(1.05,1.,.92),.45*mugre);}
+  if(lona){c*=mix(.72,1.06,smoothstep(1.35,2.1,vLocal.y))*(1.-.3*smoothstep(.55,.85,mugre));c*=.93+.07*sin(vLocal.z*260.)*sin(vLocal.y*240.);}
+  // Coche cerrado: ventanilla, portezuela y filete dorado.
+  if(caja&&abs(vNL.x)>.7){vec2 q=vec2(vLocal.z+.1,vLocal.y-1.2);vec2 w=abs(q-vec2(0.,.68))-vec2(.26,.17),w2=abs(abs(q-vec2(0.,.68))-vec2(.66,0.))-vec2(.2,.17);
+    float ven=1.-smoothstep(-.01,.01,min(max(w.x,w.y),max(w2.x,w2.y))),marco=1.-smoothstep(.0,.018,abs(min(max(w.x,w.y),max(w2.x,w2.y))-.025)),pu=1.-smoothstep(.006,.014,abs(max(abs(q.x)-.36,abs(q.y-.47)-.44)));
+    c=mix(c,vec3(.30,.22,.09),marco*.8);c=mix(c,c*.25,pu);c=mix(c,vec3(.012,.014,.017)+uCielo*.05,ven);}
   c=iluminar(c,n,sombraTerreno(vP.xz)*sombraLocal(vP));
   salida=vec4(revelar(aire(c,vP)),1.);
 }`}))
@@ -211,5 +218,50 @@ void main(){
     for(let i=0;i<n;i++){const v=lista[o[i][1]];a.array.set([v[0],v[1],v[2],v[3]],i*4);b.array[i]=v[4]}
     pts.material.uniforms.uFar.value=n?Math.sqrt(o[n-1][0]):0
     g.instanceCount=n;a.needsUpdate=b.needsUpdate=true
+  })
+}
+// Caballos de tiro del convoy: la misma malla con esqueleto que la caballería, sin silla.
+// Gente del convoy: carreteros, escolta y familias; al caer la tarde, soldados y vecinos sobre el botín.
+export function gente(world,figuras){
+  const {scene,ligero,convoy}=world,tope=ligero?[4,50]:[46,300],r=(s=>()=>(s=Math.imul(s,1664525)+1013904223>>>0)/2**32)(77)
+  const t=n=>indiceTipo(n),dia=[t('paisano'),t('paisano'),t('capote'),t('paisano'),t('josefina')],tarde=[t('linea'),t('paisano'),t('linea2'),t('portuguesa'),t('paisano'),t('espanola')],de=(l,z)=>l[Math.floor(z*l.length)]
+  const todos=[];for(const v of convoy){const n=r()<.45?1:r()<.6?2:3;for(let i=0;i<n;i++){
+    const lado=r()<.5?-1:1,x=lado*(1.25+r()*1.1),z=-2+r()*5.2,s=Math.sin(v[2]),e=Math.cos(v[2]),a=r(),b=r(),c=r()
+    todos.push({x:v[0]+x*e+z*s,z:v[1]-x*s+z*e,hacia:c<.6?v[2]-lado*Math.PI/2+(a-.5)*.9:a*6.28,dia:[de(dia,a),b<.8?'suelto':'ataca'],tarde:[de(tarde,a),b<.42?'suelto':b<.9?'ataca':'suelto'],solo:i>0&&r()<.35})}}
+  const capas=(ligero?['sol2','sol3']:['sol1','sol3']).map((n,c)=>{
+    const g=figuras.mallas[n](),a=new T.InstancedBufferAttribute(new Float32Array(tope[c]*4),4),b=new T.InstancedBufferAttribute(new Float32Array(tope[c]*2),2);a.setUsage(T.DynamicDrawUsage);b.setUsage(T.DynamicDrawUsage);g.setAttribute('iA',a);g.setAttribute('iB',b)
+    const m=new T.Mesh(g,material({side:T.DoubleSide,uniforms:{...figuras.uniforms,uPaleta:world.tropas.comunes.uPaleta,uMasc:{value:mascaras},uClips:world.tropas.comunes.uClips,uHuesos:{value:figuras.huesos.sol}},
+      vertex:GLSL.alt+GLSL.azar+TIPO+POSAR+`uniform float uReloj;uniform vec4 uClips[16];in vec4 iA;in vec2 iB;out vec3 vP,vN;flat out ivec2 vQue;flat out vec4 vAzar;out vec2 vMapa;out vec4 vCuerpo;
+void main(){int sl=ranura(),tipo=int(iB.x);gl_Position=vec4(2.,2.,2.,1.);vec4 z=vec4(azar2(iA.xy),azar2(iA.yx+3.),azar2(iA.xy+7.),azar2(iA.xy+11.));int pi=int(hueso.w);if(!lleva(tipo,z.w)||pi==14||pi==16||pi==17)return;
+  vec4 clip=uClips[int(iB.y)];vec3 p;mat3 g;doblar(clip,mod(uReloj*(22.+6.*z.y)+z.x*clip.y,clip.y),p,g);
+  float c=cos(iA.z),s=sin(iA.z);mat3 M=mat3(c,0.,-s,0.,1.,0.,s,0.,c);vP=vec3(iA.x,alt(iA.xy),iA.y)+M*p*(.95+.09*z.z);vN=M*g*nor.xyz;
+  vQue=ivec2(tipo,sl);vMapa=mapa;vCuerpo=vec4(pos.xyz*3.2767,nor.w);vAzar=z;gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}`,
+      fragment:VESTIR+GLSL.luz+`in vec3 vP,vN;void main(){vec3 c;float br,me;vestir(c,br,me);vec3 v=normalize(uCam-vP),n=normalize(vN);if(!gl_FrontFacing&&dot(n,v)<0.)n=-n;c=iluminar(c*mix(.45,1.,vCuerpo.w),n,sombraTerreno(vP.xz)*sombraLocal(vP));salida=vec4(revelar(aire(c,vP)),1.);}`}))
+    m.frustumCulled=false;scene.add(m);return {m,g,a,b}
+  })
+  let px=1e9,pz=1e9,antes=null
+  world.cadaCuadro.push(hora=>{
+    const c=world.camera.position,cerca=Math.hypot(c.x-1800,c.z+300)<6500,q=hora>18.4;for(const k of capas)k.m.visible=cerca;if(!cerca||q===antes&&Math.hypot(c.x-px,c.z-pz)<6)return;px=c.x;pz=c.z;antes=q
+    const o=todos.filter(v=>q||!v.solo).map(v=>[(v.x-c.x)**2+(v.z-c.z)**2,v]).filter(([d])=>d<240**2).sort((a,b)=>a[0]-b[0]);let i=0
+    capas.forEach((k,j)=>{let n=0;for(;n<tope[j]&&i<o.length;i++,n++){const v=o[i][1],e=q?v.tarde:v.dia;k.a.array.set([v.x,v.z,v.hacia,0],n*4);k.b.array.set([e[0],CLIP[e[1]]],n*2)}k.g.instanceCount=n;k.a.needsUpdate=k.b.needsUpdate=true})
+  })
+}
+export function tiros(world,figuras){
+  const {scene,ligero,convoy}=world,tope=ligero?[6,40]:[40,220],tipo=indiceTipo('paisano')
+  const capas=(ligero?['cab2','cab3']:['cab1','cab3']).map((n,c)=>{
+    const g=figuras.mallas[n](),a=new T.InstancedBufferAttribute(new Float32Array(tope[c]*4),4);a.setUsage(T.DynamicDrawUsage);g.setAttribute('iA',a)
+    const m=new T.Mesh(g,material({side:T.DoubleSide,uniforms:{...figuras.uniforms,uPaleta:world.tropas.comunes.uPaleta,uMasc:{value:mascaras},uAires:world.tropas.comunes.uAires,uHuesos:{value:figuras.huesos.cab}},
+      vertex:GLSL.alt+GLSL.azar+TIPO+POSAR+`uniform float uReloj;uniform vec4 uAires[3];in vec4 iA;out vec3 vP,vN;flat out ivec2 vQue;flat out vec4 vAzar;out vec2 vMapa;out vec4 vCuerpo;
+void main(){int sl=ranura();gl_Position=vec4(2.,2.,2.,1.);if(sl==19)return;vec4 z=vec4(azar2(iA.xy),azar2(iA.yx+3.),azar2(iA.xy+7.),azar2(iA.xy+11.));vec4 clip=uAires[0];vec3 p;mat3 g;doblar(clip,fract(uReloj*.12+z.x)*clip.y,p,g);
+  float c=cos(iA.z),s=sin(iA.z);mat3 M=mat3(c,0.,-s,0.,1.,0.,s,0.,c);p*=.97;vP=vec3(iA.x,alt(iA.xy),iA.y)+M*p;vN=M*g*nor.xyz;
+  vQue=ivec2(${tipo},sl);vMapa=mapa;vCuerpo=vec4(pos.xyz*3.2767,nor.w);vAzar=vec4(z.x*.92,.5,.5,.6);gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}`,
+      fragment:VESTIR+GLSL.luz+`in vec3 vP,vN;void main(){vec3 c;float br,me;vestir(c,br,me);vec3 v=normalize(uCam-vP),n=normalize(vN);if(!gl_FrontFacing&&dot(n,v)<0.)n=-n;float s=sombraTerreno(vP.xz)*sombraLocal(vP);c=iluminar(c*mix(.45,1.,vCuerpo.w),n,s);salida=vec4(revelar(aire(c,vP)),1.);}`}))
+    m.frustumCulled=false;scene.add(m);return {m,g,a}
+  })
+  let px=1e9,pz=1e9
+  world.cadaCuadro.push(()=>{
+    const c=world.camera.position,cerca=Math.hypot(c.x-1800,c.z+300)<6500;for(const k of capas)k.m.visible=cerca;if(!cerca||Math.hypot(c.x-px,c.z-pz)<6)return;px=c.x;pz=c.z
+    const o=convoy.filter(v=>v[4]<=.94).map(v=>[(v[0]-c.x)**2+(v[1]-c.z)**2,v]).filter(([d])=>d<200**2).sort((a,b)=>a[0]-b[0]);let i=0
+    capas.forEach((k,j)=>{let n=0;for(;n<tope[j]&&i<o.length*2;i++,n++){const v=o[i>>1][1],x=i&1?.5:-.5,z=3.05,s=Math.sin(v[2]),e=Math.cos(v[2]);k.a.array.set([v[0]+x*e+z*s,v[1]-x*s+z*e,v[2],0],n*4)}k.g.instanceCount=n;k.a.needsUpdate=true})
   })
 }
