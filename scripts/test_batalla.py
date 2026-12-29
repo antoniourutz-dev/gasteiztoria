@@ -98,6 +98,34 @@ class Batalla(unittest.TestCase):
         """
         subprocess.run(['node', '-e', code, bundle, b.SOURCE / 'guion.json'], check=True)
 
+    def test_primera_persona_planos_cercanos_y_sonidos(self):
+        bundle = self.out / 'lugares.cjs'
+        entrada = ("export {PUESTOS} from './web/dentro.mjs';export {ordenes} from './web/ordenes.mjs';"
+                   "export {FICHEROS} from './web/sonido.mjs'")
+        subprocess.run([b.MODULES / '.bin/esbuild', '--bundle', '--platform=node', '--format=cjs',
+                        '--log-level=error', f'--alias:three={b.MODULES}/three',
+                        f'--alias:suncalc={b.MODULES}/suncalc', f'--outfile={bundle}'],
+                       input=entrada, text=True, cwd=b.SOURCE, check=True)
+        datos = json.loads(subprocess.run(
+            ['node', '-e', 'const {PUESTOS,ordenes,FICHEROS}=require(process.argv[1]);'
+             'console.log(JSON.stringify([PUESTOS,ordenes.map(o=>o.id),FICHEROS]))', bundle],
+            check=True, capture_output=True, text=True).stdout)
+        puestos, unidades, sonidos = datos
+        self.assertEqual(len({p['id'] for p in puestos}), 7)
+        for p in puestos:
+            self.assertIn(p['u'], unidades)
+            self.assertTrue(4.5 <= p['hora'] <= 20.6)
+            for lang in b.LANGS:
+                self.assertTrue(all(p[lang]) and len(p[lang]) == 2)
+        for c in self.script['capitulos']:
+            for p in c['planos']:
+                for camara in p['camara']:
+                    if 'u' in camara:
+                        self.assertIn(camara['u'], unidades, p['id'])
+        for nombre in sonidos:
+            data = (self.out / self.base.strip('/') / 'datos/sonido' / (nombre + '.mp3')).read_bytes()
+            self.assertGreater(len(data), 2000, nombre)
+
     def test_duracion_de_un_mp3(self):
         # 100 tramas MPEG-1 capa III a 128 kb/s y 44.100 Hz: 2,61 s.
         file = self.out / 'prueba.mp3'

@@ -5,7 +5,8 @@ Documental de la batalla del 21 de junio de 1813 sobre el terreno real, en caste
 - `guion.json`: capítulos y planos. Cada plano lleva su texto en los dos idiomas, la hora de la batalla (`hora`), la cámara y los rótulos.
 - `pagina.html`, `fuentes.html`, `estilo.css`: la página. `{{castellano|euskera}}` guarda los dos idiomas juntos.
 - `web/`: el motor. `ordenes.mjs` es el orden de batalla: dónde está cada unidad, en qué formación y si combate.
-- `datos/`: relieve, suelo, árboles y ciudad ya preparados.
+- `datos/`: relieve, suelo, árboles y ciudad ya preparados. En `datos/figuras`, soldados, caballos, cañones, cielos y materiales; en `datos/sonido`, los sonidos.
+- `figuras/`: cómo se hicieron las figuras, los árboles, los cielos y los sonidos (Python y Blender). No hace falta para publicar.
 - `scripts/build_batalla.py` publica las dos páginas; `scripts/test_batalla.py` las comprueba.
 
 ## Añadir la locución
@@ -20,7 +21,15 @@ Un MP3 por plano, con su mismo nombre: `audio/es/convoy-1.mp3`, `audio/eu/convoy
 - `{"u": "robinson", "b": 1, "c": [34, -14, 2.2], "m": [-20, 4, 1.7]}`: respecto a una unidad (y uno de sus batallones), en metros hacia delante, a la derecha y de alto.
 - `{"via": "salvatierra", "s": 700, …}`: respecto a un camino.
 
+Tres marcas opcionales por plano: `sigue` hace que la cámara avance con la unidad; `filas` permite acercarse a menos de un metro de la gente; `"puente": 1` en cada posición apoya la cámara en el tablero de un puente.
+
 Cerca de la tropa conviene que pasen pocos segundos de batalla; desde el aire pueden pasar muchos minutos.
+
+## En primera persona
+
+`PUESTOS`, en `web/dentro.mjs`, son los siete lugares: unidad, batallón, fila, sitio a lo ancho, hora de entrada y hacia dónde se mira. La cámara va en los ojos de un soldado de esa fila; al andar se separa de ella. Cada lugar tiene su enlace: `#dentro/puente`.
+
+`web/sucesos.mjs` calcula cuándo dispara cada sección y cada pieza con la misma cuenta que la tarjeta gráfica, y `web/sonido.mjs` lo hace sonar con la distancia: el estampido llega más tarde y más apagado cuanto más lejos.
 
 ## Qué es seguro y qué no
 
@@ -36,4 +45,4 @@ Las aperturas ilustradas de cada capítulo están en `datos/actos/<id del capít
 
 Si el dispositivo no admite WebGL 2 o se interrumpe el contexto gráfico, la versión ilustrada conserva la línea de tiempo, los capítulos y los subtítulos. Al añadir o cambiar un plano hay que revisar su fotograma en `datos/planos/<id del plano>.webp`. Se captura el lienzo 3D sin rótulos ni interfaz a 1280 × 720, con la cámara ya en movimiento y el terreno cargado. La exploración libre necesita WebGL 2.
 
-Tras instalar las dependencias de `laboratorio3d` con `npm ci`, ejecutar desde la raíz `python3 scripts/test_batalla.py`. Se verifican también las imágenes publicadas y que los subtítulos reproduzcan todo el texto de cada idioma en el orden previsto.
+Tras instalar las dependencias de `laboratorio3d` con `npm ci`, ejecutar desde la raíz `python3 scripts/test_batalla.py`. Todo el material ajeno de figuras y sonido es CC0 (MakeHuman, Quaternius, Poly Haven y OpenGameArt). Se verifican también las imágenes publicadas y que los subtítulos reproduzcan todo el texto de cada idioma en el orden previsto.

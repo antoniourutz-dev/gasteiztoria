@@ -1,6 +1,7 @@
 // El sonido de la batalla: cada disparo llega con el retraso, el volumen y el tono que le tocan por la distancia.
 import {esJinete} from './figuras.mjs'
 const BUCLES={campo:16,fragor:16,gente:12,pasos:32/7.2,caballos:8,tambor:4},SUELTOS=['mosquete1','mosquete2','mosquete3','descarga1','descarga2','canon','lejos','impacto','gritos']
+export const FICHEROS=[...Object.keys(BUCLES),...SUELTOS]
 export function sonido(world,base){
   let ctx,master,eco,activo=true,volumen=.8,bajo=false,callado=true,cargando=null,grito=0,voces=0
   try{activo=localStorage.getItem('batalla-sonido')!=='no';volumen=+(localStorage.getItem('batalla-volumen')??.8)}catch{}
