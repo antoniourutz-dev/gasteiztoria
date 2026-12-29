@@ -124,6 +124,43 @@
      ],
      "es": "El otro José es un vecino de Trespuentes. Conoce un recodo del río por el que pueden pasar cientos de soldados sin que los vean.",
      "eu": "Bost urte igaro dira Jose errege izendatu zutenetik. Frantziarako bidean atzera doala, Wellingtoni Arabako Lautadan aurre egitea erabaki du."
+    },
+    {
+     "id": "mapa-zadorra",
+     "hora": [
+      5.6,
+      5.8
+     ],
+     "camara": [
+      [
+       -13700,
+       5900,
+       760,
+       -8300,
+       2000,
+       0
+      ],
+      [
+       -12400,
+       4100,
+       930,
+       -7700,
+       800,
+       0
+      ]
+     ],
+     "carta": "rio",
+     "fondo": "llanada-1",
+     "es": "Busca Vitoria, a la derecha del mapa. El norte está arriba. Ahora sigue la línea del Zadorra. El río pasa al norte de la ciudad y gira hacia el suroeste. A unos nueve kilómetros de Vitoria, en uno de esos recodos, está Trespuentes.",
+     "eu": "Bilatu Gasteiz, maparen eskuinaldean. Iparraldea goian dago. Jarraitu orain Zadorraren ibilguari. Ibaiak hiria iparraldetik inguratzen du eta hego-mendebaldera jotzen du. Gasteiztik bederatzi kilometrora, gutxi gorabehera, bihurgune horietako batean, Tresponde dago.",
+     "palabrasEu": [
+      4,
+      3,
+      4,
+      9,
+      5,
+      5
+     ]
     }
    ]
   },
@@ -282,6 +319,45 @@
        10.3,
        12.6
       ]
+     ]
+    },
+    {
+     "id": "mapa-columnas",
+     "hora": [
+      7.95,
+      7.95
+     ],
+     "camara": [
+      [
+       -16100,
+       5200,
+       900,
+       -9500,
+       1500,
+       0
+      ],
+      [
+       -15400,
+       3600,
+       1100,
+       -7000,
+       0,
+       0
+      ]
+     ],
+     "carta": "columnas",
+     "fondo": "llanada-4",
+     "es": "Es la de Graham. Baja por el norte para cortar la retirada. Al sur, Hill tiene que ganar los montes de La Puebla. Entre los dos, otras dos columnas buscarán cómo cruzar el río. Mira la línea azul. Son las tropas de José. Si acuden a defender las alturas… ¿quién va a guardar los puentes?",
+     "eu": "Grahamena da. Iparraldetik dator, ihesbidea ixteko. Hegoaldean, Hillek Argantzungo mendiak hartu behar ditu. Bien artean, beste bi zutabek ibaia non zeharkatu bilatuko dute. Begiratu marra urdinari. Joseren tropak dira. Mendi gainak defendatzera joanez gero… nork zainduko ditu zubiak?",
+     "palabrasEu": [
+      2,
+      4,
+      7,
+      10,
+      3,
+      3,
+      5,
+      4
      ]
     }
    ]
@@ -896,6 +972,44 @@
        14,
        15.6
       ]
+     ]
+    },
+    {
+     "id": "mapa-flanco",
+     "hora": [
+      15,
+      15.2
+     ],
+     "camara": [
+      [
+       -9900,
+       1100,
+       480,
+       -8000,
+       1500,
+       0
+      ],
+      [
+       -9400,
+       2100,
+       420,
+       -7300,
+       1700,
+       0
+      ]
+     ],
+     "carta": "flanco",
+     "fondo": "centro-2",
+     "es": "Imagina que estás en la primera línea francesa, mirando hacia Nanclares. Los soldados que ves de frente tienen que cruzar el río bajo tus cañones. Pero, a tu derecha, los hombres que han pasado por Trespuentes ya están en tu orilla. Ahora tienes que defenderte en dos direcciones a la vez.",
+     "eu": "Irudikatu Frantziako lehen lerroan zaudela, Langraitz aldera begira. Aurrez aurre ikusten dituzun soldaduek zure kanoien supean zeharkatu behar dute ibaia. Baina, zure eskuinean, Trespondetik igaro diren gizonak zure ibaiertzean daude dagoeneko. Orain bi aldetatik defendatu behar duzu aldi berean.",
+     "palabrasEu": [
+      5,
+      3,
+      5,
+      7,
+      3,
+      8,
+      8
      ]
     },
     {

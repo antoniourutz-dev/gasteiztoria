@@ -22,10 +22,13 @@ export function pelicula(guion,lengua,audios={},world,montaje=audios){
     const voz=typeof pista==='number'?{segundos:pista,entrada:.5}:pista
     const dur=intro+Math.max(montaje[p.id]?.plano??Math.max(lee('es'),lee('eu')),voz?voz.entrada+voz.segundos+.4:0)
     let textos
-    if(voz?.frases){
-      const palabras=p[lengua].split(' '),offset=intro+voz.entrada
-      textos=voz.frases.map(([inicio,n],i)=>{
-        const fin=voz.frases[i+1]?.[0]??voz.segundos
+    // En los tres mapas la traducción sigue los mismos hitos, sin añadir audio en euskera.
+    const guia=voz?.frases?voz:p.carta&&lengua==='eu'?montaje[p.id]:null
+    if(guia?.frases){
+      const palabras=p[lengua].split(' '),offset=intro+guia.entrada
+      textos=guia.frases.map(([inicio,total],i)=>{
+        const n=lengua==='eu'?p.palabrasEu[i]:total
+        const fin=guia.frases[i+1]?.[0]??guia.segundos
         return {x:palabras.splice(0,n).join(' '),a:offset+inicio,b:offset+fin-.06}
       })
     }else{

@@ -6,6 +6,38 @@
 <div id="vineta" aria-hidden="true"></div>
 <div id="capa" aria-hidden="true"></div>
 
+<canvas id="trazos" aria-hidden="true" hidden></canvas>
+<section id="carta" class="plano-mapa" hidden aria-labelledby="tit-carta">
+  <div class="papel">
+    <div class="lectura">
+      <small id="serie-mapa"></small>
+      <h2 id="tit-carta"></h2>
+      <div id="clave-carta" class="claves"></div>
+      <span class="aprox">{{Esquema de la maniobra|Maniobraren eskema}}</span>
+    </div>
+    <canvas id="plano-general" role="img"></canvas>
+  </div>
+</section>
+<button type="button" id="localizador" hidden aria-haspopup="dialog">
+  <span class="local-tit"><b></b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></svg></span>
+  <canvas id="plano-local" aria-hidden="true"></canvas>
+  <span id="clave-local" class="claves"></span>
+</button>
+<dialog id="atlas" class="plano-mapa" aria-labelledby="tit-atlas" aria-describedby="historia-mapa">
+  <div class="papel">
+    <div class="lectura">
+      <small id="hora-mapa"></small>
+      <h2 id="tit-atlas"></h2>
+      <p id="sector-mapa"></p>
+      <p id="historia-mapa"></p>
+      <div id="clave-atlas" class="claves"></div>
+      <span class="aprox">{{21 de junio de 1813 · Posiciones aproximadas|1813ko ekainaren 21a · Gutxi gorabeherako kokapenak}}</span>
+    </div>
+    <canvas id="plano-atlas" role="img"></canvas>
+  </div>
+  <button type="button" id="salir-atlas" autofocus>{{Volver al documental|Itzuli dokumentalera}} <span aria-hidden="true">×</span></button>
+</dialog>
+
 <header id="cabecera">
   {{marca}}
   <div class="derecha">
@@ -40,6 +72,7 @@
   <div class="fila">
     <button type="button" class="andar icono" aria-label="{{Reproducir|Abiarazi}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="play" d="M7 4l13 8-13 8z"/><path class="pause" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
     <p class="estado"><strong id="capitulo"></strong><span id="tiempo"></span></p>
+    <button id="ver-mapa" type="button" aria-haspopup="dialog" aria-controls="atlas" aria-keyshortcuts="m" title="{{Mapa de la batalla (M)|Guduaren mapa (M)}}">{{Mapa|Mapa}}</button>
     <button type="button" id="mudo" aria-pressed="true" title="{{Silenciar la voz|Isildu ahotsa}}" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h4l6-5v18l-6-5H3z"/><path class="ondas" d="M16 8q4 4 0 8m3-11q7 7 0 14"/><path class="aspa" d="m16 9 6 6m0-6-6 6"/></svg>{{Voz|Ahotsa}}</button>
     <button type="button" data-panel="capitulos" aria-expanded="false">{{Capítulos|Kapituluak}}</button>
     <button type="button" data-libre class="destaca">{{Explorar aquí|Esploratu hemen}}</button>
@@ -92,7 +125,12 @@
 
 <section class="panel" id="panel-capitulos" aria-labelledby="t-capitulos" hidden>
   <button type="button" class="cerrar" aria-label="{{Cerrar|Itxi}}">×</button>
-  <h2 id="t-capitulos">{{Capítulos|Kapituluak}}</h2><ol id="lista-capitulos"></ol>
+  <h2 id="t-capitulos">{{Capítulos|Kapituluak}}</h2>
+  <details id="mapas-del-relato">
+    <summary>{{Los tres mapas del documental|Dokumentaleko hiru mapak}}</summary>
+    <div id="lista-mapas"></div>
+  </details>
+  <ol id="lista-capitulos"></ol>
 </section>
 <section class="panel" id="panel-puestos" aria-labelledby="t-puestos" hidden>
   <button type="button" class="cerrar" aria-label="{{Cerrar|Itxi}}">×</button>
@@ -107,6 +145,7 @@
   <h2 id="t-ajustes">{{Ajustes|Ezarpenak}}</h2>
   <label class="casilla necesita-3d"><input type="checkbox" id="mas-realismo"><span><b>{{Más realismo|Errealismo handiagoa}}</b>{{Más resolución y detalle en las figuras cercanas. Requiere más potencia gráfica.|Irudi zorrotzagoa eta irudi oso gehiago gertu. Ekipo indartsua behar du.}}</span></label>
   <label class="casilla necesita-3d volumen"><span><b>{{Volumen del ambiente|Soinuaren bolumena}}</b>{{Disparos, cañones, pasos y tambores.|Tiroak, kanoiak, pausoak eta danborrak.}}</span><input type="range" id="volumen" min="0" max="1" step="0.05" aria-label="{{Volumen del ambiente|Soinuaren bolumena}}"></label>
+  <label class="casilla"><input type="checkbox" id="ver-guia"><span><b>{{Guía del terreno|Lurraldearen gida}}</b>{{Mapa de situación y trazos sobre el terreno. Pulsa M para ver la maniobra.|Kokapen mapa eta marrazkiak lurrean. Sakatu M maniobra ikusteko.}}</span></label>
   <label class="casilla necesita-3d"><input type="checkbox" id="ver-rotulos"><span><b>{{Nombres en la escena|Izenak eszenan}}</b>{{Pueblos, unidades y mandos.|Herriak, unitateak eta agintariak.}}</span></label>
   <label class="casilla"><input type="checkbox" id="ver-subtitulos"><span><b>{{Texto del documental|Dokumentalaren testua}}</b>{{El relato, frase a frase.|Kontakizuna, esaldiz esaldi.}}</span></label>
   <button type="button" class="leer" data-panel="texto" aria-expanded="false">{{Leer el guion completo|Irakurri gidoi osoa}}</button>

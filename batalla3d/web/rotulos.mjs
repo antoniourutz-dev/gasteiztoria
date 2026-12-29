@@ -16,8 +16,8 @@ export function rotulos(world,capa,eu,elegir){
     const n=nombre(u,eu);crear(u.personaje?'mando '+u.bando:'unidad '+u.bando,n.corto,u.personaje?0:1,()=>[u.x,u.z,u.personaje?3.1:7],u)
   }
   // modo: '' nada, 'lugares', 'unidades', 'personas' o 'todo'.
-  return modo=>{
-    const cam=world.camera,W=world.w,H=world.h,cajas=[],estrecho=W<700
+  return (modo,reservas=[])=>{
+    const cam=world.camera,W=world.w,H=world.h,cajas=[...reservas],estrecho=W<700
     for(const r of lista)if(!r.ancho&&modo){r.e.hidden=false;r.ancho=r.e.offsetWidth||80;r.alto=r.e.offsetHeight||20;r.e.hidden=!r.ver}
     const cand=[]
     if(modo)for(const r of lista){
@@ -44,7 +44,7 @@ export function rotulos(world,capa,eu,elegir){
     for(const r of lista){const v=usados.has(r);if(v!==r.ver){r.ver=v;r.e.hidden=!v}}
   }
 }
-function oculto(c,[x,z,s]){
+export function oculto(c,[x,z,s]){
   const y=altura(x,z)+s
   for(let i=1;i<14;i++){const t=i/14;if(altura(c.x+(x-c.x)*t,c.z+(z-c.z)*t)>c.y+(y-c.y)*t+3)return true}
   return false

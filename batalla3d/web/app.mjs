@@ -8,6 +8,8 @@ import {PUESTOS,dentro} from './dentro.mjs'
 import {sonido} from './sonido.mjs'
 import {narrador} from './locucion.mjs'
 import {sacudir} from './sucesos.mjs'
+import {orientacion} from './orientacion.mjs'
+import {relato,situacion} from './campana.mjs'
 import {rotulos} from './rotulos.mjs'
 import {nombre} from './nombres.mjs'
 import guion from '../guion.json'
@@ -21,6 +23,7 @@ const S={modo:'portada',s:0,anda:false,vel:1,plano:-1,hora:4.6,reloj:0,horaLibre
 let ilustrado=false,guia,mapa,camaraLibre,ojos,son,puesto=-1,previo=0,pide=true,sucio=0,ultimoGesto=0,quietaHasta=0
 const voz=peli.planos.some(p=>p.voz)?narrador(peli.planos,v=>{$('#aviso-voz').hidden=!v},base+'audio/'+L+'/'):null
 const cuerpo=document.body,pedir=()=>{if(!pide){pide=true;requestAnimationFrame(cuadro)}}
+const atlas=orientacion(world,base,S,peli,eu,quieta,andar,pedir)
 world.pedir=()=>{sucio=Math.max(sucio,2);pedir()}
 const reloj=h=>{const m=Math.floor(h*60+1e-6);return `${Math.floor(m/60)}:${String(m%60).padStart(2,'0')}`}
 const minutos=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`
@@ -55,6 +58,12 @@ function cuadro(ahora){
     barraLibre()
   }
   $('#hora').textContent=reloj(S.hora)
+  if(S.modo==='documental'&&atlas.actualizar(peli.planos[S.plano],S.s-peli.planos[S.plano].ini,ilustrado)){
+    // El mapa ocupa la pantalla. Descansan la GPU y el ambiente del plano anterior.
+    son?.callar(true)
+    if(sigue&&!document.hidden)pedir()
+    return
+  }
   if(ilustrado){
     if(sigue&&!document.hidden)pedir()
     return
@@ -67,7 +76,10 @@ function cuadro(ahora){
   try{world.dibujar(S.hora,S.modo==='documental'?S.s:S.reloj)}
   catch(e){usarFotogramas(e);return}
   if(sigue&&!cuerpo.classList.contains('apertura'))ritmo?.dibujada()
-  guia?.(S.modo==='libre'?(S.rot?'todo':''):S.modo==='documental'&&S.rot?peli.planos[S.plano]?.etiquetas??'':'')
+  const huecos=atlas.proyectar()
+  const etiquetas=S.modo==='documental'&&S.rot?peli.planos[S.plano]?.etiquetas??'':''
+  // El relieve señalado ya nombra los objetivos. Evitar la nube de unidades de fondo.
+  guia?.(S.modo==='libre'?(S.rot?'todo':''):!$('#trazos').hidden?'':etiquetas,huecos)
   if(world.tierra.pendientes()||sucio-->0)sigue=true;if(sucio<0)sucio=0
   if(sigue&&!document.hidden)pedir()
 }
@@ -81,12 +93,12 @@ function prepararPlano(p,i){
   const c=peli.capitulos[p.cap]
   if(p.primero||p.inserto)ilustracion.src=ruta('actos',p.inserto||c.id)
   if(ilustrado){
-    foto.src=ruta('planos',p.id)
+    foto.src=ruta('planos',p.fondo||p.id)
     foto.alt=c.nombre
   }
   const sig=peli.planos[i+1]
   if(sig){
-    if(ilustrado)anticipar(ruta('planos',sig.id))
+    if(ilustrado)anticipar(ruta('planos',sig.fondo||sig.id))
     if(sig.primero||sig.inserto)anticipar(ruta('actos',sig.inserto||peli.capitulos[sig.cap].id))
   }
 }
@@ -107,7 +119,7 @@ function quitarLamina(){
 function poner(){
   const i=peli.en(S.s),p=peli.planos[i],s=S.s-p.ini
   if(i!==S.plano){
-    fundir(S.plano>=0&&!quieta&&!p.primero&&!ilustrado?520:0)
+    fundir(S.plano>=0&&!p.carta&&!peli.planos[S.plano].carta&&!quieta&&!p.primero&&!ilustrado?520:0)
     S.plano=i;world.corte=true
     prepararPlano(p,i)
     if(!ilustrado){
@@ -157,7 +169,7 @@ function modo(m,desde){
   quitarLamina()
   const antes=S.modo;S.modo=m;$('#final').hidden=true;if(antes==='dentro'&&m!=='dentro'){ojos.salir();$('#cartela').classList.remove('ver')}
   cerrarPaneles();$('#capa').setAttribute('aria-hidden',m!=='libre')
-  if(m!=='documental')voz?.salir()
+  if(m!=='documental'){voz?.salir();atlas.ocultar()}
   if(m==='dentro'){cerrarFicha();camaraLibre.salir();mapa.poner();$('#subtitulo').classList.remove('ver');delete $('#subtitulo').dataset.x}
   else if(m==='libre'){
     fundir(0);$('#subtitulo').classList.remove('ver');delete $('#subtitulo').dataset.x;$('#rotulo-capitulo').classList.remove('ver');mapa.poner()
@@ -239,11 +251,24 @@ function visitar(u){
 // ---------------------------------------------------------------- Arranque
 function construir(){
   const lista=$('#lista-capitulos'),marcas=$('#marcas')
+  const verDesde=s=>{
+    cerrarPaneles();$('#final').hidden=true
+    if(S.modo!=='documental')modo('documental')
+    ir(s,true)
+    $('#mandos .andar').focus({preventScroll:true})
+  }
+  for(const p of peli.planos.filter(p=>p.carta)){
+    const b=document.createElement('button'),tiempo=document.createElement('span')
+    b.type='button';b.textContent=relato(situacion(p,0).fase,eu)[0]
+    tiempo.textContent=minutos(p.ini);b.append(tiempo)
+    b.onclick=()=>verDesde(p.ini)
+    $('#lista-mapas').append(b)
+  }
   peli.capitulos.forEach((c,i)=>{
     const li=document.createElement('li'),b=document.createElement('button');b.type='button';b.innerHTML='<i></i><b></b><span></span><img loading="lazy" alt="">'
     b.lastChild.src=ruta('actos',c.id)
     b.children[0].textContent=i+1;b.children[1].textContent=c.nombre;b.children[2].textContent=reloj(guion.capitulos[i].planos[0].hora[0])
-    b.onclick=()=>{cerrarPaneles();$('#final').hidden=true;if(S.modo!=='documental')modo('documental');ir(c.ini,true)};li.append(b);lista.append(li)
+    b.onclick=()=>verDesde(c.ini);li.append(b);lista.append(li)
     if(i){const m=document.createElement('i');m.style.left=c.ini/peli.total*100+'%';marcas.append(m)}
   })
   PUESTOS.forEach((p,i)=>{
@@ -297,6 +322,7 @@ function mandos(){
   casilla('#mas-realismo',world.realismo,v=>{calidad?.elegir(v);world.realismo=v;ritmo?.cero()})
   for(const fondo of [lienzo,foto])fondo.addEventListener('click',()=>{if(document.querySelector('.panel:not([hidden])'))cerrarPaneles();else if(S.modo==='documental'&&matchMedia('(pointer:fine)').matches)andar(!S.anda)})
   addEventListener('keydown',e=>{
+    if($('#atlas').open)return
     if(e.key==='Escape'&&document.querySelector('.panel:not([hidden])')){cerrarPaneles();return}
     if(document.querySelector('.panel:not([hidden])'))return
     if(S.modo==='dentro'&&e.key==='Escape'){modo('libre');return}
@@ -305,6 +331,7 @@ function mandos(){
     if(S.modo==='portada')return
     if((e.key===' '||e.key==='k')&&!e.target.matches('button,a')){e.preventDefault();andar(!S.anda)}
     if(e.key==='f')completa()
+    if(e.key.toLowerCase()==='m'&&!e.repeat&&S.modo==='documental')atlas.ampliar()
     if(S.modo==='documental'&&!e.target.matches('input')&&['ArrowLeft','ArrowRight'].includes(e.key)){
       e.preventDefault();const i=peli.en(S.s);ir(e.key==='ArrowRight'?peli.planos[Math.min(i+1,peli.planos.length-1)].ini:peli.planos[S.s-peli.planos[i].ini>2?i:Math.max(0,i-1)].ini)
     }
@@ -348,6 +375,7 @@ async function iniciar(){
       if(gl.isContextLost?.())usarFotogramas()
     }catch(error){usarFotogramas(error)}
   }
+  await atlas.preparar()
   construir();mandos()
   const e=enlace();raiz.dataset.listo='';barra.value=1;$('#carga').hidden=true
   document.querySelectorAll('#portada [disabled]').forEach(b=>b.disabled=false)
@@ -361,7 +389,7 @@ async function iniciar(){
 iniciar()
 window.batalla={S,peli,world,vivir,get ojos(){return ojos},get son(){return son},vista(k,s=0,giro){if(k!==undefined)vivir(k);S.anda=false;S.reloj+=s;S.horaLibre+=s/3600;S.hora=S.horaLibre;if(giro)Object.assign(ojos.o,giro);ojos.paso(.016,S.hora,S.reloj,false);world.bloques=0;world.dibujar(S.hora,S.reloj)},ir,modo,andar,get camara(){return camaraLibre},cuadro(s){
   S.modo='documental';cuerpo.dataset.modo='documental';S.s=s;S.anda=false;poner()
-  if(ilustrado)return
+  if(atlas.actualizar(peli.planos[S.plano],S.s-peli.planos[S.plano].ini,ilustrado)||ilustrado)return
   world.bloques=world.camera.position.y-altura(world.camera.position.x,world.camera.position.z)>105?1:0
-  world.dibujar(S.hora,s)
+  world.dibujar(S.hora,s);atlas.proyectar()
 }}

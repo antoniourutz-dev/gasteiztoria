@@ -64,7 +64,7 @@ class Batalla(unittest.TestCase):
         for c in self.script['capitulos']:
             imagenes.append(datos / 'actos' / (c['id'] + '.webp'))
             for p in c['planos']:
-                imagenes.append(datos / 'planos' / (p['id'] + '.webp'))
+                imagenes.append(datos / 'planos' / (p.get('fondo', p['id']) + '.webp'))
                 if 'inserto' in p:
                     imagenes.append(datos / 'actos' / (p['inserto'] + '.webp'))
         for imagen in imagenes:
@@ -89,8 +89,8 @@ class Batalla(unittest.TestCase):
             const doc = pelicula(guion, 'es', voces, {}, voces)
             const eus = pelicula(guion, 'eu', {}, {}, voces)
             assert.equal(doc.total, eus.total)
-            assert.equal(Math.floor(doc.total), 474)
-            assert.equal(doc.planos.length, 35)
+            assert.equal(Math.floor(doc.total), 538)
+            assert.equal(doc.planos.length, 38)
             for (const p of doc.planos) {
                 assert.equal(p.voz.archivo, voces[p.id].archivo)
                 assert.equal(p.textos[0].a, p.intro + p.voz.entrada)
@@ -110,9 +110,70 @@ class Batalla(unittest.TestCase):
         """
         subprocess.run(['node', '-e', code, bundle, b.SOURCE / 'guion.json', b.SOURCE / 'locucion-es.json'], check=True)
 
+    def test_orientacion_y_maniobras(self):
+        bundle = self.out / 'orientacion.cjs'
+        entrada = ("export {geografia,situacion,relato} from './web/campana.mjs';"
+                   "export {proyeccion,tramo} from './web/carta.mjs';"
+                   "export {pelicula} from './web/pelicula.mjs'")
+        subprocess.run([b.MODULES / '.bin/esbuild', '--bundle', '--platform=node', '--format=cjs',
+                        '--log-level=error', f'--alias:three={b.MODULES}/three',
+                        f'--alias:suncalc={b.MODULES}/suncalc', f'--outfile={bundle}'],
+                       input=entrada, text=True, cwd=b.SOURCE, check=True)
+        code = """
+            const assert = require('node:assert/strict')
+            const {geografia,situacion,relato,proyeccion,tramo,pelicula} = require(process.argv[1])
+            const guion = require('./guion.json'), voces = require('./locucion-es.json')
+            const mapa = require('./datos/mapa.json')
+            for (const eu of [false,true]) {
+                const g = geografia(mapa,eu)
+                const film = pelicula(guion,eu?'eu':'es',eu?{}:voces,{},voces)
+                const cartas = film.planos.filter(p => p.carta)
+                assert.deepEqual(cartas.map(p=>p.carta),['rio','columnas','flanco'])
+                for (const p of film.planos) {
+                    for (const t of p.textos) {
+                        const e = situacion(p,t.a)
+                        const completa = situacion(p,t.a,true)
+                        assert.ok(relato(e.fase,eu).every(Boolean))
+                        for (const id of [e.foco,...completa.otros]) {
+                            const l = g.lugares[id]
+                            assert.ok(l.n && Number.isFinite(l.x+l.z), p.id+' '+id)
+                        }
+                        for (const id of [...e.suelo,...completa.avance,...completa.marcha,
+                                          ...completa.defensa,...completa.vias]) {
+                            const r = g.rutas[id]
+                            assert.ok(r.length>1 && r.every(([x,z])=>Number.isFinite(x+z)),id)
+                        }
+                        assert.deepEqual(situacion(p,t.a),e)
+                    }
+                }
+                const [rio,plan,flanco] = cartas
+                const pasos = p => p.textos.map(t=>situacion(p,t.a))
+                assert.deepEqual(pasos(rio).map(e=>e.foco),
+                                 ['Vitoria','Vitoria','rio','rio','pTrespuentes','pTrespuentes'])
+                assert.deepEqual(pasos(plan).map(e=>e.avance.length),[1,1,2,4,4,4,4,4])
+                assert.deepEqual(pasos(plan)[4].defensa,['primera','segunda','norte'])
+                assert.deepEqual(pasos(flanco).map(e=>e.avance.length),[0,0,1,1,2,2,2])
+                assert.equal(situacion(plan,0,true).avance.length,4)
+                assert.equal(situacion(plan,0).avance.length,1)
+                for (const [id,lugar] of [['kempt','Trespuentes'],['cuarta','Nanclares'],['tercera','Mendoza']]) {
+                    const [,x,z] = mapa.puentes.find(([n])=>n===lugar)
+                    assert.ok(g.rutas[id].some(([a,b])=>x===a&&z===b))
+                }
+                for (const [w,h] of [[178,116],[361,434],[755,350],[1310,728]]) {
+                    const {xy,k} = proyeccion(w,h)
+                    const pos = n => xy([g.lugares[n].x,g.lugares[n].z])
+                    const v = pos('Vitoria'), t = pos('pTrespuentes')
+                    assert.ok(pos('gamarra')[1]<v[1] && pos('puebla')[1]>v[1] && t[0]<v[0])
+                    assert.equal(Math.round(Math.hypot(v[0]-t[0],v[1]-t[1])/k/1000),9)
+                }
+                assert.deepEqual(tramo([[0,0],[0,2],[4,2]],.5),[[0,0],[0,2],[1,2]])
+            }
+        """
+        subprocess.run(['node', '-e', code, bundle], cwd=b.SOURCE, check=True)
+
     def test_solo_voz_documental(self):
         manifest = b.voces(self.script)
-        self.assertEqual(len(manifest['es']), 35)
+        self.assertEqual(len(manifest['es']), 38)
         self.assertFalse(manifest['eu'])
         for page in self.pages.values():
             contents = re.search(r'<script type="application/json" id="audios">(.*?)</script>', page)

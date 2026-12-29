@@ -17,6 +17,14 @@ La voz en castellano se reproduce únicamente en el modo documental. Está en el
 
 La versión en euskera conserva su texto y comparte los tiempos sin reproducir el castellano. Si una pista falla, se muestran los subtítulos y la siguiente se intenta de forma independiente.
 
+## Orientación durante el documental
+
+En Capítulos se puede saltar a los tres mapas con voz en castellano (`#mapa-zadorra`, `#mapa-columnas` y `#mapa-flanco`). En cualquier plano, el botón Mapa, el localizador y la tecla M ponen en pausa el documental. Al cerrar el mapa se recuperan el instante y el estado de reproducción. En Ajustes se puede desactivar la guía sobre el terreno. Los tres mapas siguen formando parte del relato.
+
+`web/campana.mjs` asocia cada plano con su fase de la batalla y los lugares que se señalan al comenzar cada frase. Las posiciones y maniobras son indicativas. `web/carta.mjs` dibuja el relieve con el norte arriba y la misma escala en ambos ejes. `web/orientacion.mjs` proyecta la guía en la vista 3D tras actualizar la cámara. El mapa en planta también funciona en la versión ilustrada.
+
+Al modificar el montaje, conservar la correspondencia entre las marcas de voz y los focos de la guía. Cada plano de mapa lleva `carta`, un fotograma de reserva en `fondo` y el número de palabras de cada subtítulo en `palabrasEu`. Las flechas muestran el sentido del movimiento y los trazos con barras señalan las líneas de combate.
+
 ## Cámaras
 
 `camara` tiene dos posiciones, la del principio y la del final del plano:
