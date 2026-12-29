@@ -44,8 +44,9 @@ void main(){
 }`,fragment:GLSL.luz+`uniform sampler2D uNube;in vec2 vU;in vec3 vP;flat in vec4 vK;void main(){
   vec4 t=texture(uNube,vU);vec2 q=fract(vU*2.)*2.-1.;float r2=dot(q,q);
   if(vK.y>1.){float f=exp(-r2*7.)+.4*exp(-abs(q.x*q.y)*60.-r2*3.);salida=vec4(vec3(1.,.62,.24)*f*1.6+vec3(1.,.9,.7)*exp(-r2*22.),0.);return;}
-  float a=t.a*vK.x*(1.-smoothstep(.55,1.,r2));if(a<.004)discard;float s=sombraTerreno(vP.xz);
-  vec3 k=vK.y<0.?vec3(.15,.11,.07):vec3(.70,.69,.67);float luz=.45+.55*t.r;
+  float textura=texture(uNube,fract(vU*3.+vec2(.005*uReloj,0.))).a;
+  float a=t.a*vK.x*(.72+.65*textura)*(1.-smoothstep(.42,1.,r2));if(a<.004)discard;float s=sombraTerreno(vP.xz);
+  vec3 k=vK.y<0.?vec3(.15,.11,.07):vec3(.61,.60,.575);float luz=.4+.53*t.r-.18*textura;
   vec3 c=k*(uCielo*1.25+uLuz*s*(.16+.40*luz)+uHalo*.5*pow(max(dot(normalize(vP-uCam),uSol),0.),4.));
   c=revelar(aire(c,vP));salida=vec4(c*a,a);}`}))
   m.material.blendSrc=T.OneFactor;m.material.blendDst=T.OneMinusSrcAlphaFactor;m.material.blendEquation=T.AddEquation

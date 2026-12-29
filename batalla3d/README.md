@@ -29,3 +29,11 @@ Documentados: orden de batalla, efectivos, lugares, secuencia y bajas. Las horas
 ## Rehacer los datos
 
 Hacen falta el vuelo de 1956-57 y el relieve de geoEuskadi, Terrain Tiles, el Catastro de Álava y Overture. En una carpeta de trabajo, por este orden: `ciudad.mjs`, `relieve.py`, `suelo.py`, `empaquetar.py`. Cada archivo explica qué lee. No hace falta para publicar.
+
+## Fotografía y montaje
+
+Las aperturas ilustradas de cada capítulo están en `datos/actos/<id del capítulo>.webp`. Los insertos se indican con `inserto` en el guion. Son recreaciones artísticas generadas con IA y se identifican en pantalla y en el apartado de fuentes. La cámara 3D admite `foco` con dos distancias en metros y `encuadreVertical` con dos desplazamientos horizontales relativos a la distancia de la mirada.
+
+Si el dispositivo no admite WebGL 2 o se interrumpe el contexto gráfico, la versión ilustrada conserva la línea de tiempo, los capítulos y los subtítulos. Al añadir o cambiar un plano hay que revisar su fotograma en `datos/planos/<id del plano>.webp`. Se captura el lienzo 3D sin rótulos ni interfaz a 1280 × 720, con la cámara ya en movimiento y el terreno cargado. La exploración libre necesita WebGL 2.
+
+Tras instalar las dependencias de `laboratorio3d` con `npm ci`, ejecutar desde la raíz `python3 scripts/test_batalla.py`. Se verifican también las imágenes publicadas y que los subtítulos reproduzcan todo el texto de cada idioma en el orden previsto.

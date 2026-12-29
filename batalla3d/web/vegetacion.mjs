@@ -49,7 +49,17 @@ export async function arboles(world,base,avance){
   // Por casillas de 1 km, para enviar solo lo que se ve.
   const casillas=new Map();let s=5;const r=()=>(s=Math.imul(s,1664525)+1013904223>>>0)/2**32
   const datos=new Float32Array(n*4),lista=Array.from({length:n},(_,i)=>[Math.floor(x[i]/1024)+64*Math.floor(z[i]/1024),i]).sort((a,b)=>a[0]-b[0])
-  lista.forEach(([c,i],k)=>{
+  // Descartar árboles del vuelo que, al restituir el cauce, caerían dentro del agua.
+  const cauce=new Set(),celda=(x,z)=>Math.floor(x/5)+65536*Math.floor(z/5)
+  for(let i=1;i<world.mapa.rio.length;i++){
+    const [ax,az]=world.mapa.rio[i-1],[bx,bz]=world.mapa.rio[i]
+    const pasos=Math.ceil(Math.hypot(ax-bx,az-bz)/4)
+    for(let j=0;j<pasos;j++){
+      const id=celda(ax+(bx-ax)*j/pasos,az+(bz-az)*j/pasos)
+      for(let u=-6;u<=6;u++)for(let v=-6;v<=6;v++)if(u*u+v*v<=34)cauce.add(id+u+65536*v)
+    }
+  }
+  lista.filter(([,i])=>!cauce.has(celda(x[i]+X0,z[i]+Z0))).forEach(([c,i],k)=>{
     const oscuro=tono[i]/88,u=r(),e=u<.5?0:u<.72?1:u<.80?2:3,h=e===2?11+r()*8:e===3?2.2+r()*2.5:5+r()*6*(1.15-oscuro*.4)
     datos.set([x[i]+X0,z[i]+Z0,h,e+r()*.99],k*4);const q=casillas.get(c);q?q.n++:casillas.set(c,{k,n:1,x:(c%64+.5)*1024+X0,z:(Math.floor(c/64)+.5)*1024+Z0})
   })
@@ -67,7 +77,7 @@ void main(){float y=alt(iA.xy),R=iA.z*1.1;vec3 o=vec3(iA.x,y+iA.z*.5,iA.y),v=uCa
     fragment:GLSL.luz+`uniform sampler2D uC,uN;in vec2 vU;in vec3 vP;flat in mat3 vB;flat in vec2 vK;void main(){vec4 c=texture(uC,vU,-.5);if(c.a<mix(.42,.25,vK.y))discard;
   vec3 n=normalize(vB*(texture(uN,vU).xyz/c.a*2.-1.)+vec3(0.,.25,0.));vec3 k=lineal(c.rgb/c.a)*vK.x;float s=sombraTerreno(vP.xz);
   k=k*1.35;k=iluminar(k,n,s)+k*uCielo*.35+k*uLuz*s*.35*pow(max(dot(normalize(vP-uCam),uSol),0.),3.);salida=vec4(revelar(aire(k,vP)),${ligero?'1.':'clamp((c.a-.35)*2.2+.4,0.,1.)'});}`}))
-  m.frustumCulled=false;scene.add(m)
+  m.castShadow=true;m.frustumCulled=false;scene.add(m)
   const tronco=new T.Frustum(),pm=new T.Matrix4(),esf=new T.Sphere()
   world.cadaCuadro.push(()=>{
     const cam=world.camera,R=ligero?3200:world.realismo?14000:8000;pm.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);tronco.setFromProjectionMatrix(pm)
@@ -92,26 +102,27 @@ export function pisar(world){
   const t=new T.CanvasTexture(c);t.colorSpace=T.NoColorSpace;t.flipY=false;t.generateMipmaps=false;t.minFilter=T.LinearFilter;world.pisado.value=t
 }
 export function mieses(world,general){
-  const {scene,ligero}=world,L=ligero?70:130,PASO=ligero?1.7:1.15,c=document.createElement('canvas');c.width=256;c.height=128;const x=c.getContext('2d')
+  const {scene,ligero}=world,L=ligero?82:158,PASO=ligero?1.24:.83,c=document.createElement('canvas');c.width=256;c.height=128;const x=c.getContext('2d')
   // Dos matas: espigas y hierba.
   let s=3;const r=()=>(s=Math.imul(s,1664525)+1013904223>>>0)/2**32
   for(const k of [0,1])for(let i=0;i<(k?46:38);i++){
-    const a=k*128+10+r()*108,h=k?40+r()*70:82+r()*36,b=a+(r()-.5)*(k?46:22),v=170+r()*80;x.strokeStyle=`rgb(${v},${v},${v})`;x.lineWidth=k?2.6:1.9;x.beginPath();x.moveTo(a,128);x.quadraticCurveTo(a,128-h*.6,b,128-h);x.stroke()
-    if(!k){x.lineWidth=4.6;x.beginPath();x.moveTo(b-(b-a)*.16,128-h+13);x.lineTo(b+(b-a)*.1,128-h-3);x.stroke()}
+    const a=k*128+10+r()*108,h=k?40+r()*70:82+r()*36,b=a+(r()-.5)*(k?46:22),v=170+r()*80;x.strokeStyle=`rgb(${v},${v},${v})`;x.lineWidth=k?1.88:1.45;x.beginPath();x.moveTo(a,128);x.quadraticCurveTo(a,128-h*.6,b,128-h);x.stroke()
+    if(!k){x.lineWidth=2.75;x.beginPath();x.moveTo(b-(b-a)*.16,128-h+13);x.lineTo(b+(b-a)*.1,128-h-3);x.stroke()}
   }
   const t=new T.CanvasTexture(c);t.colorSpace=T.NoColorSpace;t.anisotropy=4
   const g=new T.InstancedBufferGeometry(),p=[],uv=[],ix=[];[0,1.05,2.1].forEach((a,i)=>{const u=Math.cos(a)*.75,w=Math.sin(a)*.75;p.push(-u,0,-w,u,0,w,u,1,w,-u,1,-w);uv.push(0,0,1,0,1,1,0,1);ix.push(...[0,1,2,0,2,3].map(v=>v+i*4))})
   g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(ix);g.instanceCount=L*L
-  const m=new T.Mesh(g,material({side:T.DoubleSide,uniforms:{uMapa:{value:general},uTex:{value:t},uPisado:world.pisado},vertex:GLSL.alt+GLSL.azar+`uniform sampler2D uMapa,uPisado;uniform vec3 uCam;uniform float uReloj;out vec2 vU;out vec3 vP,vC;
+  const m=new T.Mesh(g,material({side:T.DoubleSide,alphaToCoverage:!ligero,uniforms:{uMapa:{value:general},uTex:{value:t},uPisado:world.pisado},vertex:GLSL.alt+GLSL.azar+`uniform sampler2D uMapa,uPisado;uniform vec3 uCam;uniform float uReloj;out vec2 vU;out vec3 vP,vC;
 void main(){float n=float(gl_InstanceID);vec2 c=vec2(mod(n,${L}.),floor(n/${L}.))-${L/2}.;vec2 k=floor(uCam.xz/${PASO})+c;vec2 q=(k+vec2(azar2(k),azar2(k+77.3)))*${PASO};
   float d=distance(q,uCam.xz),R=${(L*PASO/2).toFixed(1)};gl_Position=vec4(2.,2.,2.,1.);float y=alt(q);if(d>R||uCam.y-y>70.)return;
   vec3 col=textureLod(uMapa,(q-ORI)/vec2(24576.,20480.),0.).rgb;float se=max(col.r,max(col.g,col.b))-min(col.r,min(col.g,col.b)),oro=smoothstep(-.02,.05,col.r-col.g);
   if(se<.14||textureLod(uPisado,(q-ORI)/vec2(24576.,20480.),0.).r>.2+.5*azar2(k+9.1))return;float az=azar2(k+31.7);
-  float h=mix(.34,.82,oro)*(.7+.5*az)*(1.-smoothstep(R*.6,R,d));if(oro<.5&&az<.35)return;
+  float h=mix(.34,.82,oro)*(.7+.5*az)*(1.-smoothstep(R*.6,R,d));if(oro<.5&&az<.12)return;
   float a=az*6.28,ca=cos(a),sa=sin(a);vec3 b=vec3(position.x*ca-position.z*sa,position.y*h,position.x*sa+position.z*ca);
   float w=(sin(uReloj*1.7+q.x*.11+q.y*.07)+.5*sin(uReloj*3.1+q.x*.31))*.09*position.y*h;b.xz+=vec2(w,w*.5);
-  vP=vec3(q.x,y-.03,q.y)+b;vU=vec2((uv.x+(oro>.5?0.:1.))*.5,uv.y);vC=lineal2(col)*mix(.5,1.05,uv.y);gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}`.replace('void main(){float n','vec3 lineal2(vec3 c){return c*c*(c*.305306+.682171)+c*.012523;}\nvoid main(){float n'),
-    fragment:GLSL.luz+`uniform sampler2D uTex;in vec2 vU;in vec3 vP,vC;void main(){vec4 t=texture(uTex,vU);if(t.a<.35)discard;float s=sombraTerreno(vP.xz);vec3 c=iluminar(vC*t.r*1.15,normalize(vec3(uSol.x*.4,1.,uSol.z*.4)),s)+vC*uLuz*s*.35*pow(max(dot(normalize(vP-uCam),uSol),0.),4.);salida=vec4(revelar(aire(c,vP)),1.);}`}))
+  vP=vec3(q.x,y-.03,q.y)+b;vU=vec2((uv.x+(oro>.5?0.:1.))*.5,uv.y);vC=lineal2(col)*mix(.36,.96,uv.y)*(.75+.4*az);
+  vC*=mix(vec3(.78,.93,.92),vec3(1.,.92,.76),oro);gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}`.replace('void main(){float n','vec3 lineal2(vec3 c){return c*c*(c*.305306+.682171)+c*.012523;}\nvoid main(){float n'),
+    fragment:GLSL.luz+`uniform sampler2D uTex;in vec2 vU;in vec3 vP,vC;void main(){vec4 t=texture(uTex,vU);if(t.a<.24)discard;float s=sombraTerreno(vP.xz)*sombraLocal(vP);vec3 c=iluminar(vC*t.r,normalize(vec3(.30*sin(vP.x*6.),1.,.26*cos(vP.z*5.))),s)+vC*uLuz*s*.35*pow(max(dot(normalize(vP-uCam),uSol),0.),4.);salida=vec4(revelar(aire(c,vP)),clamp(t.a*1.6,0.,1.));}`}))
   m.frustumCulled=false;scene.add(m)
   world.cadaCuadro.push(()=>{m.visible=world.alturaCam<70})
 }

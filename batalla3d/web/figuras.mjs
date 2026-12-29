@@ -45,6 +45,18 @@ function busto(t,y=0,z=0,hb=0){ // de la cintura arriba; `y` es la altura de la 
   t.tubo([0,y,z],[0,y+.30,z],.155,.185,P.casaca,hb,0,8,false,.72).tubo([0,y+.30,z],[0,y+.52,z],.185,.13,P.casaca,hb,0,8,true,.74)
   t.tubo([0,y+.50,z],[0,y+.57,z],.082,.078,P.vueltas,hb,0,6,false)
   t.bola(0,y+.67,z+.012,.098,P.piel,4,0,1.18,1.05)
+  // Perfil bajo la visera, patillas, orejas, cuello y charreteras.
+  t.tubo([0,y+.61,z+.045],[0,y+.69,z+.049],.068,.081,P.piel,4,0,8,true,.81)
+  t.caja(0,y+.65,z+.108,.024,.044,.026,P.piel,4,0,{tw:.6,dz:-.016})
+  t.caja(0,y+.625,z+.111,.046,.006,.003,P.madera,4)
+  t.tubo([0,y+.61,z-.032],[0,y+.73,z-.03],.085,.102,P.madera,4,0,8,false,.82)
+  for(const k of [-1,1]){
+    t.caja(.089*k,y+.64,z+.01,.018,.048,.03,P.piel,4)
+    t.caja(.038*k,y+.681,z+.104,.036,.009,.006,P.crin,4)
+    t.caja(.087*k,y+.64,z+.052,.014,.078,.026,P.madera,4)
+    t.tubo([.102*k,y+.47,z],[.205*k,y+.47,z],.05,.068,P.casaca,hb,0,6,true,1.3)
+    t.caja(.17*k,y+.515,z,.116,.016,.082,P.vueltas,hb)
+  }
   // Tocados
   const c=y+.72
   t.tubo([0,c,z],[0,c+.21,z],.108,.125,P.tocado,4,S.chaco,8).caja(0,c,z+.13,.17,.012,.09,P.bota,4,S.chaco).caja(0,c+.05,z+.118,.075,.095,.012,P.acero,4,S.chaco).tubo([0,c+.2,z+.1],[0,c+.37,z+.1],.028,.015,P.plumero,4,S.chaco,5)
@@ -66,6 +78,13 @@ export function infante(){
   // Correaje cruzado, mochila, manta y cartuchera
   for(const k of [-1,1])t.caja(k*.055,1.0,.128,.045,.40,.02,P.correaje,0,0,{dx:-k*.17,giro:0})
   t.caja(0,1.12,-.215,.31,.30,.15,P.mochila,0,0,{tw:.95}).tubo([-.18,1.47,-.21],[.18,1.47,-.21],.062,.062,P.vueltas,0,0,6).caja(.12,.80,-.17,.21,.14,.075,P.bota,0,0)
+  for(const k of [-1,1]){
+    t.caja(k*.092,1.11,-.292,.026,.338,.013,P.correaje)
+    t.tubo([k*.093-.015,1.47,-.21],[k*.093+.015,1.47,-.21],.066,.066,P.bota,0,0,7,false)
+    t.caja(k*.09,.093,-.012,.12,.19,.125,P.bota,k<0?1:2,0,{tw:1.04})
+  }
+  t.caja(0,.965,.13,.294,.048,.023,P.correaje)
+  t.caja(0,.962,.145,.061,.055,.01,P.acero)
   // Arma al hombro izquierdo
   t.tubo([-.21,1.40,0],[-.25,1.13,.04],.058,.05,P.casaca,3,S.hombro,6,false).tubo([-.25,1.13,.04],[-.17,.97,.17],.05,.042,P.casaca,3,S.hombro,6,false).bola(-.17,.96,.18,.045,P.piel,3,S.hombro)
   t.tubo([.21,1.40,0],[.27,1.12,-.02],.058,.05,P.casaca,5,S.hombro,6,false).tubo([.27,1.12,-.02],[.26,.86,.04],.05,.04,P.casaca,5,S.hombro,6,false).bola(.26,.83,.05,.045,P.piel,5,S.hombro)
@@ -80,6 +99,12 @@ function caballo(t,z=0){
   t.tubo([0,1.17,z-.72],[0,1.13,z+.1],.27,.265,P.caballo,0,0,9,true,1.08).tubo([0,1.13,z+.1],[0,1.17,z+.62],.265,.24,P.caballo,0,0,9,true,1.15)
   t.bola(0,1.21,z-.68,.29,P.caballo,0,0,1).bola(0,1.18,z+.60,.255,P.caballo,0,0,1.1)
   t.tubo([0,1.20,z+.60],[0,1.66,z+1.06],.225,.13,P.caballo,9,0,7,false).tubo([0,1.72,z+1.0],[0,1.42,z+1.44],.125,.07,P.caballo,9,0,6)
+  for(const k of [-1,1]){
+    t.caja(k*.113,1.645,z+1.157,.018,.035,.038,P.crin,9)
+    t.tubo([k*.112,1.77,z+1.04],[k*.09,1.5,z+1.4],.014,.016,P.bota,9,0,4,false)
+    t.tubo([k*.09,1.5,z+1.4],[k*.2,1.59,z+.25],.012,.008,P.madera,9,0,4,false)
+  }
+  t.tubo([0,1.46,z+1.39],[0,1.49,z+1.35],.094,.103,P.bota,9,0,7,false)
   t.caja(-.06,1.80,z+1.0,.035,.12,.03,P.caballo,9,0,{tw:.2}).caja(.06,1.80,z+1.0,.035,.12,.03,P.caballo,9,0,{tw:.2}).caja(0,1.34,z+.58,.035,.46,.17,P.crin,9,0,{dz:.36,tf:.8})
   t.tubo([0,1.36,z-.93],[0,.62,z-1.12],.07,.025,P.crin,0,0,5)
   for(const [x,q,h] of [[-.14,.56,5],[.14,.56,6],[-.15,-.7,7],[.15,-.7,8]])t.tubo([x,1.06,z+q],[x,.55,z+q+(q>0?.02:-.06)],.098,.052,P.caballo,h,0,6,false).tubo([x,.55,z+q+(q>0?.02:-.06)],[x,.08,z+q],.045,.036,P.crin,h,0,5,false).tubo([x,.09,z+q],[x,0,z+q+.03],.05,.062,P.bota,h,0,6)
@@ -111,11 +136,25 @@ export function carro(){
   const rueda=(x,z,r)=>{const n=10;for(let i=0;i<n;i++){const a=i/n*6.283,b=(i+1)/n*6.283;t.tubo([x,r+Math.sin(a)*r,z+Math.cos(a)*r],[x,r+Math.sin(b)*r,z+Math.cos(b)*r],.05,.05,P.madera,0,0,4,false);if(i%2)t.tubo([x,r,z],[x,r+Math.sin(a)*r,z+Math.cos(a)*r],.03,.025,P.madera,0,0,3,false)}}
   for(const x of [-.85,.85]){rueda(x,-.9,.62);rueda(x,1.0,.5)}
   t.caja(0,.75,0,1.45,.6,3.1,P.madera,0,0,{tw:1.12,tf:1.04})
+  for(const k of [-1,1]){
+    t.caja(.785*k,.94,0,.065,.09,3.2,P.bota)
+    t.caja(.785*k,1.27,0,.065,.09,3.2,P.madera)
+    t.caja(.74*k,1.45,-.08,.04,.62,1.4,P.bota,0,2)
+    for(const z of [-.76,0,.6])t.caja(.775*k,1.35,z,.05,.79,.05,P.vueltas,0,2)
+    t.tubo([k*.72,.92,1.24],[k*.72,1.02,3.73],.048,.033,P.madera,0,0,5)
+  }
   // Toldo (1), carruaje cerrado (2) o carga a la vista (3)
   for(let i=0;i<4;i++){const a=i/4*Math.PI,b=(i+1)/4*Math.PI,q=(u,z)=>[Math.cos(u)*.8,1.35+Math.sin(u)*.8,z];const n=[Math.cos((a+b)/2),Math.sin((a+b)/2),0];t.tri(q(a,-1.55),q(b,-1.55),q(b,1.55),n,n,n,P.correaje,0,1);t.tri(q(a,-1.55),q(b,1.55),q(a,1.55),n,n,n,P.correaje,0,1)}
   t.caja(0,1.2,-.1,1.4,1.05,1.9,P.casaca,0,2,{tw:1.05,tf:1.1}).caja(0,1.65,-.1,1.52,.4,1.0,P.bota,0,2)
   t.caja(-.3,1.35,-.8,.7,.55,.9,P.mochila,0,3).caja(.25,1.35,.4,.8,.42,1.1,P.vueltas,0,3).caja(-.2,1.35,1.0,.5,.7,.5,P.madera,0,3)
-  for(const x of [-.45,.45]){t.tubo([x,1.15,2.35],[x,1.12,3.75],.25,.24,P.caballo,0,0,6).tubo([x,1.2,3.75],[x,1.75,4.15],.16,.1,P.caballo,0,0,5).tubo([x,1.78,4.1],[x,1.5,4.45],.1,.06,P.caballo,0,0,5);for(const z of [2.4,3.7])for(const k of [-.1,.1])t.tubo([x+k,1.0,z],[x+k,0,z],.075,.045,P.caballo,0,0,4,false)}
+  for(const x of [-.45,.45]){
+    t.tubo([x,1.3,2.14],[x,.54,1.88],.055,.019,P.crin,0,0,5)
+    t.tubo([x,1.45,3.83],[x,1.77,4.08],.105,.075,P.crin,0,0,6)
+    for(const k of [-1,1]){
+      t.caja(x+k*.054,1.83,4.14,.033,.098,.05,P.caballo,0,0,{tw:.24})
+      t.tubo([x+k*.095,1.56,4.38],[x+k*.21,1.24,1.5],.014,.016,P.bota,0,0,4,false)
+    }
+    t.tubo([x,1.15,2.35],[x,1.12,3.75],.25,.24,P.caballo,0,0,6).tubo([x,1.2,3.75],[x,1.75,4.15],.16,.1,P.caballo,0,0,5).tubo([x,1.78,4.1],[x,1.5,4.45],.1,.06,P.caballo,0,0,5);for(const z of [2.4,3.7])for(const k of [-.1,.1])t.tubo([x+k,1.0,z],[x+k,0,z],.075,.045,P.caballo,0,0,4,false)}
   return t.geometria()
 }
 // ---- Uniformes ----
@@ -172,6 +211,7 @@ vec3 posar(int tipo,int pose,float fase,inout vec3 n){
   int tocado=int(meta.r*255./8.+.5);bool falda=meta.g>.5,monta=meta.b>.5;
   bool apunta=pose>=2;
   if(pieza>0&&pieza<10&&pieza!=tocado)return vec3(0.);
+  if(tipo==${indiceTipo('paisano')}&&(int(datos.x)==9&&hueso==3||int(datos.x)==10||int(datos.x)==8))return vec3(0.);
   // Los artilleros sirven la pieza sin fusil.
   if((tipo==${indiceTipo('artBrit')}||tipo==${indiceTipo('artFra')})&&(pieza==20||pieza==21)&&(int(datos.x)==${P.madera}||int(datos.x)==${P.acero}))return vec3(0.);
   if(pieza==11&&!falda)return vec3(0.);
@@ -190,6 +230,11 @@ vec3 posar(int tipo,int pose,float fase,inout vec3 n){
     if(anda&&hueso==5){float a=-sin(f)*.35;vec2 q=vec2(p.z,p.y-1.4);mat2 r=giro(a);q=r*q;p.z=q.x;p.y=q.y+1.4;}
     if(anda){p.y+=abs(cos(f))*.035-.02;if(p.y>.92)p.z+=(p.y-.92)*(pose==3?.18:.05);}
     if(pose==2){if(hueso==2)p.z-=(.92-p.y)*.30;if(hueso==1)p.z+=(.92-p.y)*.22;}
+  }
+  // Diferencias de postura y ligeros cambios de mirada entre miembros de una fila.
+  if(hueso==4){
+    mat2 r=giro(.12*sin(fase*2.7)+(anda?.034*sin(f):0.));
+    float z=monta?-.1:0.;p.xz=r*(p.xz-vec2(0.,z))+vec2(0.,z);n.xz=r*n.xz;
   }
   return p;
 }`
@@ -210,6 +255,8 @@ void main(){salida=vec4(vTinte,1.);vec3 n=normalize(vN);if(!gl_FrontFacing)n=n;n
   const antes=renderer.getClearColor(new T.Color()).clone(),alfa=renderer.getClearAlpha(),auto=renderer.autoClear
   geos.infante.instanceCount=geos.jinete.instanceCount=1
   renderer.setClearColor(0,0);renderer.setRenderTarget(rt);renderer.clear();renderer.autoClear=false
+  // No reconstruir las pirámides de las dos texturas por cada una de las 1.500 vistas.
+  for(const t of rt.textures)t.generateMipmaps=false
   const celda=(c,f)=>{rt.viewport.set(c*lado,f*lado,lado,lado);rt.scissor.set(c*lado,f*lado,lado,lado);rt.scissorTest=true;renderer.setRenderTarget(rt)}
   NOMBRES.forEach((nombre,i)=>{
     const j=esJinete(nombre),R=j?1.55:1.28,cy=j?1.32:1.16;malla.geometry=j?geos.jinete:geos.infante
@@ -218,7 +265,9 @@ void main(){salida=vec4(vTinte,1.);vec3 n=normalize(vN);if(!gl_FrontFacing)n=n;n
       // Posturas: quieto, paso con una pierna, paso con la otra, encara o carga
       m.uniforms.uPose.value=[0,j?3:1,j?3:1,j?3:2][q];m.uniforms.uFase.value=[0,.25,.75,.5][q];m.uniforms.uCae.value=0
       const a=g/GIROS*Math.PI*2,b=PITCH[v];cam.position.set(Math.sin(a)*Math.cos(b)*8,cy+Math.sin(b)*8,Math.cos(a)*Math.cos(b)*8);cam.up.set(0,1,0);cam.lookAt(0,cy,0);cam.updateMatrixWorld()
-      const k=q*PITCH.length*GIROS+v*GIROS+g;celda(k%cols,i*2+Math.floor(k/cols));renderer.render(esc,cam)
+      const k=q*PITCH.length*GIROS+v*GIROS+g
+      if(i===n-1&&k===POSTURAS*PITCH.length*GIROS-1)for(const t of rt.textures)t.generateMipmaps=true
+      celda(k%cols,i*2+Math.floor(k/cols));renderer.render(esc,cam)
     }
     // Caído, visto desde arriba
     m.uniforms.uPose.value=0;m.uniforms.uCae.value=j?0:1;malla.geometry=geos.infante

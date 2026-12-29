@@ -21,9 +21,9 @@ void main(){
   vec3 n=normalize(vec3((a-b)*.16*k,1.,(a-e)*.16*k)),v=normalize(uCam-vP);
   float f=.03+.97*pow(1.-max(dot(n,v),0.),5.);
   vec3 r=reflect(-v,n),c=mix(vec3(.028,.042,.026),vec3(.05,.07,.04),a*.5)*(uCielo+uLuz*.4);
-  float s=sombraTerreno(vP.xz);
+  float s=sombraTerreno(vP.xz)*sombraLocal(vP);
   c=mix(c,mix(uBruma,uCielo,smoothstep(0.,.6,r.y)),f)+uLuz*pow(max(dot(r,uSol),0.),180.)*2.2*s;
-  salida=vec4(revelar(aire(c,vP)),.93);
+  salida=vec4(revelar(aire(c*(.65+.35*s),vP)),.96);
 }`}))
   m.renderOrder=1;m.frustumCulled=false;world.scene.add(m)
 }

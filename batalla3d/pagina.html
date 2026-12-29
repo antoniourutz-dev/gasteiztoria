@@ -1,5 +1,8 @@
 <canvas id="escena" aria-label="{{La llanada alavesa en 1813, en 3D|Arabako lautada 1813an, 3Dn}}" role="img"></canvas>
+<img id="fotograma" alt="" hidden>
 <canvas id="velo" aria-hidden="true"></canvas>
+<div id="lamina" aria-hidden="true"><img id="ilustracion" alt=""></div>
+<img id="cartel" src="{{recursos}}datos/actos/portada.webp" alt="" fetchpriority="high">
 <div id="vineta" aria-hidden="true"></div>
 <div id="capa" aria-hidden="true"></div>
 
@@ -12,18 +15,22 @@
 </header>
 
 <main id="portada">
-  <p class="fecha">{{21 de junio de 1813|1813ko ekainaren 21a}}</p>
-  <h1>{{La batalla de Vitoria|Gasteizko gudua}}</h1>
-  <p class="entrada">{{El día en que 140.000 hombres se enfrentaron en la llanada y José Bonaparte perdió un reino. Un documental que ocurre en el propio terreno, hora a hora.|140.000 gizonek lautadan elkarri aurre egin zioten eta Jose Bonapartek erresuma bat galdu zuen eguna. Lurraldean bertan gertatzen den dokumentala, orduz ordu.}}</p>
+  <p class="fecha"><span id="formato">{{Documental 3D|3Dko dokumentala}}</span> · {{21 de junio de 1813|1813ko ekainaren 21a}}</p>
+  <h1>{{La batalla <em>de Vitoria</em>|Gasteizko <em>gudua</em>}}</h1>
+  <p class="entrada">{{Al amanecer, miles de carros esperan a las puertas de Vitoria. Al caer la tarde, el rey José huirá a caballo. ¿Qué ocurrió entre tanto en los puentes del Zadorra?|Egunsentian milaka gurdi daude Gasteizko ateetan. Ilunabarrean, Jose erregeak zaldiz egingo du ihes. Zer gertatu da bitartean Zadorrako zubietan?}}</p>
   <div class="botones">
-    <button type="button" class="principal" data-ver disabled>{{Ver el documental|Ikusi dokumentala}}<small>{{8 minutos, con subtítulos|8 minutu, azpitituluekin}}</small></button>
-    <button type="button" data-libre disabled>{{Explorar por libre|Esploratu zure kabuz}}</button>
+    <button type="button" class="principal" data-ver disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3.8v16.4L20 12z"/></svg>{{Ver el documental|Ikusi dokumentala}}</button>
+    <button type="button" data-libre disabled>{{Explorar en 3D|Esploratu 3Dn}}</button>
+    <button type="button" data-panel="capitulos" aria-expanded="false" disabled>{{Capítulos|Kapituluak}}</button>
   </div>
+  <p class="ficha-tecnica"><span id="duracion"></span> · {{10 capítulos · Subtítulos|10 kapitulu · Azpitituluak}}</p>
+  <p id="aviso" hidden>{{Versión con fotogramas del modelo. La exploración en 3D necesita WebGL.|Ereduaren fotogramen bidezko bertsioa. 3Dn esploratzeko WebGL behar da.}}</p>
   <p id="carga" role="status"><progress max="1" value="0" aria-label="{{Cargando|Kargatzen}}"></progress><span>{{Preparando el terreno y los dos ejércitos|Lurraldea eta bi armadak prestatzen}}</span></p>
 </main>
 
+<small id="credito" hidden>{{Recreación artística|Irudikapen artistikoa}}</small>
 <div id="rotulo-capitulo" aria-hidden="true"></div>
-<p id="subtitulo" aria-live="off"></p>
+<p id="subtitulo" aria-live="off"><span></span></p>
 
 <section id="mandos" aria-label="{{Mandos del documental|Dokumentalaren aginteak}}">
   <div class="linea"><input id="linea" type="range" min="0" max="1" step="0.1" value="0" aria-label="{{Momento del documental|Dokumentalaren unea}}"><div id="marcas" aria-hidden="true"></div></div>
@@ -71,10 +78,17 @@
 <section class="panel" id="panel-ajustes" aria-labelledby="t-ajustes" hidden>
   <button type="button" class="cerrar" aria-label="{{Cerrar|Itxi}}">×</button>
   <h2 id="t-ajustes">{{Ajustes|Ezarpenak}}</h2>
-  <label class="casilla"><input type="checkbox" id="mas-realismo"><span><b>{{Más realismo|Errealismo handiagoa}}</b>{{Imagen más nítida y más figuras completas cerca. Pide un equipo potente.|Irudi zorrotzagoa eta irudi oso gehiago gertu. Ekipo indartsua behar du.}}</span></label>
-  <label class="casilla"><input type="checkbox" id="ver-rotulos"><span><b>{{Nombres en la escena|Izenak eszenan}}</b>{{Pueblos, unidades y mandos.|Herriak, unitateak eta agintariak.}}</span></label>
+  <label class="casilla necesita-3d"><input type="checkbox" id="mas-realismo"><span><b>{{Más realismo|Errealismo handiagoa}}</b>{{Más resolución y detalle en las figuras cercanas. Requiere más potencia gráfica.|Irudi zorrotzagoa eta irudi oso gehiago gertu. Ekipo indartsua behar du.}}</span></label>
+  <label class="casilla necesita-3d"><input type="checkbox" id="ver-rotulos"><span><b>{{Nombres en la escena|Izenak eszenan}}</b>{{Pueblos, unidades y mandos.|Herriak, unitateak eta agintariak.}}</span></label>
   <label class="casilla"><input type="checkbox" id="ver-subtitulos"><span><b>{{Texto del documental|Dokumentalaren testua}}</b>{{El relato, frase a frase.|Kontakizuna, esaldiz esaldi.}}</span></label>
-  <p class="nota">{{Teclado: espacio para parar, flechas para cambiar de plano o moverse, + y − para acercar, Q y E para girar.|Teklatua: zuriunea gelditzeko, geziak planoz aldatzeko edo mugitzeko, + eta − hurbiltzeko, Q eta E biratzeko.}}</p>
+  <button type="button" class="leer" data-panel="texto" aria-expanded="false">{{Leer el guion completo|Irakurri gidoi osoa}}</button>
+  <button type="button" class="leer" data-panel="fuentes" aria-expanded="false">{{Fuentes históricas|Iturri historikoak}}</button>
+  <p class="nota necesita-3d">{{Teclado: espacio para parar, flechas para cambiar de plano o moverse, + y − para acercar, Q y E para girar.|Teklatua: zuriunea gelditzeko, geziak planoz aldatzeko edo mugitzeko, + eta − hurbiltzeko, Q eta E biratzeko.}}</p>
+</section>
+<section class="panel ancho" id="panel-texto" aria-labelledby="t-texto" hidden>
+  <button type="button" class="cerrar" aria-label="{{Cerrar|Itxi}}">×</button>
+  <h2 id="t-texto">{{Guion del documental|Dokumentalaren gidoia}}</h2>
+  {{guion}}
 </section>
 <section class="panel ancho" id="panel-fuentes" aria-labelledby="t-fuentes" hidden>
   <button type="button" class="cerrar" aria-label="{{Cerrar|Itxi}}">×</button>
@@ -84,6 +98,6 @@
 
 <div id="final" hidden>
   <h2>{{La llanada sigue ahí|Lautada hor dago oraindik}}</h2>
-  <p>{{Puedes volver a cualquier hora de aquel día y mirarlo desde donde quieras.|Egun hartako edozein ordutara itzul zaitezke eta nahi duzun lekutik begiratu.}}</p>
-  <div class="botones"><button type="button" class="principal" data-libre>{{Explorar por libre|Esploratu zure kabuz}}</button><button type="button" data-ver>{{Verlo otra vez|Ikusi berriro}}</button></div>
+  <p>{{Vuelve a recorrer el día de la batalla o elige un capítulo.|Ikusi berriro guduaren eguna edo aukeratu kapitulu bat.}}</p>
+  <div class="botones"><button type="button" class="principal" data-libre>{{Explorar por libre|Esploratu zure kabuz}}</button><button type="button" data-ver>{{Verlo otra vez|Ikusi berriro}}</button><button type="button" data-panel="capitulos" aria-expanded="false">{{Capítulos|Kapituluak}}</button></div>
 </div>

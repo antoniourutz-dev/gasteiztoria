@@ -2,6 +2,7 @@
 import * as T from 'three'
 export const X0=-16384,Z0=-9216,PASO=16,W=1537,H=1281,BASE=500
 export const uniforms={
+  uVistaSol:{value:new T.Matrix4()},uPasoSol:{value:0},uProfSol:{value:null},
   uAlt:{value:null},uNor:{value:null},uSombra:{value:null},
   uSol:{value:new T.Vector3(0,1,0)},uLuz:{value:new T.Vector3(1,1,1)},uCielo:{value:new T.Vector3(.5,.6,.8)},uSuelo:{value:new T.Vector3(.3,.28,.2)},
   uBruma:{value:new T.Vector3(.7,.75,.8)},uHalo:{value:new T.Vector3(1,.8,.5)},
@@ -19,27 +20,42 @@ float alt(vec2 p){
 }`,
   luz:`
 uniform vec3 uSol,uLuz,uCielo,uSuelo,uBruma,uHalo,uCam;uniform vec4 uNiebla;uniform float uExp,uReloj;
-uniform sampler2D uSombra;
+uniform sampler2D uSombra,uProfSol;
+uniform mat4 uVistaSol;uniform float uPasoSol;
+float sombraLocal(vec3 p){
+  if(uPasoSol<=0.)return 1.;
+  vec3 q=(uVistaSol*vec4(p,1.)).xyz;
+  float borde=max(abs(q.x),abs(q.y));if(borde>=1.)return 1.;
+  q=q*.5+.5;
+  float z=q.z-(.08+uPasoSol*1.35)/6000.;
+  vec2 t=vec2(.55,-.55)/vec2(textureSize(uProfSol,0));
+  float v=step(z,texture(uProfSol,q.xy+t.xx).r)+step(z,texture(uProfSol,q.xy+t.xy).r)
+         +step(z,texture(uProfSol,q.xy+t.yx).r)+step(z,texture(uProfSol,q.xy+t.yy).r);
+  return mix(.16+.21*v,1.,smoothstep(.76,1.,borde));
+}
 float sombraTerreno(vec2 p){
   vec2 u=(p-vec2(${X0}.,${Z0}.))/vec2(${(W-1)*PASO}.,${(H-1)*PASO}.);
   if(u.x<0.||u.y<0.||u.x>1.||u.y>1.)return 1.;
   return texture(uSombra,u).r;
 }
 vec3 iluminar(vec3 color,vec3 n,float sombra){
-  float d=max(dot(n,uSol),0.);
-  return color*(uLuz*d*sombra+mix(uSuelo,uCielo,.5+.5*n.y));
+  float difusa=clamp(dot(n,uSol)*.85+.15,0.,1.);
+  return color*(uLuz*difusa*sombra+mix(uSuelo,uCielo,.52+.48*n.y)*1.16);
 }
 // Niebla con densidad que baja con la altura, integrada a lo largo del rayo.
 float opacidadAire(vec3 p){
   vec3 v=p-uCam;float L=length(v),b=uNiebla.z,dy=v.y;
-  float a=exp(-b*max(uCam.y-uNiebla.w,-60.)),t=b*dy;
-  float f=abs(t)>1e-3?(1.-exp(-clamp(t,-30.,30.)))/t:1.;
-  return 1.-exp(-L*uNiebla.x-uNiebla.y*min(L,9000.)*a*f);
+  float baja=min(uCam.y,p.y),t=abs(dy)*b;
+  float f=t<1e-3?1.:(1.-exp(-t))/t;
+  float a=exp(-b*max(baja-uNiebla.w,-40.));
+  return 1.-exp(-L*(uNiebla.x+uNiebla.y*a*f));
 }
 vec3 aire(vec3 color,vec3 p){
   vec3 v=normalize(p-uCam);
   float s=pow(max(dot(v,uSol),0.),6.);
-  return mix(color,uBruma+uHalo*s,opacidadAire(p));
+  float velo=opacidadAire(p);
+  vec3 horizonte=uBruma+uHalo*s;
+  return mix(color,horizonte,velo);
 }
 // Curva fílmica (ACES aproximada) y paso a sRGB.
 vec3 revelar(vec3 c){

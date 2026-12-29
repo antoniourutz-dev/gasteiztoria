@@ -9,11 +9,19 @@ let semilla=1813;const r=()=>(semilla=Math.imul(semilla,1664525)+1013904223>>>0)
 const MURO=`
 vec3 fachada(vec3 c,vec2 q,float d,float s){
   // Piedra o encalado con ventanas pequeñas; de lejos se funden en un tono medio.
-  float k=1.-smoothstep(90.,420.,d);if(k<=0.)return c*.93;
+  float k=1.-smoothstep(130.,780.,d);if(k<=0.)return c*.93;
   vec2 g=vec2(q.x/2.6,(q.y-.6)/2.7),f=fract(g),i=floor(g);
   float v=step(.36,f.x)*step(f.x,.62)*step(.34,f.y)*step(f.y,.74)*step(0.,i.y)*step(.52,azar2(i+s*37.));
-  c*=.86+.22*ruido(q*vec2(1.7,3.1)+s*91.);
-  return mix(c,vec3(.045,.038,.032),v*k*.9);
+  vec2 piedra=q*vec2(1.9,3.8);piedra.x+=.5*mod(floor(piedra.y),2.);
+  vec2 borde=abs(fract(piedra)-.5);
+  float mortero=smoothstep(.43,.5,max(borde.x,borde.y));
+  c*=.72+.24*ruido(q*.65+s)+.16*azar2(floor(piedra))+.10*mortero;
+  vec2 a=abs(f-vec2(.49,.54));
+  float marco=step(a.x,.158)*step(a.y,.228)*step(0.,i.y)*step(.52,azar2(i+s*37.));
+  c=mix(c,c*1.38,marco*k);
+  vec3 ventana=vec3(.03,.028,.026);
+  if(uSol.y<.14&&azar2(i+s*41.)>.85)ventana+=vec3(.92,.44,.085)*(1.-smoothstep(.035,.14,uSol.y));
+  return mix(c,ventana,v*k);
 }`
 export async function poblado(world,base,avance){
   const {scene,mapa}=world,ciudad=await leer(base+'ciudad.bin',avance)
@@ -51,8 +59,8 @@ void main(){float h=position.y<=1.?position.y*iB.z:iB.z+(position.y-1.)*iB.w;vec
   if(vS.z>.5){c=mix(vec3(.34,.16,.09),vec3(.26,.17,.11),vS.x);c*=.8+.4*ruido(vP.xz*1.3+vS.x*9.);c*=1.-.22*step(.5,fract(vQ.x*2.2))*(1.-smoothstep(20.,90.,d));}
   else{vec3 pi=mix(vec3(.42,.36,.27),vec3(.33,.29,.23),fract(vS.x*7.));c=vS.x>.62&&vS.y<.5?vec3(.60,.57,.50):pi;if(vS.y<.5)c=fachada(c,vQ,d,vS.x);else c*=.85+.25*ruido(vQ*vec2(1.2,2.6));}
   c*=mix(.72,1.,smoothstep(0.,3.,vQ.y));
-  salida=vec4(revelar(aire(iluminar(c,n,sombraTerreno(vP.xz)),vP)),1.);}`}))
-  m.frustumCulled=false;scene.add(m)
+  salida=vec4(revelar(aire(iluminar(c,n,sombraTerreno(vP.xz)*sombraLocal(vP)),vP)),1.);}`}))
+  m.castShadow=true;m.frustumCulled=false;scene.add(m)
 }
 function puentes(scene,lista){
   const tableros=[] // para que la tropa los pise: centro y rumbo, tramo y cotas de los extremos, cota del centro
@@ -77,8 +85,8 @@ function puentes(scene,lista){
   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('normal',new T.Float32BufferAttribute(n,3))
   const m=new T.Mesh(g,material({side:T.DoubleSide,vertex:`out vec3 vP,vN;void main(){vP=position;vN=normal;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}`,
     fragment:GLSL.luz+GLSL.azar+`in vec3 vP,vN;void main(){vec3 n=normalize(vN);if(!gl_FrontFacing)n=-n;vec2 q=vec2(vP.x+vP.z,vP.y)*vec2(1.1,2.6);float j=ruido(q*1.3)*.5+azar2(floor(q))*.5;
-  vec3 c=mix(vec3(.30,.27,.22),vec3(.46,.42,.34),j);salida=vec4(revelar(aire(iluminar(c,n,sombraTerreno(vP.xz)),vP)),1.);}`}))
-  m.frustumCulled=false;scene.add(m);return tableros
+  vec3 c=mix(vec3(.30,.27,.22),vec3(.46,.42,.34),j);salida=vec4(revelar(aire(iluminar(c,n,sombraTerreno(vP.xz)*sombraLocal(vP)),vP)),1.);}`}))
+  m.castShadow=true;m.frustumCulled=false;scene.add(m);return tableros
 }
 function vitoria(b){
   const v=new DataView(b.buffer,b.byteOffset),L=v.getUint32(0,true),cab=JSON.parse(new TextDecoder().decode(b.subarray(4,4+L))),t=cab.triangulos,n=t*3,ini=4+L
@@ -91,47 +99,61 @@ function vitoria(b){
   vec3 n=normalize(cross(dFdx(vP),dFdy(vP)));if(dot(n,uCam-vP)<0.)n=-n;float d=distance(vP,uCam);
   vec3 c=lineal(vC);c=mix(vec3(dot(c,vec3(.33))),c,.72)*.72;vec2 q=vec2(abs(n.x)>abs(n.z)?vP.z:vP.x,vP.y);
   if(abs(n.y)<.2)c=fachada(c,q,d,.5);else c*=.82+.34*ruido(vP.xz*1.4);
-  salida=vec4(revelar(aire(iluminar(c,n,sombraTerreno(vP.xz)),vP)),1.);}`}))
-  return m
+  salida=vec4(revelar(aire(iluminar(c,n,sombraTerreno(vP.xz)*sombraLocal(vP)),vP)),1.);}`}))
+  m.castShadow=true;return m
 }
 // El convoy: coches, galeras y furgones atascados en el camino de Salvatierra, con lo que la gente fue tirando.
 function convoy(world,mapa){
   const {scene}=world,ruta=new Ruta(mapa.caminos.salvatierra),lista=[],N=3000
-  for(let i=0;i<N;i++){
+  // Separación física de los tiros en coordenadas longitudinal y transversal.
+  const ocupados=new Set()
+  for(let i=0;i<N*7&&lista.length<N;i++){
     const u=Math.pow(r(),1.25),s=330+u*4300,q=ruta.en(s),fila=r()<.45?Math.round(r()*2-1)*3.2:(r()+r()-1)*(150*(1-u)+40),j=(r()-.5)*(Math.abs(fila)>5?1.6:.3)
     const x=q[0]-q[3]*fila,z=q[1]+q[2]*fila;if(Math.hypot((x-25)/300,(z+300)/400)<1)continue
-    lista.push([x,z,Math.atan2(q[2],q[3])+j,1+Math.floor(r()*3)*1,r()])
+    const celda=Math.floor(s/7.8)*200+Math.round(fila/3.45)
+    if(ocupados.has(celda))continue
+    ocupados.add(celda)
+    const ds=Math.floor(s/7.8)*7.8+3.9-s,dv=Math.round(fila/3.45)*3.45-fila
+    lista.push([x+q[2]*ds-q[3]*dv,z+q[3]*ds+q[2]*dv,Math.atan2(q[2],q[3])+j*.36,1+Math.floor(r()*3),r()])
   }
   world.convoy=lista
-  const g0=carro(),tope=world.ligero?260:900,g=new T.InstancedBufferGeometry();for(const k of ['position','normal','datos'])g.setAttribute(k,g0.attributes[k])
+  const g0=carro(),tope=world.ligero?120:340,g=new T.InstancedBufferGeometry();for(const k of ['position','normal','datos'])g.setAttribute(k,g0.attributes[k])
   const a=new T.InstancedBufferAttribute(new Float32Array(tope*4),4),b=new T.InstancedBufferAttribute(new Float32Array(tope),1);a.setUsage(T.DynamicDrawUsage);b.setUsage(T.DynamicDrawUsage);g.setAttribute('iA',a);g.setAttribute('iB',b);g.instanceCount=0
-  const m=new T.Mesh(g,material({side:T.DoubleSide,vertex:GLSL.alt+GLSL.azar+`in vec4 iA;in float iB;in uvec4 datos;out vec3 vP,vN;flat out vec3 vC;
+  const m=new T.Mesh(g,material({side:T.DoubleSide,uniforms:{uHoraCarro:{value:0}},vertex:GLSL.alt+GLSL.azar+`uniform float uHoraCarro;in vec4 iA;in float iB;in uvec4 datos;out vec3 vP,vN,vLocal;flat out vec3 vC;
 void main(){int k=int(datos.z);gl_Position=vec4(2.,2.,2.,1.);if(k>0&&k!=int(iA.w+.5))return;
-  float c=cos(iA.z),s=sin(iA.z);vec3 p=position,n=normal;if(iB>.86){p.xy=vec2(p.y*.9-.6,-p.x*.9+.75);n.xy=vec2(n.y,-n.x);if(p.z>2.)return;}
-  vP=vec3(iA.x,alt(iA.xy),iA.y)+vec3(p.x*c+p.z*s,p.y,-p.x*s+p.z*c);vN=vec3(n.x*c+n.z*s,n.y,-n.x*s+n.z*c);int t=int(datos.x);
+  float c=cos(iA.z),s=sin(iA.z);vec3 p=position,n=normal;if(iB>.94&&uHoraCarro>18.){p.xy=vec2(p.y*.9-.6,-p.x*.9+.75);n.xy=vec2(n.y,-n.x);if(p.z>2.)return;}
+  vLocal=p;vP=vec3(iA.x,alt(iA.xy),iA.y)+vec3(p.x*c+p.z*s,p.y,-p.x*s+p.z*c);vN=vec3(n.x*c+n.z*s,n.y,-n.x*s+n.z*c);int t=int(datos.x);
   vC=t==9?vec3(.17,.10,.05):t==7?mix(vec3(.62,.58,.48),vec3(.45,.42,.36),iB):t==1?(iB<.4?vec3(.20,.05,.04):iB<.7?vec3(.04,.07,.13):vec3(.05,.11,.06)):t==11?mix(vec3(.12,.06,.03),vec3(.25,.14,.07),fract(iB*7.)):t==2?vec3(.42,.33,.16):vec3(.09,.07,.05);
-  gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}`,fragment:GLSL.luz+`in vec3 vP,vN;flat in vec3 vC;void main(){vec3 n=normalize(vN);if(!gl_FrontFacing)n=-n;salida=vec4(revelar(aire(iluminar(vC,n,sombraTerreno(vP.xz)),vP)),1.);}`}))
-  m.frustumCulled=false;scene.add(m)
+  gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}`,fragment:GLSL.luz+GLSL.azar+`in vec3 vP,vN,vLocal;flat in vec3 vC;
+void main(){
+  vec3 n=normalize(vN);
+  float uso=ruido(vLocal.zy*vec2(4.,38.)+vLocal.x*2.);
+  vec3 c=vC*(.71+.46*uso)*mix(.44,1.,smoothstep(.0,.69,vLocal.y));
+  c=iluminar(c,n,sombraTerreno(vP.xz)*sombraLocal(vP));
+  salida=vec4(revelar(aire(c,vP)),1.);
+}`}))
+  m.castShadow=true;m.frustumCulled=false;scene.add(m)
   // De lejos, cada carro es una mancha clara del tamaño justo.
   const pg=new T.BufferGeometry();pg.setAttribute('position',new T.Float32BufferAttribute(lista.flatMap(v=>[v[0],altura(v[0],v[1])+1.2,v[1]]),3));pg.setAttribute('k',new T.Float32BufferAttribute(lista.map(v=>v[4]),1))
-  const pts=new T.Points(pg,material({uniforms:{uAltoP:{value:1000},uFar:{value:0}},vertex:`in float k;uniform float uAltoP,uFar;uniform vec3 uCam;out vec3 vP;flat out float vK;void main(){vP=position;vK=k;float d=distance(uCam,position);gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);gl_PointSize=clamp(uAltoP*3.2/d,1.6,9.);if(d<uFar||d>9000.)gl_Position=vec4(2.,2.,2.,1.);}`,
+  const pts=new T.Points(pg,material({uniforms:{uAltoP:{value:1000},uFar:{value:0}},vertex:`in float k;uniform float uAltoP,uFar;uniform vec3 uCam;out vec3 vP;flat out float vK;void main(){vP=position;vK=k;float d=distance(uCam,position);gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);gl_PointSize=clamp(uAltoP*3.2/d,1.6,9.);if(distance(position.xz,uCam.xz)<=uFar||d>9000.)gl_Position=vec4(2.,2.,2.,1.);}`,
     fragment:GLSL.luz+`in vec3 vP;flat in float vK;void main(){vec3 c=vK<.45?vec3(.5,.46,.38):vK<.8?vec3(.16,.10,.06):vec3(.09,.10,.14);salida=vec4(revelar(aire(iluminar(c,vec3(0.,1.,0.),1.),vP)),1.);}`}))
   pts.frustumCulled=false;scene.add(pts)
   // Equipajes, papeles y ropa por el suelo, a partir de la desbandada.
   const M=world.ligero?1500:7000,qa=[],qb=[];for(let i=0;i<M;i++){const v=lista[Math.floor(r()*lista.length)];qa.push(v[0]+(r()+r()-1)*14,v[1]+(r()+r()-1)*14,r()*6.28,.25+r()*.6);qb.push(r(),18.05+r()*2.2)}
   const q=new T.InstancedBufferGeometry();q.setAttribute('position',new T.Float32BufferAttribute([-.5,0,-.35,.5,0,-.35,.5,0,.35,-.5,0,.35],3));q.setIndex([0,2,1,0,3,2]);q.setAttribute('iA',new T.InstancedBufferAttribute(new Float32Array(qa),4));q.setAttribute('iB',new T.InstancedBufferAttribute(new Float32Array(qb),2));q.instanceCount=M
   const restos=new T.Mesh(q,material({side:T.DoubleSide,uniforms:{uHora:{value:0}},vertex:GLSL.alt+`in vec4 iA;in vec2 iB;uniform float uHora;uniform vec3 uCam;out vec3 vP;flat out float vK;void main(){gl_Position=vec4(2.,2.,2.,1.);if(uHora<iB.y||distance(uCam.xz,iA.xy)>900.)return;float c=cos(iA.z),s=sin(iA.z);vec2 p=vec2(position.x*c-position.z*s,position.x*s+position.z*c)*iA.w*1.6+iA.xy;vP=vec3(p.x,alt(p)+.08+iB.x*.12+position.x*.1*iB.x,p.y);vK=iB.x;gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}`,
-    fragment:GLSL.luz+`in vec3 vP;flat in float vK;void main(){vec3 c=vK<.5?vec3(.68,.64,.54):vK<.7?vec3(.35,.05,.05):vK<.85?vec3(.07,.10,.25):vec3(.5,.36,.10);salida=vec4(revelar(aire(iluminar(c,vec3(0.,1.,0.),sombraTerreno(vP.xz)),vP)),1.);}`}))
+    fragment:GLSL.luz+`in vec3 vP;flat in float vK;void main(){vec3 c=vK<.5?vec3(.68,.64,.54):vK<.7?vec3(.35,.05,.05):vK<.85?vec3(.07,.10,.25):vec3(.5,.36,.10);salida=vec4(revelar(aire(iluminar(c,vec3(0.,1.,0.),sombraTerreno(vP.xz)*sombraLocal(vP)),vP)),1.);}`}))
   restos.frustumCulled=false;scene.add(restos)
   let px=1e9,pz=1e9
   world.cadaCuadro.push(hora=>{
     const c=world.camera.position,cerca=Math.hypot(c.x-1800,c.z+300)<6500;m.visible=pts.visible=cerca;restos.visible=cerca&&hora>18;restos.material.uniforms.uHora.value=hora
     if(!cerca)return
+    m.material.uniforms.uHoraCarro.value=hora
     pts.material.uniforms.uAltoP.value=world.h*world.p/(2*Math.tan(world.camera.fov*Math.PI/360))
     if(Math.hypot(c.x-px,c.z-pz)<18)return;px=c.x;pz=c.z
-    const o=lista.map((v,i)=>[(v[0]-c.x)**2+(v[1]-c.z)**2,i]).sort((a,b)=>a[0]-b[0]),n=Math.min(tope,o.length)
+    const o=lista.map((v,i)=>[(v[0]-c.x)**2+(v[1]-c.z)**2,i]).filter(([d])=>d<220**2).sort((a,b)=>a[0]-b[0]),n=Math.min(tope,o.length)
     for(let i=0;i<n;i++){const v=lista[o[i][1]];a.array.set([v[0],v[1],v[2],v[3]],i*4);b.array[i]=v[4]}
-    pts.material.uniforms.uFar.value=n<o.length?Math.sqrt(o[n-1][0])+c.y-altura(c.x,c.z):1e6
+    pts.material.uniforms.uFar.value=n?Math.sqrt(o[n-1][0]):0
     g.instanceCount=n;a.needsUpdate=b.needsUpdate=true
   })
 }

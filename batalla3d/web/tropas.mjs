@@ -4,7 +4,7 @@ import {GLSL,material,mix,sat,suave,uniforms} from './comun.mjs'
 import {GIROS,PITCH,POSAR,POSTURAS,carro,esJinete,estampas,indiceTipo,infante,jinete,paleta,pieza} from './figuras.mjs'
 import {altura} from './terreno.mjs'
 
-const COLS=8,MUESTRAS=256
+const COLS=8,MUESTRAS=2048
 // Medidas de las formaciones, en metros: hombres por fila, separación lateral, entre filas y desorden.
 const FORMAS={
   C:n=>({f:5,fs:.8,rs:1.25,sc:.35,sigue:1}),                         // columna de camino
@@ -25,6 +25,7 @@ uniform highp sampler2D uEst,uRutas;
 vec4 est(int b,int c){return texelFetch(uEst,ivec2(c,b),0);}
 vec2 ruta(int r,float u){u=clamp(u,0.,${MUESTRAS-1}.);float i=min(floor(u),${MUESTRAS-2}.);return mix(texelFetch(uRutas,ivec2(int(i),r),0).xy,texelFetch(uRutas,ivec2(int(i)+1,r),0).xy,u-i);}
 float hz(float n){return fract(sin(n*12.9898+4.1)*43758.5453);}
+uniform vec4 uTableros[39];
 struct Sitio{vec2 p;vec2 d;float ver;float fila;};
 // fr: (hombres por fila, separación, entre filas, desorden); pos: (lateral, fondo, sigue la ruta, —)
 void puesto(int r,float s,float m,vec4 fr,vec4 pos,vec3 mira,float idx,out vec2 p,out vec2 d){
@@ -34,7 +35,23 @@ void puesto(int r,float s,float m,vec4 fr,vec4 pos,vec3 mira,float idx,out vec2 
   vec2 a=ruta(r,t/m-.35),b=ruta(r,t/m+.35),c=ruta(r,t/m);d=b-a;d=length(d)>1e-3?normalize(d):vec2(0.,1.);
   if(t<0.)c+=d*t;
   if(pos.z<.5){if(mira.z>0.){vec2 e=mix(d,mira.xy,mira.z);d=length(e)>.05?normalize(e):mira.xy;}p=c+d*fon+vec2(-d.y,d.x)*lat;}
-  else p=c+vec2(-d.y,d.x)*lat;
+  else {
+    // Una columna se ciñe al eje del tablero, incluso en los codos del acceso.
+    for(int j=0;j<13;j++){
+      vec4 puente=uTableros[j*3];vec2 rel=c-puente.xy;
+      if(dot(rel,rel)>5000.)continue;
+      vec2 tab=uTableros[j*3+1].xy;
+      float u=dot(rel,puente.zw)-tab.x;
+      float v=dot(rel,vec2(-puente.w,puente.z));
+      if(abs(v)>9.||u< -5.||u>tab.y+5.)continue;
+      float k=smoothstep(-5.,0.,min(u,tab.y-u));
+      vec2 eje=puente.zw*(dot(d,puente.zw)<0.?-1.:1.);
+      c-=vec2(-puente.w,puente.z)*v*k;
+      d=normalize(mix(d,eje,k));lat=mix(lat,clamp(lat,-1.85,1.85),k);
+      break;
+    }
+    p=c+vec2(-d.y,d.x)*lat;
+  }
 }
 Sitio sitio(int b,float idx){
   vec4 e0=est(b,0),e5=est(b,5),e7=est(b,7);Sitio o;vec2 p,d,p2,d2;
@@ -44,7 +61,6 @@ Sitio sitio(int b,float idx){
   o.p=p;o.d=d;o.ver=idx<e5.w?1.:0.;o.fila=floor(idx/max(1.,est(b,1).x));return o;
 }
 // Cota que se pisa: el terreno o, encima del río, el tablero del puente.
-uniform vec4 uTableros[39];
 float piso(vec2 p){
   float y=alt(p);
   for(int i=0;i<13;i++){vec4 a=uTableros[i*3];vec2 q=p-a.xy;if(dot(q,q)>4900.)continue;
@@ -56,9 +72,9 @@ float piso(vec2 p){
 void gesto(int b,float idx,float reloj,out int pose,out float fase){
   int a=int(est(b,0).w+.5);float h=hz(idx*3.1),v=est(b,6).w;
   pose=0;fase=h;float fu=est(b,7).z;
-  if(a==1){pose=1;fase=reloj*v+h*.12;if(fu>.4){float c=fract(reloj*.085+hz(floor(idx/22.)+float(b))*.7+h*.10);if(c<.34)pose=2;}}
+  if(a==1){pose=1;fase=reloj*v*(.98+.04*h)+h*.55;if(fu>.4){float c=fract(reloj*.085+hz(floor(idx/22.)+float(b))*.7+h*.10);if(c<.34)pose=2;}}
   else if(a==4){pose=1;fase=reloj*v*1.45+h;}
-  else if(a==3){pose=3;fase=reloj*v*1.6+h*.7;}
+  else if(a==3){pose=3;fase=reloj*v*1.6+h*.93;}
   else if(a==2){float c=fract(reloj*.085+hz(floor(idx/22.)+float(b))*.7+h*.10);pose=c<.42?2:0;}
 }`
 
@@ -205,7 +221,10 @@ void main(){
   // La silueta vista desde el sol, tendida en el suelo.
   float t=min(length(uSol.xz)/max(uSol.y,.05),9.);vec2 h=-normalize(uSol.xz+1e-5);
   float alza=position.y*2.*R-(R-cy);vec2 q=s.p+der.xz*position.x*R+h*alza*t*(vi==1?.72:1.);
-  vP=vec3(q.x,piso(q)+.06+d*.0012,q.y);vT=vec2(1.-smoothstep(500.,900.,d));`:`
+  // En el borde de un puente, una sombra nunca debe colgar hasta el cauce.
+  float pisoSombra=piso(q);
+  if(abs(pisoSombra-y)>.6)pisoSombra=y;
+  vP=vec3(q.x,pisoSombra+.046+d*.0009,q.y);vT=vec2(1.-smoothstep(500.,900.,d));`:`
   float px=d*uAlto;                         // metros por píxel a esa distancia
   float gr=max(1.,px*4.2/(2.*R));           // nunca menos de unos píxeles de alto
   vec3 arr=normalize(cross(w,der));if(vi==0)arr=normalize(mix(arr,vec3(0.,1.,0.),.8));
@@ -233,7 +252,7 @@ void main(){
     const g=new T.InstancedBufferGeometry();for(const k of ['position','normal','datos'])g.setAttribute(k,geo.attributes[k])
     const a=new T.InstancedBufferAttribute(new Uint16Array(n*2),2);a.gpuType=T.IntType;a.setUsage(T.DynamicDrawUsage);g.setAttribute('quien',a);g.instanceCount=0
     const m=new T.Mesh(g,material({uniforms:comunes,side:T.DoubleSide,vertex:GLSL.alt+TRAMO+POSAR+`
-uniform float uCerca,uReloj;uniform vec3 uCam;in uvec2 quien;out vec3 vP;flat out float vBr;
+uniform float uCerca,uReloj;uniform vec3 uCam;in uvec2 quien;out vec3 vP,vLocal;flat out float vBr,vMetal;
 void main(){
   int b=int(quien.x);float idx=float(quien.y);Sitio s=sitio(b,idx);float y=piso(s.p);
   gl_Position=vec4(2.,2.,2.,1.);if(s.ver<.5||distance(uCam,vec3(s.p.x,y,s.p.y))>=uCerca)return;
@@ -242,12 +261,19 @@ void main(){
   float gi=(hz(idx*4.4)-.5)*(pose==0?.35:.14);mat2 q=giro(gi);p.xz=q*p.xz;n.xz=q*n.xz;
   vec3 zz=vec3(s.d.x,0.,s.d.y),xx=vec3(zz.z,0.,-zz.x);
   vP=vec3(s.p.x,y,s.p.y)+xx*p.x+vec3(0.,p.y,0.)+zz*p.z;vN=xx*n.x+vec3(0.,n.y,0.)+zz*n.z;
-  int r=int(datos.x);vTinte=tono(tipo,r);
+  int r=int(datos.x);vTinte=tono(tipo,r);vLocal=position;vMetal=r==10?1.:0.;
+  if(r==1||r==3||r==8)vTinte*=.79+.29*hz(idx*3.18+float(b));
+  if(r==7)vTinte*=vec3(.92,.885,.8);
   if(r==11){float c=hz(idx*9.1+3.);vTinte=c<.35?vec3(.36,.22,.13):c<.6?vec3(.22,.14,.10):c<.8?vec3(.45,.27,.15):c<.92?vec3(.13,.11,.10):vec3(.62,.60,.57);}
   if(r==0)vTinte*=.86+.28*h;vBr=.9+.2*hz(idx*1.3);
   gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);
-}`,fragment:GLSL.luz+`flat in vec3 vTinte;in vec3 vN,vP;flat in float vBr;void main(){vec3 n=normalize(vN);
-  vec3 c=iluminar(lineal(vTinte)*vBr*1.2,n,sombraTerreno(vP.xz));vec3 v=normalize(uCam-vP);c+=uCielo*pow(1.-max(dot(n,v),0.),4.)*.10;
+}`,fragment:GLSL.luz+`flat in vec3 vTinte;in vec3 vN,vP;in vec3 vLocal;flat in float vBr,vMetal;void main(){vec3 n=normalize(vN);
+  float uso=1.-smoothstep(.07,.62,vLocal.y);
+  float pliegue=sin(vLocal.y*73.+vLocal.z*26.+vBr*6.)*.05;
+  vec3 tela=mix(vTinte,vec3(.255,.19,.12),uso*.48)*(.99+pliegue);
+  vec3 c=iluminar(lineal(tela)*vBr*1.15,n,sombraTerreno(vP.xz)*sombraLocal(vP));vec3 v=normalize(uCam-vP);c+=uCielo*pow(1.-clamp(dot(n,v),0.,1.),4.)*.075;
+  c+=uLuz*pow(max(dot(reflect(-v,n),uSol),0.),36.)*(.018+vMetal*.7);
+  c*=mix(.56,1.,smoothstep(.0,.44,vLocal.y));
   salida=vec4(revelar(aire(c,vP)),1.);}`}))
     m.frustumCulled=false;scene.add(m);return m
   }
@@ -272,7 +298,7 @@ void main(){
   // ---- Banderas ----
   const conBandera=bns.map((b,j)=>[b,j]).filter(([b])=>!b.cañon&&!b.sirve&&b.u.bandera!==undefined)
   const banderas=(()=>{
-    const p=[],uv=[],ix=[],nx=8,ny=4
+    const p=[],uv=[],ix=[],nx=18,ny=7
     for(let j=0;j<=ny;j++)for(let i=0;i<=nx;i++){p.push(i/nx*1.75,1.9+j/ny*1.55,1);uv.push(i/nx,j/ny)}
     for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const a=j*(nx+1)+i;ix.push(a,a+1,a+nx+1,a+1,a+nx+2,a+nx+1)}
     const k=p.length/3;for(const [x,y] of [[-.035,.9],[.035,.9],[.035,3.6],[-.035,3.6]]){p.push(x,y,0);uv.push(0,0)}ix.push(k,k+1,k+2,k,k+2,k+3)
@@ -286,7 +312,7 @@ void main(){
   float d=distance(uCam,vec3(s.p.x,y,s.p.y));gl_Position=vec4(2.,2.,2.,1.);if(s.ver<.5||d>3200.)return;
   float k=1.+smoothstep(80.,1400.,d)*2.2,f=uReloj*4.+float(b)*1.7;
   vec2 w=normalize(uViento+s.d*.3);vec3 q=vec3(0.,position.y*(position.z>.5?1.:1.),0.);
-  if(position.z>.5){float x=position.x;q.xz+=w*x*.93;float o=sin(x*3.6-f)*.16*x+sin(x*6.1-f*1.7+position.y)*.05*x;q.xz+=vec2(-w.y,w.x)*o;q.y-=x*x*.09;vN=vec3(-w.y,.15,w.x)+vec3(w.x,0.,w.y)*cos(x*3.6-f)*.55;}
+  if(position.z>.5){float x=position.x;q.xz+=w*x*.93;float o=sin(x*3.6-f)*.16*x+sin(x*6.1-f*1.7+position.y)*.05*x;q.xz+=vec2(-w.y,w.x)*o;q.y-=x*x*.12+sin(x*5.2-f+position.y*1.1)*.056*x;vN=vec3(-w.y,.15,w.x)+vec3(w.x,0.,w.y)*cos(x*3.6-f)*.55;}
   else{q.xz+=vec2(w.y,-w.x)*position.x;vN=vec3(w.x,0.,w.y);}
   vPalo=1.-position.z;vU=uv;vK=float(quien.z);vP=vec3(s.p.x,y+(k-1.)*.4,s.p.y)+q*k;gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);
 }`,fragment:GLSL.luz+`uniform sampler2D uTela;in vec3 vP,vN;in vec2 vU;flat in float vK,vPalo;void main(){

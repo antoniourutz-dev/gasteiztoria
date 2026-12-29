@@ -7,17 +7,20 @@ import {arboles,mieses,pisar} from './vegetacion.mjs'
 import {tropas} from './tropas.mjs'
 import {caidos,humo} from './humo.mjs'
 import {ordenes} from './ordenes.mjs'
+import {optica} from './optica.mjs'
+import {sombras} from './sombras.mjs'
 import {uniforms} from './comun.mjs'
-export function escenario(canvas){
+export function escenario(canvas,world={}){
   const movil=matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>1&&innerWidth<1100
-  const renderer=new T.WebGLRenderer({canvas,antialias:!movil,powerPreference:'high-performance',stencil:false})
+  const renderer=new T.WebGLRenderer({canvas,antialias:false,powerPreference:'high-performance',stencil:false})
   renderer.outputColorSpace=T.LinearSRGBColorSpace;renderer.toneMapping=T.NoToneMapping;renderer.autoClear=true;renderer.info.autoReset=false
   const scene=new T.Scene(),camera=new T.PerspectiveCamera(38,1,1,90000)
   scene.matrixWorldAutoUpdate=false
-  const world={renderer,scene,camera,ligero:movil,realismo:false,cadaCuadro:[],hora:8,escala:1}
+  Object.assign(world,{renderer,scene,camera,ligero:movil,realismo:world.realismo??false,cadaCuadro:[],hora:8,escala:1})
   world.medida=()=>{
     const w=canvas.clientWidth||innerWidth,h=canvas.clientHeight||innerHeight
-    const p=Math.min(devicePixelRatio||1,movil?1.5:world.realismo?2:1.25)*world.escala
+    const limite=movil?1650000:world.realismo?4800000:2650000
+    const p=Math.min(devicePixelRatio||1,movil?1.65:world.realismo?2:1.25,Math.sqrt(limite/(w*h)))*world.escala
     if(world.w===w&&world.h===h&&world.p===p)return
     Object.assign(world,{w,h,p});renderer.setPixelRatio(p);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()
   }
@@ -30,7 +33,10 @@ export async function mundo(world,base,avance){
   await Promise.all([poblado(world,base,avance),arboles(world,base,avance)]);world.pisado={value:null};mieses(world,world.tierra.general)
   world.tropas=tropas(world,ordenes);humo(world,world.tropas);world.caidos=caidos(world,world.tropas);pisar(world)
   world.cielo=cielo(world);rio(world,mapa.rio)
+  const luzLocal=sombras(world)
+  world.fotograma=optica(world)
   world.dibujar=(hora,reloj)=>{
+    world.segundos=reloj
     const c=world.camera;world.medida()
     const suelo=altura(c.position.x,c.position.z);world.alturaCam=c.position.y-suelo
     c.near=Math.min(18,Math.max(.4,(c.position.y-suelo)*.12));c.far=95000;c.updateProjectionMatrix();c.updateMatrixWorld()
@@ -38,7 +44,7 @@ export async function mundo(world,base,avance){
     world.hora=hora;world.clima=world.cielo(hora);sombrear()
     world.parches=world.tierra.actualizar(c)
     for(const f of world.cadaCuadro)f(hora,reloj)
-    world.renderer.info.reset();world.renderer.render(world.scene,c)
+    world.renderer.info.reset();luzLocal();world.fotograma()
   }
   return world
 }

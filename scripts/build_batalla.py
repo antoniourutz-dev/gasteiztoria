@@ -76,6 +76,7 @@ def page(lang: str, base: str, script: dict, audio: dict) -> str:
     body = (SOURCE / 'pagina.html').read_text().replace('{{fuentes}}', (SOURCE / 'fuentes.html').read_text().strip())
     body = split(body, lang)
     values = {
+        'recursos': base, 'guion': transcript(script, lang),
         'marca': f'<a class="marca" href="{ROUTES["modelos"][lang]}"><img class="gt-logo claro" src="/logo.svg" width="189" height="35" alt="Gasteiztoria">'
                  f'<small class="gt-lugar">← {"Modelos en 3D" if lang == "es" else "3D ereduak"}</small></a>',
         'idioma': f'<a class="idioma" lang="{other}" hreflang="{other}" href="{URL[other]}" aria-label="{label}" title="{label}">{other.upper()}</a>',
@@ -85,7 +86,7 @@ def page(lang: str, base: str, script: dict, audio: dict) -> str:
     note = ('Este navegador no ha podido abrir la escena en 3D. Prueba con otro navegador o activa la aceleración gráfica. Este es el relato completo.'
             if lang == 'es' else
             'Nabigatzaile honek ezin izan du 3Dko eszena ireki. Saiatu beste nabigatzaile batekin edo aktibatu azelerazio grafikoa. Hau da kontakizun osoa.')
-    spare = f'<h1>{h(script["titulo"][lang])}</h1><p>{note}</p>{transcript(script, lang)}'
+    spare = f'<nav>{values["marca"]} {values["idioma"]}</nav><h1>{h(script["titulo"][lang])}</h1><p>{note}</p>{transcript(script, lang)}'
     alternates = '\n'.join(f'<link rel="alternate" hreflang="{l}" href="{ORIGIN}{URL[l]}">' for l in LANGS)
     ld = {'@context': 'https://schema.org', '@graph': [
         {'@type': ['LearningResource', '3DModel'], 'name': TITLE[lang], 'description': SUMMARY[lang], 'url': here, 'inLanguage': lang,
@@ -108,7 +109,7 @@ def page(lang: str, base: str, script: dict, audio: dict) -> str:
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#141c1d">
 <link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icono-180.png"><link rel="icon" href="/favicon.svg">
 <link rel="preload" href="/fonts/newsreader-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="{base}datos/relieve.bin" as="fetch" crossorigin><link rel="preload" href="{base}datos/mapa.json" as="fetch" crossorigin>
+<link rel="preload" href="{base}datos/actos/portada.webp" as="image" fetchpriority="high">
 <link rel="stylesheet" href="/tokens.css"><link rel="stylesheet" href="{base}marco.css"><link rel="stylesheet" href="{base}batalla.css">
 <script src="{base}marco.js"></script><script type="module" src="{base}batalla.js"></script>
 <script type="application/json" id="audios">{json.dumps(audio)}</script>{jsonld_tag(ld)}

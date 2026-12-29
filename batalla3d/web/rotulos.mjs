@@ -26,12 +26,12 @@ export function rotulos(world,capa,eu,elegir){
       const [x,z,s]=r.pos();p.set(x,altura(x,z)+s,z);const d=p.distanceTo(cam.position)
       const alcance=persona?(modo==='todo'?5000:9000):esU?15000:r.peso===0?40000:r.peso===1?(modo==='unidades'?9000:20000):r.peso===2?(modo==='lugares'?11000:6500):(modo==='lugares'?6500:3600)
       if(d>alcance||d<(persona?6:esU?60:90))continue
-      p.project(cam);if(p.z>1||Math.abs(p.x)>.97||p.y<-.93||p.y>.9)continue
+      p.project(cam);if(p.z< -1||p.z>1||Math.abs(p.x)>.97||p.y<-.93||p.y>.9)continue
       const X=(p.x*.5+.5)*W,Y=(-p.y*.5+.5)*H
       cand.push({r,X,Y,d,orden:(persona?0:esU?.6:modo==='lugares'?r.peso*.5:1+r.peso)*3000+d+(r.ver?-900:0)})
     }
-    const q=document.querySelector('#subtitulo.ver');if(q){const b=q.getBoundingClientRect();cajas.push([b.left,b.right,b.top-6,b.bottom])}cajas.push([0,210,0,70],[W-250,W,0,70]);if(modo==='todo')cajas.push([0,W,H-(W<1020&&W>719?170:120),H])
-    cand.sort((a,b)=>a.orden-b.orden);const usados=new Set(),max=estrecho?9:26
+    const q=document.querySelector('#subtitulo.ver');if(q){const b=q.getBoundingClientRect();cajas.push([b.left,b.right,b.top-6,b.bottom])}cajas.push([0,210,0,70],[W-250,W,0,70]);if(modo==='todo'||document.body.classList.contains('despierto'))cajas.push([0,W,H-(W<1020&&W>719?170:120),H])
+    cand.sort((a,b)=>a.orden-b.orden);const usados=new Set(),max=modo==='todo'?(estrecho?9:26):(estrecho?3:7)
     for(const c of cand){
       if(usados.size>=max)break
       const w=c.r.ancho/2+5,x0=c.X-w,x1=c.X+w;if(x0<4||x1>W-4)continue

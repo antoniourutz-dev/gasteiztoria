@@ -143,3 +143,104 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border:0;border-radiu
 }
 @media(max-height:480px){#portada .entrada{display:none}h1{margin-bottom:14px}#subtitulo{bottom:92px;font-size:18px}.panel{bottom:8px;max-height:calc(100dvh - 16px)}#ficha{top:70px}.horas{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Portada y aperturas de capítulo */
+#cartel,#lamina,#fotograma,#ilustracion{position:fixed;inset:0;width:100%;height:100%;object-fit:cover}
+#cartel,#lamina{pointer-events:none}
+#cartel{object-position:68% 50%}
+#lamina{opacity:0;transition:opacity .72s ease-in-out}
+#lamina::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,14,16,.76),rgba(8,14,16,.22) 56%,transparent)}
+.apertura #lamina{opacity:1;transition-duration:.36s}
+#credito{position:fixed;right:max(28px,4vw);bottom:max(28px,6vh);color:#fff7e2;font:500 13px var(--gt-sans);text-shadow:0 1px 5px #000;pointer-events:none}
+.despierto #credito,body:not(.anda) #credito{bottom:123px}
+.apertura :is(#capa,#reloj),[data-fotogramas] :is(#capa,[data-libre],.necesita-3d),body:not([data-modo=portada]) #cartel,[data-modo=portada] #fotograma{display:none}
+[data-modo=portada] #vineta{background:linear-gradient(90deg,rgba(4,12,15,.71),rgba(4,12,15,.36) 44%,transparent 75%),linear-gradient(0deg,rgba(6,13,16,.77),transparent 65%)}
+#portada{left:max(5.8vw,28px);bottom:max(7.5vh,32px);max-width:min(700px,89vw);text-shadow:0 2px 22px #090f13a1}
+#portada h1{font-size:clamp(64px,8.65vw,134px);letter-spacing:-.042em;font-weight:450;line-height:.92}
+#portada h1 em{display:block;color:#f8e4b7;font-style:normal}
+#portada .fecha,#rotulo-capitulo small{color:#f3d9a1;font:650 clamp(12px,1vw,15px)/1.45 var(--gt-sans);letter-spacing:.15em;text-transform:uppercase}
+#portada .fecha{margin-bottom:26px}
+#portada .entrada{font-size:clamp(16px,1.32vw,20px);line-height:1.55;max-width:29em;margin:19px 0 30px;text-wrap:pretty}
+#portada .botones{gap:10px}
+#portada .botones button{min-height:54px;padding-inline:22px;background:#10181891;border-color:#fff8e472;font-size:16px}
+#portada .botones .principal{display:flex;align-items:center;justify-content:center;gap:10px;background:#efd49c;border-color:#efd49c}
+#portada .principal svg{width:21px;height:21px;fill:currentColor}
+#portada .botones button:hover{border-color:var(--oro);background:#19221fc9}
+#portada .botones .principal:hover{background:#ffdf9e}
+#portada .ficha-tecnica,#aviso{font-size:14px;letter-spacing:.025em;margin:16px 0 0;color:#fffbefdb}
+#aviso{max-width:36em;font-size:13px;margin-top:6px;letter-spacing:0}
+#rotulo-capitulo{top:37vh;max-width:min(12em,66vw);font-size:clamp(42px,5.6vw,80px);transition-duration:.45s}
+#rotulo-capitulo small{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+#rotulo-capitulo small::before{content:"";width:54px;height:1px;background:var(--oro)}
+#rotulo-capitulo strong{font-size:inherit;font-weight:450}
+#vineta{background:linear-gradient(180deg,#040b0f8a,transparent 15%,transparent 64%,#030809aa)}
+#subtitulo{width:min(43ch,90vw);font:500 clamp(18px,1.62vw,28px)/1.55 var(--gt-sans);color:white;transition:opacity .14s,bottom .44s;font-variant-numeric:lining-nums}
+#subtitulo span{padding:.12em .42em;background:rgba(5,12,14,.72);box-decoration-break:clone;-webkit-box-decoration-break:clone;border-radius:4px}
+#mandos,#mandos-libre{background:linear-gradient(transparent,rgba(4,12,14,.80))}
+#mandos .fila{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}
+#mandos .fila button{flex:none}
+#mandos .fila .estado{min-width:100px}
+#lista-capitulos button{grid-template-columns:68px 22px 1fr auto;gap:10px;min-height:57px}
+#lista-capitulos img{grid-area:1/1;width:68px;height:42px;border-radius:4px;object-fit:cover}
+#lista-capitulos b{line-height:1.24}
+#lista-capitulos button i{font-style:normal;text-align:center}
+#panel-capitulos{width:min(475px,calc(100vw - 32px));max-height:calc(100dvh - 146px);bottom:116px;background:#101b1af7}
+[data-modo=portada] #panel-capitulos{bottom:max(24px,6vh);max-height:86dvh}
+.leer{padding:10px 0;margin-right:14px;color:var(--oro);text-decoration:underline;text-underline-offset:4px;cursor:pointer;background:none;border:0}
+#panel-texto h2:not(:first-of-type){margin-top:30px;color:var(--oro)}
+#panel-texto p{font-size:18px;line-height:1.6}
+#panel-texto{background:#101b1af7}
+#panel-texto .cerrar,#panel-fuentes .cerrar{position:sticky;float:right;top:0;right:0;background:#101b1a}
+#panel-fuentes h2,#panel-texto h2{margin-right:54px}
+[data-modo=documental] .rotulo b{font-size:14px;font-weight:500;letter-spacing:.01em}
+[data-modo=documental] .rotulo.unidad b{border-radius:0;background:#142121ce;box-shadow:inset 3px 0 var(--rojo)}
+[data-modo=documental] .rotulo.franceses b{box-shadow:inset 3px 0 #83a4e4}
+[data-modo=documental] .rotulo.ciudad b{font-size:21px}
+@media(max-width:850px){
+  #portada{max-width:calc(100vw - 40px);left:20px;bottom:max(4vh,24px)}
+  #portada .entrada{max-width:27em}
+  #portada h1{font-size:clamp(48px,12vw,80px)}
+  #portada .botones{max-width:510px}
+  #portada .botones button{flex:1 1 auto;padding-inline:13px;min-height:48px;font-size:15px}
+  #portada .botones .principal{flex-basis:100%}
+  #portada .fecha{letter-spacing:.09em;margin-bottom:16px}
+  #portada .entrada{margin:12px 0 18px;font-size:16px;line-height:1.45}
+  #portada .ficha-tecnica{margin-top:12px;font-size:13px}
+  #cartel{object-position:81% center}
+  [data-modo=portada] #vineta{background:linear-gradient(#040a0f75,transparent 19%,#050d1177 40%,#050e11f7 92%)}
+  #rotulo-capitulo{max-width:calc(100vw - 42px);left:21px;top:34vh;font-size:clamp(32px,9vw,54px)}
+  #panel-capitulos,[data-modo=portada] #panel-capitulos{left:10px;bottom:10px;width:calc(100vw - 20px);max-height:85dvh;padding:18px}
+  #lista-capitulos button{grid-template-columns:56px 18px 1fr auto;gap:6px}
+  #lista-capitulos img{width:56px;height:36px}
+  #mandos .fila button{padding-inline:10px;font-size:14px}
+  #mandos #completa,#mandos .corto:not([hidden]){display:inline-grid!important;place-items:center}
+  #mandos .fila .estado{max-width:30vw;min-width:88px}
+  #mandos .fila{gap:4px}
+  #panel-texto .cerrar,#panel-fuentes .cerrar{top:-8px}
+}
+@media(max-aspect-ratio:3/4){
+  #ilustracion{object-position:65% center}
+  #fotograma{object-fit:contain;top:8%;height:70%}
+  [data-fotogramas] body{background:#101818}
+  [data-fotogramas] #subtitulo{bottom:20vh}
+  [data-fotogramas] .anda:not(.despierto) #subtitulo{bottom:15vh}
+  #reloj small{display:none}
+}
+@media(max-height:600px){
+  #portada{bottom:16px;top:74px;padding-bottom:8px;overflow-y:auto;scrollbar-width:thin;align-content:end}
+  #portada h1{font-size:clamp(34px,10.5vh,56px);margin-bottom:14px}
+  #portada .entrada,#portada .ficha-tecnica{display:none}
+  #portada .fecha{margin-bottom:10px;font-size:11px}
+  #portada .botones{max-width:none;gap:6px}
+  #portada .botones button,#portada .botones .principal{min-height:42px;font-size:14px;padding:7px 12px;flex:0 1 auto}
+  #portada .principal svg{width:15px}
+  #aviso{font-size:12px}
+  #rotulo-capitulo{top:28vh;font-size:clamp(25px,9vh,48px)}
+  #rotulo-capitulo small{margin-bottom:6px;font-size:11px}
+  #credito{font-size:11px}
+  #subtitulo{font-size:16px;bottom:99px;width:min(61ch,91vw)}
+  .anda:not(.despierto)[data-modo=documental] #subtitulo{bottom:18px}
+  #reloj small{display:none}
+  #mandos{padding-bottom:6px}
+}
+@media(prefers-reduced-motion:reduce){#lamina,#rotulo-capitulo,#subtitulo{transition:none!important}}

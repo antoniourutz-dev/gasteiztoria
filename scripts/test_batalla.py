@@ -3,6 +3,7 @@ from html.parser import HTMLParser
 import json
 from pathlib import Path
 import re
+import subprocess
 import tempfile
 import unittest
 
@@ -56,6 +57,46 @@ class Batalla(unittest.TestCase):
                 self.assertTrue((self.out / url.lstrip('/')).is_file(), url)
         code = (self.out / self.base.strip('/') / 'batalla.js').read_text()
         self.assertNotRegex(code, r'new Function\(|\beval\(')
+
+    def test_imagenes_de_todos_los_planos(self):
+        datos = self.out / self.base.strip('/') / 'datos'
+        imagenes = [datos / 'actos' / 'portada.webp']
+        for c in self.script['capitulos']:
+            imagenes.append(datos / 'actos' / (c['id'] + '.webp'))
+            for p in c['planos']:
+                imagenes.append(datos / 'planos' / (p['id'] + '.webp'))
+                if 'inserto' in p:
+                    imagenes.append(datos / 'actos' / (p['inserto'] + '.webp'))
+        for imagen in imagenes:
+            with self.subTest(imagen=imagen.name):
+                data = imagen.read_bytes()
+                self.assertEqual(data[:4] + data[8:12], b'RIFFWEBP')
+                self.assertEqual(int.from_bytes(data[4:8], 'little') + 8, len(data))
+
+    def test_subtitulos_integros_y_sin_solapamientos(self):
+        bundle = self.out / 'pelicula.cjs'
+        subprocess.run([b.MODULES / '.bin/esbuild', b.SOURCE / 'web/pelicula.mjs',
+                        '--bundle', '--platform=node', '--format=cjs', '--log-level=error',
+                        f'--alias:three={b.MODULES}/three', f'--alias:suncalc={b.MODULES}/suncalc',
+                        f'--outfile={bundle}'], check=True)
+        code = """
+            const {pelicula} = require(process.argv[1])
+            const guion = require(process.argv[2])
+            const assert = require('node:assert/strict')
+            const es = pelicula(guion, 'es'), eu = pelicula(guion, 'eu')
+            assert.equal(es.total, eu.total)
+            for (const [lang, film] of [['es', es], ['eu', eu]]) {
+                for (const p of film.planos) {
+                    assert.equal(p.textos.map(t => t.x).join(' '), p[lang], p.id)
+                    let fin = p.intro
+                    for (const {x, a, b} of p.textos) {
+                        assert.ok(x.length <= 80 && fin <= a && a < b && b <= p.dur, p.id)
+                        fin = b
+                    }
+                }
+            }
+        """
+        subprocess.run(['node', '-e', code, bundle, b.SOURCE / 'guion.json'], check=True)
 
     def test_duracion_de_un_mp3(self):
         # 100 tramas MPEG-1 capa III a 128 kb/s y 44.100 Hz: 2,61 s.

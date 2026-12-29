@@ -86,14 +86,22 @@ void main(){
     c=mix(c,texture(uMapa,u,3.2).rgb,.62*(1.-smoothstep(120.,900.,d)));
     vec3 a=texture(uGrano,vP.xz*.11).rgb,b=texture(uGrano,vP.xz*.017+.37).rgb;
     float m=(a.r-.5)*1.1*(1.-smoothstep(20.,160.,d))+(b.r-.5)*.8;
-    c*=1.+m*k*.85;
+    vec2 veta=vec2(vP.x*.42+vP.z*.21,vP.z*.22-vP.x*.12);
+    float hierba=ruido(veta*.58)*.6+ruido(veta*1.35)*.4;
+    float surco=sin(veta.x*10.+2.*b.g+hierba)*.07*(1.-smoothstep(20.,95.,d));
+    c*=1.+(m*.60+(hierba-.5)*.51+surco)*k;
     c=mix(c,c*vec3(.93,1.05,.86),(b.g-.5)*k);
     n.xz+=(vec2(a.r,a.b)-.5)*.5*k*(1.-smoothstep(15.,120.,d));n=normalize(n);
   }
-  c=lineal(c);c=mix(vec3(dot(c,vec3(.3,.6,.1))),c,.94);
+  c=lineal(c);c=mix(vec3(dot(c,vec3(.3,.6,.1))),c,.96);
+  float tierra=ruido(vP.xz*.012+.5*ruido(vP.xz*.035));
+  c*=mix(vec3(.69,.71,.64),vec3(.94,.95,.92),tierra);
+  // Moderar las zonas casi negras y los claros del negativo aéreo.
+  c=mix(c,vec3(.16,.18,.092),(.34*(1.-smoothstep(.035,.18,c.g))+.15*smoothstep(.33,.51,c.g))*(1.-smoothstep(600.,1800.,d)));
+  c*=mix(.72,1.,smoothstep(.82,1.,n.y));
   float nube=smoothstep(.35,.75,ruido(vP.xz*.00042+uReloj*vec2(.004,-.002))*.65+ruido(vP.xz*.0013+uReloj*vec2(.008,-.004))*.35);
   c=mix(vec3(dot(c,vec3(.3,.5,.2))),c,.84);
-  c=iluminar(c,n,sombraTerreno(vP.xz)*mix(1.,.62,nube));
+  c=iluminar(c,n,sombraTerreno(vP.xz)*sombraLocal(vP)*mix(1.,.47,nube));
   salida=vec4(revelar(aire(c,vP)),1.);
 }`})
   // Una malla por tesela de 4.096 m, para que cada una use su imagen.
@@ -176,7 +184,7 @@ function horizonte(raw){
     fragment:GLSL.luz+GLSL.azar+`in vec3 vP,vN;void main(){
     vec3 n=normalize(vN);float r=ruido(vP.xz*.004)*.6+ruido(vP.xz*.013)*.4,m=smoothstep(60.,260.,vP.y+r*120.);
     vec3 campo=mix(vec3(.30,.29,.13),vec3(.19,.25,.09),smoothstep(.35,.6,ruido(vP.xz*.0021)*.5+r*.5));
-    vec3 c=mix(campo,mix(vec3(.05,.085,.03),vec3(.12,.15,.06),r),max(m,smoothstep(.97,.9,n.y)));
+    vec3 c=mix(campo,mix(vec3(.05,.085,.03),vec3(.12,.15,.06),r),max(m,1.-smoothstep(.9,.97,n.y)));
     c=mix(c,vec3(.34,.33,.29),smoothstep(500.,900.,vP.y)*.6);
     salida=vec4(revelar(aire(iluminar(c,n,1.),vP)),1.);}`}))
   m.frustumCulled=false;return m

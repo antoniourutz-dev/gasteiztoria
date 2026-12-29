@@ -2,15 +2,26 @@
 import {altura} from './terreno.mjs'
 import {mix,sat,suave} from './comun.mjs'
 import {Ruta} from './tropas.mjs'
-const frases=t=>t.match(/[^.!?]+(?:\d\.[^.!?]*)*[.!?]+(?=\s|$)/g)?.map(s=>s.trim())??[t]
+// Dividir solo en una frontera de frase. Conservar íntegros «80.000» y «71. erregimentuko».
+export function frases(texto){
+  return texto.split(/(?<=[.!?])\s+(?=[¿¡«0-9A-ZÁÉÍÓÚÑ])/u).flatMap(x=>{
+    if(x.length<=80)return [x]
+    const cortes=[...x.matchAll(/ /g)].map(m=>m.index).filter(i=>i>20&&i<x.length-20)
+    const coste=i=>Math.abs(i-x.length/2)-(/[,;]$/.test(x.slice(0,i))?18:0)
+    const i=cortes.sort((a,b)=>coste(a)-coste(b))[0]
+    return i?[x.slice(0,i),x.slice(i+1)]:[x]
+  })
+}
 export function pelicula(guion,lengua,audios={},world){
   const planos=[];let t=0
   guion.capitulos.forEach((c,ci)=>c.planos.forEach((p,pi)=>{
     // La duración es la misma en los dos idiomas: manda el texto más largo o, cuando exista, la locución.
-    const lee=l=>2.6+p[l].length/13.6,dur=Math.max(lee('es'),lee('eu'),(audios[p.id]??0)+1.2)
-    const f=frases(p[lengua]),n=f.reduce((s,x)=>s+x.length+18,0);let a=.5
-    const textos=f.map(x=>{const d=(dur-1)*(x.length+18)/n,r={x,a,b:a+d-.12};a+=d;return r})
-    planos.push({...p,cap:ci,primero:pi===0,ini:t,dur,textos});t+=dur
+    const intro=pi===0?3.2:0
+    const lee=l=>Math.max(10.2,2.4+p[l].length/13.6)
+    const dur=intro+Math.max(lee('es'),lee('eu'),(audios[p.id]??0)+1.2)
+    const f=frases(p[lengua]),n=f.reduce((s,x)=>s+x.length+18,0);let a=.5+intro
+    const textos=f.map(x=>{const d=(dur-1-intro)*(x.length+18)/n,r={x,a,b:a+d-.12};a+=d;return r})
+    planos.push({...p,cap:ci,primero:pi===0,ini:t,dur,intro,textos});t+=dur
   }))
   const capitulos=guion.capitulos.map((c,i)=>({id:c.id,nombre:c.nombre[lengua],ini:planos.find(p=>p.cap===i).ini}))
   capitulos.forEach((c,i)=>c.fin=capitulos[i+1]?.ini??t)
@@ -30,17 +41,24 @@ export function pelicula(guion,lengua,audios={},world){
   const fijas=p=>p.fijas??=p.camara.map((c,i)=>fija(c,p.hora[i]))
   function camara(p,s,camera,quieta){
     // Arranca y frena con suavidad, sin llegar a pararse del todo.
-    const q=sat(s/p.dur),e=mix(q,suave(q),.45),[A,B]=fijas(p),[f0,f1]=p.fov??[40,40]
+    const q=sat((s-p.intro)/(p.dur-p.intro)),e=quieta?.48:mix(q,suave(q),.64),[A,B]=fijas(p),[f0,f1]=p.fov??[40,40]
     const x=mix(A[0],B[0],e),z=mix(A[1],B[1],e),h=mix(A[2],B[2],e)
     let y=mix(altura(A[0],A[1])+A[2],altura(B[0],B[1])+B[2],e),suelo=-1e9
     for(const [a,b] of [[0,0],[9,0],[-9,0],[0,9],[0,-9]])suelo=Math.max(suelo,altura(x+a,z+b))
     y=Math.max(y,suelo+Math.min(h*.6,Math.min(A[2],B[2])*.75)+.6)
     const ax=mix(A[3],B[3],e),az=mix(A[4],B[4],e),ay=mix(altura(A[3],A[4])+A[5],altura(B[3],B[4])+B[5],e)
-    const m=quieta?0:Math.min(1,18/(h+6))*.0032,r=s*.9+p.ini
+    const m=quieta?0:Math.min(1,18/(h+6))*.00082,r=s*.63+p.ini
     camera.position.set(x,y,z);const L=Math.hypot(ax-x,ay-y,az-z)
     v[0]=ax+L*m*(Math.sin(r*1.7)+.6*Math.sin(r*2.9+1));v[1]=ay+L*m*(Math.sin(r*2.1+2)+.5*Math.sin(r*3.7));v[2]=az+L*m*Math.sin(r*1.3+4)
-    camera.fov=mix(f0,f1,e)*(camera.aspect<1?1.35:1);camera.lookAt(...v)
+    const focal=mix(f0,f1,e),vertical=1+Math.min(.52,Math.max(0,1.28-camera.aspect)*.69)
+    // El cañón de la derecha saldría del encuadre vertical en la batería de Júndiz.
+    if(p.encuadreVertical){
+      const offset=sat((1.13-camera.aspect)/.55)*mix(...p.encuadreVertical,e)
+      v[0]-=(az-z)*offset;v[2]+=(ax-x)*offset
+    }
+    camera.fov=Math.min(71,focal*vertical);camera.lookAt(...v)
+    camera.userData.foco=p.foco?mix(...p.foco,e):0
     return h
   }
-  return {fijas,planos,capitulos,total:t,en,camara,hora:(p,s)=>mix(p.hora[0],p.hora[1],sat(s/p.dur))}
+  return {fijas,planos,capitulos,total:t,en,camara,hora:(p,s)=>mix(p.hora[0],p.hora[1],sat((s-p.intro)/(p.dur-p.intro)))}
 }
