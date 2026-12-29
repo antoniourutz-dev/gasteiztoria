@@ -20,8 +20,24 @@ export function sombras(world){
     const copia=new T.Mesh(origen.geometry,sombra);copia.frustumCulled=false
     esc.add(copia);objetos.push([origen,copia])
   }
+  // Mapa propio para la tropa de alrededor: se mueve, así que se rehace en cada imagen.
+  const nt=world.realismo?2048:1536,rtT=new T.WebGLRenderTarget(nt,nt,{depthTexture:new T.DepthTexture(nt,nt)}),luzT=new T.OrthographicCamera(-1,1,1,-1,.1,400),escT=new T.Scene();escT.add(...world.tropas.proyecta)
+  const tropa=()=>{
+    const hay=world.cercanos>0&&u.uSol.value.y>.03,c=world.tropas.comunes
+    c.uSinSombra.value=hay?c.uCerca.value:0;if(!hay){u.uPasoTropa.value=0;return}
+    const R=c.uCerca.value,r=Math.min(R*.62+3,34);camera.getWorldDirection(direccion);direccion.y=0;direccion.normalize()
+    const p=r*2/nt;centro.copy(camera.position).addScaledVector(direccion,r*.8);centro.y=altura(centro.x,centro.z)
+    luzT.left=luzT.bottom=-r;luzT.right=luzT.top=r;luzT.position.copy(centro).addScaledVector(u.uSol.value,200);luzT.lookAt(centro);luzT.updateMatrixWorld()
+    // Avanza a saltos de un punto entero para que los bordes no tiemblen.
+    const q=centro.clone().applyMatrix4(luzT.matrixWorldInverse),o=new T.Vector3(0,0,0).applyMatrix4(luzT.matrixWorldInverse),fx=o.x-Math.round(o.x/p)*p,fy=o.y-Math.round(o.y/p)*p
+    luzT.left+=fx;luzT.right+=fx;luzT.top+=fy;luzT.bottom+=fy;luzT.updateProjectionMatrix()
+    u.uVistaTropa.value.multiplyMatrices(luzT.projectionMatrix,luzT.matrixWorldInverse);u.uPasoTropa.value=p
+    renderer.setRenderTarget(rtT);try{renderer.render(escT,luzT)}finally{renderer.setRenderTarget(null)}
+    u.uProfTropa.value=rtT.depthTexture
+  }
   let radio=0
   return ()=>{
+    tropa()
     if(world.escala<.72||world.alturaCam>1100||u.uSol.value.y<.025){
       u.uPasoSol.value=0;radio=0;return
     }

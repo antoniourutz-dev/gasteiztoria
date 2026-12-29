@@ -80,7 +80,7 @@ export function caidos(world,tr){
   const m=new T.Mesh(g,material({side:T.DoubleSide,uniforms:{uAtlas:{value:at.color},uHora:{value:0},uAltoK:tr.comunes.uAlto},vertex:GLSL.alt+`in vec4 iA;in vec2 iB;uniform float uHora,uAltoK;uniform vec3 uCam;out vec2 vU;out vec3 vP;
 void main(){gl_Position=vec4(2.,2.,2.,1.);float d=distance(uCam.xz,iA.xy);if(uHora<iA.z||d>3500.)return;float c=cos(iA.w),s=sin(iA.w),R=max(1.28,d*uAltoK*1.5);vec2 p=vec2(position.x*c-position.z*s,position.x*s+position.z*c)*R+iA.xy;
   vP=vec3(p.x,alt(p)+.16+d*.0012,p.y);vU=(vec2(iB.x,${NOMBRES.length*2}.)+vec2(position.x*.48+.5,.5-position.z*.48))/vec2(${at.cols}.,${at.filas}.);gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}`,
-    fragment:GLSL.luz+`uniform sampler2D uAtlas;in vec2 vU;in vec3 vP;void main(){vec4 c=texture(uAtlas,vU);if(c.a<.25)discard;salida=vec4(revelar(aire(iluminar(lineal(c.rgb/c.a)*.7,vec3(0.,1.,0.),sombraTerreno(vP.xz)),vP)),1.);}`}))
+    fragment:GLSL.luz+`uniform sampler2D uAtlas;in vec2 vU;in vec3 vP;void main(){vec4 c=texture(uAtlas,vU);if(c.a<.25)discard;salida=vec4(revelar(aire(iluminar(pow(c.rgb/c.a,vec3(2.))*.85,vec3(0.,1.,0.),sombraTerreno(vP.xz)),vP)),1.);}`}))
   m.frustumCulled=false;m.renderOrder=2;world.scene.add(m);world.cadaCuadro.push(h=>{m.material.uniforms.uHora.value=h})
   return datos
 }

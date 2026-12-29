@@ -1,14 +1,11 @@
-// Soldados, jinetes y cañones, modelados por piezas y vestidos con una paleta por uniforme.
+// Soldados y caballos con esqueleto, cañones y carros, vestidos con una paleta por uniforme.
 // La misma figura sirve para la tropa cercana en 3D y para las estampas con que se dibuja la lejana.
 import * as T from 'three'
-import {GLSL,material} from './comun.mjs'
+import {material} from './comun.mjs'
 
 // Ranuras de color: piel, casaca, vueltas, pantalón, calzado, tocado, plumero, correaje, mochila, madera, acero, caballo, crin, mantilla, falda
 const P={piel:0,casaca:1,vueltas:2,pantalon:3,bota:4,tocado:5,plumero:6,correaje:7,mochila:8,madera:9,acero:10,caballo:11,crin:12,mantilla:13,falda:14}
-// Piezas que solo lleva quien le toca
-const S={siempre:0,chaco:1,sombrero:2,colbac:3,casco:4,bicornio:5,gorra:6,falda:11,hombro:20,punteria:21,sable:22,enganche:30}
-const TOCADO={chaco:1,sombrero:2,colbac:3,casco:4,bicornio:5,gorra:6}
-
+const S={enganche:30}
 class Taller{
   constructor(){this.p=[];this.n=[];this.d=[]}
   tri(a,b,c,na,nb,nc,s,h,z){this.p.push(...a,...b,...c);this.n.push(...na,...nb,...nc);for(let i=0;i<3;i++)this.d.push(s,h,z,0)}
@@ -40,85 +37,6 @@ class Taller{
     g.setAttribute('position',new T.BufferAttribute(new Float32Array(this.p),3));g.setAttribute('normal',new T.BufferAttribute(Int8Array.from(this.n,v=>Math.round(v*127)),3,true))
     const d=new T.BufferAttribute(Uint8Array.from(this.d),4,false);d.gpuType=T.IntType;g.setAttribute('datos',d);return g
   }
-}
-function busto(t,y=0,z=0,hb=0){ // de la cintura arriba; `y` es la altura de la cintura
-  t.tubo([0,y,z],[0,y+.30,z],.155,.185,P.casaca,hb,0,8,false,.72).tubo([0,y+.30,z],[0,y+.52,z],.185,.13,P.casaca,hb,0,8,true,.74)
-  t.tubo([0,y+.50,z],[0,y+.57,z],.082,.078,P.vueltas,hb,0,6,false)
-  t.bola(0,y+.67,z+.012,.098,P.piel,4,0,1.18,1.05)
-  // Perfil bajo la visera, patillas, orejas, cuello y charreteras.
-  t.tubo([0,y+.61,z+.045],[0,y+.69,z+.049],.068,.081,P.piel,4,0,8,true,.81)
-  t.caja(0,y+.65,z+.108,.024,.044,.026,P.piel,4,0,{tw:.6,dz:-.016})
-  t.caja(0,y+.625,z+.111,.046,.006,.003,P.madera,4)
-  t.tubo([0,y+.61,z-.032],[0,y+.73,z-.03],.085,.102,P.madera,4,0,8,false,.82)
-  for(const k of [-1,1]){
-    t.caja(.089*k,y+.64,z+.01,.018,.048,.03,P.piel,4)
-    t.caja(.038*k,y+.681,z+.104,.036,.009,.006,P.crin,4)
-    t.caja(.087*k,y+.64,z+.052,.014,.078,.026,P.madera,4)
-    t.tubo([.102*k,y+.47,z],[.205*k,y+.47,z],.05,.068,P.casaca,hb,0,6,true,1.3)
-    t.caja(.17*k,y+.515,z,.116,.016,.082,P.vueltas,hb)
-  }
-  // Tocados
-  const c=y+.72
-  t.tubo([0,c,z],[0,c+.21,z],.108,.125,P.tocado,4,S.chaco,8).caja(0,c,z+.13,.17,.012,.09,P.bota,4,S.chaco).caja(0,c+.05,z+.118,.075,.095,.012,P.acero,4,S.chaco).tubo([0,c+.2,z+.1],[0,c+.37,z+.1],.028,.015,P.plumero,4,S.chaco,5)
-  t.tubo([0,c+.01,z],[0,c+.03,z],.19,.19,P.tocado,4,S.sombrero,8).tubo([0,c+.03,z],[0,c+.17,z],.105,.09,P.tocado,4,S.sombrero,7).tubo([0,c+.03,z],[0,c+.065,z],.108,.106,P.plumero,4,S.sombrero,7,false)
-  t.tubo([0,c-.02,z],[0,c+.17,z],.125,.155,P.tocado,4,S.colbac,8,false).bola(0,c+.18,z,.155,P.tocado,4,S.colbac,.75).tubo([.13,c+.05,z],[.15,c+.36,z],.028,.015,P.plumero,4,S.colbac,5)
-  t.tubo([0,c-.02,z],[0,c+.13,z],.115,.085,P.tocado,4,S.casco,8).caja(0,c+.09,z-.01,.035,.12,.25,P.acero,4,S.casco,{tf:.8}).tubo([0,c+.17,z-.1],[0,c-.17,z-.17],.045,.02,P.crin,4,S.casco,5).caja(0,c-.01,z+.13,.15,.012,.07,P.tocado,4,S.casco)
-  t.caja(0,c-.01,z,.44,.19,.09,P.tocado,4,S.bicornio,{tw:.35,tf:.7}).tubo([0,c+.1,z+.05],[0,c+.25,z+.03],.03,.015,P.plumero,4,S.bicornio,5)
-  t.tubo([0,c-.01,z],[0,c+.05,z],.11,.12,P.plumero,4,S.gorra,8,false).bola(0,c+.12,z,.135,P.tocado,4,S.gorra,.95).tubo([.1,c+.06,z],[.17,c+.27,z-.03],.05,.03,P.tocado,4,S.gorra,5)
-}
-export function infante(){
-  const t=new Taller()
-  for(const [k,h] of [[-1,1],[1,2]]){
-    t.tubo([k*.085,.92,0],[k*.09,.48,.015],.088,.066,P.pantalon,h,0,6,false).tubo([k*.09,.48,.015],[k*.09,.1,-.01],.062,.05,P.pantalon,h,0,6,false).caja(k*.09,0,.045,.095,.11,.25,P.bota,h,0,{tf:.6,dz:-.05})
-  }
-  t.tubo([0,.55,0],[0,.97,0],.235,.165,P.falda,0,S.falda,9,false,.85)
-  // Faldones
-  t.caja(0,.66,-.11,.24,.32,.05,P.casaca,0,0,{tw:1.15}).caja(0,.66,-.137,.10,.2,.008,P.vueltas,0,0)
-  busto(t,.92)
-  // Correaje cruzado, mochila, manta y cartuchera
-  for(const k of [-1,1])t.caja(k*.055,1.0,.128,.045,.40,.02,P.correaje,0,0,{dx:-k*.17,giro:0})
-  t.caja(0,1.12,-.215,.31,.30,.15,P.mochila,0,0,{tw:.95}).tubo([-.18,1.47,-.21],[.18,1.47,-.21],.062,.062,P.vueltas,0,0,6).caja(.12,.80,-.17,.21,.14,.075,P.bota,0,0)
-  for(const k of [-1,1]){
-    t.caja(k*.092,1.11,-.292,.026,.338,.013,P.correaje)
-    t.tubo([k*.093-.015,1.47,-.21],[k*.093+.015,1.47,-.21],.066,.066,P.bota,0,0,7,false)
-    t.caja(k*.09,.093,-.012,.12,.19,.125,P.bota,k<0?1:2,0,{tw:1.04})
-  }
-  t.caja(0,.965,.13,.294,.048,.023,P.correaje)
-  t.caja(0,.962,.145,.061,.055,.01,P.acero)
-  // Arma al hombro izquierdo
-  t.tubo([-.21,1.40,0],[-.25,1.13,.04],.058,.05,P.casaca,3,S.hombro,6,false).tubo([-.25,1.13,.04],[-.17,.97,.17],.05,.042,P.casaca,3,S.hombro,6,false).bola(-.17,.96,.18,.045,P.piel,3,S.hombro)
-  t.tubo([.21,1.40,0],[.27,1.12,-.02],.058,.05,P.casaca,5,S.hombro,6,false).tubo([.27,1.12,-.02],[.26,.86,.04],.05,.04,P.casaca,5,S.hombro,6,false).bola(.26,.83,.05,.045,P.piel,5,S.hombro)
-  t.tubo([-.17,.93,.15],[-.15,1.32,.06],.032,.024,P.madera,3,S.hombro,5).tubo([-.15,1.32,.06],[-.10,2.0,-.10],.022,.014,P.madera,3,S.hombro,5).tubo([-.10,2.0,-.10],[-.075,2.36,-.18],.013,.004,P.acero,3,S.hombro,4)
-  // Encarando
-  t.tubo([-.2,1.42,.02],[-.12,1.38,.33],.058,.05,P.casaca,3,S.punteria,6,false).tubo([-.12,1.38,.33],[.06,1.43,.55],.05,.04,P.casaca,3,S.punteria,6,false)
-  t.tubo([.2,1.42,0],[.30,1.33,.2],.058,.05,P.casaca,3,S.punteria,6,false).tubo([.30,1.33,.2],[.12,1.42,.26],.05,.04,P.casaca,3,S.punteria,6,false)
-  t.tubo([.13,1.40,.06],[.10,1.50,.42],.036,.024,P.madera,3,S.punteria,5).tubo([.10,1.50,.42],[.06,1.53,1.18],.022,.013,P.madera,3,S.punteria,5).tubo([.06,1.53,1.18],[.05,1.54,1.55],.012,.004,P.acero,3,S.punteria,4)
-  return t.geometria()
-}
-function caballo(t,z=0){
-  t.tubo([0,1.17,z-.72],[0,1.13,z+.1],.27,.265,P.caballo,0,0,9,true,1.08).tubo([0,1.13,z+.1],[0,1.17,z+.62],.265,.24,P.caballo,0,0,9,true,1.15)
-  t.bola(0,1.21,z-.68,.29,P.caballo,0,0,1).bola(0,1.18,z+.60,.255,P.caballo,0,0,1.1)
-  t.tubo([0,1.20,z+.60],[0,1.66,z+1.06],.225,.13,P.caballo,9,0,7,false).tubo([0,1.72,z+1.0],[0,1.42,z+1.44],.125,.07,P.caballo,9,0,6)
-  for(const k of [-1,1]){
-    t.caja(k*.113,1.645,z+1.157,.018,.035,.038,P.crin,9)
-    t.tubo([k*.112,1.77,z+1.04],[k*.09,1.5,z+1.4],.014,.016,P.bota,9,0,4,false)
-    t.tubo([k*.09,1.5,z+1.4],[k*.2,1.59,z+.25],.012,.008,P.madera,9,0,4,false)
-  }
-  t.tubo([0,1.46,z+1.39],[0,1.49,z+1.35],.094,.103,P.bota,9,0,7,false)
-  t.caja(-.06,1.80,z+1.0,.035,.12,.03,P.caballo,9,0,{tw:.2}).caja(.06,1.80,z+1.0,.035,.12,.03,P.caballo,9,0,{tw:.2}).caja(0,1.34,z+.58,.035,.46,.17,P.crin,9,0,{dz:.36,tf:.8})
-  t.tubo([0,1.36,z-.93],[0,.62,z-1.12],.07,.025,P.crin,0,0,5)
-  for(const [x,q,h] of [[-.14,.56,5],[.14,.56,6],[-.15,-.7,7],[.15,-.7,8]])t.tubo([x,1.06,z+q],[x,.55,z+q+(q>0?.02:-.06)],.098,.052,P.caballo,h,0,6,false).tubo([x,.55,z+q+(q>0?.02:-.06)],[x,.08,z+q],.045,.036,P.crin,h,0,5,false).tubo([x,.09,z+q],[x,0,z+q+.03],.05,.062,P.bota,h,0,6)
-}
-export function jinete(){
-  const t=new Taller();caballo(t)
-  t.caja(0,1.28,-.22,.62,.17,.72,P.mantilla,0,0,{tw:.45}).tubo([-.28,1.42,-.5],[.28,1.42,-.5],.09,.09,P.mochila,0,0,6)
-  for(const k of [-1,1])t.tubo([k*.12,1.46,-.12],[k*.31,1.22,.2],.10,.08,P.pantalon,0,0,6,false).tubo([k*.31,1.22,.2],[k*.33,.80,.1],.075,.062,P.bota,0,0,6,false).caja(k*.33,.72,.16,.09,.09,.24,P.bota)
-  busto(t,1.42,-.1)
-  for(const k of [-1,1])t.caja(k*.05,1.5,.025,.04,.38,.02,P.correaje,0,0,{dx:-k*.15})
-  t.tubo([-.21,1.90,-.1],[-.23,1.63,.02],.058,.05,P.casaca,0,0,6,false).tubo([-.23,1.63,.02],[-.05,1.56,.26],.05,.04,P.casaca,0,0,6,false)
-  t.tubo([.21,1.90,-.1],[.30,1.65,-.08],.058,.05,P.casaca,0,S.hombro,6,false).tubo([.30,1.65,-.08],[.28,1.58,.18],.05,.04,P.casaca,0,S.hombro,6,false).tubo([.28,1.58,.18],[.24,2.38,-.02],.012,.006,P.acero,0,S.hombro,4)
-  t.tubo([.21,1.90,-.1],[.30,2.02,.2],.058,.05,P.casaca,0,S.punteria,6,false).tubo([.30,2.02,.2],[.27,2.16,.46],.05,.04,P.casaca,0,S.punteria,6,false).tubo([.27,2.16,.46],[.22,2.52,1.12],.014,.006,P.acero,0,S.punteria,4)
-  return t.geometria()
 }
 export function pieza(){
   const t=new Taller()
@@ -157,122 +75,177 @@ export function carro(){
     t.tubo([x,1.15,2.35],[x,1.12,3.75],.25,.24,P.caballo,0,0,6).tubo([x,1.2,3.75],[x,1.75,4.15],.16,.1,P.caballo,0,0,5).tubo([x,1.78,4.1],[x,1.5,4.45],.1,.06,P.caballo,0,0,5);for(const z of [2.4,3.7])for(const k of [-.1,.1])t.tubo([x+k,1.0,z],[x+k,0,z],.075,.045,P.caballo,0,0,4,false)}
   return t.geometria()
 }
+// ---- Figuras con esqueleto: mallas, huesos y movimientos de datos/figuras ----
+export async function cargar(base,leer,avance,lado){
+  const imagen=async(n,nitida)=>{
+    const r=await fetch(base+'figuras/'+n+'.webp');if(!r.ok)throw Error(n+' '+r.status)
+    const i=await createImageBitmap(await r.blob(),{premultiplyAlpha:'none',colorSpaceConversion:'none'});avance?.()
+    const t=new T.Texture(i);t.flipY=false;t.colorSpace=T.NoColorSpace;t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter;t.anisotropy=nitida;t.needsUpdate=true;return t
+  }
+  const [raw,n,d,m,pelo]=await Promise.all([leer(base+'figuras/figuras.bin',avance),imagen('figura-n',4),imagen('figura-d',4),imagen('figura-m',4),imagen('caballo',4)])
+  const buf=raw.buffer.slice(raw.byteOffset,raw.byteOffset+raw.byteLength),L=new DataView(buf).getUint32(0,true),ind=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,4,L))),o=4+L
+  const mallas={},huesos={},clips={}
+  for(const [k,v] of Object.entries(ind.mallas)){
+    const g=()=>{
+      const g=new T.InstancedBufferGeometry(),h=new T.BufferAttribute(new Uint8Array(buf,o+v.h,v.n*4),4);h.gpuType=T.IntType
+      g.setAttribute('pos',new T.BufferAttribute(new Int16Array(buf,o+v.p,v.n*4),4,true));g.setAttribute('nor',new T.BufferAttribute(new Int8Array(buf,o+v.q,v.n*4),4,true))
+      g.setAttribute('mapa',new T.BufferAttribute(new Uint16Array(buf,o+v.u,v.n*2),2,true));g.setAttribute('hueso',h);g.setIndex(new T.BufferAttribute(new Uint16Array(buf,o+v.i,v.t*3),1));g.instanceCount=0;return g
+    }
+    const primera=g();mallas[k]=()=>{const q=new T.InstancedBufferGeometry();q.setIndex(primera.index);for(const a of ['pos','nor','mapa','hueso'])q.setAttribute(a,primera.attributes[a]);q.instanceCount=0;return q}
+  }
+  for(const [k,v] of Object.entries(ind.clips)){
+    const t=new T.DataTexture(new Uint16Array(buf,o+v.o,v.filas*60*4),60,v.filas,T.RGBAFormat,T.HalfFloatType);t.minFilter=t.magFilter=T.NearestFilter;t.needsUpdate=true
+    huesos[k]=t;clips[k]=v.lista
+  }
+  return {mallas,huesos,clips,uniforms:{uFn:{value:n},uFd:{value:d},uFm:{value:m},uPelo:{value:pelo}}}
+}
 // ---- Uniformes ----
-const lin=['#d9a882']
-const U=(tocado,o)=>({tocado,piel:'#d3a07a',casaca:'#8e2a26',vueltas:'#d8c88a',pantalon:'#8d8c88',bota:'#1f1b19',sombrero:'#1d1c1f',plumero:'#e8e6dc',correaje:'#e9e6da',mochila:'#3a3029',madera:'#5b3b22',acero:'#c9c8c0',caballo:'#5a3a24',crin:'#1f1814',mantilla:'#2a3a66',falda:'#2f4a34',...o})
+// Piezas: 1 chacó británico · 2 sombrero · 3 colbac · 4 casco · 5 bicornio · 6 gorra escocesa · 7 chacó francés · 11 falda · 12 equipo · 13 británico · 14 mosquete · 15 bigote · 16 faldones · 17 sable · 18 patillas
+const INF=[12,14,16,18],BRI=[1,13,...INF],FRA=[7,15,...INF]
+const U=(lleva,o)=>({lleva,piel:'#c99a78',casaca:'#8e2a26',vueltas:'#d8c88a',pantalon:'#85837d',bota:'#1d1a18',sombrero:'#1a191b',plumero:'#d9d4c8',correaje:'#d3cdbb',mochila:'#26221e',madera:'#5a3420',acero:'#a5a5a2',laton:'#b48a3c',falda:'#29402f',manta:'#77777a',ojo:'#d8d2c8',solapa:'#d2ccba',lona:'#b8ad92',caballo:'#5a3a24',crin:'#1a1412',mantilla:'#2a3a66',arreos:'#2a1a12',...o})
+const F={mochila:'#6b4a30',manta:'#8b8072',franja:1}
 export const TIPOS={
-  linea:U('chaco',{casaca:'#a32c27',vueltas:'#d9c46a',pantalon:'#8f8f8c'}),
-  linea2:U('chaco',{casaca:'#a32c27',vueltas:'#39523a',pantalon:'#a19c92'}),
-  escocesa:U('gorra',{casaca:'#a32c27',vueltas:'#e0c24e',plumero:'#c8c0b0',sombrero:'#17171a',faldilla:1}),
-  rifles:U('chaco',{casaca:'#2b4030',vueltas:'#141a16',pantalon:'#2f4234',correaje:'#1a1a1a',plumero:'#2f6b3a'}),
-  kgl:U('chaco',{casaca:'#a32c27',vueltas:'#27386b',pantalon:'#8b8d90'}),
-  portuguesa:U('chaco',{casaca:'#2c4a80',vueltas:'#c23b31',pantalon:'#d9d5c8'}),
-  cazadores:U('chaco',{casaca:'#6b4a2c',vueltas:'#22313f',pantalon:'#6b4c30',correaje:'#22201d',plumero:'#3d7a42'}),
-  espanola:U('chaco',{casaca:'#3a5688',vueltas:'#b7352c',pantalon:'#cfcabc',plumero:'#c0392b'}),
-  longa:U('sombrero',{casaca:'#6a4e33',vueltas:'#a8342a',pantalon:'#53463a',sombrero:'#26221f',plumero:'#b03026',correaje:'#7a5a38'}),
-  francesa:U('chaco',{casaca:'#26355f',vueltas:'#b8322b',pantalon:'#e4dfd0',plumero:'#c23a30',mochila:'#8a6a48'}),
-  capote:U('chaco',{casaca:'#8c7f6c',vueltas:'#b8322b',pantalon:'#a89a84',plumero:'#3e7a46',mochila:'#8a6a48'}),
-  ligera:U('chaco',{casaca:'#24335a',vueltas:'#c8ab4a',pantalon:'#24335a',plumero:'#3e7a46',mochila:'#8a6a48'}),
-  guardia:U('colbac',{casaca:'#26355f',vueltas:'#c23a30',pantalon:'#f0ebdc',sombrero:'#1b1613',plumero:'#c23a30',mochila:'#8a6a48'}),
-  josefina:U('chaco',{casaca:'#7a4b2a',vueltas:'#7a9ac0',pantalon:'#e0d9c6',plumero:'#c23a30'}),
-  artBrit:U('chaco',{casaca:'#26365c',vueltas:'#b8322b',pantalon:'#8f8f8c'}),
-  artFra:U('chaco',{casaca:'#1e2a4c',vueltas:'#c23a30',pantalon:'#1e2a4c',plumero:'#c23a30'}),
-  paisano:U('sombrero',{casaca:'#4a3b2e',vueltas:'#c9b48a',pantalon:'#2f2a26',plumero:'#3a3029',correaje:'#4a3b2e',mochila:'#7a5f40'}),
-  husar:U('colbac',{caballeria:1,casaca:'#28407c',vueltas:'#e6dfc8',pantalon:'#8f9196',sombrero:'#33241a',plumero:'#e8e6dc',mantilla:'#28407c'}),
-  dragonLig:U('chaco',{caballeria:1,casaca:'#28407c',vueltas:'#c9a94a',pantalon:'#8f9196',mantilla:'#28407c'}),
-  dragonPes:U('casco',{caballeria:1,casaca:'#a32c27',vueltas:'#27386b',pantalon:'#8f9196',sombrero:'#1d1c1f',acero:'#c9a24a',mantilla:'#7a2622'}),
-  cabPort:U('chaco',{caballeria:1,casaca:'#2c4a80',vueltas:'#d9d5c8',pantalon:'#d9d5c8',mantilla:'#2c4a80'}),
-  dragonFra:U('casco',{caballeria:1,casaca:'#2f5a3c',vueltas:'#c23a30',pantalon:'#e4dfd0',sombrero:'#c39a45',acero:'#c9a24a',mantilla:'#2f5a3c'}),
-  cazadorFra:U('chaco',{caballeria:1,casaca:'#33613f',vueltas:'#d8b24a',pantalon:'#33613f',mantilla:'#33613f'}),
-  mayorBrit:U('bicornio',{caballeria:1,casaca:'#4c5568',vueltas:'#c9b98a',pantalon:'#d9d5c8',plumero:'#1d1c1f',mantilla:'#a32c27',caballo:'#6a3d22'}),
-  mayorFra:U('bicornio',{caballeria:1,casaca:'#26355f',vueltas:'#d8b24a',pantalon:'#f0ebdc',plumero:'#e8e6dc',mantilla:'#7a2622',caballo:'#b8b0a2'})
+  linea:U(BRI,{casaca:'#9c2a24',vueltas:'#c8b058'}),
+  linea2:U(BRI,{casaca:'#9c2a24',vueltas:'#34503a',pantalon:'#8c877c'}),
+  escocesa:U([6,11,13,...INF],{casaca:'#9c2a24',vueltas:'#d0b04a',plumero:'#b9b0a0',sombrero:'#141416',faldilla:1}),
+  rifles:U(BRI,{casaca:'#26392b',vueltas:'#12160f',pantalon:'#2a3c2f',correaje:'#1a1a1a',plumero:'#2f6b3a',solapa:'#141812',laton:'#8c8c88'}),
+  kgl:U(BRI,{casaca:'#9c2a24',vueltas:'#27386b'}),
+  portuguesa:U(BRI,{casaca:'#2a4474',vueltas:'#b0362d',pantalon:'#c9c4b4',solapa:'#2a4474'}),
+  cazadores:U(BRI,{casaca:'#61442a',vueltas:'#22313f',pantalon:'#61462e',correaje:'#22201d',plumero:'#3d7a42',solapa:'#61442a'}),
+  espanola:U(BRI,{casaca:'#35507f',vueltas:'#a83229',pantalon:'#c2bdae',plumero:'#b0382b',solapa:'#35507f'}),
+  longa:U([2,...INF],{casaca:'#5f462e',vueltas:'#98302a',pantalon:'#4d4135',sombrero:'#26221f',plumero:'#a02c26',correaje:'#6d5032',solapa:'#5f462e'}),
+  francesa:U(FRA,{casaca:'#25345c',vueltas:'#a52f28',pantalon:'#cfc8b6',plumero:'#a83026',...F}),
+  capote:U(FRA,{casaca:'#7f7361',vueltas:'#8f7f68',pantalon:'#9a8d78',plumero:'#3a7042',...F,solapa:'#7f7361'}),
+  ligera:U(FRA,{casaca:'#24335a',vueltas:'#a83a2c',pantalon:'#24335a',plumero:'#3e7a46',...F,solapa:'#24335a'}),
+  guardia:U([3,15,...INF],{casaca:'#25345c',vueltas:'#a83026',pantalon:'#d6d0bf',sombrero:'#17120f',plumero:'#a83026',...F}),
+  josefina:U(FRA,{casaca:'#6b4226',vueltas:'#6e8cb0',pantalon:'#cbc4b2',plumero:'#a83026',...F,solapa:'#6e8cb0'}),
+  artBrit:U([1,16,18],{casaca:'#26365c',vueltas:'#a5302a'}),
+  artFra:U([7,15,16,18],{casaca:'#1e2a4c',vueltas:'#a83026',pantalon:'#1e2a4c',plumero:'#a83026',...F,solapa:'#1e2a4c'}),
+  paisano:U([2,18],{casaca:'#44372b',vueltas:'#44372b',pantalon:'#2f2a26',plumero:'#3a3029',laton:'#3a3029',solapa:'#44372b'}),
+  husar:U([3,15,17],{caballeria:1,casaca:'#28407c',vueltas:'#d6cfb8',sombrero:'#33241a',mantilla:'#28407c'}),
+  dragonLig:U([1,17,18],{caballeria:1,casaca:'#28407c',vueltas:'#c0a048',mantilla:'#28407c',franja:1,solapa:'#c0a048'}),
+  dragonPes:U([4,17,18],{caballeria:1,casaca:'#9c2a24',vueltas:'#27386b',sombrero:'#1d1c1f',mantilla:'#7a2622'}),
+  cabPort:U([1,17,18],{caballeria:1,casaca:'#2a4474',vueltas:'#c9c4b4',pantalon:'#c9c4b4',mantilla:'#2a4474',solapa:'#2a4474'}),
+  dragonFra:U([4,15,17],{caballeria:1,casaca:'#2c5438',vueltas:'#a83026',pantalon:'#cfc8b6',sombrero:'#a8883c',mantilla:'#2c5438',franja:1,solapa:'#a83026'}),
+  cazadorFra:U([7,15,17],{caballeria:1,casaca:'#2f5a3a',vueltas:'#c8a444',pantalon:'#2f5a3a',mantilla:'#2f5a3a',franja:1,solapa:'#2f5a3a'}),
+  mayorBrit:U([5,16,17,18],{caballeria:1,casaca:'#465064',vueltas:'#465064',pantalon:'#c9c4b4',plumero:'#1d1c1f',mantilla:'#9c2a24',caballo:'#6a3d22',solapa:'#465064'}),
+  mayorFra:U([5,16,17,18],{caballeria:1,casaca:'#25345c',vueltas:'#c8a444',pantalon:'#d6d0bf',plumero:'#d9d4c8',mantilla:'#7a2622',caballo:'#a8a094',franja:1})
 }
 export const NOMBRES=Object.keys(TIPOS)
 export const indiceTipo=n=>{const i=NOMBRES.indexOf(n);if(i<0)throw Error('Tipo desconocido '+n);return i}
 export const esJinete=n=>!!TIPOS[n].caballeria
+// Marcas de cada tipo que consulta la tarjeta gráfica junto a sus piezas.
+const MONTA=1<<24,FALDA=1<<25,FRANJA=1<<26,DESARMADO=1<<27
+export const mascaras=NOMBRES.map(n=>{const t=TIPOS[n];return [0,...t.lleva].reduce((s,p)=>s|1<<p,0)|(t.caballeria?MONTA:0)|(t.faldilla?FALDA:0)|(t.franja?FRANJA:0)|(t.lleva.includes(14)||t.caballeria?0:DESARMADO)})
 export function paleta(){
-  const d=new Uint8Array(16*NOMBRES.length*4),claves=['piel','casaca','vueltas','pantalon','bota','sombrero','plumero','correaje','mochila','madera','acero','caballo','crin','mantilla','falda']
+  const d=new Uint8Array(32*NOMBRES.length*4),claves=['piel','casaca','vueltas','pantalon','bota','sombrero','plumero','correaje','mochila','madera','acero','laton','falda','manta','ojo','solapa','lona','caballo','crin','mantilla','arreos']
   NOMBRES.forEach((n,j)=>{
-    const t=TIPOS[n];claves.forEach((c,i)=>{const v=parseInt(t[c].slice(1),16);d.set([v>>16,v>>8&255,v&255,255],(j*16+i)*4)})
-    d.set([TOCADO[t.tocado]*8,t.faldilla?255:0,t.caballeria?255:0,255],(j*16+15)*4)
+    const t=TIPOS[n];claves.forEach((c,i)=>{const v=parseInt(t[c].slice(1),16);d.set([v>>16,v>>8&255,v&255,255],(j*32+i)*4)})
   })
-  const x=new T.DataTexture(d,16,NOMBRES.length,T.RGBAFormat);x.minFilter=x.magFilter=T.NearestFilter;x.needsUpdate=true;return x
+  const x=new T.DataTexture(d,32,NOMBRES.length,T.RGBAFormat);x.minFilter=x.magFilter=T.NearestFilter;x.needsUpdate=true;return x
 }
-// ---- Movimiento de la figura, común a estampas y tropa cercana ----
-// pose: 0 quieto, 1 marcha, 2 encara, 3 carga. fase: vueltas del paso.
+const CLIPS=['hombro','descanso','marcha','marcha2','avance','carga','huida','fuego','rodilla','cae','suelto','anda','ataca','jinete','jinetePaso','jineteGalope'],AIRES=['quieto','paso','galope']
+export const CLIP=Object.fromEntries(CLIPS.map((c,i)=>[c,i]))
+export const TIPO=`
+uniform highp sampler2D uPaleta;uniform highp int uMasc[${NOMBRES.length}];
+bool es(int tipo,int marca){return (uMasc[tipo]&marca)!=0;}
+const int MONTA=${MONTA},FALDA=${FALDA},FRANJA=${FRANJA},DESARMADO=${DESARMADO};`
+// Dobla la figura según el fotograma del movimiento: dos huesos por punto y mezcla entre fotogramas.
 export const POSAR=`
-in uvec4 datos;
-uniform highp sampler2D uPaleta;
-flat out vec3 vTinte;out vec3 vN;
-vec3 tono(int tipo,int ranura){return texelFetch(uPaleta,ivec2(ranura,tipo),0).rgb;}
-mat2 giro(float a){float c=cos(a),s=sin(a);return mat2(c,s,-s,c);}
-vec3 posar(int tipo,int pose,float fase,inout vec3 n){
-  vec3 p=position;int hueso=int(datos.y),pieza=int(datos.z);vec4 meta=texelFetch(uPaleta,ivec2(15,tipo),0);
-  int tocado=int(meta.r*255./8.+.5);bool falda=meta.g>.5,monta=meta.b>.5;
-  bool apunta=pose>=2;
-  if(pieza>0&&pieza<10&&pieza!=tocado)return vec3(0.);
-  if(tipo==${indiceTipo('paisano')}&&(int(datos.x)==9&&hueso==3||int(datos.x)==10||int(datos.x)==8))return vec3(0.);
-  // Los artilleros sirven la pieza sin fusil.
-  if((tipo==${indiceTipo('artBrit')}||tipo==${indiceTipo('artFra')})&&(pieza==20||pieza==21)&&(int(datos.x)==${P.madera}||int(datos.x)==${P.acero}))return vec3(0.);
-  if(pieza==11&&!falda)return vec3(0.);
-  if(pieza==20&&apunta)return vec3(0.);if(pieza==21&&!apunta)return vec3(0.);
-  float f=fase*6.28318;
-  bool anda=pose==1||pose==3;
-  if(monta){
-    if(anda){
-      float amp=pose==3?.55:.40,y=1.05,a=0.;
-      if(hueso==5)a=sin(f);if(hueso==6)a=sin(f+(pose==3?.6:3.14));if(hueso==7)a=sin(f+(pose==3?2.9:3.14));if(hueso==8)a=sin(f+(pose==3?3.5:0.));
-      if(hueso>=5&&hueso<=8){float z0=hueso<7?.56:-.7;vec2 q=vec2(p.z-z0,p.y-y);mat2 r=giro(a*amp*(p.y<.55?1.35:1.));q=r*q;p.z=q.x+z0;p.y=q.y+y;n.zy=r*n.zy;}
-      p.y+=abs(sin(f))*(pose==3?.13:.03);if(hueso==9)p.z+=sin(f)*.03;
+in vec4 pos,nor;in vec2 mapa;in uvec4 hueso;
+uniform highp sampler2D uHuesos;
+void doblar(vec4 clip,float cuadro,out vec3 p,out mat3 giro){
+  float q=clip.w>.5?mod(cuadro,clip.y):clamp(cuadro,0.,clip.y-1.);float k0=floor(q),f=q-k0,k1=clip.w>.5?mod(k0+1.,clip.y):min(k0+1.,clip.y-1.);
+  int a=int(clip.x+k0+.5),b=int(clip.x+k1+.5),h=int(hueso.x)*3;float w=float(hueso.z)/255.;
+  vec4 r[3];
+  for(int i=0;i<3;i++)r[i]=mix(texelFetch(uHuesos,ivec2(h+i,a),0),texelFetch(uHuesos,ivec2(h+i,b),0),f);
+  if(w<.99){h=int(hueso.y)*3;for(int i=0;i<3;i++)r[i]=mix(mix(texelFetch(uHuesos,ivec2(h+i,a),0),texelFetch(uHuesos,ivec2(h+i,b),0),f),r[i],w);}
+  vec4 o=vec4(pos.xyz*3.2767,1.);p=vec3(dot(r[0],o),dot(r[1],o),dot(r[2],o));
+  giro=transpose(mat3(r[0].xyz,r[1].xyz,r[2].xyz));
+}
+int ranura(){return int(pos.w*32767.+.5);}
+// ¿Lleva esta pieza? Bigotes y patillas, solo algunos.
+bool lleva(int tipo,float azar){int z=int(hueso.w);return z==0||(uMasc[tipo]&(1<<z))!=0&&(z!=15&&z!=18||azar<.55);}`
+// Color, relieve y brillo de cada punto del uniforme.
+export const VESTIR=`
+uniform highp sampler2D uPaleta;uniform sampler2D uFn,uFd,uFm,uPelo;uniform highp int uMasc[${NOMBRES.length}];
+flat in ivec2 vQue;flat in vec4 vAzar;in vec2 vMapa;in vec4 vCuerpo; // tipo y ranura; azares; posición en reposo y oclusión
+vec3 tinte(int c){vec3 k=texelFetch(uPaleta,ivec2(c,vQue.x),0).rgb;return k*k*(k*.305306+.682171)+k*.012523;}
+float rz(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
+void vestir(out vec3 c,out float brillo,out float metal){
+  int s=vQue.y,m=uMasc[vQue.x];c=tinte(s);metal=0.;brillo=.12;
+  if(s>=17){
+    if(s==17){
+      vec3 t=texture(uPelo,vMapa).rgb;t*=t;float l=dot(t,vec3(.5,.4,.1))/.055,a=vAzar.x;
+      vec3 capa=a<.34?vec3(.115,.045,.019):a<.58?vec3(.040,.017,.010):a<.80?vec3(.17,.066,.024):a<.93?vec3(.014,.011,.010):vec3(.30,.28,.25);
+      if(vQue.x>=${NOMBRES.length-2})capa=c;
+      float extremo=smoothstep(.62,.22,vCuerpo.y)*step(a,.93);c=capa*mix(1.,.32,extremo)*(.35+.65*min(l,3.));if(l>5.)c=mix(c,vec3(.42,.37,.30),.8);brillo=.38;
+    }else if(s==18){c=mix(c,vec3(.24,.22,.19),step(.93,vAzar.x));c*=.55+.9*rz(floor(vMapa*vec2(46.,1.)+vCuerpo.z*6.));brillo=.30;}
+    else if(s==19){c=mix(c,tinte(2),step(.6,vMapa.x));c*=.9+.2*rz(floor(vCuerpo.xz*90.));}
+    else brillo=.3;
+    return;
+  }
+  vec3 d=texture(uFd,vMapa).rgb,p=texture(uFm,vec2(vMapa.x*.5+((m&FRANJA_)!=0?.5:0.),vMapa.y)).rgb;
+  brillo=d.g;
+  if(s==0){
+    c*=mix(vec3(.80,.72,.66),vec3(1.12,1.06,1.),vAzar.y);
+    vec3 pelo=vAzar.z<.45?vec3(.030,.016,.009):vAzar.z<.75?vec3(.075,.036,.016):vAzar.z<.9?vec3(.012,.009,.008):vec3(.16,.13,.10);
+    c=mix(c,vec3(.36,.105,.065),p.g*.75);c=mix(c,c*vec3(.55,.50,.48),p.b*(.4+vAzar.w));c=mix(c,pelo,p.r);
+    c*=mix(vec3(1.),vec3(.45,.40,.36),.55*smoothstep(.35,.75,rz(floor(vCuerpo.xy*vec2(31.,37.))+vAzar.xy*50.)*.4+vAzar.w*.5)); // pólvora
+  }else if(s==14)c=mix(c,vec3(.035,.022,.014),p.r);
+  else{
+    if(s==3){
+      if((m&${FALDA})!=0){if(vCuerpo.y<.47){float q=fract(vCuerpo.y*17.+vCuerpo.x*13.),r=fract(vCuerpo.y*17.-vCuerpo.x*13.);c=mix(vec3(.55,.5,.42),vec3(.35,.04,.03),step(.5,q)*.5+step(.5,r)*.5);}else if(vCuerpo.y<.70)c=tinte(0);}
+      else if((m&${MONTA})!=0&&vCuerpo.y<.47){c=tinte(4);brillo=.4;}
     }
-  }else{
-    if(anda&&(hueso==1||hueso==2)){float a=sin(f+(hueso==2?3.14159:0.))*(pose==3?.75:.46);vec2 q=vec2(p.z,p.y-.92);mat2 r=giro(a);q=r*q;if(p.y<.5)q.x-=max(0.,-cos(f+(hueso==2?3.14159:0.)))*.10;p.z=q.x;p.y=q.y+.92;n.zy=r*n.zy;}
-    if(anda&&hueso==5){float a=-sin(f)*.35;vec2 q=vec2(p.z,p.y-1.4);mat2 r=giro(a);q=r*q;p.z=q.x;p.y=q.y+1.4;}
-    if(anda){p.y+=abs(cos(f))*.035-.02;if(p.y>.92)p.z+=(p.y-.92)*(pose==3?.18:.05);}
-    if(pose==2){if(hueso==2)p.z-=(.92-p.y)*.30;if(hueso==1)p.z+=(.92-p.y)*.22;}
+    float lana=s==1||s==3||s==2?1.:0.;c*=1.+lana*(vAzar.y-.5)*.36;
+    c=mix(c,tinte(2),p.g);c=mix(c,tinte(15),p.b);c=mix(c,tinte(11),p.r);metal=p.r*.9;
+    if(s==10||s==11||s==5&&(m&16)!=0&&dot(c,vec3(1.))>.2){metal=.9;brillo=.55;}
   }
-  // Diferencias de postura y ligeros cambios de mirada entre miembros de una fila.
-  if(hueso==4){
-    mat2 r=giro(.12*sin(fase*2.7)+(anda?.034*sin(f):0.));
-    float z=monta?-.1:0.;p.xz=r*(p.xz-vec2(0.,z))+vec2(0.,z);n.xz=r*n.xz;
-  }
-  return p;
-}`
+  c*=d.r*2.;
+  float polvo=clamp(d.b*1.1+smoothstep(.55,.05,vCuerpo.y)*.35,0.,1.)*(.35+.6*vAzar.w);c=mix(c,vec3(.115,.078,.044),polvo*.75);brillo*=1.-polvo*.7;metal*=1.-polvo*.6;
+}`.replace('FRANJA_',String(FRANJA))
+export const listaClips=f=>{const v=(l,o)=>o.map(k=>{const c=l[k];return new T.Vector4(c[0],c[1],c[2],c[3])});return {uClips:{value:v(f.clips.sol,CLIPS)},uAires:{value:v(f.clips.cab,AIRES)}}}
 // ---- Estampas ----
-// Cada tipo ocupa una fila: 4 posturas × 16 vistas (8 giros × 2 inclinaciones). La última zona guarda a los caídos.
-export const PITCH=[.16,.82],GIROS=8,POSTURAS=4
-export function estampas(renderer,geos,pal,lado){
-  const n=NOMBRES.length,cols=GIROS*PITCH.length*POSTURAS/2,filas=n*2+2,w=cols*lado,h=filas*lado
+// Cada tipo ocupa dos filas: 6 posturas × 16 vistas (8 giros × 2 inclinaciones). La última zona guarda a los caídos.
+const CAIDO=-.52
+export const PITCH=[.16,.82],GIROS=8,POSTURAS=6
+export function estampas(renderer,f,pal,lado){
+  const n=NOMBRES.length,cols=GIROS*PITCH.length*POSTURAS/2,filas=n*2+1,w=cols*lado,h=filas*lado
   const rt=new T.WebGLRenderTarget(w,h,{count:2,format:T.RGBAFormat,type:T.UnsignedByteType,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter,magFilter:T.LinearFilter})
-  const m=material({side:T.DoubleSide,uniforms:{uPaleta:{value:pal},uTipo:{value:0},uPose:{value:0},uFase:{value:0},uCae:{value:0}},
-    vertex:POSAR+`uniform int uTipo,uPose;uniform float uFase,uCae;
-void main(){vec3 n=normal,p=posar(uTipo,uPose,uFase,n);
-  if(uCae>.5){p=vec3(p.x,.18-p.z*.6,p.y-.95);n=vec3(n.x,-n.z,n.y);}
-  int s=int(datos.x);vTinte=tono(uTipo,s);vN=n;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`,
-    fragment:`flat in vec3 vTinte;in vec3 vN;layout(location=1) out vec4 normal2;uniform highp mat4 viewMatrix2;
-void main(){salida=vec4(vTinte,1.);vec3 n=normalize(vN);if(!gl_FrontFacing)n=n;normal2=vec4(n*.5+.5,1.);}`.replace('uniform highp mat4 viewMatrix2;','')})
-  const esc=new T.Scene(),cam=new T.OrthographicCamera(-1,1,1,-1,.1,20),malla=new T.Mesh(geos.infante,m);malla.frustumCulled=false;esc.add(malla)
+  const u={uPaleta:{value:pal},uMasc:{value:mascaras},uTipo:{value:0},uCuadro:{value:0},...f.uniforms}
+  const hace=(k)=>material({side:T.DoubleSide,uniforms:{...u,uHuesos:{value:f.huesos[k]},uClip:{value:new T.Vector4()}},
+    vertex:TIPO+POSAR+`uniform int uTipo;uniform vec4 uClip;uniform float uCuadro;flat out ivec2 vQue;flat out vec4 vAzar;out vec2 vMapa;out vec4 vCuerpo;out vec3 vN;
+void main(){gl_Position=vec4(2.,2.,2.,1.);if(!lleva(uTipo,.3))return;vec3 p;mat3 g;doblar(uClip,uCuadro,p,g);vN=g*nor.xyz;vQue=ivec2(uTipo,ranura());vAzar=vec4(.2,.5,.3,.3);vMapa=mapa;vCuerpo=vec4(pos.xyz*3.2767,nor.w);
+  gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`,
+    fragment:VESTIR+`in vec3 vN;layout(location=1) out vec4 normal2;
+void main(){vec3 c;float b,m;vestir(c,b,m);c*=mix(.55,1.,vCuerpo.w)*(1.+m*.4);c=sqrt(clamp(c,0.,1.));salida=vec4(c,1.);normal2=vec4(normalize(vN)*.5+.5,1.);}`})
+  const esc=new T.Scene(),cam=new T.OrthographicCamera(-1,1,1,-1,.1,20)
+  const pon=k=>{const g=f.mallas[k+'2']();g.instanceCount=1;const m=new T.Mesh(g,hace(k));m.frustumCulled=false;esc.add(m);return m},sol=pon('sol'),cab=pon('cab'),L=f.clips
   const antes=renderer.getClearColor(new T.Color()).clone(),alfa=renderer.getClearAlpha(),auto=renderer.autoClear
-  geos.infante.instanceCount=geos.jinete.instanceCount=1
   renderer.setClearColor(0,0);renderer.setRenderTarget(rt);renderer.clear();renderer.autoClear=false
-  // No reconstruir las pirámides de las dos texturas por cada una de las 1.500 vistas.
+  // No reconstruir las pirámides de las dos texturas por cada una de las vistas.
   for(const t of rt.textures)t.generateMipmaps=false
-  const celda=(c,f)=>{rt.viewport.set(c*lado,f*lado,lado,lado);rt.scissor.set(c*lado,f*lado,lado,lado);rt.scissorTest=true;renderer.setRenderTarget(rt)}
+  const celda=(c,q)=>{rt.viewport.set(c*lado,q*lado,lado,lado);rt.scissor.set(c*lado,q*lado,lado,lado);rt.scissorTest=true;renderer.setRenderTarget(rt)}
+  const pose=(nombre,aire,q)=>{sol.material.uniforms.uClip.value.set(...L.sol[nombre]);cab.visible=!!aire;if(aire)cab.material.uniforms.uClip.value.set(...L.cab[aire]);sol.material.uniforms.uCuadro=cab.material.uniforms.uCuadro=u.uCuadro;u.uCuadro.value=q}
+  for(const m of [sol,cab])for(const k of ['uTipo','uCuadro'])m.material.uniforms[k]=u[k]
   NOMBRES.forEach((nombre,i)=>{
-    const j=esJinete(nombre),R=j?1.55:1.28,cy=j?1.32:1.16;malla.geometry=j?geos.jinete:geos.infante
-    Object.assign(cam,{left:-R,right:R,top:R,bottom:-R});cam.updateProjectionMatrix();m.uniforms.uTipo.value=i
+    const j=esJinete(nombre),sin=!j&&!TIPOS[nombre].lleva.includes(14),R=j?1.62:1.28,cy=j?1.36:1.16
+    Object.assign(cam,{left:-R,right:R,top:R,bottom:-R});cam.updateProjectionMatrix();u.uTipo.value=i
     for(let q=0;q<POSTURAS;q++)for(let v=0;v<PITCH.length;v++)for(let g=0;g<GIROS;g++){
-      // Posturas: quieto, paso con una pierna, paso con la otra, encara o carga
-      m.uniforms.uPose.value=[0,j?3:1,j?3:1,j?3:2][q];m.uniforms.uFase.value=[0,.25,.75,.5][q];m.uniforms.uCae.value=0
+      // Posturas: quieto, un paso y el otro, encara, cala la bayoneta y carga el arma
+      if(j)pose(...[['jinete','quieto',0],['jinetePaso','paso',4],['jinetePaso','paso',18],['jineteGalope','galope',4],['jineteGalope','galope',13],['jineteGalope','galope',22]][q])
+      else if(sin)pose(...[['suelto',0,0],['anda',0,2],['anda',0,14],['ataca',0,20],['ataca',0,0],['ataca',0,10]][q])
+      else pose(...[['hombro',0,0],['marcha',0,2],['marcha',0,14],['fuego',0,4],['avance',0,3],['fuego',0,106]][q])
       const a=g/GIROS*Math.PI*2,b=PITCH[v];cam.position.set(Math.sin(a)*Math.cos(b)*8,cy+Math.sin(b)*8,Math.cos(a)*Math.cos(b)*8);cam.up.set(0,1,0);cam.lookAt(0,cy,0);cam.updateMatrixWorld()
       const k=q*PITCH.length*GIROS+v*GIROS+g
-      if(i===n-1&&k===POSTURAS*PITCH.length*GIROS-1)for(const t of rt.textures)t.generateMipmaps=true
       celda(k%cols,i*2+Math.floor(k/cols));renderer.render(esc,cam)
     }
     // Caído, visto desde arriba
-    m.uniforms.uPose.value=0;m.uniforms.uCae.value=j?0:1;malla.geometry=geos.infante
-    if(!j){cam.position.set(0,8,0);cam.up.set(0,0,-1);cam.lookAt(0,0,0);cam.updateMatrixWorld();celda(i%cols,n*2);renderer.render(esc,cam)}
+    if(i===n-1)for(const t of rt.textures)t.generateMipmaps=true
+    pose('cae',0,36);cam.position.set(0,8,CAIDO);cam.up.set(0,0,-1);cam.lookAt(0,0,CAIDO);cam.updateMatrixWorld();celda(i%cols,n*2);renderer.render(esc,cam)
   })
   rt.scissorTest=false;rt.viewport.set(0,0,w,h);renderer.setRenderTarget(null);renderer.autoClear=auto;renderer.setClearColor(antes,alfa)
+  for(const m of [sol,cab])m.material.dispose()
   return {rt,cols,filas,color:rt.textures[0],normal:rt.textures[1]}
 }

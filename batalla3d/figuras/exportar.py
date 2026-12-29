@@ -10,7 +10,7 @@ def malla(nom,D,niv):
     v=D[niv+'_v'];d=D[niv+'_d'];I=D[niv+'_i'];W=d[:,:20];o=np.argsort(-W,1)[:,:2];w0=np.take_along_axis(W,o,1);w0=w0/np.maximum(w0.sum(1,keepdims=True),1e-6)
     p=np.zeros((len(v),4),'<i2');p[:,:3]=np.round(v[:,:3]*10000);p[:,3]=d[:,21]
     q=np.zeros((len(v),4),'i1');q[:,:3]=np.round(v[:,3:6]*127);q[:,3]=np.round(np.clip(d[:,20],0,1)*127)
-    u=np.round(np.clip(v[:,6:8],0,1)*65535).astype('<u2');h=np.zeros((len(v),4),'u1');h[:,0]=o[:,0];h[:,1]=o[:,1];h[:,2]=np.round(w0[:,0]*255);h[:,3]=d[:,22]
+    u=np.round(np.clip(v[:,6:8]*[1,-1]+[0,1],0,1)*65535).astype('<u2');h=np.zeros((len(v),4),'u1');h[:,0]=o[:,0];h[:,1]=o[:,1];h[:,2]=np.round(w0[:,0]*255);h[:,3]=d[:,22]
     # Triángulos ordenados por pieza, para poder dibujar solo las que lleva cada uno
     pz=d[I[:,0],22].astype(int);k=np.argsort(pz,kind='stable');I=I[k];assert len(v)<65536
     ind['mallas'][nom]=dict(n=len(v),t=len(I),p=mete(p),q=mete(q),u=mete(u),h=mete(h),i=mete(I.astype('<u2')))

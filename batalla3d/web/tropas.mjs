@@ -1,7 +1,7 @@
 // Los ejércitos. Cada batallón tiene una ruta y una formación; cada soldado calcula su sitio en la tarjeta gráfica.
 import * as T from 'three'
 import {GLSL,material,mix,sat,suave,uniforms} from './comun.mjs'
-import {GIROS,PITCH,POSAR,POSTURAS,carro,esJinete,estampas,indiceTipo,infante,jinete,paleta,pieza} from './figuras.mjs'
+import {CLIP,GIROS,PITCH,POSAR,TIPO,VESTIR,esJinete,estampas,indiceTipo,listaClips,mascaras,paleta,pieza} from './figuras.mjs'
 import {altura} from './terreno.mjs'
 
 const COLS=8,MUESTRAS=2048
@@ -68,14 +68,32 @@ float piso(vec2 p){
     float r=mix(b.z,b.w,t);y=max(y,r+max(0.,uTableros[i*3+2].x-r)*pow(max(sin(3.14159*t),0.),.7));}
   return y;
 }
-// Postura y paso: 0 quieto, 1 marcha, 2 fuego, 3 carga, 4 huida
-void gesto(int b,float idx,float reloj,out int pose,out float fase){
-  int a=int(est(b,0).w+.5);float h=hz(idx*3.1),v=est(b,6).w;
-  pose=0;fase=h;float fu=est(b,7).z;
-  if(a==1){pose=1;fase=reloj*v*(.98+.04*h)+h*.55;if(fu>.4){float c=fract(reloj*.085+hz(floor(idx/22.)+float(b))*.7+h*.10);if(c<.34)pose=2;}}
-  else if(a==4){pose=1;fase=reloj*v*1.45+h;}
-  else if(a==3){pose=3;fase=reloj*v*1.6+h*.93;}
-  else if(a==2){float c=fract(reloj*.085+hz(floor(idx/22.)+float(b))*.7+h*.10);pose=c<.42?2:0;}
+`
+// Las descargas: cada sección de veinte hileras repite su ciclo de 16 segundos, encara, dispara y vuelve a cargar.
+export const DESCARGA=`
+float ciclo(int b,float idx,float reloj){float f=mod(idx,max(1.,est(b,3).x));return fract(reloj/16.+hz(floor(f/20.)*1.31+float(b)*7.17)+hz(idx*3.1)*.022);}`
+// Qué movimiento hace cada uno, en qué fotograma y qué estampa le toca de lejos.
+export const GESTO=DESCARGA+`
+uniform vec4 uClips[16],uAires[3];
+void gesto(int b,float idx,float reloj,out int clip,out float cuadro,out int post){
+  int a=int(est(b,0).w+.5),tipo=int(est(b,6).x);float h=hz(idx*3.1),v=est(b,6).w,fu=est(b,7).z,f=0.;
+  bool monta=es(tipo,MONTA),sin=es(tipo,DESARMADO);vec4 fr=est(b,3);
+  post=0;
+  if(monta){
+    clip=${CLIP.jinete};f=h+reloj*.28;
+    if(a==1){clip=${CLIP.jinetePaso};f=reloj*v*.93+h;post=fract(f)<.5?1:2;}
+    else if(a>=3){clip=${CLIP.jineteGalope};f=reloj*1.55+h;post=3+int(fract(f)*3.);}
+  }else if(a==4){clip=sin||h<.45?${CLIP.huida}:${CLIP.marcha2};f=reloj*(clip==${CLIP.huida}?1.35:1.25)+h;post=fract(f)<.5?1:2;}
+  else if(a==3&&!sin){clip=${CLIP.carga};f=reloj*1.2+h*.4;post=4;}
+  else if(a==1||a==3){
+    bool libre=fr.x<=6.;float compas=reloj*v+hz(float(b)*3.7);
+    clip=sin?${CLIP.anda}:libre?(h<.5?${CLIP.marcha2}:${CLIP.marcha}):fu>.05||a==3?${CLIP.avance}:${CLIP.marcha};
+    f=compas+(libre||sin?h*7.:h*.05);post=clip==${CLIP.avance}?4:fract(f)<.5?1:2;
+  }else if(a==2&&sin){clip=${CLIP.ataca};f=reloj*.35+h;post=3+int(fract(f)*3.);}
+  else if(a==2&&hz(floor(mod(idx,fr.x)/20.)*2.3+float(b))<fu+.35){
+    float c=ciclo(b,idx,reloj);c+=(h-.5)*.17*smoothstep(.12,.45,c)*smoothstep(.97,.72,c);clip=(fr.x>20.&&idx<fr.x&&hz(float(b)*1.9)<.45||fr.y>2.&&h<.45)?${CLIP.rodilla}:${CLIP.fuego};f=c;post=c<.14||c>.93?3:5;
+  }else{clip=sin?${CLIP.suelto}:hz(float(b)*5.3)<.5&&a!=2?${CLIP.descanso}:${CLIP.hombro};f=reloj*.4+h*9.;}
+  cuadro=fract(f)*uClips[clip].y;
 }`
 
 export class Ruta{
@@ -113,10 +131,9 @@ function trazar(claves,caminos,tableros){
   const r=new Ruta(p);claves.forEach((k,i)=>k.s=r.s[marcas[i]]);return r
 }
 const COLOR={aliados:[.62,.13,.10],franceses:[.12,.22,.52]}
-export function tropas(world,ordenes){
+export function tropas(world,ordenes,figuras){
   const {scene,renderer}=world,caminos=world.mapa.caminos,pal=paleta()
-  const geos={infante:infante(),jinete:jinete()}
-  const at=estampas(renderer,geos,pal,world.ligero?48:64)
+  const at=estampas(renderer,figuras,pal,world.ligero?40:64)
   // ---- Reparto en batallones ----
   const unidades=[],bns=[]
   for(const o of ordenes){
@@ -134,7 +151,7 @@ export function tropas(world,ordenes){
   const rutas=new Float32Array(unidades.length*MUESTRAS*2)
   for(const u of unidades)for(let i=0;i<MUESTRAS;i++){const q=u.ruta.en(i/(MUESTRAS-1)*u.ruta.largo);rutas.set([q[0],q[1]],(u.i*MUESTRAS+i)*2)}
   const tR=new T.DataTexture(rutas,MUESTRAS,unidades.length,T.RGFormat,T.FloatType);tR.minFilter=tR.magFilter=T.NearestFilter;tR.needsUpdate=true
-  const comunes={uEst:{value:tE},uRutas:{value:tR},uPaleta:{value:pal},uCerca:{value:60},uAlto:{value:1},uMapaV:{value:0},uTableros:{value:world.tableros}}
+  const comunes={uEst:{value:tE},uRutas:{value:tR},uPaleta:{value:pal},uCerca:{value:60},uAlto:{value:1},uMapaV:{value:0},uTableros:{value:world.tableros},uMasc:{value:mascaras},uSinSombra:{value:0},...listaClips(figuras)}
   // ---- Colocación de los batallones dentro de su brigada ----
   const lugar=(b,forma)=>{
     const m=b.cañon?b.hombres:b.sirve?b.sirve:b.hombres,F=FORMAS[forma](m),col=Math.ceil(b.n/b.fondo),ancho=F.f*F.fs,filas=Math.ceil(m/F.f)
@@ -196,23 +213,21 @@ export function tropas(world,ordenes){
   const atlas={uAtlas:{value:at.color},uAtlasN:{value:at.normal}}
   const VISTA=`
 const float COLSA=${at.cols}.,FILASA=${at.filas}.;
-uniform float uCerca,uAlto;uniform vec3 uCam;uniform highp sampler2D uPaleta;in uvec2 quien;
+uniform float uCerca,uAlto,uSinSombra;uniform vec3 uCam;in uvec2 quien;
 vec2 celda(int tipo,int post,int v,int g,vec2 q){int k=post*${PITCH.length*GIROS}+v*${GIROS}+g;
   vec2 c=vec2(float(k%${at.cols}),float(tipo*2+k/${at.cols}));return (c+q*vec2(.96)+.02)/vec2(COLSA,FILASA);}`
   const mEst=sombra=>material({uniforms:{...comunes,...atlas},side:T.DoubleSide,transparent:sombra,depthWrite:!sombra,alphaToCoverage:!sombra&&!world.ligero,
-    vertex:GLSL.alt+TRAMO+VISTA+`
+    vertex:GLSL.alt+TRAMO+TIPO+GESTO+VISTA+`
 uniform vec3 uSol;uniform float uReloj;
 out vec2 vU;out vec3 vP;flat out mat3 vB;flat out vec2 vT;
 void main(){
   int b=int(quien.x);float idx=float(quien.y);Sitio s=sitio(b,idx);
   float y=piso(s.p);vec3 pie=vec3(s.p.x,y,s.p.y),v=uCam-pie;float d=length(v);
   gl_Position=vec4(2.,2.,2.,1.);
-  if(s.ver<.5||d<uCerca*${sombra?'0.':'1.'})return;
+  if(s.ver<.5||d<${sombra?'uSinSombra':'uCerca'})return;
   ${sombra?'if(d>900.)return;':''}
-  int tipo=int(est(b,6).x),pose;float fase;gesto(b,idx,uReloj,pose,fase);
-  bool monta=texelFetch(uPaleta,ivec2(15,tipo),0).b>.5;
-  int post=pose==0?0:pose==2?3:(monta&&pose==3?(fract(fase)<.5?1:3):(fract(fase)<.5?1:2));
-  float R=monta?1.55:1.28,cy=monta?1.32:1.16;
+  int tipo=int(est(b,6).x),clip,post;float cuadro;gesto(b,idx,uReloj,clip,cuadro,post);bool monta=es(tipo,MONTA);
+  float R=monta?1.62:1.28,cy=monta?1.36:1.16;
   vec3 w=${sombra?'uSol':'v/d'};float az=atan(w.x,w.z)-atan(s.d.x,s.d.y);int g=int(floor(az/6.2831853*${GIROS}.+.5))&${GIROS-1};
   float el=asin(clamp(w.y,-1.,1.));int vi=el>.48?1:0;
   vU=celda(tipo,post,vi,g,vec2(position.x*.5+.5,position.y));
@@ -240,44 +255,55 @@ void main(){
   ${sombra?`float a=texture(uAtlas,vU).a;a*=vT.x*.55*sombraTerreno(vP.xz)*smoothstep(.0,.12,uSol.y);if(a<.02)discard;salida=vec4(0.02,.02,.03,a);`:`
   vec4 c=texture(uAtlas,vU,-.6);if(c.a<mix(.34,.12,vT.y))discard;
   vec3 n=normalize(vB*(texture(uAtlasN,vU,-.6).xyz/c.a*2.-1.));
-  vec3 k=lineal(c.rgb/c.a)*vT.x*(1.35+.9*vT.y);k=max(mix(vec3(dot(k,vec3(.3,.5,.2))),k,1.+.55*vT.y),0.);
+  vec3 k=c.rgb/c.a;k*=k*vT.x*(1.12+.7*vT.y);k=max(mix(vec3(dot(k,vec3(.3,.5,.2))),k,1.+.55*vT.y),0.);
   k=iluminar(k,n,sombraTerreno(vP.xz));
   salida=vec4(revelar(aire(k,vP)),${world.ligero?'1.':'mix(clamp((c.a-.3)*2.4+.35,0.,1.),1.,vT.y)'});`}
 }`})
   const masa=new T.Mesh(cuadro,mEst(false));masa.frustumCulled=false;masa.renderOrder=2;scene.add(masa)
   const sombras=new T.Mesh(cuadro,mEst(true));sombras.frustumCulled=false;sombras.renderOrder=1;sombras.material.polygonOffset=true;sombras.material.polygonOffsetFactor=-2;sombras.material.polygonOffsetUnits=-4;scene.add(sombras)
   // ---- Tropa cercana en 3D ----
-  const tope=world.ligero?220:1400
-  const cerca=(geo,n)=>{
-    const g=new T.InstancedBufferGeometry();for(const k of ['position','normal','datos'])g.setAttribute(k,geo.attributes[k])
-    const a=new T.InstancedBufferAttribute(new Uint16Array(n*2),2);a.gpuType=T.IntType;a.setUsage(T.DynamicDrawUsage);g.setAttribute('quien',a);g.instanceCount=0
-    const m=new T.Mesh(g,material({uniforms:comunes,side:T.DoubleSide,vertex:GLSL.alt+TRAMO+POSAR+`
-uniform float uCerca,uReloj;uniform vec3 uCam;in uvec2 quien;out vec3 vP,vLocal;flat out float vBr,vMetal;
+  // Cuatro niveles de detalle; el primero, para quien está a unos pasos.
+  const MAX=world.ligero?[1,22,90,160]:[60,260,620,1100]
+  const COLOCA=GLSL.alt+TRAMO+TIPO+GESTO+POSAR+`
+uniform float uReloj;in uvec2 quien;
+bool colocar(bool caballo,out vec3 P,out mat3 G,out int tipo,out float azar){
+  int b=int(quien.x);float idx=float(quien.y);tipo=int(est(b,6).x);azar=hz(idx*7.7+float(b));
+  if(!caballo&&!lleva(tipo,hz(idx*2.9+1.)))return false;
+  Sitio s=sitio(b,idx);if(s.ver<.5)return false;
+  float y=piso(s.p),cuadro;int clip,post;gesto(b,idx,uReloj,clip,cuadro,post);
+  vec3 p;mat3 g;
+  if(caballo){int a=clip-${CLIP.jinete};doblar(uAires[a],cuadro,p,g);}else doblar(uClips[clip],cuadro,p,g);
+  p*=.95+.09*azar;
+  float gi=(hz(idx*4.4)-.5)*(clip==${CLIP.hombro}||clip==${CLIP.descanso}?.30:.12),c=cos(gi),q=sin(gi);
+  vec2 d=vec2(s.d.x*c-s.d.y*q,s.d.x*q+s.d.y*c);vec3 zz=vec3(d.x,0.,d.y),xx=vec3(zz.z,0.,-zz.x);mat3 M=mat3(xx,vec3(0.,1.,0.),zz);
+  G=M*g;P=vec3(s.p.x,y,s.p.y)+M*p;return true;
+}`
+  const quienDe=n=>{const a=new T.InstancedBufferAttribute(new Uint16Array(n*2),2);a.gpuType=T.IntType;a.setUsage(T.DynamicDrawUsage);return a}
+  const cerca=(malla,nivel,n)=>{
+    const caballo=malla==='cab',fino=nivel<2,g=figuras.mallas[malla+nivel]();g.setAttribute('quien',quienDe(n))
+    const m=new T.Mesh(g,material({uniforms:{...comunes,...figuras.uniforms,uHuesos:{value:figuras.huesos[malla]}},side:T.DoubleSide,vertex:COLOCA+`
+out vec3 vP;flat out ivec2 vQue;flat out vec4 vAzar;out vec2 vMapa;out vec4 vCuerpo;${fino?'out mat3 vG;':''}out vec3 vN;
 void main(){
-  int b=int(quien.x);float idx=float(quien.y);Sitio s=sitio(b,idx);float y=piso(s.p);
-  gl_Position=vec4(2.,2.,2.,1.);if(s.ver<.5||distance(uCam,vec3(s.p.x,y,s.p.y))>=uCerca)return;
-  int tipo=int(est(b,6).x),pose;float fase;gesto(b,idx,uReloj,pose,fase);
-  vec3 n=normal,p=posar(tipo,pose,fase,n);float h=hz(idx*7.7+float(b));p*=.95+.1*h;
-  float gi=(hz(idx*4.4)-.5)*(pose==0?.35:.14);mat2 q=giro(gi);p.xz=q*p.xz;n.xz=q*n.xz;
-  vec3 zz=vec3(s.d.x,0.,s.d.y),xx=vec3(zz.z,0.,-zz.x);
-  vP=vec3(s.p.x,y,s.p.y)+xx*p.x+vec3(0.,p.y,0.)+zz*p.z;vN=xx*n.x+vec3(0.,n.y,0.)+zz*n.z;
-  int r=int(datos.x);vTinte=tono(tipo,r);vLocal=position;vMetal=r==10?1.:0.;
-  if(r==1||r==3||r==8)vTinte*=.79+.29*hz(idx*3.18+float(b));
-  if(r==7)vTinte*=vec3(.92,.885,.8);
-  if(r==11){float c=hz(idx*9.1+3.);vTinte=c<.35?vec3(.36,.22,.13):c<.6?vec3(.22,.14,.10):c<.8?vec3(.45,.27,.15):c<.92?vec3(.13,.11,.10):vec3(.62,.60,.57);}
-  if(r==0)vTinte*=.86+.28*h;vBr=.9+.2*hz(idx*1.3);
+  gl_Position=vec4(2.,2.,2.,1.);mat3 G;int tipo;float az;if(!colocar(${caballo},vP,G,tipo,az))return;
+  float i=float(quien.y),b=float(quien.x);vN=G*nor.xyz;${fino?'vG=G;':''}vQue=ivec2(tipo,ranura());vMapa=mapa;vCuerpo=vec4(pos.xyz*3.2767,nor.w);
+  vAzar=vec4(hz(i*9.1+3.),hz(i*3.18+b),hz(i*5.7+b*1.3),hz(i*1.3+b*.7));
   gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);
-}`,fragment:GLSL.luz+`flat in vec3 vTinte;in vec3 vN,vP;in vec3 vLocal;flat in float vBr,vMetal;void main(){vec3 n=normalize(vN);
-  float uso=1.-smoothstep(.07,.62,vLocal.y);
-  float pliegue=sin(vLocal.y*73.+vLocal.z*26.+vBr*6.)*.05;
-  vec3 tela=mix(vTinte,vec3(.255,.19,.12),uso*.48)*(.99+pliegue);
-  vec3 c=iluminar(lineal(tela)*vBr*1.15,n,sombraTerreno(vP.xz)*sombraLocal(vP));vec3 v=normalize(uCam-vP);c+=uCielo*pow(1.-clamp(dot(n,v),0.,1.),4.)*.075;
-  c+=uLuz*pow(max(dot(reflect(-v,n),uSol),0.),36.)*(.018+vMetal*.7);
-  c*=mix(.56,1.,smoothstep(.0,.44,vLocal.y));
-  salida=vec4(revelar(aire(c,vP)),1.);}`}))
-    m.frustumCulled=false;scene.add(m);return m
+}`,fragment:VESTIR+GLSL.luz+`in vec3 vP;in vec3 vN;${fino?'in mat3 vG;':''}
+void main(){
+  vec3 c;float br,me;vestir(c,br,me);
+  ${fino&&!caballo?'vec3 n=vG*(texture(uFn,vMapa).xyz*2.-1.);n=normalize(mix(vN,n,.92));':'vec3 n=normalize(vN);'}
+  vec3 v=normalize(uCam-vP);if(!gl_FrontFacing&&dot(n,v)<0.)n=-n;
+  salida=vec4(revelar(aire(figura(c,n,v,vP,vCuerpo.w,br,me,vQue.y==0?1.:0.),vP)),1.);
+}`}))
+    m.frustumCulled=false;m.visible=false;scene.add(m);return m
   }
-  const pie3=cerca(geos.infante,tope),cab3=cerca(geos.jinete,Math.round(tope*.5))
+  const pies=MAX.map((n,i)=>cerca('sol',i,n)),cabs=MAX.map((n,i)=>cerca('cab',i,Math.ceil(n*.6)))
+  // Las mismas figuras, simplificadas, para la sombra que proyectan junto a la cámara.
+  const proyecta=['sol','cab'].map(malla=>{
+    const g=figuras.mallas[malla+3]();g.setAttribute('quien',quienDe(malla==='sol'?1400:700))
+    const m=new T.Mesh(g,material({side:T.DoubleSide,uniforms:{...comunes,uHuesos:{value:figuras.huesos[malla]}},vertex:COLOCA+`void main(){gl_Position=vec4(2.,2.,2.,1.);vec3 P;mat3 G;int t;float a;if(!colocar(${malla==='cab'},P,G,t,a))return;gl_Position=projectionMatrix*viewMatrix*vec4(P,1.);}`,fragment:'void main(){salida=vec4(1.);}'}))
+    m.frustumCulled=false;m.material.colorWrite=false;return m
+  })
   // ---- Cañones ----
   const gC=(()=>{const g0=pieza(),g=new T.InstancedBufferGeometry();for(const k of ['position','normal','datos'])g.setAttribute(k,g0.attributes[k]);const q=[];bns.forEach((b,j)=>{if(b.cañon)for(let i=0;i<b.hombres;i++)q.push(j,i)});total.cañones=q.length/2
     const a=new T.InstancedBufferAttribute(Uint16Array.from(q),2);a.gpuType=T.IntType;g.setAttribute('quien',a);g.instanceCount=q.length/2;return g})()
@@ -350,12 +376,12 @@ void main(){
   let mapa=0
   world.cadaCuadro.push(hora=>{
     calcular(hora)
-    const cam=world.camera,R=world.ligero?26:world.realismo?95:58;comunes.uCerca.value=R
+    const cam=world.camera,R=world.ligero?25:world.realismo?74:44,H=world.ligero?[0,9,17]:world.realismo?[13,30,52]:[7.5,17,31]
     comunes.uAlto.value=2*Math.tan(cam.fov*Math.PI/360)/world.h
     mapa+=((world.bloques??1)-mapa)*(world.corte?1:.12);world.corte=false;comunes.uMapaV.value=mapa
     pm.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);tronco.setFromProjectionMatrix(pm)
     // Solo se envían los batallones a la vista.
-    let n=0,a=0,c=0;const A=pie3.geometry.attributes.quien,C=cab3.geometry.attributes.quien
+    let n=0
     const cercanos=[]
     bns.forEach((b,j)=>{
       if(b.cañon||!b.u.e.visible)return
@@ -367,16 +393,32 @@ void main(){
       orden.array.set(datos.subarray(b.ini*2,(b.ini+b.num)*2),n*2);n+=b.num
     })
     cuadro.instanceCount=n;orden.clearUpdateRanges();orden.addUpdateRange(0,n*2);orden.needsUpdate=true
+    const lista=[],ojo=cam.position,campo=Math.max(.2,Math.tan(cam.fov*Math.PI/360)),lejos=R*Math.min(1,.62/campo)
     for(const [b,j] of cercanos){
-      const monta=esJinete(b.tipo),G=monta?C:A,lim=G.array.length/2,vivos=Math.round(b.hombres*b.u.e.vivos)
+      const vivos=Math.round(b.hombres*b.u.e.vivos),monta=esJinete(b.tipo)
       for(let i=0;i<vivos;i+=parte){
-        const q=enSitio(j,i),dx=q[0]-cam.position.x,dz=q[1]-cam.position.z;if(dx*dx+dz*dz>(R+4)*(R+4))continue
-        const k=monta?c:a;if(k>=lim)break
-        G.array[k*2]=j;G.array[k*2+1]=i;monta?c++:a++
+        const q=enSitio(j,i),dx=q[0]-ojo.x,dz=q[1]-ojo.z,h=dx*dx+dz*dz;if(h>(R+1)*(R+1))continue
+        const y=altura(q[0],q[1]),D=Math.sqrt(h+(y-ojo.y)**2);if(D>R+.6)continue
+        esfera.center.set(q[0],y+1.2,q[1]);esfera.radius=5;if(!tronco.intersectsSphere(esfera))continue
+        lista.push([D,j,i,monta,q[0],q[1]])
       }
     }
-    pie3.geometry.instanceCount=a;cab3.geometry.instanceCount=c;A.needsUpdate=C.needsUpdate=true
-    pie3.visible=a>0;cab3.visible=c>0;world.cercanos=a+c;world.vistos=n
+    lista.sort((a,b)=>a[0]-b[0])
+    const tope=world.ligero?200:world.realismo?1400:800,corte=lista.length>tope?lista[tope][0]:R;lista.length=Math.min(lista.length,tope)
+    comunes.uCerca.value=corte
+    const np=[0,0,0,0],nc=[0,0,0,0],ns=[0,0]
+    for(const q of lista){
+      const N=q[3]?nc:np,M=q[3]?cabs:pies;let l=q[0]<H[0]*lejos/R?0:q[0]<H[1]?1:q[0]<H[2]?2:3
+      while(l<3&&N[l]>=M[l].geometry.attributes.quien.count)l++
+      const G=M[l].geometry.attributes.quien;if(N[l]>=G.count)continue
+      // Un jinete son dos figuras: el caballo y quien lo monta.
+      G.array[N[l]*2]=q[1];G.array[N[l]*2+1]=q[2];N[l]++
+      let lp=l;if(q[3]){while(lp<3&&np[lp]>=pies[lp].geometry.attributes.quien.count)lp++;const P=pies[lp].geometry.attributes.quien;if(np[lp]<P.count){P.array[np[lp]*2]=q[1];P.array[np[lp]*2+1]=q[2];np[lp]++}}
+      for(const k of q[3]?[0,1]:[0]){const S=proyecta[k].geometry.attributes.quien;if(ns[k]<S.count){S.array[ns[k]*2]=q[1];S.array[ns[k]*2+1]=q[2];ns[k]++}}
+    }
+    const sube=(m,k)=>{const q=m.geometry.attributes.quien;m.geometry.instanceCount=k;m.visible=k>0;if(k){q.clearUpdateRanges();q.addUpdateRange(0,k*2);q.needsUpdate=true}}
+    pies.forEach((m,i)=>sube(m,np[i]));cabs.forEach((m,i)=>sube(m,nc[i]));proyecta.forEach((m,i)=>sube(m,ns[i]))
+    world.cercanos=lista.length;world.vistos=n;world.junto=lista
   })
   // La misma cuenta que hace la tarjeta gráfica, para saber qué soldados están junto a la cámara o dónde sale el humo.
   const hz=n=>{const v=Math.sin(n*12.9898+4.1)*43758.5453;return v-Math.floor(v)}
@@ -392,7 +434,7 @@ void main(){
     const k=suave(sat(k0*1.6-hz(idx*.77)*.6)),a=uno(4);if(!k)return a
     const b=uno(12);return [mix(a[0],b[0],k),mix(a[1],b[1],k)]
   }
-  return {unidades,bns,total,calcular,evaluar,enSitio,comunes,atlas:at,porId:Object.fromEntries(unidades.map(u=>[u.id,u]))}
+  return {unidades,bns,total,calcular,evaluar,enSitio,comunes,proyecta,atlas:at,porId:Object.fromEntries(unidades.map(u=>[u.id,u]))}
 }
 // Ocho telas: Unión Jack, regimental amarilla y verde, portuguesa, aspa de Borgoña, tricolor de 1812, guardia real y blanca de Longa.
 function telas(){

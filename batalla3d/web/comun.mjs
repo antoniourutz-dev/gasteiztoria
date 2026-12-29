@@ -3,6 +3,7 @@ import * as T from 'three'
 export const X0=-16384,Z0=-9216,PASO=16,W=1537,H=1281,BASE=500
 export const uniforms={
   uVistaSol:{value:new T.Matrix4()},uPasoSol:{value:0},uProfSol:{value:null},
+  uVistaTropa:{value:new T.Matrix4()},uPasoTropa:{value:0},uProfTropa:{value:null},
   uAlt:{value:null},uNor:{value:null},uSombra:{value:null},
   uSol:{value:new T.Vector3(0,1,0)},uLuz:{value:new T.Vector3(1,1,1)},uCielo:{value:new T.Vector3(.5,.6,.8)},uSuelo:{value:new T.Vector3(.3,.28,.2)},
   uBruma:{value:new T.Vector3(.7,.75,.8)},uHalo:{value:new T.Vector3(1,.8,.5)},
@@ -20,9 +21,18 @@ float alt(vec2 p){
 }`,
   luz:`
 uniform vec3 uSol,uLuz,uCielo,uSuelo,uBruma,uHalo,uCam;uniform vec4 uNiebla;uniform float uExp,uReloj;
-uniform sampler2D uSombra,uProfSol;
-uniform mat4 uVistaSol;uniform float uPasoSol;
-float sombraLocal(vec3 p){
+uniform sampler2D uSombra,uProfSol,uProfTropa;
+uniform mat4 uVistaSol,uVistaTropa;uniform float uPasoSol,uPasoTropa;
+// Sombra que se dan los hombres y los caballos junto a la cámara, rehecha en cada imagen.
+float sombraTropa(vec3 p){
+  if(uPasoTropa<=0.)return 1.;
+  vec3 q=(uVistaTropa*vec4(p,1.)).xyz;float borde=max(abs(q.x),abs(q.y));if(borde>=1.)return 1.;
+  q=q*.5+.5;float z=q.z-(.045+uPasoTropa*1.3)/400.,v=0.;vec2 t=.9/vec2(textureSize(uProfTropa,0));
+  float g=6.2831*fract(52.98*fract(dot(gl_FragCoord.xy,vec2(.0671,.00584))));mat2 r=mat2(cos(g),sin(g),-sin(g),cos(g));
+  v+=step(z,texture(uProfTropa,q.xy+r*vec2(1.1,0.)*t).r)+step(z,texture(uProfTropa,q.xy+r*vec2(-.3,.95)*t).r)+step(z,texture(uProfTropa,q.xy+r*vec2(-.8,-.6)*t).r)+step(z,texture(uProfTropa,q.xy+r*vec2(.15,-.4)*t).r);
+  return mix(v*.25,1.,smoothstep(.86,1.,borde));
+}
+float sombraFija(vec3 p){
   if(uPasoSol<=0.)return 1.;
   vec3 q=(uVistaSol*vec4(p,1.)).xyz;
   float borde=max(abs(q.x),abs(q.y));if(borde>=1.)return 1.;
@@ -33,6 +43,7 @@ float sombraLocal(vec3 p){
          +step(z,texture(uProfSol,q.xy+t.yx).r)+step(z,texture(uProfSol,q.xy+t.yy).r);
   return mix(.16+.21*v,1.,smoothstep(.76,1.,borde));
 }
+float sombraLocal(vec3 p){return sombraFija(p)*mix(.12,1.,sombraTropa(p));}
 float sombraTerreno(vec2 p){
   vec2 u=(p-vec2(${X0}.,${Z0}.))/vec2(${(W-1)*PASO}.,${(H-1)*PASO}.);
   if(u.x<0.||u.y<0.||u.x>1.||u.y>1.)return 1.;
@@ -41,6 +52,21 @@ float sombraTerreno(vec2 p){
 vec3 iluminar(vec3 color,vec3 n,float sombra){
   float difusa=clamp(dot(n,uSol)*.85+.15,0.,1.);
   return color*(uLuz*difusa*sombra+mix(uSuelo,uCielo,.52+.48*n.y)*1.16);
+}
+// Paño, piel y metal de una figura: luz del sol con sombra propia, cielo, rebote del suelo y brillo.
+vec3 figura(vec3 c,vec3 n,vec3 v,vec3 p,float oc,float brillo,float metal,float piel){
+  float s=sombraTerreno(p.xz)*sombraFija(p)*sombraTropa(p+n*.045),nl=dot(n,uSol);
+  vec3 dif=mix(vec3(clamp(nl*.93+.07,0.,1.)),clamp((nl+vec3(.42,.16,.08))/vec3(1.42,1.16,1.08),0.,1.),piel);
+  float a=oc*oc*.55+oc*.45;
+  vec3 ci=mix(uCielo,vec3(dot(uCielo,vec3(.3,.55,.15))),.5);
+  vec3 amb=mix(uSuelo*1.25,ci,.5+.5*n.y)*1.38*a+uLuz*.05*a*(1.-n.y);
+  vec3 h=normalize(uSol+v);float nv=clamp(dot(n,v),0.,1.),e=mix(9.,190.,brillo*brillo);
+  vec3 f0=mix(vec3(.045),c*1.5+.08,metal);float fr=pow(1.-nv,5.);
+  vec3 esp=(f0+(1.-f0)*fr*.35*brillo)*uLuz*s*pow(max(dot(n,h),0.),e)*(e+8.)*.026*step(0.,nl);
+  vec3 rf=reflect(-v,n);vec3 env=mix(uSuelo*.7,mix(uBruma,ci,clamp(rf.y*1.6,0.,1.)),smoothstep(-.15,.2,rf.y));
+  vec3 o=c*(1.-metal*.85)*(uLuz*dif*s+amb);
+  o+=env*(f0*(brillo*.55+metal*.75)+fr*.10*(.4+brillo))*a;
+  return o+esp*mix(.35,1.,oc);
 }
 // Niebla con densidad que baja con la altura, integrada a lo largo del rayo.
 float opacidadAire(vec3 p){
