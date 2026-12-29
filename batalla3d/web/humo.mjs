@@ -1,56 +1,98 @@
 // Humo de fusilería y artillería, fogonazos, impactos y los que quedan en el campo.
 import * as T from 'three'
-import {GLSL,material} from './comun.mjs'
-import {TRAMO} from './tropas.mjs'
+import {GLSL,foto,material} from './comun.mjs'
+import {DESCARGA,GESTO,TRAMO} from './tropas.mjs'
 import {altura} from './terreno.mjs'
-import {NOMBRES,esJinete,indiceTipo} from './figuras.mjs'
-function nubecilla(){
-  const n=128,c=document.createElement('canvas');c.width=n*2;c.height=n*2;const g=c.getContext('2d');let s=11;const r=()=>(s=Math.imul(s,1664525)+1013904223>>>0)/2**32
-  for(let q=0;q<4;q++){const ox=(q&1)*n+n/2,oy=(q>>1)*n+n/2;for(let i=0;i<64;i++){const a=r()*6.28,d=Math.sqrt(r())*34,k=9+r()*18,x=ox+Math.cos(a)*d,y=oy+Math.sin(a)*d,l=170+Math.round((1-(y-oy+34)/68)*70+r()*15),f=g.createRadialGradient(x,y,0,x,y,k);f.addColorStop(0,`rgba(${l},${l},${l},.20)`);f.addColorStop(1,`rgba(${l},${l},${l},0)`);g.fillStyle=f;g.fillRect(x-k,y-k,2*k,2*k)}}
-  const t=new T.CanvasTexture(c);t.colorSpace=T.NoColorSpace;t.premultiplyAlpha=false;return t
-}
-export function humo(world,tr){
-  const {scene,ligero}=world,q=[]
+import {CLIP,NOMBRES,TIPO,esJinete,indiceTipo} from './figuras.mjs'
+export const nubesDeHumo=(base,avance)=>Promise.all(['a','b'].map(n=>foto(base+'figuras/humo-'+n+'.webp',{nitida:1,avance})))
+// Cada nube lleva la luz que recibiría desde seis lados; aquí se mezcla según dónde esté el sol de verdad.
+const CARTEL=`
+uniform float uReloj,uAlto;uniform vec3 uCam,uSol;uniform vec2 uViento;
+out vec2 vU,vQ;out vec3 vP;out float vH;flat out vec4 vK;flat out vec3 vL,vA;
+// centro, radio, giro, semilla; alfa, brillo, erosión y calor
+void cartel(vec3 o,float R,float gi,float z,vec4 k,float suelo){
+  vec3 v=uCam-o;float d=length(v);v/=d;vec3 der=normalize(vec3(v.z,0.,-v.x)+1e-5),arr=cross(v,der);float c=cos(gi),s=sin(gi);
+  vec3 ax=der*c+arr*s,ay=arr*c-der*s;vP=o+(ax*position.x+ay*position.y)*R;vQ=position.xy;
+  float ce=floor(hz(z+9.)*8.);vU=(vec2(mod(ce,4.),floor(ce/4.))+vec2(position.x,-position.y)*.485+.5)/vec2(4.,2.);
+  vL=vec3(dot(uSol,ax),dot(uSol,ay),dot(uSol,v));vA=vec3(ax.y,ay.y,v.y);vK=k;vH=(vP.y-suelo)/max(.25,R*.35);
+  gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);
+}`
+const PINTA=GLSL.luz+`uniform sampler2D uNubeA,uNubeB;in vec2 vU,vQ;in vec3 vP;in float vH;flat in vec4 vK;flat in vec3 vL,vA;
+float lado(vec3 d,vec3 a,vec3 b){vec3 q=d*d,s=mix(b,a,step(vec3(0.),d));return dot(q,s);}
+void main(){
+  float r2=dot(vQ,vQ);
+  if(vK.y>1.){
+    float an=atan(vQ.y,vQ.x),dientes=.55+.45*sin(an*7.+vK.w*40.)*sin(an*3.+vK.w*17.);float f=exp(-r2*mix(16.,4.5,dientes))*smoothstep(1.,.5,r2);
+    salida=vec4((vec3(1.,.50,.14)*f*1.5+vec3(1.,.86,.55)*exp(-r2*20.)*1.6)*vK.x,0.);return;
+  }
+  vec4 a=texture(uNubeA,vU);vec3 b=texture(uNubeB,vU).rgb;
+  float al=smoothstep(vK.z*.75,vK.z*.75+.55+.4*(1.-vK.z),a.a)*vK.x*clamp(vH,0.,1.)*smoothstep(1.,.82,r2);if(al<.004)discard;
+  float s=sombraTerreno(vP.xz);
+  vec3 k=vK.y<0.?vec3(.16,.115,.07):vec3(.80,.78,.745);
+  vec3 ci=mix(uCielo,vec3(dot(uCielo,vec3(.3,.55,.15))),.4);
+  float mu=max(dot(normalize(vP-uCam),uSol),0.);
+  vec3 c=k*(uLuz*s*(lado(vL,a.rgb,b)*.62+.05+.28*pow(mu,5.)*(1.-a.a*.6))+ci*(lado(vA,a.rgb,b)*.75+.18)+uSuelo*lado(-vA,a.rgb,b)*.35);
+  c=mix(c,vec3(2.4,.95,.25),vK.w);
+  c=revelar(aire(c,vP));salida=vec4(c*al,al);}`
+export function humo(world,tr,[na,nb]){
+  const {scene,ligero}=world,q=[],nubes={uNubeA:{value:na},uNubeB:{value:nb}}
   // clase: 0 fusil, 1 cañón, 2 bruma de combate, 3 fogonazo de fusil, 4 fogonazo de cañón, 5 impacto
   tr.bns.forEach((b,j)=>{
     if(b.sirve||b.u.personaje)return
-    if(b.cañon)for(let i=0;i<b.hombres;i++){for(let k=0;k<(ligero?2:4);k++)q.push(j,i,1,k);q.push(j,i,4,0);q.push(j,i,5,0)}
-    else if(!esJinete(b.tipo)&&b.u.claves.some(k=>k.fuego)){const m=Math.min(1,b.hombres/600);for(let k=0;k<(ligero?10:34)*m;k++)q.push(j,k,0,k);for(let k=0;k<(ligero?4:14);k++)q.push(j,k,3,k);for(let k=0;k<(ligero?4:8)*m-1;k++)q.push(j,k,2,k)}
+    if(b.cañon)for(let i=0;i<b.hombres;i++){for(let k=0;k<(ligero?3:6);k++)q.push(j,i,1,k);q.push(j,i,4,0);q.push(j,i,5,0);q.push(j,i,5,1)}
+    else if(!esJinete(b.tipo)&&b.u.claves.some(k=>k.fuego)){const m=Math.min(1,b.hombres/600);for(let k=0;k<(ligero?10:34)*m;k++)q.push(j,k,0,k);for(let k=0;k<(ligero?6:22);k++)q.push(j,k,3,k);for(let k=0;k<(ligero?4:8)*m-1;k++)q.push(j,k,2,k)}
   })
-  const g=new T.InstancedBufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute([-1,-1,0,1,-1,0,1,1,0,-1,1,0],3));g.setIndex([0,1,2,0,2,3])
-  const a=new T.InstancedBufferAttribute(Uint16Array.from(q),4);a.gpuType=T.IntType;g.setAttribute('quien',a);g.instanceCount=q.length/4
-  const m=new T.Mesh(g,material({transparent:true,depthWrite:false,uniforms:{...tr.comunes,uNube:{value:nubecilla()}},blending:T.CustomBlending,vertex:GLSL.alt+TRAMO+`
-in uvec4 quien;uniform vec3 uCam;uniform float uReloj,uAlto;uniform vec2 uViento;
-out vec2 vU;out vec3 vP;flat out vec4 vK;
+  const plano=()=>{const g=new T.InstancedBufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute([-1,-1,0,1,-1,0,1,1,0,-1,1,0],3));g.setIndex([0,1,2,0,2,3]);return g}
+  const mezcla=m=>{m.material.blendSrc=T.OneFactor;m.material.blendDst=T.OneMinusSrcAlphaFactor;m.material.blendEquation=T.AddEquation;m.frustumCulled=false;m.renderOrder=5;scene.add(m);return m}
+  const g=plano(),a=new T.InstancedBufferAttribute(Uint16Array.from(q),4);a.gpuType=T.IntType;g.setAttribute('quien',a);g.instanceCount=q.length/4
+  mezcla(new T.Mesh(g,material({transparent:true,depthWrite:false,uniforms:{...tr.comunes,...nubes},blending:T.CustomBlending,vertex:GLSL.alt+TRAMO+DESCARGA+CARTEL+`
+in uvec4 quien;uniform float uCerca;
 void main(){
   int b=int(quien.x),cl=int(quien.z);float i=float(quien.y),k=float(quien.w);gl_Position=vec4(2.,2.,2.,1.);
   float fu=est(b,7).z,sem=float(b)*13.7+i*3.1+k*7.7;if(fu<.05||est(b,5).w<1.||(cl==0||cl==3)&&hz(sem+.5)>fu)return;
-  float L=cl==0?15.:cl==1||cl==4||cl==5?18.18:cl==2?46.:3.1,t0=cl==1||cl==4||cl==5?hz(i*3.3+float(b)*1.7)*18.18:hz(sem)*L;
-  float n=floor((uReloj+t0)/L),e=uReloj+t0-n*L,z=n*17.3+sem;
-  vec4 fr=est(b,3);float idx=cl==1||cl==4||cl==5?i:floor(hz(z)*fr.x);Sitio s=sitio(b,idx);
-  vec2 p=s.p;float y=piso(p),R=1.,al=0.,h=1.4,brillo=0.;
-  if(cl==0){float u=e/L;p+=s.d*(1.5+2.2*(1.-exp(-e*2.5))+hz(z+3.)*1.5)+uViento*e*(.45+.4*hz(z+5.));h=1.5+e*(.16+.22*hz(z+1.));R=.8+5.2*(1.-exp(-e*.35))+e*.22;al=mix(.5,.78,smoothstep(200.,600.,est(b,6).y))*smoothstep(0.,.3,e)*pow(1.-u,1.6);}
-  else if(cl==1){float u=e/L;p+=s.d*(2.+(6.+k*2.6)*(1.-exp(-e*3.)))+uViento*e*(.5+.12*k);h=1.4+e*(.25+.1*k);R=1.1+k*.3+6.5*(1.-exp(-e*.55))+e*.25;al=.9*smoothstep(0.,.10,e)*pow(1.-u,1.7);}
-  else if(cl==2){float u=e/L;p+=uViento*e*.55+(vec2(hz(z+2.),hz(z+4.))-.5)*70.;h=9.+18.*hz(z+6.)+e*.25;R=26.+34.*hz(z+7.)+e*.7;al=.40*sin(3.14159*u);}
-  else if(cl==3){if(e>.09)return;p+=s.d*1.7;h=1.52;R=.42+.2*hz(z);al=1.;brillo=9.;}
-  else if(cl==4){if(e>.13)return;p+=s.d*2.6;h=1.25;R=1.8;al=1.;brillo=12.;}
-  else{float v=e-1.6;if(v<0.||v>2.6)return;p+=s.d*(700.+500.*hz(z))+vec2(-s.d.y,s.d.x)*(hz(z+1.)-.5)*160.;y=alt(p);h=.5+3.4*v-1.9*v*v*.62;R=.7+1.5*v;al=.75*(1.-v/2.6);brillo=-1.;}
-  vP=vec3(p.x,y+h,p.y);vec3 v=uCam-vP;float d=length(v);v/=d;float px=d*uAlto;
-  if((cl==3||cl==0)&&d>5200.||cl==5&&d>1800.)return;
-  R=max(R,px*(cl==4?3.2:cl==3?1.4:cl==1?3.:1.8));al*=smoothstep(1.5,R*1.6+1.5,d);
-  vec3 der=normalize(vec3(v.z,0.,-v.x)+1e-5),arr=cross(v,der);float gi=hz(z+8.)*6.28+e*.05;vec2 c=vec2(position.x*cos(gi)-position.y*sin(gi),position.x*sin(gi)+position.y*cos(gi));
-  vP+=(der*c.x+arr*c.y)*R;int ce=int(hz(z+9.)*4.);vU=(vec2(float(ce&1),float(ce>>1))+position.xy*.5+.5)*.5;vK=vec4(al,brillo,c.y,hz(z+4.));
-  gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);
-}`,fragment:GLSL.luz+`uniform sampler2D uNube;in vec2 vU;in vec3 vP;flat in vec4 vK;void main(){
-  vec4 t=texture(uNube,vU);vec2 q=fract(vU*2.)*2.-1.;float r2=dot(q,q);
-  if(vK.y>1.){float f=exp(-r2*7.)+.4*exp(-abs(q.x*q.y)*60.-r2*3.);salida=vec4(vec3(1.,.62,.24)*f*1.6+vec3(1.,.9,.7)*exp(-r2*22.),0.);return;}
-  float textura=texture(uNube,fract(vU*3.+vec2(.005*uReloj,0.))).a;
-  float a=t.a*vK.x*(.72+.65*textura)*(1.-smoothstep(.42,1.,r2));if(a<.004)discard;float s=sombraTerreno(vP.xz);
-  vec3 k=vK.y<0.?vec3(.15,.11,.07):vec3(.61,.60,.575);float luz=.4+.53*t.r-.18*textura;
-  vec3 c=k*(uCielo*1.25+uLuz*s*(.16+.40*luz)+uHalo*.5*pow(max(dot(normalize(vP-uCam),uSol),0.),4.));
-  c=revelar(aire(c,vP));salida=vec4(c*a,a);}`}))
-  m.material.blendSrc=T.OneFactor;m.material.blendDst=T.OneMinusSrcAlphaFactor;m.material.blendEquation=T.AddEquation
-  m.frustumCulled=false;m.renderOrder=5;scene.add(m)
+  vec4 fr=est(b,3);bool boca=cl==1||cl==4||cl==5,fusil=cl==0||cl==3;
+  float idx=boca?i:floor(hz(sem)*fr.x),L=boca?18.18:cl==2?46.:16.,t0=boca?hz(i*3.3+float(b)*1.7)*18.18:hz(sem)*L;
+  float n=floor((uReloj+t0)/L),e=uReloj+t0-n*L,z=boca?n*17.3+sem:cl==2?n*17.3+sem:sem;
+  if(fusil)e=mod((ciclo(b,idx,uReloj)-.0625)*16.,16.);else if(cl==2)idx=floor(hz(z)*fr.x);
+  if(cl==3&&e>.09||cl==4&&e>.14||cl==5&&(e<1.6||e>5.4))return;
+  Sitio s=sitio(b,idx);vec2 p=s.p;float y=piso(p),R=1.,al=0.,h=1.4,brillo=0.,ero=0.,calor=0.,d0=distance(uCam,vec3(p.x,y+1.5,p.y));
+  if(fusil&&d0<uCerca*.94)return;
+  if(cl==0){float u=e/L;p+=s.d*(1.7+2.4*(1.-exp(-e*2.5))+hz(z+3.)*1.5)+uViento*e*(.45+.4*hz(z+5.));h=1.5+e*(.12+.20*hz(z+1.));R=.7+4.6*(1.-exp(-e*.38))+e*.24;al=mix(.55,.9,smoothstep(200.,600.,est(b,6).y))*smoothstep(0.,.18,e)*pow(1.-u,1.3);ero=u*.8;}
+  else if(cl==1){float u=e/L;p+=s.d*(2.+(5.+k*2.1)*(1.-exp(-e*3.2)))+uViento*e*(.5+.10*k)+vec2(-s.d.y,s.d.x)*(hz(z+2.)-.5)*(1.+e*.35);h=1.35+e*(.22+.09*k);R=.9+k*.25+5.6*(1.-exp(-e*.6))+e*.28;al=.96*smoothstep(0.,.06,e)*pow(1.-u,1.4);ero=u*.85;calor=.55*exp(-e*14.);}
+  else if(cl==2){float u=e/L;p+=uViento*e*.55+(vec2(hz(z+2.),hz(z+4.))-.5)*70.;h=7.+16.*hz(z+6.)+e*.25;R=26.+34.*hz(z+7.)+e*.7;al=.42*sin(3.14159*u);ero=.25;}
+  else if(cl==3){p+=s.d*1.9;h=1.5;R=.55+.3*hz(z);al=1.-e*8.;brillo=9.;}
+  else if(cl==4){p+=s.d*2.9;h=1.2;R=2.6;al=1.-e*4.;brillo=12.;}
+  else{float v=e-1.6;p+=s.d*(700.+500.*hz(z))+vec2(-s.d.y,s.d.x)*(hz(z+1.)-.5)*160.;p+=(vec2(hz(z+3.),hz(z+4.))-.5)*1.5*k;y=alt(p);float u=v/3.8;h=k<.5?.3+5.2*v*exp(-v*.9):.5+.8*v;R=k<.5?.6+1.7*(1.-exp(-v*2.5)):.8+2.6*(1.-exp(-v));al=.95*(1.-u)*smoothstep(0.,.05,v);ero=u;brillo=-1.;p+=uViento*v*.5;}
+  vec3 o=vec3(p.x,y+h,p.y);float d=distance(uCam,o),px=d*uAlto;
+  if(fusil&&d>5200.||cl==5&&d>1800.)return;
+  R=max(R,px*(cl==4?3.2:cl==3?1.4:cl==1?3.:1.8));al*=smoothstep(R*.15,R*1.25+.6,d);
+  cartel(o,R,cl==5?0.:(hz(z+8.)-.5)*1.6+(hz(z+2.5)-.5)*e*.09,z,vec4(al,brillo,ero,brillo>1.?hz(z+4.):calor),y);
+}`,fragment:PINTA})))
+  // Junto a la cámara, el disparo de cada hombre: fogonazo en la boca, cebo en la cazoleta y el humo que queda.
+  if(ligero)return
+  const N=300,C=7,g2=plano(),qu=new T.InstancedBufferAttribute(new Uint16Array(N*C*4),4);qu.gpuType=T.IntType;qu.setUsage(T.DynamicDrawUsage);g2.setAttribute('quien',qu);g2.instanceCount=0
+  const m2=mezcla(new T.Mesh(g2,material({transparent:true,depthWrite:false,uniforms:{...tr.comunes,...nubes},blending:T.CustomBlending,vertex:GLSL.alt+TRAMO+TIPO+GESTO+CARTEL+`
+in uvec4 quien;
+void main(){
+  gl_Position=vec4(2.,2.,2.,1.);int b=int(quien.x),cl=int(quien.z),clip,post;float idx=float(quien.y),cu;gesto(b,idx,uReloj,clip,cu,post);
+  if(clip!=${CLIP.fuego}&&clip!=${CLIP.rodilla})return;
+  float t=uReloj-(ciclo(b,idx,uReloj)-.0625)*16.,e=uReloj-t;if(e<0.)e+=16.;float z=idx*3.7+float(b)*11.3+float(cl)*5.1+floor((uReloj-e)*.5)*2.3;
+  if(cl<2&&e>(cl==0?.075:.16)||e>13.)return;
+  Sitio s=sitio(b,idx);if(s.ver<.5)return;float y=piso(s.p),h=clip==${CLIP.rodilla}?1.06:1.44;vec2 d=s.d,l=vec2(d.y,-d.x);
+  vec3 cebo=vec3(s.p.x,y+h+.05,s.p.y)+vec3(d.x,0.,d.y)*.42-vec3(l.x,0.,l.y)*.12,boca=cebo+vec3(d.x,0.,d.y)*1.12;vec3 o=boca;float R=.3,al=1.,br=0.,ero=0.,cal=0.;
+  if(cl==0){o+=vec3(d.x,0.,d.y)*.22;R=.42+.2*hz(z);br=9.;al=1.-e*7.;}
+  else if(cl==1){o=cebo+vec3(0.,.10,0.);R=.17;br=9.;al=1.-e*5.;}
+  else if(cl==2){o=cebo+vec3(0.,.12+e*.35,0.)+vec3(uViento.x,0.,uViento.y)*e*.35;R=.12+.75*(1.-exp(-e*1.1))+e*.05;al=.75*smoothstep(0.,.05,e)*pow(max(0.,1.-e/6.),1.6);ero=e/7.;}
+  else{float k=float(cl)-3.,u=e/13.,v=1.-exp(-e*(5.-k*.6));o+=vec3(d.x,0.,d.y)*(.3+v*(.6+k*.75))+vec3(uViento.x,0.,uViento.y)*e*(.32+.10*k)+vec3(hz(z+1.)-.5,.25+.5*hz(z+2.),hz(z+3.)-.5)*(.25*v+e*.16);R=.16+(.42+.13*k)*v+1.5*(1.-exp(-e*.33))+e*.07;al=.92*smoothstep(0.,.03,e)*pow(max(0.,1.-u),1.5);ero=u*.9;cal=.7*exp(-e*22.);}
+  float D=distance(uCam,o);al*=smoothstep(R*.1,R*.9+.25,D);
+  cartel(o,R,(hz(z+8.)-.5)*5.+(hz(z+2.5)-.5)*e*.2,z,vec4(al,br,min(ero,.95),br>1.?hz(z+4.):cal),y);
+}`,fragment:PINTA})))
+  world.cadaCuadro.push(()=>{
+    // De lejos a cerca, para que las nubes se tapen en orden.
+    const l=world.junto??[],n=Math.min(N,l.length);let k=0
+    for(let i=n-1;i>=0;i--){if(l[i][3])continue;for(let c=C-1;c>=0;c--){qu.array[k*4]=l[i][1];qu.array[k*4+1]=l[i][2];qu.array[k*4+2]=c;k++}}
+    g2.instanceCount=k;m2.visible=k>0;if(k){qu.clearUpdateRanges();qu.addUpdateRange(0,k*4);qu.needsUpdate=true}
+  })
 }
 // Un caído por cada muerto o herido del parte. Aparecen donde y cuando su unidad perdió hombres.
 const BAJAS={aliados:5221,franceses:4761}

@@ -27,10 +27,12 @@ uniform mat4 uVistaSol,uVistaTropa;uniform float uPasoSol,uPasoTropa;
 float sombraTropa(vec3 p){
   if(uPasoTropa<=0.)return 1.;
   vec3 q=(uVistaTropa*vec4(p,1.)).xyz;float borde=max(abs(q.x),abs(q.y));if(borde>=1.)return 1.;
-  q=q*.5+.5;float z=q.z-(.045+uPasoTropa*1.3)/400.,v=0.;vec2 t=.9/vec2(textureSize(uProfTropa,0));
-  float g=6.2831*fract(52.98*fract(dot(gl_FragCoord.xy,vec2(.0671,.00584))));mat2 r=mat2(cos(g),sin(g),-sin(g),cos(g));
-  v+=step(z,texture(uProfTropa,q.xy+r*vec2(1.1,0.)*t).r)+step(z,texture(uProfTropa,q.xy+r*vec2(-.3,.95)*t).r)+step(z,texture(uProfTropa,q.xy+r*vec2(-.8,-.6)*t).r)+step(z,texture(uProfTropa,q.xy+r*vec2(.15,-.4)*t).r);
-  return mix(v*.25,1.,smoothstep(.86,1.,borde));
+  q=q*.5+.5;float z=q.z-(.03+uPasoTropa*1.1)/400.,v=0.;
+  // Nueve muestras con pesos continuos: borde suave y sin grano.
+  vec2 n=vec2(textureSize(uProfTropa,0)),t=q.xy*n-.5,f=fract(t);ivec2 i=ivec2(floor(t));
+  for(int y=-1;y<=2;y++)for(int x=-1;x<=2;x++){float w=(x==-1?1.-f.x:x==2?f.x:1.)*(y==-1?1.-f.y:y==2?f.y:1.);v+=w*step(z,texelFetch(uProfTropa,i+ivec2(x,y),0).r);}
+  v/=9.;
+  return mix(v,1.,smoothstep(.86,1.,borde));
 }
 float sombraFija(vec3 p){
   if(uPasoSol<=0.)return 1.;
@@ -55,7 +57,7 @@ vec3 iluminar(vec3 color,vec3 n,float sombra){
 }
 // Paño, piel y metal de una figura: luz del sol con sombra propia, cielo, rebote del suelo y brillo.
 vec3 figura(vec3 c,vec3 n,vec3 v,vec3 p,float oc,float brillo,float metal,float piel){
-  float s=sombraTerreno(p.xz)*sombraFija(p)*sombraTropa(p+n*.045),nl=dot(n,uSol);
+  float s=sombraTerreno(p.xz)*sombraFija(p)*sombraTropa(p+n*(.03+.09*(1.-clamp(dot(n,uSol),0.,1.)))),nl=dot(n,uSol);
   vec3 dif=mix(vec3(clamp(nl*.93+.07,0.,1.)),clamp((nl+vec3(.42,.16,.08))/vec3(1.42,1.16,1.08),0.,1.),piel);
   float a=oc*oc*.55+oc*.45;
   vec3 ci=mix(uCielo,vec3(dot(uCielo,vec3(.3,.55,.15))),.5);
@@ -105,3 +107,10 @@ export function material(o){
 }
 export const sat=v=>Math.min(1,Math.max(0,v)),mix=(a,b,t)=>a+(b-a)*t,suave=t=>{t=sat(t);return t*t*(3-2*t)}
 export const paso=(a,b,v)=>suave((v-a)/(b-a))
+
+// Fotografía como textura, con sus reducciones. `rep` la repite como suelo.
+export async function foto(url,{rep=false,nitida=4,avance}={}){
+  const r=await fetch(url);if(!r.ok)throw Error(url+' '+r.status)
+  const t=new T.Texture(await createImageBitmap(await r.blob(),{premultiplyAlpha:'none',colorSpaceConversion:'none'}));avance?.()
+  t.flipY=false;t.premultiplyAlpha=false;t.colorSpace=T.NoColorSpace;t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter;t.anisotropy=nitida;if(rep)t.wrapS=t.wrapT=T.RepeatWrapping;t.needsUpdate=true;return t
+}

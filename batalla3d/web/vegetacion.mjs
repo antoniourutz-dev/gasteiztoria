@@ -1,6 +1,6 @@
 // Arbolado del vuelo de 1956 y mieses de junio alrededor de la cámara.
 import * as T from 'three'
-import {GLSL,X0,Z0,material} from './comun.mjs'
+import {foto,GLSL,X0,Z0,material} from './comun.mjs'
 import {leer} from './terreno.mjs'
 const INCL=[.05,.6,1.25],ESPECIES=4
 function copas(renderer,lado){
@@ -101,28 +101,39 @@ export function pisar(world){
   x.fillStyle='rgba(255,255,255,.34)';const d=world.caidos;for(let i=0;i<d.length;i+=4){x.beginPath();x.arc(X(d[i]),Z(d[i+1]),18*k,0,7);x.fill()}
   const t=new T.CanvasTexture(c);t.colorSpace=T.NoColorSpace;t.flipY=false;t.generateMipmaps=false;t.minFilter=T.LinearFilter;world.pisado.value=t
 }
-export function mieses(world,general){
-  const {scene,ligero}=world,L=ligero?82:158,PASO=ligero?1.24:.83,c=document.createElement('canvas');c.width=256;c.height=128;const x=c.getContext('2d')
-  // Dos matas: espigas y hierba.
-  let s=3;const r=()=>(s=Math.imul(s,1664525)+1013904223>>>0)/2**32
-  for(const k of [0,1])for(let i=0;i<(k?46:38);i++){
-    const a=k*128+10+r()*108,h=k?40+r()*70:82+r()*36,b=a+(r()-.5)*(k?46:22),v=170+r()*80;x.strokeStyle=`rgb(${v},${v},${v})`;x.lineWidth=k?1.88:1.45;x.beginPath();x.moveTo(a,128);x.quadraticCurveTo(a,128-h*.6,b,128-h);x.stroke()
-    if(!k){x.lineWidth=2.75;x.beginPath();x.moveTo(b-(b-a)*.16,128-h+13);x.lineTo(b+(b-a)*.1,128-h-3);x.stroke()}
-  }
-  const t=new T.CanvasTexture(c);t.colorSpace=T.NoColorSpace;t.anisotropy=4
-  const g=new T.InstancedBufferGeometry(),p=[],uv=[],ix=[];[0,1.05,2.1].forEach((a,i)=>{const u=Math.cos(a)*.75,w=Math.sin(a)*.75;p.push(-u,0,-w,u,0,w,u,1,w,-u,1,-w);uv.push(0,0,1,0,1,1,0,1);ix.push(...[0,1,2,0,2,3].map(v=>v+i*4))})
-  g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(ix);g.instanceCount=L*L
-  const m=new T.Mesh(g,material({side:T.DoubleSide,alphaToCoverage:!ligero,uniforms:{uMapa:{value:general},uTex:{value:t},uPisado:world.pisado},vertex:GLSL.alt+GLSL.azar+`uniform sampler2D uMapa,uPisado;uniform vec3 uCam;uniform float uReloj;out vec2 vU;out vec3 vP,vC;
+// Trigo y hierba: láminas tupidas junto a la cámara y más abiertas hasta los setenta metros.
+export async function mieses(world,general,base,avance){
+  const {scene,ligero}=world,t=await foto(base+'figuras/mieses.webp',{avance})
+  const capa=(L,PASO,ancho,desde,hasta)=>{
+    const g=new T.InstancedBufferGeometry(),p=[],uv=[],ix=[];[0,1.05,2.1].forEach((a,i)=>{const u=Math.cos(a)*ancho,w=Math.sin(a)*ancho;p.push(-u,0,-w,u,0,w,u,1,w,-u,1,-w);uv.push(0,0,1,0,1,1,0,1);ix.push(...[0,1,2,0,2,3].map(v=>v+i*4))})
+    g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(ix);g.instanceCount=L*L
+    const m=new T.Mesh(g,material({side:T.DoubleSide,alphaToCoverage:!ligero,uniforms:{uMapa:{value:general},uTex:{value:t},uPisado:world.pisado},vertex:GLSL.alt+GLSL.azar+`uniform sampler2D uMapa,uPisado;uniform vec3 uCam;uniform float uReloj;out vec2 vU;out vec3 vP,vC;out vec2 vK;
+vec3 lineal2(vec3 c){return c*c*(c*.305306+.682171)+c*.012523;}
 void main(){float n=float(gl_InstanceID);vec2 c=vec2(mod(n,${L}.),floor(n/${L}.))-${L/2}.;vec2 k=floor(uCam.xz/${PASO})+c;vec2 q=(k+vec2(azar2(k),azar2(k+77.3)))*${PASO};
-  float d=distance(q,uCam.xz),R=${(L*PASO/2).toFixed(1)};gl_Position=vec4(2.,2.,2.,1.);float y=alt(q);if(d>R||uCam.y-y>70.)return;
+  float d=distance(q,uCam.xz),R=${(L*PASO/2).toFixed(1)};gl_Position=vec4(2.,2.,2.,1.);float y=alt(q);if(d>R||d<${desde.toFixed(1)}*azar2(k+3.7)||uCam.y-y>70.)return;
   vec3 col=textureLod(uMapa,(q-ORI)/vec2(24576.,20480.),0.).rgb;float se=max(col.r,max(col.g,col.b))-min(col.r,min(col.g,col.b)),oro=smoothstep(-.02,.05,col.r-col.g);
-  if(se<.14||textureLod(uPisado,(q-ORI)/vec2(24576.,20480.),0.).r>.2+.5*azar2(k+9.1))return;float az=azar2(k+31.7);
-  float h=mix(.34,.82,oro)*(.7+.5*az)*(1.-smoothstep(R*.6,R,d));if(oro<.5&&az<.12)return;
+  float pi=textureLod(uPisado,(q-ORI)/vec2(24576.,20480.),0.).r;
+  if(se<.14||pi>.2+.5*azar2(k+9.1))return;float az=azar2(k+31.7);bool trigo=oro>.5;
+  float h=(trigo?.92+.16*az:.62+.40*az)*(1.-smoothstep(R*.72,R,d))*(1.-.6*smoothstep(.0,.6,pi));if(!trigo&&az<.10)return;
   float a=az*6.28,ca=cos(a),sa=sin(a);vec3 b=vec3(position.x*ca-position.z*sa,position.y*h,position.x*sa+position.z*ca);
-  float w=(sin(uReloj*1.7+q.x*.11+q.y*.07)+.5*sin(uReloj*3.1+q.x*.31))*.09*position.y*h;b.xz+=vec2(w,w*.5);
-  vP=vec3(q.x,y-.03,q.y)+b;vU=vec2((uv.x+(oro>.5?0.:1.))*.5,uv.y);vC=lineal2(col)*mix(.36,.96,uv.y)*(.75+.4*az);
-  vC*=mix(vec3(.78,.93,.92),vec3(1.,.92,.76),oro);gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}`.replace('void main(){float n','vec3 lineal2(vec3 c){return c*c*(c*.305306+.682171)+c*.012523;}\nvoid main(){float n'),
-    fragment:GLSL.luz+`uniform sampler2D uTex;in vec2 vU;in vec3 vP,vC;void main(){vec4 t=texture(uTex,vU);if(t.a<.24)discard;float s=sombraTerreno(vP.xz)*sombraLocal(vP);vec3 c=iluminar(vC*t.r,normalize(vec3(.30*sin(vP.x*6.),1.,.26*cos(vP.z*5.))),s)+vC*uLuz*s*.35*pow(max(dot(normalize(vP-uCam),uSol),0.),4.);salida=vec4(revelar(aire(c,vP)),clamp(t.a*1.6,0.,1.));}`}))
-  m.frustumCulled=false;scene.add(m)
-  world.cadaCuadro.push(()=>{m.visible=world.alturaCam<70})
+  vec2 tumba=(vec2(azar2(k+5.1),azar2(k+6.3))-.5)*.34*h;b.xz+=tumba*position.y*position.y;
+  float w=(sin(uReloj*1.7+q.x*.11+q.y*.07)+.5*sin(uReloj*3.1+q.x*.31))*.075*position.y*position.y*h;b.xz+=vec2(w,w*.5);
+  // Quien mira aparta las matas que tiene encima.
+  vec2 lejos=q-uCam.xz;float cerca=1.-smoothstep(.5,1.5,length(lejos));b.xz+=normalize(lejos+1e-4)*cerca*position.y*.5;b.y*=1.-.62*cerca;
+  vP=vec3(q.x,y-.03,q.y)+b;float ce=(trigo?0.:2.)+step(.5,azar2(k+12.9));
+  vU=vec2((ce+mix(.015,.985,uv.x))*.25,1.-uv.y*(trigo?.985:.55));vK=vec2(uv.y,trigo?1.:0.);
+  vec3 tono=lineal2(col);tono/=max(dot(tono,vec3(.3,.6,.1)),.02);vC=mix(vec3(1.),clamp(tono,vec3(.3),vec3(1.8)),trigo?.35:.6)*(.78+.44*azar2(floor(q*.11)))*(trigo?vec3(.60,.555,.47):vec3(1.15,1.08,.85));
+  gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}`,
+      fragment:GLSL.luz+`uniform sampler2D uTex;in vec2 vU,vK;in vec3 vP,vC;void main(){
+  vec4 t=texture(uTex,vU);vec2 dx=dFdx(vU)*2048.,dy=dFdy(vU)*512.;float lod=max(0.,.5*log2(max(dot(dx,dx),dot(dy,dy))));
+  float a=t.a*(1.+lod*.42);a=clamp((a-.42)/max(fwidth(a),.08)+.5,0.,1.);if(a<.3)discard;
+  float s=sombraTerreno(vP.xz)*sombraLocal(vP),mu=max(dot(normalize(vP-uCam),uSol),0.);
+  vec3 c=lineal(t.rgb)*vC*mix(.30,1.,smoothstep(.0,.75,vK.x));
+  c=iluminar(c,normalize(vec3(.35*sin(vP.x*6.),1.,.35*cos(vP.z*5.))),s)+c*uLuz*s*(.10+.55*pow(mu,4.))*vK.x;
+  salida=vec4(revelar(aire(c,vP)),a);}`}))
+    m.frustumCulled=false;scene.add(m)
+    world.cadaCuadro.push(()=>{m.visible=world.alturaCam<hasta})
+  }
+  if(ligero)capa(74,1.1,.72,0,60)
+  else{capa(120,.92,.86,9,70);capa(74,.33,.40,0,16)}
 }

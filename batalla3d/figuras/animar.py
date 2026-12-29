@@ -39,11 +39,12 @@ def fk(R,p):
     return P
 def ik(P0,T,l1,l2,polo):
     d=T-P0;L=min(np.linalg.norm(d),(l1+l2)*.999);d=u(d);L=max(L,abs(l1-l2)+.01);a=(l1*l1-l2*l2+L*L)/(2*L);h=math.sqrt(max(l1*l1-a*a,0));q=polo-d*(polo@d);return P0+d*a+u(q)*h,P0+d*L
+FALTA={}
 def extremidad(R,P,a,b,c,T,polo,Rm=None):
     """Lleva la muñeca o el tobillo a T doblando hacia «polo»."""
     i,j,k=ix[a],ix[b],ix[c];l1=np.linalg.norm(O[j]-O[i]);l2=np.linalg.norm(O[k]-O[j]);E,F=ik(P[i],np.asarray(T,float),l1,l2,np.asarray(polo,float))
     for h,x,y,o in((a,P[i],E,O[j]-O[i]),(b,E,F,O[k]-O[j])):R[h]=lleva(R[h]@o,y-x)@R[h]
-    P[j]=E;P[k]=F
+    P[j]=E;P[k]=F;FALTA.setdefault(a,[]).append(np.linalg.norm(F-np.asarray(T,float)))
     if Rm is not None:
         # La muñeca reparte el giro con el antebrazo.
         e=u(F-E);Q=Rm@R[b].T;v=np.array([Q[2,1]-Q[1,2],Q[0,2]-Q[2,0],Q[1,0]-Q[0,1]]);w=math.sqrt(max(0,1+np.trace(Q)))/2 or 1e-6;tw=2*math.atan2(v@e/(4*w),w);tw=(tw+math.pi)%(2*math.pi)-math.pi;R[b]=rot(e,tw*.55)@R[b];R[c]=Rm
@@ -58,7 +59,7 @@ def interp(ks,t):
 def armaM(o,eje,arriba):
     y=u(eje);z=np.asarray(arriba,float);z=u(z-y*(z@y));return np.stack([np.cross(y,z),y,z],1),np.asarray(o,float)
 clips={}
-def guarda(n,fr,fps,bucle):clips[n]=(np.array(fr),fps,bucle);print(n,len(fr))
+def guarda(n,fr,fps,bucle):clips[n]=(np.array(fr),fps,bucle);print(n,len(fr),{k:round(max(v)*100,1) for k,v in FALTA.items() if max(v)>.004});FALTA.clear()
 def matrices(R,P,Ra=None,Pa=None,oculta=False):
     M=np.zeros((20,3,4))
     for i,b in enumerate(B[:-1]):M[i,:,:3]=R[b];M[i,:,3]=P[i]-R[b]@O[i]
@@ -82,8 +83,8 @@ def pose_hombro(R,P):
     sujeta(R,P,'I',Ra,Pa,-.245,(-.25,-.55,.8),(.55,-.3,-1.),dz=-.03,signo=1);return Ra,Pa
 def pose_colgada(R,P):
     Ra,Pa=sigue(R,P,(-.115,1.345,.205),(-.05,.62,-.80),(0,.8,.6));sujeta(R,P,'D',Ra,Pa,-.20,(.1,.45,.9),(-.9,-1,-.2),dz=-.02);return Ra,Pa
-def pose_carga(R,P,sub=0.,pit=.14):
-    _,Pa=sigue(R,P,(-.165,1.115+sub,.10),(.20,.17,.96),(0,1,-.17));Ra,_=armaM(Pa,(.06,pit,1),(0,1,-pit));sujeta(R,P,'D',Ra,Pa,-.055,(.35,-.75,.45),(-.9,-.1,-.8),dz=-.01);sujeta(R,P,'I',Ra,Pa,.33,(-.75,.35,.35),(.8,-1,-.1),dz=-.0);return Ra,Pa
+def pose_carga(R,P,sub=0.,pit=.14,yI=.24):
+    _,Pa=sigue(R,P,(-.165,1.115+sub,.10),(.20,.17,.96),(0,1,-.17));Ra,_=armaM(Pa,(.06,pit,1),(0,1,-pit));sujeta(R,P,'D',Ra,Pa,-.055,(.35,-.75,.45),(-.9,-.1,-.8),dz=-.01);sujeta(R,P,'I',Ra,Pa,yI,(-.75,.35,.35),(.8,-1,-.1),dz=-.0);return Ra,Pa
 def ciclo(clip,n,f,ini=0,fin=None,**k):
     K=len(U[clip])-1;fin=fin or K;return [f(*(lambda R,p:(R,fk(R,p)))(*base(clip,ini+(fin-ini)*i/n)),i/n) for i in range(n)]
 # ---- Clips
@@ -93,9 +94,9 @@ def desc(R,P,t):
 guarda('descanso',ciclo('Idle_Loop',36,desc),15,1)
 guarda('marcha',ciclo('Walk_Formal_Loop',24,lambda R,P,t:matrices(R,P,*pose_hombro(R,P))),24,1)
 guarda('marcha2',ciclo('Walk_Loop',24,lambda R,P,t:matrices(R,P,*pose_colgada(R,P))),24,1)
-def av(R,P,t):gira(R,P,-.42,.0,.05);return matrices(R,P,*pose_carga(R,P))
+def av(R,P,t):gira(R,P,-.62,.0,.05);return matrices(R,P,*pose_carga(R,P))
 guarda('avance',ciclo('Walk_Loop',24,av),24,1)
-def ca(R,P,t):gira(R,P,-.38,.0,.04);R['cabeza']=rot([1,0,0],-.2)@R['cabeza'];return matrices(R,P,*pose_carga(R,P,.03+.015*math.sin(t*4*math.pi),.20))
+def ca(R,P,t):gira(R,P,-.58,.0,.04);R['cabeza']=rot([1,0,0],-.2)@R['cabeza'];return matrices(R,P,*pose_carga(R,P,.03+.015*math.sin(t*4*math.pi),.20))
 guarda('carga',ciclo('Jog_Fwd_Loop',20,ca),24,1)
 guarda('huida',ciclo('Sprint_Loop',18,lambda R,P,t:matrices(R,P,oculta=True)),24,1)
 # Fuego: apunta, dispara, ceba, carga, ataca la baqueta y vuelve a encarar. 16 segundos.
@@ -110,7 +111,7 @@ def fuego(R,P,s,rod=False):
     if ap>.8:R['cabeza']=rot([0,0,1],-.16*(ap-.8)/.2)@rot([1,0,0],.10)@R['cabeza']
     k=[(a[0],*a[1:]) for a in ARMA];o,e,z=interp(k,s);baja=P[i][1]-O[i][1]
     Ra,Pa=armaM(o+[0,baja if s<6.4 or s>12.2 else baja*0,0],e,z)
-    if rod and 6<s<12.6:Pa=Pa+[0,0,.12]
+    if 0:pass
     # Izquierda: en la caña, y cerca de la boca cuando el arma está en pie.
     yi=interp([(0,.20),(2,.20),(2.9,.26),(6,.26),(7,.74),(11.6,.74),(12.6,.20),(16,.20)],s)[0];ve=interp([(0,0.),(6.,0.),(6.9,1.),(11.8,1.),(12.6,.2),(14.4,.2),(15.2,0.),(16,0.)],s)[0]
     if rod:yi=min(yi,.62)
@@ -118,7 +119,7 @@ def fuego(R,P,s,rod=False):
     # Derecha: agarra, busca el cartucho, muerde, ceba, vierte y empuja la baqueta.
     g=Pa+Ra@[0,-.045,-.005];b=Pa+Ra@[0,1.17,0];caz=Pa+Ra@[-.02,.09,.05];f=lambda q:P[i]+R['pecho']@(np.array(q)-O[i])
     c1,c2=f(libre['cart']),f(libre['boca']);al=lambda q:b+Ra@[0,q,0]
-    ks=[(0,g),(2.9,g),(3.6,c1),(3.9,c1),(4.5,c2),(4.9,c2),(5.4,caz),(5.9,caz),(7.0,al(.05)),(7.7,al(.06)),(8.1,al(-.22)),(8.8,al(.42)),(9.3,al(-.02)),(9.6,al(.40)),(10.0,al(-.02)),(10.3,al(.36)),(10.7,al(-.02)),(11.4,al(-.20)),(12.4,g),(13.6,g),(16,g)]
+    ks=[(0,g),(2.9,g),(3.6,c1),(3.9,c1),(4.5,c2),(4.9,c2),(5.4,caz),(5.9,caz),(7.0,al(.05)),(7.7,al(.06)),(8.1,al(-.22)),(8.8,al(.24)),(9.3,al(-.02)),(9.6,al(.23)),(10.0,al(-.02)),(10.3,al(.21)),(10.7,al(-.02)),(11.4,al(-.20)),(12.4,g),(13.6,g),(16,g)]
     if rod:ks=[(t,q-[0,.0,0]) for t,q in ks]
     c=interp(ks,s)[0];enArma=interp([(0,1.),(2.9,1.),(3.3,0.),(12.0,0.),(12.5,1.),(16,1.)],s)[0]
     ej=u(Ra[:,1]*enArma+np.array([.15,1,.15])*(1-enArma)+[0,1e-3,0]);de=np.array([.45,.12,.75])*enArma+np.array([.65,.25,.6])*(1-enArma);Rm,mu=mano('D',c,ej,de);extremidad(R,P,'brazoD','anteD','manoD',mu,(-1.,-.35-.4*(1-ap),-.25),Rm);return Ra,Pa
@@ -133,7 +134,7 @@ guarda('fuego',fr,12,1);fr=[]
 for k in range(NF):
     s=16*k/NF;R,p=base('Idle_Loop',(s*7.5)%75);p=np.array([0,.545,-.05]);R['pelvis']=rot([0,1,0],-.25)@R['pelvis'];P=fk(R,p)
     pies(R,P,(.11,yp,.30),(-.15,.10,-.42),.05,-.2,(0,.2,1));R['pieD']=rot([1,0,0],1.15)@R['pieD'];
-    save=ARMA;ARMA=[(t,np.array(o)-[0,0,0] if not(6<t<12) else np.array(o)+[.05,0,.17],e,z) for t,o,e,z in save];Ra,Pa=fuego(R,P,s,True);ARMA=save;fr.append(matrices(R,P,Ra,Pa))
+    save=ARMA;ARMA=[(t,o,e,z) if not(6<t<12) else (t,(.06,.35,.66),(-.03,.76,-.42),(-.3,.3,1)) for t,o,e,z in save];Ra,Pa=fuego(R,P,s,True);ARMA=save;fr.append(matrices(R,P,Ra,Pa))
 guarda('rodilla',fr,12,1)
 fr=[]
 for k in range(37):

@@ -6,7 +6,7 @@ import {poblado} from './poblado.mjs'
 import {arboles,mieses,pisar} from './vegetacion.mjs'
 import {tropas} from './tropas.mjs'
 import {cargar} from './figuras.mjs'
-import {caidos,humo} from './humo.mjs'
+import {caidos,humo,nubesDeHumo} from './humo.mjs'
 import {ordenes} from './ordenes.mjs'
 import {optica} from './optica.mjs'
 import {sombras} from './sombras.mjs'
@@ -30,10 +30,11 @@ export function escenario(canvas,world={}){
 export async function mundo(world,base,avance){
   const mapa=JSON.parse(new TextDecoder().decode(await leer(base+'mapa.json',avance)))
   world.mapa=mapa
+  world.pisado={value:null}
   world.tierra=await terreno(world,base,mapa,avance)
-  const [figuras]=await Promise.all([cargar(base,leer,avance),poblado(world,base,avance),arboles(world,base,avance)]);world.pisado={value:null};mieses(world,world.tierra.general)
-  world.tropas=tropas(world,ordenes,figuras);humo(world,world.tropas);world.caidos=caidos(world,world.tropas);pisar(world)
-  world.cielo=cielo(world);rio(world,mapa.rio)
+  const [figuras,elCielo,nubes]=await Promise.all([cargar(base,leer,avance),cielo(world,base,avance),nubesDeHumo(base,avance),poblado(world,base,avance),arboles(world,base,avance),mieses(world,world.tierra.general,base,avance)])
+  world.tropas=tropas(world,ordenes,figuras);humo(world,world.tropas,nubes);world.caidos=caidos(world,world.tropas);pisar(world)
+  world.cielo=elCielo;rio(world,mapa.rio)
   const luzLocal=sombras(world)
   world.fotograma=optica(world)
   world.dibujar=(hora,reloj)=>{

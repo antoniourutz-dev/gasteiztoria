@@ -1,7 +1,7 @@
 // Cielo, sol y tiempo del 21 de junio de 1813: llovió de noche, amaneció con niebla y abrió a media mañana.
 import * as T from 'three'
 import SunCalc from 'suncalc'
-import {GLSL,material,mix,paso,uniforms as u} from './comun.mjs'
+import {GLSL,foto,material,mix,paso,uniforms as u} from './comun.mjs'
 const LAT=42.847,LON=-2.673
 // Hora solar local, la de los relojes de 1813: Vitoria va 10 min 41 s por detrás de Greenwich.
 export function sol(hora){
@@ -27,36 +27,37 @@ export function tiempo(hora,camY=0){
   u.uExp.value=mix(mix(1.28,.79,dia),.418,alto)
   return {d,e,nubes,noche}
 }
-export function cielo(world){
-  const m=material({side:T.BackSide,depthWrite:false,depthTest:false,uniforms:{uNubes:{value:.5},uDir:{value:new T.Vector3()},uCenit:{value:new T.Vector3()},uCalidad:{value:1}},
+export async function cielo(world,base,avance){
+  const [dia,tarde,ocaso]=await Promise.all(['dia','tarde','ocaso'].map(n=>foto(base+'figuras/cielo-'+n+'.webp',{nitida:1,avance})))
+  for(const t of [dia,tarde,ocaso]){t.wrapS=T.RepeatWrapping;t.generateMipmaps=false;t.minFilter=T.LinearFilter}
+  const m=material({side:T.BackSide,depthWrite:false,depthTest:false,uniforms:{uDia:{value:dia},uTarde:{value:tarde},uOcaso:{value:ocaso},uPeso:{value:new T.Vector4()},uDir:{value:new T.Vector3()},uCenit:{value:new T.Vector3()},uBrillo:{value:1}},
     vertex:`out vec3 vD;void main(){vD=position;vec4 p=projectionMatrix*mat4(mat3(viewMatrix))*vec4(position,1.);gl_Position=p.xyww;}`,
     fragment:GLSL.luz+GLSL.azar+`
-in vec3 vD;uniform float uNubes,uCalidad;uniform vec3 uDir,uCenit;
-float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*ruido(p);p=p*2.03+17.;a*=.5;}return s;}
+in vec3 vD;uniform sampler2D uDia,uTarde,uOcaso;uniform vec4 uPeso;uniform float uBrillo;uniform vec3 uDir,uCenit;
+vec3 foto(sampler2D s,vec2 u){vec3 e=textureLod(s,u,0.).rgb;e*=e;return e/max(1.-e,vec3(.04));}
 void main(){
-  vec3 d=normalize(vD);float y=max(d.y,0.);
-  float mu=max(dot(d,uDir),0.);
-  vec3 c=mix(uBruma,uCenit,1.-exp(-y*3.4));
-  c+=uHalo*(pow(mu,5.)*.55+pow(mu,40.)*.8)*exp(-y*2.2);
-  c+=uLuz*(smoothstep(.99991,.99996,mu)*14.+pow(mu,900.)*.8)*(1.-uNubes*.5);
-  if(d.y>.004){
-    vec2 q=d.xz/(d.y+.055)*1.72+uReloj*vec2(.0038,-.0017);
-    q+=vec2(.32,.08)*fbm(q*.8);
-    float hilacha=ruido(q*vec2(18.,12.))*.075+ruido(q*37.)*.035;
-    float n=fbm(q)+hilacha,k=smoothstep(.635-uNubes*.51,.875-uNubes*.42,n);
-    vec2 s=normalize(uDir.xz+1e-4)*.09;
-    float sombra=clamp((n-fbm(q+s))*3.+.38,0.,1.);
-    vec3 nube=uCielo*(.75+.48*sombra)+uLuz*(.045+.25*sombra)+uHalo*pow(mu,8.)*(1.55-.9*k);
-    nube+=uHalo*.53*(1.-smoothstep(.0,.48,y))*(1.-k);
-    c+=uHalo*pow(mu,13.)*.35*(1.-k);
-    c=mix(c,nube,k*smoothstep(.004,.13,d.y)*.96);
-  }
+  vec3 d=normalize(vD);float y=max(d.y,0.),mu=max(dot(d,uDir),0.);
+  // La foto gira con el sol: su sol queda en el acimut del nuestro.
+  vec2 u=vec2(.5+(atan(d.x,-d.z)-atan(uDir.x,-uDir.z))*.1591549,1.-asin(clamp(y,0.,1.))*.6366198);u.y=min(u.y,.985);
+  vec3 c=vec3(0.);
+  if(uPeso.x>.01)c+=foto(uDia,u)*uPeso.x;if(uPeso.y>.01)c+=foto(uTarde,u)*uPeso.y;if(uPeso.z>.01)c+=foto(uOcaso,u)*uPeso.z;
+  c*=uBrillo;
+  vec3 liso=mix(uBruma,uCenit,1.-exp(-y*3.4))+uHalo*pow(mu,5.)*.45*exp(-y*2.2);
+  // Niebla del amanecer: nubes bajas que se deshacen.
+  float jiron=ruido(d.xz/(y+.12)*1.3+uReloj*.01)*.6+ruido(d.xz/(y+.12)*3.1-uReloj*.013)*.4;
+  c=mix(c,uBruma*(.86+.3*jiron)+uHalo*pow(mu,4.)*.5,uPeso.w);
+  c=mix(uBruma+uHalo*pow(mu,6.),c,smoothstep(.0,.17,d.y));
+  c=mix(c,liso,.10);
+  c+=uHalo*(pow(mu,9.)*.22+pow(mu,60.)*.5);
+  c+=uLuz*(smoothstep(.99991,.99996,mu)*14.+pow(mu,900.)*.9)*(1.-uPeso.w*.85);
   salida=vec4(revelar(c),1.);
 }`})
   const esfera=new T.Mesh(new T.SphereGeometry(10,24,16),m);esfera.frustumCulled=false;esfera.renderOrder=-10;world.scene.add(esfera)
   return hora=>{
-    const t=tiempo(hora);m.uniforms.uNubes.value=t.nubes;m.uniforms.uDir.value.set(...t.d)
-    const dia=paso(-6,20,t.e);m.uniforms.uCenit.value.set(mix(.008,.064,dia),mix(.018,.155,dia),mix(.04,.275,dia))
+    const t=tiempo(hora),v=m.uniforms;v.uDir.value.set(...t.d)
+    const dia=paso(-6,20,t.e);v.uCenit.value.set(mix(.008,.064,dia),mix(.018,.155,dia),mix(.04,.275,dia))
+    const oc=1-paso(1.5,hora>12?13:7,t.e),ta=hora>12?(1-oc)*(1-paso(17,33,t.e)):0,b=u.uBruma.value,c=v.uCenit.value,l=q=>q.x*.3+q.y*.55+q.z*.15
+    v.uPeso.value.set(1-oc-ta,ta,oc,hora<12?1-paso(7.2,9.6,hora):0);v.uBrillo.value=(l(b)*.55+l(c)*.45)/.30*.95
     return t
   }
 }

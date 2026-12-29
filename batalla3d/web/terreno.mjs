@@ -1,7 +1,7 @@
 // Terreno: 24,6 × 20,5 km con cotas cada 16 m, dibujado por parches con más detalle cerca de la cámara.
 import * as T from 'three'
 import {gunzipSync} from 'three/examples/jsm/libs/fflate.module.js'
-import {BASE,GLSL,H,PASO,W,X0,Z0,material,uniforms} from './comun.mjs'
+import {foto,BASE,GLSL,H,PASO,W,X0,Z0,material,uniforms} from './comun.mjs'
 
 export const alturas=new Float32Array(W*H)
 export const leer=async(url,aviso)=>{
@@ -52,13 +52,14 @@ function grano(){
 }
 export async function terreno(world,base,mapa,avance){
   const {scene,renderer,ligero}=world
-  const [crudo,lejos,general]=await Promise.all([leer(base+'relieve.bin',avance),leer(base+'horizonte.bin',avance),imagen(base+'suelo.webp',renderer,avance)])
+  const suelos=['prado','paja','barro'].flatMap(n=>[n,n+'-n']).map(n=>foto(base+'figuras/suelo-'+n+'.webp',{rep:true,nitida:ligero?2:8,avance}))
+  const [crudo,lejos,general,...tierra]=await Promise.all([leer(base+'relieve.bin',avance),leer(base+'horizonte.bin',avance),imagen(base+'suelo.webp',renderer,avance),...suelos])
   descifrar(crudo)
   uniforms.uAlt.value=textura(alturas,W,H,T.RedFormat,T.FloatType,T.NearestFilter)
   uniforms.uNor.value=textura(normales(),W,H,T.RGBAFormat,T.UnsignedByteType,T.LinearFilter)
   sombra(world)
   const g=rejilla(),gr=grano()
-  const mat=(tex,fina)=>material({uniforms:{uMapa:{value:tex},uGrano:{value:gr},uMarco:{value:new T.Vector4()},uRango:{value:900}},defines:{DETALLE:fina?1:0},
+  const mat=(tex,fina)=>material({uniforms:{uMapa:{value:tex},uGrano:{value:gr},uPisado:world.pisado,uPrado:{value:tierra[0]},uPradoN:{value:tierra[1]},uPaja:{value:tierra[2]},uPajaN:{value:tierra[3]},uBarro:{value:tierra[4]},uBarroN:{value:tierra[5]},uMarco:{value:new T.Vector4()},uRango:{value:900}},defines:{DETALLE:fina?1:0},
     vertex:GLSL.alt+`
 in vec4 parche; // x, z, metros por cuadro, nivel
 uniform float uRango;uniform vec3 uCam;
@@ -72,12 +73,14 @@ void main(){
   gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);
 }`,
     fragment:GLSL.luz+GLSL.azar+`
-uniform sampler2D uMapa,uGrano,uNor;uniform vec4 uMarco;
+uniform sampler2D uMapa,uGrano,uNor,uPisado,uPrado,uPradoN,uPaja,uPajaN,uBarro,uBarroN;uniform vec4 uMarco;
+// Dos tamaños de la misma foto, girados, para que no se vea la repetición.
+vec3 dos(sampler2D s,vec2 p){return mix(texture(s,p*.36).rgb,texture(s,mat2(.8,.6,-.6,.8)*p*.103).rgb,.42);}
 in vec3 vP;
 void main(){
   vec2 u=(vP.xz-uMarco.xy)/uMarco.zw;
   vec3 c=texture(uMapa,u).rgb;
-  float d=distance(vP,uCam);
+  float d=distance(vP,uCam),oc;
   vec4 nn=texture(uNor,(vP.xz-vec2(${X0}.,${Z0}.)+8.)/vec2(${W*PASO}.,${H*PASO}.));
   vec3 n;n.xz=nn.xy*2.-1.;n.y=sqrt(max(0.,1.-dot(n.xz,n.xz)));
   // Cerca, el grano sustituye al detalle que el vuelo ya no tiene.
@@ -93,7 +96,18 @@ void main(){
     c=mix(c,c*vec3(.93,1.05,.86),(b.g-.5)*k);
     n.xz+=(vec2(a.r,a.b)-.5)*.5*k*(1.-smoothstep(15.,120.,d));n=normalize(n);
   }
+  float oro=smoothstep(-.02,.05,c.r-c.g);
   c=lineal(c);c=mix(vec3(dot(c,vec3(.3,.6,.1))),c,.96);
+  float q=1.-smoothstep(45.,240.,d);oc=1.;
+  if(q>0.){
+    float pi=smoothstep(.12,.62,texture(uPisado,(vP.xz-vec2(${X0}.,${Z0}.))/vec2(${(W-1)*PASO}.,${(H-1)*PASO}.)).r+(ruido(vP.xz*.9)-.5)*.5);
+    vec3 a=lineal(dos(uPrado,vP.xz))/vec3(.19,.16,.075),b=lineal(dos(uPaja,vP.xz))/vec3(.40,.30,.20),e=lineal(dos(uBarro,vP.xz))/vec3(.077,.059,.038);
+    vec3 na=dos(uPradoN,vP.xz),nb=dos(uPajaN,vP.xz),ne=dos(uBarroN,vP.xz);
+    float l=dot(c,vec3(.3,.6,.1));
+    vec3 pasto=mix(c*dot(a,vec3(.3,.6,.1)),l*a*vec3(.92,1.12,.52),.45),rastro=mix(c*dot(b,vec3(.3,.6,.1)),l*b*vec3(1.18,.98,.58),.5)*.8,barro=e*mix(vec3(.150,.112,.070),vec3(.21,.165,.105),ruido(vP.xz*.21));
+    vec3 z=mix(mix(pasto,rastro,oro),barro,pi),m=mix(mix(na,nb,oro),ne,pi);
+    c=mix(c,z,q);n.xz+=(m.xy*2.-1.)*vec2(1.,-1.)*.85*q;n=normalize(n);oc=mix(1.,.45+.55*m.z,q);
+  }
   float tierra=ruido(vP.xz*.012+.5*ruido(vP.xz*.035));
   c*=mix(vec3(.69,.71,.64),vec3(.94,.95,.92),tierra);
   // Moderar las zonas casi negras y los claros del negativo aéreo.
@@ -101,7 +115,7 @@ void main(){
   c*=mix(.72,1.,smoothstep(.82,1.,n.y));
   float nube=smoothstep(.35,.75,ruido(vP.xz*.00042+uReloj*vec2(.004,-.002))*.65+ruido(vP.xz*.0013+uReloj*vec2(.008,-.004))*.35);
   c=mix(vec3(dot(c,vec3(.3,.5,.2))),c,.84);
-  c=iluminar(c,n,sombraTerreno(vP.xz)*sombraLocal(vP)*mix(1.,.47,nube));
+  c*=oc;c=iluminar(c,n,sombraTerreno(vP.xz)*sombraLocal(vP)*mix(1.,.47,nube));
   salida=vec4(revelar(aire(c,vP)),1.);
 }`})
   // Una malla por tesela de 4.096 m, para que cada una use su imagen.

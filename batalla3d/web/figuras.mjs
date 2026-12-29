@@ -1,7 +1,7 @@
 // Soldados y caballos con esqueleto, cañones y carros, vestidos con una paleta por uniforme.
 // La misma figura sirve para la tropa cercana en 3D y para las estampas con que se dibuja la lejana.
 import * as T from 'three'
-import {material} from './comun.mjs'
+import {foto,material} from './comun.mjs'
 
 // Ranuras de color: piel, casaca, vueltas, pantalón, calzado, tocado, plumero, correaje, mochila, madera, acero, caballo, crin, mantilla, falda
 const P={piel:0,casaca:1,vueltas:2,pantalon:3,bota:4,tocado:5,plumero:6,correaje:7,mochila:8,madera:9,acero:10,caballo:11,crin:12,mantilla:13,falda:14}
@@ -77,11 +77,7 @@ export function carro(){
 }
 // ---- Figuras con esqueleto: mallas, huesos y movimientos de datos/figuras ----
 export async function cargar(base,leer,avance,lado){
-  const imagen=async(n,nitida)=>{
-    const r=await fetch(base+'figuras/'+n+'.webp');if(!r.ok)throw Error(n+' '+r.status)
-    const i=await createImageBitmap(await r.blob(),{premultiplyAlpha:'none',colorSpaceConversion:'none'});avance?.()
-    const t=new T.Texture(i);t.flipY=false;t.colorSpace=T.NoColorSpace;t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter;t.anisotropy=nitida;t.needsUpdate=true;return t
-  }
+  const imagen=(n,nitida)=>foto(base+'figuras/'+n+'.webp',{nitida,avance})
   const [raw,n,d,m,pelo]=await Promise.all([leer(base+'figuras/figuras.bin',avance),imagen('figura-n',4),imagen('figura-d',4),imagen('figura-m',4),imagen('caballo',4)])
   const buf=raw.buffer.slice(raw.byteOffset,raw.byteOffset+raw.byteLength),L=new DataView(buf).getUint32(0,true),ind=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,4,L))),o=4+L
   const mallas={},huesos={},clips={}
@@ -102,34 +98,34 @@ export async function cargar(base,leer,avance,lado){
 // ---- Uniformes ----
 // Piezas: 1 chacó británico · 2 sombrero · 3 colbac · 4 casco · 5 bicornio · 6 gorra escocesa · 7 chacó francés · 11 falda · 12 equipo · 13 británico · 14 mosquete · 15 bigote · 16 faldones · 17 sable · 18 patillas
 const INF=[12,14,16,18],BRI=[1,13,...INF],FRA=[7,15,...INF]
-const U=(lleva,o)=>({lleva,piel:'#c99a78',casaca:'#8e2a26',vueltas:'#d8c88a',pantalon:'#85837d',bota:'#1d1a18',sombrero:'#1a191b',plumero:'#d9d4c8',correaje:'#d3cdbb',mochila:'#26221e',madera:'#5a3420',acero:'#a5a5a2',laton:'#b48a3c',falda:'#29402f',manta:'#77777a',ojo:'#d8d2c8',solapa:'#d2ccba',lona:'#b8ad92',caballo:'#5a3a24',crin:'#1a1412',mantilla:'#2a3a66',arreos:'#2a1a12',...o})
+const U=(lleva,o)=>({lleva,piel:'#cda58c',casaca:'#8e2a26',vueltas:'#d8c88a',pantalon:'#85837d',bota:'#2a2420',sombrero:'#35312d',plumero:'#d9d4c8',correaje:'#b7b09d',mochila:'#2d2823',madera:'#5a3420',acero:'#a5a5a2',laton:'#b48a3c',falda:'#29402f',manta:'#77777a',ojo:'#d8d2c8',solapa:'#b9b29f',lona:'#a0967d',caballo:'#5a3a24',crin:'#1a1412',mantilla:'#2a3a66',arreos:'#2a1a12',...o})
 const F={mochila:'#6b4a30',manta:'#8b8072',franja:1}
 export const TIPOS={
-  linea:U(BRI,{casaca:'#9c2a24',vueltas:'#c8b058'}),
-  linea2:U(BRI,{casaca:'#9c2a24',vueltas:'#34503a',pantalon:'#8c877c'}),
-  escocesa:U([6,11,13,...INF],{casaca:'#9c2a24',vueltas:'#d0b04a',plumero:'#b9b0a0',sombrero:'#141416',faldilla:1}),
+  linea:U(BRI,{casaca:'#8a2d28',vueltas:'#c8b058'}),
+  linea2:U(BRI,{casaca:'#8a2d28',vueltas:'#34503a',pantalon:'#8c877c'}),
+  escocesa:U([6,11,13,...INF],{casaca:'#8a2d28',vueltas:'#d0b04a',plumero:'#b9b0a0',sombrero:'#141416',faldilla:1}),
   rifles:U(BRI,{casaca:'#26392b',vueltas:'#12160f',pantalon:'#2a3c2f',correaje:'#1a1a1a',plumero:'#2f6b3a',solapa:'#141812',laton:'#8c8c88'}),
-  kgl:U(BRI,{casaca:'#9c2a24',vueltas:'#27386b'}),
-  portuguesa:U(BRI,{casaca:'#2a4474',vueltas:'#b0362d',pantalon:'#c9c4b4',solapa:'#2a4474'}),
+  kgl:U(BRI,{casaca:'#8a2d28',vueltas:'#27386b'}),
+  portuguesa:U(BRI,{casaca:'#2d3f60',vueltas:'#b0362d',pantalon:'#b5af9d',solapa:'#2d3f60'}),
   cazadores:U(BRI,{casaca:'#61442a',vueltas:'#22313f',pantalon:'#61462e',correaje:'#22201d',plumero:'#3d7a42',solapa:'#61442a'}),
-  espanola:U(BRI,{casaca:'#35507f',vueltas:'#a83229',pantalon:'#c2bdae',plumero:'#b0382b',solapa:'#35507f'}),
+  espanola:U(BRI,{casaca:'#3a4d6d',vueltas:'#a83229',pantalon:'#c2bdae',plumero:'#b0382b',solapa:'#3a4d6d'}),
   longa:U([2,...INF],{casaca:'#5f462e',vueltas:'#98302a',pantalon:'#4d4135',sombrero:'#26221f',plumero:'#a02c26',correaje:'#6d5032',solapa:'#5f462e'}),
-  francesa:U(FRA,{casaca:'#25345c',vueltas:'#a52f28',pantalon:'#cfc8b6',plumero:'#a83026',...F}),
+  francesa:U(FRA,{casaca:'#2a324a',vueltas:'#8f2f29',pantalon:'#b8b19d',plumero:'#932f28',...F}),
   capote:U(FRA,{casaca:'#7f7361',vueltas:'#8f7f68',pantalon:'#9a8d78',plumero:'#3a7042',...F,solapa:'#7f7361'}),
-  ligera:U(FRA,{casaca:'#24335a',vueltas:'#a83a2c',pantalon:'#24335a',plumero:'#3e7a46',...F,solapa:'#24335a'}),
-  guardia:U([3,15,...INF],{casaca:'#25345c',vueltas:'#a83026',pantalon:'#d6d0bf',sombrero:'#17120f',plumero:'#a83026',...F}),
-  josefina:U(FRA,{casaca:'#6b4226',vueltas:'#6e8cb0',pantalon:'#cbc4b2',plumero:'#a83026',...F,solapa:'#6e8cb0'}),
-  artBrit:U([1,16,18],{casaca:'#26365c',vueltas:'#a5302a'}),
-  artFra:U([7,15,16,18],{casaca:'#1e2a4c',vueltas:'#a83026',pantalon:'#1e2a4c',plumero:'#a83026',...F,solapa:'#1e2a4c'}),
+  ligera:U(FRA,{casaca:'#283149',vueltas:'#a83a2c',pantalon:'#283149',plumero:'#3e7a46',...F,solapa:'#283149'}),
+  guardia:U([3,15,...INF],{casaca:'#2a324a',vueltas:'#932f28',pantalon:'#bfb8a5',sombrero:'#17120f',plumero:'#932f28',...F}),
+  josefina:U(FRA,{casaca:'#6b4226',vueltas:'#6e8cb0',pantalon:'#cbc4b2',plumero:'#932f28',...F,solapa:'#6e8cb0'}),
+  artBrit:U([1,16,18],{casaca:'#2a344c',vueltas:'#a5302a'}),
+  artFra:U([7,15,16,18],{casaca:'#232b40',vueltas:'#932f28',pantalon:'#232b40',plumero:'#932f28',...F,solapa:'#232b40'}),
   paisano:U([2,18],{casaca:'#44372b',vueltas:'#44372b',pantalon:'#2f2a26',plumero:'#3a3029',laton:'#3a3029',solapa:'#44372b'}),
-  husar:U([3,15,17],{caballeria:1,casaca:'#28407c',vueltas:'#d6cfb8',sombrero:'#33241a',mantilla:'#28407c'}),
-  dragonLig:U([1,17,18],{caballeria:1,casaca:'#28407c',vueltas:'#c0a048',mantilla:'#28407c',franja:1,solapa:'#c0a048'}),
-  dragonPes:U([4,17,18],{caballeria:1,casaca:'#9c2a24',vueltas:'#27386b',sombrero:'#1d1c1f',mantilla:'#7a2622'}),
-  cabPort:U([1,17,18],{caballeria:1,casaca:'#2a4474',vueltas:'#c9c4b4',pantalon:'#c9c4b4',mantilla:'#2a4474',solapa:'#2a4474'}),
-  dragonFra:U([4,15,17],{caballeria:1,casaca:'#2c5438',vueltas:'#a83026',pantalon:'#cfc8b6',sombrero:'#a8883c',mantilla:'#2c5438',franja:1,solapa:'#a83026'}),
+  husar:U([3,15,17],{caballeria:1,casaca:'#2b3a5e',vueltas:'#d6cfb8',sombrero:'#33241a',mantilla:'#2b3a5e'}),
+  dragonLig:U([1,17,18],{caballeria:1,casaca:'#2b3a5e',vueltas:'#c0a048',mantilla:'#2b3a5e',franja:1,solapa:'#c0a048'}),
+  dragonPes:U([4,17,18],{caballeria:1,casaca:'#8a2d28',vueltas:'#27386b',sombrero:'#1d1c1f',mantilla:'#7a2622'}),
+  cabPort:U([1,17,18],{caballeria:1,casaca:'#2d3f60',vueltas:'#b5af9d',pantalon:'#b5af9d',mantilla:'#2d3f60',solapa:'#2d3f60'}),
+  dragonFra:U([4,15,17],{caballeria:1,casaca:'#2c5438',vueltas:'#932f28',pantalon:'#b8b19d',sombrero:'#a8883c',mantilla:'#2c5438',franja:1,solapa:'#932f28'}),
   cazadorFra:U([7,15,17],{caballeria:1,casaca:'#2f5a3a',vueltas:'#c8a444',pantalon:'#2f5a3a',mantilla:'#2f5a3a',franja:1,solapa:'#2f5a3a'}),
-  mayorBrit:U([5,16,17,18],{caballeria:1,casaca:'#465064',vueltas:'#465064',pantalon:'#c9c4b4',plumero:'#1d1c1f',mantilla:'#9c2a24',caballo:'#6a3d22',solapa:'#465064'}),
-  mayorFra:U([5,16,17,18],{caballeria:1,casaca:'#25345c',vueltas:'#c8a444',pantalon:'#d6d0bf',plumero:'#d9d4c8',mantilla:'#7a2622',caballo:'#a8a094',franja:1})
+  mayorBrit:U([5,16,17,18],{caballeria:1,casaca:'#465064',vueltas:'#465064',pantalon:'#b5af9d',plumero:'#1d1c1f',mantilla:'#8a2d28',caballo:'#6a3d22',solapa:'#465064'}),
+  mayorFra:U([5,16,17,18],{caballeria:1,casaca:'#2a324a',vueltas:'#c8a444',pantalon:'#bfb8a5',plumero:'#d9d4c8',mantilla:'#7a2622',caballo:'#a8a094',franja:1})
 }
 export const NOMBRES=Object.keys(TIPOS)
 export const indiceTipo=n=>{const i=NOMBRES.indexOf(n);if(i<0)throw Error('Tipo desconocido '+n);return i}
@@ -171,7 +167,9 @@ export const VESTIR=`
 uniform highp sampler2D uPaleta;uniform sampler2D uFn,uFd,uFm,uPelo;uniform highp int uMasc[${NOMBRES.length}];
 flat in ivec2 vQue;flat in vec4 vAzar;in vec2 vMapa;in vec4 vCuerpo; // tipo y ranura; azares; posición en reposo y oclusión
 vec3 tinte(int c){vec3 k=texelFetch(uPaleta,ivec2(c,vQue.x),0).rgb;return k*k*(k*.305306+.682171)+k*.012523;}
+float suave2(vec2 p);
 float rz(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
+float suave2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(rz(i),rz(i+vec2(1,0)),f.x),mix(rz(i+vec2(0,1)),rz(i+vec2(1,1)),f.x),f.y);}
 void vestir(out vec3 c,out float brillo,out float metal){
   int s=vQue.y,m=uMasc[vQue.x];c=tinte(s);metal=0.;brillo=.12;
   if(s>=17){
@@ -191,18 +189,19 @@ void vestir(out vec3 c,out float brillo,out float metal){
     c*=mix(vec3(.80,.72,.66),vec3(1.12,1.06,1.),vAzar.y);
     vec3 pelo=vAzar.z<.45?vec3(.030,.016,.009):vAzar.z<.75?vec3(.075,.036,.016):vAzar.z<.9?vec3(.012,.009,.008):vec3(.16,.13,.10);
     c=mix(c,vec3(.36,.105,.065),p.g*.75);c=mix(c,c*vec3(.55,.50,.48),p.b*(.4+vAzar.w));c=mix(c,pelo,p.r);
-    c*=mix(vec3(1.),vec3(.45,.40,.36),.55*smoothstep(.35,.75,rz(floor(vCuerpo.xy*vec2(31.,37.))+vAzar.xy*50.)*.4+vAzar.w*.5)); // pólvora
-  }else if(s==14)c=mix(c,vec3(.035,.022,.014),p.r);
+    c*=mix(vec3(1.),vec3(.45,.40,.36),.55*smoothstep(.35,.75,suave2(vCuerpo.xy*vec2(38.,46.)+vAzar.xy*50.)*.4+vAzar.w*.5)); // pólvora
+  }else if(s==14)c=mix(c*.55,vec3(.035,.022,.014),p.r);
   else{
     if(s==3){
       if((m&${FALDA})!=0){if(vCuerpo.y<.47){float q=fract(vCuerpo.y*17.+vCuerpo.x*13.),r=fract(vCuerpo.y*17.-vCuerpo.x*13.);c=mix(vec3(.55,.5,.42),vec3(.35,.04,.03),step(.5,q)*.5+step(.5,r)*.5);}else if(vCuerpo.y<.70)c=tinte(0);}
       else if((m&${MONTA})!=0&&vCuerpo.y<.47){c=tinte(4);brillo=.4;}
     }
-    float lana=s==1||s==3||s==2?1.:0.;c*=1.+lana*(vAzar.y-.5)*.36;
+    float lana=s==1||s==3||s==2||s==13?1.:0.;c*=1.+lana*(vAzar.y-.5)*.40;
+    vec2 hilo=vMapa*2600.;float w=1.-smoothstep(.25,1.1,max(fwidth(hilo.x),fwidth(hilo.y)));if(w>0.)c*=1.+w*lana*((rz(floor(hilo))-.5)*.30+(suave2(hilo*vec2(.05,.3))-.5)*.16);
     c=mix(c,tinte(2),p.g);c=mix(c,tinte(15),p.b);c=mix(c,tinte(11),p.r);metal=p.r*.9;
     if(s==10||s==11||s==5&&(m&16)!=0&&dot(c,vec3(1.))>.2){metal=.9;brillo=.55;}
   }
-  c*=d.r*2.;
+  c*=d.r*1.72;
   float polvo=clamp(d.b*1.1+smoothstep(.55,.05,vCuerpo.y)*.35,0.,1.)*(.35+.6*vAzar.w);c=mix(c,vec3(.115,.078,.044),polvo*.75);brillo*=1.-polvo*.7;metal*=1.-polvo*.6;
 }`.replace('FRANJA_',String(FRANJA))
 export const listaClips=f=>{const v=(l,o)=>o.map(k=>{const c=l[k];return new T.Vector4(c[0],c[1],c[2],c[3])});return {uClips:{value:v(f.clips.sol,CLIPS)},uAires:{value:v(f.clips.cab,AIRES)}}}
