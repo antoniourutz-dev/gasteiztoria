@@ -159,9 +159,9 @@ void vestir(out vec3 c,out float brillo,out float metal){
     if(s==17){
       vec3 t=texture(uPelo,vMapa).rgb;t*=t;float l=dot(t,vec3(.5,.4,.1))/.055,a=vAzar.x;
       vec3 capa=a<.34?vec3(.115,.045,.019):a<.58?vec3(.040,.017,.010):a<.80?vec3(.17,.066,.024):a<.93?vec3(.014,.011,.010):vec3(.30,.28,.25);
-      if(vQue.x>=${NOMBRES.length-2})capa=c;
+      if(vQue.x>=${NOMBRES.length-2}&&a<.42)capa=c;
       float extremo=smoothstep(.62,.22,vCuerpo.y)*step(a,.93);c=capa*mix(1.,.32,extremo)*(.35+.65*min(l,3.));if(l>5.)c=mix(c,vec3(.42,.37,.30),.8);brillo=.38;
-    }else if(s==18){c=mix(c,vec3(.24,.22,.19),step(.93,vAzar.x));c*=.55+.9*rz(floor(vMapa*vec2(46.,1.)+vCuerpo.z*6.));brillo=.30;}
+    }else if(s==18){c=mix(c,vec3(.24,.22,.19),step(.93,vAzar.x));c*=.72+.56*rz(floor(vMapa*vec2(46.,1.)+vCuerpo.z*6.));brillo=.30;}
     else if(s==19){c=mix(c,tinte(2),step(.6,vMapa.x));c*=.9+.2*rz(floor(vCuerpo.xz*90.));}
     else brillo=.3;
     return;

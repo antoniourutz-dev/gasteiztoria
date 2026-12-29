@@ -42,7 +42,7 @@ void main(){float y=alt(iA.xy),R=iA.z*1.1;vec3 o=vec3(iA.x,y+iA.z*.5,iA.y),v=uCa
   // El árbol se cubre a sí mismo: la luz entra por la copa y se pierde hacia dentro.
   float oc=m.z*m.z*1.25+.12,s=sombraTerreno(vP.xz)*smoothstep(.10,.62,m.z+.25*dot(n,uSol));vec3 k=lineal(c.rgb)*vK.x*1.02;float hoja=smoothstep(-.02,.05,c.g-c.r*.97);
   k*=mix(vec3(1.),vec3(.86,1.,.80),hoja);k=mix(k,vec3(dot(k,vec3(.3,.6,.1)))*vec3(.92,1.,.78),.55*(1.-smoothstep(.08,.45,uSol.y)));float tras=pow(max(dot(normalize(vP-uCam),uSol),0.),3.);
-  k=k*(uLuz*clamp(dot(n,uSol)*.75+.25,0.,1.)*s+mix(uSuelo*.8,uCielo,.5+.5*n.y)*1.5*oc)+k*vec3(1.05,1.1,.55)*uLuz*hoja*(.04+.22*tras)*oc;
+  k=k*(uLuz*mix(.42,1.,smoothstep(.06,.42,uSol.y))*clamp(dot(n,uSol)*.75+.25,0.,1.)*s+mix(uSuelo*.8,uCielo,.5+.5*n.y)*1.5*oc)+k*vec3(1.05,1.1,.55)*uLuz*hoja*(.04+.22*tras)*oc;
   salida=vec4(revelar(aire(k,vP)),${ligero?'1.':'a'});}`}))
   m.castShadow=true;m.frustumCulled=false;scene.add(m)
   const tronco=new T.Frustum(),pm=new T.Matrix4(),esf=new T.Sphere()

@@ -303,41 +303,42 @@
       {
        "u": "morillo",
        "c": [
-        31,
-        12,
-        4
+        14,
+        4.6,
+        1.9
        ],
        "m": [
         -14,
-        -3,
-        1.7
+        -1,
+        1.6
        ]
       },
       {
        "u": "morillo",
        "c": [
-        24,
-        10,
-        3.1
+        9,
+        3.4,
+        1.62
        ],
        "m": [
-        -18,
-        -3,
-        1.55
+        -16,
+        -1,
+        1.6
        ]
       }
      ],
      "fov": [
-      33,
-      27
+      42,
+      37
      ],
      "etiquetas": "",
      "es": "Hacia las ocho comienza el ataque por el sur. En La Puebla de Arganzón, los hombres de Pablo Morillo dejan el camino y empiezan a subir.",
      "eu": "Zortziak aldera hasi da erasoa hegoaldean. Argantzunen, Pablo Morilloren gizonek bidea utzi eta maldan gora hartu dute.",
      "foco": [
-      36,
-      25
-     ]
+      13,
+      9
+     ],
+     "sigue": true
     },
     {
      "id": "puebla-2",
@@ -483,40 +484,40 @@
       {
        "u": "wellington",
        "c": [
-        21,
         13,
-        4.6
+        7,
+        2.3
        ],
        "m": [
         0,
         0,
-        1.65
+        1.75
        ]
       },
       {
        "u": "wellington",
        "c": [
-        17,
-        7,
-        3.65
+        9,
+        3.6,
+        2.1
        ],
        "m": [
         0,
-        0,
-        1.58
+        -0.6,
+        1.8
        ]
       }
      ],
      "fov": [
-      35,
-      30
+      36,
+      31
      ],
      "etiquetas": "personas",
      "es": "Mientras se combate en el sur, un vecino llega hasta Wellington. José Ortiz de Zárate le cuenta que nadie defiende el puente de Trespuentes.",
      "eu": "Hegoaldean borrokan ari diren bitartean, herritar bat iritsi da Wellingtonengana. Jose Ortiz de Zaratek esan dio inor ez dagoela Trespondeko zubia zaintzen.",
      "foco": [
-      21,
-      16
+      14,
+      9
      ]
     },
     {
@@ -1441,33 +1442,34 @@
      ],
      "camara": [
       [
-       1198,
-       -3390,
-       3.6,
-       1250,
-       -3345,
-       -1
+       1214,
+       -3377,
+       1.5,
+       1244,
+       -3352,
+       0.4
       ],
       [
-       1205,
-       -3385,
-       3.08,
-       1250,
-       -3348,
-       -1
+       1217,
+       -3374.5,
+       1.15,
+       1244,
+       -3353,
+       0.5
       ]
      ],
      "fov": [
-      32,
-      31
+      42,
+      40
      ],
      "etiquetas": "",
      "es": "En unas doce horas, los dos ejércitos suman cerca de 13.000 bajas. La cifra incluye muertos, heridos, prisioneros y desaparecidos.",
      "eu": "Hamabi bat orduan, bi armadek 13.000 baja inguru izan dituzte. Hildakoak, zaurituak, presoak eta desagertuak daude kopuru horretan.",
      "foco": [
-      38,
-      54
-     ]
+      9,
+      8
+     ],
+     "filas": 1
     },
     {
      "id": "despues-2",
