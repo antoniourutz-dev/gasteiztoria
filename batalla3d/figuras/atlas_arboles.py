@@ -18,5 +18,5 @@ for i,(tinte) in enumerate([(1.0,1.0,1.0),(.80,.86,.95),(1.15,1.05,.95),(.95,1.0
         fc.append(np.concatenate([np.clip(c,0,1)**(1/2.2),a],2));fn.append(np.concatenate([n[...,:2]*.5+.5,aa],2))
     C.append(np.hstack(fc));N.append(np.hstack(fn))
 C=(np.clip(np.vstack(C),0,1)*255+.5).astype('u1');N=(np.clip(np.vstack(N),0,1)*255+.5).astype('u1');print(C.shape,C[...,:3][C[...,3]>200].mean(0))
-Image.fromarray(C).save(D+'arboles.webp',quality=80,alpha_quality=85,method=6,exact=True);Image.fromarray(N).resize((N.shape[1]//2,N.shape[0]//2),Image.LANCZOS).save(D+'arboles-n.webp',quality=80,method=6)
+Image.fromarray(C[...,:3]).save(D+'arboles.webp',quality=80,method=6);Image.fromarray(C[...,3]).convert('RGB').save(D+'arboles-t.webp',quality=90,method=6);Image.fromarray(N).resize((N.shape[1]//2,N.shape[0]//2),Image.LANCZOS).save(D+'arboles-n.webp',quality=80,method=6)
 b=Image.new('RGB',(C.shape[1],C.shape[0]),(190,205,220));b.paste(Image.fromarray(C[...,:3]),mask=Image.fromarray(C[...,3]));b.save('/tmp/fig/b.jpg')

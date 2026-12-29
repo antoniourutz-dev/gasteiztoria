@@ -11,13 +11,14 @@ import {ordenes} from './ordenes.mjs'
 import {optica} from './optica.mjs'
 import {sombras} from './sombras.mjs'
 import {sucesos} from './sucesos.mjs'
-import {uniforms} from './comun.mjs'
+import {ajuste,uniforms} from './comun.mjs'
 export function escenario(canvas,world={}){
   const movil=matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>1&&innerWidth<1100
   const renderer=new T.WebGLRenderer({canvas,antialias:false,powerPreference:'high-performance',stencil:false})
   renderer.outputColorSpace=T.LinearSRGBColorSpace;renderer.toneMapping=T.NoToneMapping;renderer.autoClear=true;renderer.info.autoReset=false
   const scene=new T.Scene(),camera=new T.PerspectiveCamera(38,1,1,90000)
   scene.matrixWorldAutoUpdate=false
+  ajuste.ligero=movil
   Object.assign(world,{renderer,scene,camera,ligero:movil,realismo:world.realismo??false,cadaCuadro:[],hora:8,escala:1})
   world.medida=()=>{
     const w=canvas.clientWidth||innerWidth,h=canvas.clientHeight||innerHeight

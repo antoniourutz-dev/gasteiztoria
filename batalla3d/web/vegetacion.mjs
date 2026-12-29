@@ -4,7 +4,7 @@ import {foto,GLSL,X0,Z0,material} from './comun.mjs'
 import {leer} from './terreno.mjs'
 const VISTAS=6,ESPECIES=4 // quejigo, encina, chopo y espino, fotografiados desde cuatro lados, en alto y casi desde arriba
 export async function arboles(world,base,avance){
-  const {scene,ligero}=world,[b,color,normal]=await Promise.all([leer(base+'arboles.bin',avance),foto(base+'figuras/arboles.webp',{avance}),foto(base+'figuras/arboles-n.webp',{avance})]),n=world.mapa.arboles
+  const {scene,ligero}=world,[b,color,normal]=await Promise.all([leer(base+'arboles.bin',avance),foto(base+'figuras/arboles.webp',{alfa:true,avance}),foto(base+'figuras/arboles-n.webp',{avance})]),n=world.mapa.arboles
   const at=c=>{const o=c*n*2,a=new Float32Array(n);let v=0;for(let i=0;i<n;i++){v+=(b[o+i]|b[o+n+i]<<8)<<16>>16;v&=65535;a[i]=v/2}return a}
   const x=at(0),z=at(1),tono=b.subarray(n*4,n*5)
   // Por casillas de 1 km, para enviar solo lo que se ve.
@@ -59,7 +59,7 @@ void main(){float y=alt(iA.xy),R=iA.z*1.1;vec3 o=vec3(iA.x,y+iA.z*.5,iA.y),v=uCa
 }
 // Donde hubo caminos, carros o combate no queda mies en pie.
 export function pisar(world){
-  const w=world.ligero?1024:2048,h=w*5/6,k=w/24576,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d')
+  const w=world.ligero?1024:2048,h=Math.round(w*5/6),k=w/24576,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true})
   const X=v=>(v-X0)*k,Z=v=>(v-Z0)*k
   x.fillStyle='#000';x.fillRect(0,0,w,h);x.lineCap=x.lineJoin='round'
   const via=(p,m)=>{x.lineWidth=Math.max(1,m*k);x.beginPath();p.forEach((q,i)=>x[i?'lineTo':'moveTo'](X(q[0]),Z(q[1])));x.stroke()}
@@ -71,11 +71,13 @@ export function pisar(world){
     const [a,b]=k.p,dx=k.mira[0]-a,dz=k.mira[1]-b,l=Math.hypot(dx,dz),ex=dx/l,ez=dz/l,m=u.n*8+u.bns.length*7
     x.strokeStyle='rgba(255,255,255,.8)';for(const [v,g] of [[3,24],[4,13]])via([[a+ex*v+ez*m,b+ez*v-ex*m],[a+ex*v-ez*m,b+ez*v+ex*m]],g)
   }
-  const t=new T.CanvasTexture(c);t.colorSpace=T.NoColorSpace;t.flipY=false;t.generateMipmaps=false;t.minFilter=T.LinearFilter;world.pisado.value=t
+  // Se pasa como datos: el motor de Safari no siempre entrega a tiempo un lienzo recién pintado.
+  const d4=x.getImageData(0,0,w,h).data,d1=new Uint8Array(w*h);for(let i=0;i<d1.length;i++)d1[i]=d4[i*4]
+  const t=new T.DataTexture(d1,w,h,T.RedFormat);t.unpackAlignment=1;t.minFilter=t.magFilter=T.LinearFilter;t.needsUpdate=true;world.pisado.value=t
 }
 // Trigo y hierba: láminas tupidas junto a la cámara y más abiertas hasta los setenta metros.
 export async function mieses(world,general,base,avance){
-  const {scene,ligero}=world,t=await foto(base+'figuras/mieses.webp',{avance})
+  const {scene,ligero}=world,t=await foto(base+'figuras/mieses.webp',{alfa:true,avance})
   const capa=(L,PASO,ancho,desde,hasta)=>{
     const g=new T.InstancedBufferGeometry(),p=[],uv=[],ix=[];[0,1.05,2.1].forEach((a,i)=>{const u=Math.cos(a)*ancho,w=Math.sin(a)*ancho;p.push(-u,0,-w,u,0,w,u,1,w,-u,1,-w);uv.push(0,0,1,0,1,1,0,1);ix.push(...[0,1,2,0,2,3].map(v=>v+i*4))})
     g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(ix);g.instanceCount=L*L

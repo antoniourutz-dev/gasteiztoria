@@ -4,7 +4,7 @@ import {GLSL,foto,material} from './comun.mjs'
 import {DESCARGA,GESTO,TRAMO} from './tropas.mjs'
 import {altura} from './terreno.mjs'
 import {CLIP,NOMBRES,POSAR,TIPO,VESTIR,esJinete,indiceTipo} from './figuras.mjs'
-export const nubesDeHumo=(base,avance)=>Promise.all(['a','b'].map(n=>foto(base+'figuras/humo-'+n+'.webp',{nitida:1,avance})))
+export const nubesDeHumo=(base,avance)=>Promise.all(['a','b'].map(n=>foto(base+'figuras/humo-'+n+'.webp',{nitida:1,alfa:n==='a',avance})))
 // Cada nube lleva la luz que recibiría desde seis lados; aquí se mezcla según dónde esté el sol de verdad.
 const CARTEL=`
 uniform float uReloj,uAlto;uniform vec3 uCam,uSol;uniform vec2 uViento;

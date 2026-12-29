@@ -71,5 +71,5 @@ al=A[...,3];c=A[...,:3]/np.maximum(al,1e-4)[...,None];w=(al>.15).astype('f');c*=
 for _ in range(24):
     f=w<=0;k=sum(np.roll(w,s,x) for s,x in((1,0),(-1,0),(1,1),(-1,1)));v=sum(np.roll(c,s,x) for s,x in((1,0),(-1,0),(1,1),(-1,1)));m=f&(k>0);c[m]=v[m]/k[m][:,None];w[m]=1
 a8=lambda x:(np.clip(x,0,1)*255+.5).astype(np.uint8)
-Image.fromarray(a8(np.concatenate([c,al[...,None]],2)),'RGBA').save('/home/user/gasteiztoria/batalla3d/datos/figuras/mieses.webp',quality=80,method=6,exact=True)
+D='/home/user/gasteiztoria/batalla3d/datos/figuras/mieses';Image.fromarray(a8(c)).save(D+'.webp',quality=80,method=6);Image.fromarray(a8(al)).convert('RGB').save(D+'-t.webp',quality=90,method=6)
 Image.fromarray(a8(c*al[...,None]+(1-al[...,None])*np.array([.25,.33,.4]))).save('/tmp/fig/a.jpg')

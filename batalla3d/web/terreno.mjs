@@ -104,7 +104,7 @@ void main(){
     vec3 a=lineal(dos(uPrado,vP.xz))/vec3(.19,.16,.075),b=lineal(dos(uPaja,vP.xz))/vec3(.40,.30,.20),e=lineal(dos(uBarro,vP.xz))/vec3(.077,.059,.038);
     vec3 na=dos(uPradoN,vP.xz),nb=dos(uPajaN,vP.xz),ne=dos(uBarroN,vP.xz);
     float l=dot(c,vec3(.3,.6,.1));
-    vec3 pasto=mix(c*dot(a,vec3(.3,.6,.1)),l*a*vec3(.92,1.12,.52),.45),rastro=mix(c*dot(b,vec3(.3,.6,.1)),l*b*vec3(1.18,.98,.58),.5)*.8,barro=e*mix(vec3(.150,.112,.070),vec3(.21,.165,.105),ruido(vP.xz*.21));
+    vec3 pasto=mix(c*dot(a,vec3(.3,.6,.1)),l*a*vec3(.80,1.10,.46),.55)*mix(1.,.62,smoothstep(.10,.34,l)),rastro=mix(c*dot(b,vec3(.3,.6,.1)),l*b*vec3(1.18,.98,.58),.5)*.8,barro=e*mix(vec3(.150,.112,.070),vec3(.21,.165,.105),ruido(vP.xz*.21));
     vec3 z=mix(mix(pasto,rastro,oro),barro,pi),m=mix(mix(na,nb,oro),ne,pi);
     c=mix(c,z,q);n.xz+=(m.xy*2.-1.)*vec2(1.,-1.)*.85*q;n=normalize(n);oc=mix(1.,.45+.55*m.z,q);
   }

@@ -109,8 +109,18 @@ export const sat=v=>Math.min(1,Math.max(0,v)),mix=(a,b,t)=>a+(b-a)*t,suave=t=>{t
 export const paso=(a,b,v)=>suave((v-a)/(b-a))
 
 // Fotografía como textura, con sus reducciones. `rep` la repite como suelo.
-export async function foto(url,{rep=false,nitida=4,avance}={}){
-  const r=await fetch(url);if(!r.ok)throw Error(url+' '+r.status)
-  const t=new T.Texture(await createImageBitmap(await r.blob(),{premultiplyAlpha:'none',colorSpaceConversion:'none'}));avance?.()
+// En el móvil, los materiales van a la mitad de tamaño y se suelta la copia en cuanto está en la tarjeta gráfica.
+export const ajuste={ligero:false}
+export async function foto(url,{rep=false,nitida=4,alfa=false,avance}={}){
+  const trae=async u=>{const r=await fetch(u);if(!r.ok)throw Error(u+' '+r.status);const o={premultiplyAlpha:'none',colorSpaceConversion:'none'},q=await createImageBitmap(await r.blob(),o);if(!ajuste.ligero||nitida===1||q.width<1024)return q;const m=await createImageBitmap(q,{...o,resizeWidth:q.width>>1,resizeHeight:q.height>>1,resizeQuality:'medium'});q.close();return m}
+  let t
+  if(alfa){
+    // El recorte va en un archivo aparte: Safari borra el color de lo transparente y dejaría bordes negros a lo lejos.
+    const [c,a]=await Promise.all([trae(url),trae(url.replace('.webp','-t.webp'))]),w=c.width,h=c.height,x=Object.assign(document.createElement('canvas'),{width:w,height:h}).getContext('2d',{willReadFrequently:true})
+    x.drawImage(a,0,0);const m=x.getImageData(0,0,w,h).data;x.drawImage(c,0,0);const d=x.getImageData(0,0,w,h).data;for(let i=0;i<d.length;i+=4)d[i+3]=m[i]
+    c.close();a.close();x.canvas.width=0;t=new T.DataTexture(new Uint8Array(d.buffer),w,h);t.magFilter=T.LinearFilter
+  }else t=new T.Texture(await trae(url))
+  const suelta=t.image;t.onUpdate=()=>{t.onUpdate=null;suelta.close?.();t.source.data={width:suelta.width||t.image.width,height:suelta.height||t.image.height,data:null}}
+  avance?.()
   t.flipY=false;t.premultiplyAlpha=false;t.colorSpace=T.NoColorSpace;t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter;t.anisotropy=nitida;if(rep)t.wrapS=t.wrapT=T.RepeatWrapping;t.needsUpdate=true;return t
 }
