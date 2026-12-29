@@ -33,7 +33,7 @@ export async function mundo(world,base,avance){
   world.pisado={value:null}
   world.tierra=await terreno(world,base,mapa,avance)
   const [figuras,elCielo,nubes]=await Promise.all([cargar(base,leer,avance),cielo(world,base,avance),nubesDeHumo(base,avance),poblado(world,base,avance),arboles(world,base,avance),mieses(world,world.tierra.general,base,avance)])
-  world.tropas=tropas(world,ordenes,figuras);humo(world,world.tropas,nubes);world.caidos=caidos(world,world.tropas);pisar(world)
+  world.tropas=tropas(world,ordenes,figuras);humo(world,world.tropas,nubes);world.caidos=caidos(world,world.tropas,figuras);pisar(world)
   world.cielo=elCielo;rio(world,mapa.rio)
   const luzLocal=sombras(world)
   world.fotograma=optica(world)

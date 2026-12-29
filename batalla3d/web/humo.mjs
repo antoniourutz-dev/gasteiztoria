@@ -3,7 +3,7 @@ import * as T from 'three'
 import {GLSL,foto,material} from './comun.mjs'
 import {DESCARGA,GESTO,TRAMO} from './tropas.mjs'
 import {altura} from './terreno.mjs'
-import {CLIP,NOMBRES,TIPO,esJinete,indiceTipo} from './figuras.mjs'
+import {CLIP,NOMBRES,POSAR,TIPO,VESTIR,esJinete,indiceTipo} from './figuras.mjs'
 export const nubesDeHumo=(base,avance)=>Promise.all(['a','b'].map(n=>foto(base+'figuras/humo-'+n+'.webp',{nitida:1,avance})))
 // Cada nube lleva la luz que recibiría desde seis lados; aquí se mezcla según dónde esté el sol de verdad.
 const CARTEL=`
@@ -96,7 +96,7 @@ void main(){
 }
 // Un caído por cada muerto o herido del parte. Aparecen donde y cuando su unidad perdió hombres.
 const BAJAS={aliados:5221,franceses:4761}
-export function caidos(world,tr){
+export function caidos(world,tr,figuras){
   let s=621;const r=()=>(s=Math.imul(s,1664525)+1013904223>>>0)/2**32,lista={aliados:[],franceses:[]}
   for(const u of tr.unidades){
     if(u.pieza||u.personaje)continue
@@ -119,10 +119,39 @@ export function caidos(world,tr){
   }
   const at=tr.atlas,g=new T.InstancedBufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute([-1,0,-1,1,0,-1,1,0,1,-1,0,1],3));g.setIndex([0,2,1,0,3,2])
   g.setAttribute('iA',new T.InstancedBufferAttribute(new Float32Array(datos),4));g.setAttribute('iB',new T.InstancedBufferAttribute(new Float32Array(extra),2));g.instanceCount=datos.length/4
-  const m=new T.Mesh(g,material({side:T.DoubleSide,uniforms:{uAtlas:{value:at.color},uHora:{value:0},uAltoK:tr.comunes.uAlto},vertex:GLSL.alt+`in vec4 iA;in vec2 iB;uniform float uHora,uAltoK;uniform vec3 uCam;out vec2 vU;out vec3 vP;
-void main(){gl_Position=vec4(2.,2.,2.,1.);float d=distance(uCam.xz,iA.xy);if(uHora<iA.z||d>3500.)return;float c=cos(iA.w),s=sin(iA.w),R=max(1.28,d*uAltoK*1.5);vec2 p=vec2(position.x*c-position.z*s,position.x*s+position.z*c)*R+iA.xy;
+  const m=new T.Mesh(g,material({side:T.DoubleSide,uniforms:{uAtlas:{value:at.color},uHora:{value:0},uCuerpo:{value:0},uAltoK:tr.comunes.uAlto},vertex:GLSL.alt+`in vec4 iA;in vec2 iB;uniform float uHora,uAltoK,uCuerpo;uniform vec3 uCam;out vec2 vU;out vec3 vP;
+void main(){gl_Position=vec4(2.,2.,2.,1.);float d=distance(uCam.xz,iA.xy);if(uHora<iA.z||d>3500.||d<uCuerpo)return;float c=cos(iA.w),s=sin(iA.w),R=max(1.28,d*uAltoK*1.5);vec2 p=vec2(position.x*c-position.z*s,position.x*s+position.z*c)*R+iA.xy;
   vP=vec3(p.x,alt(p)+.16+d*.0012,p.y);vU=(vec2(iB.x,${NOMBRES.length*2}.)+vec2(position.x*.48+.5,.5-position.z*.48))/vec2(${at.cols}.,${at.filas}.);gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}`,
     fragment:GLSL.luz+`uniform sampler2D uAtlas;in vec2 vU;in vec3 vP;void main(){vec4 c=texture(uAtlas,vU);if(c.a<.25)discard;salida=vec4(revelar(aire(iluminar(pow(c.rgb/c.a,vec3(2.))*.85,vec3(0.,1.,0.),sombraTerreno(vP.xz)),vP)),1.);}`}))
-  m.frustumCulled=false;m.renderOrder=2;world.scene.add(m);world.cadaCuadro.push(h=>{m.material.uniforms.uHora.value=h})
+  m.frustumCulled=false;m.renderOrder=2;world.scene.add(m)
+  // Junto a la cámara, el cuerpo entero: unos tendidos, otros aún incorporados, y algún caballo.
+  const VERTICE=caballo=>GLSL.alt+TRAMO+TIPO+POSAR+`
+uniform vec3 uCam;uniform float uHora;uniform vec4 uClips[16],uAires[3];in vec4 iA;in vec2 iB;out vec3 vP,vN;${caballo?'':'out mat3 vG;'}flat out ivec2 vQue;flat out vec4 vAzar;out vec2 vMapa;out vec4 vCuerpo;
+void main(){
+  gl_Position=vec4(2.,2.,2.,1.);if(uHora<iA.z)return;int tipo=int(iB.x);float h=iB.y;
+  ${caballo?'':'if(!lleva(tipo,h))return;'}
+  float t=(uHora-iA.z)*3600.,fin=h<.22?18.+12.*h:36.;vec3 p;mat3 g;${caballo?'doblar(uAires[2],3.+h*9.,p,g);':'doblar(uClips['+CLIP.cae+'],min(t*16.,fin),p,g);'}
+  float c=cos(iA.w),s=sin(iA.w);mat3 M=mat3(c,0.,s,0.,1.,0.,-s,0.,c);
+  ${caballo?'mat3 V=mat3(0.,-1.,0.,1.,0.,0.,0.,0.,1.);M=M*V;p.x+=-.30;p.y-=1.;':'p.z+=.5*step(36.,fin);'}
+  vec3 o=vec3(iA.x,alt(iA.xy)+${caballo?'.0':'.07'},iA.y);${caballo?'o.xz+=vec2(1.6,.7);':''}
+  float e=.8;vec2 pend=vec2(alt(iA.xy+vec2(e,0.))-alt(iA.xy-vec2(e,0.)),alt(iA.xy+vec2(0.,e))-alt(iA.xy-vec2(0.,e)))/(2.*e);
+  vP=o+M*p;vP.y+=dot(pend,vP.xz-o.xz);vN=M*g*nor.xyz;${caballo?'':'vG=M*g;'}vQue=ivec2(tipo,ranura());vMapa=mapa;vCuerpo=vec4(pos.xyz*3.2767,nor.w);vAzar=fract(h*vec4(7.3,13.7,29.1,53.9));vAzar.w=.6+.4*vAzar.w;
+  gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);
+}`
+  const PIEL=caballo=>VESTIR+GLSL.luz+`in vec3 vP,vN;${caballo?'':'in mat3 vG;'}void main(){vec3 c;float br,me;vestir(c,br,me);vec3 v=normalize(uCam-vP),n=${caballo?'normalize(vN)':'normalize(mix(vN,vG*(texture(uFn,vMapa).xyz*2.-1.),.92))'};if(!gl_FrontFacing&&dot(n,v)<0.)n=-n;salida=vec4(revelar(aire(figura(c,n,v,vP,vCuerpo.w,br,me,vQue.y==0?1.:0.),vP)),1.);}`
+  const N=world.ligero?14:70,R=world.ligero?16:44,cuerpo=(malla,caballo,n,num)=>{
+    const g=figuras.mallas[malla](),A=new T.InstancedBufferAttribute(new Float32Array(n*4),4),B=new T.InstancedBufferAttribute(new Float32Array(n*2),2);A.setUsage(T.DynamicDrawUsage);B.setUsage(T.DynamicDrawUsage);g.setAttribute('iA',A);g.setAttribute('iB',B)
+    const o=new T.Mesh(g,material({side:T.DoubleSide,uniforms:{...tr.comunes,...figuras.uniforms,uHora:m.material.uniforms.uHora,uHuesos:{value:figuras.huesos[caballo?'cab':'sol']}},vertex:VERTICE(caballo),fragment:PIEL(caballo)}));o.frustumCulled=false;o.visible=false;o.castShadow=false;world.scene.add(o);return {g,A,B,o,n}
+  }
+  const cs=[cuerpo(world.ligero?'sol2':'sol1',false,world.ligero?14:26),cuerpo('sol2',false,world.ligero?1:N),cuerpo('cab2',true,world.ligero?3:14)]
+  const jinete=NOMBRES.map(n=>esJinete(n)),ll=[]
+  world.cadaCuadro.push(h=>{
+    m.material.uniforms.uHora.value=h;const c=world.camera.position;ll.length=0
+    if(world.alturaCam<40)for(let i=0,k=0;i<datos.length;i+=4,k+=2){const x=datos[i]-c.x,z=datos[i+1]-c.z;if(x*x+z*z<R*R&&datos[i+2]<=h)ll.push([x*x+z*z,i,k])}
+    ll.sort((a,b)=>a[0]-b[0]);const tope=cs[0].n+cs[1].n,q=[0,0,0];m.material.uniforms.uCuerpo.value=ll.length>tope?Math.sqrt(ll[tope][0]):R
+    const pon=(k,i,j)=>{const e=cs[k];if(q[k]>=e.n)return false;e.A.array.set(datos.slice(i,i+4),q[k]*4);e.B.array.set(extra.slice(j,j+2),q[k]*2);q[k]++;return true}
+    for(const [,i,j] of ll.slice(0,tope)){pon(0,i,j)||pon(1,i,j);if(jinete[extra[j]]&&extra[j+1]>.35)pon(2,i,j)}
+    cs.forEach((e,k)=>{e.g.instanceCount=q[k];e.o.visible=q[k]>0;if(q[k]){e.A.needsUpdate=e.B.needsUpdate=true}})
+  })
   return datos
 }

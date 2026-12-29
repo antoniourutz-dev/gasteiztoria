@@ -16,6 +16,7 @@ def malla(nom,D,niv):
     ind['mallas'][nom]=dict(n=len(v),t=len(I),p=mete(p),q=mete(q),u=mete(u),h=mete(h),i=mete(I.astype('<u2')))
 s=np.load(S+'sol.npz');c=np.load(S+'cab.npz')
 for i in range(4):malla(f'sol{i}',s,f'n{i}');malla(f'cab{i}',c,f'n{i}')
+k=np.load(S+'canon.npz');W=np.zeros((len(k['v']),23));W[:,0]=1;W[:,20]=k['ao'];W[:,21]=k['s'];W[:,22]=k['q'];malla('canon',dict(a_v=np.c_[k['v']*.45,k['n'],np.zeros((len(k['v']),2))],a_d=W,a_i=k['f']),'a')
 def movs(nom,D):
     f=0;L=[];cl={}
     for i,k in enumerate(D['orden']):

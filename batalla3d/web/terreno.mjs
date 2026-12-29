@@ -115,7 +115,7 @@ void main(){
   c*=mix(.72,1.,smoothstep(.82,1.,n.y));
   float nube=smoothstep(.35,.75,ruido(vP.xz*.00042+uReloj*vec2(.004,-.002))*.65+ruido(vP.xz*.0013+uReloj*vec2(.008,-.004))*.35);
   c=mix(vec3(dot(c,vec3(.3,.5,.2))),c,.84);
-  c*=oc;c=iluminar(c,n,sombraTerreno(vP.xz)*sombraLocal(vP)*mix(1.,.47,nube));
+  c*=oc;c=iluminar(c,n,sombraTerreno(vP.xz)*sombraLocal(vP)*mix(1.,mix(.74,.47,smoothstep(80.,900.,d)),nube));
   salida=vec4(revelar(aire(c,vP)),1.);
 }`})
   // Una malla por tesela de 4.096 m, para que cada una use su imagen.

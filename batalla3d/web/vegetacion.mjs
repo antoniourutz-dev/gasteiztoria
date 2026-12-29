@@ -122,7 +122,7 @@ void main(){float n=float(gl_InstanceID);vec2 c=vec2(mod(n,${L}.),floor(n/${L}.)
   vec2 lejos=q-uCam.xz;float cerca=1.-smoothstep(.5,1.5,length(lejos));b.xz+=normalize(lejos+1e-4)*cerca*position.y*.5;b.y*=1.-.62*cerca;
   vP=vec3(q.x,y-.03,q.y)+b;float ce=(trigo?0.:2.)+step(.5,azar2(k+12.9));
   vU=vec2((ce+mix(.015,.985,uv.x))*.25,1.-uv.y*(trigo?.985:.55));vK=vec2(uv.y,trigo?1.:0.);
-  vec3 tono=lineal2(col);tono/=max(dot(tono,vec3(.3,.6,.1)),.02);vC=mix(vec3(1.),clamp(tono,vec3(.3),vec3(1.8)),trigo?.35:.6)*(.78+.44*azar2(floor(q*.11)))*(trigo?vec3(.60,.555,.47):vec3(1.15,1.08,.85));
+  vec3 tono=lineal2(col);tono/=max(dot(tono,vec3(.3,.6,.1)),.02);vC=mix(vec3(1.),clamp(tono,vec3(.3),vec3(1.8)),trigo?.35:.6)*(.78+.44*azar2(floor(q*.11)))*(trigo?vec3(.555,.54,.50):vec3(1.15,1.08,.85));
   gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}`,
       fragment:GLSL.luz+`uniform sampler2D uTex;in vec2 vU,vK;in vec3 vP,vC;void main(){
   vec4 t=texture(uTex,vU);vec2 dx=dFdx(vU)*2048.,dy=dFdy(vU)*512.;float lod=max(0.,.5*log2(max(dot(dx,dx),dot(dy,dy))));

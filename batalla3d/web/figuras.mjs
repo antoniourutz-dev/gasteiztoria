@@ -116,7 +116,7 @@ export const TIPOS={
   guardia:U([3,15,...INF],{casaca:'#2a324a',vueltas:'#932f28',pantalon:'#bfb8a5',sombrero:'#17120f',plumero:'#932f28',...F}),
   josefina:U(FRA,{casaca:'#6b4226',vueltas:'#6e8cb0',pantalon:'#cbc4b2',plumero:'#932f28',...F,solapa:'#6e8cb0'}),
   artBrit:U([1,16,18],{casaca:'#2a344c',vueltas:'#a5302a'}),
-  artFra:U([7,15,16,18],{casaca:'#232b40',vueltas:'#932f28',pantalon:'#232b40',plumero:'#932f28',...F,solapa:'#232b40'}),
+  artFra:U([7,15,16,18],{casaca:'#34405c',vueltas:'#9a332b',pantalon:'#3a4560',plumero:'#932f28',...F,solapa:'#34405c'}),
   paisano:U([2,18],{casaca:'#44372b',vueltas:'#44372b',pantalon:'#2f2a26',plumero:'#3a3029',laton:'#3a3029',solapa:'#44372b'}),
   husar:U([3,15,17],{caballeria:1,casaca:'#2b3a5e',vueltas:'#d6cfb8',sombrero:'#33241a',mantilla:'#2b3a5e'}),
   dragonLig:U([1,17,18],{caballeria:1,casaca:'#2b3a5e',vueltas:'#c0a048',mantilla:'#2b3a5e',franja:1,solapa:'#c0a048'}),

@@ -1,7 +1,7 @@
 // Los ejércitos. Cada batallón tiene una ruta y una formación; cada soldado calcula su sitio en la tarjeta gráfica.
 import * as T from 'three'
 import {GLSL,material,mix,sat,suave,uniforms} from './comun.mjs'
-import {CLIP,GIROS,PITCH,POSAR,TIPO,VESTIR,esJinete,estampas,indiceTipo,listaClips,mascaras,paleta,pieza} from './figuras.mjs'
+import {CLIP,GIROS,PITCH,POSAR,TIPO,VESTIR,esJinete,estampas,indiceTipo,listaClips,mascaras,paleta} from './figuras.mjs'
 import {altura} from './terreno.mjs'
 
 const COLS=8,MUESTRAS=2048
@@ -181,7 +181,7 @@ export function tropas(world,ordenes,figuras){
     const A=ang(a),B=ang(b);if(A&&(B||!mueve)){const m=B?[mix(A[0],B[0],q),mix(A[1],B[1],q)]:A,l=Math.hypot(...m)||1;mira=[m[0]/l,m[1]/l];w=1}
     else if(A){const l=Math.hypot(...A)||1;mira=[A[0]/l,A[1]/l];w=1-sat((t-a.t)/.08)}
     else if(B){const l=Math.hypot(...B)||1;mira=[B[0]/l,B[1]/l];w=sat((t-b.t)/.08+1)}
-    const fuego=a.fuego??0,modo=a.f==='R'?4:mueve?(a.carga?3:1):fuego?2:0
+    const fuego=a.fuego??0,lento=mueve&&fuego>0&&!a.carga&&Math.abs(b.s-a.s)<D*3600*.75,modo=a.f==='R'?4:mueve&&!lento?(a.carga?3:1):fuego?2:0
     return {s,fa,fb:a.f,k:entra,vivos,mira,w,modo,fuego,mueve,visible:t>=(u.desde??-1)&&t<=(u.hasta??99)}
   }
   function calcular(t){
@@ -305,22 +305,50 @@ void main(){
     m.frustumCulled=false;m.material.colorWrite=false;return m
   })
   // ---- Cañones ----
-  const gC=(()=>{const g0=pieza(),g=new T.InstancedBufferGeometry();for(const k of ['position','normal','datos'])g.setAttribute(k,g0.attributes[k]);const q=[];bns.forEach((b,j)=>{if(b.cañon)for(let i=0;i<b.hombres;i++)q.push(j,i)});total.cañones=q.length/2
-    const a=new T.InstancedBufferAttribute(Uint16Array.from(q),2);a.gpuType=T.IntType;g.setAttribute('quien',a);g.instanceCount=q.length/2;return g})()
-  const cañones=new T.Mesh(gC,material({uniforms:comunes,side:T.DoubleSide,vertex:GLSL.alt+TRAMO+`
-uniform float uReloj;uniform vec3 uCam;in uvec2 quien;in uvec4 datos;out vec3 vP,vN;flat out vec3 vTinte;
-void main(){
-  int b=int(quien.x);float idx=float(quien.y);Sitio s=sitio(b,idx);float y=piso(s.p);float d=distance(uCam,vec3(s.p.x,y,s.p.y));
-  gl_Position=vec4(2.,2.,2.,1.);if(s.ver<.5||d>5000.)return;
-  bool eng=est(b,6).z>.5;if(int(datos.z)==30&&!eng)return;
-  vec3 p=position,n=normal;if(eng){p.z=-p.z;p.x=-p.x;n.xz=-n.xz;p.z-=4.;}
+  const lista3=[];bns.forEach((b,j)=>{if(b.cañon)for(let i=0;i<b.hombres;i++)lista3.push(j,i)});total.cañones=lista3.length/2
+  const gC=figuras.mallas.canon();{const a=new T.InstancedBufferAttribute(Uint16Array.from(lista3),2);a.gpuType=T.IntType;gC.setAttribute('quien',a);gC.instanceCount=total.cañones}
+  const PIEZA=`
+// Sitio de una pieza: gira al enganchar y retrocede al disparar.
+void puestoCanon(int b,float idx,float d,inout vec3 p,inout vec3 n,Sitio s,float y,out vec3 P,out vec3 N){
+  if(est(b,6).z>.5){p.z=-p.z;p.x=-p.x;n.xz=-n.xz;p.z-=4.;}
   p*=1.+smoothstep(400.,2500.,d)*1.6;
   if(int(est(b,0).w+.5)==2){float c=fract(uReloj*.055+hz(idx*3.3+float(b)*1.7));p.z-=exp(-c*9.)*step(c,.7)*1.1;}
-  vec3 zz=vec3(s.d.x,0.,s.d.y),xx=vec3(zz.z,0.,-zz.x);vP=vec3(s.p.x,y,s.p.y)+xx*p.x+vec3(0.,p.y,0.)+zz*p.z;vN=xx*n.x+vec3(0.,n.y,0.)+zz*n.z;
-  int r=int(datos.x);vTinte=r==10?vec3(.46,.33,.14):r==9?(est(b,7).y>.5?vec3(.24,.30,.20):vec3(.33,.35,.36)):vec3(.2);
+  vec3 zz=vec3(s.d.x,0.,s.d.y),xx=vec3(zz.z,0.,-zz.x);
+  float dy=piso(s.p+s.d*1.2)-piso(s.p-s.d*1.2);P=vec3(s.p.x,y,s.p.y)+xx*p.x+vec3(0.,p.y+p.z*dy/2.4,0.)+zz*p.z;N=xx*n.x+vec3(0.,n.y,0.)+zz*n.z;
+}`
+  const cañones=new T.Mesh(gC,material({uniforms:comunes,side:T.DoubleSide,vertex:GLSL.alt+TRAMO+`
+uniform float uReloj;uniform vec3 uCam;in uvec2 quien;in vec4 pos,nor;in uvec4 hueso;out vec3 vP,vN,vO;flat out ivec2 vS;out float vA;
+${PIEZA}
+void main(){
+  int b=int(quien.x);float idx=float(quien.y);Sitio s=sitio(b,idx);float y=piso(s.p),d=distance(uCam,vec3(s.p.x,y,s.p.y));
+  gl_Position=vec4(2.,2.,2.,1.);if(s.ver<.5||d>5000.)return;
+  bool ingles=est(b,7).y>.5;int z=int(hueso.w);if(z==30&&est(b,6).z<.5||z==2&&ingles||z==3&&!ingles)return;
+  vec3 p=pos.xyz*7.28156,n=nor.xyz;vO=p;puestoCanon(b,idx,d,p,n,s,y,vP,vN);vS=ivec2(int(pos.w*32767.+.5),ingles?1:0);vA=nor.w;
   gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);
-}`,fragment:GLSL.luz+`flat in vec3 vTinte;in vec3 vN,vP;void main(){vec3 n=normalize(vN);vec3 c=iluminar(lineal(vTinte),n,sombraTerreno(vP.xz));c+=uLuz*.12*pow(max(dot(reflect(-normalize(uCam-vP),n),uSol),0.),24.);salida=vec4(revelar(aire(c,vP)),1.);}`}))
-  cañones.frustumCulled=false;scene.add(cañones)
+}`,fragment:GLSL.luz+GLSL.azar+`in vec3 vP,vN,vO;flat in ivec2 vS;in float vA;void main(){
+  vec3 n=normalize(vN),v=normalize(uCam-vP);if(!gl_FrontFacing&&dot(n,v)<0.)n=-n;
+  float veta=ruido(vO.zy*vec2(6.,70.)+vO.x*31.),sucio=ruido(vO.zy*9.+vO.x*7.);vec3 c;float br=.25,me=0.;
+  if(vS.x==11){c=mix(vec3(.50,.30,.095),vec3(.23,.145,.06),sucio*.8);br=.52;me=.9;c*=mix(1.,.22,smoothstep(.80,.93,vO.z)*step(.9,vO.y));}
+  else if(vS.x==10){c=mix(vec3(.045,.043,.042),vec3(.10,.055,.030),sucio*.6);br=.42;me=.35;}
+  else if(vS.x==9)c=vec3(.20,.125,.065)*(.7+.6*veta);
+  else{c=vS.y==1?vec3(.165,.185,.19):vec3(.085,.105,.045);c*=.78+.42*veta;c=mix(c,vec3(.17,.11,.06),smoothstep(.68,.9,veta*.6+sucio*.45));}
+  c=mix(c,vec3(.13,.09,.052),smoothstep(.75,.0,vO.y)*(.35+.5*sucio));
+  salida=vec4(revelar(aire(figura(c,n,v,vP,vA,br,me,0.),vP)),1.);}`}))
+  cañones.frustumCulled=false;cañones.castShadow=true;scene.add(cañones)
+  // Tiro de cuatro caballos de cada pieza enganchada.
+  const gT=figuras.mallas[world.ligero?'cab3':'cab2'](),tiro=[];for(let i=0;i<lista3.length;i+=2)for(let k=0;k<4;k++)tiro.push(lista3[i],lista3[i+1],k,0)
+  {const a=new T.InstancedBufferAttribute(Uint16Array.from(tiro),4);a.gpuType=T.IntType;gT.setAttribute('quien',a);gT.instanceCount=tiro.length/4}
+  const tiros=new T.Mesh(gT,material({uniforms:{...comunes,...figuras.uniforms,uHuesos:{value:figuras.huesos.cab}},side:T.DoubleSide,vertex:GLSL.alt+TRAMO+TIPO+DESCARGA+POSAR+`
+uniform float uReloj;uniform vec3 uCam;uniform vec4 uAires[3];in uvec4 quien;out vec3 vP,vN;flat out ivec2 vQue;flat out vec4 vAzar;out vec2 vMapa;out vec4 vCuerpo;
+void main(){
+  gl_Position=vec4(2.,2.,2.,1.);int b=int(quien.x);if(est(b,6).z<.5||est(b,5).w<1.)return;int sl=ranura();if(sl==19)return;
+  float idx=float(quien.y),k=float(quien.z);Sitio s=sitio(b,idx);float d=distance(uCam,vec3(s.p.x,uCam.y,s.p.y));if(s.ver<.5||d>420.)return;
+  int a=int(est(b,0).w+.5);vec4 clip=a==0?uAires[0]:a>=3?uAires[2]:uAires[1];vec3 p;mat3 g;doblar(clip,fract((a==0?.3:a>=3?1.5:.9)*uReloj+hz(idx*3.+k))*clip.y,p,g);
+  float ade=k<2.?1.35:4.0,lat=mod(k,2.)<.5?-.48:.48;vec2 e=vec2(-s.d.y,s.d.x);vec2 c=s.p+s.d*(ade+.2)+e*lat;
+  vec3 zz=vec3(s.d.x,0.,s.d.y),xx=vec3(zz.z,0.,-zz.x);mat3 M=mat3(xx,vec3(0,1,0),zz);vP=vec3(c.x,piso(c),c.y)+M*p;vN=M*g*nor.xyz;
+  vQue=ivec2(int(est(b,6).x),sl);vMapa=mapa;vCuerpo=vec4(pos.xyz*3.2767,nor.w);vAzar=vec4(hz(idx*9.1+k*3.3+float(b)),.5,.5,.5);gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);
+}`,fragment:VESTIR+GLSL.luz+`in vec3 vP,vN;void main(){vec3 c;float br,me;vestir(c,br,me);vec3 v=normalize(uCam-vP),n=normalize(vN);if(!gl_FrontFacing&&dot(n,v)<0.)n=-n;salida=vec4(revelar(aire(figura(c,n,v,vP,vCuerpo.w,br,me,0.),vP)),1.);}`}))
+  tiros.frustumCulled=false;scene.add(tiros)
   // ---- Banderas ----
   const conBandera=bns.map((b,j)=>[b,j]).filter(([b])=>!b.cañon&&!b.sirve&&b.u.bandera!==undefined)
   const banderas=(()=>{
