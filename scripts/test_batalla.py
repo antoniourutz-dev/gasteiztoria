@@ -85,7 +85,19 @@ class Batalla(unittest.TestCase):
             const assert = require('node:assert/strict')
             const es = pelicula(guion, 'es'), eu = pelicula(guion, 'eu')
             assert.equal(es.total, eu.total)
-            for (const [lang, film] of [['es', es], ['eu', eu]]) {
+            const voces = require(process.argv[3])
+            const doc = pelicula(guion, 'es', voces, {}, voces)
+            const eus = pelicula(guion, 'eu', {}, {}, voces)
+            assert.equal(doc.total, eus.total)
+            assert.equal(Math.floor(doc.total), 474)
+            assert.equal(doc.planos.length, 35)
+            for (const p of doc.planos) {
+                assert.equal(p.voz.archivo, voces[p.id].archivo)
+                assert.equal(p.textos[0].a, p.intro + p.voz.entrada)
+                assert.ok(p.intro + p.voz.entrada + p.voz.segundos <= p.dur)
+                assert.ok(!eus.planos.find(e => e.id === p.id).voz)
+            }
+            for (const [lang, film] of [['es', es], ['eu', eu], ['es', doc], ['eu', eus]]) {
                 for (const p of film.planos) {
                     assert.equal(p.textos.map(t => t.x).join(' '), p[lang], p.id)
                     let fin = p.intro
@@ -96,7 +108,74 @@ class Batalla(unittest.TestCase):
                 }
             }
         """
-        subprocess.run(['node', '-e', code, bundle, b.SOURCE / 'guion.json'], check=True)
+        subprocess.run(['node', '-e', code, bundle, b.SOURCE / 'guion.json', b.SOURCE / 'locucion-es.json'], check=True)
+
+    def test_solo_voz_documental(self):
+        manifest = b.voces(self.script)
+        self.assertEqual(len(manifest['es']), 35)
+        self.assertFalse(manifest['eu'])
+        for page in self.pages.values():
+            contents = re.search(r'<script type="application/json" id="audios">(.*?)</script>', page)
+            self.assertEqual(json.loads(contents[1]), manifest)
+            self.assertNotIn('episodes/', contents[1])
+            self.assertNotIn('token=', contents[1])
+        self.assertFalse(list((self.out / self.base.strip('/')).rglob('audio/*/*.mp3')))
+
+    def test_reloj_de_locucion(self):
+        code = """
+            import assert from 'node:assert/strict'
+            import {narrador} from './web/locucion.mjs'
+            let audio, avisado, peticiones = 0
+            globalThis.Audio = class {
+                constructor(){ audio=this; this.readyState=4; this.paused=true }
+                hasAttribute(k){ return !!this[k] }
+                removeAttribute(k){ delete this[k] }
+                getAttribute(k){ return this[k] }
+                load(){}
+                pause(){ this.paused=true }
+                play(){ this.paused=false; return Promise.resolve() }
+            }
+            globalThis.fetch = async (url, opts) => {
+                assert.ok(url.includes('/documentales/batalla-vitoria-1813/es/'))
+                if(opts.method==='POST'){
+                    peticiones++
+                    return Response.json({signedURL:new URL(url).pathname.slice('/storage/v1'.length)+'?prueba'})
+                }
+                return new Response('voz',{headers:{'Content-Type':'audio/mpeg'}})
+            }
+            const planos = ['uno','dos','tres'].map((id,i)=>({
+                id,ini:10*i,intro:0,voz:{archivo:id+'.mp3',entrada:1,segundos:8}
+            }))
+            const voz = narrador(planos, v=>{avisado=v})
+            assert.equal(peticiones,0)
+            voz.activar()
+            voz.reloj(0,.1,1,0)
+            await new Promise(resolve=>setImmediate(resolve))
+            assert.equal(peticiones,2)
+            assert.equal(voz.reloj(0,1.8,1,.9),1)
+            assert.equal(audio.currentTime,0)
+            assert.ok(voz.hablando)
+            audio.currentTime=7.6
+            assert.equal(voz.reloj(1,10.1,1,8.5),8.6)
+            voz.pausa()
+            assert.ok(audio.paused)
+            voz.reloj(0,5.1,1.5,5)
+            assert.equal(audio.currentTime,4)
+            assert.equal(audio.playbackRate,1.5)
+            voz.soltar()
+            voz.reloj(1,11.3,1,10.9)
+            assert.equal(audio.currentTime,0)
+            assert.equal(peticiones,3)
+            voz.salir()
+            assert.ok(audio.paused && !audio.src && !avisado)
+            globalThis.fetch=async ()=>{throw Error('sin conexión')}
+            voz.reloj(2,20.1,1,20)
+            await new Promise(resolve=>setImmediate(resolve))
+            assert.equal(voz.reloj(2,21.3,1,21),21.3)
+            assert.ok(avisado && voz.error && !voz.hablando)
+            voz.salir()
+        """
+        subprocess.run(['node', '--input-type=module', '-e', code], cwd=b.SOURCE, check=True)
 
     def test_primera_persona_planos_cercanos_y_sonidos(self):
         bundle = self.out / 'lugares.cjs'

@@ -6,18 +6,20 @@ import {flechas} from './flechas.mjs'
 import {libre} from './libre.mjs'
 import {PUESTOS,dentro} from './dentro.mjs'
 import {sonido} from './sonido.mjs'
+import {narrador} from './locucion.mjs'
 import {sacudir} from './sucesos.mjs'
 import {rotulos} from './rotulos.mjs'
 import {nombre} from './nombres.mjs'
 import guion from '../guion.json'
 const raiz=document.documentElement,eu=raiz.lang==='eu',L=eu?'eu':'es',base=raiz.dataset.recursos,$=s=>document.querySelector(s),t=(a,b)=>eu?b:a
 const quieta=matchMedia('(prefers-reduced-motion:reduce)').matches,audios=JSON.parse($('#audios')?.textContent||'{}')
-const lienzo=$('#escena'),velo=$('#velo'),world={},peli=pelicula(guion,L,audios[L]??{},world)
+const lienzo=$('#escena'),velo=$('#velo'),world={},peli=pelicula(guion,L,audios[L]??{},world,audios.es)
 world.vias={}
 const calidad=window.calidad3d;world.realismo=!!calidad?.realismo
 const ritmo=calidad?.ritmo(4),ESCALA=[1,.86,.72,.6,.5]
 const S={modo:'portada',s:0,anda:false,vel:1,plano:-1,hora:4.6,reloj:0,horaLibre:0,ritmoHora:60,rot:true,sub:true,ficha:null,sigue:false}
-let ilustrado=false,guia,mapa,camaraLibre,ojos,son,puesto=-1,previo=0,pide=true,sucio=0,voz=null,ultimoGesto=0,quietaHasta=0
+let ilustrado=false,guia,mapa,camaraLibre,ojos,son,puesto=-1,previo=0,pide=true,sucio=0,ultimoGesto=0,quietaHasta=0
+const voz=peli.planos.some(p=>p.voz)?narrador(peli.planos,v=>{$('#aviso-voz').hidden=!v},base+'audio/'+L+'/'):null
 const cuerpo=document.body,pedir=()=>{if(!pide){pide=true;requestAnimationFrame(cuadro)}}
 world.pedir=()=>{sucio=Math.max(sucio,2);pedir()}
 const reloj=h=>{const m=Math.floor(h*60+1e-6);return `${Math.floor(m/60)}:${String(m%60).padStart(2,'0')}`}
@@ -26,13 +28,16 @@ const minutos=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')
 // ---------------------------------------------------------------- Cuadro a cuadro
 function cuadro(ahora){
   pide=false
-  const dt=Math.min(.1,(ahora-previo)/1000||0);previo=ahora
+  const transcurrido=previo?Math.max(0,(ahora-previo)/1000):0
+  const dt=Math.min(.1,transcurrido);previo=ahora
   let sigue=false
   if(S.modo==='portada')return
   if(S.modo==='documental'){
-    if(S.anda){
-      S.s+=dt*S.vel;S.reloj+=dt*S.vel
-      if(voz&&!voz.paused&&S.plano>=0){const p=peli.planos[S.plano],q=p.ini+.5+voz.currentTime;if(Math.abs(q-S.s)>.25)S.s=q}
+    if(S.anda&&!document.hidden){
+      // Solo la simulación necesita pasos cortos. Los silencios y títulos se miden en tiempo real.
+      const meta=S.s+Math.min(2,transcurrido)*S.vel
+      const avance=voz&&!S.mudo?voz.reloj(peli.en(meta),meta,S.vel,S.s):meta
+      S.reloj+=Math.max(0,avance-S.s);S.s=avance
       if(S.s>=peli.total){S.s=peli.total-.01;S.anda=false;fin()}
       sigue=S.anda
     }
@@ -57,7 +62,7 @@ function cuadro(ahora){
   world.escala=ESCALA[ritmo?.nivel??0]
   const h=world.camera.position.y-altura(world.camera.position.x,world.camera.position.z)
   world.bloques=S.modo==='portada'||S.modo==='dentro'?0:S.modo==='libre'?1:h>105?1:0
-  son?.callar(S.modo!=='libre'&&!S.anda||S.modo==='portada'||cuerpo.classList.contains('apertura')&&S.modo==='documental'&&!S.anda);son?.bajar(S.modo==='documental'&&!!voz&&!voz.paused)
+  son?.callar(S.modo!=='libre'&&!S.anda||S.modo==='portada'||cuerpo.classList.contains('apertura')&&S.modo==='documental'&&!S.anda);son?.bajar(S.modo==='documental'&&!!voz?.hablando)
   if(!quieta&&S.modo!=='libre')sacudir(world,S.modo==='documental'?S.s:S.reloj,S.modo==='dentro'?1:.7)
   try{world.dibujar(S.hora,S.modo==='documental'?S.s:S.reloj)}
   catch(e){usarFotogramas(e);return}
@@ -113,7 +118,6 @@ function poner(){
     $('#capitulo').textContent=peli.capitulos[p.cap].nombre
     document.querySelectorAll('#lista-capitulos button').forEach((b,k)=>k===p.cap?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'))
     if(location.hash!=='#'+p.id)history.replaceState(null,'','#'+p.id)
-    locutar(p,s)
   }
   ilustrar(p,s)
   S.hora=peli.hora(p,s);world.cerca=!!p.sigue||!!p.filas
@@ -121,7 +125,7 @@ function poner(){
     peli.camara(p,s,world.camera,quieta)
     mapa.avanzar(Math.max(0,Math.min(1,(s-p.intro)/((p.dur-p.intro)*.75))),S.rot?Math.min(1,s*1.4,(p.dur-s)*1.6):0)
   }
-  const f=S.sub?p.textos.find(x=>s>=x.a&&s<x.b):null,q=$('#subtitulo'),x=f?.x??''
+  const f=S.sub||voz?.error?p.textos.find(x=>s>=x.a&&s<x.b):null,q=$('#subtitulo'),x=f?.x??''
   if(q.dataset.x!==x){q.dataset.x=x;q.classList.toggle('ver',!!x);if(x)q.firstChild.textContent=x}
   const b=$('#linea');if(!b.matches(':active'))b.value=S.s;b.style.setProperty('--q',(S.s/peli.total*100).toFixed(2)+'%')
   b.setAttribute('aria-valuetext',`${minutos(S.s)}, ${peli.capitulos[p.cap].nombre}`);$('#tiempo').textContent=`${minutos(S.s)} / ${minutos(peli.total)}`
@@ -134,18 +138,18 @@ function fundir(ms){
   try{world.fotograma();velo.getContext('2d').drawImage(lienzo,0,0,velo.width,velo.height)}catch{return}
   velo.animate([{opacity:1},{opacity:0}],{duration:ms/S.vel,easing:'ease-in-out',fill:'none'})
 }
-// La locución se añadirá como audio/<idioma>/<plano>.mp3; mientras no exista, manda la lectura.
-function locutar(p,s=0){
-  voz?.pause();voz=null
-  if(!audios[L]?.[p.id])return
-  voz=new Audio(`${base}audio/${L}/${p.id}.mp3`);voz.playbackRate=S.vel;voz.currentTime=Math.max(0,s-.5);voz.muted=S.mudo;if(S.anda)voz.play().catch(()=>{})
+function arrancarAudio(){
+  if(S.modo!=='documental'||!S.anda)return
+  previo=performance.now()
+  if(!S.mudo)voz?.activar()
+  if(!ilustrado)son?.encender()
 }
-function ir(s,anda=S.anda){S.s=Math.max(0,Math.min(peli.total-.01,s));S.plano=-1;S.anda=anda;estado();pedir()}
-function fin(){estado();$('#final').hidden=false;$('#final [data-ver]').focus()}
+function ir(s,anda=S.anda){voz?.soltar();S.s=Math.max(0,Math.min(peli.total-.01,s));S.plano=-1;S.anda=anda;arrancarAudio();estado();pedir()}
+function fin(){voz?.salir();estado();$('#final').hidden=false;$('#final [data-ver]').focus()}
 function andar(v){
   S.anda=v;if(S.modo==='documental'&&v){$('#final').hidden=true;if(S.s>=peli.total-.1)ir(0,true)}
-  if(voz)v?voz.play().catch(()=>{}):voz.pause()
-  if(v)son?.encender();else if(S.modo!=='libre')son?.callar(true)
+  if(v){if(S.modo==='documental')arrancarAudio();else son?.encender()}
+  else{voz?.pausa();if(S.modo!=='libre')son?.callar(true)}
   estado();despertar();pedir()
 }
 function modo(m,desde){
@@ -153,9 +157,10 @@ function modo(m,desde){
   quitarLamina()
   const antes=S.modo;S.modo=m;$('#final').hidden=true;if(antes==='dentro'&&m!=='dentro'){ojos.salir();$('#cartela').classList.remove('ver')}
   cerrarPaneles();$('#capa').setAttribute('aria-hidden',m!=='libre')
-  if(m==='dentro'){voz?.pause();cerrarFicha();camaraLibre.salir();mapa.poner();$('#subtitulo').classList.remove('ver');delete $('#subtitulo').dataset.x}
+  if(m!=='documental')voz?.salir()
+  if(m==='dentro'){cerrarFicha();camaraLibre.salir();mapa.poner();$('#subtitulo').classList.remove('ver');delete $('#subtitulo').dataset.x}
   else if(m==='libre'){
-    voz?.pause();fundir(0);$('#subtitulo').classList.remove('ver');delete $('#subtitulo').dataset.x;$('#rotulo-capitulo').classList.remove('ver');mapa.poner()
+    fundir(0);$('#subtitulo').classList.remove('ver');delete $('#subtitulo').dataset.x;$('#rotulo-capitulo').classList.remove('ver');mapa.poner()
     S.horaLibre=desde?.hora??(antes==='portada'?12.6:S.hora);S.anda=false;son?.encender()
     world.camera.userData.foco=0;camaraLibre.entrar()
     if(desde?.vista)camaraLibre.ir(desde.vista,true)
@@ -268,15 +273,23 @@ function mandos(){
   const pa=$('#palanca'),mueve=e=>{const r=pa.getBoundingClientRect(),R=r.width/2;let x=(e.clientX-r.left-R)/R,y=(e.clientY-r.top-R)/R;const l=Math.hypot(x,y);if(l>1){x/=l;y/=l}pa.firstElementChild.style.transform=`translate(${x*R*.6}px,${y*R*.6}px)`;ojos?.empujar(x,y)}
   pa.addEventListener('pointerdown',e=>{pa.setPointerCapture(e.pointerId);mueve(e)});pa.addEventListener('pointermove',e=>pa.hasPointerCapture(e.pointerId)&&mueve(e))
   for(const x of ['pointerup','pointercancel'])pa.addEventListener(x,()=>{pa.firstElementChild.style.transform='';ojos?.empujar(0,0)})
-  clic('#velocidad',b=>{S.vel=S.vel===1?1.5:S.vel===1.5?2:1;b.textContent=S.vel.toLocaleString(eu?'eu':'es')+'×';if(voz)voz.playbackRate=S.vel})
-  clic('#mudo',b=>{S.mudo=!S.mudo;if(voz)voz.muted=S.mudo;b.setAttribute('aria-pressed',S.mudo)})
+  clic('#velocidad',b=>{voz?.pausa();S.vel=S.vel===1?1.5:S.vel===1.5?2:1;b.textContent=S.vel.toLocaleString(eu?'eu':'es')+'×';pedir()})
+  if(voz){
+    $('#mudo').hidden=false
+    clic('#mudo',b=>{
+      S.mudo=!S.mudo;b.setAttribute('aria-pressed',!S.mudo)
+      b.title=S.mudo?t('Activar la voz','Aktibatu ahotsa'):t('Silenciar la voz','Isildu ahotsa')
+      if(S.mudo)voz.salir();else arrancarAudio()
+      pedir()
+    })
+  }
   clic('#seguir',b=>{S.sigue=!S.sigue;b.setAttribute('aria-pressed',S.sigue);pedir()});clic('#ir-unidad',()=>S.ficha&&visitar(S.ficha))
   clic('[data-camara]',b=>{
     const o=camaraLibre.o,q=b.dataset.camara
     if(q==='mas')camaraLibre.acercar(.6);if(q==='menos')camaraLibre.acercar(1.66);if(q==='izq')camaraLibre.girar(.4,0);if(q==='der')camaraLibre.girar(-.4,0)
     if(q==='suelo')camaraLibre.ir({d:26,alza:.07});if(q==='aire')camaraLibre.ir({x:-5200,z:700,d:13500,giro:-.1,alza:.85});pedir()
   })
-  const l=$('#linea');l.addEventListener('input',()=>{$('#final').hidden=true;S.s=+l.value;if(peli.en(S.s)===S.plano&&voz)locutar(peli.planos[S.plano],S.s-peli.planos[S.plano].ini);pedir()})
+  const l=$('#linea');l.addEventListener('input',()=>{$('#final').hidden=true;voz?.pausa();previo=performance.now();S.s=+l.value;pedir()})
   $('#rango-hora').addEventListener('input',e=>{S.horaLibre=+e.target.value;quietaHasta=performance.now()+300;if(S.ficha)ficha(S.ficha);pedir()})
   $('#ritmo-hora').addEventListener('change',e=>{S.ritmoHora=+e.target.value;andar(true)})
   const casilla=(s,v,f)=>{const e=$(s);e.checked=v;e.addEventListener('change',()=>{f(e.checked);pedir()})}
@@ -296,7 +309,8 @@ function mandos(){
       e.preventDefault();const i=peli.en(S.s);ir(e.key==='ArrowRight'?peli.planos[Math.min(i+1,peli.planos.length-1)].ini:peli.planos[S.s-peli.planos[i].ini>2?i:Math.max(0,i-1)].ini)
     }
   })
-  addEventListener('resize',()=>{sucio=2;pedir()});document.addEventListener('visibilitychange',()=>{if(document.hidden){voz?.pause();son?.callar(true)}else{previo=performance.now();if(S.anda)voz?.play().catch(()=>{});pedir()}})
+  addEventListener('resize',()=>{sucio=2;pedir()});document.addEventListener('visibilitychange',()=>{if(document.hidden){voz?.pausa();son?.callar(true)}else{previo=performance.now();pedir()}})
+  addEventListener('pagehide',()=>{voz?.salir();son?.callar(true)})
   // Al cambiar de idioma se conserva el momento.
   addEventListener('click',e=>{const a=e.target.closest?.('.idioma');if(a){guardarLibre();a.hash=location.hash}},true)
   addEventListener('hashchange',()=>{const e=enlace();if(e.plano&&S.plano>=0&&e.plano.id!==peli.planos[S.plano]?.id){if(S.modo!=='documental')modo('documental');ir(e.plano.ini,S.anda)}})
@@ -308,6 +322,7 @@ function usarFotogramas(error){
   if(ilustrado)return
   if(error)console.warn('3D',error)
   ilustrado=true
+  son?.callar(true)
   raiz.dataset.fotogramas=''
   $('#aviso').hidden=false
   $('#formato').textContent=t('Documental ilustrado','Dokumental ilustratua')

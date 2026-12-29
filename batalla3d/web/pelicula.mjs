@@ -7,21 +7,32 @@ export function frases(texto){
   return texto.split(/(?<=[.!?])\s+(?=[¿¡«0-9A-ZÁÉÍÓÚÑ])/u).flatMap(x=>{
     if(x.length<=80)return [x]
     const cortes=[...x.matchAll(/ /g)].map(m=>m.index).filter(i=>i>20&&i<x.length-20)
-    const coste=i=>Math.abs(i-x.length/2)-(/[,;]$/.test(x.slice(0,i))?18:0)
+    const coste=i=>Math.abs(i-x.length/2)-(/[,;]$/.test(x.slice(0,i))?18:0)+(Math.max(i,x.length-i-1)>80?100:0)
     const i=cortes.sort((a,b)=>coste(a)-coste(b))[0]
     return i?[x.slice(0,i),x.slice(i+1)]:[x]
   })
 }
-export function pelicula(guion,lengua,audios={},world){
+export function pelicula(guion,lengua,audios={},world,montaje=audios){
   const planos=[];let t=0
   guion.capitulos.forEach((c,ci)=>c.planos.forEach((p,pi)=>{
-    // La duración es la misma en los dos idiomas: manda el texto más largo o, cuando exista, la locución.
+    // Los dos idiomas comparten montaje. Solo el idioma grabado emplea sus cortes de voz.
     const intro=pi===0?3.2:0
     const lee=l=>Math.max(10.2,2.4+p[l].length/13.6)
-    const dur=intro+Math.max(lee('es'),lee('eu'),(audios[p.id]??0)+1.2)
-    const f=frases(p[lengua]),n=f.reduce((s,x)=>s+x.length+18,0);let a=.5+intro
-    const textos=f.map(x=>{const d=(dur-1-intro)*(x.length+18)/n,r={x,a,b:a+d-.12};a+=d;return r})
-    planos.push({...p,cap:ci,primero:pi===0,ini:t,dur,intro,textos});t+=dur
+    const pista=audios[p.id]
+    const voz=typeof pista==='number'?{segundos:pista,entrada:.5}:pista
+    const dur=intro+Math.max(montaje[p.id]?.plano??Math.max(lee('es'),lee('eu')),voz?voz.entrada+voz.segundos+.4:0)
+    let textos
+    if(voz?.frases){
+      const palabras=p[lengua].split(' '),offset=intro+voz.entrada
+      textos=voz.frases.map(([inicio,n],i)=>{
+        const fin=voz.frases[i+1]?.[0]??voz.segundos
+        return {x:palabras.splice(0,n).join(' '),a:offset+inicio,b:offset+fin-.06}
+      })
+    }else{
+      const f=frases(p[lengua]),n=f.reduce((s,x)=>s+x.length+18,0);let a=.5+intro
+      textos=f.map(x=>{const d=(dur-1-intro)*(x.length+18)/n,r={x,a,b:a+d-.12};a+=d;return r})
+    }
+    planos.push({...p,cap:ci,primero:pi===0,ini:t,dur,intro,textos,voz});t+=dur
   }))
   const capitulos=guion.capitulos.map((c,i)=>({id:c.id,nombre:c.nombre[lengua],ini:planos.find(p=>p.cap===i).ini}))
   capitulos.forEach((c,i)=>c.fin=capitulos[i+1]?.ini??t)

@@ -50,6 +50,31 @@ def check(script: dict) -> None:
             raise ValueError(f'Locución sin plano: {file.relative_to(SOURCE)}')
 
 
+def voces(script: dict) -> dict:
+    """Solo metadatos de montaje. El navegador obtiene la voz al reproducir el documental."""
+    catalog = json.loads((SOURCE / 'locucion-es.json').read_text(encoding='utf-8'))
+    shots = {p['id']: p for c in script['capitulos'] for p in c['planos']}
+    if set(catalog) != set(shots):
+        raise ValueError('La locución debe cubrir todos los planos')
+    for key, clip in catalog.items():
+        if not re.fullmatch(re.escape(key) + r'-[0-9a-f]{12}\.mp3', clip['archivo']):
+            raise ValueError('Archivo de voz incorrecto en ' + key)
+        if not 0 < clip['entrada'] < clip['entrada'] + clip['segundos'] < clip['plano']:
+            raise ValueError('Voz fuera de plano en ' + key)
+        words = shots[key]['es'].split()
+        previous = -1
+        for start, count in clip['frases']:
+            if not previous < start < clip['segundos'] or not 0 < count <= len(words):
+                raise ValueError('Corte de voz incorrecto en ' + key)
+            words = words[count:]
+            previous = start
+        if words or clip['frases'][0][0] != 0:
+            raise ValueError('Faltan subtítulos en ' + key)
+    audio = {lang: {f.stem: seconds(f) for f in sorted((SOURCE / 'audio' / lang).glob('*.mp3'))} for lang in LANGS}
+    audio['es'].update(catalog)
+    return audio
+
+
 def seconds(file: Path) -> float:
     """Duración de un MP3 (MPEG-1 o 2, capa III), sumando sus tramas: Vercel no trae ffprobe."""
     data, at, total = file.read_bytes(), 0, 0.0
@@ -161,7 +186,7 @@ def publish(out: Path) -> str:
         dest = out / base.strip('/') / name
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_bytes(data)
-    audio = {lang: {f.stem: seconds(f) for f in sorted((SOURCE / 'audio' / lang).glob('*.mp3'))} for lang in LANGS}
+    audio = voces(script)
     for lang in LANGS:
         file = out / (URL[lang].lstrip('/') + '.html')
         file.parent.mkdir(parents=True, exist_ok=True)

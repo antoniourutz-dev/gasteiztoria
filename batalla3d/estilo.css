@@ -268,3 +268,9 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border:0;border-radiu
 @media(pointer:coarse){[data-modo=dentro] #palanca{display:block}}
 @media(max-width:850px){#mandos-dentro .ayuda{display:none}#mandos-dentro .fila{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#mandos-dentro .fila button{flex:none;padding-inline:12px;font-size:14px}#cartela{left:20px;top:13vh}}
 @media(max-height:600px){#cartela{top:70px}#palanca{width:96px;height:96px;bottom:70px}#palanca i{left:25px;top:25px}}
+#mudo:not([hidden]){display:inline-flex;align-items:center;gap:7px;color:var(--oro);border-color:currentColor}
+#mudo .ondas,#mudo .aspa{fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round}
+#mudo[aria-pressed=false]{color:inherit;opacity:.8;border-color:transparent}
+#mudo[aria-pressed=true] .aspa,#mudo[aria-pressed=false] .ondas{display:none}
+#aviso-voz{position:fixed;z-index:6;left:50%;transform:translateX(-50%);top:max(86px,14vh);width:max-content;max-width:85vw;text-align:center;padding:8px 14px;background:#101817e6;border-radius:10px;font-size:14px;pointer-events:none}
+@media(max-width:520px){#mandos #mudo{padding:0 10px;gap:5px}#mandos #mudo svg{width:17px}}

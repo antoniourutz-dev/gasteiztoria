@@ -6,7 +6,7 @@ export function sonido(world,base){
   let ctx,master,eco,activo=true,volumen=.8,bajo=false,callado=true,cargando=null,grito=0,voces=0
   try{activo=localStorage.getItem('batalla-sonido')!=='no';volumen=+(localStorage.getItem('batalla-volumen')??.8)}catch{}
   const buf={},lazos={}
-  const nivel=()=>{if(ctx)master.gain.setTargetAtTime(activo&&!callado?volumen*volumen*1.5*(bajo?.4:1):0,ctx.currentTime,callado?.12:.3)}
+  const nivel=()=>{if(ctx)master.gain.setTargetAtTime(activo&&!callado?volumen*volumen*1.5*(bajo?.24:1):0,ctx.currentTime,callado?.12:bajo?.075:.38)}
   async function preparar(){
     ctx=new (window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'})
     master=ctx.createGain();master.gain.value=0;const c=ctx.createDynamicsCompressor();c.threshold.value=-16;c.knee.value=14;c.ratio.value=7;c.attack.value=.002;c.release.value=.22;master.connect(c).connect(ctx.destination)

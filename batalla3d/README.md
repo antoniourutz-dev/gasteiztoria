@@ -9,9 +9,13 @@ Documental de la batalla del 21 de junio de 1813 sobre el terreno real, en caste
 - `figuras/`: cómo se hicieron las figuras, los árboles, los cielos y los sonidos (Python y Blender). No hace falta para publicar.
 - `scripts/build_batalla.py` publica las dos páginas; `scripts/test_batalla.py` las comprueba.
 
-## Añadir la locución
+## Locución del documental
 
-Un MP3 por plano, con su mismo nombre: `audio/es/convoy-1.mp3`, `audio/eu/convoy-1.mp3`. No hay que tocar nada más: el plano dura lo que dure la voz, si es más larga que la lectura del texto.
+La voz en castellano se reproduce únicamente en el modo documental. Está en el bucket privado `gasteiztoria-audio`, bajo `documentales/batalla-vitoria-1813/es/`. No se añade al catálogo de episodios ni se empaquetan los MP3 en la web. El reproductor usa el módulo común de firma y una lista propia de archivos permitidos. La política de Storage limita la firma a los nombres y versiones de este montaje.
+
+`locucion-es.json` contiene una entrada por plano. `plano` es su duración sin la apertura de capítulo, `entrada` indica cuándo empieza la voz tras esa apertura y `segundos` es la duración del MP3. Cada par en `frases` marca el segundo de inicio dentro de la pista y el número de palabras del guion que deben leerse a partir de ahí. Al sustituir una toma, subir un archivo con nombre nuevo, autorizar su versión para la firma, revisar el texto y sus marcas, y ejecutar las pruebas antes de publicar. Mantener el montaje anterior hasta verificar la publicación.
+
+La versión en euskera conserva su texto y comparte los tiempos sin reproducir el castellano. Si una pista falla, se muestran los subtítulos y la siguiente se intenta de forma independiente.
 
 ## Cámaras
 
