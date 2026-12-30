@@ -163,7 +163,7 @@ def build_index(out: Path) -> dict:
                 f"{ROUTES['records']['es']}/{fid}", f"{ROUTES['records']['eu']}/{fid}",
                 f"{p_es} {p_eu} {fid} "+labels.get(('record',fid),''))
 
-    # 5. Stories (25 illustrated album + non-duplicate kaleak + ehun, matching build_collections.py)
+    # 5. Stories (illustrated album + non-duplicate kaleak + ehun, matching build_collections.py)
     album = _read_js_var(out / 'story-index.js')
     ehun_js = (out / 'ehun.js').read_text(encoding='utf-8')
     duplicate = set(ast.literal_eval(ehun_js.split('const duplicate=new Set(', 1)[1].split(');', 1)[0]))
@@ -174,7 +174,7 @@ def build_index(out: Path) -> dict:
         per = row.get('period', '')
         add('story', sid, row['title']['es'], row['title']['eu'],
             f'Relato ilustrado · {per}', f'Kontakizun ilustratua · {per}',
-            f'/istorioak/{sid}-es.html', f'/istorioak/{sid}-eu.html', f'{sid} {per} '+labels.get(('album',sid),''))
+            f'/istorioak/{sid}-es.html', f'/istorioak/{sid}-eu.html', f'{sid} {per} '+ ' '.join(row.get('aliases',[]))+' '+labels.get(('album',sid),''))
     for fam in ('kaleak', 'ehun'):
         for grp in _read_js_var(out / f'{fam}-data.js'):
             g_es, g_eu = grp['title']['es'], grp['title']['eu']
@@ -216,7 +216,7 @@ def build_index(out: Path) -> dict:
         add('photo', pid, p['title']['es'], p['title']['eu'],
             f"Fototeca · {p['date']['es']}", f"Argazkitegia · {p['date']['eu']}",
             f'/?lang=es#argazkia/{pid}', f'/?lang=eu#argazkia/{pid}',
-            f"{p.get('group', '')} {p.get('author', '')} {p.get('ref', '')}")
+            f"{p.get('group', '')} {p.get('author', '')} {p.get('ref', '')} {p['caption']['es']} {p['caption']['eu']}")
 
     # 9. Press / Efemérides (egunez)
     for e in _read_js_var(out / 'egunez-data.js'):

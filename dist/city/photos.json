@@ -102,11 +102,21 @@
     ],
     "florida": [
       "florida-quiosco-1909",
-      "florida-quiosco"
+      "florida-quiosco",
+      "florida-banco-27924",
+      "florida-banco-65770",
+      "florida-banco-65835",
+      "niebla-65788",
+      "niebla-65751",
+      "dato-estatua-25939",
+      "dato-estatua-26143"
     ],
     "plaza-nueva": [
       "plaza-nueva",
-      "plaza-nueva-mercado-1970"
+      "plaza-nueva-mercado-1970",
+      "musica-plaza-25547",
+      "musica-plaza-58066",
+      "musica-plaza-99388"
     ],
     "virgen-blanca": [
       "virgen-blanca",
@@ -115,7 +125,8 @@
     "dato": [
       "dato-1911",
       "dato-1958",
-      "florida-dato"
+      "florida-dato",
+      "dato-estatua-57338"
     ],
     "estacion": [
       "estacion",
@@ -332,6 +343,25 @@
     ],
     "mutatio-mariturri-armentum": [
       "armentia-58656-0"
+    ],
+    "arquillos": [
+      "cuesta-arquillos-27816",
+      "cuesta-arquillos-58735"
+    ],
+    "machete": [
+      "cuesta-arquillos-59205"
+    ],
+    "cuchilleria": [
+      "bendana-piedra-57337"
+    ],
+    "bendana": [
+      "bendana-piedra-59911",
+      "bendana-piedra-59620"
+    ],
+    "catedral-nueva": [
+      "taller-catedral-148103-1",
+      "taller-catedral-148104-7",
+      "taller-catedral-115078"
     ]
   },
   "photos": [
@@ -4046,6 +4076,779 @@
       "archive": 57343,
       "author": "López de Guereñu",
       "ref": "ES.01059.ATHA.GUE.CD.21611"
+    },
+    {
+      "id": "musica-plaza-25547",
+      "anchor": [
+        0.478243,
+        0.562703
+      ],
+      "years": [
+        1900,
+        1915
+      ],
+      "date": {
+        "es": "1900–1915 (atribuida)",
+        "eu": "1900–1915 (esleitua)"
+      },
+      "title": {
+        "es": "La banda en la plaza Nueva",
+        "eu": "Musika banda Plaza Barrian"
+      },
+      "caption": {
+        "es": "Desde el balcón se ve un corro alrededor del quiosco. La placa conserva dos vistas muy cercanas entre sí.",
+        "eu": "Balkoitik jendea ikusten da kioskoaren inguruan bilduta. Plakak elkarren oso antzeko bi irudi ditu."
+      },
+      "precision": {
+        "es": "Ubicación aproximada del lugar representado. El punto de toma puede ser distinto.",
+        "eu": "Irudian ageri den lekuaren gutxi gorabeherako kokapena. Argazkia beste toki batetik aterata egon daiteke."
+      },
+      "archive": 25547,
+      "author": "Gonzalo Busto",
+      "ref": "ES.01059.ATHA.GON.CD.0175",
+      "group": "centro",
+      "related": "musica-plaza-58066"
+    },
+    {
+      "id": "musica-plaza-58066",
+      "anchor": [
+        0.478243,
+        0.562703
+      ],
+      "years": [
+        1940,
+        1960
+      ],
+      "date": {
+        "es": "1940–1960 (aprox.)",
+        "eu": "1940–1960 inguruan"
+      },
+      "title": {
+        "es": "La plaza desde los soportales",
+        "eu": "Plaza arkupeetatik"
+      },
+      "caption": {
+        "es": "Un arco en sombra enmarca el Ayuntamiento. Por encima asoma la torre de San Vicente.",
+        "eu": "Itzalpeko arku batek udaletxea inguratzen du. Goian San Bizente dorrea ageri da."
+      },
+      "precision": {
+        "es": "Ubicación aproximada del lugar representado. El punto de toma puede ser distinto.",
+        "eu": "Irudian ageri den lekuaren gutxi gorabeherako kokapena. Argazkia beste toki batetik aterata egon daiteke."
+      },
+      "archive": 58066,
+      "author": "López de Guereñu",
+      "ref": "ES.01059.ATHA.GUE.CD.14570",
+      "group": "centro",
+      "related": "musica-plaza-99388"
+    },
+    {
+      "id": "musica-plaza-99388",
+      "anchor": [
+        0.478243,
+        0.562703
+      ],
+      "years": [
+        1960,
+        1970
+      ],
+      "date": {
+        "es": "1960–1970",
+        "eu": "1960–1970"
+      },
+      "title": {
+        "es": "Nieve en la plaza de España",
+        "eu": "Elurra Espainia plazan"
+      },
+      "caption": {
+        "es": "El borde oscuro de los soportales deja a la vista parte de la fachada y la plaza nevada.",
+        "eu": "Arkupeetako ertz ilunetik fatxadaren zati bat eta plaza elurtua ikusten dira."
+      },
+      "precision": {
+        "es": "Ubicación aproximada del lugar representado. El punto de toma puede ser distinto.",
+        "eu": "Irudian ageri den lekuaren gutxi gorabeherako kokapena. Argazkia beste toki batetik aterata egon daiteke."
+      },
+      "archive": 99388,
+      "author": "Schommer Koch",
+      "ref": "ES.01059.ATHA.SCH.PC.23856",
+      "group": "centro",
+      "related": "musica-plaza-25547"
+    },
+    {
+      "id": "cuesta-arquillos-27816",
+      "anchor": [
+        0.489143,
+        0.55492
+      ],
+      "years": [
+        1940,
+        1970
+      ],
+      "date": {
+        "es": "1940–1970",
+        "eu": "1940–1970"
+      },
+      "title": {
+        "es": "Camino de una boda",
+        "eu": "Ezkontza batera bidean"
+      },
+      "caption": {
+        "es": "Cinco mujeres suben la cuesta de San Francisco junto a los Arquillos. El fondo Varona conserva el motivo del paseo.",
+        "eu": "Bost emakume San Frantzisko aldapan gora doaz, Arkupeen ondoan. Varona funtsak ibilaldiaren zergatia jaso du."
+      },
+      "precision": {
+        "es": "Ubicación aproximada del lugar representado. El punto de toma puede ser distinto.",
+        "eu": "Irudian ageri den lekuaren gutxi gorabeherako kokapena. Argazkia beste toki batetik aterata egon daiteke."
+      },
+      "archive": 27816,
+      "author": "Fondo Varona",
+      "ref": "ES.01059.ATHA.VAR.CD.10603",
+      "group": "centro",
+      "related": "cuesta-arquillos-59205"
+    },
+    {
+      "id": "cuesta-arquillos-59205",
+      "anchor": [
+        0.483521,
+        0.5526
+      ],
+      "years": [
+        1940,
+        1951
+      ],
+      "date": {
+        "es": "1940–1951 (aprox.)",
+        "eu": "1940–1951 inguruan"
+      },
+      "title": {
+        "es": "Los Arquillos desde arriba",
+        "eu": "Arkupeak goitik ikusita"
+      },
+      "caption": {
+        "es": "La escalera baja desde la plaza del Machete. Al otro lado de los peldaños se ven el Banco de España y Correos.",
+        "eu": "Eskailerak Aihotz plazatik behera doaz. Mailen beste aldean Espainiako Bankua eta Postetxea ageri dira."
+      },
+      "precision": {
+        "es": "Ubicación aproximada del lugar representado. El punto de toma puede ser distinto.",
+        "eu": "Irudian ageri den lekuaren gutxi gorabeherako kokapena. Argazkia beste toki batetik aterata egon daiteke."
+      },
+      "archive": 59205,
+      "author": "López de Guereñu",
+      "ref": "ES.01059.ATHA.GUE.CD.15070",
+      "group": "centro",
+      "related": "cuesta-arquillos-58735"
+    },
+    {
+      "id": "cuesta-arquillos-58735",
+      "anchor": [
+        0.485216,
+        0.562464
+      ],
+      "years": [
+        1940,
+        1960
+      ],
+      "date": {
+        "es": "1940–1960 (aprox.)",
+        "eu": "1940–1960 inguruan"
+      },
+      "title": {
+        "es": "La cuesta del Banco de España",
+        "eu": "Espainiako Bankuko aldapa"
+      },
+      "caption": {
+        "es": "Mirada desde Correos hacia los Arquillos por la actual calle del Lehendakari Agirre. San Vicente se eleva al fondo.",
+        "eu": "Postetxetik Arkupeetara, gaurko Agirre Lehendakariaren kalean barrena. San Bizente atzean nabarmentzen da."
+      },
+      "precision": {
+        "es": "Ubicación aproximada del lugar representado. El punto de toma puede ser distinto.",
+        "eu": "Irudian ageri den lekuaren gutxi gorabeherako kokapena. Argazkia beste toki batetik aterata egon daiteke."
+      },
+      "archive": 58735,
+      "author": "López de Guereñu",
+      "ref": "ES.01059.ATHA.GUE.CD.14561",
+      "group": "centro",
+      "related": "cuesta-arquillos-27816"
+    },
+    {
+      "id": "florida-banco-27924",
+      "anchor": [
+        0.445289,
+        0.586673
+      ],
+      "years": [
+        1925,
+        1925
+      ],
+      "date": {
+        "es": "29 de mayo de 1925",
+        "eu": "1925eko maiatzaren 29a"
+      },
+      "title": {
+        "es": "Las hermanas Varona en La Florida",
+        "eu": "Varona ahizpak Florida parkean"
+      },
+      "caption": {
+        "es": "Sofía, Felisa y Gloria Varona posan en un banco de piedra. El archivo conserva sus nombres en ese orden, de izquierda a derecha.",
+        "eu": "Sofía, Felisa eta Gloria Varona harrizko eserleku batean daude. Artxiboak ordena horretan jaso ditu izenak, ezkerretik eskuinera."
+      },
+      "precision": {
+        "es": "Ubicación aproximada del lugar representado. El punto de toma puede ser distinto.",
+        "eu": "Irudian ageri den lekuaren gutxi gorabeherako kokapena. Argazkia beste toki batetik aterata egon daiteke."
+      },
+      "archive": 27924,
+      "author": "Fondo Varona",
+      "ref": "ES.01059.ATHA.VAR.CD.10483",
+      "group": "centro",
+      "related": "florida-banco-65770"
+    },
+    {
+      "id": "florida-banco-65770",
+      "anchor": [
+        0.445289,
+        0.586673
+      ],
+      "years": [
+        1940,
+        1960
+      ],
+      "date": {
+        "es": "1940–1960 (aprox.)",
+        "eu": "1940–1960 inguruan"
+      },
+      "title": {
+        "es": "Los bancos junto a la fuente",
+        "eu": "Iturri ondoko eserlekuak"
+      },
+      "caption": {
+        "es": "Varias personas descansan bajo los árboles de La Florida. En el centro del camino brillan los chorros de la fuente.",
+        "eu": "Hainbat lagun atseden hartzen ari dira Floridako zuhaitzen azpian. Bidearen erdian ur zurrustek distira egiten dute."
+      },
+      "precision": {
+        "es": "Ubicación aproximada del lugar representado. El punto de toma puede ser distinto.",
+        "eu": "Irudian ageri den lekuaren gutxi gorabeherako kokapena. Argazkia beste toki batetik aterata egon daiteke."
+      },
+      "archive": 65770,
+      "author": "López de Guereñu",
+      "ref": "ES.01059.ATHA.GUE.CD.14575",
+      "group": "centro",
+      "related": "florida-banco-65835"
+    },
+    {
+      "id": "florida-banco-65835",
+      "anchor": [
+        0.445289,
+        0.586673
+      ],
+      "years": [
+        1940,
+        1960
+      ],
+      "date": {
+        "es": "1940–1960 (aprox.)",
+        "eu": "1940–1960 inguruan"
+      },
+      "title": {
+        "es": "Una fuente frente a Ramón y Cajal",
+        "eu": "Iturria Ramón y Cajal kalearen aurrean"
+      },
+      "caption": {
+        "es": "Tras la fuente ornamental y los árboles se distinguen los edificios que cierran el parque por el lado de Ramón y Cajal.",
+        "eu": "Apaingarrizko iturriaren eta zuhaitzen atzean Ramón y Cajal kaleko eraikinak bereizten dira."
+      },
+      "precision": {
+        "es": "Ubicación aproximada del lugar representado. El punto de toma puede ser distinto.",
+        "eu": "Irudian ageri den lekuaren gutxi gorabeherako kokapena. Argazkia beste toki batetik aterata egon daiteke."
+      },
+      "archive": 65835,
+      "author": "López de Guereñu",
+      "ref": "ES.01059.ATHA.GUE.CD.12104",
+      "group": "centro",
+      "related": "florida-banco-27924"
+    },
+    {
+      "id": "bendana-piedra-57337",
+      "anchor": [
+        0.493354,
+        0.541569
+      ],
+      "years": [
+        1940,
+        1960
+      ],
+      "date": {
+        "es": "1940–1960 (aprox.)",
+        "eu": "1940–1960 inguruan"
+      },
+      "title": {
+        "es": "Cuchillería a la altura de los blasones",
+        "eu": "Aiztogile kalea armarrien parean"
+      },
+      "caption": {
+        "es": "A la derecha, un escudo sobresale de la fachada. Calle abajo se suceden las puertas y los balcones.",
+        "eu": "Eskuinean armarri bat irteten da fatxadatik. Kalean behera ateak eta balkoiak datoz bata bestearen atzetik."
+      },
+      "precision": {
+        "es": "Ubicación aproximada del lugar representado. El punto de toma puede ser distinto.",
+        "eu": "Irudian ageri den lekuaren gutxi gorabeherako kokapena. Argazkia beste toki batetik aterata egon daiteke."
+      },
+      "archive": 57337,
+      "author": "López de Guereñu",
+      "ref": "ES.01059.ATHA.GUE.CD.18700",
+      "group": "centro",
+      "related": "bendana-piedra-59911"
+    },
+    {
+      "id": "bendana-piedra-59911",
+      "anchor": [
+        0.487589,
+        0.520116
+      ],
+      "years": [
+        1940,
+        1960
+      ],
+      "date": {
+        "es": "1940–1960 (aprox.)",
+        "eu": "1940–1960 inguruan"
+      },
+      "title": {
+        "es": "La entrada del palacio de Bendaña",
+        "eu": "Bendaña jauregiko sarrera"
+      },
+      "caption": {
+        "es": "Un arco apuntado abre la fachada de piedra del palacio en la calle Cuchillería.",
+        "eu": "Arku zorrotz batek irekitzen du Aiztogile kaleko jauregiaren harrizko fatxada."
+      },
+      "precision": {
+        "es": "Ubicación aproximada del lugar representado. El punto de toma puede ser distinto.",
+        "eu": "Irudian ageri den lekuaren gutxi gorabeherako kokapena. Argazkia beste toki batetik aterata egon daiteke."
+      },
+      "archive": 59911,
+      "author": "López de Guereñu",
+      "ref": "ES.01059.ATHA.GUE.CD.18698",
+      "group": "centro",
+      "related": "bendana-piedra-59620"
+    },
+    {
+      "id": "bendana-piedra-59620",
+      "anchor": [
+        0.487589,
+        0.520116
+      ],
+      "years": [
+        1940,
+        1960
+      ],
+      "date": {
+        "es": "1940–1960 (aprox.)",
+        "eu": "1940–1960 inguruan"
+      },
+      "title": {
+        "es": "El blasón de Bendaña",
+        "eu": "Bendañako armarria"
+      },
+      "caption": {
+        "es": "La cámara aísla el escudo de la fachada y deja ver la curvatura del muro.",
+        "eu": "Kamerak fatxadako armarria bereizi du. Hormaren kurba ere agerian geratu da."
+      },
+      "precision": {
+        "es": "Ubicación aproximada del lugar representado. El punto de toma puede ser distinto.",
+        "eu": "Irudian ageri den lekuaren gutxi gorabeherako kokapena. Argazkia beste toki batetik aterata egon daiteke."
+      },
+      "archive": 59620,
+      "author": "López de Guereñu",
+      "ref": "ES.01059.ATHA.GUE.CD.09605",
+      "group": "centro",
+      "related": "bendana-piedra-57337"
+    },
+    {
+      "id": "taller-catedral-148103-1",
+      "anchor": [
+        0.44436,
+        0.57309
+      ],
+      "years": [
+        1907,
+        1909
+      ],
+      "date": {
+        "es": "1907–1909 (aprox.)",
+        "eu": "1907–1909 inguruan"
+      },
+      "title": {
+        "es": "El patio de obras de la Catedral Nueva",
+        "eu": "Katedral Berriko obra eremua"
+      },
+      "caption": {
+        "es": "Una estructura de madera se alza entre los bloques trabajados. Detrás ya hay edificios de varias plantas.",
+        "eu": "Egurrezko egitura bat altxatzen da landutako harrien artean. Atzean hainbat solairutako eraikinak daude jada."
+      },
+      "precision": {
+        "es": "Ubicación aproximada del lugar representado. El punto de toma puede ser distinto.",
+        "eu": "Irudian ageri den lekuaren gutxi gorabeherako kokapena. Argazkia beste toki batetik aterata egon daiteke."
+      },
+      "archive": 148103,
+      "author": "Fondo Miguel Apráiz",
+      "ref": "ES.01059.ATHA.APR.RP.00031 · ATHA-APR-PP-02-0038",
+      "group": "centro",
+      "related": "taller-catedral-148104-7",
+      "archiveFrame": "1 / 39"
+    },
+    {
+      "id": "taller-catedral-148104-7",
+      "anchor": [
+        0.44436,
+        0.57309
+      ],
+      "years": [
+        1907,
+        1914
+      ],
+      "date": {
+        "es": "1907–1914 (aprox.)",
+        "eu": "1907–1914 inguruan"
+      },
+      "title": {
+        "es": "La girola entre andamios",
+        "eu": "Girola aldamioen artean"
+      },
+      "caption": {
+        "es": "Una hilera de pilares y vanos se levanta por encima del cerramiento de la obra.",
+        "eu": "Zutabe eta bao ilara bat obrako hesiaren gainetik ageri da."
+      },
+      "precision": {
+        "es": "Ubicación aproximada del lugar representado. El punto de toma puede ser distinto.",
+        "eu": "Irudian ageri den lekuaren gutxi gorabeherako kokapena. Argazkia beste toki batetik aterata egon daiteke."
+      },
+      "archive": 148104,
+      "author": "Fondo Miguel Apráiz",
+      "ref": "ES.01059.ATHA.APR.RP.00032 · ATHA-APR-NV-05-151",
+      "group": "centro",
+      "related": "taller-catedral-115078",
+      "archiveFrame": "7 / 32"
+    },
+    {
+      "id": "taller-catedral-115078",
+      "anchor": [
+        0.44436,
+        0.57309
+      ],
+      "years": [
+        1911,
+        1911
+      ],
+      "date": {
+        "es": "1911",
+        "eu": "1911"
+      },
+      "title": {
+        "es": "La talla bajo un ventanal",
+        "eu": "Leiho handi baten azpiko tailua"
+      },
+      "caption": {
+        "es": "Postal de 1911 con el detalle de un entrepaño labrado para la catedral en construcción.",
+        "eu": "1911ko posta txartela. Eraikitzen ari ziren katedralerako landutako hormatal bat erakusten du."
+      },
+      "precision": {
+        "es": "Ubicación aproximada del lugar representado. El punto de toma puede ser distinto.",
+        "eu": "Irudian ageri den lekuaren gutxi gorabeherako kokapena. Argazkia beste toki batetik aterata egon daiteke."
+      },
+      "archive": 115078,
+      "author": "Hauser y Menet",
+      "ref": "ES.01059.AHPA.POS.00161",
+      "group": "centro",
+      "related": "taller-catedral-148103-1"
+    },
+    {
+      "id": "niebla-65863",
+      "anchor": [
+        0.441254,
+        0.609009
+      ],
+      "years": [
+        1940,
+        1960
+      ],
+      "date": {
+        "es": "1940–1960 (aprox.)",
+        "eu": "1940–1960 inguruan"
+      },
+      "title": {
+        "es": "Tres muchachos en La Senda",
+        "eu": "Hiru mutil Senda ibilbidean"
+      },
+      "caption": {
+        "es": "Tres figuras avanzan hacia Fray Francisco. Detrás se desdibujan los árboles de La Florida.",
+        "eu": "Hiru lagun Frai Frantziskorantz doaz. Atzean Floridako zuhaitzen ertzak lausotzen dira."
+      },
+      "precision": {
+        "es": "Ubicación aproximada del lugar representado. El punto de toma puede ser distinto.",
+        "eu": "Irudian ageri den lekuaren gutxi gorabeherako kokapena. Argazkia beste toki batetik aterata egon daiteke."
+      },
+      "archive": 65863,
+      "author": "López de Guereñu",
+      "ref": "ES.01059.ATHA.GUE.CD.19867",
+      "group": "centro",
+      "related": "niebla-65788"
+    },
+    {
+      "id": "niebla-65788",
+      "anchor": [
+        0.445289,
+        0.586673
+      ],
+      "years": [
+        1940,
+        1960
+      ],
+      "date": {
+        "es": "1940–1960 (aprox.)",
+        "eu": "1940–1960 inguruan"
+      },
+      "title": {
+        "es": "Niebla en el paseo de La Florida",
+        "eu": "Lainoa Floridako pasealekuan"
+      },
+      "caption": {
+        "es": "Un jarrón de piedra recorta su silueta frente a los bancos y la arboleda del parque.",
+        "eu": "Harrizko pitxer baten silueta nabarmentzen da parkeko eserlekuen eta zuhaiztiaren aurrean."
+      },
+      "precision": {
+        "es": "Ubicación aproximada del lugar representado. El punto de toma puede ser distinto.",
+        "eu": "Irudian ageri den lekuaren gutxi gorabeherako kokapena. Argazkia beste toki batetik aterata egon daiteke."
+      },
+      "archive": 65788,
+      "author": "López de Guereñu",
+      "ref": "ES.01059.ATHA.GUE.CD.19269",
+      "group": "centro",
+      "related": "niebla-65751"
+    },
+    {
+      "id": "niebla-65751",
+      "anchor": [
+        0.445289,
+        0.586673
+      ],
+      "years": [
+        1940,
+        1960
+      ],
+      "date": {
+        "es": "1940–1960 (aprox.)",
+        "eu": "1940–1960 inguruan"
+      },
+      "title": {
+        "es": "Deshielo entre los árboles",
+        "eu": "Elurra urtzen zuhaitz artean"
+      },
+      "caption": {
+        "es": "Queda nieve en una pequeña loma del parque. La barandilla de madera cruza la zona de sombra.",
+        "eu": "Oraindik elurra dago parkeko muinotxo batean. Egurrezko barandak itzalpeko eremua zeharkatzen du."
+      },
+      "precision": {
+        "es": "Ubicación aproximada del lugar representado. El punto de toma puede ser distinto.",
+        "eu": "Irudian ageri den lekuaren gutxi gorabeherako kokapena. Argazkia beste toki batetik aterata egon daiteke."
+      },
+      "archive": 65751,
+      "author": "López de Guereñu",
+      "ref": "ES.01059.ATHA.GUE.CD.18490",
+      "group": "centro",
+      "related": "niebla-65863"
+    },
+    {
+      "id": "amarica-tombola-19495-8",
+      "anchor": [
+        0.469571,
+        0.606912
+      ],
+      "years": [
+        1964,
+        1964
+      ],
+      "date": {
+        "es": "6 de agosto de 1964",
+        "eu": "1964ko abuztuaren 6a"
+      },
+      "title": {
+        "es": "Detrás del mostrador de la tómbola",
+        "eu": "Tonbolako erakusmahaiaren atzean"
+      },
+      "caption": {
+        "es": "Las estanterías están llenas de premios y las guirnaldas cruzan el techo de la tómbola de Amárica.",
+        "eu": "Apalak sariz beteta daude eta girlandek Amarika plazako tonbolaren sabaia zeharkatzen dute."
+      },
+      "precision": {
+        "es": "Ubicación aproximada del lugar representado. El punto de toma puede ser distinto.",
+        "eu": "Irudian ageri den lekuaren gutxi gorabeherako kokapena. Argazkia beste toki batetik aterata egon daiteke."
+      },
+      "archive": 19495,
+      "author": "Schommer Koch",
+      "ref": "ES.01059.ATHA.SCH.PC.03105-03118 · ATHA-SCH-PC-03112",
+      "group": "centro",
+      "related": "amarica-tombola-19495-5",
+      "archiveFrame": "8 / 14"
+    },
+    {
+      "id": "amarica-tombola-19495-5",
+      "anchor": [
+        0.469571,
+        0.606912
+      ],
+      "years": [
+        1964,
+        1964
+      ],
+      "date": {
+        "es": "6 de agosto de 1964",
+        "eu": "1964ko abuztuaren 6a"
+      },
+      "title": {
+        "es": "Bicicletas bajo el toldo",
+        "eu": "Bizikletak oihalaren azpian"
+      },
+      "caption": {
+        "es": "En el solar de Amárica se ven bicicletas, una cubierta de lona y un cartel de Larrea.",
+        "eu": "Amarikako orubean bizikletak, oihalezko estalkia eta Larrearen kartela ageri dira."
+      },
+      "precision": {
+        "es": "Ubicación aproximada del lugar representado. El punto de toma puede ser distinto.",
+        "eu": "Irudian ageri den lekuaren gutxi gorabeherako kokapena. Argazkia beste toki batetik aterata egon daiteke."
+      },
+      "archive": 19495,
+      "author": "Schommer Koch",
+      "ref": "ES.01059.ATHA.SCH.PC.03105-03118 · ATHA-SCH-PC-03109",
+      "group": "centro",
+      "related": "amarica-tombola-19495-1",
+      "archiveFrame": "5 / 14"
+    },
+    {
+      "id": "amarica-tombola-19495-1",
+      "anchor": [
+        0.469571,
+        0.606912
+      ],
+      "years": [
+        1964,
+        1964
+      ],
+      "date": {
+        "es": "6 de agosto de 1964",
+        "eu": "1964ko abuztuaren 6a"
+      },
+      "title": {
+        "es": "La caseta en el solar de Amárica",
+        "eu": "Etxola Amarikako orubean"
+      },
+      "caption": {
+        "es": "Una cubierta a cuatro aguas y una barandilla delimitan la caseta. Detrás se ven los edificios de la plaza.",
+        "eu": "Lau isurkiko teilatuak eta barandak mugatzen dute etxola. Atzean plazako eraikinak ikusten dira."
+      },
+      "precision": {
+        "es": "Ubicación aproximada del lugar representado. El punto de toma puede ser distinto.",
+        "eu": "Irudian ageri den lekuaren gutxi gorabeherako kokapena. Argazkia beste toki batetik aterata egon daiteke."
+      },
+      "archive": 19495,
+      "author": "Schommer Koch",
+      "ref": "ES.01059.ATHA.SCH.PC.03105-03118 · ATHA-SCH-PC-03105",
+      "group": "centro",
+      "related": "amarica-tombola-19495-8",
+      "archiveFrame": "1 / 14"
+    },
+    {
+      "id": "dato-estatua-25939",
+      "anchor": [
+        0.445289,
+        0.586673
+      ],
+      "years": [
+        1925,
+        1925
+      ],
+      "date": {
+        "es": "8 de marzo de 1925",
+        "eu": "1925eko martxoaren 8a"
+      },
+      "title": {
+        "es": "El día de la inauguración",
+        "eu": "Inaugurazio eguna"
+      },
+      "caption": {
+        "es": "Un grupo posa ante el monumento a Eduardo Dato en La Florida. Las coronas de flores cubren el pedestal.",
+        "eu": "Talde bat Eduardo Datoren monumentuaren aurrean dago Florida parkean. Lore koroek idulkia estaltzen dute."
+      },
+      "precision": {
+        "es": "Ubicación aproximada del lugar representado. El punto de toma puede ser distinto.",
+        "eu": "Irudian ageri den lekuaren gutxi gorabeherako kokapena. Argazkia beste toki batetik aterata egon daiteke."
+      },
+      "archive": 25939,
+      "author": "Gonzalo Busto",
+      "ref": "ES.01059.ATHA.GON.CD.0252",
+      "group": "centro",
+      "related": "dato-estatua-26143"
+    },
+    {
+      "id": "dato-estatua-26143",
+      "anchor": [
+        0.445289,
+        0.586673
+      ],
+      "years": [
+        1925,
+        1928
+      ],
+      "date": {
+        "es": "1925–1928 (atribuida)",
+        "eu": "1925–1928 (esleitua)"
+      },
+      "title": {
+        "es": "El monumento a Eduardo Dato",
+        "eu": "Eduardo Datoren monumentua"
+      },
+      "caption": {
+        "es": "Vista frontal del monumento entre el arbolado. A la derecha queda un banco de piedra.",
+        "eu": "Monumentua aurrez aurre, zuhaitzen artean. Eskuinean harrizko eserleku bat dago."
+      },
+      "precision": {
+        "es": "Ubicación aproximada del lugar representado. El punto de toma puede ser distinto.",
+        "eu": "Irudian ageri den lekuaren gutxi gorabeherako kokapena. Argazkia beste toki batetik aterata egon daiteke."
+      },
+      "archive": 26143,
+      "author": "Gonzalo Busto",
+      "ref": "ES.01059.ATHA.GON.CD.0534",
+      "group": "centro",
+      "related": "dato-estatua-57338"
+    },
+    {
+      "id": "dato-estatua-57338",
+      "anchor": [
+        0.47747,
+        0.610944
+      ],
+      "years": [
+        1940,
+        1960
+      ],
+      "date": {
+        "es": "1940–1960 (aprox.)",
+        "eu": "1940–1960 inguruan"
+      },
+      "title": {
+        "es": "Una terraza en la calle Dato",
+        "eu": "Terraza bat Dato kalean"
+      },
+      "caption": {
+        "es": "Las mesas ocupan la acera bajo el toldo. Al otro lado de la calzada se distinguen escaparates y miradores.",
+        "eu": "Mahaiak espaloian daude, toldoaren azpian. Galtzadaren beste aldean erakusleihoak eta begiratokiak bereizten dira."
+      },
+      "precision": {
+        "es": "Ubicación aproximada del lugar representado. El punto de toma puede ser distinto.",
+        "eu": "Irudian ageri den lekuaren gutxi gorabeherako kokapena. Argazkia beste toki batetik aterata egon daiteke."
+      },
+      "archive": 57338,
+      "author": "López de Guereñu",
+      "ref": "ES.01059.ATHA.GUE.CD.18696",
+      "group": "centro",
+      "related": "dato-estatua-25939"
     }
   ]
 }

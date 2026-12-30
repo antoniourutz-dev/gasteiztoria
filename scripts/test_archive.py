@@ -397,8 +397,8 @@ def atlas(page,base,width):
 
 def museum(page,base,width):
     page.goto(base+'/?lang=es#erakusketa',wait_until='domcontentloaded')
-    expect(page.locator('#contactSheet button')).to_have_count(12)
-    expect(page.locator('#showStories a')).to_have_count(7)
+    expect(page.locator('#contactSheet button')).to_have_count(36)
+    expect(page.locator('#showStories a')).to_have_count(15)
     page.locator('#displayPrint').evaluate('e=>e.decode()')
     snapshot(page,'exhibition')
     expect(page.get_by_role('button', name='Ver detalle')).to_have_count(1)
@@ -412,7 +412,7 @@ def museum(page,base,width):
     page.locator('#nextPrint').press('ArrowRight')
     expect(page.locator('#wallLabel')).to_contain_text('Francisco')
     page.locator('#openPrint').click()
-    expect(page.locator('#frameCount')).to_contain_text('3 / 12')
+    expect(page.locator('#frameCount')).to_contain_text('3 / 36')
     page.keyboard.press('Escape')
     expect(page.locator('#lightbox')).not_to_be_visible()
     page.locator('#nextPrint').click()
@@ -423,7 +423,7 @@ def museum(page,base,width):
     page.locator('header a[lang="eu"]').click()
     expect(page.locator('#view1')).to_be_visible()
     page.locator('.returnShow').click()
-    expect(page.locator('#printNumber')).to_have_text('04 / 12')
+    expect(page.locator('#printNumber')).to_have_text('04 / 36')
     page.locator('#erakusketa a[href="#bilduma"]').click()
     expect(page.locator('#recordList details')).to_have_count(109)
     expect(page.locator('#recordList section')).to_have_count(8)

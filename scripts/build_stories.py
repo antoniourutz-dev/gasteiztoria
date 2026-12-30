@@ -53,6 +53,8 @@ def article(s, lang, number):
             p = photos[pid]
             author = p['author'].replace('autor no indicado / egilea zehaztu gabe', 'autor no indicado')
             author = author.replace('autor no indicado', tr('egilea zehaztu gabe', 'autor no indicado'))
+            if s.get('world') and lang == 'eu' and author.startswith('Fondo '):
+                author = author[6:]+' funtsa'
             credit = f"""{h(author)} · <a href="https://photo.araba.eus/s/photoaraba/item/{p['archive']}">Photo Araba</a> · {h(p['ref'])}
             · <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>"""
             alt = h(p['caption'][lang])
@@ -82,6 +84,13 @@ def article(s, lang, number):
 <a href="{entry['url']}">{caption} ↗</a></section>"""
     sources = ''.join(f'<li><a href="{h(link)}">{h(name[lang] if isinstance(name,dict) else name)} ↗</a></li>' for name,link in s['sources'])
     documents = ''
+    world = ''
+    if s.get('world'):
+        u,v = photos[s['photos'][0]]['anchor']
+        year = int(s['world'])
+        target = f"/3d?lang={lang}&amp;era={year}&amp;u={u}&amp;v={v}"
+        world = f'<a class="compare" href="{target}">{tr("Ikusi ingurua 3Dn","Ver el entorno en 3D")} · {year} ↗</a>'
+        documents = f'<a class="returnShow" href="../?lang={lang}#erakusketa/{s["photos"][0]}">← {tr("Gasteiz gertutik · Erakusketa", "Vitoria de cerca · Exposición")}</a>'
     if s.get('documents'):
         records = []
         for doc in s['documents']:
@@ -126,7 +135,7 @@ def article(s, lang, number):
 <p class="label">{t('name')} · {s['period']}</p><h1>{heading}</h1>
 <p class="lead">{t('lead')}</p><h2>{t('heading')}</h2>
 <p>{t('first')}</p><p>{t('second')}</p>{memory}{clippings}
-<section><h2>{t('aside')}</h2><p>{t('detail')}</p></section>{documents}
+<section><h2>{t('aside')}</h2><p>{t('detail')}</p></section>{documents}{world}
 <a class="compare" href="../atlas-02?{query}">{tr('Alderatu atlasean','Comparar en el atlas')} · {a} / {b} ↗</a>
 <details id="sources"><summary>{tr('Iturriak eta dokumentuak','Fuentes y documentos')}</summary><ul>{sources}</ul></details>
 </div></article>
@@ -165,6 +174,9 @@ def build():
                 assert all(doc[k][lang].strip() for lang in ('es', 'eu') for k in ('title','note'))
             card['exhibit'] = s['photos']
             card['documents'] = s['documents']
+        elif s.get('exhibit'):
+            card['exhibit'] = s['photos']
+            card['documents'] = []
         cards.append(card)
     memory = json.loads((ROOT / 'editorial/memory.json').read_text())
     for item in memory:

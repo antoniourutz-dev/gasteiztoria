@@ -1036,5 +1036,319 @@ const cityStories = [
         }
       }
     ]
+  },
+  {
+    "id": "musica-plaza",
+    "title": {
+      "es": "Un concierto visto desde el balcón",
+      "eu": "Kontzertua balkoitik"
+    },
+    "lead": {
+      "es": "En esta plaza se puede adivinar dónde toca la banda sin llegar a ver un solo instrumento. Basta con seguir la dirección de las miradas.",
+      "eu": "Plaza honetan, musika tresna bakar bat ere ikusi gabe asma daiteke non ari den banda jotzen. Begiraden norabideari jarraitzea aski da."
+    },
+    "places": [
+      "foto/musica-plaza-25547",
+      "foto/musica-plaza-58066",
+      "foto/musica-plaza-99388"
+    ],
+    "name": {
+      "es": "La banda en la plaza Nueva",
+      "eu": "Musika banda Plaza Barrian"
+    },
+    "period": "1900–1970",
+    "start": 1900,
+    "aliases": [
+      "plaza Nueva",
+      "plaza de España",
+      "música",
+      "banda municipal",
+      "kioskoa"
+    ],
+    "cover": "city/photos/musica-plaza-25547.webp",
+    "featured": false,
+    "credit": "Gonzalo Busto · Photo Araba",
+    "exhibit": [
+      "musica-plaza-25547",
+      "musica-plaza-58066",
+      "musica-plaza-99388"
+    ],
+    "documents": []
+  },
+  {
+    "id": "cuesta-arquillos",
+    "title": {
+      "es": "Cinco invitadas camino de una boda",
+      "eu": "Bost gonbidatu ezkontza batera bidean"
+    },
+    "lead": {
+      "es": "Suben en grupo, con los bolsos en la mano o colgados de la muñeca. Por una anotación del archivo sabemos adónde iban.",
+      "eu": "Elkarrekin doaz aldapan gora, poltsak eskuan edo eskumuturretik zintzilik. Artxiboko ohar bati esker dakigu nora zihoazen."
+    },
+    "places": [
+      "arquillos",
+      "machete",
+      "foto/cuesta-arquillos-27816",
+      "foto/cuesta-arquillos-59205",
+      "foto/cuesta-arquillos-58735"
+    ],
+    "name": {
+      "es": "La cuesta de San Francisco",
+      "eu": "San Frantzisko aldapa"
+    },
+    "period": "1940–1970",
+    "start": 1940,
+    "aliases": [
+      "Olaguíbel",
+      "San Francisco",
+      "Correos",
+      "boda",
+      "Aihotz plaza",
+      "Arkupeak"
+    ],
+    "cover": "city/photos/cuesta-arquillos-27816.webp",
+    "featured": false,
+    "credit": "Fondo Varona · Photo Araba",
+    "exhibit": [
+      "cuesta-arquillos-27816",
+      "cuesta-arquillos-59205",
+      "cuesta-arquillos-58735"
+    ],
+    "documents": []
+  },
+  {
+    "id": "florida-banco",
+    "title": {
+      "es": "Sofía, Felisa y Gloria, de izquierda a derecha",
+      "eu": "Sofía, Felisa eta Gloria, ezkerretik eskuinera"
+    },
+    "lead": {
+      "es": "Un banco de piedra, tres sombreros y una fecha precisa. El 29 de mayo de 1925 las hermanas Varona se sentaron en La Florida para hacerse un retrato.",
+      "eu": "Harrizko eserleku bat, hiru kapela eta data zehatz bat. 1925eko maiatzaren 29an, Varona ahizpak Florida parkean eseri ziren erretratua egiteko."
+    },
+    "places": [
+      "florida",
+      "foto/florida-banco-27924",
+      "foto/florida-banco-65770",
+      "foto/florida-banco-65835"
+    ],
+    "name": {
+      "es": "Los bancos de La Florida",
+      "eu": "Floridako eserlekuak"
+    },
+    "period": "1925–1960",
+    "start": 1925,
+    "aliases": [
+      "Varona",
+      "Florida",
+      "ahizpak",
+      "fuente"
+    ],
+    "cover": "city/photos/florida-banco-27924.webp",
+    "featured": false,
+    "credit": "Fondo Varona · Photo Araba",
+    "exhibit": [
+      "florida-banco-27924",
+      "florida-banco-65770",
+      "florida-banco-65835"
+    ],
+    "documents": []
+  },
+  {
+    "id": "bendana-piedra",
+    "title": {
+      "es": "Una calle, una puerta, un escudo",
+      "eu": "Kale bat, ate bat, armarri bat"
+    },
+    "lead": {
+      "es": "La calle Cuchillería es estrecha para fotografiar un palacio entero. En el archivo de López de Guereñu podemos recorrerla en tres pasos.",
+      "eu": "Aiztogile kalea estua da jauregi oso bat argazki bakarrean sartzeko. López de Guereñuren artxiboan hiru urratsetan egin dezakegu ibilbidea."
+    },
+    "places": [
+      "cuchilleria",
+      "bendana",
+      "foto/bendana-piedra-57337",
+      "foto/bendana-piedra-59911",
+      "foto/bendana-piedra-59620"
+    ],
+    "name": {
+      "es": "El palacio de Bendaña",
+      "eu": "Bendaña jauregia"
+    },
+    "period": "1940–1960",
+    "start": 1940,
+    "aliases": [
+      "Cuchillería",
+      "Aiztogile",
+      "Bendaña",
+      "blasón",
+      "armarria",
+      "Fournier"
+    ],
+    "cover": "city/photos/bendana-piedra-57337.webp",
+    "featured": false,
+    "credit": "López de Guereñu · Photo Araba",
+    "exhibit": [
+      "bendana-piedra-57337",
+      "bendana-piedra-59911",
+      "bendana-piedra-59620"
+    ],
+    "documents": []
+  },
+  {
+    "id": "taller-catedral",
+    "title": {
+      "es": "La catedral que cabía en una postal",
+      "eu": "Postal batean sartzen zen katedrala"
+    },
+    "lead": {
+      "es": "En 1911 ya se podía enviar por correo un detalle de la Catedral Nueva. Por entonces, en el solar todavía se trabajaba a cielo abierto.",
+      "eu": "1911n Katedral Berriko xehetasun baten irudia bidal zitekeen postaz. Orubean aire zabalean ari ziren oraindik lanean."
+    },
+    "places": [
+      "catedral-nueva",
+      "foto/taller-catedral-148103-1",
+      "foto/taller-catedral-148104-7",
+      "foto/taller-catedral-115078"
+    ],
+    "name": {
+      "es": "El taller de la Catedral Nueva",
+      "eu": "Katedral Berriko lantegia"
+    },
+    "period": "1907–1946",
+    "start": 1907,
+    "aliases": [
+      "Julián Apráiz",
+      "Javier Luque",
+      "Katedral Berria",
+      "Catedral Nueva",
+      "girola",
+      "canteros"
+    ],
+    "cover": "city/photos/taller-catedral-148103-1.webp",
+    "featured": false,
+    "credit": "Fondo Miguel Apráiz · Photo Araba",
+    "exhibit": [
+      "taller-catedral-148103-1",
+      "taller-catedral-148104-7",
+      "taller-catedral-115078"
+    ],
+    "documents": []
+  },
+  {
+    "id": "niebla",
+    "title": {
+      "es": "Hasta donde alcanza la niebla",
+      "eu": "Lainoak uzten duen arte"
+    },
+    "lead": {
+      "es": "Tres muchachos se alejan por La Senda. Cuando la vista intenta seguirlos hasta Fray Francisco, el paseo se pierde en la niebla.",
+      "eu": "Hiru mutil urruntzen ari dira Senda ibilbidean barrena. Begiradak Frai Frantziskoraino jarraitu nahi dienean, laino artean galtzen da bidea."
+    },
+    "places": [
+      "foto/niebla-65863",
+      "foto/niebla-65788",
+      "foto/niebla-65751"
+    ],
+    "name": {
+      "es": "La Senda y La Florida",
+      "eu": "Senda eta Florida"
+    },
+    "period": "1940–1960",
+    "start": 1940,
+    "aliases": [
+      "La Senda",
+      "Fray Francisco",
+      "niebla",
+      "lainoa",
+      "elurra",
+      "nieve"
+    ],
+    "cover": "city/photos/niebla-65863.webp",
+    "featured": false,
+    "credit": "López de Guereñu · Photo Araba",
+    "exhibit": [
+      "niebla-65863",
+      "niebla-65788",
+      "niebla-65751"
+    ],
+    "documents": []
+  },
+  {
+    "id": "amarica-tombola",
+    "title": {
+      "es": "Una bicicleta entre los premios",
+      "eu": "Bizikleta bat sarien artean"
+    },
+    "lead": {
+      "es": "El 6 de agosto de 1964, en plenas fiestas de La Blanca, una cámara entró en la Tómbola de la Caridad. Desde el mostrador hasta el tejado, cada hueco tenía algo que mirar.",
+      "eu": "1964ko abuztuaren 6an, Andre Maria Zuriaren jaien erdian, kamera bat sartu zen Amarikako ongintzazko tonbolan. Erakusmahaitik teilaturaino, bazen zer ikusi txoko guztietan."
+    },
+    "places": [
+      "foto/amarica-tombola-19495-8",
+      "foto/amarica-tombola-19495-5",
+      "foto/amarica-tombola-19495-1"
+    ],
+    "name": {
+      "es": "La tómbola de Amárica",
+      "eu": "Amarikako tonbola"
+    },
+    "period": "1964",
+    "start": 1964,
+    "aliases": [
+      "Amárica",
+      "La Blanca",
+      "jaiak",
+      "fiestas",
+      "tómbola",
+      "bicicletas",
+      "tonbola"
+    ],
+    "cover": "city/photos/amarica-tombola-19495-8.webp",
+    "featured": false,
+    "credit": "Schommer Koch · Photo Araba",
+    "exhibit": [
+      "amarica-tombola-19495-8",
+      "amarica-tombola-19495-5",
+      "amarica-tombola-19495-1"
+    ],
+    "documents": []
+  },
+  {
+    "id": "dato-estatua",
+    "title": {
+      "es": "Cuando se retiraron las flores",
+      "eu": "Loreak kendu zituztenean"
+    },
+    "lead": {
+      "es": "El 8 de marzo de 1925, las coronas de flores cubrían el pedestal del monumento a Eduardo Dato. Años después, una fotografía de una terraza nos devuelve su apellido a ras de calle.",
+      "eu": "1925eko martxoaren 8an, lore koroek estaltzen zuten Eduardo Datoren monumentuaren oinarria. Urte batzuk geroago, terraza bateko argazkiak kalera dakarkigu berriro haren abizena."
+    },
+    "places": [
+      "foto/dato-estatua-25939",
+      "foto/dato-estatua-26143",
+      "foto/dato-estatua-57338"
+    ],
+    "name": {
+      "es": "El monumento a Dato",
+      "eu": "Datoren monumentua"
+    },
+    "period": "1925–1960",
+    "start": 1925,
+    "aliases": [
+      "Eduardo Dato",
+      "La Florida",
+      "terraza",
+      "monumento"
+    ],
+    "cover": "city/photos/dato-estatua-25939.webp",
+    "featured": false,
+    "credit": "Gonzalo Busto · Photo Araba",
+    "exhibit": [
+      "dato-estatua-25939",
+      "dato-estatua-26143",
+      "dato-estatua-57338"
+    ],
+    "documents": []
   }
 ];

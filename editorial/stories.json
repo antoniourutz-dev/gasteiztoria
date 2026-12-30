@@ -2232,5 +2232,614 @@
         "https://web.araba.eus/documents/d/araba/museos-divulgativo-2020-castellano-pdf#page=11"
       ]
     ]
+  },
+  {
+    "id": "musica-plaza",
+    "period": "1900–1970",
+    "start": 1900,
+    "years": [
+      "1888",
+      "1970"
+    ],
+    "related": "azoka",
+    "aliases": [
+      "plaza Nueva",
+      "plaza de España",
+      "música",
+      "banda municipal",
+      "kioskoa"
+    ],
+    "places": [
+      "foto/musica-plaza-25547",
+      "foto/musica-plaza-58066",
+      "foto/musica-plaza-99388"
+    ],
+    "photos": [
+      "musica-plaza-25547",
+      "musica-plaza-58066",
+      "musica-plaza-99388"
+    ],
+    "world": 1932,
+    "exhibit": true,
+    "sources": [
+      [
+        "Photo Araba · ES.01059.ATHA.GON.CD.0175",
+        "https://photo.araba.eus/s/photoaraba/item/25547"
+      ],
+      [
+        "Photo Araba · ES.01059.ATHA.GUE.CD.14570",
+        "https://photo.araba.eus/s/photoaraba/item/58066"
+      ],
+      [
+        "Photo Araba · ES.01059.ATHA.SCH.PC.23856",
+        "https://photo.araba.eus/s/photoaraba/item/99388"
+      ]
+    ],
+    "name": {
+      "es": "La banda en la plaza Nueva",
+      "eu": "Musika banda Plaza Barrian"
+    },
+    "title": {
+      "es": "Un concierto visto desde el balcón",
+      "eu": "Kontzertua balkoitik"
+    },
+    "lead": {
+      "es": "En esta plaza se puede adivinar dónde toca la banda sin llegar a ver un solo instrumento. Basta con seguir la dirección de las miradas.",
+      "eu": "Plaza honetan, musika tresna bakar bat ere ikusi gabe asma daiteke non ari den banda jotzen. Begiraden norabideari jarraitzea aski da."
+    },
+    "heading": {
+      "es": "Dos vistas para dos ojos",
+      "eu": "Bi ikuspegi, bi begietarako"
+    },
+    "first": {
+      "es": "Entre 1900 y 1915, alguien abrió un balcón de la plaza Nueva y apuntó al quiosco de la banda municipal. El fondo de Gonzalo Busto conserva la escena por partida doble. Las dos mitades de la placa estereoscópica se tomaron desde posiciones ligeramente distintas.",
+      "eu": "1900 eta 1915 artean, norbaitek Plaza Barriko balkoi bat ireki eta udal bandaren kioskorantz zuzendu zuen kamera. Gonzalo Bustoren funtsean irudi bera bi aldiz ageri da. Plaka estereoskopikoaren bi erdiak leku apur bat desberdinetatik hartu zituzten."
+    },
+    "second": {
+      "es": "Con el visor adecuado cada ojo recibía una imagen y el quiosco parecía adelantarse a la fachada. Décadas después, López de Guereñu buscó la profundidad al revés. Se metió bajo los soportales y dejó la sombra del arco en primer plano.",
+      "eu": "Bisore egokiarekin, begi bakoitzak bere irudia jasotzen zuen eta kioskoa fatxadatik aurrera zetorrela zirudien. Hamarkada batzuk geroago, López de Guereñuk alderantziz bilatu zuen sakontasuna. Arkupeetan sartu eta arkuaren itzala lehen planoan utzi zuen."
+    },
+    "aside": {
+      "es": "Cuando se borra el suelo",
+      "eu": "Lurra desagertzen denean"
+    },
+    "detail": {
+      "es": "En la última fotografía, la nieve cubre la plaza de España. Es la misma plaza Nueva. Prueba a localizar en las tres vistas la línea que separa los arcos de la primera fila de balcones.",
+      "eu": "Azken argazkian elurrak Espainia plaza estali du. Plaza Barria bera da. Saiatu hiru irudietan arkuak eta lehen balkoi ilara bereizten dituen lerroa aurkitzen."
+    }
+  },
+  {
+    "id": "cuesta-arquillos",
+    "period": "1940–1970",
+    "start": 1940,
+    "years": [
+      "1932",
+      "1970"
+    ],
+    "related": "artes",
+    "aliases": [
+      "Olaguíbel",
+      "San Francisco",
+      "Correos",
+      "boda",
+      "Aihotz plaza",
+      "Arkupeak"
+    ],
+    "places": [
+      "arquillos",
+      "machete",
+      "foto/cuesta-arquillos-27816",
+      "foto/cuesta-arquillos-59205",
+      "foto/cuesta-arquillos-58735"
+    ],
+    "photos": [
+      "cuesta-arquillos-27816",
+      "cuesta-arquillos-59205",
+      "cuesta-arquillos-58735"
+    ],
+    "world": 1956,
+    "exhibit": true,
+    "sources": [
+      [
+        "Photo Araba · ES.01059.ATHA.VAR.CD.10603",
+        "https://photo.araba.eus/s/photoaraba/item/27816"
+      ],
+      [
+        "Photo Araba · ES.01059.ATHA.GUE.CD.15070",
+        "https://photo.araba.eus/s/photoaraba/item/59205"
+      ],
+      [
+        "Photo Araba · ES.01059.ATHA.GUE.CD.14561",
+        "https://photo.araba.eus/s/photoaraba/item/58735"
+      ],
+      [
+        {
+          "es": "Ayuntamiento · Los Arquillos",
+          "eu": "Udala · Arkupeak"
+        },
+        "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=u4c4f3353_166382a955d__7e48"
+      ]
+    ],
+    "name": {
+      "es": "La cuesta de San Francisco",
+      "eu": "San Frantzisko aldapa"
+    },
+    "title": {
+      "es": "Cinco invitadas camino de una boda",
+      "eu": "Bost gonbidatu ezkontza batera bidean"
+    },
+    "lead": {
+      "es": "Suben en grupo, con los bolsos en la mano o colgados de la muñeca. Por una anotación del archivo sabemos adónde iban.",
+      "eu": "Elkarrekin doaz aldapan gora, poltsak eskuan edo eskumuturretik zintzilik. Artxiboko ohar bati esker dakigu nora zihoazen."
+    },
+    "heading": {
+      "es": "El nombre que falta en la imagen",
+      "eu": "Argazkian falta den izena"
+    },
+    "first": {
+      "es": "La ficha del fondo Varona identifica la ocasión. Las cinco mujeres van a la boda de Jesús María Beltrán de Salazar. De la fecha sabemos bastante menos. El archivo sitúa el retrato entre 1940 y 1970.",
+      "eu": "Varona funtseko fitxak eman digu ospakizunaren berri. Bost emakumeak Jesús María Beltrán de Salazarren ezkontzara doaz. Dataz askoz gutxiago dakigu. Artxiboak 1940 eta 1970 artean kokatzen du erretratua."
+    },
+    "second": {
+      "es": "Los Arquillos, proyectados por Justo Antonio de Olaguíbel a finales del siglo XVIII, enlazan la villa alta con las plazas de abajo. En la foto tomada desde el Machete se ve cómo una escalera permite atajar la cuesta que recorren las invitadas.",
+      "eu": "Justo Antonio Olagibelek XVIII. mendearen amaieran diseinatu zituen Arkupeak, goiko hiribildua beheko plazekin lotzeko. Aihotz plazatik ateratako argazkian, eskailerak ikusten dira. Handik laburtu daiteke gonbidatuek aldapan gora egin zuten bidea."
+    },
+    "aside": {
+      "es": "Mirar cuesta arriba",
+      "eu": "Aldapan gora begira"
+    },
+    "detail": {
+      "es": "En la tercera vista el fotógrafo se coloca junto a Correos. Sigue la calle hasta encontrar San Vicente. A esa altura estaba la cámara en la fotografía anterior.",
+      "eu": "Hirugarren irudian, argazkilaria Postetxearen ondoan dago. Jarraitu kalean gora San Bizente aurkitu arte. Altuera horretan zegoen kamera aurreko argazkian."
+    }
+  },
+  {
+    "id": "florida-banco",
+    "period": "1925–1960",
+    "start": 1925,
+    "years": [
+      "1928",
+      "1956-57"
+    ],
+    "related": "niebla",
+    "aliases": [
+      "Varona",
+      "Florida",
+      "ahizpak",
+      "fuente"
+    ],
+    "places": [
+      "florida",
+      "foto/florida-banco-27924",
+      "foto/florida-banco-65770",
+      "foto/florida-banco-65835"
+    ],
+    "photos": [
+      "florida-banco-27924",
+      "florida-banco-65770",
+      "florida-banco-65835"
+    ],
+    "world": 1932,
+    "exhibit": true,
+    "sources": [
+      [
+        "Photo Araba · ES.01059.ATHA.VAR.CD.10483",
+        "https://photo.araba.eus/s/photoaraba/item/27924"
+      ],
+      [
+        "Photo Araba · ES.01059.ATHA.GUE.CD.14575",
+        "https://photo.araba.eus/s/photoaraba/item/65770"
+      ],
+      [
+        "Photo Araba · ES.01059.ATHA.GUE.CD.12104",
+        "https://photo.araba.eus/s/photoaraba/item/65835"
+      ]
+    ],
+    "name": {
+      "es": "Los bancos de La Florida",
+      "eu": "Floridako eserlekuak"
+    },
+    "title": {
+      "es": "Sofía, Felisa y Gloria, de izquierda a derecha",
+      "eu": "Sofía, Felisa eta Gloria, ezkerretik eskuinera"
+    },
+    "lead": {
+      "es": "Un banco de piedra, tres sombreros y una fecha precisa. El 29 de mayo de 1925 las hermanas Varona se sentaron en La Florida para hacerse un retrato.",
+      "eu": "Harrizko eserleku bat, hiru kapela eta data zehatz bat. 1925eko maiatzaren 29an, Varona ahizpak Florida parkean eseri ziren erretratua egiteko."
+    },
+    "heading": {
+      "es": "Lo que guarda el reverso",
+      "eu": "Atzealdeak gordetzen duena"
+    },
+    "first": {
+      "es": "La copia tiene un doblez en una esquina y una inscripción a lápiz detrás. La ficha del archivo nos permite llamar a cada una por su nombre. A la izquierda está Sofía, en el centro Felisa y a la derecha Gloria.",
+      "eu": "Kopiak izkina bat tolestuta dauka, eta atzean arkatzez idatzitako ohar bat. Artxiboko fitxari esker, badakigu zein den bakoitza. Ezkerrean Sofía dago, erdian Felisa eta eskuinean Gloria."
+    },
+    "second": {
+      "es": "En otra fotografía del parque, tomada años después, hay más gente sentada. Esta vez la cámara se ha alejado hasta abarcar la fuente y el paseo. Desde allí cuesta distinguir una cara, pero se ve muy bien cómo se repartía la sombra.",
+      "eu": "Urte batzuk geroago parkean ateratako beste argazki batean jende gehiago dago eserita. Oraingoan kamera urrundu egin da, iturria eta pasealekua osorik hartzeko. Handik nekez bereizten dira aurpegiak, baina ederki ikusten da noraino heltzen zen itzala."
+    },
+    "aside": {
+      "es": "El borde del parque",
+      "eu": "Parkearen ertza"
+    },
+    "detail": {
+      "es": "Busca las fachadas que asoman tras la fuente en la tercera vista. La calle Ramón y Cajal queda tan cerca que casi parece otro paseo del jardín.",
+      "eu": "Bilatu hirugarren irudian iturriaren atzetik ageri diren fatxadak. Hain gertu dago Ramón y Cajal kalea, non lorategiko beste pasealeku bat dirudien."
+    }
+  },
+  {
+    "id": "bendana-piedra",
+    "period": "1940–1960",
+    "start": 1940,
+    "years": [
+      "1932",
+      "1956-57"
+    ],
+    "related": "museos",
+    "aliases": [
+      "Cuchillería",
+      "Aiztogile",
+      "Bendaña",
+      "blasón",
+      "armarria",
+      "Fournier"
+    ],
+    "places": [
+      "cuchilleria",
+      "bendana",
+      "foto/bendana-piedra-57337",
+      "foto/bendana-piedra-59911",
+      "foto/bendana-piedra-59620"
+    ],
+    "photos": [
+      "bendana-piedra-57337",
+      "bendana-piedra-59911",
+      "bendana-piedra-59620"
+    ],
+    "world": 1956,
+    "exhibit": true,
+    "sources": [
+      [
+        "Photo Araba · ES.01059.ATHA.GUE.CD.18700",
+        "https://photo.araba.eus/s/photoaraba/item/57337"
+      ],
+      [
+        "Photo Araba · ES.01059.ATHA.GUE.CD.18698",
+        "https://photo.araba.eus/s/photoaraba/item/59911"
+      ],
+      [
+        "Photo Araba · ES.01059.ATHA.GUE.CD.09605",
+        "https://photo.araba.eus/s/photoaraba/item/59620"
+      ]
+    ],
+    "name": {
+      "es": "El palacio de Bendaña",
+      "eu": "Bendaña jauregia"
+    },
+    "title": {
+      "es": "Una calle, una puerta, un escudo",
+      "eu": "Kale bat, ate bat, armarri bat"
+    },
+    "lead": {
+      "es": "La calle Cuchillería es estrecha para fotografiar un palacio entero. En el archivo de López de Guereñu podemos recorrerla en tres pasos.",
+      "eu": "Aiztogile kalea estua da jauregi oso bat argazki bakarrean sartzeko. López de Guereñuren artxiboan hiru urratsetan egin dezakegu ibilbidea."
+    },
+    "heading": {
+      "es": "La altura de la mirada",
+      "eu": "Begiradaren altuera"
+    },
+    "first": {
+      "es": "En la vista de la calle, casi todo invita a mirar hacia el fondo. Los balcones forman una línea y las puertas otra. Pero en el margen derecho hay una piedra que sobresale del muro y obliga a levantar los ojos.",
+      "eu": "Kaleko ikuspegian, ia denak garamatza urrutira begiratzera. Balkoiek lerro bat osatzen dute eta ateek beste bat. Eskuineko ertzean, ordea, hormatik irteten den harri batek begiak altxarazten dizkigu."
+    },
+    "second": {
+      "es": "Al reunir las fotografías del palacio de Bendaña aparecen dos maneras de trabajar la piedra. En la entrada, los sillares se inclinan hasta encontrarse en la punta del arco. En el escudo, el relieve se lee por las pequeñas sombras que proyecta la talla.",
+      "eu": "Bendaña jauregiko argazkiak elkartzean, harria lantzeko bi modu ageri dira. Sarreran, harlanduak makurtuz doaz arkuaren erpinean elkartu arte. Armarrian, berriz, zizelkatutako irudiek egiten dituzten itzal txikiek erakusten dute erliebea."
+    },
+    "aside": {
+      "es": "Otra visita a Bendaña",
+      "eu": "Beste bisita bat Bendañara"
+    },
+    "detail": {
+      "es": "El palacio alberga hoy el Museo Fournier de Naipes. Antes de entrar a ver las cartas, acércate al muro y fíjate en cómo cambia la dirección de las juntas al curvarse la fachada.",
+      "eu": "Gaur egun, jauregian dago Arabako Fournier Karta Museoa. Kartak ikustera sartu aurretik, hurbildu hormara eta erreparatu harrien arteko junturei. Fatxada okertu ahala norabidea aldatzen dute."
+    }
+  },
+  {
+    "id": "taller-catedral",
+    "period": "1907–1946",
+    "start": 1907,
+    "years": [
+      "1888",
+      "1945-46"
+    ],
+    "related": "santa-maria",
+    "aliases": [
+      "Julián Apráiz",
+      "Javier Luque",
+      "Katedral Berria",
+      "Catedral Nueva",
+      "girola",
+      "canteros"
+    ],
+    "places": [
+      "catedral-nueva",
+      "foto/taller-catedral-148103-1",
+      "foto/taller-catedral-148104-7",
+      "foto/taller-catedral-115078"
+    ],
+    "photos": [
+      "taller-catedral-148103-1",
+      "taller-catedral-148104-7",
+      "taller-catedral-115078"
+    ],
+    "world": 1932,
+    "exhibit": true,
+    "sources": [
+      [
+        "Photo Araba · ES.01059.ATHA.APR.RP.00031",
+        "https://photo.araba.eus/s/photoaraba/item/148103"
+      ],
+      [
+        "Photo Araba · ES.01059.ATHA.APR.RP.00032",
+        "https://photo.araba.eus/s/photoaraba/item/148104"
+      ],
+      [
+        "Photo Araba · ES.01059.AHPA.POS.00161",
+        "https://photo.araba.eus/s/photoaraba/item/115078"
+      ]
+    ],
+    "name": {
+      "es": "El taller de la Catedral Nueva",
+      "eu": "Katedral Berriko lantegia"
+    },
+    "title": {
+      "es": "La catedral que cabía en una postal",
+      "eu": "Postal batean sartzen zen katedrala"
+    },
+    "lead": {
+      "es": "En 1911 ya se podía enviar por correo un detalle de la Catedral Nueva. Por entonces, en el solar todavía se trabajaba a cielo abierto.",
+      "eu": "1911n Katedral Berriko xehetasun baten irudia bidal zitekeen postaz. Orubean aire zabalean ari ziren oraindik lanean."
+    },
+    "heading": {
+      "es": "Piedras en espera",
+      "eu": "Harriak zain"
+    },
+    "first": {
+      "es": "La primera piedra se colocó en 1907. Las fotografías del fondo Miguel Apráiz permiten entrar en el patio de obras y ver los bloques por separado. Fíjate en las casas del fondo. Sus ventanas dan una idea del tamaño de la estructura de madera.",
+      "eu": "1907an jarri zuten lehen harria. Miguel Apraizen funtseko argazkien bidez, obra patiora sartu eta harri blokeak banan-banan ikus ditzakegu. Begiratu atzeko etxeei. Leihoek zurezko egituraren neurria hartzen laguntzen dute."
+    },
+    "second": {
+      "es": "Los arquitectos Julián Apráiz y Javier Luque dirigieron la primera fase. Cuando se interrumpieron las obras en 1914, ya se había construido la cripta y se había cubierto parte de la girola, el pasillo que rodea la cabecera. Los trabajos se reanudaron en 1946.",
+      "eu": "Julian Apraiz eta Javier Luque arkitektoek zuzendu zuten lehen fasea. 1914an lanak eten zituztenean, kripta eginda zegoen eta girolaren zati bat estalita. Elizaburua inguratzen duen korridorea da girola. 1946an ekin zieten berriro lanei."
+    },
+    "aside": {
+      "es": "Un fragmento terminado",
+      "eu": "Amaitutako zati bat"
+    },
+    "detail": {
+      "es": "La postal de Hauser y Menet acerca la cámara al espacio labrado bajo un ventanal. Así se podía admirar la destreza de los tallistas mientras los andamios seguían en pie.",
+      "eu": "Hauser y Meneten postalean, leiho handi baten azpian zizelkatutako harria ikusten da gertutik. Aldamioak zutik zeudela ere, hargileen trebezia mirets zitekeen."
+    }
+  },
+  {
+    "id": "niebla",
+    "period": "1940–1960",
+    "start": 1940,
+    "years": [
+      "1932",
+      "1956-57"
+    ],
+    "related": "florida-banco",
+    "aliases": [
+      "La Senda",
+      "Fray Francisco",
+      "niebla",
+      "lainoa",
+      "elurra",
+      "nieve"
+    ],
+    "places": [
+      "foto/niebla-65863",
+      "foto/niebla-65788",
+      "foto/niebla-65751"
+    ],
+    "photos": [
+      "niebla-65863",
+      "niebla-65788",
+      "niebla-65751"
+    ],
+    "world": 1956,
+    "exhibit": true,
+    "sources": [
+      [
+        "Photo Araba · ES.01059.ATHA.GUE.CD.19867",
+        "https://photo.araba.eus/s/photoaraba/item/65863"
+      ],
+      [
+        "Photo Araba · ES.01059.ATHA.GUE.CD.19269",
+        "https://photo.araba.eus/s/photoaraba/item/65788"
+      ],
+      [
+        "Photo Araba · ES.01059.ATHA.GUE.CD.18490",
+        "https://photo.araba.eus/s/photoaraba/item/65751"
+      ]
+    ],
+    "name": {
+      "es": "La Senda y La Florida",
+      "eu": "Senda eta Florida"
+    },
+    "title": {
+      "es": "Hasta donde alcanza la niebla",
+      "eu": "Lainoak uzten duen arte"
+    },
+    "lead": {
+      "es": "Tres muchachos se alejan por La Senda. Cuando la vista intenta seguirlos hasta Fray Francisco, el paseo se pierde en la niebla.",
+      "eu": "Hiru mutil urruntzen ari dira Senda ibilbidean barrena. Begiradak Frai Frantziskoraino jarraitu nahi dienean, laino artean galtzen da bidea."
+    },
+    "heading": {
+      "es": "Contar los troncos",
+      "eu": "Enborrak zenbatzen"
+    },
+    "first": {
+      "es": "En la foto de López de Guereñu, la distancia se puede medir por los árboles. El primer tronco se recorta con claridad. Cada uno de los siguientes pierde un poco de contraste hasta que las dos hileras se confunden con el fondo.",
+      "eu": "López de Guereñuren argazkian zuhaitzekin neur daiteke distantzia. Lehen enborra garbi bereizten da. Hurrengoek, banan-banan, kontrastea galtzen dute, bi ilarak hondoarekin bat egin arte."
+    },
+    "second": {
+      "es": "En La Florida, la silueta de un jarrón de piedra ocupa el sitio que antes tenían los caminantes. Detrás se distinguen los bancos. En la tercera vista una barandilla permite seguir el borde de un camino en pleno deshielo.",
+      "eu": "Floridan, lehen ibiltariek betetzen zuten tokia harrizko loreontzi baten siluetak hartu du. Atzean eserlekuak bereizten dira. Hirugarren ikuspegian, elurra urtzen ari dela, baranda batek bidearen ertza erakusten digu."
+    },
+    "aside": {
+      "es": "Tres momentos del invierno",
+      "eu": "Neguko hiru une"
+    },
+    "detail": {
+      "es": "Al pasar las fotos parece que la niebla se levanta y la nieve se derrite en una sola mañana. El archivo las fecha entre 1940 y 1960. Pueden separarlas varios inviernos.",
+      "eu": "Argazkiak bata bestearen atzetik ikusita, badirudi goiz bakarrean jaso duela lainoa eta urtu dela elurra. Artxiboak 1940 eta 1960 artean kokatzen ditu hirurak. Baliteke negu batekoak baino gehiagokoak izatea."
+    }
+  },
+  {
+    "id": "amarica-tombola",
+    "period": "1964",
+    "start": 1964,
+    "years": [
+      "1956-57",
+      "1968"
+    ],
+    "related": "zeledon",
+    "aliases": [
+      "Amárica",
+      "La Blanca",
+      "jaiak",
+      "fiestas",
+      "tómbola",
+      "bicicletas",
+      "tonbola"
+    ],
+    "places": [
+      "foto/amarica-tombola-19495-8",
+      "foto/amarica-tombola-19495-5",
+      "foto/amarica-tombola-19495-1"
+    ],
+    "photos": [
+      "amarica-tombola-19495-8",
+      "amarica-tombola-19495-5",
+      "amarica-tombola-19495-1"
+    ],
+    "world": 1956,
+    "exhibit": true,
+    "sources": [
+      [
+        "Photo Araba · ES.01059.ATHA.SCH.PC.03105-03118",
+        "https://photo.araba.eus/s/photoaraba/item/19495"
+      ]
+    ],
+    "name": {
+      "es": "La tómbola de Amárica",
+      "eu": "Amarikako tonbola"
+    },
+    "title": {
+      "es": "Una bicicleta entre los premios",
+      "eu": "Bizikleta bat sarien artean"
+    },
+    "lead": {
+      "es": "El 6 de agosto de 1964, en plenas fiestas de La Blanca, una cámara entró en la Tómbola de la Caridad. Desde el mostrador hasta el tejado, cada hueco tenía algo que mirar.",
+      "eu": "1964ko abuztuaren 6an, Andre Maria Zuriaren jaien erdian, kamera bat sartu zen Amarikako ongintzazko tonbolan. Erakusmahaitik teilaturaino, bazen zer ikusi txoko guztietan."
+    },
+    "heading": {
+      "es": "El carrete número 110",
+      "eu": "110. argazki filma"
+    },
+    "first": {
+      "es": "En el fondo Schommer Koch se conservan catorce imágenes de aquel reportaje. Empezamos por la octava, dentro de la caseta. Las guirnaldas pasan por encima de las cabezas y las cajas ocupan los estantes hasta arriba.",
+      "eu": "Schommer Koch funtsean erreportaje hartako hamalau irudi gordetzen dira. Zortzigarrenetik hasiko gara, etxola barruan. Girlandak buruen gainetik igarotzen dira eta kutxek apalak goraino betetzen dituzte."
+    },
+    "second": {
+      "es": "En la quinta imagen, al abrigo del toldo, aparecen las bicicletas. En un cartel se lee «Larrea». Los rótulos que el archivo recoge a lo largo de la serie permiten reconstruir también un pequeño escaparate de comercios y marcas de la época.",
+      "eu": "Bosgarren irudian, oihalaren babesean, bizikletak ageri dira. Kartel batean «Larrea» irakur daiteke. Artxiboak serie osoan jasotako errotuluei esker, garaiko saltoki eta marken erakusleiho txiki bat ere osa daiteke."
+    },
+    "aside": {
+      "es": "Volver al primer fotograma",
+      "eu": "Lehen fotogramara itzulita"
+    },
+    "detail": {
+      "es": "Terminamos donde arranca el reportaje. La cámara retrocede hasta abarcar la caseta entera. Mira por encima de la cubierta para reconocer las fachadas que rodean el solar de Amárica.",
+      "eu": "Erreportajea hasten den tokian amaituko dugu. Kamerak atzera egin du etxola osoa hartu arte. Begiratu teilatuaren gainetik, Amarikako orubea inguratzen duten fatxadak ezagutzeko."
+    }
+  },
+  {
+    "id": "dato-estatua",
+    "period": "1925–1960",
+    "start": 1925,
+    "years": [
+      "1928",
+      "1956-57"
+    ],
+    "related": "dato",
+    "aliases": [
+      "Eduardo Dato",
+      "La Florida",
+      "terraza",
+      "monumento"
+    ],
+    "places": [
+      "foto/dato-estatua-25939",
+      "foto/dato-estatua-26143",
+      "foto/dato-estatua-57338"
+    ],
+    "photos": [
+      "dato-estatua-25939",
+      "dato-estatua-26143",
+      "dato-estatua-57338"
+    ],
+    "world": 1932,
+    "exhibit": true,
+    "sources": [
+      [
+        "Photo Araba · ES.01059.ATHA.GON.CD.0252",
+        "https://photo.araba.eus/s/photoaraba/item/25939"
+      ],
+      [
+        "Photo Araba · ES.01059.ATHA.GON.CD.0534",
+        "https://photo.araba.eus/s/photoaraba/item/26143"
+      ],
+      [
+        "Photo Araba · ES.01059.ATHA.GUE.CD.18696",
+        "https://photo.araba.eus/s/photoaraba/item/57338"
+      ]
+    ],
+    "name": {
+      "es": "El monumento a Dato",
+      "eu": "Datoren monumentua"
+    },
+    "title": {
+      "es": "Cuando se retiraron las flores",
+      "eu": "Loreak kendu zituztenean"
+    },
+    "lead": {
+      "es": "El 8 de marzo de 1925, las coronas de flores cubrían el pedestal del monumento a Eduardo Dato. Años después, una fotografía de una terraza nos devuelve su apellido a ras de calle.",
+      "eu": "1925eko martxoaren 8an, lore koroek estaltzen zuten Eduardo Datoren monumentuaren oinarria. Urte batzuk geroago, terraza bateko argazkiak kalera dakarkigu berriro haren abizena."
+    },
+    "heading": {
+      "es": "El espacio de los asistentes",
+      "eu": "Bertaratuen lekua"
+    },
+    "first": {
+      "es": "En el retrato de la inauguración, conservado en el fondo Gonzalo Busto, la gente se agrupa delante del monumento de La Florida. Si intentas ver dónde empieza la piedra, enseguida tropiezas con un sombrero o con una corona.",
+      "eu": "Gonzalo Bustoren funtsean gordetako inaugurazio eguneko erretratuan, jendea Floridako monumentuaren aurrean elkartu da. Harria non hasten den ikusi nahi izanez gero, berehala topatuko duzu kapela edo koroaren bat."
+    },
+    "second": {
+      "es": "La segunda imagen, fechada entre 1925 y 1928, deja libre la parte delantera. Ahora se aprecia la altura de la obra completa. A la derecha, el banco de piedra permite imaginar cuánto sitio ocupaba el grupo de la primera fotografía.",
+      "eu": "Bigarren irudian, 1925 eta 1928 artekoan, aurrealdea libre dago. Orain obra osoaren garaiera ikus daiteke. Eskuineko harrizko eserlekuak lehen argazkiko taldeak zenbat leku hartzen zuen irudikatzen laguntzen du."
+    },
+    "aside": {
+      "es": "Del parque a la terraza",
+      "eu": "Parketik terrazara"
+    },
+    "detail": {
+      "es": "La última foto nos lleva a la calle Dato. Bajo el toldo hay mesas y sillas. Para encontrar al personaje que da nombre a la calle hay que desandar el camino hasta el parque.",
+      "eu": "Azken argazkiak Dato kalera garamatza. Oihalaren azpian mahaiak eta aulkiak daude. Kaleari izena eman zion pertsonaiaren irudia aurkitzeko, atzera egin behar da parkeraino."
+    }
   }
 ]

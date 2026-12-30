@@ -17,8 +17,8 @@ for(const g of groups){
   for(const l of ['es','eu'])assert(g.name[l] && g.intro[l]);
 }
 const plates=stories.flatMap(s=>s.exhibit);
-assert.equal(stories.length,7);
-assert.equal(plates.length,12);
+assert.equal(stories.length,15);
+assert.equal(plates.length,36);
 assert.equal(new Set(plates).size,plates.length);
 assert.deepEqual(new Set(plates),new Set(Object.keys(details)));
 for(const id of plates){

@@ -232,7 +232,11 @@ function fit(n=year){
  detener();
  let a=eras[n],v=media.matches,aspect=W()/H(),big=aspect>1.92;
  let scale=v?(n<2?.98:n>=12?.91:.94):max(1,aspect/1.82);
- cam={x:a[7],z:a[8],span:a[6]*scale,tilt:big?.51:v?.77:n<2?.62:.595,angle:-.71,px:split?.5:v?.48:W()<890?.617:.587,py:v?.52:H()<480?.39:.444};
+ // Mantenemos el norte y el mismo centro al comparar. En el recorrido normal
+ // acercamos el caserío y damos más profundidad a las vistas del recinto.
+ if(!split&&v)scale*=[.68,.64,.59,.65,.65,.70,.70,.68,.67,.67,.68,.69,.73,.75,.78][n];
+ if(!split&&!v)scale*=[.76,.85,.85,.86,.89,.83,.83,.81,.82,.84,.83,.86,.93,.95,.97][n];
+ cam={x:a[7],z:a[8],span:a[6]*scale,tilt:big?.51:v?.77:split?.595:n<2?.48:n<9?.45:.54,angle:-.71,px:split?.5:v?.48:W()<890?.617:.587,py:v?.52:H()<480?.39:.444};
  auto=true;pressed('top',false)
 }
 function project(x,z,dh=0){return motor?motor.project(cam,W(),H(),x,z,dh):[0,0]}
@@ -588,7 +592,7 @@ function sources(){
 }
 function help(){
  let u=T();
- popup(u.helpOver,u.helpTitle,u.helpBody.map(p=>'<p>'+p+'</p>').join(''),{type:'help'})
+ popup(u.helpOver,u.helpTitle,u.helpBody.map(p=>'<p>'+p+'</p>').join('')+'<a href="/3d?modo=laminas&amp;lang='+lang+'&amp;era='+year+'">'+tr('La ciudad en quince vistas','Hiria hamabost ikuspegitan')+' →</a>',{type:'help'})
 }
 click('detail',detail);click('badge',sources);click('sources',sources);click('instructions',help);click('help',help);
 let di=0,sw=1330,sx=0,sz=0;
@@ -663,7 +667,7 @@ function applyLang(next,push=true){
  if($('archive').open)setDoc(di);
 }
 click('langEu',()=>applyLang('eu'));click('langEs',()=>applyLang('es'));
-window.addEventListener('resize',()=>{if(auto)fit(split?max(left,year):year);refresh();if($('archive').open)chart()});
+window.addEventListener('resize',()=>{if(document.body.classList.contains('soloLaminas'))return;if(auto)fit(split?max(left,year):year);refresh();if($('archive').open)chart()});
 applyLang(lang,false);
 function applyInitialFocus(){
  let pid=params.get('place');
@@ -697,7 +701,88 @@ async function iniciar(){
  motor=await ciudad($('map'),{base:'/3d-assets/ciudad/',paseo:'/3d-assets/paseo/',G,fotos:n=>loadMap(n-8),capas,aviso:()=>refresh(moving)});
  capasListas(motor);
 }
-window.GT.ready=iniciar().then(()=>{fit();applyInitialFocus();ux();refresh();return true}).catch(e=>{$('load').textContent=T().loadFail;console.error(e)});
+// Cada vista sale del mismo motor que el atlas. Las referencias y el texto
+// pertenecen a la época, también cuando el equipo no admite WebGL 2.
+function laminas(fallo){
+ const host=document.createElement('main')
+ host.id='laminas'
+ host.innerHTML=`
+  <div class="lamTop"><a href="/?lang=${lang}">← Gasteiztoria</a><span>${tr('Atlas histórico','Atlas historikoa')}</span><a id="lamLang"></a></div>
+  <div id="lamNotice"></div>
+  <div class="lamGrid">
+    <div>
+      <div class="lamFilm"><img id="lamImage" width="1280" height="720" alt=""><span id="lamYear"></span></div>
+      <div class="lamTrack"><button id="lamBack" type="button">←</button><div id="lamDates"></div><button id="lamForward" type="button">→</button></div>
+    </div>
+    <div class="lamStory">
+      <small id="lamCount"></small>
+      <div aria-live="polite" aria-atomic="true"><h1 id="lamTitle"></h1><p id="lamDesc"></p></div>
+      <p id="lamText"></p><div id="lamSource"></div>
+      <a id="lamModel">${tr('Explorar en 3D','Arakatu 3Dn')} ↗</a>
+      <a id="lamArchive"></a>
+    </div>
+  </div>`
+ document.body.append(host)
+ document.body.classList.add('soloLaminas')
+ $('stage').inert=true
+ const alt=lang==='es'?'eu':'es'
+ $('lamLang').textContent=alt==='eu'?'Euskara':'Castellano'
+ $('lamLang').lang=alt
+ $('lamNotice').hidden=!fallo
+ $('lamNotice').textContent=tr('Se muestran vistas fijas. Para explorar la ciudad interactiva necesitas WebGL 2 y cargar el modelo.','Irudi finkoak ikus ditzakezu. Hiri interaktiboa arakatzeko, WebGL 2 behar da eta modeloa kargatu behar da.')
+ const strip=$('lamDates')
+ const dates=eras.map((e,i)=>{
+   const b=document.createElement('button')
+   b.textContent=eraText(i)[0];b.title=eraText(i)[1]
+   b.setAttribute('aria-label',b.textContent+' · '+b.title)
+   b.onclick=()=>go(i)
+   strip.append(b)
+   return b
+ })
+ function go(i,focus=false){
+   year=clamp(i,0,eras.length-1)
+   const [label,title,desc,note]=eraText(year),id=year?eras[year][0]:'ix'
+   $('lamTitle').textContent=title
+   $('lamYear').textContent=label
+   $('lamDesc').textContent=desc
+   $('lamText').textContent=note
+   $('lamSource').innerHTML=link(eras[year][4])+' ↗'
+   $('lamCount').textContent=tr('Reconstrucción','Berreraikuntza')+' · '+String(year+1).padStart(2,'0')+' / '+eras.length
+   $('lamImage').alt=label+' · '+title+'. '+desc
+   $('lamImage').src='/3d-vistas/'+year+'.webp'
+   const query=new URLSearchParams(location.search)
+   if(i!==parseEraParam(query.get('era')))for(const k of ['place','u','v'])query.delete(k)
+   query.set('era',id);query.set('lang',lang);query.delete('modo')
+   $('lamModel').href='/3d?'+query
+   query.set('modo','laminas')
+   history.replaceState(null,'','?'+query)
+   query.set('lang',alt);$('lamLang').href='/3d?'+query
+   const album=['musica-plaza-25547','taller-catedral-148103-1','florida-banco-27924','cuesta-arquillos-27816','amarica-tombola-19495-8','niebla-65863','bendana-piedra-57337','dato-estatua-25939']
+   $('lamArchive').href=year<7?(lang==='eu'?'/eu/dokumentuak':'/es/documentos'):'/?lang='+lang+'#erakusketa/'+album[year-7]
+   $('lamArchive').textContent=(year<7?T().navDocs:tr('Ver fotografías de archivo','Ikusi artxiboko argazkiak'))+' →'
+   dates.forEach((b,n)=>{b.setAttribute('aria-current',n===year?'step':'false');b.tabIndex=n===year?0:-1})
+   const selected=dates[year]
+   strip.scrollLeft=selected.offsetLeft-(strip.clientWidth-selected.offsetWidth)/2
+   if(focus)selected.focus({preventScroll:true})
+   $('lamBack').disabled=year===0;$('lamForward').disabled=year===eras.length-1
+   document.title=label+' · '+title+' | Gasteiztoria'
+ }
+ $('lamBack').setAttribute('aria-label',T().prev);$('lamForward').setAttribute('aria-label',T().next)
+ $('lamBack').onclick=()=>go(year-1)
+ $('lamForward').onclick=()=>go(year+1)
+ document.addEventListener('keydown',e=>{
+   if(e.altKey||e.ctrlKey||e.metaKey||document.querySelector('dialog[open]'))return
+   if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return
+   e.preventDefault()
+   go(e.key==='Home'?0:e.key==='End'?eras.length-1:year+(e.key==='ArrowRight'?1:-1),strip.contains(e.target))
+ })
+ go(year)
+ return false
+}
+window.GT.ready=params.get('modo')==='laminas'?Promise.resolve(laminas(false)):
+ iniciar().then(()=>{fit();applyInitialFocus();ux();refresh();return true})
+ .catch(e=>{console.warn('Atlas 3D',e);return laminas(true)});
+
 
 </script>
 <script type="module" src="/3d-assets/paseo/app.mjs"></script>

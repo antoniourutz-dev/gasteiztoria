@@ -12,8 +12,9 @@ VERSION = "photo-refs-01"
 def apply_references(out, rows):
     path = out / "city/photos.json"
     catalog = json.loads(path.read_text())
-    photos = {p["id"]: p for p in catalog["photos"]}
-    if len(rows) != len(photos) or len(photos) != len(catalog["photos"]) or set(photos) != {r["slug"] for r in rows}:
+    from photo_edition import partition
+    photos, extra = partition(out, catalog)
+    if len(rows) != len(photos) or len(photos) + len(extra) != len(catalog["photos"]) or set(photos) != {r["slug"] for r in rows}:
         raise ValueError("Incomplete photograph references")
     for row in rows:
         key = row["slug"]

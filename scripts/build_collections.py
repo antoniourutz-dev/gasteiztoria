@@ -101,7 +101,7 @@ def notebook(book,chapter,lang,main,places):
     return body
 
 
-def publish(out, *, story_total=138):
+def publish(out, *, story_total=146):
     def read(path):return (out/path).read_text()
     def rows(file):
         return json.JSONDecoder().raw_decode(read(file).split('=',1)[1].lstrip())[0]

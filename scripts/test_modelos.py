@@ -10,7 +10,6 @@ import unittest
 from pathlib import Path
 from urllib.parse import urlsplit
 
-import build_batalla
 import build_local
 import build_modelos
 from build_records import MODEL_RECORDS, MODEL_STORIES, ROUTES, model_url
@@ -27,7 +26,7 @@ class ModelTests(unittest.TestCase):
         cls.tmp = tempfile.TemporaryDirectory()
         cls.out = Path(cls.tmp.name) / 'site-output'
         build_local.build_local(cls.out)
-        build_batalla.publish(cls.out)
+        assert (cls.out / "es/batalla-de-vitoria-1813.html").is_file()
 
     @classmethod
     def tearDownClass(cls):

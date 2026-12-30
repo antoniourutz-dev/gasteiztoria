@@ -14,6 +14,30 @@
 
 | Archivo | Autoría y referencia de archivo | Catálogo |
 | --- | --- | --- |
+| `musica-plaza-25547.webp` | Gonzalo Busto · 1900–1915 (atribuida) · ES.01059.ATHA.GON.CD.0175 · CC BY-NC-SA 4.0 · WebP | [Photo Araba 25547](https://photo.araba.eus/s/photoaraba/item/25547) |
+| `musica-plaza-58066.webp` | López de Guereñu · 1940–1960 (aprox.) · ES.01059.ATHA.GUE.CD.14570 · CC BY-NC-SA 4.0 · WebP | [Photo Araba 58066](https://photo.araba.eus/s/photoaraba/item/58066) |
+| `musica-plaza-99388.webp` | Schommer Koch · 1960–1970 · ES.01059.ATHA.SCH.PC.23856 · CC BY-NC-SA 4.0 · WebP | [Photo Araba 99388](https://photo.araba.eus/s/photoaraba/item/99388) |
+| `cuesta-arquillos-27816.webp` | Fondo Varona · 1940–1970 · ES.01059.ATHA.VAR.CD.10603 · CC BY-NC-SA 4.0 · WebP | [Photo Araba 27816](https://photo.araba.eus/s/photoaraba/item/27816) |
+| `cuesta-arquillos-59205.webp` | López de Guereñu · 1940–1951 (aprox.) · ES.01059.ATHA.GUE.CD.15070 · CC BY-NC-SA 4.0 · WebP | [Photo Araba 59205](https://photo.araba.eus/s/photoaraba/item/59205) |
+| `cuesta-arquillos-58735.webp` | López de Guereñu · 1940–1960 (aprox.) · ES.01059.ATHA.GUE.CD.14561 · CC BY-NC-SA 4.0 · WebP | [Photo Araba 58735](https://photo.araba.eus/s/photoaraba/item/58735) |
+| `florida-banco-27924.webp` | Fondo Varona · 29 de mayo de 1925 · ES.01059.ATHA.VAR.CD.10483 · CC BY-NC-SA 4.0 · WebP | [Photo Araba 27924](https://photo.araba.eus/s/photoaraba/item/27924) |
+| `florida-banco-65770.webp` | López de Guereñu · 1940–1960 (aprox.) · ES.01059.ATHA.GUE.CD.14575 · CC BY-NC-SA 4.0 · WebP | [Photo Araba 65770](https://photo.araba.eus/s/photoaraba/item/65770) |
+| `florida-banco-65835.webp` | López de Guereñu · 1940–1960 (aprox.) · ES.01059.ATHA.GUE.CD.12104 · CC BY-NC-SA 4.0 · WebP | [Photo Araba 65835](https://photo.araba.eus/s/photoaraba/item/65835) |
+| `bendana-piedra-57337.webp` | López de Guereñu · 1940–1960 (aprox.) · ES.01059.ATHA.GUE.CD.18700 · CC BY-NC-SA 4.0 · WebP | [Photo Araba 57337](https://photo.araba.eus/s/photoaraba/item/57337) |
+| `bendana-piedra-59911.webp` | López de Guereñu · 1940–1960 (aprox.) · ES.01059.ATHA.GUE.CD.18698 · CC BY-NC-SA 4.0 · WebP | [Photo Araba 59911](https://photo.araba.eus/s/photoaraba/item/59911) |
+| `bendana-piedra-59620.webp` | López de Guereñu · 1940–1960 (aprox.) · ES.01059.ATHA.GUE.CD.09605 · CC BY-NC-SA 4.0 · WebP | [Photo Araba 59620](https://photo.araba.eus/s/photoaraba/item/59620) |
+| `taller-catedral-148103-1.webp` | Fondo Miguel Apráiz · 1907–1909 (aprox.) · ES.01059.ATHA.APR.RP.00031 · ATHA-APR-PP-02-0038 · CC BY-NC-SA 4.0 · WebP | [Photo Araba 148103](https://photo.araba.eus/s/photoaraba/item/148103) |
+| `taller-catedral-148104-7.webp` | Fondo Miguel Apráiz · 1907–1914 (aprox.) · ES.01059.ATHA.APR.RP.00032 · ATHA-APR-NV-05-151 · CC BY-NC-SA 4.0 · WebP | [Photo Araba 148104](https://photo.araba.eus/s/photoaraba/item/148104) |
+| `taller-catedral-115078.webp` | Hauser y Menet · 1911 · ES.01059.AHPA.POS.00161 · CC BY-NC-SA 4.0 · WebP | [Photo Araba 115078](https://photo.araba.eus/s/photoaraba/item/115078) |
+| `niebla-65863.webp` | López de Guereñu · 1940–1960 (aprox.) · ES.01059.ATHA.GUE.CD.19867 · CC BY-NC-SA 4.0 · WebP | [Photo Araba 65863](https://photo.araba.eus/s/photoaraba/item/65863) |
+| `niebla-65788.webp` | López de Guereñu · 1940–1960 (aprox.) · ES.01059.ATHA.GUE.CD.19269 · CC BY-NC-SA 4.0 · WebP | [Photo Araba 65788](https://photo.araba.eus/s/photoaraba/item/65788) |
+| `niebla-65751.webp` | López de Guereñu · 1940–1960 (aprox.) · ES.01059.ATHA.GUE.CD.18490 · CC BY-NC-SA 4.0 · WebP | [Photo Araba 65751](https://photo.araba.eus/s/photoaraba/item/65751) |
+| `amarica-tombola-19495-8.webp` | Schommer Koch · 6 de agosto de 1964 · ES.01059.ATHA.SCH.PC.03105-03118 · ATHA-SCH-PC-03112 · CC BY-NC-SA 4.0 · WebP | [Photo Araba 19495](https://photo.araba.eus/s/photoaraba/item/19495) |
+| `amarica-tombola-19495-5.webp` | Schommer Koch · 6 de agosto de 1964 · ES.01059.ATHA.SCH.PC.03105-03118 · ATHA-SCH-PC-03109 · CC BY-NC-SA 4.0 · WebP | [Photo Araba 19495](https://photo.araba.eus/s/photoaraba/item/19495) |
+| `amarica-tombola-19495-1.webp` | Schommer Koch · 6 de agosto de 1964 · ES.01059.ATHA.SCH.PC.03105-03118 · ATHA-SCH-PC-03105 · CC BY-NC-SA 4.0 · WebP | [Photo Araba 19495](https://photo.araba.eus/s/photoaraba/item/19495) |
+| `dato-estatua-25939.webp` | Gonzalo Busto · 8 de marzo de 1925 · ES.01059.ATHA.GON.CD.0252 · CC BY-NC-SA 4.0 · WebP | [Photo Araba 25939](https://photo.araba.eus/s/photoaraba/item/25939) |
+| `dato-estatua-26143.webp` | Gonzalo Busto · 1925–1928 (atribuida) · ES.01059.ATHA.GON.CD.0534 · CC BY-NC-SA 4.0 · WebP | [Photo Araba 26143](https://photo.araba.eus/s/photoaraba/item/26143) |
+| `dato-estatua-57338.webp` | López de Guereñu · 1940–1960 (aprox.) · ES.01059.ATHA.GUE.CD.18696 · CC BY-NC-SA 4.0 · WebP | [Photo Araba 57338](https://photo.araba.eus/s/photoaraba/item/57338) |
 | `centro-114973-0.webp` | Galmes, Madrid · 1925 · ES.01059.AHPA.POS.00056 · CC BY-NC-SA 4.0 · WebP | [Photo Araba 114973](https://photo.araba.eus/s/photoaraba/item/114973) |
 | `gobeo-61257-0.webp` | López de Guereñu · 1940–1960 (aprox.) · ES.01059.ATHA.GUE.CD.21541 · CC BY-NC-SA 4.0 · WebP | [Photo Araba 61257](https://photo.araba.eus/s/photoaraba/item/61257) |
 | `centro-67193-0.webp` | López de Guereñu · 1940–1960 (aprox.) · ES.01059.ATHA.GUE.CD.21600 · CC BY-NC-SA 4.0 · WebP | [Photo Araba 67193](https://photo.araba.eus/s/photoaraba/item/67193) |

@@ -116,7 +116,10 @@ def build_static(source,target):
         dst.parent.mkdir(parents=True,exist_ok=True)
         shutil.copyfile(p,dst)
     references_only(target,excluded)
-    if len(list((target/'istorioak').glob('*.html')))!=50:raise ValueError('Missing stories')
+    cards=json.loads((source/'story-index.js').read_text().split('const cityStories = ',1)[1].strip().rstrip(';'))
+    expected={s['id']+'-'+lang+'.html' for s in cards for lang in ('es','eu')}
+    if {p.name for p in (target/'istorioak').glob('*.html')}!=expected:
+        raise ValueError('Missing or unexpected bilingual story')
     print('Gasteiztoria: linked originals, omitted',len(excluded),'assets')
 
 if __name__=='__main__':

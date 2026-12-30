@@ -12,7 +12,31 @@ const Museum = (() => {
     'armentia-monumento-san-prudencio-63377':[46,72,'Un horizonte entre árboles','Zuhaitz arteko zerumuga','Mira más allá del templete. El archivo invita a buscar los campanarios de Vitoria en la estrecha franja del horizonte.','Begiratu tenpletetik harago. Artxiboak Gasteizko kanpandorreak zerumugako zerrenda estuan bilatzera gonbidatzen gaitu.'],
     'armentia-casa-santo-58085':[52,23,'Sobre la puerta','Atearen gainean','Entre las dos columnas, la fachada reserva un hueco al busto de San Prudencio. Búscalo en el eje de la entrada.','Bi zutabeen artean, fatxadak hutsune bat gorde dio San Prudentzioren bustoari. Bilatu sarreraren ardatzean.'],
     'otxanda-museo-1986-05313':[49,53,'El día de la apertura','Irekiera eguna','Detente en los balcones con banderas. Era el 18 de mayo de 1986 y la torre abría sus puertas como Museo de Ciencias Naturales.','Gelditu banderak dituzten balkoietan. 1986ko maiatzaren 18a zen eta dorreak Natura Zientzien Museo gisa ireki zituen ateak.'],
-    'augustin-bellas-artes-1951-25385':[38,52,'La entrada entre dos sombras','Sarrera bi itzalen artean','Sigue el borde curvo del jardín hasta las escaleras. En 1951 el camino de una antigua casa particular ya conducía a un museo.','Jarraitu lorategiaren ertz biribilari eskaileretaraino. 1951n etxe partikular bateko bideak museo batera zeraman.']
+    'augustin-bellas-artes-1951-25385':[38,52,'La entrada entre dos sombras','Sarrera bi itzalen artean','Sigue el borde curvo del jardín hasta las escaleras. En 1951 el camino de una antigua casa particular ya conducía a un museo.','Jarraitu lorategiaren ertz biribilari eskaileretaraino. 1951n etxe partikular bateko bideak museo batera zeraman.'],
+    "musica-plaza-25547":[49, 44, "Dos balcones en uno", "Bi begirada balkoi beretik", "Compara la cubierta blanca del quiosco en las dos mitades. La pequeña diferencia de posición permitía ver la escena en relieve.", "Alderatu kioskoaren estalki zuria bi aldeetan. Kokapenaren alde txiki horri esker erliebean ikus zitekeen irudia."],
+    "musica-plaza-58066":[49, 40, "Una torre por encima del tejado", "Dorre bat teilatuaren gainetik", "Sigue la línea del alero del Ayuntamiento. Más atrás aparece el campanario, en lo alto de la cuesta.", "Jarraitu udaletxeko teilatu hegalari. Atzerago kanpandorrea ageri da, aldaparen goialdean."],
+    "musica-plaza-99388":[39, 60, "Un refugio en primer plano", "Aterpea lehen planoan", "Mira dónde acaba la nieve. Desde el interior del soportal se ve la plaza como por una rendija.", "Begiratu non amaitzen den elurra. Arkupe barrutik zirrikitu batetik bezala ikusten da plaza."],
+    "cuesta-arquillos-27816":[51, 56, "Cinco bolsos en la cuesta", "Bost poltsa aldapan", "Fíjate en las manos. Cada mujer sujeta el bolso de una manera y dos de ellas se miran mientras suben.", "Begiratu eskuei. Bakoitzak bere erara darama poltsa eta bik elkarri begiratzen diote gora doazela."],
+    "cuesta-arquillos-59205":[48, 69, "Una calle a dos alturas", "Kale bat bi mailatan", "Sigue el muro de la derecha hasta el final de la escalera. Los tejados casi quedan a la altura de los ojos.", "Jarraitu eskuineko hormari eskaileren amaierara arte. Teilatuak ia begien parean geratzen dira."],
+    "cuesta-arquillos-58735":[49, 55, "El camino de vuelta", "Itzulerako bidea", "Busca los peatones al pie de las casas. Su tamaño ayuda a medir la altura de la galería sobre la calle.", "Bilatu oinezkoak etxeen oinean. Haien neurriak galeria kaletik zein gora dagoen erakusten du."],
+    "florida-banco-27924":[46, 76, "Tres sombreros en un banco", "Hiru kapela eserleku berean", "Compara las posturas de las hermanas y sigue la barandilla que corre detrás del banco.", "Alderatu ahizpen jarrerak eta jarraitu eserlekuaren atzean dagoen barandari."],
+    "florida-banco-65770":[49, 61, "La fuente entre dos sombras", "Iturria bi itzalen artean", "Mira más allá del agua, en la penumbra del paseo. Las figuras sentadas marcan la curva del camino.", "Begiratu uraz harago, pasealekuko itzaletan. Eserita dauden pertsonek bidearen bihurgunea marrazten dute."],
+    "florida-banco-65835":[46, 61, "Hasta dónde llega el jardín", "Lorategiaren muga", "Busca al fondo las ventanas entre los troncos. El parque termina apenas unos pasos más allá de los bancos.", "Bilatu atzean enborren arteko leihoak. Eserlekuetatik pauso gutxira amaitzen da parkea."],
+    "bendana-piedra-57337":[80, 36, "Un casco sobre el escudo", "Kaskoa armarriaren gainean", "Busca el yelmo sobre la piedra tallada y compáralo con el tamaño de las personas al fondo de la calle.", "Bilatu kaskoa harri landuaren gainean eta alderatu kalearen beste muturreko pertsonekin."],
+    "bendana-piedra-59911":[36, 60, "El arco acaba en punta", "Arkuaren punta", "Sigue las molduras desde la puerta hasta el punto donde se juntan. Las líneas de las piedras cambian de dirección.", "Jarraitu moldurei atetik elkartzen diren tokiraino. Harrien lerroek norabidea aldatzen dute."],
+    "bendana-piedra-59620":[49, 43, "La piedra que hace sombra", "Itzala egiten duen harria", "Fíjate en el borde inferior del escudo. La sombra permite ver cuánto sobresale del muro.", "Begiratu armarriaren beheko ertzari. Itzalak erakusten du hormatik zenbat irteten den."],
+    "taller-catedral-148103-1":[30, 27, "Las piezas antes del montaje", "Piezak muntatu aurretik", "Compara los bloques alineados abajo con las primeras hiladas del fondo. La obra se puede leer por piezas.", "Alderatu behean lerroan dauden blokeak atzeko lehen harri ilarekin. Piezaz pieza irakur daiteke obra."],
+    "taller-catedral-148104-7":[60, 38, "La altura del andamio", "Aldamioaren altuera", "Localiza la plataforma de madera que atraviesa los pilares. Es una línea de trabajo que desaparece al acabar la obra.", "Bilatu zutabeak zeharkatzen dituen zurezko plataforma. Obrak bukatzean desagertzen den lan maila da."],
+    "taller-catedral-115078":[56, 48, "Una obra que cabía en un sobre", "Gutun azal batean sartzen zen obra", "Cuenta los pequeños arcos y mira la inscripción inferior. La postal permitía llevarse un fragmento del edificio.", "Zenbatu arku txikiak eta begiratu beheko idazkunari. Posta txartelak eraikinaren zati bat etxera eramateko aukera ematen zuen."],
+    "niebla-65863":[54, 56, "El último árbol visible", "Ikusten den azken zuhaitza", "Intenta seguir la hilera de troncos hasta el fondo. Mucho antes de acabar el paseo, la niebla borra el camino.", "Jarraitu enborren ilarari hondoraino. Ibilbidea amaitu baino askoz lehenago ezkutatzen du lainoak bidea."],
+    "niebla-65788":[76, 49, "El borde del quiosco", "Kioskoaren ertza", "Sigue la verja desde el jarrón. El primer plano conserva cada detalle mientras el fondo se vuelve gris.", "Jarraitu hesiari pitxerretik. Lehen planoan xehetasun guztiak ageri dira, atzealdea gris bihurtzen den bitartean."],
+    "niebla-65751":[42, 69, "Manchas claras bajo los árboles", "Orban argiak zuhaitzen azpian", "Compara el suelo junto a la barandilla con la ladera del fondo. La nieve no se ha derretido por igual.", "Alderatu baranda ondoko zorua eta atzeko malda. Elurra ez da berdin urtu leku guztietan."],
+    "amarica-tombola-19495-8":[54, 50, "Los premios, a la vista", "Sariak begi bistan", "Sigue las baldas hasta la esquina. La persona que atendía el mostrador tenía a mano toda una tienda.", "Jarraitu apalei izkinaraino. Erakusmahaikoak denda osoa zeukan eskura."],
+    "amarica-tombola-19495-5":[70, 41, "Un nombre bajo la lona", "Izen bat olanaren azpian", "Entre la sombra y la luz se distingue el letrero del fondo. Las fotografías también guardan nombres de negocios.", "Argiaren eta itzalaren artean atzeko kartela irakur daiteke. Argazkiek saltokien izenak ere gordetzen dituzte."],
+    "amarica-tombola-19495-1":[45, 48, "Una plaza por unos días", "Egun batzuetarako plaza", "Busca la entrada en la barandilla y sigue la línea del tejado. Detrás de esa fachada están los mostradores.", "Bilatu sarrera barandan eta jarraitu teilatuaren lerroari. Fatxada horren atzean daude erakusmahaiak."],
+    "dato-estatua-25939":[48, 46, "El pedestal oculto", "Ezkutuko idulkia", "Entre los sombreros asoman flores. Busca la base de piedra en la fotografía siguiente.", "Kapelen artean loreak ageri dira. Bilatu harrizko oinarria hurrengo argazkian."],
+    "dato-estatua-26143":[49, 48, "Un banco como referencia", "Eserlekua erreferentzia gisa", "Compara la altura del asiento con la del pedestal. El banco da escala a una imagen sin gente.", "Alderatu eserlekuaren eta idulkiaren altuerak. Eserlekuak neurria ematen dio jenderik gabeko irudiari."],
+    "dato-estatua-57338":[37, 58, "El espacio que deja el toldo", "Toldoak uzten duen tartea", "Sigue la sombra sobre la acera. Entre las mesas y el bordillo queda un pasillo por el que avanzan los peatones.", "Jarraitu itzalari espaloian. Mahaien eta zintarriaren artean tarte bat geratzen da oinezkoentzat."],
   };
   const stories=cityStories.filter(s=>s.exhibit);
   const pictures=Object.keys(closeups);
@@ -39,10 +63,11 @@ const Museum = (() => {
       if(image.getAttribute('src')!==photoSrc(id))image.src=photoSrc(id);
       inspect(change?false:zoomed);
       const index=story.exhibit.indexOf(id);
+      by('seriesChoice').value=story.id;
       by('openPrint').href=photoHash(id);
       by('printNumber').textContent=pad(position+1)+' / '+pad(pictures.length);
       const metadata=make('p',p.date[lang],'printDate'),credit=make('p','','printCredit');
-      credit.append(creditText(p.author,lang)+' · ',link('https://photo.araba.eus/s/photoaraba/item/'+p.archive,'Photo Araba ↗'),' · ',
+      credit.append(creditText(p.author,lang)+' · '+p.ref+' · ',link('https://photo.araba.eus/s/photoaraba/item/'+p.archive,'Photo Araba ↗'),' · ',
         link('https://creativecommons.org/licenses/by-nc-sa/4.0/','CC BY-NC-SA 4.0'));
       by('wallLabel').replaceChildren(metadata,make('h3',tr(es,eu)),make('p',tr(note,oharra)),credit);
       const read=link(storyURL(story)+(index?'?photo='+index:''),tr('Leer la historia','Irakurri istorioa')+' →');
@@ -64,6 +89,12 @@ const Museum = (() => {
         }
         return;
       }
+      const choice=by('seriesChoice');
+      choice.replaceChildren(...stories.map((s,i)=>{
+        const option=make('option',pad(i+1)+' · '+s.name[lang]);
+        option.value=s.id;return option;
+      }));
+      choice.onchange=()=>select(pictures.indexOf(stories.find(s=>s.id===choice.value).exhibit[0]));
       const requested=pictures.indexOf(hash.split('/')[1]);
       if(requested!==position)zoomed=false;
       if(!opened){
@@ -92,7 +123,7 @@ const Museum = (() => {
     by('nextPrint').onclick=()=>step(1);
     by('inspectButton').onclick=()=>inspect(!zoomed);
     by('erakusketa').addEventListener('keydown',e=>{
-      if(!['ArrowLeft','ArrowRight'].includes(e.key)||e.altKey||e.ctrlKey||e.metaKey)return;
+      if(e.target===by('seriesChoice')||!['ArrowLeft','ArrowRight'].includes(e.key)||e.altKey||e.ctrlKey||e.metaKey)return;
       e.preventDefault();step(e.key==='ArrowLeft'?-1:1);
       if(bar.contains(e.target))bar.children[position].focus({preventScroll:true});
     });

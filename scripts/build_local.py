@@ -2,10 +2,11 @@
 """Reproducible, 100% offline full static build of Gasteiztoria into site-output/.
 
 Generates the complete bilingual static edition (620+ historical records,
-42 documentary stories, chronology, 10-minute digital visit, walks, notebooks,
+illustrated stories, chronology, 10-minute digital visit, walks, notebooks,
 councils, daily challenge, global search index, sitemap.xml, and robots.txt)
 using only files checked into this repository — no Vercel OIDC token or
-Supabase network access required.
+Supabase network access required. Install the pinned laboratorio3d dependencies
+with npm ci before building to include the 1813 documentary.
 """
 from __future__ import annotations
 
@@ -26,6 +27,7 @@ import build_collections
 import build_daily
 import build_documentos
 import build_evolution
+import build_batalla
 import build_modelos
 import build_records
 import build_search_index
@@ -84,9 +86,15 @@ def seed_local_manifest_and_stubs(out: Path) -> None:
     photos_catalog = json.loads((out / 'city/photos.json').read_text(encoding='utf-8'))
     total_records = sum(len(p['features']) for p in atlas['phases'])
 
+    from photo_edition import partition
+    _, plates = partition(out, photos_catalog)
+    reviewed = {row['path']: row for row in plates}
     photos_manifest = []
     for item in photos_catalog['photos']:
         rel = f"city/photos/{item['id']}.webp"
+        if rel in reviewed:
+            photos_manifest.append(reviewed[rel])
+            continue
         img_path = out / rel
         if not img_path.is_file():
             continue
@@ -191,6 +199,10 @@ def build_local(out: Path) -> Path:
     build_front.publish(out)
     sanitize_public_output.sanitize(out)
     build_modelos.publish(out)
+    if (build_batalla.MODULES / '.bin/esbuild').is_file():
+        build_batalla.publish(out)
+    else:
+        print("Local build without 1813 documentary: npm ci --prefix laboratorio3d")
     version_assets.version(out)
 
     report = editorial_quality.audit(out)

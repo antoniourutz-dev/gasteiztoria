@@ -22,6 +22,9 @@ jobs:
         with:
           node-version: "22"
 
+      - name: Install locked 3D build dependencies
+        run: npm ci --prefix laboratorio3d --include=dev --ignore-scripts --no-fund --no-audit
+
       - name: Validate repository integrity and bilingual parity
         run: python3 scripts/validate.py
 

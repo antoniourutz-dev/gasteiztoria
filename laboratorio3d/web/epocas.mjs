@@ -64,15 +64,24 @@ function disk(x,z,h,rad,top,height,color,n=8,flag=0){
  for(let i=1;i<=n;i++){let s=sin(i*2*PI/n),u=cos(i*2*PI/n),d=[x+rad*u,z+rad*s,h],e=[x+top*u,z+top*s,h+height];
  tri(a,d,b,color,flag);if(top>0){tri(d,e,b,color,flag);tri(b,e,c,color,flag)}a=d;b=e}
 }
-function lid(x,z,y,w,l,h,col,ang=0,hip=.17){
+function lid(x,z,y,w,l,h,col,ang=0,hip=.17,material=3){
  let m=pt(x,z,y,ang),a=m(-w/2,-l/2),b=m(w/2,-l/2),c=m(w/2,l/2),d=m(-w/2,l/2),u=m(w*(hip-.5),0,h),v=m(w*(.5-hip),0,h);
- quad(a,b,v,u,col,3);quad(c,d,u,v,col,3);tri(b,c,v,col,3);tri(d,a,u,col,3);
+ quad(a,b,v,u,col,material);quad(c,d,u,v,col,material);tri(b,c,v,col,material);tri(d,a,u,col,material);
 }
 const clay=[0xaf5635,0xba6341,0xb76f51,0xa65a3c,0x9f4d34,0xd58455,0xad5132,0xc9714f,0xcd7654],stone=[0xe7d2a7,0xf5e7cc,0xe6c294,0xe1b386,0xf5dab7,0xc8aa86],limestone=0xceaf84;
 function home(x,z,y,w,d,h,ang=0,roof=pick(clay),walls=pick(stone),type=0){
  let m=pt(x,z,y,ang);
  box(x,z,y-3,w,d,h+3,walls,ang);
- lid(x,z,y+h,w+1.15,d+1.2,min(d*.37,type?5.8:5),roof,ang,type?.07:.19);
+ lid(x,z,y+h,w+1.15,d+1.2,min(d*.37,type?5.8:5),roof,ang,type?.07:.19,type===1&&era<2?9:3);
+ if(type===1&&era<2){
+  // Alero con espesor y caballete de madera.
+  box(x,z,y+h-.16,w+1.15,d+1.2,.19,0x67452c,ang)
+  box(x,z,y+h+min(d*.37,5.8)-.09,w*.91,.38,.28,0x634529,ang)
+  for(const lado of [-1,1]){
+   const u=lado*(w*.5+.042)
+   for(const a of [-1,1])quad(m(u,a*d*.48,.18),m(u,a*(d*.48-.26),.18),m(u,-a*d*.43,h),m(u,-a*(d*.43+.26),h),0x6d4326,7)
+  }
+ }
  if(type!==3)for(let side of [-1,1]){
   let v=side*(d/2+.065);
   for(let i=0;i<floor(w/3.2);i++){
@@ -257,7 +266,7 @@ function fields(){
    }
   }
   for(let i=0;i<roadsOut.length;i++){if(era>=8&&i===5||era===0&&i!==0&&i!==1)continue;path(roadsOut[i],era<2?3.5:6,0xe3c691,era<2?.48:1)}
-  if(era<9){path(river,14,0x829656,1.11);path(river,8,0x67989a,1.26);path(river,1.7,0x86b3ac,1.34);for(let [x,z,a] of [[-229,-16,.18],[-257,375,-.39]])box(x,z,ground(x,z)+1,19,7,1.3,0x946849,a);}
+  if(era<9){path(river,14,0x829656,1.11);path(river,8,0x67989a,1.26,8);for(let [x,z,a] of [[-229,-16,.18],[-257,375,-.39]])box(x,z,ground(x,z)+1,19,7,1.3,0x946849,a);}
  }
  seed=218;
  for(let [age,w,p] of G.R){
@@ -317,7 +326,11 @@ function village(){
    home(x,z,ground(x,z),w,d,3.8,a,pick([0xa17440,0xb48749,0x946535,0xbd954e]),0xb99363,1);
    let m=pt(x,z,0,a);
    for(let i of [-1,1]){
-    let p=m(i*(w/2+2),d/2+3);box(p[0],p[1],ground(p[0],p[1]),.34,d+5,1.25,0x85603c,a)
+    let p=m(i*(w/2+2),d/2+3);for(let j=0;j<=6;j++){
+      const [u,v]=m(i*(w/2+2),.5+j*(d+5)/6)
+      box(u,v,ground(u,v)-.35,.2,.2,1.86,0x6c4123,a)
+    }
+    for(const dy of [.59,1.12])box(p[0],p[1],ground(p[0],p[1])+dy,.14,d+5,.16,0x916542,a)
    }
    for(let j=0;j<4;j++){let p=m(range(-w/2,w/2),-d/2-3);disk(...at(p[0],p[1],-.2),.9,.65,1.5,0xa27b4c)}
   }
@@ -340,7 +353,22 @@ function village(){
   for(let z=-203;z<=114;z+=19)for(let [x,k] of [[-66,.04],[-39,.13],[-6,.15],[32,.17]]){
    if(r()<.38||z<-145&&x>0||z>47&&x<-35)continue;
    x+=z*k+range(-2,2);
-   home(x,z,ground(x,z),range(10,14),range(6,9),range(4,6),PI*.5-.16,pick([0x96673b,0xb58142,0xb4573d]),pick(stone),1)
+   home(x,z,ground(x,z),range(10,14),range(6,9),range(4,6),PI*.5-.16,pick([0x96673b,0xb58142,0xa77b46]),pick(stone),1)
+   // Huertos y frutales interpretativos, con una semilla distinta de la de las casas.
+   const saved=seed
+   seed=5231+Math.floor(x*19+z*11)
+   const m=pt(x,z,0,PI*.5-.16)
+   const lado=x<-50||x>-22&&x<15?1:-1
+   for(let j=0;j<7;j++){
+    const u=j*1.12-3.4
+    path([m(u,6*lado),m(u,13*lado)],.94,pick([0x728442,0x9b733e,0x93973d,0xa38150]),.51)
+   }
+   for(const u of [-5,5]){
+    const [a,b]=m(u,11*lado)
+    tree(a,b,range(3.2,6))
+    box(a,b,ground(a,b)+.51,.18,6,.37,0x856041,PI*.5-.16)
+   }
+   seed=saved
   }
  }
 }

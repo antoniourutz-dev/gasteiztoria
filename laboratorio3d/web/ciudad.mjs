@@ -10,6 +10,7 @@ import {NIVELES,PRIMERA} from './entorno.mjs'
 import {globo} from './globo.mjs'
 import {foto3d} from './foto3d.mjs'
 import {huellas,recuadros,suelos} from './tapiz.mjs'
+import {volumen} from './volumen.mjs'
 import {rotulos} from './rotulos.mjs'
 
 const NOVENTA=9 // 1888: primera época con edificios del catastro
@@ -24,6 +25,7 @@ const TEJAS=new Set(['bc6749','ab523d','ce7250','ad604b','b85741','c17551','ae50
 export async function ciudad(canvas,{base,paseo,G,fotos,capas,aviso}){
   const world=escenario(canvas,{soles:2}),{renderer,scene,camera}=world
   // Si el navegador retira la tarjeta gráfica, casi todo vive solo allí: al volver al atlas se carga de nuevo la página, en el mismo sitio.
+  const contacto=volumen(renderer)
   let perdido=false;canvas.addEventListener('webglcontextrestored',()=>{perdido=true;aviso(true)})
   const [grid,relief,catastro,streetBlocks,index,records]=await Promise.all([
     leer(paseo,'assets/h.bin').then(b=>new Uint16Array(b)),leer(base,'relieve.bin').then(relieve),
@@ -104,7 +106,10 @@ export async function ciudad(canvas,{base,paseo,G,fotos,capas,aviso}){
     eras.set(k,{n:data.n,group,floor,flats,solids,trees,vista,velo,used:performance.now()})
     const keep=movil?3:5
     while(eras.size>keep){
-      const [old,e]=[...eras].filter(([q,e])=>q!==k&&!e.shown).sort((a,b)=>a[1].used-b[1].used)[0]||[]
+      // `shown` es un vector, incluso con las dos mitades ocultas. Proteger
+      // también los años pedidos que aún no han llegado a la pantalla.
+      const [old,e]=[...eras].filter(([q,e])=>q!==key(state.year)&&(!state.split||q!==key(state.left))
+        &&!e.shown?.[0]&&!(state.split&&e.shown?.[1])).sort((a,b)=>a[1].used-b[1].used)[0]||[]
       if(!e)break
       e.group.removeFromParent();e.floor.geometry.deleteAttribute('position');e.floor.geometry.deleteAttribute('normal');e.floor.geometry.setIndex(null)
       for(const o of [e.floor,e.flats,e.solids]){o.geometry.dispose();if(o!==e.solids)o.material.dispose()}
@@ -235,7 +240,7 @@ export async function ciudad(canvas,{base,paseo,G,fotos,capas,aviso}){
     camera.position.copy(eye);camera.lookAt(target)
     camera.near=Math.max(1,d*.03);camera.far=d+42000
     camera.setViewOffset(w,h,(.5-px)*w,(.5-py)*h,w,h);camera.updateMatrixWorld()
-    scene.fog.near=d*1.25+900;scene.fog.far=d*1.6+17000
+    scene.fog.near=d*1.02+28;scene.fog.far=d*1.94+710
     return camera.userData.d=d
   }
   // El norte del encuadre del atlas coincide con el de la cuadrícula a la escala de la maqueta.
@@ -341,8 +346,12 @@ export async function ciudad(canvas,{base,paseo,G,fotos,capas,aviso}){
       shown.year=lado(year,0,cam,d,!high);renderer.setScissor(at,0,w-at,h);renderer.render(scene,camera)
       renderer.setScissorTest(false)
     }else{
-      shown.year=lado(year,0,cam,d,!high);renderer.render(scene,camera);nave.barquilla(cam.vuelo,camera)
-      if(high){pedir(year+1);pedir(year-1)}
+      shown.year=lado(year,0,cam,d,!high)
+      const detalle=!movil&&!cam.vuelo&&high&&!capas(year)&&!uniformes.evidencia.value&&!uniformes.edad.value&&w*h*dpr*dpr<=3300000
+      if(detalle)contacto.render(scene,camera)
+      else renderer.render(scene,camera)
+      nave.barquilla(cam.vuelo,camera)
+      if(high&&eras.has(key(year))){pedir(year+1);pedir(year-1)}
     }
     dirty=false
     return shown
@@ -360,7 +369,7 @@ export async function ciudad(canvas,{base,paseo,G,fotos,capas,aviso}){
   return {
     height:ground,draw,
     // Con el paseo o el globo abiertos, su memoria hace más falta allí.
-    dormir(){renderer.setPixelRatio(1);renderer.setSize(2,2,false);real?.vaciar();finas.vaciar()},
+    dormir(){contacto.liberar();renderer.setPixelRatio(1);renderer.setSize(2,2,false);real?.vaciar();finas.vaciar()},
     project(cam,w,h,x,z,dh=0){
       encuadrar(cam,w,h);v.set(x,ground(x,z)+dh,z).project(camera)
       return [(v.x+1)*w/2,(1-v.y)*h/2,v.z]

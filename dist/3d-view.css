@@ -238,3 +238,30 @@ dialog .over{color:var(--accent);padding-right:36px}
 @media(max-width:700px){#autores{right:0;left:0;bottom:1px;text-align:center;font-size:8.5px;line-height:10px}}
 @media(max-width:700px) and (orientation:portrait){#right{bottom:174px}}
 @media(max-height:460px) and (orientation:landscape){#tools #fotoBtn{left:186px}}
+
+/* Vistas estáticas, también sin WebGL 2 */
+body.soloLaminas{background:#10231f;color:#faf6e9;overflow:auto;position:static;height:auto}
+.soloLaminas> :not(#laminas){display:none!important}
+#laminas{position:relative;display:block;width:min(1540px,94%);margin:0 auto;padding:16px 0 42px;line-height:1.55}
+.lamTop,.lamTrack,#lamDates{display:flex;align-items:center;gap:12px}
+.lamTop{justify-content:space-between;font-size:15px;margin-bottom:clamp(20px,5vh,65px);padding:10px 0 20px;border-bottom:1px solid #ffffff36}
+#laminas a{text-decoration:underline;text-underline-offset:4px;color:inherit}
+.lamTop span,#lamCount{font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:#e3c592}
+.lamGrid{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(295px,1fr);gap:clamp(20px,3vw,60px);align-items:center}
+.lamGrid>*{min-width:0}
+.lamFilm{position:relative;overflow:hidden;border-radius:6px;background:#1f3631}
+#lamImage{width:100%;height:auto;display:block}
+#lamYear{position:absolute;inset:auto 0 0;padding:8% 4% 2%;font:450 clamp(44px,6vw,108px)/1 var(--s);letter-spacing:-.055em;background:linear-gradient(transparent,#0b1713bb)}
+.lamTrack{margin-top:12px;gap:6px}
+#lamDates{position:relative;flex:1;overflow-x:auto;gap:3px;scrollbar-width:thin;padding-block:6px}
+.lamTrack button{padding:10px 12px;min-height:44px;min-width:44px;font-size:15px;white-space:nowrap;border:1px solid #ffffff33;border-radius:24px;color:inherit}
+.lamTrack button:hover,.lamTrack button[aria-current=step],#laminas #lamModel{background:#f4dfb8;color:#142720}
+#lamTitle{margin:.35em 0;font:450 clamp(39px,3.8vw,66px)/.98 var(--s);letter-spacing:-.045em;text-wrap:balance;color:inherit}
+.lamStory p{font-size:16px;line-height:1.52;margin:0 0 14px}
+#lamText,#lamSource,#lamNotice{color:#c4d2cc;font-size:14px}
+#lamNotice{margin:0 0 22px}
+#lamModel,#lamArchive{display:block;width:fit-content;font-size:15px;margin-top:18px}
+#laminas #lamModel{border-radius:26px;padding:12px 23px;font-weight:650;text-decoration:none}
+#laminas :focus-visible{outline:2px solid #fbd383;outline-offset:2px}
+@media(max-width:900px){.lamGrid{grid-template-columns:minmax(0,1fr)}#laminas{width:min(92%,720px)}.lamTop{margin-bottom:20px}.lamStory{max-width:62ch}.lamTrack{margin-top:5px}}
+@media(max-width:570px){.lamTop span{display:none}.lamTrack button{padding:8px}.lamGrid{gap:16px}#lamYear{font-size:44px}}

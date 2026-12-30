@@ -159,7 +159,8 @@ def materialize(out, rows, reader):
         raise ValueError('Incomplete photo release')
     file = out / 'city/photos.json'
     catalog = json.loads(file.read_text())
-    photos = {p['id']:p for p in catalog['photos']}
+    from photo_edition import partition
+    photos, extra = partition(out, catalog)
     rows = fetch('gasteiz_publication_patch', 'archive-credits-01')
     credits = {r['slug']:r['value'] for r in rows}
     if len(rows) != len(PHOTOS) or credits.keys() != PHOTOS or photos.keys() != PHOTOS:
@@ -192,12 +193,12 @@ def materialize(out, rows, reader):
                     license=credits[slug]['license'], format='WebP',
                     archiveReference=credits[slug]['signature'], collection=credits[slug]['fund'])
     with ThreadPoolExecutor(max_workers=5) as pool:
-        return list(pool.map(load, sorted(PHOTOS)))
+        return list(pool.map(load, sorted(PHOTOS))) + extra
 
 
 if __name__ == '__main__':
     out = Path("site-output")
     results = materialize(out, fetch('gasteiz_photo_references', 'photo-refs-01'), download)
-    provenance = dict(storage="Oposik / Supabase Storage",photos=results)
+    provenance = dict(storage="Oposik / Supabase Storage + Photo Araba (edición local)",photos=results)
     (out / 'origen-publicacion.json').write_text(json.dumps(provenance,ensure_ascii=False,indent=2))
-    print('Oposik Storage:',len(results),'verified photographs',sum(p['bytes'] for p in results),'bytes')
+    print('Archivo:',len(results),'verified photographs',sum(p['bytes'] for p in results),'bytes')

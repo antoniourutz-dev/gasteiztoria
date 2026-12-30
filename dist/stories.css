@@ -125,3 +125,8 @@
 
 @media(max-width:600px){.atlasShortcuts{grid-template-columns:repeat(6,1fr);gap:0}.atlasShortcuts a{grid-column:span 2}.atlasShortcuts a:nth-child(n+4){grid-column:span 3}}
 .reader .cutting img{display:block;width:100%;height:auto;max-height:380px;object-fit:contain;background:#ebe3d2;margin-bottom:8px}.reader .cutting a{font-size:15px}
+
+.reader .copy>.returnShow{display:block;width:fit-content;margin:22px 0 14px}
+.reader .copy>.returnShow~.compare{margin:0 6px 10px 0}
+.reader .copy>.returnShow+.compare{background:#713520}
+.reader .copy>.returnShow~.compare:hover{text-decoration:underline;text-underline-offset:3px}

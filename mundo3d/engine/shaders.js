@@ -416,7 +416,7 @@ const glslSurface = `${glslScene}
    float porous=mineral?.62:.25;
    if(floorLike){
     float low=1.-tex.a,pool=texture(noise,pos.xz*.052).r*.62+texture(noise,pos.xz*.19).g*.38;
-    puddle=smoothstep(.60,.44,pool+.14*(1.-low))*smoothstep(.30,.9,wet)*smoothstep(.90,.985,G.y);
+    puddle=(1.-smoothstep(.44,.60,pool+.14*(1.-low)))*smoothstep(.30,.9,wet)*smoothstep(.90,.985,G.y);
    }
    base*=mix(vec3(1.),vec3(.50,.51,.54)+.2*(1.-porous),wet*.9*smoothstep(-.35,.5,G.y+.35));
    rough=mix(rough,.30,wet*.72*smoothstep(-.2,.6,G.y+.25));
@@ -677,6 +677,15 @@ const glslFinal = `${glslCommon}
   float d=textureLod(depth,uv,0.).r;
   float ao=d<.99999?textureLod(shade,uv,0.).r:1.;
   float l=dot(c,vec3(.3,.6,.1)),avg=max(dot(textureLod(mean,vec2(.5),0.).rgb,vec3(.3,.6,.1)),1e-4);
+  // Microcontraste de la piedra y la madera. El límite relativo conserva las
+  // siluetas contra el cielo y evita contornos brillantes en las farolas.
+  if(d<.99999 && l>.001){
+    vec2 px=1./vec2(textureSize(scene,0));
+    vec3 vecinos=textureLod(scene,uv+vec2(px.x,0.),0.).rgb+textureLod(scene,uv-vec2(px.x,0.),0.).rgb
+                +textureLod(scene,uv+vec2(0.,px.y),0.).rgb+textureLod(scene,uv-vec2(0.,px.y),0.).rgb;
+    float delta=(l-.25*dot(vecinos,vec3(.3,.6,.1)))/(l+.015*avg);
+    c*=1.+clamp(.24*delta,-.09,.09)*(1.-smoothstep(.3,1.,abs(delta)))*(1.-night*.6);
+  }
   c*=mix(ao*ao,ao,smoothstep(avg*.6,avg*4.,l));
   c=mix(c,textureLod(bloom,uv,0.).rgb*.24,halo);
   if(sunOnScreen.z>.001){

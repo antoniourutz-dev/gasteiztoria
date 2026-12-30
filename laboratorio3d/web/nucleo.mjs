@@ -13,8 +13,8 @@ const mix=(a,b,f)=>new T.Color(a).lerp(new T.Color(b),sat(f))
 export const movil=matchMedia('(pointer:coarse),(max-width:760px)').matches
 
 // La marca (canal alfa) lleva el tipo de superficie en los 4 bits bajos y la evidencia en los altos.
-// 1 terreno, 2 camino, 3 teja, 6 hueco, 7 madera y piedra menuda. Evidencia: 0 conjetural, 1 interpretada, 2 documentada.
-export const uniformes={evidencia:{value:0},lamparas:{value:0},elegida:{value:-1},rebaja:{value:0},anio:{value:2026},edad:{value:0},encoge:{value:0},sobrio:{value:0},vuelo:{value:0},plano:{value:new T.Vector4(0,0,0,1e6)},aFoto:{value:new T.Matrix3().set(1/9300,0,.48,0,1/9040,.53,0,0,1)}}
+// 1 terreno, 2 camino, 3 teja, 6 hueco, 7 madera y piedra menuda, 8 agua, 9 cubierta vegetal. Evidencia: 0 conjetural, 1 interpretada, 2 documentada.
+export const uniformes={otono:{value:0},evidencia:{value:0},lamparas:{value:0},elegida:{value:-1},rebaja:{value:0},anio:{value:2026},edad:{value:0},encoge:{value:0},sobrio:{value:0},vuelo:{value:0},plano:{value:new T.Vector4(0,0,0,1e6)},aFoto:{value:new T.Matrix3().set(1/9300,0,.48,0,1/9040,.53,0,0,1)}}
 const VERTEX=`
 varying vec3 vMundo; varying float vPieza;
 #ifdef FOTO
@@ -37,6 +37,7 @@ attribute float urbe; varying float vUrbe;
 #endif
 `
 const FRAGMENT=`
+uniform float otono;
 varying vec3 vMundo; varying float vPieza;
 uniform float evidencia, lamparas, rebaja, edad, anio, vuelo, sobrio;
 #if defined(PIEZAS)||defined(FACHADA)
@@ -82,7 +83,19 @@ tono=pow(tono,vec3(2.2));
 #endif
 vec3 dx=dFdx(vMundo), dy=dFdy(vMundo);
 float fino=max(length(dx),length(dy));
-if(tipo==3.){
+if(tipo==9.){
+  // Fibras paralelas al faldón. Se promedian cuando ocupan menos de un píxel.
+  vec3 n=normalize(cross(dx,dy));
+  float p=dot(vMundo,normalize(cross(n,vec3(0,1,0))+vec3(.00001)));
+  tono*=.68+.54*grano(vec3(p*2.,vMundo.y*.75,7.));
+  tono*=1.+(.5-azar(vec3(floor(p*16.),0.,9.)))*.57*(1.-smoothstep(.025,.095,fino));
+}else if(tipo==8.){
+  vec2 q=vMundo.xz;
+  float ola=grano(vec3(q*vec2(1.7,.73),4.));
+  float reflejo=pow(1.-abs(normalize(cameraPosition-vMundo).y),3.);
+  tono=mix(vec3(.032,.104,.113),vec3(.40,.57,.60),.32*ola+.63*reflejo)
+      +.22*smoothstep(.72,.9,ola)*(1.-smoothstep(.3,1.3,fino));
+}else if(tipo==3.){
   vec3 cara=normalize(cross(dx,dy));
   vec3 filo=normalize(cross(cara,vec3(0.,1.,0.))+vec3(1e-5));
   float u=dot(vMundo,filo)/.34, v=dot(vMundo,cross(cara,filo))/.62;
@@ -103,6 +116,22 @@ if(tipo==3.){
     tono*=mix(1.,(.72+.28*junta)*(.88+.24*azar(vec3(floor(largo),floor(hilada),1.))),cerca);
   }
 }else tono*=.92+.16*grano(vMundo*.23);
+#if defined(FOTO) || defined(VELO)
+if(tipo==1.){
+  // Variación de hierba, lindes y rastrojo en coordenadas métricas, sin mosaicos de textura.
+  vec2 p=vMundo.xz;
+  float bloque=grano(vec3(p*.014,9.)), hierba=grano(vec3(p*.145,4.));
+  float finoK=1.-smoothstep(.18,1.22,fino);
+  float mota=grano(vec3(p*1.63,2.));
+  float verde=smoothstep(-.017,.053,tono.g-tono.r);
+  vec3 prado=mix(vec3(.49,.69,.76),vec3(.99,.88,.69),smoothstep(.23,.82,bloque+hierba*.19+otono*.12));
+  tono*=mix(vec3(.92,.9,.82),prado,verde)*(.72+.46*hierba+.18*bloque+finoK*(mota-.5)*.49);
+  #ifdef VELO
+    float linea=dot(p,vec2(.985,.168))*6.15;
+    tono*=1.+(.12*sin(linea)+.06*sin(linea*.5))*(1.-smoothstep(.14,.66,fino));
+  #endif
+}
+#endif
 #ifdef FOTO
 // Desde el globo el campo se ve de cerca y al sesgo: surcos, matas y un verde menos vivo.
 if(vuelo>.5){
@@ -322,19 +351,47 @@ export function anotar(mesh,mark){
   mark(col,pos)
   return {pos,col}
 }
-// Copa de follaje: en ordenador, una bola abollada; en el móvil basta el icosaedro.
+// Una única geometría instanciada. El envés y el centro de las ramas reciben menos luz.
 function copa(){
-  const g=new T.IcosahedronGeometry(1,movil?0:1),p=g.attributes.position
-  if(!movil)for(let i=0;i<p.count;i++){
-    const x=p.getX(i),y=p.getY(i),z=p.getZ(i),k=.93+.17*Math.sin(x*5.1+y*3.7)*Math.sin(z*4.3-y*2.9)+.07*Math.sin(x*11+z*9)
-    p.setXYZ(i,x*k,y*k,z*k)
+  const g=new T.IcosahedronGeometry(1,1),p=g.attributes.position
+  const colors=[]
+  for(let i=0;i<p.count;i++){
+    const x=p.getX(i),y=p.getY(i),z=p.getZ(i)
+    const ramo=Math.sin(x*6.4+y*4.7)*Math.sin(z*5.3-y*2.9)
+    const k=1+.17*ramo+.07*Math.sin(x*11+z*9)
+    p.setXYZ(i,x*k*(1-.13*y),y*k,z*k*(1-.13*y))
+    const v=.75+.41*y+.21*ramo
+    colors.push(v,v,v*.85+.14)
   }
+  g.setAttribute('color',new T.Float32BufferAttribute(colors,3))
   return g
 }
-export function arboles(rows,color=[0x829151,0x697f4b,0x9a9c58,0x697b55,0x5d7442]){
+function follaje(){
+  const mat=new T.MeshLambertMaterial({vertexColors:true})
+  mat.onBeforeCompile=s=>{
+    s.uniforms.otono=uniformes.otono
+    s.vertexShader='varying vec3 rama;\n'+s.vertexShader.replace('#include <project_vertex>',`#include <project_vertex>
+      rama=(instanceMatrix*vec4(position,1.)).xyz;`)
+    s.fragmentShader=`varying vec3 rama; uniform float otono;
+      float hojas(vec3 p){
+        vec3 a=fract(p*.1031);a+=dot(a,a.yzx+33.33);
+        return fract((a.x+a.y)*a.z);
+      }
+    `+s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+      vec3 p=rama+vec3(.31,.03,.18)*rama.y;
+      float pix=length(fwidth(p));
+      float grumo=hojas(floor(p*2.6))-.5;
+      float hoja=hojas(floor(p*11.))-.5;
+      float tinte=smoothstep(.14,.46,vColor.r)*otono;
+      diffuseColor.rgb*=mix(vec3(.85,.96,.91),vec3(1.95,.68,.41),tinte);
+      diffuseColor.rgb*=1.+grumo*.65*(1.-smoothstep(.13,.65,pix))+hoja*.81*(1.-smoothstep(.04,.18,pix));`)
+  }
+  return mat
+}
+export function arboles(rows,color=[0x8e9c54,0x5b774a,0xabb05c,0x68805c,0x4d693d]){
   // Cada fila: x, y, z, altura, radio, azar, 1 si es de porte columnar.
   const n=rows.length/7,o=new T.Object3D(),tint=new T.Color()
-  const crown=new T.InstancedMesh(copa(),new T.MeshLambertMaterial({flatShading:true}),n)
+  const crown=new T.InstancedMesh(copa(),follaje(),n)
   const trunk=new T.InstancedMesh(new T.CylinderGeometry(.6,1,1,4,1,true),new T.MeshLambertMaterial({color:0x735637}),n)
   // El orden reparte cada tramo por toda la ciudad: así, de lejos, basta con dibujar los primeros.
   const orden=Array.from({length:n},(_,i)=>i).sort((a,b)=>a*.618034%1-b*.618034%1)
@@ -372,6 +429,8 @@ export function escenario(canvas,{fov=27,soles:count=1}={}){
   let phase
   function luz(date,minutes){
     phase=solar(date,minutes)
+    const mes=Number(String(date).slice(5,7))
+    uniformes.otono.value=mes===10||mes===11?1:mes===9?.22:mes===12||mes<3?.52:0
     const day=sat((phase.angle+6)/13),high=sat((phase.angle-2)/27),sunset=day*(1-high)
     direction.fromArray(phase.dir)
     for(const sun of soles){
@@ -379,8 +438,8 @@ export function escenario(canvas,{fov=27,soles:count=1}={}){
       sun.intensity=phase.angle<=0?0:Math.min(3.1,phase.angle*.45)
     }
     renderer.shadowMap.enabled=phase.angle>0
-    sky.color.copy(mix(0x91a6dc,0xe5efff,day)).lerp(new T.Color(0xffdbcc),sunset*.5)
-    sky.groundColor.copy(mix(0x465482,0xe3c9b0,day));sky.intensity=.62+day*.64+high*.29
+    sky.color.copy(mix(0x91a6dc,0xd3e6ff,day)).lerp(new T.Color(0xffdbcc),sunset*.5)
+    sky.groundColor.copy(mix(0x465482,0xc3ac98,day));sky.intensity=.62+day*.40+high*.22
     const top=mix(0x112341,0x9fc3d4,day).lerp(new T.Color(0xc3acbd),sunset)
     const horizon=mix(0x364467,0xe9e6d8,day).lerp(new T.Color(0xffc694),sunset)
     scene.fog.color.copy(horizon)
