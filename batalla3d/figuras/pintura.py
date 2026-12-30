@@ -16,8 +16,7 @@ def fbm(p,n=3):
     return s
 cresta=lambda t:(1-np.abs(t*2-1))**1.6
 sm=lambda a,b,x:np.clip((x-a)/(b-a),0,1)**2*(3-2*np.clip((x-a)/(b-a),0,1))
-def pinta(p,n,z,pid,PT,D):
-    J=D['J'].item();HU=D['HU'].item();hue=lambda k,e='head':J[HU[k][e]]
+def relieve(hue):
     def altura(q,z):
         """Relieve del paño en metros."""
         h=np.zeros(len(q));x,y,w=q.T;ax=np.abs(x)
@@ -40,6 +39,9 @@ def pinta(p,n,z,pid,PT,D):
         k=z==16;h[k]=.010*cresta(ruido(q[k]*[150,46,150]));k=z==14;h[k]=.004*cresta(ruido(q[k]*[230,60,230]));k=z==15;h[k]=.0010*fbm(q[k]*40)
         k=z==18;h[k]=.0004*ruido(q[k]*[300,14,300])
         return h
+    return altura
+def pinta(p,n,z,pid,PT,D):
+    J=D['J'].item();HU=D['HU'].item();hue=lambda k,e='head':J[HU[k][e]];altura=relieve(hue)
     h=altura(p,z);e=.0016;g=np.stack([altura(p+np.eye(3)[i]*e,z)-h for i in range(3)],1)/e;g-=n*(g*n).sum(1,keepdims=True);n2=n-g*np.clip(.9/np.maximum(np.linalg.norm(g,axis=1,keepdims=True),1e-6),0,1.15);n2/=np.linalg.norm(n2,axis=1,keepdims=True)
     # La cara toma el relieve de la malla completa
     k=np.where(z==1)[0];CV,CF=D['cab'];CV=np.asarray(CV,float);cn=np.zeros_like(CV)

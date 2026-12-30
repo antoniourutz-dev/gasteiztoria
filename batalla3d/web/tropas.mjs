@@ -202,6 +202,8 @@ export function tropas(world,ordenes,figuras){
         // Centro y tamaño, para etiquetas, humo y recorte
         const n=[-d[1],d[0]],prof=B.filas*B.F.rs
         if(B.F.sigue){const m=u.ruta.en(e.s+B.v-prof/2);b.x=m[0];b.z=m[1]}else{b.x=q[0]+n[0]*B.u+d[0]*(B.v-prof/2);b.z=q[1]+n[1]*B.u+d[1]*(B.v-prof/2)}
+        // Centro de la primera fila
+        if(B.F.sigue){const m=u.ruta.en(e.s+B.v);b.fx=m[0];b.fz=m[1]}else{b.fx=q[0]+n[0]*B.u+d[0]*B.v;b.fz=q[1]+n[1]*B.u+d[1]*B.v}
         b.radio=Math.hypot(B.F.f*B.F.fs,prof)/2+B.F.sc;b.frente=B.F.f*B.F.fs;b.d=d
       }
     }
@@ -270,8 +272,8 @@ void main(){
   // Cuatro niveles de detalle; el primero, para quien está a unos pasos.
   const MAX=world.ligero?[1,22,90,160]:[60,260,620,1100]
   const COLOCA=GLSL.alt+TRAMO+TIPO+GESTO+POSAR+`
-uniform float uReloj;in uvec2 quien;
-bool colocar(bool caballo,out vec3 P,out mat3 G,out int tipo,out float azar){
+uniform float uReloj;uniform vec3 uCam;in uvec2 quien;
+bool colocar(bool caballo,out vec3 P,out vec3 Q,out mat3 G,out int tipo,out float azar){
   int b=int(quien.x);float idx=float(quien.y);tipo=int(est(b,6).x);azar=hz(idx*7.7+float(b));
   if(!caballo&&!lleva(tipo,hz(idx*2.9+1.)))return false;
   Sitio s=sitio(b,idx);if(s.ver<.5)return false;
@@ -281,7 +283,7 @@ bool colocar(bool caballo,out vec3 P,out mat3 G,out int tipo,out float azar){
   p*=.95+.09*azar;
   float gi=(hz(idx*4.4)-.5)*(clip==${CLIP.hombro}||clip==${CLIP.descanso}?.30:.12),c=cos(gi),q=sin(gi);
   vec2 d=vec2(s.d.x*c-s.d.y*q,s.d.x*q+s.d.y*c);vec3 zz=vec3(d.x,0.,d.y),xx=vec3(zz.z,0.,-zz.x);mat3 M=mat3(xx,vec3(0.,1.,0.),zz);
-  G=M*g;P=vec3(s.p.x,y,s.p.y)+M*p;return true;
+  G=M*g;p=M*p;vec3 pie=vec3(s.p.x,y,s.p.y);P=pie+p;Q=(pie-uCam)+p;return true;
 }`
   const quienDe=n=>{const a=new T.InstancedBufferAttribute(new Uint16Array(n*2),2);a.gpuType=T.IntType;a.setUsage(T.DynamicDrawUsage);return a}
   const cerca=(malla,nivel,n)=>{
@@ -289,12 +291,12 @@ bool colocar(bool caballo,out vec3 P,out mat3 G,out int tipo,out float azar){
     const m=new T.Mesh(g,material({uniforms:{...comunes,...figuras.uniforms,uHuesos:{value:figuras.huesos[malla]}},side:T.DoubleSide,vertex:COLOCA+`
 out vec3 vP;flat out ivec2 vQue;flat out vec4 vAzar;out vec2 vMapa;out vec4 vCuerpo;${fino?'out mat3 vG;':''}out vec3 vN;out float vYo;uniform vec2 uYo;
 void main(){
-  gl_Position=vec4(2.,2.,2.,1.);mat3 G;int tipo;float az;if(!colocar(${caballo},vP,G,tipo,az))return;
+  gl_Position=vec4(2.,2.,2.,1.);mat3 G;vec3 Q;int tipo;float az;if(!colocar(${caballo},vP,Q,G,tipo,az))return;
   float i=float(quien.y),b=float(quien.x);vN=G*nor.xyz;${fino?'vG=G;':''}vQue=ivec2(tipo,ranura());vMapa=mapa;vCuerpo=vec4(pos.xyz*3.2767,nor.w);
   // De uno mismo se ve el cuerpo, no la cabeza ni el chacó.
   int pz=int(hueso.w);vYo=${caballo?'0.':'distance(uYo,vec2(quien))<.5&&(pz>=1&&pz<=7||pz==15||pz==18||pz!=14&&pz!=17&&vCuerpo.y>1.44)?1.:0.'};
   vAzar=vec4(hz(i*9.1+3.),hz(i*3.18+b),hz(i*5.7+b*1.3),hz(i*1.3+b*.7));
-  gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);
+  gl_Position=projectionMatrix*vec4(mat3(viewMatrix)*Q,1.);
 }`,fragment:VESTIR+GLSL.luz+`in vec3 vP;in vec3 vN;in float vYo;${fino?'in mat3 vG;':''}
 void main(){
   if(vYo>.02)discard;
@@ -309,7 +311,7 @@ void main(){
   // Las mismas figuras, simplificadas, para la sombra que proyectan junto a la cámara.
   const proyecta=['sol','cab'].map(malla=>{
     const g=figuras.mallas[malla+3]();g.setAttribute('quien',quienDe(malla==='sol'?1400:700))
-    const m=new T.Mesh(g,material({side:T.DoubleSide,uniforms:{...comunes,uHuesos:{value:figuras.huesos[malla]}},vertex:COLOCA+`void main(){gl_Position=vec4(2.,2.,2.,1.);vec3 P;mat3 G;int t;float a;if(!colocar(${malla==='cab'},P,G,t,a))return;gl_Position=projectionMatrix*viewMatrix*vec4(P,1.);}`,fragment:'void main(){salida=vec4(1.);}'}))
+    const m=new T.Mesh(g,material({side:T.DoubleSide,uniforms:{...comunes,uHuesos:{value:figuras.huesos[malla]}},vertex:COLOCA+`void main(){gl_Position=vec4(2.,2.,2.,1.);vec3 P,Q;mat3 G;int t;float a;if(!colocar(${malla==='cab'},P,Q,G,t,a))return;gl_Position=projectionMatrix*viewMatrix*vec4(P,1.);}`,fragment:'void main(){salida=vec4(1.);}'}))
     m.frustumCulled=false;m.material.colorWrite=false;return m
   })
   // ---- Cañones ----
@@ -435,7 +437,7 @@ void main(){
     ;[cañones,cañones2].forEach((m,i)=>sube(m,piezas[i]))
     const cercanos=[]
     bns.forEach((b,j)=>{
-      if(b.cañon||!b.u.e.visible)return
+      if(b.cañon||!b.u.e.visible||b.u.heroe)return
       const y=altura(b.x,b.z);esfera.center.set(b.x,y,b.z);esfera.radius=b.radio+30
       if(b.u.e.k<1)esfera.radius+=160
       if(!tronco.intersectsSphere(esfera))return

@@ -2,6 +2,7 @@
 import {altura} from './terreno.mjs'
 import {mix,sat,suave} from './comun.mjs'
 import {Ruta} from './tropas.mjs'
+import {MONTAJE} from './montaje.mjs'
 // Dividir solo en una frontera de frase. Conservar íntegros «80.000» y «71. erregimentuko».
 export function frases(texto){
   return texto.split(/(?<=[.!?])\s+(?=[¿¡«0-9A-ZÁÉÍÓÚÑ])/u).flatMap(x=>{
@@ -35,16 +36,26 @@ export function pelicula(guion,lengua,audios={},world,montaje=audios){
       const f=frases(p[lengua]),n=f.reduce((s,x)=>s+x.length+18,0);let a=.5+intro
       textos=f.map(x=>{const d=(dur-1-intro)*(x.length+18)/n,r={x,a,b:a+d-.12};a+=d;return r})
     }
-    planos.push({...p,cap:ci,primero:pi===0,ini:t,dur,intro,textos,voz});t+=dur
+    const plano={...p,cap:ci,primero:pi===0,ini:t,dur,intro,textos,voz};planos.push(plano);t+=dur
+    // Las tomas siguen a la voz en castellano también en euskera, para que el montaje sea el mismo.
+    const f=montaje[p.id],lista=MONTAJE[p.id]??[{f:0}]
+    plano.tomas=lista.map(q=>{const r=f?.frases?.[q.f]?.[0]??(q.f?dur*q.f/lista.length:0);return {...plano,...q,propia:!!q.hora,a:q.f?intro+(f?.entrada??.5)+r+(q.d??0)-.15:0}})
+    plano.tomas.forEach((q,i)=>q.b=plano.tomas[i+1]?.a??dur)
   }))
   const capitulos=guion.capitulos.map((c,i)=>({id:c.id,nombre:c.nombre[lengua],ini:planos.find(p=>p.cap===i).ini}))
   capitulos.forEach((c,i)=>c.fin=capitulos[i+1]?.ini??t)
   const en=s=>{let i=planos.length-1;while(i&&planos[i].ini>s)i--;return i}
   const v=[0,0,0]
   // Una cámara puede ir en coordenadas del mapa o respecto a una unidad o un camino: metros hacia delante, a la derecha y de alto.
-  const fija=(c,h)=>{
+  const fija=(c,h,gente)=>{
     if(Array.isArray(c))return c
     let x,z,d
+    if(c.p){
+      // Junto a un personaje, los altos se miden desde sus pies.
+      const q=world.personajes.donde(c.p,h,gente?.[c.p]??{}),r=[c.c,c.m].flatMap(o=>[q.x+q.d[0]*o[0]-q.d[1]*o[1],q.z+q.d[1]*o[0]+q.d[0]*o[1],o[2]])
+      for(const i of [0,3])r[i+2]+=q.y-altura(r[i],r[i+1])
+      return r
+    }
     if(c.u){
       const u=world.tropas.porId[c.u];world.tropas.calcular(c.h??h);d=[...u.d]
       const b=c.b===undefined?u:world.tropas.bns[u.bns[c.b]];x=b.x;z=b.z
@@ -53,16 +64,19 @@ export function pelicula(guion,lengua,audios={},world,montaje=audios){
     const r=[...en(c.c),...en(c.m)];if(c.puente)for(const i of [0,3])r[i+2]+=world.tropas.piso(r[i],r[i+1])-altura(r[i],r[i+1])
     return r
   }
-  const fijas=p=>p.fijas??=p.camara.map((c,i)=>fija(c,p.hora[i]))
-  const hora=(p,s)=>mix(p.hora[0],p.hora[1],sat((s-p.intro)/(p.dur-p.intro)))
-  function camara(p,s,camera,quieta){
+  const fijas=p=>p.fijas??=p.camara.map((c,i)=>fija(c,p.hora[i],p.gente))
+  const toma=(p,s)=>{let i=p.tomas.length-1;while(i&&p.tomas[i].a>s)i--;return p.tomas[i]}
+  const avance=(t,s)=>{const a=Math.max(t.a,t.intro);return sat((s-a)/(t.b-a))}
+  const hora=(p,s)=>{const t=toma(p,s);return mix(t.hora[0],t.hora[1],t.propia?avance(t,s):sat((s-p.intro)/(p.dur-p.intro)))}
+  function camara(plano,s,camera,quieta){
     // Arranca y frena con suavidad, sin llegar a pararse del todo.
-    const q=sat((s-p.intro)/(p.dur-p.intro)),e=quieta?.48:mix(q,suave(q),.64),[f0,f1]=p.fov??[40,40];let [A,B]=fijas(p)
-    if(p.sigue){A=fija(p.camara[0],hora(p,s));B=fija(p.camara[1],hora(p,s))}
+    const p=toma(plano,s),q=avance(p,s),e=quieta?.48:mix(q,suave(q),.64),[f0,f1]=p.fov??[40,40];let [A,B]=fijas(p)
+    if(p.sigue){const h=hora(plano,s);A=fija(p.camara[0],h,p.gente);B=fija(p.camara[1],h,p.gente)}
     const x=mix(A[0],B[0],e),z=mix(A[1],B[1],e),h=mix(A[2],B[2],e)
     let y=mix(altura(A[0],A[1])+A[2],altura(B[0],B[1])+B[2],e),suelo=-1e9
     for(const [a,b] of [[0,0],[9,0],[-9,0],[0,9],[0,-9]])suelo=Math.max(suelo,altura(x+a,z+b))
-    if(!p.puente)y=Math.max(y,suelo+Math.min(h*.6,Math.min(A[2],B[2])*.75)+.6)
+    if(p.camara[0].p)y=Math.max(y,altura(x,z)+.45)
+    else if(!p.puente)y=Math.max(y,suelo+Math.min(h*.6,Math.min(A[2],B[2])*.75)+.6)
     const ax=mix(A[3],B[3],e),az=mix(A[4],B[4],e),ay=mix(altura(A[3],A[4])+A[5],altura(B[3],B[4])+B[5],e)
     const m=quieta?0:Math.min(1,18/(h+6))*(p.sigue?.0026:.00082),r=s*.63+p.ini
     camera.position.set(x,y,z);const L=Math.hypot(ax-x,ay-y,az-z)
@@ -77,5 +91,5 @@ export function pelicula(guion,lengua,audios={},world,montaje=audios){
     camera.userData.foco=p.foco?mix(...p.foco,e):0
     return h
   }
-  return {fijas,planos,capitulos,total:t,en,camara,hora}
+  return {toma,fijas,planos,capitulos,total:t,en,camara,hora}
 }

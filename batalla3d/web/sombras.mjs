@@ -21,11 +21,12 @@ export function sombras(world){
     esc.add(copia);objetos.push([origen,copia])
   }
   // Mapa propio para la tropa de alrededor: se mueve, así que se rehace en cada imagen.
-  const nt=world.realismo?2048:1536,rtT=new T.WebGLRenderTarget(nt,nt,{depthTexture:new T.DepthTexture(nt,nt)}),luzT=new T.OrthographicCamera(-1,1,1,-1,.1,400),escT=new T.Scene();escT.add(...world.tropas.proyecta)
+  const nt=world.realismo?2048:1536,rtT=new T.WebGLRenderTarget(nt,nt,{depthTexture:new T.DepthTexture(nt,nt)}),luzT=new T.OrthographicCamera(-1,1,1,-1,.1,400),escT=new T.Scene();escT.add(...world.tropas.proyecta,world.personajes.proyecta)
   const tropa=()=>{
-    const hay=world.cercanos>0&&u.uSol.value.y>.03,c=world.tropas.comunes
-    c.uSinSombra.value=hay?c.uCerca.value:0;if(!hay){u.uPasoTropa.value=0;return}
-    const R=c.uCerca.value,r=Math.min(R*.62+3,34);camera.getWorldDirection(direccion);direccion.y=0;direccion.normalize()
+    const hay=(world.cercanos>0||world.personajesCerca>0)&&u.uSol.value.y>.03,c=world.tropas.comunes
+    if(!hay){c.uSinSombra.value=0;u.uPasoTropa.value=0;return}
+    // En un primer plano el mapa se ciñe al personaje y las sombras salen nítidas.
+    const R=c.uCerca.value,r=Math.min(R*.62+3,world.primerPlano?Math.max(5,world.primerPlano*1.5):34);c.uSinSombra.value=Math.min(R,r*1.7);camera.getWorldDirection(direccion);direccion.y=0;direccion.normalize()
     const p=r*2/nt;centro.copy(camera.position).addScaledVector(direccion,r*.8);centro.y=altura(centro.x,centro.z)
     luzT.left=luzT.bottom=-r;luzT.right=luzT.top=r;luzT.position.copy(centro).addScaledVector(u.uSol.value,200);luzT.lookAt(centro);luzT.updateMatrixWorld()
     // Avanza a saltos de un punto entero para que los bordes no tiemblen.
