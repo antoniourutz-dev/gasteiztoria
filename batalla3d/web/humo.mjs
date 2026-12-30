@@ -46,7 +46,7 @@ export function humo(world,tr,[na,nb]){
   const mezcla=m=>{m.material.blendSrc=T.OneFactor;m.material.blendDst=T.OneMinusSrcAlphaFactor;m.material.blendEquation=T.AddEquation;m.frustumCulled=false;m.renderOrder=5;scene.add(m);return m}
   const g=plano(),a=new T.InstancedBufferAttribute(Uint16Array.from(q),4);a.gpuType=T.IntType;g.setAttribute('quien',a);g.instanceCount=q.length/4
   mezcla(new T.Mesh(g,material({transparent:true,depthWrite:false,uniforms:{...tr.comunes,...nubes},blending:T.CustomBlending,vertex:GLSL.alt+TRAMO+DESCARGA+CARTEL+`
-in uvec4 quien;uniform float uCerca;
+in uvec4 quien;uniform float uCerca,uDiafano;
 void main(){
   int b=int(quien.x),cl=int(quien.z);float i=float(quien.y),k=float(quien.w);gl_Position=vec4(2.,2.,2.,1.);
   float fu=est(b,7).z,sem=float(b)*13.7+i*3.1+k*7.7;if(fu<.05||est(b,5).w<1.||(cl==0||cl==3)&&hz(sem+.5)>fu)return;
@@ -65,7 +65,7 @@ void main(){
   else{float v=e-1.6;p+=s.d*(700.+500.*hz(z))+vec2(-s.d.y,s.d.x)*(hz(z+1.)-.5)*160.;p+=(vec2(hz(z+3.),hz(z+4.))-.5)*1.5*k;y=alt(p);float u=v/3.8;h=k<.5?.3+5.2*v*exp(-v*.9):.5+.8*v;R=k<.5?.6+1.7*(1.-exp(-v*2.5)):.8+2.6*(1.-exp(-v));al=.95*(1.-u)*smoothstep(0.,.05,v);ero=u;brillo=-1.;p+=uViento*v*.5;}
   vec3 o=vec3(p.x,y+h,p.y);float d=distance(uCam,o),px=d*uAlto;
   if(fusil&&d>5200.||cl==5&&d>1800.)return;
-  R=max(R,px*(cl==4?3.2:cl==3?1.4:cl==1?3.:1.8));al*=smoothstep(R*.15,R*1.25+.6,d);
+  R=max(R,px*(cl==4?3.2:cl==3?1.4:cl==1?3.:1.8));al*=smoothstep(R*.15,R*1.25+.6,d);if(uDiafano>0.)al*=smoothstep(uDiafano+R*.5,uDiafano*1.5+R*1.6+1.,d);
   cartel(o,R,cl==5?0.:(hz(z+8.)-.5)*1.6+(hz(z+2.5)-.5)*e*.09,z,vec4(al,brillo,ero,brillo>1.?hz(z+4.):calor),y);
 }`,fragment:PINTA})))
   // Balas de cañón que dan cerca: surtidor de tierra, terrones y polvo.
@@ -94,7 +94,7 @@ void main(){vec4 q=uImp[int(cual.x)];float k=float(cual.y),e=uReloj-q.z,z=q.w+k*
   if(ligero)return
   const N=300,C=7,g2=plano(),qu=new T.InstancedBufferAttribute(new Uint16Array(N*C*4),4);qu.gpuType=T.IntType;qu.setUsage(T.DynamicDrawUsage);g2.setAttribute('quien',qu);g2.instanceCount=0
   const m2=mezcla(new T.Mesh(g2,material({transparent:true,depthWrite:false,uniforms:{...tr.comunes,...nubes},blending:T.CustomBlending,vertex:GLSL.alt+TRAMO+TIPO+GESTO+CARTEL+`
-in uvec4 quien;
+in uvec4 quien;uniform float uDiafano;
 void main(){
   gl_Position=vec4(2.,2.,2.,1.);int b=int(quien.x),cl=int(quien.z),clip,post;float idx=float(quien.y),cu;gesto(b,idx,uReloj,clip,cu,post);
   if(clip!=${CLIP.fuego}&&clip!=${CLIP.rodilla})return;
@@ -106,7 +106,7 @@ void main(){
   else if(cl==1){o=cebo+vec3(0.,.10,0.);R=.17;br=9.;al=1.-e*5.;}
   else if(cl==2){o=cebo+vec3(0.,.12+e*.35,0.)+vec3(uViento.x,0.,uViento.y)*e*.35;R=.12+.75*(1.-exp(-e*1.1))+e*.05;al=.75*smoothstep(0.,.05,e)*pow(max(0.,1.-e/6.),1.6);ero=e/7.;}
   else{float k=float(cl)-3.,u=e/13.,v=1.-exp(-e*(5.-k*.6));o+=vec3(d.x,0.,d.y)*(.3+v*(.6+k*.75))+vec3(uViento.x,0.,uViento.y)*e*(.32+.10*k)+vec3(hz(z+1.)-.5,.25+.5*hz(z+2.),hz(z+3.)-.5)*(.25*v+e*.16);R=.16+(.42+.13*k)*v+1.5*(1.-exp(-e*.33))+e*.07;al=.92*smoothstep(0.,.03,e)*pow(max(0.,1.-u),1.5);ero=u*.9;cal=.7*exp(-e*22.);}
-  float D=distance(uCam,o);al*=smoothstep(R*.1,R*.9+.25,D);if(br>1.)al*=smoothstep(.35,2.6,D);
+  float D=distance(uCam,o);al*=smoothstep(R*.1,R*.9+.25,D);if(uDiafano>0.)al*=smoothstep(uDiafano+R*.5,uDiafano*1.5+R*1.6+1.,D);if(br>1.)al*=smoothstep(.35,2.6,D);
   cartel(o,R,(hz(z+8.)-.5)*5.+(hz(z+2.5)-.5)*e*.2,z,vec4(al,br,min(ero,.95),br>1.?hz(z+4.):cal),y);
 }`,fragment:PINTA})))
   world.cadaCuadro.push(()=>{

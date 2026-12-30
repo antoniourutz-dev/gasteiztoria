@@ -17,7 +17,7 @@ const BASE={
   zarate:{u:'zarate',gesto:'cuenta',talla:.96}
 }
 export const IDS=Object.keys(BASE)
-const SABLE=['guia','cae','jinete','jinetePaso','jineteGalope'],ANTEOJO=['catalejo','senala'],MAXIMO=4,ALCANCE=260
+const SABLE=['guia','arenga','cae','jinete','jinetePaso','jineteGalope'],ANTEOJO=['catalejo','senala'],MAXIMO=4,ALCANCE=260
 const SITUA=`
 uniform vec4 uSitio,uClip;uniform vec3 uDesde;uniform vec2 uRumbo;uniform float uCuadro;
 // Q: lo mismo respecto a la cámara. A diez kilómetros del origen, un decimal menos ya cruza las capas de ropa.
@@ -117,7 +117,9 @@ void main(){mat3 G;vec3 Q;situar(vP,Q,G);vN=G*nor.xyz;vQue=ivec2(${indiceTipo(B.
     else if(d.x!==undefined){x=d.x;z=d.z;const m=[d.mira[0]-x,d.mira[1]-z],l=Math.hypot(...m)||1;D=[m[0]/l,m[1]/l]}
     else{
       if(calcula)tropas.calcular(h);const u=tropas.porId[d.u];e=u.e;D=[...u.d]
-      if(id==='zarate'){const q=tropas.enSitio(u.bns[0],0);x=q[0];z=q[1];D=[q[2],q[3]]}
+      // En marcha, el rumbo se toma sobre unos metros de camino para que no dé tirones en cada quiebro.
+      if(e.mueve&&!e.mira){const a=u.ruta.en(Math.max(0,e.s-4)),b=u.ruta.en(e.s+4),l=Math.hypot(b[0]-a[0],b[1]-a[1]);if(l>1)D=[(b[0]-a[0])/l,(b[1]-a[1])/l]}
+      if(d.u==='zarate'){const q=tropas.enSitio(u.bns[0],0);x=q[0];z=q[1];D=[q[2],q[3]]}
       else if(d.b===undefined){x=u.x;z=u.z}else{const b=tropas.bns[u.bns[d.b]];x=b.fx;z=b.fz}
     }
     const a=d.ade??0,l=d.lat??0;x+=D[0]*a-D[1]*l;z+=D[1]*a+D[0]*l
@@ -129,9 +131,9 @@ void main(){mat3 G;vec3 Q;situar(vP,Q,G);vN=G*nor.xyz;vQue=ivec2(${indiceTipo(B.
     const q=donde(e.id,hora,undefined,false),{def,e:E}=q,cam=world.camera.position,D=Math.hypot(q.x-cam.x,q.y+1.6-cam.y,q.z-cam.z)
     e.ver=E.visible&&!def.fuera&&D<900;const u=e.u
     if(e.ver){
-      const m=E.modo;let g=def.fijo??(def.monta?(m===1?'mandoPaso':m===3||m===4?def.alza?'jineteGalope':'mandoGalope':def.gesto):m===1||m===3?def.andar??(e.id==='zarate'?'anda':'guia'):m===2?'guia':def.gesto)
+      const m=E.modo;let g=def.fijo??(def.monta?(m===1?'mandoPaso':m===3||m===4?def.alza?'jineteGalope':'mandoGalope':def.gesto):m===1||m===3?def.andar??(e.id==='zarate'?'anda':'guia'):m===2?def.gesto==='suelto'?'arenga':def.gesto:def.gesto)
       let c,k
-      if(def.cae!==undefined&&(world.segundo??0)>=def.cae){g='cae';c=L.sol.cae;k=((world.segundo??0)-def.cae)*c[2]}
+      if(def.cae!==undefined&&(world.enToma??0)>=def.cae){g='cae';c=L.sol.cae;k=((world.enToma??0)-def.cae)*c[2]}
       else{c=L.sol[g];const pa=/Paso$/.test(g),ga=/Galope$/.test(g);k=pa?reloj*.93*c[1]:ga?reloj*1.55*c[1]:g==='guia'||g==='anda'?reloj*.95*c[1]:reloj*c[2]+(def.fase??0)}
       e.gesto=g;u.uClip.value.set(...c);u.uCuadro.value=k;u.uSitio.value.set(q.x,q.y,q.z,def.talla);u.uDesde.value.set(q.x-cam.x,q.y-cam.y,q.z-cam.z);u.uRumbo.value.set(...q.d)
       u.uLleva.value=(SABLE.includes(g)?1<<17:1<<18)|(ANTEOJO.includes(g)?1<<19:0)

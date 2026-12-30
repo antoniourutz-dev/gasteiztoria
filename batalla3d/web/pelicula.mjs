@@ -71,7 +71,7 @@ export function pelicula(guion,lengua,audios={},world,montaje=audios){
   function camara(plano,s,camera,quieta){
     // Arranca y frena con suavidad, sin llegar a pararse del todo.
     const p=toma(plano,s),q=avance(p,s),e=quieta?.48:mix(q,suave(q),.64),[f0,f1]=p.fov??[40,40];let [A,B]=fijas(p)
-    if(p.sigue){const h=hora(plano,s);A=fija(p.camara[0],h,p.gente);B=fija(p.camara[1],h,p.gente)}
+    if(p.sigue||p.camara[0].p){const h=hora(plano,s);A=fija(p.camara[0],h,p.gente);B=fija(p.camara[1],h,p.gente)}
     const x=mix(A[0],B[0],e),z=mix(A[1],B[1],e),h=mix(A[2],B[2],e)
     let y=mix(altura(A[0],A[1])+A[2],altura(B[0],B[1])+B[2],e),suelo=-1e9
     for(const [a,b] of [[0,0],[9,0],[-9,0],[0,9],[0,-9]])suelo=Math.max(suelo,altura(x+a,z+b))

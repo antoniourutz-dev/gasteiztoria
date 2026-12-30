@@ -12,6 +12,7 @@ import {orientacion} from './orientacion.mjs'
 import {relato,situacion} from './campana.mjs'
 import {rotulos} from './rotulos.mjs'
 import {nombre} from './nombres.mjs'
+import {uniforms} from './comun.mjs'
 import guion from '../guion.json'
 const raiz=document.documentElement,eu=raiz.lang==='eu',L=eu?'eu':'es',base=raiz.dataset.recursos,$=s=>document.querySelector(s),t=(a,b)=>eu?b:a
 const quieta=matchMedia('(prefers-reduced-motion:reduce)').matches,audios=JSON.parse($('#audios')?.textContent||'{}')
@@ -138,8 +139,12 @@ function poner(){
       const f=peli.fijas(q)[0]
       mapa.poner(q.flechas,Math.min(170,Math.max(45,Math.hypot(f[0]-f[3],f[1]-f[4])*.02)))
       world.personajes.preparar(gentio(i))
+      // Alrededor del sujeto no estorban los árboles ni el humo.
+      const c=q.camara[0].p&&world.personajes.donde(q.camara[0].p,peli.hora(p,s)),v=q.claro??(q.primer?[34,0]:[0,0])
+      uniforms.uClaro.value.set(c?c.x:f[3],c?c.z:f[4],...v);uniforms.uDiafano.value=q.primer?q.foco[1]:0
     }
   }
+  world.enToma=s-q.a
   S.hora=peli.hora(p,s)
   if(!ilustrado){
     peli.camara(p,s,world.camera,quieta)
@@ -187,7 +192,7 @@ function modo(m,desde){
     else if(antes==='portada')camaraLibre.ir({x:-5200,z:700,d:9500,giro:-.12,alza:.52},true)
     $('#rango-hora').value=S.horaLibre
   }else{camaraLibre?.salir();cerrarFicha();S.plano=-1}
-  if(m!=='documental'){world.cerca=false;world.reparto=null;world.primerPlano=0}S.toma=null
+  if(m!=='documental'){world.cerca=false;uniforms.uClaro.value.set(0,0,0,0);uniforms.uDiafano.value=0;world.reparto=null;world.primerPlano=0}S.toma=null
   cuerpo.dataset.modo=m;estado();pedir()
 }
 // En primera persona: un puesto de la lista o la fila de la unidad elegida.
@@ -399,5 +404,5 @@ window.batalla={S,peli,world,vivir,get ojos(){return ojos},get son(){return son}
   S.modo='documental';cuerpo.dataset.modo='documental';S.s=s;S.anda=false;poner()
   if(atlas.actualizar(peli.planos[S.plano],S.s-peli.planos[S.plano].ini,ilustrado)||ilustrado)return
   world.bloques=world.camera.position.y-altura(world.camera.position.x,world.camera.position.z)>105?1:0
-  world.dibujar(S.hora,s);atlas.proyectar()
+  world.dibujar(S.hora,s);guia?.(!$('#trazos').hidden?'':S.toma?.etiquetas??'',atlas.proyectar());$('#hora').textContent=reloj(S.hora)
 }}

@@ -8,6 +8,8 @@ export const uniforms={
   uSol:{value:new T.Vector3(0,1,0)},uLuz:{value:new T.Vector3(1,1,1)},uCielo:{value:new T.Vector3(.5,.6,.8)},uSuelo:{value:new T.Vector3(.3,.28,.2)},
   uBruma:{value:new T.Vector3(.7,.75,.8)},uHalo:{value:new T.Vector3(1,.8,.5)},
   uNiebla:{value:new T.Vector4(.00004,.0009,.012,12)}, // aire, densidad de la niebla baja, caída con la altura, cota
+  uClaro:{value:new T.Vector4(0,0,0,0)}, // sujeto del plano: x, z, metros sin árboles y metros de hierba baja
+  uDiafano:{value:0}, // metros sin humo delante de la cámara en un primer plano
   uReloj:{value:0},uCam:{value:new T.Vector3()},uExp:{value:1},uViento:{value:new T.Vector2(2.2,-1.1)}
 }
 export const GLSL={
