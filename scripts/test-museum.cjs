@@ -33,3 +33,32 @@ assert.equal(new Set(docs).size,docs.length);
 assert(!docs.some(id=>photos.some(p=>Number(p.archive)===id)));
 for(const walk of walks)assert.equal(new Set(walk.stops.map(s=>s[0])).size,walk.stops.length);
 console.log(plates.length,'photographs,',docs.length,'companion records,',section.length,'accessions in',groups.length,'groups');
+
+// A record can contain many frames. Every exhibited frame needs its own
+// reviewed file and thumbnail and a way back to its story in both languages.
+const edition=require('../editorial/photo-edition.json');
+const crypto=require('node:crypto');
+assert.equal(Object.keys(edition).length,24);
+const verified=new Set();
+for(const [id,row] of Object.entries(edition)){
+  const p=photos.find(item=>item.id===id);
+  assert(plates.includes(id)&&p,id);
+  assert.equal(p.archive,row.archive);
+  assert.equal(p.author,row.credit);
+  assert.equal(p.ref,row.reference);
+  assert(!verified.has(row.media));verified.add(row.media);
+  for(const [folder,field] of [['photos','sha256'],['mini','thumbnail']]){
+    const data=fs.readFileSync(__dirname+'/../dist/city/'+folder+'/'+id+'.webp');
+    assert.equal(crypto.createHash('sha256').update(data).digest('hex'),row[field],id);
+  }
+  const story=stories.find(s=>s.exhibit.includes(id));
+  for(const lang of ['es','eu']){
+    const html=fs.readFileSync(__dirname+'/../dist/istorioak/'+story.id+'-'+lang+'.html','utf8');
+    assert(html.includes('city/photos/'+id+'.webp') && html.includes(row.source),id);
+    assert(html.includes('/3d?lang='+lang+'&amp;era=') && html.includes('#erakusketa/'+story.exhibit[0]));
+  }
+}
+for(let n=0;n<15;n++){
+  const data=fs.readFileSync(__dirname+'/../dist/3d-vistas/'+n+'.webp');
+  assert.equal(data.toString('ascii',8,12),'WEBP');
+}

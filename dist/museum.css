@@ -186,3 +186,6 @@
   .epochCover img{align-self:stretch;height:auto;min-height:145px}
   .epochCover i{display:none}
 }
+
+/* El retrato vertical tiene los tres rostros en el tercio inferior. */
+img[src$="/florida-banco-27924.webp"]{object-position:50% 80%}
