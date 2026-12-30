@@ -121,6 +121,9 @@ void main(){
   c*=mix(vec3(.69,.71,.64),vec3(.94,.95,.92),tierra);
   // Moderar las zonas casi negras y los claros del negativo aéreo.
   c=mix(c,vec3(.16,.18,.092),(.34*(1.-smoothstep(.035,.18,c.g))+.15*smoothstep(.33,.51,c.g))*(1.-smoothstep(600.,1800.,d)));
+  // Los claros del vuelo, hechos con película en blanco, pasan a rastrojo y pasto seco de junio.
+  float lu=dot(c,vec3(.3,.6,.1)),alto=.15+.38*max(0.,lu-.15);
+  if(lu>.15)c=mix(c*alto/lu,alto*vec3(1.30,1.02,.50),.42*smoothstep(.15,.36,lu));
   c*=mix(.72,1.,smoothstep(.82,1.,n.y));
   float nube=smoothstep(.35,.75,ruido(vP.xz*.00042+uReloj*vec2(.004,-.002))*.65+ruido(vP.xz*.0013+uReloj*vec2(.008,-.004))*.35);
   c=mix(vec3(dot(c,vec3(.3,.5,.2))),c,.84);

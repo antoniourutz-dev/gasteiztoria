@@ -37,7 +37,7 @@ void doblar(vec4 clip,float cuadro,out vec3 p,out mat3 giro){
 }`
 const PUESTO=POSAR4+SITUA,PUESTOC=TIPO+POSAR+SITUA
 // Una luz suave desde la cámara, como el reflector de un rodaje, para que se lean los rostros a contraluz.
-const RELLENO=`uniform float uRelleno;vec3 rellena(vec3 c,vec3 n,vec3 v,float oc){return c*(uLuz*.75+uCielo*.5)*uRelleno*pow(max(dot(n,normalize(v+vec3(0.,.3,0.))),0.),1.4)*oc;}`
+const RELLENO=`uniform float uRelleno;vec3 rellena(vec3 c,vec3 n,vec3 v,float oc){return c*(uLuz*.75+uCielo*.5)*uRelleno*pow(max(dot(n,normalize(v+vec3(0.,.3,0.))),0.),1.4)*oc*(1.-.85*clamp(dot(n,uSol)*2.,0.,1.)*smoothstep(-.02,.05,uSol.y));}`
 export function personajes(world,base,figuras){
   const {scene}=world,{tropas}=world,carpeta=base+'personajes/',todos={},proyecta=new T.Group(),caballos={}
   proyecta.matrixAutoUpdate=false
@@ -150,7 +150,7 @@ void main(){mat3 G;vec3 Q;situar(vP,Q,G);vN=G*nor.xyz;vQue=ivec2(${indiceTipo(B.
     for(const e of Object.values(todos)){if(e.lista)cerca+=mueve(e,hora,reloj)}
     world.personajesCerca=cerca
     tropas.porId.zarate.heroe=!!todos.zarate?.lista
-    const sobra=Object.values(todos).filter(e=>e.lista).sort((a,b)=>b.uso-a.uso).slice(world.ligero?3:MAXIMO+1);for(const e of sobra)if(!world.reparto?.[e.id])soltar(e)
+    const sobra=Object.values(todos).filter(e=>e.lista).sort((a,b)=>b.uso-a.uso).slice(world.ligero?2:MAXIMO+1);for(const e of sobra)if(!world.reparto?.[e.id])soltar(e)
   })
-  return {donde,proyecta,relleno,todos,preparar:ids=>ids.forEach(pedir),pendientes:()=>Object.values(todos).some(e=>!e.lista&&!e.error)}
+  return {donde,proyecta,relleno,todos,preparar:ids=>ids.forEach(pedir),listos:ids=>ids.every(id=>todos[id]?.lista||todos[id]?.error),pendientes:()=>Object.values(todos).some(e=>!e.lista&&!e.error)}
 }

@@ -171,6 +171,47 @@ class Batalla(unittest.TestCase):
         """
         subprocess.run(['node', '-e', code, bundle], cwd=b.SOURCE, check=True)
 
+    def test_montaje_y_personajes(self):
+        bundle = self.out / 'montaje.cjs'
+        entrada = ("export {MONTAJE} from './web/montaje.mjs';export {GENTE,GRUPOS,JUEGO} from './web/quien.mjs';"
+                   "export {IDS} from './web/personajes.mjs';export {pelicula} from './web/pelicula.mjs'")
+        subprocess.run([b.MODULES / '.bin/esbuild', '--bundle', '--platform=node', '--format=cjs',
+                        '--log-level=error', f'--alias:three={b.MODULES}/three',
+                        f'--alias:suncalc={b.MODULES}/suncalc', f'--outfile={bundle}'],
+                       input=entrada, text=True, cwd=b.SOURCE, check=True)
+        code = """
+            const assert = require('node:assert/strict'), fs = require('node:fs')
+            const {MONTAJE,GENTE,GRUPOS,JUEGO,IDS,pelicula} = require(process.argv[1])
+            const guion = require('./guion.json'), voces = require('./locucion-es.json')
+            const planos = guion.capitulos.flatMap(c=>c.planos)
+            assert.deepEqual(Object.keys(JUEGO),guion.capitulos.map(c=>c.id))
+            assert.deepEqual(GRUPOS.flatMap(g=>g[1]).sort(),[...IDS].sort())
+            for (const id of IDS) for (const f of [`personajes/${id}.bin`,`personajes/${id}-cara.webp`,`retratos/${id}.webp`])
+                assert.ok(fs.statSync('datos/'+f).size>1000,f)
+            for (const g of Object.values(GENTE)) {
+                assert.ok(g.corto.length===2 && g.es[1] && g.eu[1])
+                if (g.plano) assert.ok(planos.some(p=>p.id===g.plano) && g.es.every(Boolean) && g.eu.every(Boolean))
+            }
+            for (const id of Object.keys(MONTAJE)) assert.ok(planos.some(p=>p.id===id),id)
+            const cortes = eu => pelicula(guion,eu?'eu':'es',eu?{}:voces,{},voces).planos.map(p => {
+                p.tomas.forEach((t,i) => {
+                    assert.ok(t.a<t.b && (i ? t.a===p.tomas[i-1].b : t.a===0),p.id)
+                    // Una toma dura lo bastante para leerla, y el rótulo cabe dentro.
+                    assert.ok(t.b-Math.max(t.a,p.intro)>1.2,p.id+' '+(t.b-t.a))
+                    for (const h of [t.ficha,...Object.keys(t.gente??{})]) if (h) assert.ok(GENTE[h],p.id+' '+h)
+                    if (t.ficha) assert.ok(t.firma[0]>=t.a && t.firma[1]<=t.b && t.firma[1]-t.firma[0]>1,p.id+' '+t.firma)
+                })
+                return p.tomas.map(t=>t.a)
+            })
+            assert.deepEqual(cortes(false),cortes(true))
+            // Cada frase en euskera sale a la vez que la suya en castellano.
+            for (const p of planos) {
+                assert.equal(p.palabrasEu.length,voces[p.id].frases.length,p.id)
+                assert.equal(p.palabrasEu.reduce((a,b)=>a+b),p.eu.split(' ').length,p.id)
+            }
+        """
+        subprocess.run(['node', '-e', code, bundle], cwd=b.SOURCE, check=True)
+
     def test_solo_voz_documental(self):
         manifest = b.voces(self.script)
         self.assertEqual(len(manifest['es']), 38)

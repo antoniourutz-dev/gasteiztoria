@@ -5,7 +5,7 @@
 const P=(p,a,b)=>[{p,c:a.slice(0,3),m:a.slice(3)},{p,c:b.slice(0,3),m:b.slice(3)}]
 const RECADO={zarate:{x:-10240.1,z:1948.3,mira:[-10244.6,1949.2]},wellington:{gesto:'mando'},alava:{gesto:'mando',fase:40}}
 const MIRADOR={wellington:{x:-12990,z:2512,mira:[-9000,1900]},alava:{x:-12991.2,z:2515.4,mira:[-9000,1700],gesto:'senala'}}
-const RUEGO={wellington:{ade:0,lat:0,x:-600,z:-248,mira:[-604.6,-253],gesto:'mando'},alava:{ade:0,lat:0,x:-600.4,z:-252.8,mira:[-604.2,-248.6],gesto:'mando',fase:30}}
+const RUEGO={wellington:{ade:0,lat:0,x:-600,z:-248.5,mira:[-604.6,-252.6],gesto:'mando'},alava:{ade:0,lat:0,x:-600.4,z:-252.1,mira:[-604.2,-248.9],gesto:'mando',fase:30}}
 export const MONTAJE={
   // Dos hombres que se llaman José
   'convoy-2':[
@@ -25,7 +25,7 @@ export const MONTAJE={
     {f:1}
   ],
   'puebla-1':[
-    {f:0,gente:{morillo:{}}},
+    {f:0,gente:{morillo:{fuera:1}}},
     {f:1,camara:P('morillo',[4.6,1.9,1.55,-.6,-.3,1.35],[3.3,1.25,1.6,0,-.15,1.5]),fov:[34,29],foco:[5,3.5],primer:1,ficha:'morillo',gente:{morillo:{}}}
   ],
   'puebla-3':[
@@ -35,7 +35,7 @@ export const MONTAJE={
   ],
   'campesino-1':[
     {f:0,camara:P('zarate',[2.9,-1.15,1.62,0,.1,1.42],[2.25,-.8,1.58,0,.05,1.5]),fov:[31,27],foco:[3.1,2.4],primer:1,ficha:'zarate',gente:RECADO},
-    {f:2,claro:[40,0],camara:P('zarate',[-1.9,1.35,1.95,4.6,-.1,2.25],[-1.5,1.2,2.0,4.6,-.1,2.4]),fov:[31,27],foco:[7,6.5],ficha:'wellington',gente:RECADO},
+    {f:2,claro:[40,0],camara:P('zarate',[-1.9,1.35,1.95,4.6,-.1,2.25],[-1.5,1.2,2.0,4.6,-.1,2.4]),fov:[31,27],foco:[7,6.5],ficha:'wellington',etiquetas:'',gente:RECADO},
     {f:3,camara:[[-9390,390,46,-9474,286,0],[-9420,370,34,-9474,286,1]],fov:[40,36],foco:[0,0],etiquetas:'lugares'}
   ],
   'campesino-2':[
@@ -48,6 +48,9 @@ export const MONTAJE={
     {f:1,claro:[34,3],camara:P('zarate',[4.4,1.9,1.7,0,-.2,1.2],[4.0,1.6,1.8,0,-.1,.7]),fov:[34,32],foco:[4.5,4],primer:1,ficha:'zarate',etiquetas:'',gente:{zarate:{cae:1.1}}},
     {f:2,claro:[30,3.2],camara:P('zarate',[5.2,2.4,2.1,-1.5,-.1,.55],[7.8,3.4,3.3,-4,0,.9]),fov:[36,38],foco:[5,8],etiquetas:'',gente:{zarate:{cae:-9}}}
   ],
+  'gamarra-1':[{f:0,ficha:'graham',cita:1,dura:9}],
+  'gamarra-2':[{f:0,ficha:'robinson',cita:1,dura:7.5}],
+  'gamarra-4':[{f:0,ficha:'longa',dura:5.5}],
   'gamarra-3':[
     {f:0},
     {f:2,camara:[[1090,-3420,34,1235,-3235,4],[1120,-3390,26,1235,-3238,4]],fov:[42,38],foco:[0,0],puente:false,etiquetas:''}
@@ -66,7 +69,7 @@ export const MONTAJE={
     {f:2,camara:P('jose',[10,3.4,2.0,-2,-.6,1.9],[7,2.6,2.1,-1,-.3,2.0]),fov:[36,32],foco:[10,7],primer:1,ficha:'jose',etiquetas:'',gente:{jose:{via:'salvatierra',s:1150,paso:10,lat:13}}}
   ],
   'ciudad-1':[
-    {f:0,camara:[[-607.4,-249.6,2.5,-600,-250.5,2.15],[-605.9,-249.9,2.5,-600,-250.6,2.3]],fov:[29,26],foco:[7,5.6],primer:1,ficha:'alava',etiquetas:'',gente:RUEGO},
+    {f:0,camara:[[-607.4,-249.6,2.5,-600,-250.5,2.15],[-605.9,-249.9,2.5,-600,-250.6,2.3]],fov:[31,29],encuadreVertical:[-.23,-.26],foco:[7,5.6],primer:1,ficha:'alava',etiquetas:'',gente:RUEGO},
     {f:1}
   ],
   'despues-2':[

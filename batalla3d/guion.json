@@ -44,7 +44,12 @@
       29
      ],
      "es": "Vitoria. Veintiuno de junio de mil ochocientos trece. Hoy, dos hombres que se llaman José van a cambiar la historia de esta ciudad.",
-     "eu": "Gasteiz, 1813ko ekainaren 21a. Gaueko euriak lokaztuta utzi ditu bideak. Harresien barruan hartu du ostatu Jose Bonaparteren gorteak."
+     "eu": "Gasteiz. 1813ko ekainaren 21a. Gaur, Jose izeneko bi gizonek hiri honen historia aldatuko dute.",
+     "palabrasEu": [
+      1,
+      3,
+      10
+     ]
     },
     {
      "id": "convoy-2",
@@ -87,12 +92,16 @@
       38
      ],
      "es": "Uno es José Bonaparte, el hermano de Napoleón. A las puertas de Vitoria, miles de personas esperan para huir con él a Francia.",
-     "eu": "Kanpoan milaka gurdi daude zain. Familiak, agiriak, soldaduen ordainsaria eta errege jauregietako margolanak daramatzate.",
+     "eu": "Bata Jose Bonaparte da, Napoleonen anaia. Gasteizko ateetan, milaka lagun daude zain, harekin Frantziara ihes egiteko.",
      "foco": [
       12,
       15
      ],
-     "filas": 1
+     "filas": 1,
+     "palabrasEu": [
+      6,
+      10
+     ]
     },
     {
      "id": "convoy-3",
@@ -123,7 +132,12 @@
       40
      ],
      "es": "El otro José es un vecino de Trespuentes. Conoce un recodo del río por el que pueden pasar cientos de soldados sin que los vean.",
-     "eu": "Bost urte igaro dira Jose errege izendatu zutenetik. Frantziarako bidean atzera doala, Wellingtoni Arabako Lautadan aurre egitea erabaki du."
+     "eu": "Beste Jose Trespondeko herritar bat da. Ibaiaren bihurgune bat ezagutzen du, ehunka soldadu inork ikusi gabe igarotzeko modukoa.",
+     "palabrasEu": [
+      6,
+      5,
+      7
+     ]
     },
     {
      "id": "mapa-zadorra",
@@ -201,7 +215,12 @@
      ],
      "etiquetas": "lugares",
      "es": "Fíjate en el Zadorra. Desde aquí arriba parece un hilo de agua entre los trigales. Ahora imagina que tienes que cruzarlo con un cañón.",
-     "eu": "Zadorra gari soroen eta herrixken artean doa, bihurgunez bihurgune. Zaldiak, soldaduak eta kanoiak beste aldera eramateko, zubiak behar dira."
+     "eu": "Erreparatu Zadorrari. Hemendik goitik, ur hari bat dirudi gari soroen artean. Orain, irudikatu kanoi batekin zeharkatu behar duzula.",
+     "palabrasEu": [
+      2,
+      9,
+      7
+     ]
     },
     {
      "id": "llanada-2",
@@ -233,7 +252,13 @@
      ],
      "etiquetas": "unidades",
      "es": "Los caminos están embarrados. A un lado, los montes de La Puebla. Al otro, el río. Entre los dos, la primera línea francesa.",
-     "eu": "Jourdan mariskalak ibaiaren eta Argantzungo mendien artean kokatu du Gazanen armada. Atzean, D’Erlonen dibisioak daude zain."
+     "eu": "Bideak lokaztuta daude. Alde batean, Argantzungo mendiak. Bestean, ibaia. Bien artean, frantsesen lehen lerroa.",
+     "palabrasEu": [
+      3,
+      4,
+      2,
+      5
+     ]
     },
     {
      "id": "llanada-3",
@@ -265,7 +290,13 @@
      ],
      "etiquetas": "unidades",
      "es": "Detrás queda Vitoria. Y al norte, junto a Gamarra y Durana, pasa la calzada que lleva a Francia. Por ahí tienen que salir los carros.",
-     "eu": "Iparraldean, Arriaga, Gamarra eta Duranako pasabideak zaintzen ditu Reillek. Haien esku dago Frantziarako bidea zabalik mantentzea."
+     "eu": "Atzean geratzen da Gasteiz. Eta iparraldean, Gamarra eta Durana ondoan, Frantziarako galtzada igarotzen da. Hortik irten behar dute gurdiek.",
+     "palabrasEu": [
+      4,
+      6,
+      4,
+      5
+     ]
     },
     {
      "id": "llanada-4",
@@ -297,7 +328,7 @@
      ],
      "etiquetas": "unidades",
      "es": "Wellington ha dividido a casi ochenta mil hombres en cuatro columnas. Británicos, portugueses y españoles avanzan desde distintos puntos. Una columna va directa a esa calzada.",
-     "eu": "Wellingtonek lau zutabetan banatu ditu 80.000 soldadu inguru. Britainiarrak, portugaldarrak eta espainiarrak hainbat aldetatik datoz.",
+     "eu": "Wellingtonek ia laurogei mila gizon banatu ditu lau zutabetan. Britainiarrak, portugaldarrak eta espainiarrak hainbat lekutatik datoz. Zutabe bat zuzenean doa galtzada horretara.",
      "flechas": [
       [
        "morillo",
@@ -319,6 +350,11 @@
        10.3,
        12.6
       ]
+     ],
+     "palabrasEu": [
+      9,
+      7,
+      6
      ]
     },
     {
@@ -409,12 +445,17 @@
      ],
      "etiquetas": "",
      "es": "Hacia las ocho de la mañana, al sur de la Llanada, los españoles del general Pablo Morillo dejan el camino de La Puebla de Arganzón.",
-     "eu": "Zortziak aldera hasi da erasoa hegoaldean. Argantzunen, Pablo Morilloren gizonek bidea utzi eta maldan gora hartu dute.",
+     "eu": "Goizeko zortziak aldera, Lautadaren hegoaldean, Pablo Morillo jeneralaren espainiarrek Argantzungo bidea utzi dute.",
      "foco": [
       13,
       9
      ],
-     "sigue": true
+     "sigue": true,
+     "palabrasEu": [
+      5,
+      4,
+      4
+     ]
     },
     {
      "id": "puebla-2",
@@ -446,7 +487,7 @@
      ],
      "etiquetas": "unidades",
      "es": "Empiezan a subir. Llevan el fusil, la munición, la mochila. Y arriba, entre los árboles, hay hombres que los están esperando.",
-     "eu": "Espainiako dibisioko 4.500 soldadu inguru ari dira maldan gora. Maransinen dibisioa bidera atera zaie mendi gainean.",
+     "eu": "Igotzen hasi dira. Fusila, munizioa eta motxila daramatzate. Eta goian, zuhaitzen artean, haien zain dauden gizonak daude.",
      "flechas": [
       [
        "morillo",
@@ -458,6 +499,11 @@
        8.35,
        9.1
       ]
+     ],
+     "palabrasEu": [
+      3,
+      5,
+      9
      ]
     },
     {
@@ -502,12 +548,18 @@
      ],
      "etiquetas": "",
      "es": "Hieren a Morillo. Sigue al mando. Suben en su ayuda los escoceses del setenta y uno. Su jefe, Henry Cadogan, recibe una herida mortal.",
-     "eu": "Morillok agintean jarraitzen du, zaurituta ere. Eskoziako 71. erregimentuko soldaduak laguntzera igo dira. Henry Cadogan koronela larri zauritu da eta geroago hilko da.",
+     "eu": "Morillo zauritu dute. Agintean jarraitzen du. 71. erregimentuko eskoziarrak igo dira laguntzera. Haien buruak, Henry Cadoganek, heriozko zauria jaso du.",
      "foco": [
       7,
       6
      ],
-     "sigue": true
+     "sigue": true,
+     "palabrasEu": [
+      3,
+      3,
+      6,
+      8
+     ]
     },
     {
      "id": "puebla-4",
@@ -539,7 +591,12 @@
      ],
      "etiquetas": "unidades",
      "es": "Al pie de los montes, los británicos toman Subijana de Álava. Los franceses mandan refuerzos a las alturas. Su centro empieza a debilitarse.",
-     "eu": "Mendi magalean, O’Callaghanek Subilla Gasteiz hartu du. Herria berreskuratzeko, frantsesek errefortzuak bidali dituzte erdialdetik."
+     "eu": "Mendien oinean, britainiarrek Subilla Gasteiz hartu dute. Frantsesek errefortzuak bidali dituzte mendi gainetara. Haien erdialdea ahultzen hasi da.",
+     "palabrasEu": [
+      7,
+      6,
+      5
+     ]
     }
    ]
   },
@@ -590,10 +647,17 @@
      ],
      "etiquetas": "personas",
      "es": "Y aquí aparece el otro José. José Ortiz de Zárate. Trae una noticia para Wellington. El puente de su pueblo está intacto. Y nadie lo defiende.",
-     "eu": "Hegoaldean borrokan ari diren bitartean, herritar bat iritsi da Wellingtonengana. Jose Ortiz de Zaratek esan dio inor ez dagoela Trespondeko zubia zaintzen.",
+     "eu": "Eta hemen agertzen da beste Jose. Jose Ortiz de Zarate. Berri bat dakar Wellingtonentzat. Bere herriko zubia osorik dago. Eta inork ez du defendatzen.",
      "foco": [
       14,
       9
+     ],
+     "palabrasEu": [
+      6,
+      4,
+      4,
+      5,
+      5
      ]
     },
     {
@@ -626,7 +690,12 @@
      ],
      "etiquetas": "",
      "es": "José guía a los hombres de la brigada de Kempt. La curva del Zadorra los oculta. Cruzan el puente y ganan el cerro de Iruña.",
-     "eu": "Ortiz de Zaratek gidatu du Kempten brigada. Ibaiaren bihurguneak eta Iruñako muinoak ezkutatu dituzte soldaduak. Ia oztoporik gabe igaro dira beste aldera."
+     "eu": "Josek Kempten brigadako gizonak gidatzen ditu. Zadorraren bihurguneak ezkutatzen ditu. Zubia zeharkatu eta Iruñako muinoa hartu dute.",
+     "palabrasEu": [
+      6,
+      4,
+      7
+     ]
     },
     {
      "id": "campesino-3",
@@ -668,10 +737,16 @@
      ],
      "etiquetas": "personas",
      "es": "Desde Júndiz, la artillería francesa abre fuego. Un disparo mata a José Ortiz de Zárate. El ejército sigue adelante. Su guía se queda aquí.",
-     "eu": "Jundiztik tiroka hasi da Frantziako artilleria. Tiro batek gidaria hil du. Aliatuek badute nondik igaro frantsesen lerroaren erdian.",
+     "eu": "Jundiztik, Frantziako artilleriak su egin du. Tiro batek Jose Ortiz de Zarate hil du. Armadak aurrera jarraitzen du. Haren gidaria hemen geratu da.",
      "foco": [
       7,
       20
+     ],
+     "palabrasEu": [
+      6,
+      8,
+      4,
+      5
      ]
     }
    ]
@@ -713,7 +788,7 @@
      ],
      "etiquetas": "unidades",
      "es": "Mientras tanto, por el norte, bajan más de veinte mil hombres al mando de Graham. Su objetivo es la carretera de Bayona. La de los carros.",
-     "eu": "Ordu berean, 20.000 gizon inguru datoz iparraldetik Grahamekin. Tartean dira Francisco de Longarenak. Baionarako bidea moztu nahi dute.",
+     "eu": "Bitartean, iparraldetik, hogei mila gizon baino gehiago datoz, Grahamen agindupean. Baionako errepidea dute helburu. Gurdien bidea.",
      "flechas": [
       [
        "longa",
@@ -730,6 +805,12 @@
        12.6,
        13.7
       ]
+     ],
+     "palabrasEu": [
+      2,
+      8,
+      4,
+      2
      ]
     },
     {
@@ -774,12 +855,17 @@
      ],
      "etiquetas": "",
      "es": "Gamarra Mayor. Sobre los hombres de Robinson cae una lluvia de fuego. Y ellos avanzan, cuenta Wellington, sin disparar un solo tiro.",
-     "eu": "Robinsonen brigadak aurrera egin du frantsesen supean. Tiro egiteko geratu gabe, Gamarra Nagusia eta hiru kanoi hartu ditu.",
+     "eu": "Gamarra Nagusia. Su jasa bat erortzen ari da Robinsonen gizonen gainera. Eta haiek aurrera, dio Wellingtonek, tiro bakar bat ere egin gabe.",
      "foco": [
       9,
       7
      ],
-     "sigue": true
+     "sigue": true,
+     "palabrasEu": [
+      2,
+      9,
+      11
+     ]
     },
     {
      "id": "gamarra-3",
@@ -823,13 +909,20 @@
      ],
      "etiquetas": "",
      "es": "Toman el pueblo. Capturan tres cañones. Pero al llegar al puente, se detienen. Durante horas, la distancia que les falta por recorrer es la anchura del río.",
-     "eu": "Britainiarren esku dago herria. Zubia, ordea, jokoan dago oraindik. Orduak daramatzate bi aldeek Zadorra gaineko metro gutxi horiengatik borrokan.",
+     "eu": "Herria hartu dute. Hiru kanoi harrapatu dituzte. Baina zubira iristean, gelditu egin dira. Orduz ordu, egiteko falta zaien bidea ibaiaren zabalera besterik ez da.",
      "foco": [
       8,
       9
      ],
      "sigue": true,
-     "puente": true
+     "puente": true,
+     "palabrasEu": [
+      3,
+      4,
+      6,
+      6,
+      5
+     ]
     },
     {
      "id": "gamarra-4",
@@ -861,13 +954,18 @@
      ],
      "etiquetas": "unidades",
      "es": "En Durana, los españoles de Francisco de Longa cortan la calzada. Los soldados que la defienden sirven a José Bonaparte. También son españoles.",
-     "eu": "Duranan, Longaren gizonak Joseren zerbitzura dauden espainiarren aurka ari dira. Herria hartzearekin batera, Frantziarako errege bidea moztu dute.",
+     "eu": "Duranan, Francisco de Longaren espainiarrek galtzada moztu dute. Galtzada defendatzen dutenak Jose Bonaparteren zerbitzura daude. Haiek ere espainiarrak dira.",
      "flechas": [
       [
        "longa",
        11.4,
        13.1
       ]
+     ],
+     "palabrasEu": [
+      8,
+      7,
+      4
      ]
     }
    ]
@@ -919,10 +1017,15 @@
      ],
      "etiquetas": "personas",
      "es": "Volvamos al centro. La columna que Wellington lleva horas esperando llega por fin a Mendoza. El general Picton adelanta a su Tercera División hacia el río.",
-     "eu": "Erdialdera itzuli gara. Lainoak Dalhousie atzeratu du. Thomas Pictonek aurrera egitea erabaki du Hirugarren Dibisioarekin, Mendozako pasabiderantz.",
+     "eu": "Itzul gaitezen erdialdera. Wellington orduak zain zeukan zutabea iritsi da azkenean Mendozara. Picton jeneralak Hirugarren Dibisioa aurreratu du ibairantz.",
      "foco": [
       21,
       16
+     ],
+     "palabrasEu": [
+      3,
+      9,
+      7
      ]
     },
     {
@@ -955,7 +1058,7 @@
      ],
      "etiquetas": "unidades",
      "es": "Por Nanclares cruza la Cuarta. Por Trespuentes ya han pasado los hombres de Kempt. A los franceses que miraban al frente, el enemigo les aparece por un costado.",
-     "eu": "Laugarren Dibisioak Zadorra zeharkatu du Langraiz inguruan. Aurrez aurre eta albotik erasotzen dietenez, atzera egiteko agindua jaso dute Joseren tropek.",
+     "eu": "Langraizen, Laugarrenak zeharkatu du. Trespondetik igaro dira dagoeneko Kempten gizonak. Aurrera begira zeuden frantsesei albo batetik agertu zaie etsaia.",
      "flechas": [
       [
        "anson4",
@@ -972,6 +1075,12 @@
        14,
        15.6
       ]
+     ],
+     "palabrasEu": [
+      4,
+      6,
+      4,
+      5
      ]
     },
     {
@@ -1054,12 +1163,17 @@
      ],
      "etiquetas": "",
      "es": "En Aríñez se pelea entre las casas. Imagina lo que significa doblar una esquina sin saber quién te espera a tres pasos, al otro lado.",
-     "eu": "Borroka Ariñizko kaleetara iritsi da. Atzera doazen gizonek etxeetan bilatu dute babesa, atzetik datozkienei bidea oztopatzeko.",
+     "eu": "Ariñizen, etxeen artean borrokatzen dira. Irudikatu zer den izkina bat igarotzea, beste aldean, hiru pausora, nor duzun zain jakin gabe.",
      "foco": [
       8,
       8
      ],
-     "sigue": true
+     "sigue": true,
+     "palabrasEu": [
+      5,
+      6,
+      9
+     ]
     },
     {
      "id": "centro-4",
@@ -1091,7 +1205,12 @@
      ],
      "etiquetas": "unidades",
      "es": "En Margarita combaten franceses contra franceses. En Lermanda, alemanes contra alemanes. Poco a poco, la línea imperial va retrocediendo hacia Zuazo.",
-     "eu": "D’Erlonen dibisioek eutsi egin diote Margaritan eta Lermandan. Amore eman dutenean, frantsesek Zuhatzurantz egin dute atzera."
+     "eu": "Margaritan, frantsesak frantsesen aurka ari dira. Lermandan, alemanak alemanen aurka. Pixkanaka, lerro inperiala Zuhatzurantz atzeratzen ari da.",
+     "palabrasEu": [
+      6,
+      4,
+      7
+     ]
     }
    ]
   },
@@ -1132,7 +1251,12 @@
      ],
      "etiquetas": "unidades",
      "es": "Cerca de las cinco de la tarde. Entre Júndiz y Zuazo, las baterías de los dos ejércitos se apuntan unas a otras.",
-     "eu": "Arratsaldeko bostak inguru dira. Jundiz eta Zuhatzu artean 150 kanoi inguru bildu dituzte bi armadek."
+     "eu": "Arratsaldeko bostak aldera. Jundiz eta Zuhatzu artean, bi armadetako bateriek elkarri apuntatzen diote.",
+     "palabrasEu": [
+      3,
+      4,
+      6
+     ]
     },
     {
      "id": "canones-2",
@@ -1176,12 +1300,19 @@
      ],
      "etiquetas": "",
      "es": "Una descarga. Y otra. Y otra más. El humo lo va tapando todo. Y ahora te dan la orden de avanzar hacia ese ruido.",
-     "eu": "Bi kilometro ere ez daude bateria batzuetatik besteetara. Tiro sorta bakoitzarekin, bolboraren keak gero eta gehiago estaltzen du zelaia.",
+     "eu": "Deskarga bat. Eta beste bat. Eta beste bat gehiago. Keak dena estaltzen du pixkanaka. Eta orain, zarata horretarantz aurrera egiteko agindua eman dizute.",
      "foco": [
       8,
       7
      ],
-     "sigue": true
+     "sigue": true,
+     "palabrasEu": [
+      2,
+      3,
+      4,
+      5,
+      9
+     ]
     },
     {
      "id": "canones-3",
@@ -1213,13 +1344,19 @@
      ],
      "etiquetas": "unidades",
      "es": "Y de ese humo sale la infantería aliada. El ala izquierda francesa retrocede. Se abre una brecha en la línea. Detrás de esa brecha está Vitoria.",
-     "eu": "Aliatuen infanteriak aurrera egin du ke artean. Ezkerrean, Gazanek atzera egin du. Hutsune bat ireki da haren armadaren eta erdialdeko tropen artean.",
+     "eu": "Eta ke horretatik aliatuen infanteria irten da. Frantsesen ezkerraldea atzera doa. Hutsune bat ireki da lerroan. Hutsune horren atzean Gasteiz dago.",
      "flechas": [
       [
        "darricau",
        16.6,
        17.5
       ]
+     ],
+     "palabrasEu": [
+      7,
+      4,
+      5,
+      5
      ]
     }
    ]
@@ -1271,10 +1408,15 @@
      ],
      "etiquetas": "personas",
      "es": "Hacia las cinco y media, José Bonaparte ordena la retirada general. La calzada de Francia está cortada. Hay que salir por el camino de Salvatierra, hacia Pamplona.",
-     "eu": "Bost eta erdiak aldera, denek atzera egiteko agindu du Josek. Baionarako bidea moztuta, ekialdera dute irteera bakarra. Agurainerako bidea da.",
+     "eu": "Bost eta erdiak aldera, Jose Bonapartek erretiratze orokorra agindu du. Frantziako galtzada moztuta dago. Aguraingo bidetik irten behar da, Iruñerantz.",
      "foco": [
       17,
       10
+     ],
+     "palabrasEu": [
+      10,
+      4,
+      6
      ]
     },
     {
@@ -1307,13 +1449,20 @@
      ],
      "etiquetas": "unidades",
      "es": "¿Recuerdas los carros del amanecer? Al final de lo que hoy es la calle Santiago, el camino sube y se estrecha. Vuelca un carro. Se atascan los demás.",
-     "eu": "Bide horretan bertan daude egunsentian ikusi ditugun gurdiak. Soldaduek, kanoiek eta familiek ezin dute aurrera egin lokatzaren eta gurpilen artean.",
+     "eu": "Gogoan dituzu egunsentiko gurdiak? Gaur egungo Santiago kalearen amaieran, bideak gora egiten du, eta estutu egiten da. Gurdi bat irauli da. Gainerakoak trabatuta geratu dira.",
      "flechas": [
       [
        "guardia",
        17.2,
        19.6
       ]
+     ],
+     "palabrasEu": [
+      4,
+      5,
+      8,
+      4,
+      4
      ]
     },
     {
@@ -1358,12 +1507,18 @@
      ],
      "etiquetas": "",
      "es": "Llegan los húsares británicos. Alcanzan el carruaje del rey. José consigue montar a caballo y escapar. Por muy poco.",
-     "eu": "Husar britainiarrek gurdi ilara harrapatu dute. Josek kotxea utzi eta zaldiz egin du ihes. Ozta-ozta libratu da preso erortzetik.",
+     "eu": "Husar britainiarrak iritsi dira. Erregearen zalgurdia harrapatu dute. Josek zaldi gainera igo eta ihes egitea lortu du. Ozta-ozta.",
      "foco": [
       13,
       9
      ],
-     "sigue": true
+     "sigue": true,
+     "palabrasEu": [
+      4,
+      4,
+      9,
+      1
+     ]
     },
     {
      "id": "desbandada-4",
@@ -1395,13 +1550,18 @@
      ],
      "etiquetas": "unidades",
      "es": "Al norte, los franceses todavía resisten en Gamarra. Cada minuto que aguantan junto al puente da tiempo a otros para ponerse a salvo.",
-     "eu": "Iparraldean, Reilleren tropek lerroei eutsi diete oraindik. Gamarran eta Betoñun iraun duten bitartean, armadaren zati batek ihes egin ahal izan du.",
+     "eu": "Iparraldean, frantsesek Gamarran eusten diote oraindik. Zubiaren ondoan irauten duten minutu bakoitzak besteei babesteko denbora ematen die.",
      "flechas": [
       [
        "menne",
        18.6,
        20
       ]
+     ],
+     "palabrasEu": [
+      6,
+      6,
+      5
      ]
     }
    ]
@@ -1443,7 +1603,12 @@
      ],
      "etiquetas": "personas",
      "es": "Miguel Ricardo de Álava pide permiso a Wellington para adelantarse. Va a entrar en su ciudad. Y sabe lo que puede hacer un ejército victorioso.",
-     "eu": "Wellingtonen baimenarekin, Miguel Ricardo de Alava aurreratu egin da. Jaioterrian sartu eta hiriko ateak ixteko agindu du, arpilatzea eragozteko."
+     "eu": "Miguel Ricardo de Alavak aurreratzeko baimena eskatu dio Wellingtoni. Bere hirian sartzera doa. Eta badaki zer egin dezakeen armada garaile batek.",
+     "palabrasEu": [
+      9,
+      4,
+      8
+     ]
     },
     {
      "id": "ciudad-2",
@@ -1488,12 +1653,17 @@
      ],
      "etiquetas": "",
      "es": "Manda cerrar los portales de Vitoria. Fuera, los soldados se abalanzan sobre los baúles. Muchos abandonan la persecución para hacerse con el botín.",
-     "eu": "Harresietatik kanpo, soldaduek eta herritarrek kutxak ireki dituzte. Iheslarien atzetik zihoazen asko harrapakina biltzen geratu dira.",
+     "eu": "Gasteizko hiri ateak ixteko agindu du. Kanpoan, soldaduak kutxen gainera oldartu dira. Askok jazarpena utzi dute, harrapakinaz jabetzeko.",
      "foco": [
       12,
       10
      ],
-     "filas": 1
+     "filas": 1,
+     "palabrasEu": [
+      6,
+      6,
+      6
+     ]
     },
     {
      "id": "ciudad-3",
@@ -1537,7 +1707,13 @@
      ],
      "etiquetas": "",
      "es": "Quedan en el barro los cañones, el bastón de un mariscal, las monedas de un rey… y lo que una familia pudo llevarse de casa.",
-     "eu": "Atzean geratu dira ehunka munizio gurdi eta Frantziako ia artilleria osoa. Galdutako gauzen artean dago Jourdan mariskalaren aginte makila."
+     "eu": "Lokatzetan geratu dira kanoiak, mariskal baten makila, errege baten txanponak… eta familia batek etxetik atera ahal izan zuena.",
+     "palabrasEu": [
+      4,
+      3,
+      3,
+      8
+     ]
     }
    ]
   },
@@ -1578,12 +1754,17 @@
      ],
      "etiquetas": "",
      "es": "En unas doce horas, cerca de trece mil bajas entre los dos ejércitos. Muertos, heridos, prisioneros, desaparecidos. En los partes de guerra, todo eso cabe en una línea.",
-     "eu": "Hamabi bat orduan, bi armadek 13.000 baja inguru izan dituzte. Hildakoak, zaurituak, presoak eta desagertuak daude kopuru horretan.",
+     "eu": "Hamabi bat orduan, ia hamahiru mila baja bi armaden artean. Hildakoak, zaurituak, presoak, desagertuak. Gerra parteetan, hori guztia lerro bakarrean sartzen da.",
      "foco": [
       9,
       8
      ],
-     "filas": 1
+     "filas": 1,
+     "palabrasEu": [
+      10,
+      4,
+      8
+     ]
     },
     {
      "id": "despues-2",
@@ -1615,7 +1796,11 @@
      ],
      "etiquetas": "lugares",
      "es": "La derrota de Vitoria pone fin, de hecho, al reinado de José Bonaparte. En diciembre, en Viena, Beethoven estrena La victoria de Wellington.",
-     "eu": "Abenduan, Vienako kontzertu areto batera iritsi da guduaren oihartzuna. Beethovenek «Wellingtonen garaipena» estreinatu du han."
+     "eu": "Gasteizko porrotak amaitutzat eman du, izatez, Jose Bonaparteren erregealdia. Abenduan, Vienan, Beethovenek «Wellingtonen garaipena» estreinatu du.",
+     "palabrasEu": [
+      9,
+      7
+     ]
     },
     {
      "id": "despues-3",
@@ -1648,7 +1833,15 @@
      ],
      "etiquetas": "",
      "es": "Cuando cruces el puente de Trespuentes, acuérdate del otro José. José Ortiz de Zárate. El rey consiguió escapar. El hombre que conocía el camino, palmo a palmo… no volvió a casa.",
-     "eu": "Gasteizko porrotak amaiera eman zion Jose Bonaparteren erregealdiari Espainian. 1917tik, Andre Maria Zuriaren plazako monumentuak egun hura gogorarazten du."
+     "eu": "Trespondeko zubia zeharkatzen duzunean, gogoratu beste Josez. Jose Ortiz de Zarate. Erregeak ihes egitea lortu zuen. Bidea zehatz-mehatz ezagutzen zuen gizona… ez zen etxera itzuli.",
+     "palabrasEu": [
+      4,
+      3,
+      4,
+      5,
+      5,
+      4
+     ]
     }
    ]
   }

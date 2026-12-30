@@ -23,8 +23,8 @@ export function pelicula(guion,lengua,audios={},world,montaje=audios){
     const voz=typeof pista==='number'?{segundos:pista,entrada:.5}:pista
     const dur=intro+Math.max(montaje[p.id]?.plano??Math.max(lee('es'),lee('eu')),voz?voz.entrada+voz.segundos+.4:0)
     let textos
-    // En los tres mapas la traducción sigue los mismos hitos, sin añadir audio en euskera.
-    const guia=voz?.frases?voz:p.carta&&lengua==='eu'?montaje[p.id]:null
+    // El texto en euskera sigue, frase a frase, los tiempos de la voz en castellano.
+    const guia=voz?.frases?voz:p.palabrasEu&&lengua==='eu'?montaje[p.id]:null
     if(guia?.frases){
       const palabras=p[lengua].split(' '),offset=intro+guia.entrada
       textos=guia.frases.map(([inicio,total],i)=>{
@@ -39,8 +39,9 @@ export function pelicula(guion,lengua,audios={},world,montaje=audios){
     const plano={...p,cap:ci,primero:pi===0,ini:t,dur,intro,textos,voz};planos.push(plano);t+=dur
     // Las tomas siguen a la voz en castellano también en euskera, para que el montaje sea el mismo.
     const f=montaje[p.id],lista=MONTAJE[p.id]??[{f:0}]
-    plano.tomas=lista.map(q=>{const r=f?.frases?.[q.f]?.[0]??(q.f?dur*q.f/lista.length:0);return {...plano,...q,propia:!!q.hora,a:q.f?intro+(f?.entrada??.5)+r+(q.d??0)-.15:0}})
-    plano.tomas.forEach((q,i)=>q.b=plano.tomas[i+1]?.a??dur)
+    plano.tomas=lista.map(q=>{const r=f?.frases?.[q.f]?.[0]??(q.f?dur*q.f/lista.length:0);return {...plano,...(q.primer?{etiquetas:''}:{}),...q,propia:!!q.hora,a:q.f?intro+(f?.entrada??.5)+r+(q.d??0)-.15:0}})
+    // El nombre aparece cuando la voz lo dice («cita», la frase; si no, la que abre la toma).
+    plano.tomas.forEach((q,i)=>{q.b=plano.tomas[i+1]?.a??dur;const c=f?.frases?.[q.cita??q.f]?.[0];if(q.ficha)q.firma=[Math.max(q.a+.35,intro+(f?.entrada??.5)+(c??0)+.1),Math.min(q.b-.25,q.a+(q.dura??99))]})
   }))
   const capitulos=guion.capitulos.map((c,i)=>({id:c.id,nombre:c.nombre[lengua],ini:planos.find(p=>p.cap===i).ini}))
   capitulos.forEach((c,i)=>c.fin=capitulos[i+1]?.ini??t)

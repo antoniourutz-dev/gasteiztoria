@@ -99,15 +99,18 @@ if O['abierta']:
         V,G=rejilla(7,16,sol);G=G if l>0 else [q[::-1] for q in G];V,G=cierra(V,G,.004);nueva('solapa',V,G,WT(V),O['casaca'],1.1,zona=31,lana=1)
     V,G=anillo([(1.462,.016,.026),(1.50,.013,.016),(1.523,.014,.008),(1.527,.020,.008),(1.515,.030,.012),(1.487,.040,.022),(1.470,.045,.028)],36,(.62,2*math.pi-.62),cz=-.004);nueva('cuelloVuelto',V,G,h1('cuello')*.35+h1('pecho')*.65,O['vueltas'],1.2,zona=32,lana=1)
 else:
-    V,G=anillo([(1.458,.018,.020),(1.478,.016,.016),(1.532,.013,.006),(1.534,.009,.006),(1.49,.010,.010)],44,(.16,2*math.pi-.16),cz=.0);nueva('cuello',V,G,h1('cuello')*.6+h1('pecho')*.4,O['vueltas'],1.5,zona=33,lana=1)
+    V,G=anillo([(1.456,.0185,.020),(1.478,.0185,.016),(1.505,.0180,.011),(1.532,.0170,.006),(1.534,.0125,.006),(1.49,.0125,.010)],44,(.16,2*math.pi-.16),cz=.0);nueva('cuello',V,G,h1('cuello')*.6+h1('pecho')*.4,O['vueltas'],1.5,zona=33,lana=1)
+def sigue(V):
+    # Lo de debajo se mueve con el cuello de la casaca y solo arriba acompaña a la garganta: así no lo atraviesa.
+    a=.35 if O['abierta'] else .6;k=(a+(.8-a)*np.clip((np.asarray(V)[:,1]-1.515)/.03,0,1))[:,None];return h1('cuello')*k+h1('pecho')*(1-k)
 if O['corbata']:
-    V,G=anillo(([(1.440,.024,.026),(1.457,.0125,.020)] if O['abierta'] else [])+[(1.475,.0135,.016),(1.497,.0125,.012),(1.518,.0145,.008),(1.539,.0125,.004),(1.549,.006,.002)],44);nueva('corbata',V,G,h1('cuello')*.8+h1('pecho')*.2,O['corbata'],1.,zona=34)
+    V,G=anillo(([(1.440,.024,.026),(1.457,.0125,.020)] if O['abierta'] else [])+([(1.475,.0135,.016),(1.497,.0125,.012),(1.518,.0145,.008),(1.539,.0125,.004),(1.549,.006,.002)] if O['abierta'] else [(1.470,.0118,.018),(1.497,.0118,.012),(1.518,.0112,.008),(1.539,.0100,.004),(1.549,.004,.002)]),44);nueva('corbata',V,G,sigue(V),O['corbata'],1.,zona=34)
     if O['abierta']:
         q,m=sobreC([0,1.452,.5],[0,0,-1])
         for l in(1,-1):V,G=tubo([q+[0,.004,.012],q+[l*.010,.006,.017],q+[l*.020,-.008,.013],q+[l*.027,-.030,.007]],[.007,.010,.010,.006],8);nueva('lazo',V,G,h1('pecho'),O['corbata'],.8,zona=34)
         V,G=rejilla(7,7,lambda a,t:(lambda q,m:q+m*(.008+.004*math.sin(a*19)*(1-t)))(*sobreC([(a-.5)*.075*(1-.45*t),1.450-t*.10,.5],[0,0,-1])));nueva('chorrera',V,G[::1],WT(V),O['corbata'],1.,zona=34)
 elif O.get('camisa'):
-    V,G=anillo([(1.458,.010,.022),(1.49,.010,.012),(1.505,.014,.010),(1.488,.020,.014)],40,(.25,2*math.pi-.25));nueva('cuelloCamisa',V,G,h1('cuello')*.5+h1('pecho')*.5,O['camisa'],1.,zona=34)
+    V,G=anillo([(1.524,.0015,.008),(1.518,.006,.009),(1.511,.013,.010),(1.500,.018,.012),(1.478,.022,.018)],40,(.25,2*math.pi-.25));nueva('cuelloCamisa',V,G,sigue(V),O['camisa'],1.,zona=34)
 # Faldones: cortos y abiertos en la casaca, hasta la rodilla en la levita
 bvhP=BVHTree.FromPolygons(por['pantalon']['v'].tolist(),por['pantalon']['f'])
 largo={'levita':.50,'casaca':.43,'chaqueta':0}[O['corte']]
