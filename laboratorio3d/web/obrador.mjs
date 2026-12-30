@@ -30,8 +30,8 @@ onmessage=async({data})=>{
   }
   const {n,foto,modelos}=data
   conModelos(modelos)
-  const {flats,solids,trees}=epoca(n,foto)
+  const {flats,solids,trees,traza,monte,marco}=epoca(n,foto)
   flats.nor=normales(flats.pos);solids.nor=normales(solids.pos)
   const colores=coloresSuelo(mesh.alturas,n)
-  postMessage({n,foto,flats,solids,trees,colores},[...[flats,solids].flatMap(l=>[l.pos.buffer,l.col.buffer,l.nor.buffer]),trees.buffer,colores.buffer])
+  postMessage({n,foto,flats,solids,trees,colores,traza,monte,marco},[...[flats,solids].flatMap(l=>[l.pos.buffer,l.col.buffer,l.nor.buffer,l.cara.buffer]),trees.buffer,colores.buffer,traza.planta.buffer,traza.clase.buffer,monte.buffer])
 }

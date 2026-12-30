@@ -1,4 +1,5 @@
 // La ciudad en quince épocas sobre un solo motor. La página /3d pone la interfaz; aquí solo hay escena.
+import {unzlibSync} from 'fflate'
 import {T,aclarar,anotar,arboles,escenario,leer,malla,mallas,materia,movil,soltar,sombraVida,uniformes,zonaCenso} from './nucleo.mjs'
 import {aAtlas,aMetros,matriz} from './marco.mjs'
 import {anios,ground,preparar} from './epocas.mjs'
@@ -12,6 +13,8 @@ import {foto3d} from './foto3d.mjs'
 import {huellas,recuadros,suelos} from './tapiz.mjs'
 import {volumen} from './volumen.mjs'
 import {rotulos} from './rotulos.mjs'
+import {piel,vestir} from './piel.mjs'
+import {LEJOS as LARGO,trazas} from './traza.mjs'
 
 const NOVENTA=9 // 1888: primera época con edificios del catastro
 const LEJOS=2.4 // metros por píxel a partir de los que basta el terreno claro
@@ -27,13 +30,14 @@ export async function ciudad(canvas,{base,paseo,G,fotos,capas,aviso}){
   // Si el navegador retira la tarjeta gráfica, casi todo vive solo allí: al volver al atlas se carga de nuevo la página, en el mismo sitio.
   const contacto=volumen(renderer)
   let perdido=false;canvas.addEventListener('webglcontextrestored',()=>{perdido=true;aviso(true)})
-  const [grid,relief,catastro,streetBlocks,index,records]=await Promise.all([
+  vestir(renderer,base,movil,()=>aviso(true))
+  const [grid,relief,catastro,streetBlocks,index,records,campo]=await Promise.all([
     leer(paseo,'assets/h.bin').then(b=>new Uint16Array(b)),leer(base,'relieve.bin').then(relieve),
     leer(base,'catastro.json','json'),leer(paseo,'data/atlas.json','json'),
-    leer(base,'tiles/index.json','json'),leer(base,'tiles/hitos.json','json')])
+    leer(base,'tiles/index.json','json'),leer(base,'tiles/hitos.json','json'),leer(base,'campo.bin').then(b=>unzlibSync(new Uint8Array(b)).slice().buffer)])
   preparar({grid,relief,catastro,streetBlocks,G})
   const worker=new Worker(base+'obrador.js')
-  worker.postMessage({datos:{grid,relief,catastro,streetBlocks,G:{B:G.B,R:G.R,core:G.core,west:G.west,east:G.east}}})
+  worker.postMessage({datos:{grid,relief,catastro,streetBlocks,campo,G:{B:G.B,R:G.R,core:G.core,west:G.west,east:G.east}}})
   const metros=new T.Group();metros.matrixAutoUpdate=false;metros.matrix.fromArray(matriz);scene.add(metros)
 
   // Terreno: una malla de posiciones, un juego de colores por época.
@@ -86,7 +90,9 @@ export async function ciudad(canvas,{base,paseo,G,fotos,capas,aviso}){
     if(n<0||n>14||eras.has(k)||asked.has(k))return
     asked.add(k);worker.postMessage({n,foto:capas(n),modelos:modelos(n)})
   }
-  const solido=materia(),plano=new Map()
+  const solido=materia({casas:true}),planta=trazas(renderer,movil)
+  // De la cuadrícula del atlas a los metros del levantamiento, para leer el campo.
+  const aMetro={value:new T.Matrix3().setFromMatrix4(new T.Matrix4())};{const o=aMetros(0,0),i=aMetros(1,0),k=aMetros(0,1);aMetro.value.set(i[0]-o[0],k[0]-o[0],o[0],i[1]-o[1],k[1]-o[1],o[1],0,0,1)}
   worker.addEventListener('message',({data})=>{
     if(data.censo||data.zona||data.censado){censar(data);return}
     if(data.suelo)return
@@ -97,13 +103,16 @@ export async function ciudad(canvas,{base,paseo,G,fotos,capas,aviso}){
     const g=new T.BufferGeometry()
     g.setAttribute('position',base3.attributes.position);g.setAttribute('normal',base3.attributes.normal);g.setIndex(base3.index)
     g.setAttribute('color',new T.BufferAttribute(data.colores,4,true));g.boundingSphere=base3.boundingSphere
-    const floor=new T.Mesh(g,materia({foto:vista}));floor.receiveShadow=true
+    const monte=new T.DataTexture(data.monte,256,256,T.RGFormat);monte.minFilter=monte.magFilter=T.LinearFilter;monte.needsUpdate=true
+    const campo={aMetro,trazaC:{value:blank},trazaL:{value:blank},sombraC:{value:blank},monte:{value:monte},marcoC:{value:new T.Vector3(...data.marco)},marcoL:{value:LARGO},siglo_:{value:new T.Vector4(data.n<11?1:.5,data.n<4?0:data.n<6?.35:data.n<7?.7:1,0,0)}}
+    const trazo=new T.BufferGeometry();trazo.setAttribute('position',new T.BufferAttribute(new Float32Array(data.traza.planta.length/2*3),3));trazo.setAttribute('planta',new T.BufferAttribute(data.traza.planta,2));trazo.setAttribute('clase',new T.BufferAttribute(data.traza.clase,4,true))
+    const floor=new T.Mesh(g,materia({foto:vista,campo}));floor.receiveShadow=true
     const flats=malla(data.flats,materia({velo,extra:{transparent:true,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-6}}))
     flats.castShadow=false;soltar(g.attributes.color,...Object.values(flats.geometry.attributes))
     const solids=malla(data.solids,solido),trees=arboles(data.trees)
     group.add(floor,flats,solids,trees);group.visible=false;scene.add(group)
     asked.delete(k)
-    eras.set(k,{n:data.n,group,floor,flats,solids,trees,vista,velo,used:performance.now()})
+    eras.set(k,{n:data.n,foto:data.foto,group,floor,flats,solids,trees,vista,velo,campo,trazo,used:performance.now()})
     const keep=movil?3:5
     while(eras.size>keep){
       // `shown` es un vector, incluso con las dos mitades ocultas. Proteger
@@ -113,7 +122,7 @@ export async function ciudad(canvas,{base,paseo,G,fotos,capas,aviso}){
       if(!e)break
       e.group.removeFromParent();e.floor.geometry.deleteAttribute('position');e.floor.geometry.deleteAttribute('normal');e.floor.geometry.setIndex(null)
       for(const o of [e.floor,e.flats,e.solids]){o.geometry.dispose();if(o!==e.solids)o.material.dispose()}
-      e.trees.children.forEach(t=>{t.geometry.dispose();t.material.dispose();t.dispose()})
+      e.trees.geometry.dispose();e.trees.material.dispose();e.trees.customDepthMaterial.dispose();e.trazo.dispose();e.campo.monte.value.dispose()
       eras.delete(old)
     }
     aviso()
@@ -194,8 +203,13 @@ export async function ciudad(canvas,{base,paseo,G,fotos,capas,aviso}){
       if(m.name==='santa')continue
       const ficha=records.find(r=>r.id===m.name)
       if(m.geometry.index)m.geometry=m.geometry.toNonIndexed()
-      const data=anotar(m,col=>{
-        for(let j=0;j<col.length;j+=4){const c=col[j]+','+col[j+1]+','+col[j+2];col[j+3]=(HUECOS.has(c)?6:TEJAS.has(c)?3:0)|16}
+      const data=anotar(m,(col,pos)=>{
+        for(let j=0;j<col.length;j+=12){
+          const c=col[j]+','+col[j+1]+','+col[j+2],k=j/4*3,n=(pos[k+5]-pos[k+2])*(pos[k+6]-pos[k])-(pos[k+3]-pos[k])*(pos[k+8]-pos[k+2]),plano=Math.abs(n)>.2*Math.hypot((pos[k+4]-pos[k+1])*(pos[k+8]-pos[k+2])-(pos[k+5]-pos[k+2])*(pos[k+7]-pos[k+1]),n,(pos[k+3]-pos[k])*(pos[k+7]-pos[k+1])-(pos[k+4]-pos[k+1])*(pos[k+6]-pos[k]))
+          // Rojo y en pendiente, teja; con hueco, sombra; lo demás, piedra labrada.
+          const t=HUECOS.has(c)?6:TEJAS.has(c)||plano&&col[j]>col[j+1]*2.1&&col[j]>40?3:5
+          for(let q=3;q<12;q+=4)col[j+q]=t|16
+        }
       })
       const mesh=malla(data,materia({lineal:true}));mesh.userData.ficha=ficha
       metros.add(mesh);monuments.push(mesh)
@@ -223,10 +237,11 @@ export async function ciudad(canvas,{base,paseo,G,fotos,capas,aviso}){
     camera.up.set(0,1,0);camera.position.set(v.ojo[0],v.ojo[1],v.ojo[2]);camera.rotation.set(v.alza,-v.giro,0,'YXZ')
     camera.updateProjectionMatrix();camera.updateMatrixWorld()
     target.set(v.mira[0],ground(...v.mira),v.mira[1])
-    scene.fog.near=500;scene.fog.far=13200
+    scene.fog.near=500;scene.fog.far=13200;piel.bruma.value.set(300,1/9000,0)
     return camera.userData.d=v.radio
   }
   function encuadrar(cam,w,h){
+    piel.solDir.value.copy(world.direction)
     if(cam.vuelo)return volar(cam.vuelo,w,h)
     const {x,z,span,tilt,angle,px=.5,py=.5}=cam,id=[x,z,span,tilt,angle,px,py,w,h].join()
     if(id===framed)return camera.userData.d
@@ -241,6 +256,7 @@ export async function ciudad(canvas,{base,paseo,G,fotos,capas,aviso}){
     camera.near=Math.max(1,d*.03);camera.far=d+42000
     camera.setViewOffset(w,h,(.5-px)*w,(.5-py)*h,w,h);camera.updateMatrixWorld()
     scene.fog.near=d*1.02+28;scene.fog.far=d*1.94+710
+    piel.bruma.value.set(d*1.02,1/(d*1.5+10500),0)
     return camera.userData.d=d
   }
   // El norte del encuadre del atlas coincide con el de la cuadrícula a la escala de la maqueta.
@@ -255,6 +271,7 @@ export async function ciudad(canvas,{base,paseo,G,fotos,capas,aviso}){
     for(const o of eras.values()){o.group.visible=o===e;o.shown??=[];o.shown[sol]=o===e}
     if(!e)return -1
     e.used=performance.now()
+    piel.pelicula.value=+!e.foto
     const cubre=capas(e.n),im=cubre&&imagen(e.n),k=im?.62+.35*suave(240,640,cam.span)*(e.n<10?.7:1):0
     e.vista.fotoK.value=k;if(im){e.vista.foto.value=im[0];e.vista.fotoCentro.value=im[1]}
     const year=anios[e.n]===2025?2026:anios[e.n]
@@ -309,6 +326,12 @@ export async function ciudad(canvas,{base,paseo,G,fotos,capas,aviso}){
     e.vista.hundir.value=pleno?14:0
     e.solids.visible=e.trees.visible=!pleno
     const relieve_=lejos>LEJOS&&!cam.vuelo?suelo3.claro:suelo3.fino;if(e.floor.geometry.index!==relieve_)e.floor.geometry.setIndex(relieve_)
+    if(!e.foto){
+      // La planta se pinta con lo que ya está en la escena; si llegan más edificios, se repite.
+      const puestas=new Set([e.solids,...tiles.filter(t=>t.activa).map(t=>t.mesh),...zonas.filter(t=>t.activa).map(t=>t.mesh),...monuments.filter(m=>m.userData.activa)])
+      const l=planta.pintar(sol,e.trazo,e.campo.marcoC.value,scene,puestas,[e.n,tiles.length,zonas.length,monuments.length].join())
+      e.campo.trazaC.value=l.cerca.texture;e.campo.trazaL.value=l.lejos.texture;e.campo.sombraC.value=l.sombra.texture
+    }
     aclarar(e.trees,lejos);if(hoy)aclarar(hoy.arboles,lejos)
     if(encima)for(const m of monuments)if(real_(m))m.visible=false
     if(pleno)for(const m of [...tiles.map(t=>t.mesh),...zonas.map(t=>t.mesh),...monuments])m.visible=false
@@ -369,7 +392,7 @@ export async function ciudad(canvas,{base,paseo,G,fotos,capas,aviso}){
   return {
     height:ground,draw,
     // Con el paseo o el globo abiertos, su memoria hace más falta allí.
-    dormir(){contacto.liberar();renderer.setPixelRatio(1);renderer.setSize(2,2,false);real?.vaciar();finas.vaciar()},
+    dormir(){contacto.liberar();renderer.setPixelRatio(1);renderer.setSize(2,2,false);real?.vaciar();finas.vaciar();planta.vaciar()},
     project(cam,w,h,x,z,dh=0){
       encuadrar(cam,w,h);v.set(x,ground(x,z)+dh,z).project(camera)
       return [(v.x+1)*w/2,(1-v.y)*h/2,v.z]

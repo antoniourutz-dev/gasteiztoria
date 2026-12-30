@@ -1,7 +1,8 @@
 // Las quince épocas de la maqueta. El generador es determinista: a igual época, igual ciudad.
 // Trabaja en el encuadre del atlas y entrega vértices listos para la GPU. Se ejecuta en un Worker.
+import earcut from 'earcut'
 import {aAtlas,muralla} from './marco.mjs'
-const {cos,sin,PI,hypot,exp,min,max,abs,round,floor,sqrt}=Math;
+const {cos,sin,PI,hypot,exp,min,max,abs,round,floor,ceil,sqrt}=Math;
 export const anios=[850,1025,1181,1202,1256,1431,1600,1812,1848,1888,1932,1956,1977,1991,2025];
 const sat=x=>min(1,max(0,x)),mix=(x,y,t)=>x+(y-x)*t;
 let seed=1;
@@ -10,28 +11,30 @@ const pick=a=>a[floor(r()*a.length)],range=(a,b)=>a+(b-a)*r();
 function rgb(a,b,c){return (min(255,max(0,a))<<16)+(min(255,max(0,b))<<8)+floor(min(255,max(0,c)))}
 function tint(c,d){return rgb((c>>16)+d,((c>>8)&255)+d,(c&255)+d)}
 function blend(c,b,t){return rgb(mix(c>>16,b>>16,t),mix((c>>8)&255,(b>>8)&255,t),mix(c&255,b&255,t))}
-// Dos capas: lo que se apoya en el terreno y lo que se levanta sobre él.
-let era=0,year=0,out,flats,solids,trees,evidence=0;
+// Dos capas: lo que se apoya en el terreno y lo que se levanta sobre él. La planta (calles, solares, huertas y agua) va aparte, en `traza`.
+let era=0,year=0,out,flats,solids,trees,evidence=0,traza,libre,campo={caminos:[],arboles:[]},conFoto=false;
 let grid,relief,catastro={},streetBlocks={},G={B:[],R:[]},models=new Set();
 function layer(){
- let size=1<<17,n=0,pos=new Float32Array(size*9),col=new Uint8Array(size*12);
+ let size=1<<17,n=0,pos=new Float32Array(size*9),col=new Uint8Array(size*12),car=new Int16Array(size*12);
  return {
-  tri(a,b,c,rgb,flag){
+  // `k`: ficha de cada vértice para el sombreado: centímetros a lo largo, centésimas de planta (o de faldón), largo y tipo.
+  tri(a,b,c,rgb,flag,k){
    if(n===size){
-    size*=2;const p=new Float32Array(size*9),k=new Uint8Array(size*12);
-    p.set(pos);k.set(col);pos=p;col=k
+    size*=2;const p=new Float32Array(size*9),q=new Uint8Array(size*12),t=new Int16Array(size*12);
+    p.set(pos);q.set(col);t.set(car);pos=p;col=q;car=t
    }
    let i=n*9;
    // El generador trabaja en (x, z, altura). La escena, en (x, altura, z).
    for(const v of [a,b,c]){pos[i++]=v[0];pos[i++]=v[2];pos[i++]=v[1]}
    for(i=n*12;i<n*12+12;i+=4){col[i]=rgb>>16;col[i+1]=rgb>>8;col[i+2]=rgb;col[i+3]=flag|evidence<<4}
+   if(k)for(let v=0;v<3;v++)car.set(k[v],n*12+v*4);
    n++
   },
-  done(){return {pos:pos.slice(0,n*9),col:col.slice(0,n*12)}}
+  done(){return {pos:pos.slice(0,n*9),col:col.slice(0,n*12),cara:car.slice(0,n*12)}}
  }
 }
-function tri(a,b,c,rgb,f=0){out.tri(a,b,c,rgb,f)}
-function quad(a,b,c,d,k,f){tri(a,b,c,k,f);tri(a,c,d,k,f)}
+function tri(a,b,c,rgb,f=0,k){out.tri(a,b,c,rgb,f,k)}
+function quad(a,b,c,d,k,f,q){tri(a,b,c,k,f,q&&[q[0],q[1],q[2]]);tri(a,c,d,k,f,q&&[q[0],q[2],q[3]])}
 // Relieve general: 481 × 481 cotas cada 50 m, en decímetros sobre la cota 310.
 const outsideGround=(x,z)=>{
  if(!relief)return 5;
@@ -54,46 +57,91 @@ function ground(x,z){
 function at(x,z,h=.35){return [x,z,ground(x,z)+h]}
 function off(p,h){return [p[0],p[1],p[2]+h]}
 function pt(x,z,h,a=0){let s=sin(a),c=cos(a);return (u,v,y=0)=>[x+c*u-s*v,z+s*u+c*v,h+y]}
-function box(x,z,h,w,l,t,color,a=0,flag=0,top=color){
+function box(x,z,h,w,l,t,color,a=0,flag=0,top=color,tapa=flag){
  let m=pt(x,z,h,a),p=m(-w/2,-l/2),q=m(w/2,-l/2),s=m(w/2,l/2),d=m(-w/2,l/2);
  let e=off(p,t),f=off(q,t),g=off(s,t),b=off(d,t);
- quad(p,q,f,e,color,flag);quad(q,s,g,f,color,flag);quad(s,d,b,g,color,flag);quad(d,p,e,b,color,flag);quad(e,f,g,b,top,flag)
+ quad(p,q,f,e,color,flag);quad(q,s,g,f,color,flag);quad(s,d,b,g,color,flag);quad(d,p,e,b,color,flag);quad(e,f,g,b,top,tapa)
 }
 function disk(x,z,h,rad,top,height,color,n=8,flag=0){
  let a=[x+rad,z,h],b=[x+top,z,h+height],c=[x,z,h+height];
  for(let i=1;i<=n;i++){let s=sin(i*2*PI/n),u=cos(i*2*PI/n),d=[x+rad*u,z+rad*s,h],e=[x+top*u,z+top*s,h+height];
  tri(a,d,b,color,flag);if(top>0){tri(d,e,b,color,flag);tri(b,e,c,color,flag)}a=d;b=e}
 }
-function lid(x,z,y,w,l,h,col,ang=0,hip=.17,material=3){
+// Cubierta a cuatro aguas o, con `hip` 0, a dos. Lleva el canto del alero y la ficha del faldón: de 0 en el alero a 100 en la cumbre.
+function lid(x,z,y,w,l,h,col,ang=0,hip=.17,material=3,canto=material===9?.36:.15){
  let m=pt(x,z,y,ang),a=m(-w/2,-l/2),b=m(w/2,-l/2),c=m(w/2,l/2),d=m(-w/2,l/2),u=m(w*(hip-.5),0,h),v=m(w*(.5-hip),0,h);
- quad(a,b,v,u,col,material);quad(c,d,u,v,col,material);tri(b,c,v,col,material);tri(d,a,u,col,material);
+ const F=round(100*hypot(l/2,h)),s=(floor(abs(x*7.3+z*3.1))%128)*256,k=t=>[0,t,F,s],faldon=[k(0),k(100),k(100),k(0)];
+ quad(a,u,v,b,col,material,faldon);quad(c,v,u,d,col,material,faldon);
+ if(hip>.001){const t=[k(0),k(100),k(0)];tri(b,v,c,col,material,t);tri(d,u,a,col,material,t)}
+ const g=blend(col,0x3a2a1c,.45);
+ for(const [p,q]of hip>.001?[[a,b],[b,c],[c,d],[d,a]]:[[a,b],[c,d],[b,v],[v,c],[d,u],[u,a]])quad(p,q,off(q,-canto),off(p,-canto),g,7);
 }
-const clay=[0xaf5635,0xba6341,0xb76f51,0xa65a3c,0x9f4d34,0xd58455,0xad5132,0xc9714f,0xcd7654],stone=[0xe7d2a7,0xf5e7cc,0xe6c294,0xe1b386,0xf5dab7,0xc8aa86],limestone=0xceaf84;
+const clay=[0xa2603f,0xac6e4c,0x96563b,0xb68059,0x9a6249,0xa8683f,0x8d5440,0xba8a63,0xa0765a,0xaa6a50],stone=[0xe7d2a7,0xf5e7cc,0xe6c294,0xe1b386,0xf5dab7,0xc8aa86],limestone=0xceaf84;
+// Tipos de casa: 1 mampostería, 2 entramado, 3 cal con balcones, 4 choza o casa de barro y madera, 5 sillar. `s` es el azar de cada una.
+const ficha=(estilo,pisos,s)=>estilo+16*min(15,max(1,pisos))+256*(floor(s*127.9));
+function estilo(){
+ const t=r();
+ if(era<2)return 4;
+ if(era<6)return t<.60?2:t<.92?1:3;
+ if(era<8)return t<.36?2:t<.52?1:3;
+ return t<.14?2:t<.20?1:3
+}
+// Con qué se cubría: paja y tablilla en la aldea, teja casi siempre desde el siglo XIII.
+const PAJA=[1,.72,.42,.30,.10,.02],TABLA=[0,.12,.30,.28,.18,.08];
+function techo(){
+ const t=r(),p=PAJA[era]||0,q=TABLA[era]||0;
+ if(t<p)return [pick([0x937a55,0x8a7352,0x9f8860,0x7d6b50]),9];
+ if(t<p+q)return [pick([0x7d6d5a,0x8b7a66,0x6f6252]),10];
+ return [pick(clay),3]
+}
+const enlucido=[0xe3d6bb,0xd9c6a2,0xe8dfcb,0xd8bf97,0xcfb58c,0xdccaab,0xe0c9a0,0xc9b394];
+// Paño de muro entre dos puntos del plano, con la ficha que lee el sombreado.
+function lienzo(p,q,py,qy,pt_,qt_,y,hp,col,code,pico){
+ const L=min(32700,round(100*hypot(q[0]-p[0],q[1]-p[1]))),k=(u,h)=>[round(u*L),round((h-y)/hp*100),L,code];
+ quad([...p,py],[...q,qy],[...q,qt_],[...p,pt_],col,0,[k(0,py),k(1,qy),k(1,qt_),k(0,pt_)]);
+ if(pico)tri([...p,pt_],[mix(p[0],q[0],pico[0]),mix(p[1],q[1],pico[0]),pico[1]],[...q,qt_],col,0,[k(0,pt_),k(pico[0],pico[1]),k(1,qt_)])
+}
 function home(x,z,y,w,d,h,ang=0,roof=pick(clay),walls=pick(stone),type=0){
- let m=pt(x,z,y,ang);
- box(x,z,y-3,w,d,h+3,walls,ang);
- lid(x,z,y+h,w+1.15,d+1.2,min(d*.37,type?5.8:5),roof,ang,type?.07:.19,type===1&&era<2?9:3);
- if(type===1&&era<2){
-  // Alero con espesor y caballete de madera.
-  box(x,z,y+h-.16,w+1.15,d+1.2,.19,0x67452c,ang)
-  box(x,z,y+h+min(d*.37,5.8)-.09,w*.91,.38,.28,0x634529,ang)
-  for(const lado of [-1,1]){
-   const u=lado*(w*.5+.042)
-   for(const a of [-1,1])quad(m(u,a*d*.48,.18),m(u,a*(d*.48-.26),.18),m(u,-a*d*.43,h),m(u,-a*(d*.43+.26),h),0x6d4326,7)
-  }
+ const m=pt(x,z,y,ang),aldea=type===1&&era<2,s=r(),e=type===3?1:aldea?4:type===5?5:estilo(),pisos=max(1,round(h/2.9)),hp=h/pisos,code=ficha(e,pisos,s);
+ const [tono,material]=type===5?[roof,3]:techo(),hip=aldea?.10:type===5?.12:r()<.62?0:.2,alto=min(d*(material===9?.52:.36),type?5.8:5),col=material===3?roof:tono;
+ const muro=e===3?pick(enlucido):walls,v=[m(-w/2,-d/2),m(w/2,-d/2),m(w/2,d/2),m(-w/2,d/2)].map(p=>[p[0],p[1]]);
+ for(let i=0;i<4;i++)lienzo(v[i],v[(i+1)%4],y-3,y-3,y+h,y+h,y,hp,muro,code,i%2&&!hip?[.5,y+h+alto]:null);
+ lid(x,z,y+h-.12,w+1.05,d+1.1,alto+.16,col,ang,hip,material);
+ if(aldea&&d>6)box(x,z,y+h+alto-.05,w*(1-2*hip)*.96,.34,.26,0x5b4630,ang,7);
+ if(!aldea&&type!==3&&r()<.75){const [a,b]=m((r()-.5)*w*.6,(r()<.5?-1:1)*d*.16);chimenea(a,b,y+h+alto*.35,alto*.65+1.1,ang)}
+}
+function chimenea(x,z,y,h,a=0){
+ const c=pick([0xb79c7a,0xa7886a,0x9c6a50]);
+ box(x,z,y,.92,.78,h,c,a);box(x,z,y+h,1.14,1,.16,0xb9a68c,a);box(x,z,y+h+.16,.6,.5,.34,0x4b3a30,a)
+}
+// La planta: un canal por clase (0 calle, 1 solar, 2 huerta, 3 agua). `libre` guarda por casillas de 4 m dónde no puede haber un árbol.
+const LADO=800,celda=v=>floor(v/4)+LADO/2;
+function ocupa(x,z,rad=0){
+ for(let i=celda(x-rad);i<=celda(x+rad);i++)for(let j=celda(z-rad);j<=celda(z+rad);j++)if(i>=0&&j>=0&&i<LADO&&j<LADO)libre[j*LADO+i]=1
+}
+const despejado=(x,z)=>{const i=celda(x),j=celda(z);return i<0||j<0||i>=LADO||j>=LADO||!libre[j*LADO+i]};
+function tinta(a,b,c,canal,fuerza=255){traza.pos.push(a[0],a[1],b[0],b[1],c[0],c[1]);for(let i=0;i<3;i++)for(let k=0;k<4;k++)traza.clase.push(k===canal?fuerza:0)}
+function franja(p,ancho,canal,fuerza=255,reserva=true){
+ const w=ancho/2;
+ for(let j=1;j<p.length;j++){
+  const [x,z]=p[j-1],[u,v]=p[j],d=hypot(u-x,v-z)||.01,a=(v-z)*w/d,b=(x-u)*w/d;
+  tinta([x+a,z+b],[x-a,z-b],[u-a,v-b],canal,fuerza);tinta([x+a,z+b],[u-a,v-b],[u+a,v+b],canal,fuerza);
+  if(reserva)for(let t=0;t<=d;t+=4)ocupa(mix(x,u,t/d),mix(z,v,t/d),w+1.5)
  }
- if(type!==3)for(let side of [-1,1]){
-  let v=side*(d/2+.065);
-  for(let i=0;i<floor(w/3.2);i++){
-   let a=(i+.5)*w/floor(w/3.2)-w/2;
-   for(let j=0;j<max(1,floor(h/3));j++){
-    let door=j===0&&i===1,b=door?-.15:j*3+1.15,t=door?2.45:b+1.18;
-    quad(m(a-.59,v,b),m(a+.59,v,b),m(a+.59,v,t),m(a-.59,v,t),door?0x573623:0x49392f,6)
-   }
-  }
-  if(type)for(let a=-w/2;a<=w/2;a+=w/4)quad(m(a-.12,v,-.3),m(a+.12,v,-.3),m(a+.12,v,h),m(a-.12,v,h),0x765030,6)
-  quad(m(-w/2,v,h-.27),m(w/2,v,h-.27),m(w/2,v,h),m(-w/2,v,h),0x77543b,6)
+ for(const [x,z]of p)for(let k=0;k<8;k++)tinta([x,z],[x+w*cos(k*PI/4),z+w*sin(k*PI/4)],[x+w*cos((k+1)*PI/4),z+w*sin((k+1)*PI/4)],canal,fuerza)
+}
+function mancha(ring,canal,fuerza=255){
+ const ix=earcut(ring.flat());for(let i=0;i<ix.length;i+=3)tinta(ring[ix[i]],ring[ix[i+1]],ring[ix[i+2]],canal,fuerza)
+}
+const dentroDe=(x,z,ring)=>{let q=false;for(let i=0,j=ring.length-1;i<ring.length;j=i++){const [a,b]=ring[i],[c,d]=ring[j];if(b>z!==d>z&&x<(c-a)*(z-b)/(d-b)+a)q=!q}return q};
+// Curva suave por los puntos dados, con el paso que se pida.
+function curva(p,paso=9){
+ const o=[];
+ for(let i=1;i<p.length;i++){
+  const a=p[max(0,i-2)],b=p[i-1],c=p[i],d=p[min(p.length-1,i+1)],n=max(1,round(hypot(c[0]-b[0],c[1]-b[1])/paso));
+  for(let k=0;k<n;k++){const t=k/n,f=q=>.5*(2*b[q]+(c[q]-a[q])*t+(2*a[q]-5*b[q]+4*c[q]-d[q])*t*t+(3*b[q]-a[q]-3*c[q]+d[q])*t*t*t);o.push([f(0),f(1)])}
  }
+ o.push(p[p.length-1]);return o
 }
 function path(p,width,color,height=.41,flag=2){
  for(let j=1;j<p.length;j++){
@@ -108,7 +156,7 @@ function path(p,width,color,height=.41,flag=2){
 }
 // Hoy, dentro del levantamiento, los árboles y las calles son los del inventario.
 const levantado=(x,z)=>era===14&&x>-420&&x<415&&z>-478&&z<950;
-function tree(x,z,h=range(6,15),slim=false){if(levantado(x,z))return;trees.push(x,ground(x,z)-.3,z,h,h*range(.19,.34)*(slim?.56:1),r(),slim?1:0)}
+function tree(x,z,h=range(6,15),slim=false,especie=-1){if(levantado(x,z))return;trees.push(x,ground(x,z)-.3,z,h,0,r(),especie>=0?10+especie:slim?1:0)}
 function readFronts(records,atWall,L,H,hei,wall){
  let count=0;
  for(let j=0;j<records.length;j++){
@@ -164,64 +212,105 @@ function footprint(data){
    hei=max(3.9,min(target,era<4?6.4:era===4?7.9:era===5?9.8:era===6?11.2:era<9?14.2:80));
  }
  let H=y+hei;
+ const s_=r(),vieja=!modern,[tono,material]=vieja?techo():[roof,3],cubre=material===3?roof:tono;
+ const e=modern?0:area>900?(r()<.5?5:3):estilo(),pisos=max(1,round(hei/3)),hp=hei/pisos,code=ficha(e,pisos,s_);
+ if(e===3)wall=pick(enlucido);
  let D=ps.map(([X,Z])=>(X-x)*dz-(Z-z)*dx);
  let width=max(...D.map(abs),1);
  let rise=modern?0:min(old?4.7:5.2,width*.54);
+ if(material===9)rise=min(6,width*.8);
  if(match&&era>=9)rise=min(width*.74,max(0,match[1]-match[0]),6);
+ const cae=rise/width,F=round(100*hypot(width,rise)),sello=code-code%256;
  let top=ps.map(([X,Z],i)=>[X,Z,H+rise*(1-abs(D[i])/width)]);
- for(let j=0;j<ix.length;j+=3)tri(top[ix[j]],top[ix[j+1]],top[ix[j+2]],roof,3);
+ const falda=i=>[0,round(100*(1-abs(D[i])/width)),F,sello];
+ for(let j=0;j<ix.length;j+=3)tri(top[ix[j]],top[ix[j+1]],top[ix[j+2]],cubre,modern?0:material,modern?undefined:[falda(ix[j]),falda(ix[j+1]),falda(ix[j+2])]);
+ const canto=blend(cubre,0x3a2a1c,.5);
  for(let i=0;i<len;i++){
   let j=(i+1)%len,[a,b]=ps[i],[c,d]=ps[j];
-  let p=at(a,b,-2),q=at(c,d,-2);
-  if(abs(D[i]-D[j])>.01&&D[i]*D[j]<0){
-   let u=D[i]/(D[i]-D[j]);tri(top[i],[mix(a,c,u),mix(b,d,u),H+rise],top[j],wall)
-  }
-  quad(p,q,top[j],top[i],wall);
-  let L=hypot(c-a,d-b);
-  if(L<3||abs(x)+abs(z)>1190||modern&&L<7)continue;
+  let L=hypot(c-a,d-b);if(L<.05)continue;
+  const ya=ground(a,b)-2,yc=ground(c,d)-2,cruza=abs(D[i]-D[j])>.01&&D[i]*D[j]<0,u0=cruza?D[i]/(D[i]-D[j]):0;
+  if(modern)quad([a,b,ya],[c,d,yc],top[j],top[i],wall);
+  else lienzo([a,b],[c,d],ya,yc,top[i][2],top[j][2],y,hp,wall,code,cruza?[u0,H+rise]:null);
+  if(modern&&cruza)tri(top[i],[mix(a,c,u0),mix(b,d,u0),H+rise],top[j],wall);
   let sx=(c-a)/L,sz=(d-b)/L,face=((a-x)*sz-(b-z)*sx)>0?1:-1;
+  if(vieja&&L>1.2){
+   // Alero: la cubierta sigue medio metro fuera del muro, con su canto de madera.
+   const vuela=material===9?.75:.52,nx=sz*face,nz=-sx*face,fuera=q=>{const X=q[0]+nx*vuela,Z=q[1]+nz*vuela;return [X,Z,min(q[2],H+rise*(1-abs((X-x)*dz-(Z-z)*dx)/width))]};
+   const tramo=cruza?[top[i],[mix(a,c,u0),mix(b,d,u0),H+rise],top[j]]:[top[i],top[j]];
+   for(let k=1;k<tramo.length;k++){
+    const p=tramo[k-1],q=tramo[k],P=fuera(p),Q=fuera(q),g=material===9?-.34:-.17,z0=[0,2,F,sello];
+    quad(p,q,Q,P,cubre,material,[z0,z0,z0,z0]);quad(P,Q,off(Q,g),off(P,g),canto,7)
+   }
+  }
+  if(L<3||abs(x)+abs(z)>1190||modern&&L<7)continue;
   let atWall=(u,v,depth=.11)=>[a+sx*u+sz*depth*face,b+sz*u-sx*depth*face,v];
   const front=match?.[2][i]?.filter(compatible);
-  if(front?.length&&hei>5&&readFronts(front,atWall,L,H,hei,wall))continue;
-  let cols=min(9,max(1,floor(L/(modern?4.7:3.15))));
+  if(front?.length&&hei>5&&era>=9&&readFronts(front,atWall,L,H,hei,wall))continue;
+  if(!modern)continue;
+  let cols=min(9,max(1,floor(L/4.7)));
   for(let k=0;k<cols;k++)for(let row=0;row<min(5,floor(hei/3));row++){
    let m=L*(k+.5)/cols,hh=H-1.2-row*3.1;
-   let w=modern?1.32:.58;
-   quad(atWall(m-w,hh-1.42),atWall(m+w,hh-1.42),atWall(m+w,hh),atWall(m-w,hh),modern?0x686967:0x564437,6)
+   quad(atWall(m-1.32,hh-1.42),atWall(m+1.32,hh-1.42),atWall(m+1.32,hh),atWall(m-1.32,hh),0x686967,6)
   }
-  if(old&&L<19&&hei>6){quad(atWall(0,H-.38),atWall(L,H-.38),atWall(L,H),atWall(0,H),0x694e37,6)}
  }
- if(area>68&&!modern&&area<640&&r()<.65)box(x+dx*2,z+dz*2,H+rise-2,1.26,1.3,3.8,0xcfa986,0,7)
+ if(vieja&&area>46&&r()<.8){
+  // Chimeneas junto a la cumbre y, en las casas hondas, alguna buhardilla.
+  const n=area>420?2:1,a=Math.atan2(dz,dx);
+  for(let k=0;k<n;k++){
+   const t=(r()-.5)*min(14,sqrt(area)*.7),v=(r()-.5)*width*.7,X=x+dx*t+dz*v,Z=z+dz*t-dx*v;
+   if(!dentroDe(X,Z,ps.slice(0,len)))continue;
+   chimenea(X,Z,H+rise*(1-abs(v)/width)-.5,1.9,a)
+  }
+  if(era>=5&&material===3&&area>90&&r()<.42){
+   const t=(r()-.5)*sqrt(area)*.5,lado=r()<.5?-1:1,v=lado*width*.52,X=x+dx*t+dz*v,Z=z+dz*t-dx*v;
+   if(dentroDe(X,Z,ps.slice(0,len))){const yy=H+rise*.48-.5;box(X,Z,yy,1.5,2,1.7,wall,a);lid(X,Z,yy+1.6,2.1,2.6,.6,cubre,a+PI/2,0);const m=pt(X,Z,yy,a);quad(m(-.42,-lado*1.03,.65),m(.42,-lado*1.03,.65),m(.42,-lado*1.03,1.5),m(-.42,-lado*1.03,1.5),0x4b3a2e,6)}
+  }
+ }
 }
 function bastion(x,z,h,s=7,arch=false){
  let y=ground(x,z);
- box(x,z,y-2,s,s,h+2,0xbda381);
- box(x,z,y+h-1.25,s+.7,s+.7,1.35,0xd9bf94);
- for(let j=0;j<4;j++)for(let k=-1;k<=1;k++){let a=PI*j/2;box(x+cos(a)*(s/2-.28)+sin(a)*k*s*.39,z+sin(a)*(s/2-.28)-cos(a)*k*s*.39,y+h,1.1,1.1,1.38,0xdcc39a)}
+ box(x,z,y-2,s,s,h+2,0xbda381,0,5,0xb8a27e);
+ box(x,z,y+h-1.25,s+.7,s+.7,1.35,0xcdb58c,0,5);
+ for(let j=0;j<4;j++)for(let k=-1;k<=1;k++){let a=PI*j/2;box(x+cos(a)*(s/2-.28)+sin(a)*k*s*.39,z+sin(a)*(s/2-.28)-cos(a)*k*s*.39,y+h,1.1,1.1,1.38,0xd0b88f,0,5)}
  for(let j=0;j<4;j++){let m=pt(x,z,y,j*PI/2);quad(m(-.36,s*.5+.05,h-5),m(.36,s*.5+.05,h-5),m(.36,s*.5+.05,h-2.8),m(-.36,s*.5+.05,h-2.8),0x473e35,6)}
  if(arch)lid(x,z,y+h+1,s+1,s+1,s*.45,0x9b5438,0,.49);
 }
 function wall(points,h=8,gaps=[],towers=true){
- let distance=0,next=18;const color=0xccae84;
+ let distance=0,next=18;const color=0xccae84,hechas=new Set();
  for(let i=1;i<points.length;i++){
   let [x,z]=points[i-1],[u,v]=points[i],L=hypot(u-x,v-z),n=round(L/3.25)||1,a=Math.atan2(v-z,u-x);
+  // Las almenas miran hacia fuera, del lado contrario a la villa.
+  const fuera=(-sin(a))*((x+u)/2+14)+cos(a)*((z+v)/2+20)>0?1:-1;
   for(let j=0;j<n;j++){
    let t=(j+.5)/n,X=mix(x,u,t),Z=mix(z,v,t),Y=ground(X,Z);distance+=L/n;
-   if(gaps.some(([gx,gz])=>hypot(gx-X,gz-Z)<5))continue;
-   box(X,Z,Y-1.2,L/n+.38,2.7,h+1.2,tint(color,range(-10,6)),a,0,0xddc69f);
-   if(towers)box(X,Z,Y+h,1.72,2.65,1.15,0xdec89e,a);
-   if(distance>next&&towers){bastion(X,Z,h+3.1,6.4);next=distance+54}
+   const k=gaps.findIndex(([gx,gz])=>hypot(gx-X,gz-Z)<5.4);
+   if(k>=0){if(towers&&!hechas.has(k)){hechas.add(k);puerta(...gaps[k],a,h)}continue}
+   box(X,Z,Y-1.2,L/n+.38,2.7,h+1.2,tint(color,range(-10,6)),a,5,0xb9a581);ocupa(X,Z,4);
+   if(towers){
+    const X1=X-sin(a)*fuera*1.02,Z1=Z+cos(a)*fuera*1.02;
+    box(X1,Z1,Y+h,L/n+.38,.62,.72,0xcdb58a,a,5);box(X1,Z1,Y+h+.72,1.7,.62,1.05,0xd2bb92,a,5)
+   }
+   if(distance>next&&towers){bastion(X,Z,h+3.1,6.4);next=distance+42}
   }
  }
 }
+// Puerta de la cerca: dos cubos, el paso en arco y las hojas de madera abiertas.
+function puerta(x,z,a,h){
+ const y=ground(x,z),m=pt(x,z,y,a);
+ for(const u of [-6.1,6.1]){const [X,Z]=m(u,0);bastion(X,Z,h+3.6,5.8)}
+ box(x,z,y+4.6,7,3.2,h-3.4,0xc9ae84,a,5);
+ for(const u of [-2.9,2.9])box(...m(u,0,-1.5),1.3,3.2,6.4,0xc3a77d,a,5);
+ for(let k=-1;k<=1;k++)box(...m(k*2.2,1.3,h+1.2),1.3,.6,1.1,0xd2bb92,a,5);
+ for(const o of [-1,1])box(...m(o*2.15,-2.3,0),.22,2.1,4.2,0x5c422c,a,7)
+}
 function church(x,z,ang,s=1,steeple=true,kind=1){
  let y=ground(x,z)+1,wp=pt(x,z,y,ang),m=(u,v,h=0)=>wp(u*s,v*s,h*s);
- function piece(u,v,w,d,h,base=-5,c=0xdfc79e){box(...m(u,v,base),w*s,d*s,(h-base)*s,c,ang)}
- function roof(u,v,h,w,d,r,hip=.12){lid(...m(u,v,h),w*s,d*s,r*s,0x9a4933,ang,hip)}
+ function piece(u,v,w,d,h,base=-5,c=0xdfc79e){box(...m(u,v,base),w*s,d*s,(h-base)*s,c,ang,5)}
+ function roof(u,v,h,w,d,r,hip=.12){lid(...m(u,v,h),w*s,d*s,r*s,0xa85a3c,ang,hip)}
  piece(0,0,54,30,14);roof(0,0,14,57,32,5);piece(0,0,54,15.2,23);
  roof(0,0,23,56,17.4,8,.025);piece(10,0,13,39,20);roof(10,0,20,15,42,6,.45);
- disk(...m(24,0,-4),11*s,11*s,24*s,0xe3c69d,10);
- disk(...m(24,0,20),12*s,0,8*s,0xa65439,10);
+ disk(...m(24,0,-4),11*s,11*s,24*s,0xe3c69d,10,5);
+ disk(...m(24,0,20),12*s,0,8*s,0xa65439,10,3);
  for(let u=-24;u<25;u+=6)for(let side of [-1,1]){
   piece(u,15.2*side,1.65,4,14,-4,0xba9a74);
   piece(u,7.8*side,1.2,1.5,23,13,0xc6aa85);
@@ -241,69 +330,114 @@ function church(x,z,ang,s=1,steeple=true,kind=1){
  }}
  if(steeple){
   disk(...m(-23,v,h+1),7.6*s,4.2*s,5*s,0x545c5a);
-  disk(...m(-23,v,h+6),4.4*s,4.1*s,5*s,0xccae89);
+  disk(...m(-23,v,h+6),4.4*s,4.1*s,5*s,0xccae89,8,5);
   disk(...m(-23,v,h+11),5*s,.0,13*s,0x495552);
   piece(-23,v,.5,.5,h+26,h+22,0x4c4941)
  }else roof(-23,v,h+.85,13,13,7,.48);
 }
 export const river=[[-850,1600],[-580,1030],[-407,690],[-316,514],[-259,347],[-219,235],[-233,139],[-245,87],[-229,8],[-226,-111],[-190,-234],[-171,-322],[-201,-423],[-298,-635],[-277,-812],[-349,-1080],[-371,-1850],[-685,-2450]];
-const roadsOut=[[[15,159],[-68,256],[-130,320],[-232,363],[-480,476],[-980,675],[-2450,1200]],[[-60,-182],[-72,-329],[-99,-488],[-210,-765],[-470,-1360],[-630,-2550]],[[20,-179],[111,-264],[253,-399],[572,-647],[1540,-1254]],[[54,169],[161,227],[500,274],[1100,402],[2340,800]],[[-73,0],[-206,-11],[-364,-51],[-817,-163],[-1540,-311]],[[-173,337],[-185,569],[-245,960],[-173,1357],[-344,2100]]];
-function fields(){
- seed=34;
- if(era<10){
-  seed=192;
-  for(let j=-10;j<=10;j++)for(let i=-14;i<=14;i++){
-   let x=i*118+sin(j*3)*38,z=j*105+sin(i*2)*22;
-   let hx=x-.17*z,hz=.17*x+z;
-   let skip=(hx/(era<3?158:era<7?330:425))**2+((hz+25)/(era<3?280:410))**2<1.12||abs(hx+245)<58&&abs(hz)<470;
-   let w=range(62,115),d=range(50,91),k=pick([0xc3b061,0xb6b46a,0xb4a161,0xcfb471,0x829958,0x9ea961,0xa99a56,0xbe9a65]),ridges=floor(range(5,15));
-   if(skip||r()>.72||era>=7&&hz>210&&hz<934&&abs(hx)<450||era>=9&&hz<100&&abs(hx)<530&&hz>-515)continue;
-   let n=abs(hz)+abs(hx)<1160?ridges:2;
-   for(let q=0;q<n;q++){
-    let f=(a,b)=>{let u=hx+a*w-.17*b*d,v=hz+.17*a*w+b*d;return at(u,v,.44)};
-    let u=q/n-.5,v=(q+1)/n-.5;
-    for(let b=-.5;b<.48;b+=.25)quad(f(u,b),f(v,b),f(v,b+.25),f(u,b+.25),tint(k,(q%2?2:-2)+range(-1,1)),1)
-   }
-  }
-  for(let i=0;i<roadsOut.length;i++){if(era>=8&&i===5||era===0&&i!==0&&i!==1)continue;path(roadsOut[i],era<2?3.5:6,0xe3c691,era<2?.48:1)}
-  if(era<9){path(river,14,0x829656,1.11);path(river,8,0x67989a,1.26,8);for(let [x,z,a] of [[-229,-16,.18],[-257,375,-.39]])box(x,z,ground(x,z)+1,19,7,1.3,0x946849,a);}
+// Salidas de la villa hasta enlazar con los caminos reales, que vienen calcados del vuelo de 1956-57 (campo.bin).
+const salidas=[[[15,159],[-40,232],[-98,348]],[[20,-179],[52,-268],[84,-353]],[[-60,-182],[-46,-290],[-6,-384]],[[20,-179],[36,-290],[34,-383]],[[54,169],[140,206],[222,219]],[[-68,256],[-118,368]]];
+const poniente=[[-73,0],[-206,-11],[-364,-51],[-817,-163],[-1540,-311],[-2600,-560]];
+function cauce(){
+ const p=curva(river,8).map(([x,z],i)=>[x+4.5*sin(i*.35)+3*sin(i*.83+1),z]);
+ return era<9?[p]:[p.filter(q=>q[1]>560),p.filter(q=>q[1]<-470)]
+}
+// Monte y pasto de cada época: la parte de la Llanada que cubrían, de más a menos. La forma de las manchas es una estimación.
+const MONTE=[.52,.44,.36,.33,.27,.18,.12,.06,.045,.03],PASTO=[.80,.70,.60,.55,.45,.35,.27,.21,.17,.15],LM=256;
+const dado=(i,j,s)=>{let h=Math.imul(i,374761393)+Math.imul(j,668265263)+Math.imul(s,1274126177);h=Math.imul(h^h>>>13,1274126177);return ((h^h>>>16)>>>0)/4294967296};
+const onda=(x,z,s)=>{const i=floor(x),j=floor(z);let u=x-i,v=z-j;u=u*u*(3-2*u);v=v*v*(3-2*v);return mix(mix(dado(i,j,s),dado(i+1,j,s),u),mix(dado(i,j+1,s),dado(i+1,j+1,s),u),v)};
+let manchas=null;
+function campos(){
+ const una=(s,lado)=>{const a=new Float32Array(LM*LM);for(let j=0,k=0;j<LM;j++)for(let i=0;i<LM;i++,k++){const x=(i+.5)*12000/LM/lado,z=(j+.5)*12000/LM/lado;a[k]=.55*onda(x,z,s)+.28*onda(x*2.3,z*2.3,s+1)+.17*onda(x*5.1,z*5.1,s+2)}return {a,orden:Float32Array.from(a).sort()}};
+ return manchas??=[una(11,760),una(41,520)]
+}
+function monte(){
+ const e=min(era,9),[a,b]=campos(),out=new Uint8Array(LM*LM*2);
+ const corte=(q,f)=>q.orden[floor((1-f)*(LM*LM-1))],ca=corte(a,MONTE[e]),cb=corte(b,PASTO[e]),cerca=era<3?150:era<7?380:620;
+ for(let j=0,k=0;j<LM;j++)for(let i=0;i<LM;i++,k++){
+  const x=(i+.5)*12000/LM-6000,z=(j+.5)*12000/LM-6000,d=hypot(x+14,z*.72+15),villa=(1-sat((d-cerca)/420))*.16;
+  out[k*2]=255*sat(.5+(a.a[k]-ca-villa)*4);out[k*2+1]=255*sat(.5+(b.a[k]-cb-(era>2?villa*.5:0))*4)
  }
- seed=218;
+ return out
+}
+function fields(){
+ // Caminos: primero los reales y luego las calles de la época, que ya vienen fechadas.
+ if(era<10){
+  const [burgos,francia,bilbao,gamarra,salvatierra,subijana]=campo.caminos,de=[burgos,francia,bilbao,gamarra,salvatierra,subijana];
+  salidas.forEach((p,i)=>{
+   if(era===0&&i!==0&&i!==2&&i!==4||era<4&&i===5||era<3&&i===3)return;
+   franja(curva(p,7),era<2?3:i<3||i===4?6.5:4.5,0,era<2?205:255);if(de[i])franja(curva(de[i],18),era<2?3.4:i<3||i===4?7:4.5,0,era<2?200:255)
+  });
+  if(era>0)franja(curva(poniente,14),era<3?3:4.2,0,era<3?205:245);
+  for(const p of cauce())if(p.length>1){franja(p,era<9?8.5:7,3);}
+  if(era<9)for(let [x,z,a] of [[-229,-16,.18],[-257,375,-.39]]){out=solids;const y=ground(x,z)+1.1;box(x,z,y-1.6,21,6.4,2,0xb7a07a,a,5,0xa8926c);for(const o of [-3,3]){const m=pt(x,z,y,a);box(...m(0,o,.4),21,.5,.75,0xc2ab84,a,5)}out=flats}
+ }
  for(let [age,w,p] of G.R){
   if(age>era||era===1&&age===1)continue;
   if(era>=10&&w<4&&age>7||p.every(([x,z])=>levantado(x,z)))continue;
-  path(p,w*(era<8?.94:1.04),age<8?0xebd4ac:era>=11?0x9e9c92:0xd9c498,.76);
+  franja(p,w*(era<8?.94:1.04),0)
  }
+ if(era>=2){
+  // Suelo de la villa: la cumbre dentro de la primera muralla y, desde 1256, los barrios bajos hasta la segunda cerca.
+  mancha(muralla.map(p=>aAtlas(...p)),1,era<4?150:235);
+  if(era>=4)mancha(cerca2(),1,era<6?170:215);else if(era===3)mancha([...G.west.slice(0,8),[-40,150],[-60,-150]],1,150)
+ }
+ huertas();
  if(era>=9){
   evidence=1;let track=[[-2000,511],[-1179,698],[-750,742],[-228,826],[260,885],[740,912],[1291,780],[2250,400]];
-  path(track,22,0x907e68,1.2);for(let i of [-6,-3,3,6])path(track.map(([x,z])=>[x,z+i]),1.06,0x413b35,1.5);
-  out=solids;station();out=flats;
+  franja(track,17,1);path(track,9,0x857a6a,1.1);for(let i of [-6,-3,3,6])path(track.map(([x,z])=>[x,z+i]),1.06,0x413b35,1.4);
+  out=solids;station();out=flats;evidence=0
+ }
+}
+const cerca2=()=>[...G.west.slice(0,8),[28,197],[119,198],[246,212],[253,118],[211,-31],[153,-194],[70,-275],[-38,-305],[-82,-306]];
+// Huertas y frutales pegados a la cerca. Su reparto es una estimación.
+function huertas(){
+ if(era<2||era>9)return;
+ seed=6151;
+ const dentro=era<3?muralla.map(p=>aAtlas(...p)):cerca2(),n=[0,0,15,22,34,46,58,74,84,64][era];
+ for(let i=0,k=0;i<n*9&&k<n;i++){
+  const a=r()*2*PI,f=range(1.06,era<4?1.7:1.62),x=-14+cos(a)*(era<3?150:300)*f,z=-20+sin(a)*(era<3?265:345)*f*(sin(a)>0&&era>=7?1.35:1);
+  const w=range(16,34),d=range(20,46),g=a+range(-.15,.15),m=pt(x,z,0,g),e=[m(-w/2,-d/2),m(w/2,-d/2),m(w/2,d/2),m(-w/2,d/2)].map(p=>[p[0],p[1]]);
+  if([...e,[x,z]].some(p=>!despejado(...p)||dentroDe(...p,dentro)))continue;
+  k++;mancha(e,2);
+  // Tapia o seto y algún frutal.
+  const tapia=r()<.45;
+  for(let q=0;q<4;q++){
+   const [A,B]=e[q],[C,D]=e[(q+1)%4],L=hypot(C-A,D-B),h=Math.atan2(D-B,C-A);
+   if(tapia){const t=ceil(L/7);for(let j=0;j<t;j++){const X=mix(A,C,(j+.5)/t),Z=mix(B,D,(j+.5)/t);out=solids;box(X,Z,ground(X,Z)-.6,L/t+.1,.5,2,0xb8a07a,h,5);out=flats}}
+   else for(let j=2;j<L;j+=range(3,5.5))tree(mix(A,C,j/L),mix(B,D,j/L),range(1.7,3.2),false,6)
+  }
+  for(let q=0;q<3+r()*5;q++){const p=m(range(-.42,.42)*w,range(-.42,.42)*d);tree(p[0],p[1],range(3.4,6),false,5)}
+  for(let q=-d/2;q<=d/2;q+=4)for(let u=-w/2;u<=w/2;u+=4){const p=m(u,q);ocupa(p[0],p[1])}
  }
 }
 function landscape(){
  seed=872;
- const groups=era<10?154:30;
- for(let i=0;i<groups;i++){
-  let x=range(-1210,1210),z=range(-1160,1270);
-  let clear=(x/(era<2?118:era===2?156:era<7?295:437))**2+((z+31)/(era<2?244:era<3?305:era<7?389:468))**2<1.04;
-  if(clear||era>=7&&z>190&&z<995&&abs(x)<455||era>=10)continue;
-  for(let k=0;k<11;k++)tree(x+range(-44,44),z+range(-42,42),range(7,21));
- }
- if(era<9){
-  seed=884;for(let i=1;i<river.length;i++)for(let j=0;j<20;j++){
-   let t=r(),side=pick([-1,1]),xx=mix(river[i-1][0],river[i][0],t)+side*range(7,16),zz=mix(river[i-1][1],river[i][1],t);
-   if(abs(zz+16)>8&&abs(zz-375)>8)tree(xx,zz,range(5,16),r()<.32)
+ if(era<10&&!conFoto){
+  // Árboles sueltos y setos del vuelo de 1956-57, y monte por donde aún no había labor.
+  const {arboles:a}=campo,m=monte(),lee=(x,z)=>{const i=min(LM-1,max(0,floor((x+6000)/12000*LM))),j=min(LM-1,max(0,floor((z+6000)/12000*LM)));return m[(j*LM+i)*2]/255};
+  for(let i=0;i<a.length;i+=3){
+   const x=a[i],z=a[i+1],d=hypot(x,z);if(!despejado(x,z)||d>3600&&r()<.55)continue;
+   tree(x,z,range(5.5,12.5)*(1.12-a[i+2]*.25),false,pick([0,0,0,2,1,6,4]))
   }
-  seed=123;
-  for(let i=0;i<530;i++){
-   let a=r()*PI*2,d=range(1,2.1),x=cos(a)*d*163,z=sin(a)*d*272-45;
-   if(era>=3&&(x<0||era>=4)&&((x/295)**2+((z+28)/389)**2<1.05)||era>=7)continue;
-   if(era<=2||r()<.39)tree(x,z,range(5,13))
+  let x,z,p;
+  const especies=[0,0,0,1,1,2,0,6];
+  for(const [r0,r1,paso] of [[0,620,9.5],[620,1300,14],[1300,2700,24]])for(let j=-ceil(r1/paso);j<=r1/paso;j++)for(let i=-ceil(r1/paso);i<=r1/paso;i++){
+   x=(i+r()*.9)*paso-14;z=(j+r()*.9)*paso-20;p=r();const d=hypot(x+14,z+20);if(d<r0||d>=r1)continue;
+   const q=lee(x,z)+(onda(x*.021,z*.021,77)-.5)*.36;
+   if(q>.47+p*.22&&despejado(x,z))tree(x,z,range(8,17)*(paso>20?1.25:1),false,pick(especies));
+   else if(p<(era<4?.035:.016)&&despejado(x,z))tree(x,z,range(3,11),false,pick([0,6,6,5]))
+  }
+  // Ribera: alisos y sauces, y chopos cuando se plantaron.
+  seed=884;for(const c of cauce())for(let i=1;i<c.length;i++){
+   if(r()<.42)continue;const lado=pick([-1,1]),[X,Z]=c[i],x=X+lado*range(6.5,13),z=Z+range(-4,4);
+   if(abs(Z+16)>9&&abs(Z-375)>9&&!dentroDe(x,z,cerca2()))tree(x,z,range(5,14),false,r()<.18&&era>5?3:r()<.7?4:6)
   }
  }
  if(era>=8){
-  seed=177;for(let i=0;i<130;i++){let a=range(0,6.28),d=sqrt(r());let x=-335+cos(a)*95*d,z=514+sin(a)*88*d,h=range(8,19);
-   if(era<9||hypot(x+323,z-512)>15)tree(x,z,h)}
+  seed=177;for(let i=0;i<170;i++){let a=range(0,6.28),d=sqrt(r());let x=-335+cos(a)*95*d,z=514+sin(a)*88*d,h=range(9,19);
+   if(era<9||hypot(x+323,z-512)>15)tree(x,z,h,false,pick([7,7,1,4,2]))}
   for(let i=0;i<30;i++)for(let side of [-1,1])tree(-424-i*8+side*11,562+i*12,range(12,21),true)
  }
  if(era>=10){
@@ -312,7 +446,7 @@ function landscape(){
    for(let i=1;i<p.length;i++){
     let [x,z]=p[i-1],[u,v]=p[i],d=hypot(u-x,v-z);
     if(abs(x)+abs(z)>2100)continue;
-    for(let j=6;j<d;j+=18)tree(mix(x,u,j/d)+(v-z)/d*w/2,mix(z,v,j/d)-(u-x)/d*w/2,range(7,13))
+    for(let j=6;j<d;j+=18)tree(mix(x,u,j/d)+(v-z)/d*w/2,mix(z,v,j/d)-(u-x)/d*w/2,range(7,13),false,pick([7,1]))
    }
   }
  }
@@ -320,53 +454,47 @@ function landscape(){
 function village(){
  seed=423;
  if(era===0){
-  path([[-60,-182],[-53,-161],[-36,-127],[-14,-24],[0,102],[15,164]],3,0xd1ae75,1.4);
-  path([[-61,-143],[-30,-149],[12,-157],[25,-172],[19,-201]],3,0xd1aa6d,1.4);
+  franja(curva([[-60,-182],[-53,-161],[-36,-127],[-14,-24],[0,102],[15,164]],6),3.2,0,235);
+  franja(curva([[-61,-143],[-30,-149],[12,-157],[25,-172],[19,-201]],6),2.6,0,225);
   for(let [x,z,w,d,a] of [[-12,-181,25,9,-.28],[-50,-177,11,7,-.2],[15,-207,14,7,.2],[-61,-143,14,7,.5],[-5,-140,12,8,.28],[-21,-110,16,8,-.4],[-44,-225,13,7,.15],[16,-110,11,6,.4],[-56,-92,9,7,.22],[-13,-60,12,6,.7],[-47,-51,14,7,-.2],[7,-85,8,6,.43]]){
-   home(x,z,ground(x,z),w,d,3.8,a,pick([0xa17440,0xb48749,0x946535,0xbd954e]),0xb99363,1);
+   home(x,z,ground(x,z),w,d,3.8,a,pick([0x937a55,0x9f8860,0x8a7352,0xa48f68]),0xb99363,1);
    let m=pt(x,z,0,a);
    for(let i of [-1,1]){
     let p=m(i*(w/2+2),d/2+3);for(let j=0;j<=6;j++){
       const [u,v]=m(i*(w/2+2),.5+j*(d+5)/6)
-      box(u,v,ground(u,v)-.35,.2,.2,1.86,0x6c4123,a)
+      box(u,v,ground(u,v)-.35,.2,.2,1.86,0x6c4123,a,7)
     }
-    for(const dy of [.59,1.12])box(p[0],p[1],ground(p[0],p[1])+dy,.14,d+5,.16,0x916542,a)
+    for(const dy of [.59,1.12])box(p[0],p[1],ground(p[0],p[1])+dy,.14,d+5,.16,0x916542,a,7)
    }
    for(let j=0;j<4;j++){let p=m(range(-w/2,w/2),-d/2-3);disk(...at(p[0],p[1],-.2),.9,.65,1.5,0xa27b4c)}
   }
   for(let [x,z,a] of [[-80,-203,.15],[35,-106,.36],[-34,-70,-.34],[3,-229,-.42],[8,-117,.35]]){
     let m=pt(x,z,0,a);
-    for(let i=0;i<10;i++){
-     let u=i*1.14-5.7,p=m(u,0);
-     path([m(u,-6),m(u,6)],1.04,pick([0x9b733e,0x93973d,0x7c9137,0xa38150]),.43)
-    }
-    for(let i of [-1,1]){for(let k=-6;k<=6;k+=3){let [u,v]=m(i*6,k);box(u,v,ground(u,v)-.2,.27,.27,1.8,0x644933,a)}
-     let [u,v]=m(i*6,0);box(u,v,ground(u,v)+1,.16,12,.23,0x705038,a)}
+    mancha([m(-6,-6),m(6,-6),m(6,6),m(-6,6)].map(p=>[p[0],p[1]]),2);
+    for(let i of [-1,1]){for(let k=-6;k<=6;k+=3){let [u,v]=m(i*6,k);box(u,v,ground(u,v)-.2,.27,.27,1.8,0x644933,a,7)}
+     let [u,v]=m(i*6,0);box(u,v,ground(u,v)+1,.16,12,.23,0x705038,a,7)}
    }
    for(let [x,z] of [[-68,-177],[6,-192],[-30,-126],[25,-118],[-28,-39],[9,-79],[-40,-238],[-66,-130]]){
-    for(let i=0;i<4;i++)tree(x+range(-5,5),z+range(-5,5),range(2,7));
-    disk(...at(x+4,z+3,0),2.6,1.3,2.4,0xc79955,10);disk(...at(x+4,z+3,2.4),1.35,0,1.3,0xcc9e52,10)
+    for(let i=0;i<4;i++)tree(x+range(-5,5),z+range(-5,5),range(2.5,6),false,5);
+    disk(...at(x+4,z+3,0),2.6,1.3,2.4,0xb89458,10,9);disk(...at(x+4,z+3,2.4),1.35,0,1.3,0xb89458,10,9)
    }
    for(let i=0;i<36;i++){let a=r()*6.28;tree(-25+cos(a)*96,-131+sin(a)*143,range(6,14))}
  }else{
-  for(let p of [[[-61,-239],[-45,-145],[-59,-67],[-47,65],[-15,143]],[[-33,-165],[-16,-30],[-5,84],[11,144]],[[-1,-148],[23,3],[41,98],[13,151]]])path(p,4,0xdab574,.8);
+  for(let p of [[[-61,-239],[-45,-145],[-59,-67],[-47,65],[-15,143]],[[-33,-165],[-16,-30],[-5,84],[11,144]],[[-1,-148],[23,3],[41,98],[13,151]]])franja(curva(p,7),4,0,245);
   for(let z=-203;z<=114;z+=19)for(let [x,k] of [[-66,.04],[-39,.13],[-6,.15],[32,.17]]){
    if(r()<.38||z<-145&&x>0||z>47&&x<-35)continue;
    x+=z*k+range(-2,2);
-   home(x,z,ground(x,z),range(10,14),range(6,9),range(4,6),PI*.5-.16,pick([0x96673b,0xb58142,0xa77b46]),pick(stone),1)
+   home(x,z,ground(x,z),range(10,14),range(6,9),range(4,6),PI*.5-.16,pick([0x937a55,0x9f8860,0x8a7352]),pick(stone),1)
    // Huertos y frutales interpretativos, con una semilla distinta de la de las casas.
    const saved=seed
    seed=5231+Math.floor(x*19+z*11)
    const m=pt(x,z,0,PI*.5-.16)
    const lado=x<-50||x>-22&&x<15?1:-1
-   for(let j=0;j<7;j++){
-    const u=j*1.12-3.4
-    path([m(u,6*lado),m(u,13*lado)],.94,pick([0x728442,0x9b733e,0x93973d,0xa38150]),.51)
-   }
+   mancha([m(-5,6*lado),m(5,6*lado),m(5,14*lado),m(-5,14*lado)].map(p=>[p[0],p[1]]),2)
    for(const u of [-5,5]){
     const [a,b]=m(u,11*lado)
-    tree(a,b,range(3.2,6))
-    box(a,b,ground(a,b)+.51,.18,6,.37,0x856041,PI*.5-.16)
+    tree(a,b,range(3.2,6),false,5)
+    box(a,b,ground(a,b)+.51,.18,6,.37,0x856041,PI*.5-.16,7)
    }
    seed=saved
   }
@@ -388,7 +516,7 @@ function landmarks(){
   if(!models.has('miguel'))church(-44,189,.16,.84,era>=7,2);
   if(!models.has('pedro'))church(-208,89,-.14,.84,era>=7,2)
  }
- if(era<6){bastion(62,145,17,14,true);bastion(46,156,11,10);box(56,153,ground(56,153)-5,28,21,14,0xc7ab85,-.43)}
+ if(era<6){bastion(62,145,17,14,true);bastion(46,156,11,10);box(56,153,ground(56,153)-5,28,21,14,0xc7ab85,-.43,5,0xb39d79)}
  else if(!models.has('vicente'))church(67,154,-.4,.74,false,2);
  if(era>=4&&era<=9){
   for(let [x,z,ang] of [[155,246,.11],[-155,-311,.42]]){
@@ -515,17 +643,32 @@ function infill(){
 }
 // Con ortofoto, el viario ya está en la imagen y no se dibuja encima.
 export function epoca(n,foto){
- era=n;year=anios[n];seed=1;evidence=0;
- flats=layer();solids=layer();trees=[];
- out=flats;if(!foto)fields();
- out=solids;if(foto){evidence=1;station()}
- evidence=0;landscape();
+ era=n;year=anios[n];seed=1;evidence=0;conFoto=foto;
+ flats=layer();solids=layer();trees=[];traza={pos:[],clase:[]};libre=new Uint8Array(LADO*LADO);
+ out=solids;
  for(const b of G.B)footprint(b);
+ // Los árboles y las huertas se apartan de las casas ya puestas.
+ for(const [born,,,,,ps,len] of G.B)if(born<=n&&!(n===2&&abs(ps[0][0]+16-.12*ps[0][1])>65)){
+  let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(let i=0;i<len;i++){const [x,z]=ps[i];x0=min(x0,x);x1=max(x1,x);z0=min(z0,z);z1=max(z1,z)}
+  if(x1-x0<90&&z1-z0<90)for(let x=x0-2;x<=x1+2;x+=4)for(let z=z0-2;z<=z1+2;z+=4)ocupa(x,z)
+ }
  evidence=0;seed=71;
  if(n>=2&&n<=6)infill();
  landmarks();lifeInSquares();
- return {flats:flats.done(),solids:solids.done(),trees:new Float32Array(trees)}
+ out=flats;evidence=0;if(!foto)fields();
+ out=solids;if(foto){evidence=1;station()}
+ evidence=0;landscape();
+ const marco=n<2?[-20,-60,330]:n<7?[-14,-20,470]:n<9?[-14,60,560]:[-14,180,820];
+ return {flats:flats.done(),solids:solids.done(),trees:new Float32Array(trees),traza:{planta:Float32Array.from(traza.pos),clase:Uint8Array.from(traza.clase)},monte:monte(),marco}
 }
-export function preparar(data){({grid,relief,catastro,streetBlocks,G}=data)}
+export function preparar(data){
+ ({grid,relief,catastro,streetBlocks,G}=data);
+ if(!data.campo)return;
+ // campo.bin: caminos y árboles en metros; aquí se pasan al encuadre del atlas.
+ const b=data.campo,n=new DataView(b).getUint32(0,true),{n:total,caminos}=JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,n)));
+ const xz=new Int16Array(b,4+n,total*2),tono=new Uint8Array(b,4+n+total*4,total),a=new Float32Array(total*3);
+ for(let i=0;i<total;i++){const [x,z]=aAtlas(xz[i*2],xz[i*2+1]);a[i*3]=x;a[i*3+1]=z;a[i*3+2]=tono[i]/88}
+ campo={arboles:a,caminos:caminos.map(c=>{const p=[];for(let i=0;i<c.length;i+=2)p.push(aAtlas(c[i],c[i+1]));return p})}
+}
 export function conModelos(ids){models=new Set(ids)}
 export {ground};
