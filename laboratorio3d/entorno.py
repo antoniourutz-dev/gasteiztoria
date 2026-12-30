@@ -27,10 +27,10 @@ from scipy import ndimage
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
 
+from columnas import LADO, USOS, empaquetar
+
 X, Y, Z = 526750, 4743800, 510
-LADO = 700
 HERE = Path(__file__).resolve().parent
-USOS = ['', 'residential', 'publicServices', 'industrial', 'office', 'trade', 'ancillary', 'agriculture']
 
 
 def catastro(path):
@@ -257,26 +257,8 @@ def main():
     count = Counter(r if isinstance(r, str) else ['estimados', 'LiDAR 2012', 'malla 2026'][r[7]] for r in found)
     rows = [r for r in found if not isinstance(r, str)]
     rows.sort(key=lambda r: r[:3])
-    solids = [p for r in rows for p in r[8]]
-    points = [q for p in solids for q in p[3]]
-    col = lambda rows, k, kind: np.array([r[k] for r in rows], kind).tobytes()
-    first = np.array([p[0] for p in points], 'i4')
-    delta = np.concatenate([np.diff(p, axis=0) for p in points]).astype('i2')
-    # Los bytes bajos y altos van separados: así comprimen mejor.
-    split_bytes = lambda a: a.astype('<i2').view('u1').reshape(-1, 2).T.tobytes()
-    head = dict(n=len(rows), cuerpos=len(solids), anillos=len(points), puntos=int(sum(map(len, points))), lado=LADO,
-                refs=[r[2] for r in rows])
-    text = json.dumps(head, separators=(',', ':')).encode()
-    text += b' ' * (-(len(text) + 4) % 4)
-    raw = b''.join([len(text).to_bytes(4, 'little'), text, first.tobytes(),
-                    # Por edificio y, después, por cuerpo.
-                    col(rows, 6, '<i2'), col(rows, 3, '<i2'), col(solids, 0, '<i2'), col(solids, 2, '<i2'),
-                    np.array([len(p) for p in points], '<u2').tobytes(),
-                    col(rows, 4, 'u1'), col(rows, 5, 'u1'), col(rows, 7, 'u1'), np.array([len(r[8]) for r in rows], 'u1').tobytes(),
-                    col(solids, 1, 'u1'), np.array([len(p[3]) for p in solids], 'u1').tobytes(),
-                    split_bytes(delta[:, 0]), split_bytes(delta[:, 1])])
-    (HERE / 'entorno.bin').write_bytes(zlib.compress(raw, 9))
-    print(len(rows), len(solids), dict(count), head['puntos'], len(raw), (HERE / 'entorno.bin').stat().st_size)
+    (HERE / 'entorno.bin').write_bytes(empaquetar(rows))
+    print(len(rows), dict(count), (HERE / 'entorno.bin').stat().st_size)
 
 
 if __name__ == '__main__':

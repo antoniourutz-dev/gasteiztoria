@@ -1,14 +1,14 @@
 // Malla fotogramétrica de Vitoria-Gasteiz (vuelo de 2026, geoEuskadi). El nivel que cubre toda la ciudad (L6), el siguiente en la
 // parte edificada (L4) y el del centro (L3) viajan con la web, comprimidos. Lo más fino, y las afueras, se piden al servicio
 // público del Gobierno Vasco. Si no responde, queda lo propio.
-// En las épocas anteriores solo se dibuja lo que cae sobre un edificio que ya existía: lo decide la huella del catastro.
+// Solo se ve en la época actual: las anteriores se dibujan con los edificios de su año.
 import * as T from 'three'
 import {KTX2Loader} from 'three/addons/loaders/KTX2Loader.js'
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js'
 import {unzlibSync} from 'fflate'
 import {aAtlas,matriz} from './marco.mjs'
 import {leer,movil,soltar,uniformes} from './nucleo.mjs'
-import {HUELLA} from './tapiz.mjs'
+import {AIRE_PARS,NIEBLA,piel} from './piel.mjs'
 
 const {abs,hypot,max,min,tan,PI}=Math
 const ERROR={6:22,4:7.1,3:3.55,2:1.77,1:.89,0:.44}
@@ -17,31 +17,28 @@ const MEMORIA=(movil?72:420)*2**20
 // El servicio público responde de seis en seis; la web propia, todo a la vez por la misma conexión.
 const A_LA_VEZ=movil?4:7,PROPIAS=movil?6:14
 
-function material(map,huella){
+function material(map){
   const mat=new T.MeshLambertMaterial({map,side:T.DoubleSide,flatShading:true})
   mat.onBeforeCompile=s=>{
-    Object.assign(s.uniforms,{lamparas:uniformes.lamparas},huella)
+    Object.assign(s.uniforms,piel,{lamparas:uniformes.lamparas})
     s.vertexShader='varying vec3 vMundo;\n'+s.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nvMundo=(modelMatrix*vec4(transformed,1.)).xyz;')
-    s.fragmentShader='varying vec3 vMundo; uniform float lamparas;\n'+HUELLA+s.fragmentShader
-      .replace('#include <clipping_planes_fragment>',`#include <clipping_planes_fragment>
-        // Al recortar, el tejado llega al alero y la fachada admite más holgura que el suelo.
-        float llano=abs(normalize(cross(dFdx(vMundo),dFdy(vMundo))).y);
-        vec3 casa=huella(vMundo.xz,mix(1.3,.35,smoothstep(.45,.8,llano)));
-        // Lo que sobresale por encima es la medianera de un edificio posterior.
-        if(recorte>.5&&(casa.x<.5||vMundo.y>casa.z*140.-17.5))discard;`)
+    s.fragmentShader='varying vec3 vMundo; uniform float lamparas;\n'+AIRE_PARS+s.fragmentShader
       .replace('#include <opaque_fragment>',`
         // La foto ya trae su propia luz: el sol del reloj la modula sin borrarla.
         vec3 l=(reflectedLight.directDiffuse+reflectedLight.indirectDiffuse)/max(diffuseColor.rgb,vec3(.004));
         float noche=clamp(lamparas,0.,1.),tono=dot(diffuseColor.rgb,vec3(.3,.59,.11));
-        vec3 base=mix(diffuseColor.rgb,vec3(tono),vieja);
+        // Algo más de contraste y de color que el vuelo, que se publicó muy plano.
+        vec3 base=mix(vec3(tono),diffuseColor.rgb,1.30)*mix(vec3(1.04,1.,.95),vec3(1.),smoothstep(.0,.5,tono));
+        base=max(vec3(0.),base)*mix(.80,1.28,smoothstep(.015,.32,tono));
         outgoingLight=base*mix(mix(vec3(1.),vec3(.2,.24,.4),noche),l,.62);
         // De noche se encienden parte de los huecos oscuros de las fachadas.
         vec3 cara=inverseTransformDirection(normal,viewMatrix);
         float hueco=smoothstep(.035,.012,tono)*step(abs(cara.y),.35);
         vec3 c=floor(vMundo/vec3(3.1,3.,3.1));
         outgoingLight+=vec3(1.,.58,.22)*hueco*noche*step(fract(sin(dot(c,vec3(12.99,78.23,37.72)))*43758.5),.45)*.9;
-        outgoingLight=mix(outgoingLight,vec3(.03,.42,.38),casa.y*.55);
+        outgoingLight=conAire(outgoingLight,vMundo);
         #include <opaque_fragment>`)
+      .replace('#include <fog_fragment>',NIEBLA)
   }
   mat.customProgramCacheKey=()=>'gt-foto3d'
   return mat
@@ -52,7 +49,6 @@ export async function foto3d({scene,renderer,base,aviso}){
   const grupo=new T.Group();grupo.matrixAutoUpdate=false;grupo.matrix.fromArray(matriz);scene.add(grupo)
   const tabla=await leer(base,'fotogrametria.json','json')
   const ktx=new KTX2Loader().setTranscoderPath(base).setWorkerLimit(movil?1:3).detectSupport(renderer)
-  const huella={huella0:{value:null},huella1:{value:null},huella2:{value:null},marcoH:{value:[new T.Vector3(),new T.Vector3(),new T.Vector3()]},recorte:{value:0},vieja:{value:0}}
   const raices=[],nodos=tabla.rutas.map((ruta,i)=>{
     const o=tabla.origen.slice(i*3,i*3+3).map(v=>v/10),[x,y,z,a,b,c]=tabla.caja.slice(i*6,i*6+6).map(v=>v/10)
     return nodo(ruta,o,[x,y,z],[a,b,c])
@@ -99,7 +95,7 @@ export async function foto3d({scene,renderer,base,aviso}){
   }
   function colgar(n,g,t,escala,peso){
     t.anisotropy=min(movil?2:8,renderer.capabilities.getMaxAnisotropy());g.computeBoundingSphere()
-    const m=new T.Mesh(g,material(t,huella));m.position.fromArray(n.o);m.scale.setScalar(escala);m.visible=false;m.castShadow=m.receiveShadow=true
+    const m=new T.Mesh(g,material(t));m.position.fromArray(n.o);m.scale.setScalar(escala);m.visible=false;m.castShadow=m.receiveShadow=true
     m.matrixAutoUpdate=false;m.updateMatrix();grupo.add(m);m.updateMatrixWorld(true)
     n.mesh=m;n.bytes=peso+g.attributes.position.array.byteLength+g.attributes.uv.array.byteLength+g.index.array.byteLength
     memoria+=n.bytes
@@ -193,14 +189,13 @@ export async function foto3d({scene,renderer,base,aviso}){
     }
   }
   return {
-    grupo,huella,
+    grupo,
     get pendiente(){return activas+propias+cola.size},
     get caido(){return caido},
     // Elige las teselas de esta mirada. Devuelve falso si aún no cubren lo que se ve.
-    ver(camera,h,{fino=1,recorte=false,vieja=0}={}){
+    ver(camera,h,{fino=1}={}){
       cuadro++;lista=[];cola.clear();K=h/(2*tan(camera.fov*PI/360));// Si no cabe, afina menos, y tarda en volver a intentarlo para no cargar y soltar lo mismo.
       freno=memoria>MEMORIA?min(4,freno*1.3):max(1,freno*.99);limite=21/fino*freno
-      huella.recorte.value=+recorte;huella.vieja.value=vieja
       ojo.setFromMatrixPosition(camera.matrixWorld);plano.setFromProjectionMatrix(vp.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse))
       let cubre=true;for(const r of raices)cubre=mirar(r)&&cubre
       const puestas=new Set(lista);for(const n of nodos)if(n.mesh)n.mesh.visible=puestas.has(n)

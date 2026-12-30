@@ -12,7 +12,7 @@ function rgb(a,b,c){return (min(255,max(0,a))<<16)+(min(255,max(0,b))<<8)+floor(
 function tint(c,d){return rgb((c>>16)+d,((c>>8)&255)+d,(c&255)+d)}
 function blend(c,b,t){return rgb(mix(c>>16,b>>16,t),mix((c>>8)&255,(b>>8)&255,t),mix(c&255,b&255,t))}
 // Dos capas: lo que se apoya en el terreno y lo que se levanta sobre él. La planta (calles, solares, huertas y agua) va aparte, en `traza`.
-let era=0,year=0,out,flats,solids,trees,evidence=0,traza,libre,campo={caminos:[],arboles:[]},conFoto=false;
+let era=0,year=0,out,flats,solids,trees,evidence=0,traza,libre,campo={caminos:[],arboles:[]},conFoto=false,vuelos=null;
 let grid,relief,catastro={},streetBlocks={},G={B:[],R:[]},models=new Set();
 function layer(){
  let size=1<<17,n=0,pos=new Float32Array(size*9),col=new Uint8Array(size*12),car=new Int16Array(size*12);
@@ -658,6 +658,7 @@ export function epoca(n,foto){
  out=flats;evidence=0;if(!foto)fields();
  out=solids;if(foto){evidence=1;station()}
  evidence=0;landscape();
+ if(vuelos?.[n])trees=vistos(vuelos[n]);
  const marco=n<2?[-20,-60,330]:n<7?[-14,-20,470]:n<9?[-14,60,560]:[-14,180,820];
  return {flats:flats.done(),solids:solids.done(),trees:new Float32Array(trees),traza:{planta:Float32Array.from(traza.pos),clase:Uint8Array.from(traza.clase)},monte:monte(),marco}
 }
@@ -669,6 +670,20 @@ export function preparar(data){
  const xz=new Int16Array(b,4+n,total*2),tono=new Uint8Array(b,4+n+total*4,total),a=new Float32Array(total*3);
  for(let i=0;i<total;i++){const [x,z]=aAtlas(xz[i*2],xz[i*2+1]);a[i*3]=x;a[i*3+1]=z;a[i*3+2]=tono[i]/88}
  campo={arboles:a,caminos:caminos.map(c=>{const p=[];for(let i=0;i<c.length;i+=2)p.push(aAtlas(c[i],c[i+1]));return p})}
+}
+// Árboles que se ven en la fotografía aérea de cada época: sitio, radio de copa y altura estimada.
+export function conVuelos(b){
+ const h=new DataView(b).getUint32(0,true),{n}=JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,h))),total=Object.values(n).reduce((a,b)=>a+b,0);
+ const xz=new Int16Array(b.slice(4+h,4+h+total*4)),rh=new Uint8Array(b,4+h+total*4,total*2);let at=0;vuelos={};
+ for(const [k,m]of Object.entries(n)){vuelos[k]={xz:xz.subarray(at*2,(at+m)*2),rh:rh.subarray(at*2,(at+m)*2)};at+=m}
+}
+function vistos({xz,rh}){
+ const list=[];seed=5;
+ for(let i=0;i<xz.length/2;i++){
+  const [x,z]=aAtlas(xz[i*2]/10,xz[i*2+1]/10),R=rh[i*2]/10,h=rh[i*2+1]/5,fino=h>R*3.4;
+  if(!levantado(x,z))list.push(x,ground(x,z)-.3,z,h,0,r(),10+(fino?3:h<4?6:h<6.5?5:pick([7,7,1,4,2,0])))
+ }
+ return list
 }
 export function conModelos(ids){models=new Set(ids)}
 export {ground};

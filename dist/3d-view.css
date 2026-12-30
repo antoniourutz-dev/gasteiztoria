@@ -44,9 +44,9 @@ button[aria-pressed=true]:not(.pin){background:var(--ink);color:var(--paper)}
 #hint span{display:inline-flex;align-items:center;gap:6px}
 #hint svg{width:17px}
 #hint button{font-size:13px;text-decoration:underline;text-underline-offset:3px}
-#badge,#fotoBtn{padding:7px 12px;background:#162c27d9;border-radius:8px;color:#fffcf4;display:flex;gap:7px;font-size:13px;align-items:center}
-#tools #fotoBtn{position:absolute;left:0;bottom:62px;min-height:38px;padding:8px 14px;border-radius:20px;font-weight:650;white-space:nowrap}#fotoBtn[hidden]{display:none}#fotoBtn:hover{background:#24463e}
-#badge svg,#fotoBtn svg{width:16px;height:16px}
+#badge,#fotoBtn,#realBtn{padding:7px 12px;background:#162c27d9;border-radius:8px;color:#fffcf4;display:flex;gap:7px;font-size:13px;align-items:center}
+#tools #fotoBtn,#tools #realBtn{position:absolute;left:0;bottom:62px;min-height:38px;padding:8px 14px;border-radius:20px;font-weight:650;white-space:nowrap}#fotoBtn[hidden]{display:none}#fotoBtn:hover,#realBtn:hover{background:#24463e}#tools #fotoBtn:not([hidden])+#realBtn{bottom:108px}#realBtn[aria-pressed=true]{background:#f2ddb4;color:#172f2a}
+#badge svg,#fotoBtn svg,#realBtn svg{width:16px;height:16px}
 #sourcesLink{font-size:13px;text-decoration:underline}
 #timeline{position:absolute;bottom:25px;left:var(--pad);right:var(--pad);border-radius:21px;background:var(--paper);box-shadow:var(--shadow);padding:19px 25px;display:flex;align-items:center;gap:30px;height:96px}
 .controls{gap:5px;flex-shrink:0}
@@ -265,3 +265,5 @@ body.soloLaminas{background:#10231f;color:#faf6e9;overflow:auto;position:static;
 #laminas :focus-visible{outline:2px solid #fbd383;outline-offset:2px}
 @media(max-width:900px){.lamGrid{grid-template-columns:minmax(0,1fr)}#laminas{width:min(92%,720px)}.lamTop{margin-bottom:20px}.lamStory{max-width:62ch}.lamTrack{margin-top:5px}}
 @media(max-width:570px){.lamTop span{display:none}.lamTrack button{padding:8px}.lamGrid{gap:16px}#lamYear{font-size:44px}}
+/* En el teléfono, el interruptor está en «Luz y capas». */
+@media(max-width:760px),(max-height:460px){#tools #realBtn{display:none}}

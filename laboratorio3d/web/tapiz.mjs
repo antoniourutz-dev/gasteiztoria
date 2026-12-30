@@ -1,28 +1,12 @@
 // Lo que cambia con la mirada: dos o tres recuadros, uno dentro de otro, que siguen al punto de interés.
-// En unos se pintan las fotografías aéreas del servicio de geoEuskadi a la definición que pide la pantalla;
-// en otros, la huella de los edificios que ya existían en la época.
+// En ellos se pintan las fotografías aéreas del servicio de geoEuskadi a la definición que pide la pantalla.
 import * as T from 'three'
 import {aAtlas,aMetros,matriz} from './marco.mjs'
 import {movil,soltar} from './nucleo.mjs'
-import {COLOREAR} from './color.mjs'
+import {COLOREAR,color} from './color.mjs'
 
 const {ceil,floor,log2,max,min,PI}=Math
 const N=movil?1024:2048
-// Lectura de la huella desde cualquier material: x, hay edificio; y, es el elegido; z, su altura en 140 m desde la cota -20.
-export const HUELLA=`
-uniform sampler2D huella0,huella1,huella2; uniform vec3 marcoH[3]; uniform float recorte,vieja;
-vec3 lee(sampler2D t,vec3 m,vec2 p,float r){
-  vec2 q=(p-m.xy)/(2.*m.z)+.5,d=vec2(r/(2.*m.z),0.);q.y=1.-q.y;
-  return max(texture2D(t,q).rgb,max(max(texture2D(t,q+d.xy).rgb,texture2D(t,q-d.xy).rgb),max(texture2D(t,q+d.yx).rgb,texture2D(t,q-d.yx).rgb)));
-}
-vec3 huella(vec2 p,float r){
-  if(recorte<.5)return vec3(1.,0.,1.);
-  vec2 a=abs(p-marcoH[0].xy)/marcoH[0].z,b=abs(p-marcoH[1].xy)/marcoH[1].z;
-  if(max(a.x,a.y)<.97)return lee(huella0,marcoH[0],p,r);
-  if(max(b.x,b.y)<.97)return lee(huella1,marcoH[1],p,r);
-  return lee(huella2,marcoH[2],p,r);
-}
-`
 export const TODO=new T.Vector3((.5-.48)*9300,(.5-.53)*9040,5200)
 
 const cenital=(cam,{x,y:z,z:m})=>{
@@ -36,42 +20,10 @@ export function recuadros(x,z,ancho){
 // Con la cámara en marcha (`andando`) se aprovecha más tiempo el recuadro hecho: por fuera de él responde el siguiente, con menos detalle.
 const casa=(a,b,andando)=>{const k=b.z*(andando?.5:.12);return a&&Math.abs(a.x-b.x)<k&&Math.abs(a.y-b.y)<k&&a.z<b.z*(andando?2.6:1.35)&&a.z>b.z*(andando?.4:.8)}
 
-// Huella de lo que está puesto en la escena, vista desde arriba.
-export function huellas(renderer){
-  const blanco=new T.ShaderMaterial({side:T.DoubleSide,blending:T.CustomBlending,blendEquation:T.MaxEquation,transparent:true,uniforms:{elegida:{value:-1},libre:{value:0},mueve:{value:new T.Vector2()}},
-    vertexShader:'attribute float pieza; attribute vec4 muro; uniform float elegida; uniform vec2 mueve; varying float v,alto; void main(){alto=(modelMatrix*vec4(position,1.)).y;float id=muro.w>1.5?muro.w:pieza;v=abs(id-elegida)<.5&&id>.5?1.:0.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);gl_Position.xy+=mueve;}',
-    fragmentShader:'varying float v,alto; uniform float libre; void main(){gl_FragColor=vec4(1.,v,max(libre,(alto+20.)/140.),1.);}'})
-  const cam=new T.OrthographicCamera(),lados=[]
-  // De los monumentos no se limita la altura: su maqueta es más sencilla que la malla.
-  return (sol,scene,marcos,sello,elegida,mallas,monumentos,andando)=>{
-    const l=lados[sol]??={rt:[0,1,2].map(()=>new T.WebGLRenderTarget(N,N,{type:T.UnsignedByteType,depthBuffer:false,generateMipmaps:false,minFilter:T.LinearFilter,magFilter:T.LinearFilter})),marcos:[],sello:''}
-    const cambia=l.sello!==sello;l.sello=sello
-    marcos.forEach((m,i)=>{
-      if(!cambia&&casa(l.marcos[i],m,andando))return
-      l.marcos[i]=m.clone()
-      const antes=[renderer.getRenderTarget(),scene.overrideMaterial,scene.background,scene.fog,renderer.shadowMap.enabled],color=new T.Color(),alfa=renderer.getClearAlpha(),tijera=renderer.getScissorTest()
-      renderer.getClearColor(color);const ocultas=[];scene.traverse(o=>{if((o.isMesh||o.isSprite||o.isPoints)&&o.visible&&!mallas.has(o)){o.visible=false;ocultas.push(o)}})
-      scene.overrideMaterial=blanco;scene.fog=null;renderer.shadowMap.enabled=false;blanco.uniforms.elegida.value=elegida
-      renderer.setScissorTest(false);renderer.setClearColor(0,0);renderer.setRenderTarget(l.rt[i]);renderer.clear();const auto=renderer.autoClear,vistos=[...mallas].filter(o=>o.visible);renderer.autoClear=false
-      for(const libre of[0,1]){
-        const grupo=vistos.filter(o=>monumentos.has(o)===!libre);for(const o of grupo)o.visible=false
-        blanco.uniforms.libre.value=libre
-        // El contorno de su maqueta deja huecos: se engorda tres metros.
-        for(let k=0;k<(libre?9:1);k++){blanco.uniforms.mueve.value.set(k?Math.cos(k*PI/4)*3/m.z:0,k?Math.sin(k*PI/4)*3/m.z:0);renderer.render(scene,cenital(cam,m))}
-        for(const o of grupo)o.visible=true
-      }
-      renderer.autoClear=auto
-      ;[,scene.overrideMaterial,scene.background,scene.fog,renderer.shadowMap.enabled]=antes;renderer.setRenderTarget(antes[0]);renderer.setClearColor(color,alfa);renderer.setScissorTest(tijera)
-      for(const o of ocultas)o.visible=true
-    })
-    return l
-  }
-}
-
 // Tono de cada clase del plano según la época: calle, calzada, camino, vía, carril bici, verde, arbolado, pista, plaza y agua.
 const TONOS={
   9:['#a5957a','#968669'],10:['#a89d8a','#90887b'],11:['#aaa294','#7e7c78'],12:['#b0aa9e','#6d6e70'],13:['#b8b2a6','#66686b'],
-  14:['#c9c3b6','#75777b','#c3b28e','#8d8375','#a9695a','#a3b77c','#86a066','#b98d6a','#d8cdb8','#7fa9b8']}
+  14:['#c9c3b6','#75777b','#c3b28e','#8d8375','#a9695a','#8d9a70','#6f7f54','#b98d6a','#d8cdb8','#7fa9b8']}
 // Fotografías aéreas. Cada época usa el vuelo del atlas; `grano` es la definición del original, en metros por píxel.
 const WMS='https://www.geo.euskadi.eus/WMS_ORTOARGAZKIAK?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:25830&FORMAT=image/jpeg&LAYERS='
 const REST='https://www.geo.euskadi.eus/geoeuskadi/rest/services/U11/ORTOARGAZKIAK/MapServer/export?bboxSR=25830&imageSR=25830&format=jpg&f=image&layers=show:'
@@ -81,9 +33,9 @@ function direccion(v,x,z,t){
   const a=[X+x,Y-z-t,X+x+t,Y-z]
   return v.wms?`${WMS}${v.wms}&BBOX=${a}&WIDTH=${LADO}&HEIGHT=${LADO}`:`${REST}${v.rest}&bbox=${a}&size=${LADO},${LADO}`
 }
-export function suelos(renderer,aviso){
+export function suelos(renderer,base,aviso){
   let plano=null
-  const calma={value:0},grises=new Set([10,11,12]),cam=new T.OrthographicCamera(),mesa=new T.Scene(),hojas=new Map(),lados=[],espera=[];let activas=0
+  const calma={value:0},cam=new T.OrthographicCamera(),mesa=new T.Scene(),hojas=new Map(),lados=[],espera=[];let activas=0
   mesa.matrixWorldAutoUpdate=true
   function hoja(n,k,i,j){
     const id=[n,k,i,j].join('_');let h=hojas.get(id)
@@ -100,16 +52,16 @@ export function suelos(renderer,aviso){
       const tex=new T.Texture(im);tex.flipY=false;tex.colorSpace=T.NoColorSpace;tex.minFilter=T.LinearFilter;tex.generateMipmaps=false;tex.needsUpdate=true;tex.onUpdate=()=>{im.close();tex.onUpdate=null}
       const g=new T.BufferGeometry(),e=[[x,z],[x+t,z],[x+t,z+t],[x,z+t]].map(p=>aAtlas(...p))
       g.setAttribute('position',new T.Float32BufferAttribute(e.flatMap(([a,b])=>[a,0,b]),3));g.setAttribute('uv',new T.Float32BufferAttribute([0,0,1,0,1,1,0,1],2));g.setIndex([0,3,2,0,2,1])
-      h.tex=tex;h.mesh=new T.Mesh(g,foto(tex,grises.has(h.n)));h.mesh.renderOrder=100-h.k;h.mesh.frustumCulled=false;h.estado=2
+      h.tex=tex;h.mesh=new T.Mesh(g,foto(tex,h.n,x,z,t));h.mesh.renderOrder=100-h.k;h.mesh.frustumCulled=false;h.estado=2
     }catch{h.estado=3;setTimeout(()=>{if(h.estado===3)hojas.delete(h.id)},45000)}
     activas--;aviso(true)
   }
-  const foto=(map,gris)=>new T.ShaderMaterial({uniforms:{map:{value:map},calma},side:T.DoubleSide,depthTest:false,depthWrite:false,
+  const foto=(map,n,x,z,t)=>new T.ShaderMaterial({uniforms:{map:{value:map},calma,...color(n,base,aviso),marco:{value:new T.Vector3(x,z,t)}},side:T.DoubleSide,depthTest:false,depthWrite:false,
     vertexShader:'varying vec2 q,m;void main(){q=uv;m=position.xz;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-    fragmentShader:'uniform sampler2D map;uniform float calma;varying vec2 q,m;'+COLOREAR+`
+    fragmentShader:'uniform sampler2D map;uniform float calma;uniform vec3 marco;varying vec2 q,m;'+COLOREAR+`
       float azar(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.y);}
       float ruido(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(azar(i),azar(i+vec2(1.,0.)),f.x),mix(azar(i+vec2(0.,1.)),azar(i+1.),f.x),f.y);}
-      void main(){vec3 f=texture2D(map,q).rgb;f=${gris?'colorear(f,calma)':'f'};
+      void main(){vec3 f=texture2D(map,q).rgb;f=colorear(f,marco.xy+q*marco.z,calma);
       // Grano de tierra donde la fotografía ya no tiene más detalle.
       f*=1.+calma*.30*(.5*ruido(m*1.7)+.3*ruido(m*5.1)+.2*ruido(m*13.)-.5);gl_FragColor=vec4(f,1.);}`})
   function retirar(h){h.tex.dispose();h.mesh.geometry.dispose();h.mesh.material.dispose();hojas.delete(h.id)}
@@ -156,13 +108,14 @@ export function suelos(renderer,aviso){
         l.sello[q]=sello;l.marcos[q]=lleva
         const antes=renderer.getRenderTarget(),color=new T.Color(),alfa=renderer.getClearAlpha(),tijera=renderer.getScissorTest(),sombra=renderer.shadowMap.enabled
         renderer.getClearColor(color);mesa.clear();for(const h of puestas)mesa.add(h.mesh)
-        if(plano){
+        // Hoy la foto ya lo enseña todo; en las demás épocas el plano solo repasa la calle.
+        if(plano&&!(v&&n===14)){
           const anio=[0,0,0,0,0,0,0,0,0,1888,1932,1956,1977,1991,2026][n],e=plano.epocas.indexOf(anio),tonos=TONOS[n]
           for(const {c,m,desde,fines}of plano.clases){
             // Antes de hoy solo se conoce la calle; del resto del suelo habla la foto.
             if(!tonos[c-1]||desde<0||fines[e]<=desde)continue
             m.geometry.setDrawRange(desde,fines[e]-desde);m.material.color.set(tonos[c-1]).convertLinearToSRGB()
-            m.material.opacity=!conFoto||n===9?1:n===13?.35:.72;mesa.add(m)
+            m.material.opacity=!conFoto||n===9?1:.3;mesa.add(m)
           }
         }
         // Cuántos píxeles de pantalla ocupa cada uno de la fotografía.

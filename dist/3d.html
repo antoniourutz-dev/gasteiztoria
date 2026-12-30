@@ -89,6 +89,7 @@ a.brand:hover{opacity:.86}
 <div id="tools">
 <div id="hint"><span id="dragHint" data-icon="rotate"><span class="htxt">Arrastra para girar</span></span><span id="shiftHint" data-icon="move"><span class="htxt">Mayús para mover</span></span><button id="instructions">Controles</button></div>
 <button id="fotoBtn" data-icon="foto" hidden><span id="fotoTxt">Ver dibujada, más ligera</span></button>
+<button id="realBtn" data-icon="sun" aria-pressed="false"><span id="realTxt">Más realismo</span></button>
 <button id="badge" data-icon="info" aria-label="Fuentes y método"><span id="status"></span></button>
 </div>
 <section id="timeline" aria-label="Línea de tiempo">
@@ -103,6 +104,7 @@ a.brand:hover{opacity:.86}
 <div class="momentos"><button data-momento="dawn">Mañana</button><button data-momento="noon">Mediodía</button><button data-momento="dusk">Tarde</button><button data-momento="night">Noche</button></div>
 <label class="fila"><span id="diaT"></span><input id="dia" type="date" min="2020-01-01" max="2040-12-31" value="2026-09-21"></label>
 <label class="fila"><span id="fotoT"></span><input id="foto" type="checkbox" role="switch"></label>
+<label class="fila"><span id="realT"></span><input id="realCh" type="checkbox" role="switch"></label>
 <label class="fila"><span id="callesT"></span><input id="calles" type="checkbox" role="switch" checked></label>
 <label class="fila"><span id="evT"></span><input id="ev" type="checkbox" role="switch"></label>
 <ul id="leyenda" hidden><li><i></i><span></span></li><li><i></i><span></span></li><li><i></i><span></span></li></ul>
@@ -203,6 +205,10 @@ let motor=null,shown={},corte=50,plano=false,real=true,realVuelo=true,vuelo=null
 // Desde 1932 la ciudad se abre con la foto real. La dibujada, que se mueve mejor, queda a un toque y se recuerda; el globo lleva su propia elección.
 const RECUERDO='gasteiztoria-ciudad-dibujada';
 try{real=!localStorage.getItem(RECUERDO)}catch{}
+// Más realismo: luz difusa y sombras suaves al parar. Apagado de entrada, para que la ciudad vaya ligera; se recuerda.
+const DETALLE='gasteiztoria-realismo';let realista=false;
+try{realista=!!localStorage.getItem(DETALLE)}catch{}
+function verReal(v){realista=v;try{v?localStorage.setItem(DETALLE,1):localStorage.removeItem(DETALLE)}catch{}ux();motor?.realismo(v)}
 const capas=n=>n>=8&&(n<10?plano:vuelo?realVuelo:real);
 function verFoto(v){
  if(year<10)plano=v;
@@ -455,6 +461,7 @@ function capasTexto(){
  $('fotoT').textContent=year<8?tr('Plano o foto aérea (desde 1848)','Planoa edo aireko argazkia (1848tik)'):year<10?tr('Plano de ','Planoa: ')+docs[year-8][1]+tr(' sobre el terreno',' lurraren gainean'):year===14?tr('Ciudad fotografiada en 3D (2026)','Hiria argazkitan, 3Dn (2026)'):tr('Foto aérea y edificios que siguen en pie','Aireko argazkia eta zutik dirauten eraikinak');
  $('fotoBtn').hidden=year<8;$('fotoTxt').textContent=year<10?capas(year)?tr('Quitar el plano','Kendu planoa'):tr('Ver sobre el plano','Ikusi planoaren gainean'):capas(year)?tr('Ver dibujada, más ligera','Ikusi marraztuta, arinago'):tr('Ver con foto real','Ikusi benetako argazkiarekin');
  $('foto').disabled=year<8;$('foto').checked=capas(year);
+ $('realT').textContent=tr('Más realismo al parar la vista','Errealismo handiagoa ikuspegia gelditzean');$('realTxt').textContent=tr('Más realismo','Errealismo gehiago');$('realCh').checked=realista;pressed('realBtn',realista);
  $('callesT').textContent=tr('Nombres de calle actuales','Gaur egungo kale-izenak');
  $('evT').textContent=tr('Colorear por evidencia','Koloreztatu ebidentziaren arabera');
  [['Documentado o medido','Dokumentatua edo neurtua'],['Interpretado con datos','Datuekin interpretatua'],['Hipótesis','Hipotesia']].forEach((t,i)=>$('leyenda').children[i].lastElementChild.textContent=tr(...t));
@@ -469,6 +476,7 @@ function capasListas(){
  document.querySelectorAll('[data-momento]').forEach(b=>b.onclick=()=>{$('reloj').value=motor.marcas($('dia').value)[b.dataset.momento];luz()});
  $('foto').onchange=()=>verFoto($('foto').checked);
  click('fotoBtn',()=>verFoto(!capas(year)));
+ $('realCh').onchange=()=>verReal($('realCh').checked);click('realBtn',()=>verReal(!realista));if(realista)motor.realismo(true);
  $('calles').onchange=()=>{calles=$('calles').checked;rotular()};
  $('ev').onchange=()=>{motor.evidencia($('ev').checked);$('leyenda').hidden=!$('ev').checked};
  click('tranvia',()=>{
@@ -493,7 +501,9 @@ function fichaEdificio(h){
  const f=h.ficha,m=v=>v.toFixed(1).replace('.',',')+' m',safe=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
  const esquina='<a href="'+xzToEsquinaUrl(h.x,h.z)+'">'+tr('Biografía de esta esquina →','Izkina honen biografia →')+'</a>';
  let html;
- if(h.tipo==='edificio'){
+ if(f?.perdido)html='<div class="over">'+tr('Edificio desaparecido','Desagertutako eraikina')+'</div><h2>'+(f.nave?tr('Nave o taller','Pabiloia edo lantegia'):tr('Edificio que ya no está','Jada ez dagoen eraikina'))+'</h2><dl>'+
+   [[tr('Se ve en los vuelos de','Hegaldi hauetan ikusten da'),f.desde===f.hasta?f.desde:f.desde+'–'+f.hasta],[tr('Altura estimada','Altuera estimatua'),m(f.altura)]].map(([a,b])=>'<dt>'+a+'</dt><dd>'+b+'</dd>').join('')+'</dl><p>'+tr('No figura en el catastro. La planta sale de la fotografía aérea, con un reconocimiento automático que puede fallar. La altura es un cálculo, y el tejado y las ventanas son de ambiente.','Ez dago katastroan. Oinplanoa aireko argazkitik dator, huts egin dezakeen ezagutze automatiko batekin. Altuera kalkulu bat da, eta teilatua eta leihoak girotzekoak dira.')+'</p>'+esquina+'<a target="_blank" rel="noopener" href="https://www.geo.euskadi.eus/">Eusko Jaurlaritza / Gobierno Vasco. geoEuskadi</a>';
+ else if(h.tipo==='edificio'){
   const hoy=eras[h.era][0]==='2025',grado={documentado:tr('Altura medida','Neurtutako altuera'),interpretado:tr('Altura interpretada','Interpretatutako altuera'),conjetural:tr('Hipótesis','Hipotesia')}[f.evidencia];
   const origen={lidar:'LiDAR 2017',lidar2012:'LiDAR 2012',malla2026:tr('malla fotográfica de 2026','2026ko argazki-sarea'),supuesta:tr('supuesta, una planta','ustezkoa, solairu bat'),plantas:tr('por número de plantas','solairu kopuruaren arabera'),rasante:tr('rasante supuesta','ustezko sestra'),envolvente:tr('LiDAR, envolvente','LiDAR, inguratzailea')}[f.altura_fuente];
   html='<div class="over">'+(hoy?grado:tr('Edificio conservado','Kontserbatutako eraikina'))+'</div><h2>'+(f.anio?tr('Edificio de ','Eraikina: ')+f.anio:tr('Edificio sin fecha','Datarik gabeko eraikina'))+'</h2><dl>'+

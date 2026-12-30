@@ -4,6 +4,7 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js'
 import {unzlibSync} from 'fflate'
 import {solar} from './sol.mjs'
+import {movil} from './equipo.mjs'
 import {normales} from './suelo.mjs'
 import {COLOREAR} from './color.mjs'
 import {AIRE_PARS,CAMPO,CAMPO_PARS,CASA_PARS,NIEBLA,PIEL_PARS,REVELADO,piel} from './piel.mjs'
@@ -12,18 +13,15 @@ import {arboles as plantar} from './arbolado.mjs'
 export {T}
 const sat=n=>Math.min(1,Math.max(0,n))
 const mix=(a,b,f)=>new T.Color(a).lerp(new T.Color(b),sat(f))
-export const movil=matchMedia('(pointer:coarse),(max-width:760px)').matches
+export {movil}
 
 // La marca (canal alfa) lleva el tipo de superficie en los 4 bits bajos y la evidencia en los altos.
 // 0 muro, 1 terreno, 2 camino, 3 teja, 5 sillería, 6 hueco, 7 madera, 8 agua, 9 cubierta vegetal, 10 tablilla. Evidencia: 0 conjetural, 1 interpretada, 2 documentada.
-export const uniformes={otono:{value:0},evidencia:{value:0},lamparas:{value:0},elegida:{value:-1},rebaja:{value:0},anio:{value:2026},edad:{value:0},encoge:{value:0},sobrio:{value:0},vuelo:{value:0},plano:{value:new T.Vector4(0,0,0,1e6)},aFoto:{value:new T.Matrix3().set(1/9300,0,.48,0,1/9040,.53,0,0,1)}}
+export const uniformes={otono:{value:0},evidencia:{value:0},lamparas:{value:0},elegida:{value:-1},rebaja:{value:0},anio:{value:2026},edad:{value:0},vuelo:{value:0},plano:{value:new T.Vector4(0,0,0,1e6)},aFoto:{value:new T.Matrix3().set(1/9300,0,.48,0,1/9040,.53,0,0,1)},aMetro:{value:new T.Matrix3()}}
 const VERTEX=`
 varying vec3 vMundo; varying float vPieza;
 #ifdef FOTO
 uniform float hundir;
-#endif
-#if defined(PIEZAS)||defined(FACHADA)
-uniform float encoge;
 #endif
 #ifdef PIEZAS
 attribute float pieza; uniform float elegida; varying float vTinte;
@@ -44,17 +42,14 @@ attribute vec4 cara; varying vec4 vCara;
 const FRAGMENT=`
 uniform float otono;
 varying vec3 vMundo; varying float vPieza;
-uniform float evidencia, lamparas, rebaja, edad, anio, vuelo, sobrio;
-#if defined(PIEZAS)||defined(FACHADA)
-uniform float encoge;
-#endif
+uniform float evidencia, lamparas, rebaja, edad, anio, vuelo;
 #ifdef PIEZAS
 varying float vTinte;
 #endif
- uniform vec4 plano; uniform mat3 aFoto;
+ uniform vec4 plano; uniform mat3 aFoto, aMetro;
 #ifdef FOTO
 ${COLOREAR}
-uniform sampler2D foto, fotoCentro, fina0, fina1; uniform vec4 marcoCentro; uniform vec3 marcoF0, marcoF1; uniform float fotoK, fotoGris, finaK;
+uniform sampler2D foto, fotoCentro, fina0, fina1; uniform vec4 marcoCentro; uniform vec3 marcoF0, marcoF1; uniform float fotoK, finaK;
 #endif
 #ifdef VELO
 uniform float velo;
@@ -87,9 +82,6 @@ vec3 dx, dy;
 const COLOR=`
 float marca=floor(vColor.a*255.+.5), prueba=floor(marca/16.);
 tipo=marca-prueba*16.;
-#if defined(PIEZAS)||defined(FACHADA)
-if(encoge>0.&&(tipo==2.||tipo==3.))discard;
-#endif
 vec3 tono=vColor.rgb;
 #ifndef LINEAL
 tono=pow(tono,vec3(2.2));
@@ -159,22 +151,36 @@ if(vuelo>.5&&fotoK>.001){
 }
 #endif
 #ifdef FACHADA
-// Ventanas dibujadas por el sombreado: una fila por planta y un hueco cada tres metros. Son de ambiente.
+// Fachadas sin fotografía: una fila de huecos por planta. Cada edificio lleva ventanas con persiana, balcones o terrazas. Son de ambiente.
 if(tipo==0.&&abs(vMuro.y)>1.){
   bool nave=vMuro.y<0.;
-  float largo=floor(abs(vMuro.y)*10.+.5)*.1,n=max(1.,floor(largo/(nave?6.:3.05)));
+  float largo=floor(abs(vMuro.y)*10.+.5)*.1,s=fract(floor(vCasa+.5)*.6180339),n=max(1.,floor(largo/(nave?6.:s<.34?2.6:s<.72?3.05:3.9)));
   vec2 q=vec2(vMuro.x/largo*n,vMuro.z),f=fract(q),w=max(fwidth(q),vec2(1e-4));
-  float suerte=azar(vec3(floor(q),floor(vCasa+.5)*.13));
-  vec2 medio=nave?vec2(.44,.09):vec2(suerte<.22?.33:.22,.25),centro=nave?vec2(.5,.2):vec2(.5,.52);
-  vec2 borde=abs(f-centro);
-  vec2 dentro=clamp((medio-borde)/w+.5,0.,1.),marco=clamp((medio+vec2(.035,.045)-borde)/w+.5,0.,1.);
+  float suerte=azar(vec3(floor(q),floor(vCasa+.5)*.13)),columna=azar(vec3(floor(q.x),floor(vCasa+.5)*.13,7.));
   float valido=step(0.,vMuro.z),detalle=1.-smoothstep(.22,.6,max(w.x,w.y));
+  bool terraza=!nave&&s>=.72&&columna<.62,balcon=!nave&&!terraza&&s>=.34&&columna<.5;
+  vec2 medio=nave?vec2(.44,.09):terraza?vec2(.43,.36):balcon?vec2(.25,.36):vec2(.21+.06*step(.7,columna),.235),centro=nave?vec2(.5,.2):terraza?vec2(.5,.47):balcon?vec2(.5,.50):vec2(.5,.50);
+  vec2 borde=abs(f-centro),dentro=clamp((medio-borde)/w+.5,0.,1.),marco=clamp((medio+vec2(.03,.04)-borde)/w+.5,0.,1.);
   hueco=dentro.x*dentro.y*valido*detalle;
-  vec3 vidrio=mix(vec3(.05,.06,.07),vec3(.32,.30,.26),step(.8,suerte)*step(f.y,centro.y+.02));
-  tono=mix(tono,tono*1.14,marco.x*marco.y*valido*detalle*(nave?0.:1.));
-  tono=mix(tono,vidrio,hueco);
+  float alto=(f.y-centro.y+medio.y)/(2.*medio.y); // 0 en el dintel, 1 en el alféizar
+  vec3 vidrio=mix(vec3(.045,.055,.065),mix(aire,vec3(.3),.4)*.42,smoothstep(.1,1.,alto)*step(.35,suerte));
+  // Persiana a media altura en unas, cortina clara en otras.
+  float baja=suerte<.30?.95:suerte<.62?.42:.12;vec3 lama=mix(vec3(.60,.57,.50),vec3(.30,.20,.13),step(.6,fract(s*7.)))*(1.-.12*step(.5,fract(alto*14.)));
+  if(!nave&&!terraza)vidrio=mix(vidrio,lama,step(alto,baja));
+  if(terraza)vidrio=mix(vec3(.06,.06,.062),tono*.55,.35+.3*smoothstep(.2,.8,abs(f.x-.5)*2.));
+  vidrio*=mix(.45,1.,smoothstep(0.,.2,alto));
+  tono=mix(tono,tono*1.13,marco.x*marco.y*valido*detalle*(nave?0.:1.));tono=mix(tono,vidrio,hueco);
+  if(terraza||balcon){
+    // Antepecho y losa, con su sombra debajo.
+    float x=clamp((medio.x+.05-borde.x)/w.x+.5,0.,1.),peto=clamp((.17-abs(f.y-.74))/w.y+.5,0.,1.);
+    vec3 b=terraza?mix(tono,vec3(.62,.60,.55),.0)*0.+mix(vec3(.55,.52,.46),vec3(.40,.27,.20),step(.5,fract(s*13.))):vec3(.07);
+    tono=mix(tono,b,x*peto*(terraza?1.:.45)*valido*detalle);hueco*=1.-peto*.8;
+    tono*=1.-.35*x*valido*detalle*clamp((.05-abs(f.y-.97))/w.y+.5,0.,1.);
+  }
+  tono*=1.-.10*valido*detalle*(1.-smoothstep(0.,.05,abs(fract(q.y+.5)-.5)));
   // De lejos queda el tono medio de la fachada, sin parpadeo.
-  tono*=1.-(1.-detalle)*valido*(nave?.10:.20);
+  tono*=1.-(1.-detalle)*valido*(nave?.10:.21);
+  tono*=mix(.62,1.,smoothstep(-.02,.22,vMuro.z));
   luzHueco=hueco*step(suerte,.42);
 }
 #endif
@@ -207,8 +213,10 @@ if(fotoK>.001||finaK>.5){
   vec2 c=(q-marcoCentro.xy)/marcoCentro.zw;
   vec2 dentro=smoothstep(vec2(0.),vec2(.04),c)*smoothstep(vec2(0.),vec2(.04),1.-c);
   vista=mix(vista,texture2D(fotoCentro,vec2(c.x,1.-c.y)).rgb,dentro.x*dentro.y);
-  if(fotoGris>.5)vista=pow(colorear(pow(vista,vec3(1./2.2)),0.),vec3(2.2));
-  float peso=fotoK*orilla.x*orilla.y;
+  vista=pow(colorear(pow(vista,vec3(1./2.2)),(aMetro*vec3(vMundo.xz,1.)).xy,0.),vec3(2.2));
+  // Fuera de lo que se ha coloreado sigue el campo de 1956-57, que ya lleva su color.
+  vec2 m=abs((aMetro*vec3(vMundo.xz,1.)).xy);
+  float peso=fotoK*orilla.x*orilla.y*mix(1.,1.-smoothstep(2600.,2960.,max(m.x,m.y)),tinteK);
   if(fotoK<.001)vista=tono;
   #ifdef TERRENO
   // A ras de calle la fotografía aérea no tiene detalle: dentro de la ciudad manda el pavimento.
@@ -227,7 +235,6 @@ if(fotoK>.001||finaK>.5){
 #if defined(PIEZAS)||defined(FACHADA)
 prueba=max(0.,prueba-rebaja);
 #endif
-if(sobrio>0.&&tipo!=1.)tono=mix(tono,vec3(dot(tono,vec3(.42,.5,.08)))*vec3(1.10,1.,.86),sobrio);
 if(evidencia>.5&&tipo!=1.){
   float gris=dot(tono,vec3(.3,.6,.1));
   tono=prueba>1.5?tono:prueba>.5?mix(tono,vec3(gris)*vec3(1.02,1.,.94),.86):mix(vec3(gris)*vec3(.80,.86,1.08)+.10,vec3(.42,.47,.60),.42);
@@ -259,10 +266,6 @@ const VIDA_VERTEX=`
 const HUNDE=`
 #ifdef FOTO
  if(hundir>0.){vec2 b=(modelMatrix*vec4(transformed,1.)).xz;transformed.y-=hundir*step(-5300.,b.x)*step(b.x,5300.)*step(-3500.,b.y)*step(b.y,3300.);}
-#endif
-#if defined(PIEZAS)||defined(FACHADA)
- // La maqueta queda justo por dentro de la malla fotográfica y tapa las medianeras que esta no tiene.
- transformed-=objectNormal*encoge/length(modelMatrix[0].xyz);
 #endif
 `
 function parche(mat,{lineal=false,fachada=false,piezas=false,vida=false,sombra=false,foto=null,velo=null,terreno=false,corte=false,casas=false,campo=null}){
@@ -431,5 +434,5 @@ export function escenario(canvas,{fov=27,soles:count=1}={}){
     sun.shadow.normalBias=Math.min(2.6,r/900)
     sun.shadow.camera.updateProjectionMatrix();sun.shadow.needsUpdate=true
   }
-  return {renderer,scene,camera,luz,sombra,direction,cielo,get fase(){return phase}}
+  return {renderer,scene,camera,luz,sombra,direction,cielo,soles,sky,get fase(){return phase}}
 }

@@ -14,6 +14,11 @@ Un solo motor WebGL 2 sirve dos páginas:
 | `santamaria.mjs` | La catedral por fases. Se usa en las dos páginas |
 | `casas.mjs` | Aldea, casas sucesivas de cada parcela, murallas, conventos y calles |
 | `suelo.mjs`, `relieve.mjs` | Malla del terreno y lectura de `relieve.bin` |
+| `piel.mjs` | Materiales: teja, muros, entramado, paja, campo, agua, aire y revelado de la imagen |
+| `arbolado.mjs` | Árboles de una sola lámina, que cambia según desde dónde se mira |
+| `traza.mjs` | Pinta desde arriba calles, solares, huertas y río para que el suelo los mezcle |
+| `entorno.mjs` | Edificios del catastro fuera del centro y edificios desaparecidos |
+| `realismo.mjs` | «Más realismo»: suma de tomas con la vista quieta |
 
 Cada vértice con fecha lleva `vida` (inicio, fin y desaparición de la obra, en décimas de año) y `cota` (altura inicial y final, en decímetros). La GPU recibe solo el año y decide qué se ve y hasta dónde ha crecido. Mover la línea de tiempo no rehace geometría.
 
@@ -76,6 +81,31 @@ node verificar.mjs salida/control
 
 La serie de comprobación del Ensanche pide imágenes de los diez portales a la web foral. Los originales quedan fuera del repositorio. La disponibilidad futura de estas imágenes y la de los servicios del contraste OSM y Overture son independientes de la compilación web. Las fichas PERI se leen desde los paquetes del paseo. Las ubicaciones de las muestras y las imágenes de vuelo están en EPSG:25830. Para el píxel de cada centro se usan las expresiones `2*(x-526250)` y `2*(4744600-y)`. Las dos últimas columnas numéricas previas a los indicadores LiDAR de las muestras contienen X e Y.
 
+## Materiales, campo y árboles
+
+```sh
+python3 piel.py            # teja, piedra, cal, madera, paja, tierra… en `piel/color` y `piel/relieve`
+python3 arboleda.py        # ocho especies, desde cuatro alturas y cuatro lados
+python3 paisaje.py         # el campo antes de 1965 y `campo.bin`, con caminos y árboles
+python3 campo.py CARPETA_2025 CARPETA_1991     # el campo de 1977 en adelante
+```
+
+Las casas anteriores a 1888 no llevan dibujada cada ventana como geometría: cada pared guarda su posición, sus plantas y su tipo (mampostería, entramado, cal con balcones, choza o sillería), y el sombreado pinta lo demás. Son tipos de cada época, no el aspecto de una casa concreta. La forma de las parcelas del campo es la del vuelo de 1956-57; el monte y el pasto de cada siglo son una hipótesis.
+
+## Edificios desaparecidos, árboles y color de los vuelos
+
+```sh
+python3 reconocer.py       # explica sus cinco pasos: bajar, preparar, aprender (dos fases) y aplicar
+python3 perdidos.py CARPETA                    # perdidos.bin y arbolado.bin
+python3 tinte.py CARPETA                       # piel/tinte-AÑO.webp
+```
+
+El catastro solo recoge lo que sigue en pie. `reconocer.py` entrena una red pequeña con la propia Vitoria y busca en los vuelos de 1932, 1945, 1956, 1958, 1968, 1977 y 1991 tejados que el catastro no tiene. `perdidos.py` los encuadra en rectángulos y anota en qué épocas se ven. Es un reconocimiento automático y sin revisar uno a uno: puede inventar algún edificio, saltarse otros o juntar varios. La altura se calcula por parecido con los que siguen en pie. La ficha de cada uno lo dice.
+
+## Más realismo
+
+De entrada la ciudad va en modo ligero. Con «Más realismo», al parar la cámara `realismo.mjs` suma 56 tomas (18 en el móvil) de la misma vista. En cada una el sol ocupa otro punto de su disco y el cielo alumbra desde otro lado: salen penumbras y rincones en sombra. Al moverse se apaga, así que la agilidad es la misma.
+
 ## El resto de la ciudad
 
 `entorno.py` prepara los edificios que quedan fuera del Casco y el Ensanche. Son todos los del municipio, 21.968. Necesita un directorio con `BU_25830_GML.zip` de GeoAraba, las hojas `mds_112_*` (2012) y `mdt_112_*` (2017) de geoEuskadi, de 1 m, y `mds2026.i16`, que sale de la malla de 2026. Requiere lo que indica `requirements.txt`.
@@ -119,13 +149,13 @@ node fotogrametria.mjs directorio-de-datos       # malla/<número en el índice>
 - El servicio oficial contesta por HTTP/1.1, con la geometría sin comprimir. Por eso conviene pedirle lo menos posible.
 - En 2025 la malla tapa todo el suelo, y la fotografía aérea de `web/tapiz.mjs` solo se pide si la malla tarda más de veinte segundos.
 
-`partir.mjs` copia las teselas al compilar. En 1932, 1956, 1977 y 1991 la malla se recorta con la planta de los edificios que ya existían. Lo que se ve es el edificio de hoy, no su aspecto de entonces. La malla se tomó desde el aire: a pie de calle se deforma.
+`partir.mjs` copia las teselas al compilar. La malla solo se usa en 2025. En las épocas anteriores, recortarla por edificios dejaba trozos deformados, así que se dibujan los volúmenes del catastro y los desaparecidos. La malla se tomó desde el aire: a pie de calle se deforma.
 
 ## Las calles y el suelo
 
 `plano.py` escribe `plano.bin`, con calles, calzadas, parques, pistas y agua, y `rotulos.json`, con los nombres de 858 calles y 86 barrios. La calle es el espacio que el catastro deja entre parcelas. Los ejes y los nombres son de OpenStreetMap, a través de Overture Maps. La época de una calle es una estimación: la de los edificios que dan a ella. Un barrio aparece cuando existía una cuarta parte de los edificios de su alrededor; las aldeas, desde 1256.
 
-`web/tapiz.mjs` compone el suelo en tres recuadros centrados en la vista: la ortofoto de cada época, pedida a geoEuskadi con el detalle que cabe en pantalla, y las calles dibujadas encima. `web/color.mjs` da color a los vuelos en blanco y negro. Es una interpretación por luminosidad y textura, no el color real.
+`web/tapiz.mjs` compone el suelo en tres recuadros centrados en la vista: la ortofoto de cada época, pedida a geoEuskadi con el detalle que cabe en pantalla, y las calles dibujadas encima. `web/color.mjs` da color a los vuelos en blanco y negro con lo que calcula `tinte.py` al compararlos con la ortofoto en color de 2012. Es una estimación, no el color real.
 
 ## Datos y geometría
 
@@ -134,5 +164,5 @@ node fotogrametria.mjs directorio-de-datos       # malla/<número en el índice>
 - `ciudad.deflate64` contiene JSON comprimido con zlib y codificado en base64. El generador, el visor, los atributos originales y los modelos están separados. Cada fila contiene referencia, tesela, año, indicador del Ensanche, uso y partes. Cada parte conserva anillos XZ, cota, altura, subida a cumbrera, dirección, origen de altura, clase, plantas, rótulo, dispersión, número de retornos y enlace PERI opcional. Se trabaja en decímetros respecto a 526750 E, 4743800 N y 510 m de altitud, con Z hacia el sur. La orientación se expresa en diezmilésimas de radián.
 - Las cubiertas se triangulan con agujeros y se parten por el eje de cumbrera, determinado por el rectángulo mínimo. Las clases complejas se reducen a un tejado simplificado por parte. No se deduce el material real de cada tejado a partir del color. La paleta de prueba está declarada en teselas.mjs. Ventanas, pendiente y dimensión de copa son interpretaciones.
 - Las piezas permanecen completas en teselas de 350 m. GLB 2.0, una primitiva por tesela, posiciones cuantizadas a 1/32 m, RGBA lineal y EXT_meshopt_compression. Los identificadores y sus rangos de triángulos están en mesh.extras.partes. El visor separa el color del búfer intercalado para la selección. Los árboles usan instancias compartidas en dos grupos. El procesado sigue la misma convención espacial en todas las épocas.
-- El manifiesto de salida `tiles/index.json` incluye entradas, emitidos, exclusiones por año, partes, triángulos, cajas, bytes y SHA-256 por sector. Una combinación vacía tiene registro y carece de GLB de edificios. Los originales de vuelo se consultan aparte. No se aplica una fotografía al terreno.
-- El atlas histórico requiere revisión documental por parcela antes de darle validez de reconstrucción. Las fechas del catastro por sí solas no prueban continuidad ni la ausencia de edificios antiguos. No se han rellenado huecos con edificios desaparecidos o árboles inventados. La lectura temporal es una hipótesis explícita.
+- El manifiesto de salida `tiles/index.json` incluye entradas, emitidos, exclusiones por año, partes, triángulos, cajas, bytes y SHA-256 por sector. Una combinación vacía tiene registro y carece de GLB de edificios. Los originales de vuelo se consultan aparte. 
+- El atlas histórico requiere revisión documental por parcela antes de darle validez de reconstrucción. Las fechas del catastro por sí solas no prueban continuidad ni la ausencia de edificios antiguos. Los edificios desaparecidos y los árboles de 1932 a 1991 salen de los vuelos, con las reservas de arriba. La lectura temporal es una hipótesis explícita.

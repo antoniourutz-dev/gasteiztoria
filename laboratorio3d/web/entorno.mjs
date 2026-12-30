@@ -26,7 +26,7 @@ export function leerEntorno(buffer){
   const base=take(Int16Array,n),anio=take(Int16Array,n),altos=take(Int16Array,cuerpos),giro=take(Int16Array,cuerpos),largo=take(Uint16Array,anillos)
   const plantas=take(Uint8Array,n),uso=take(Uint8Array,n),modo=take(Uint8Array,n),piezas=take(Uint8Array,n),subida=take(Uint8Array,cuerpos),partes=take(Uint8Array,cuerpos)
   const paso=puntos-anillos,split=()=>{const l=take(Uint8Array,paso),h=take(Uint8Array,paso);return Int16Array.from(l,(v,i)=>v|h[i]<<8)}
-  const dx=split(),dz=split()
+  const dx=split(),dz=split(),desde=take(Uint8Array,at+n*2<=raw.length?n:0),hasta=take(Uint8Array,desde.length)
   const anillosDe=[]
   for(let i=0,ring=0,k=0;i<cuerpos;i++){
     const set=[]
@@ -43,7 +43,7 @@ export function leerEntorno(buffer){
     primero[i+1]=primero[i]+piezas[i]
     for(let k=primero[i];k<primero[i+1];k++)alto[i]=max(alto[i],altos[k])
   }
-  return {n,lado:head.lado,refs:head.refs,base,alto,anio,plantas,uso,modo,primero,altos,giro,subida,anillos:anillosDe}
+  return {n,desde,hasta,lado:head.lado,refs:head.refs,base,alto,anio,plantas,uso,modo,primero,altos,giro,subida,anillos:anillosDe}
 }
 // Recorte por el plano de la cumbrera.
 function mitad(p,d,s){
@@ -96,6 +96,7 @@ function lienzo(ox,oz,oy){
       t.index[t.m++]=a;t.index[t.m++]=b;t.index[t.m++]=c
     },
     indices:()=>tiras.map(t=>t.m),
+    tramo:(k,a,b)=>tiras[k].index.subarray(a,b),
     // Los niveles comparten vértices y van seguidos en un solo índice.
     fin(){
       const inicios=[];let m=0;for(const t of tiras){inicios.push(m);m+=t.m}
@@ -105,14 +106,14 @@ function lienzo(ox,oz,oy){
   }
 }
 const area=p=>p.reduce((s,[x,z],i)=>{const [u,v]=p[(i+1)%p.length];return s+x*v-u*z},0)
-function edificio(out,e,i,suelo){
+function edificio(out,e,i,suelo,id=PRIMERA+i){
   // El edificio se apoya en el terreno que se dibuja; la altura es la medida sobre el suelo.
   const cotas=[];for(let k=e.primero[i];k<e.primero[i+1];k++)for(const [x,z]of e.anillos[k][0])cotas.push(suelo(...aAtlas(x,z)))
   const piso=cotas.reduce((a,b)=>a+b,0)/cotas.length,bajo=min(...cotas)-1.2
-  for(let k=e.primero[i];k<e.primero[i+1];k++)cuerpo(out,e,i,k,piso,bajo)
+  for(let k=e.primero[i];k<e.primero[i+1];k++)cuerpo(out,e,i,k,piso,bajo,id)
 }
-function cuerpo(out,e,i,pieza,piso,bajo){
-  const rings=e.anillos[pieza],id=PRIMERA+i,uso=USOS[e.uso[i]],year=e.anio[i],alto=e.altos[pieza]/10,nave=uso==='industrial'||uso==='agriculture'||uso==='ancillary'
+function cuerpo(out,e,i,pieza,piso,bajo,id){
+  const rings=e.anillos[pieza],uso=USOS[e.uso[i]],year=e.anio[i],alto=e.altos[pieza]/10,nave=uso==='industrial'||uso==='agriculture'||uso==='ancillary'
   const rise=rings.length>1?0:e.subida[pieza]/10,alero=max(2,alto-rise),varios=e.primero[i+1]-e.primero[i]>1
   let plantas=nave?max(1,round(alero/5)):!varios&&e.plantas[i]||max(1,round(alero/PASO))
   if(!nave&&(alero/plantas<2.5||alero/plantas>4.6))plantas=max(1,round(alero/PASO))
@@ -192,5 +193,26 @@ export function* zonas(e,suelo,fuera){
       fines[fines.length-1]=out.indices()
     }
     yield {x,y,z,anios,fines,...out.fin()}
+  }
+}
+// Edificios desaparecidos: cada uno vale de una época a otra. El índice repite el tramo de cada época, seguido, para dibujarla de una vez.
+export const EPOCAS=[10,11,12,13]
+export function* perdidas(e,suelo,primera){
+  const L=e.lado*2,sets=new Map()
+  for(let i=0;i<e.n;i++){
+    const [x,z]=e.anillos[e.primero[i]][0][0],k=floor(x/L)+'_'+floor(z/L)
+    if(!sets.has(k))sets.set(k,[]);sets.get(k).push(i)
+  }
+  for(const [k,rows]of sets){
+    const [x,z]=k.split('_').map(n=>(+n+.5)*L),y=round(suelo(...aAtlas(x,z))),out=lienzo(x,z,y),cortes=[out.indices()]
+    for(const i of rows){edificio(out,e,i,suelo,primera+i);cortes.push(out.indices())}
+    const tramos=[],trozos=[];let m=0
+    for(const n of EPOCAS)for(let nivel=0;nivel<NIVELES.length;nivel++){
+      const a=m
+      rows.forEach((i,j)=>{if(e.desde[i]<=n&&n<=e.hasta[i]){const t=out.tramo(nivel,cortes[j][nivel],cortes[j+1][nivel]);trozos.push(t);m+=t.length}})
+      tramos.push([a,m-a])
+    }
+    const index=new Uint32Array(m);let at=0;for(const t of trozos){index.set(t,at);at+=t.length}
+    yield {x,y,z,tramos,...out.fin(),index}
   }
 }

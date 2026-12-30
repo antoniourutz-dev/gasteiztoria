@@ -12,11 +12,23 @@ export const piel={
   // Revelado de película, bruma (inicio, densidad, altura) y color del aire hacia el sol y a la contra.
   pelicula:{value:0},exposicion:{value:1},bruma:{value:new T.Vector3(1e6,1e-6,0)},aire:{value:new T.Color()},aireSol:{value:new T.Color()},solDir:{value:new T.Vector3(0,1,0)}
 }
+const traer=async(base,n)=>{const r=await fetch(base+'piel/'+n+'.webp');if(!r.ok)throw Error(n+' '+r.status);return createImageBitmap(await r.blob(),{colorSpaceConversion:'none',premultiplyAlpha:'none'})}
+const lamina=(renderer,im,k={})=>{const t=new T.Texture(im);t.flipY=false;t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());t.onUpdate=()=>{im.close?.();t.onUpdate=null};Object.assign(t,k);t.needsUpdate=true;return t}
+// El campo de cada época: el de antes de la concentración parcelaria, el de 1991 o el de hoy. Se piden al llegar a ellas.
+const campos=new Map(),liso=piel.paisaje.value
+export function campoDe(n,renderer,base,movil,aviso){
+  const pide=(id,k)=>{
+    if(!campos.has(id)){campos.set(id,liso);traer(base,id+(movil?'-m':'')).then(i=>{campos.set(id,lamina(renderer,i,k));aviso()}).catch(e=>console.error(e))}
+    return campos.get(id)
+  }
+  const espejo={wrapS:T.MirroredRepeatWrapping,wrapT:T.MirroredRepeatWrapping}
+  piel.paisaje.value=pide(n>13?'campo-2025':n>11?'campo-1991':'paisaje',espejo)
+  if(n<12)piel.vega.value=pide('vega')
+}
 let pedida=null
 export function vestir(renderer,base,movil,aviso){
   return pedida??=(async()=>{
-    const s=movil?'-m':'',imagen=async n=>{const r=await fetch(base+'piel/'+n+'.webp');if(!r.ok)throw Error(n+' '+r.status);return createImageBitmap(await r.blob(),{colorSpaceConversion:'none',premultiplyAlpha:'none'})}
-    const lisa=(im,k={})=>{const t=new T.Texture(im);t.flipY=false;t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());t.onUpdate=()=>{im.close?.();t.onUpdate=null};Object.assign(t,k);t.needsUpdate=true;return t}
+    const s=movil?'-m':'',imagen=n=>traer(base,n),lisa=(im,k)=>lamina(renderer,im,k)
     // Las capas pasan por un lienzo: es la única forma de llenar una textura apilada con una imagen en todos los navegadores.
     const capas=async n=>{
       const im=await imagen(n+s),c=document.createElement('canvas');c.width=im.width;c.height=im.height
@@ -26,8 +38,6 @@ export function vestir(renderer,base,movil,aviso){
     }
     const poner=(n,t)=>{piel[n].value.dispose();piel[n].value=t;aviso()}
     await Promise.all([
-      imagen('paisaje'+s).then(i=>poner('paisaje',lisa(i,{wrapS:T.MirroredRepeatWrapping,wrapT:T.MirroredRepeatWrapping}))),
-      imagen('vega'+s).then(i=>poner('vega',lisa(i))),
       imagen('arboles').then(i=>poner('arbolColor',lisa(i))),imagen('arboles-t').then(i=>poner('arbolCorte',lisa(i))),imagen('arboles-n').then(i=>poner('arbolNormal',lisa(i))),
       capas('color').then(t=>poner('pielColor',t)),...(movil?[]:[capas('relieve').then(t=>poner('pielRelieve',t))])])
   })().catch(e=>console.error(e))
@@ -75,18 +85,18 @@ float gris(vec3 c){return dot(c,vec3(.3,.59,.11));}
 
 // Suelo de las épocas dibujadas. La traza (calle, solar, huerta, agua) llega pintada desde arriba en dos recuadros.
 export const CAMPO_PARS=`
-uniform sampler2D paisaje, vega, trazaC, trazaL, sombraC, monte; uniform mat3 aMetro; uniform vec3 marcoC, marcoL; uniform vec4 siglo_;
+uniform sampler2D paisaje, vega, trazaC, trazaL, sombraC, monte; uniform vec3 marcoC, marcoL; uniform vec4 siglo_;
 `
 export const CAMPO=`
 {
   vec2 p=vMundo.xz,m=(aMetro*vec3(p,1.)).xy,gx=dx.xz,gy=dy.xz;
   vec2 q=(m-vec2(-2048.,-2304.))/4096.,o=smoothstep(vec2(0.),vec2(.05),q)*smoothstep(vec2(0.),vec2(.05),1.-q);
   vec3 c=texture2D(paisaje,(m-vec2(-16384.,-9216.))/vec2(24576.,20480.)).rgb;
-  c=pow(mix(c,texture2D(vega,q).rgb,o.x*o.y),vec3(2.4));c=mix(vec3(gris(c)),c,.96);
+  c=siglo_.z>.5?pow(c,vec3(2.2)):pow(mix(c,texture2D(vega,q).rgb,o.x*o.y),vec3(2.4));c=mix(vec3(gris(c)),c,.96);
   // Lo que cada época tenía de monte y de pasto: las suertes de labor se fueron abriendo.
   vec2 s=texture2D(monte,p/12000.+.5).rg;
   float n1=grano(vec3(p*.021,3.)),n2=grano(vec3(p*.09,5.)),n3=grano(vec3(p*.41,8.));
-  float bosque=smoothstep(.34,.62,s.r+(n1-.5)*.36+(n2-.5)*.2),pasto=smoothstep(.36,.6,s.g+(n1-.5)*.3+(n2-.5)*.26);
+  float hay=1.-siglo_.z,bosque=hay*smoothstep(.34,.62,s.r+(n1-.5)*.36+(n2-.5)*.2),pasto=hay*smoothstep(.36,.6,s.g+(n1-.5)*.3+(n2-.5)*.26);
   float l=mix(gris(c),.15,.45);
   vec3 dehesa=mix(vec3(.100,.130,.036),vec3(.176,.166,.060),smoothstep(.25,.8,n1*.6+n2*.4))*(.60+2.3*l)*(.84+.32*n3);
   c=mix(c,dehesa,pasto*.86);

@@ -151,6 +151,7 @@ def publish(output):
         subprocess.run(['sh', LAB / 'build.sh', stage], check=True)
         subprocess.run(['node', LAB / 'verificar.mjs', stage / 'tiles'], check=True)
         files = {f.name: f.read_bytes() for f in stage.iterdir() if f.is_file()}
+        files.update({'piel/' + f.name: f.read_bytes() for f in (stage / 'piel').iterdir()})
         for f in (stage / 'tiles').iterdir():
             if f.is_file() and f.suffix in ('.z', '.json'):
                 files['tiles/' + (f.stem + '.bin' if f.suffix == '.z' else f.name)] = f.read_bytes()

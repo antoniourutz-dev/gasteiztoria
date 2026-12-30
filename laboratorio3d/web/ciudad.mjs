@@ -7,13 +7,15 @@ import {posiciones} from './suelo.mjs'
 import {relieve} from './relieve.mjs'
 import {calles} from './calles.mjs'
 import {marks} from './sol.mjs'
-import {NIVELES,PRIMERA} from './entorno.mjs'
+import {EPOCAS,NIVELES,PRIMERA} from './entorno.mjs'
 import {globo} from './globo.mjs'
 import {foto3d} from './foto3d.mjs'
-import {huellas,recuadros,suelos} from './tapiz.mjs'
+import {recuadros,suelos} from './tapiz.mjs'
 import {volumen} from './volumen.mjs'
+import {realismo} from './realismo.mjs'
 import {rotulos} from './rotulos.mjs'
-import {piel,vestir} from './piel.mjs'
+import {campoDe,piel,vestir} from './piel.mjs'
+import {color} from './color.mjs'
 import {LEJOS as LARGO,trazas} from './traza.mjs'
 
 const NOVENTA=9 // 1888: primera época con edificios del catastro
@@ -28,7 +30,7 @@ const TEJAS=new Set(['bc6749','ab523d','ce7250','ad604b','b85741','c17551','ae50
 export async function ciudad(canvas,{base,paseo,G,fotos,capas,aviso}){
   const world=escenario(canvas,{soles:2}),{renderer,scene,camera}=world
   // Si el navegador retira la tarjeta gráfica, casi todo vive solo allí: al volver al atlas se carga de nuevo la página, en el mismo sitio.
-  const contacto=volumen(renderer)
+  const contacto=volumen(renderer),calma=realismo(world);let realista=false
   let perdido=false;canvas.addEventListener('webglcontextrestored',()=>{perdido=true;aviso(true)})
   vestir(renderer,base,movil,()=>aviso(true))
   const [grid,relief,catastro,streetBlocks,index,records,campo]=await Promise.all([
@@ -58,6 +60,7 @@ export async function ciudad(canvas,{base,paseo,G,fotos,capas,aviso}){
 
   // Fotografías aéreas y planos sobre el terreno.
   const blank=new T.DataTexture(new Uint8Array([150,150,130,255]),1,1);blank.needsUpdate=true
+  const nada=new T.DataTexture(new Uint8Array(4),1,1);nada.needsUpdate=true
   const pictures=new Map()
   function pintar(layers,rect){
     const c=document.createElement('canvas');c.width=c.height=movil?1024:2048
@@ -88,23 +91,24 @@ export async function ciudad(canvas,{base,paseo,G,fotos,capas,aviso}){
   function pedir(n){
     const k=key(n)
     if(n<0||n>14||eras.has(k)||asked.has(k))return
+    if(n>9&&n<14)pedirVuelos()
     asked.add(k);worker.postMessage({n,foto:capas(n),modelos:modelos(n)})
   }
   const solido=materia({casas:true}),planta=trazas(renderer,movil)
   // De la cuadrícula del atlas a los metros del levantamiento, para leer el campo.
-  const aMetro={value:new T.Matrix3().setFromMatrix4(new T.Matrix4())};{const o=aMetros(0,0),i=aMetros(1,0),k=aMetros(0,1);aMetro.value.set(i[0]-o[0],k[0]-o[0],o[0],i[1]-o[1],k[1]-o[1],o[1],0,0,1)}
+  {const o=aMetros(0,0),i=aMetros(1,0),k=aMetros(0,1);uniformes.aMetro.value.set(i[0]-o[0],k[0]-o[0],o[0],i[1]-o[1],k[1]-o[1],o[1],0,0,1)}
   worker.addEventListener('message',({data})=>{
-    if(data.censo||data.zona||data.censado){censar(data);return}
+    if(data.censo||data.zona||data.censado||data.perdidos||data.falta){censar(data);return}
     if(data.suelo)return
     if(data.plano){finas.dibujar(data.plano);return}
     const k=data.n+(data.foto?'f':''),group=new T.Group()
-    const vista={foto:{value:blank},fotoCentro:{value:blank},marcoCentro:{value:new T.Vector4(...CENTRO)},fotoK:{value:0},fina0:{value:blank},fina1:{value:blank},marcoF0:{value:new T.Vector3(0,0,1)},marcoF1:{value:new T.Vector3(0,0,1)},finaK:{value:0},hundir:{value:0},fotoGris:{value:+(data.n<13&&data.n>9)}}
+    const vista={foto:{value:blank},fotoCentro:{value:blank},marcoCentro:{value:new T.Vector4(...CENTRO)},fotoK:{value:0},fina0:{value:blank},fina1:{value:blank},marcoF0:{value:new T.Vector3(0,0,1)},marcoF1:{value:new T.Vector3(0,0,1)},finaK:{value:0},hundir:{value:0},...color(data.n,base,aviso)}
     const velo={velo:{value:1}}
     const g=new T.BufferGeometry()
     g.setAttribute('position',base3.attributes.position);g.setAttribute('normal',base3.attributes.normal);g.setIndex(base3.index)
     g.setAttribute('color',new T.BufferAttribute(data.colores,4,true));g.boundingSphere=base3.boundingSphere
     const monte=new T.DataTexture(data.monte,256,256,T.RGFormat);monte.minFilter=monte.magFilter=T.LinearFilter;monte.needsUpdate=true
-    const campo={aMetro,trazaC:{value:blank},trazaL:{value:blank},sombraC:{value:blank},monte:{value:monte},marcoC:{value:new T.Vector3(...data.marco)},marcoL:{value:LARGO},siglo_:{value:new T.Vector4(data.n<11?1:.5,data.n<4?0:data.n<6?.35:data.n<7?.7:1,0,0)}}
+    const campo={trazaC:{value:nada},trazaL:{value:nada},sombraC:{value:nada},monte:{value:monte},marcoC:{value:new T.Vector3(...data.marco)},marcoL:{value:LARGO},siglo_:{value:new T.Vector4(data.n<11?1:.5,data.n<4?0:data.n<6?.35:data.n<7?.7:1,+(data.n>11),0)}}
     const trazo=new T.BufferGeometry();trazo.setAttribute('position',new T.BufferAttribute(new Float32Array(data.traza.planta.length/2*3),3));trazo.setAttribute('planta',new T.BufferAttribute(data.traza.planta,2));trazo.setAttribute('clase',new T.BufferAttribute(data.traza.clase,4,true))
     const floor=new T.Mesh(g,materia({foto:vista,campo}));floor.receiveShadow=true
     const flats=malla(data.flats,materia({velo,extra:{transparent:true,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-6}}))
@@ -130,7 +134,7 @@ export async function ciudad(canvas,{base,paseo,G,fotos,capas,aviso}){
 
   // Edificios medidos: un solo juego de vértices y un índice por época.
   // La ciudad real en 3D y las fotografías aéreas finas llegan después, sin frenar la maqueta.
-  const finas=suelos(renderer,aviso),huella=huellas(renderer);let real=null,pedida=0
+  const finas=suelos(renderer,base,aviso);let real=null,pedida=0
   const tapado=[]
   function pedirReal(){if(!pedida){pedida=performance.now();foto3d({scene,renderer,base,aviso}).then(m=>{real=m;aviso(true)}).catch(e=>console.error(e))}}
   const tiles=[],partes=[],monuments=[],medido=materia({lineal:true,piezas:true})
@@ -178,12 +182,26 @@ export async function ciudad(canvas,{base,paseo,G,fotos,capas,aviso}){
     pedido=true
     leer(base,'entorno.bin').then(b=>worker.postMessage({entorno:b,singulares:records.flatMap(r=>r.censo||[])},[b])).catch(e=>{console.error(e);completo=true})
   }
+  // Lo que se ve en los vuelos de 1932 a 1991 y ya no está: edificios y arbolado.
+  const faltas=[];let ausentes=null,vuelos=false
+  function pedirVuelos(){
+    if(vuelos)return
+    vuelos=true
+    const abrir=b=>unzlibSync(new Uint8Array(b)).slice().buffer
+    leer(base,'arbolado.bin').then(b=>{const a=abrir(b);worker.postMessage({arbolado:a},[a])}).catch(e=>{console.error(e);worker.postMessage({arbolado:null})})
+  }
   let calles_=false
   function pedirPlano(){if(!calles_){calles_=true;leer(base,'plano.bin').then(b=>worker.postMessage({plano:b},[b])).catch(console.error)}}
   let avisada=0
   function censar(data){
     if(data.censo){censo=data.censo;return}
-    if(data.censado){completo=true;aviso(true);return}
+    if(data.perdidos){ausentes=data.perdidos;return}
+    if(data.falta){
+      const mesh=zonaCenso(data.falta,fachadas);mesh.visible=false;metros.add(mesh);mesh.updateWorldMatrix(true,false)
+      const {center,radius}=mesh.geometry.boundingSphere
+      faltas.push({mesh,tramos:data.falta.tramos,centro:center.clone().applyMatrix4(mesh.matrixWorld),radio:radius*mesh.matrixWorld.getMaxScaleOnAxis()});aviso(true);return
+    }
+    if(data.censado){completo=true;leer(base,'perdidos.bin').then(b=>worker.postMessage({perdidos:b,primera:PRIMERA+censo.anio.length},[b])).catch(console.error);aviso(true);return}
     const mesh=zonaCenso(data.zona,fachadas);mesh.visible=false
     metros.add(mesh);mesh.updateWorldMatrix(true,false)
     const {center,radius}=mesh.geometry.boundingSphere,escala=mesh.matrixWorld.getMaxScaleOnAxis()
@@ -191,6 +209,10 @@ export async function ciudad(canvas,{base,paseo,G,fotos,capas,aviso}){
     if(performance.now()-avisada>250){avisada=performance.now();aviso(true)}
   }
   function fichaCenso(i){
+    if(i>=censo.anio.length){
+      i-=censo.anio.length
+      return {perdido:true,desde:anios[ausentes.desde[i]],hasta:anios[ausentes.hasta[i]],plantas:ausentes.plantas[i],nave:ausentes.uso[i]===3,altura:ausentes.alto[i]/10,evidencia:'interpretado',altura_fuente:'vuelo'}
+    }
     const h=censo.alto[i]/10,base=censo.base[i]
     return {ref:censo.refs[i],anio:censo.anio[i],plantas:censo.plantas[i],altura:h,cota:base>-32768?510+base/10:null,
       evidencia:censo.modo[i]?'documentado':censo.plantas[i]?'interpretado':'conjetural',altura_fuente:censo.modo[i]===2?'malla2026':censo.modo[i]?'lidar2012':censo.plantas[i]?'plantas':'supuesta'}
@@ -271,7 +293,7 @@ export async function ciudad(canvas,{base,paseo,G,fotos,capas,aviso}){
     for(const o of eras.values()){o.group.visible=o===e;o.shown??=[];o.shown[sol]=o===e}
     if(!e)return -1
     e.used=performance.now()
-    piel.pelicula.value=+!e.foto
+    piel.pelicula.value=1;campoDe(e.n,renderer,base,movil,aviso)
     const cubre=capas(e.n),im=cubre&&imagen(e.n),k=im?.62+.35*suave(240,640,cam.span)*(e.n<10?.7:1):0
     e.vista.fotoK.value=k;if(im){e.vista.foto.value=im[0];e.vista.fotoCentro.value=im[1]}
     const year=anios[e.n]===2025?2026:anios[e.n]
@@ -279,16 +301,16 @@ export async function ciudad(canvas,{base,paseo,G,fotos,capas,aviso}){
     // Metros de ciudad que caben en un píxel, por cada metro de distancia y en el punto de mira.
     const porPixel=2*Math.tan(camera.fov*Math.PI/360)/o3d.h,lejos=(cam.vuelo?target.distanceTo(camera.position):d)*porPixel
     const cat=e.n>=NOVENTA,near=cam.span<1500,[mx,mz]=aMetros(cam.x,cam.z)
-    // Recuadros que siguen a la mirada, para la fotografía aérea y para la huella de los edificios.
+    // Recuadros que siguen a la mirada, para la fotografía aérea y el plano.
     const marcos=recuadros(cam.vuelo?target.x:cam.x,cam.vuelo?target.z:cam.z,(cam.vuelo?d*.9:cam.span*.66)*1.06)
     // Hoy la malla real tapa el suelo entero: la fotografía aérea solo se pide si la malla tarda o no llega.
     const espera=hoyMismo(e.n)&&cubre&&(tapado[sol]||!real?.caido&&performance.now()-(pedida||performance.now())<20000)
     // Si la malla real lo tapa todo, el suelo no se compone.
     const andando=quick&&!cam.vuelo,oculto=tapado[sol]&&hoyMismo(e.n)&&cubre
-    const fina=finas.hay(e.n)&&!oculto?finas.pintar(sol,e.n,marcos,cubre&&!espera,andando):null
+    const fina=finas.hay(e.n)&&!oculto&&!espera?finas.pintar(sol,e.n,marcos,cubre,andando):null
     e.vista.finaK.value=+!!fina
     if(fina)for(const q of[0,1]){e.vista['fina'+q].value=fina.rt[q].texture;e.vista['marcoF'+q].value.copy(fina.marcos[q])}
-    if(fina&&im&&e.n>9)e.vista.fotoK.value=1
+    if(im&&e.n>9)e.vista.fotoK.value=1
     for(const t of tiles){
       t.activa=t.mesh.visible=cat
       if(!cat)continue
@@ -305,43 +327,38 @@ export async function ciudad(canvas,{base,paseo,G,fotos,capas,aviso}){
       let nivel=0;while(nivel<NIVELES.length-1&&pixel>NIVELES[nivel+1])nivel++
       t.mesh.geometry.setDrawRange(t.inicios[nivel],t.fines[k-1][nivel])
     }
-    for(const m of monuments)m.userData.activa=m.visible=m.userData.ficha.nace<=year
-    // Imagen real: hoy, la malla entera; antes, solo los edificios que siguen en pie desde entonces.
-    const quiere=cat&&cubre;if(quiere)pedirReal()
-    // San Pedro, San Miguel y demás hitos son hoy como en 1932; la Catedral Nueva, desde que se acabó en 1969.
-    const real_=m=>!m.userData.propia||m.userData.ficha.id==='santa'&&e.n>=10||m.userData.ficha.id==='nueva'&&e.n>=12
-    let pleno=false,encima=false
-    if(real){
-      if(quiere){
-        if(!hoyMismo(e.n)){
-          const planta=new Set([...tiles,...zonas].map(t=>t.mesh));for(const m of monuments)if(real_(m))planta.add(m)
-          const h=huella(sol,scene,marcos,e.n+'|'+tiles.length+'|'+zonas.length+'|'+monuments.length+'|'+uniformes.elegida.value,uniformes.elegida.value,planta,new Set(monuments),andando)
-          h.rt.forEach((t,q)=>{real.huella['huella'+q].value=t.texture;real.huella.marcoH.value[q].copy(h.marcos[q])})
-        }
-        encima=real.ver(camera,o3d.h,{recorte:!hoyMismo(e.n),vieja:e.n<13?.12:0});pleno=encima&&hoyMismo(e.n)
-      }else real.quitar()
+    for(const t of faltas){
+      const q=year===2026?-1:EPOCAS.indexOf(e.n)
+      t.activa=t.mesh.visible=q>=0&&t.tramos[q*NIVELES.length][1]>0
+      if(!t.activa)continue
+      const pixel=Math.max(0,camera.position.distanceTo(t.centro)-t.radio)*porPixel
+      let nivel=0;while(nivel<NIVELES.length-1&&pixel>NIVELES[nivel+1])nivel++
+      t.mesh.geometry.setDrawRange(...t.tramos[q*NIVELES.length+nivel])
     }
+    for(const m of monuments)m.userData.activa=m.visible=m.userData.ficha.nace<=year
+    // Imagen real: la malla fotográfica es de 2026 y solo vale para hoy. Las épocas anteriores se dibujan.
+    const quiere=cat&&cubre&&hoyMismo(e.n);if(quiere)pedirReal()
+    let pleno=false
+    if(real){if(quiere)pleno=real.ver(camera,o3d.h);else real.quitar()}
     tapado[sol]=pleno
-    uniformes.encoge.value=encima&&!pleno?.35:0;uniformes.sobrio.value=encima&&!pleno?.42:0
     e.vista.hundir.value=pleno?14:0
     e.solids.visible=e.trees.visible=!pleno
     const relieve_=lejos>LEJOS&&!cam.vuelo?suelo3.claro:suelo3.fino;if(e.floor.geometry.index!==relieve_)e.floor.geometry.setIndex(relieve_)
     if(!e.foto){
       // La planta se pinta con lo que ya está en la escena; si llegan más edificios, se repite.
-      const puestas=new Set([e.solids,...tiles.filter(t=>t.activa).map(t=>t.mesh),...zonas.filter(t=>t.activa).map(t=>t.mesh),...monuments.filter(m=>m.userData.activa)])
-      const l=planta.pintar(sol,e.trazo,e.campo.marcoC.value,scene,puestas,[e.n,tiles.length,zonas.length,monuments.length].join())
+      const puestas=new Set([e.solids,...tiles.filter(t=>t.activa).map(t=>t.mesh),...[...zonas,...faltas].filter(t=>t.activa).map(t=>t.mesh),...monuments.filter(m=>m.userData.activa)])
+      const l=planta.pintar(sol,e.trazo,e.campo.marcoC.value,scene,puestas,[e.n,tiles.length,zonas.length,faltas.length,monuments.length].join())
       e.campo.trazaC.value=l.cerca.texture;e.campo.trazaL.value=l.lejos.texture;e.campo.sombraC.value=l.sombra.texture
     }
-    aclarar(e.trees,lejos);if(hoy)aclarar(hoy.arboles,lejos)
-    if(encima)for(const m of monuments)if(real_(m))m.visible=false
-    if(pleno)for(const m of [...tiles.map(t=>t.mesh),...zonas.map(t=>t.mesh),...monuments])m.visible=false
-    const via=pleno?0:im&&e.n>9?1-suave(300,800,cam.span):im?0:1
+    aclarar(e.trees,lejos,realista);if(hoy)aclarar(hoy.arboles,lejos,realista)
+    if(pleno)for(const m of [...tiles.map(t=>t.mesh),...zonas.map(t=>t.mesh),...faltas.map(t=>t.mesh),...monuments])m.visible=false
+    const via=pleno||hoyMismo(e.n)&&cubre?0:im&&e.n>9?1-suave(300,800,cam.span):im?0:1
     e.velo.velo.value=via*.8+.2*+!im;e.flats.visible=via>.02&&!fina
     if(hoy){
       hoy.parent.visible=e.n===14&&!pleno;hoy.tram.visible=cam.span<1500
       hoy.poolsMesh.visible=noche>.03;hoy.poolsMesh.material.opacity=noche*.64
     }
-    const stamp=e.n+'|'+tiles.length+'|'+zonas.length+'|'+monuments.length+'|'+!!hoy+'|'+cubre+(pleno?real.firma():'')
+    const stamp=e.n+'|'+tiles.length+'|'+zonas.length+'|'+faltas.length+'|'+monuments.length+'|'+!!hoy+'|'+cubre+(pleno?real.firma():'')
     // Al moverse valen las sombras que ya hay, aunque cambien las teselas: rehacerlas costaba más que la propia imagen.
     const otra=luzFija[sol]!==stamp,espera_=quick&&!cam.vuelo&&luzFija[sol]!==undefined
     world.sombra(target,cam.vuelo?d:Math.min(d*.8,cam.span*.86),{sol,forzar:dirty||otra&&!espera_,margen:cam.vuelo?.2:quick?.7:.06})
@@ -351,7 +368,7 @@ export async function ciudad(canvas,{base,paseo,G,fotos,capas,aviso}){
   let last=null
   function draw(o){
     if(perdido){location.reload();return {year:-1}}
-    last=o
+    last=o;if(calma.parar())dirty=true
     // `pixeles`: lo que esta tarjeta gráfica mueve con soltura. Si alcanza casi para la imagen quieta, se usa la misma y no hay salto.
     const {w,h,cam,year,left,split,cut=50,high,pixeles=1500000}=o
     Object.assign(state,{year,left,split})
@@ -371,10 +388,12 @@ export async function ciudad(canvas,{base,paseo,G,fotos,capas,aviso}){
     }else{
       shown.year=lado(year,0,cam,d,!high)
       const detalle=!movil&&!cam.vuelo&&high&&!capas(year)&&!uniformes.evidencia.value&&!uniformes.edad.value&&w*h*dpr*dpr<=3300000
-      if(detalle)contacto.render(scene,camera)
+      const reposo=realista&&high&&!cam.vuelo&&shown.year===year&&!uniformes.evidencia.value&&!uniformes.edad.value
+      if(detalle&&!reposo)contacto.render(scene,camera)
       else renderer.render(scene,camera)
       nave.barquilla(cam.vuelo,camera)
       if(high&&eras.has(key(year))){pedir(year+1);pedir(year-1)}
+      if(reposo)calma.empezar(target,Math.min(3000,Math.max(46,Math.min(d*.8,cam.span*.86))),world.fase.angle)
     }
     dirty=false
     return shown
@@ -392,7 +411,7 @@ export async function ciudad(canvas,{base,paseo,G,fotos,capas,aviso}){
   return {
     height:ground,draw,
     // Con el paseo o el globo abiertos, su memoria hace más falta allí.
-    dormir(){contacto.liberar();renderer.setPixelRatio(1);renderer.setSize(2,2,false);real?.vaciar();finas.vaciar();planta.vaciar()},
+    dormir(){contacto.liberar();calma.liberar();renderer.setPixelRatio(1);renderer.setSize(2,2,false);real?.vaciar();finas.vaciar();planta.vaciar()},
     project(cam,w,h,x,z,dh=0){
       encuadrar(cam,w,h);v.set(x,ground(x,z)+dh,z).project(camera)
       return [(v.x+1)*w/2,(1-v.y)*h/2,v.z]
@@ -418,19 +437,21 @@ export async function ciudad(canvas,{base,paseo,G,fotos,capas,aviso}){
       ray.setFromCamera({x:2*px/w-1,y:1-2*py/h},camera)
       const e=[...eras.values()].find(e=>e.group.visible)
       if(!e)return null
-      const hit=ray.intersectObjects([e.floor,e.solids,...[...tiles,...zonas].filter(t=>t.activa).map(t=>t.mesh),...monuments.filter(m=>m.userData.activa)].filter(m=>m.visible||m!==e.solids),false)[0]
+      const hit=ray.intersectObjects([e.floor,e.solids,...[...tiles,...zonas,...faltas].filter(t=>t.activa).map(t=>t.mesh),...monuments.filter(m=>m.userData.activa)].filter(m=>m.visible||m!==e.solids),false)[0]
       if(!hit||hit.object===e.floor)return null
       const place={era:e.n,x:hit.point.x,z:hit.point.z,metros:aMetros(hit.point.x,hit.point.z)}
       if(hit.object===e.solids)return {tipo:'maqueta',...place,evidencia:hit.object.geometry.attributes.color.array[hit.face.a*4+3]>>4}
       if(hit.object.userData.ficha)return {tipo:'hito',ficha:hit.object.userData.ficha,...place}
       const muro=hit.object.geometry.attributes.muro
-      if(muro){const n=muro.getW(hit.face.a);return {tipo:'edificio',ficha:fichaCenso(n-PRIMERA),pieza:n,...place}}
+      if(muro){const n=muro.getW(hit.face.a)&65535;return {tipo:'edificio',ficha:fichaCenso(n-PRIMERA),pieza:n,...place}}
       const n=hit.object.geometry.attributes.pieza.getX(hit.face.a)
       return {tipo:'edificio',ficha:partes[n],pieza:n,...place}
     },
-    elegir(n=-1){uniformes.elegida.value=n;aviso()},
-    luz(dia,min){Object.assign(fecha,{dia,min});const p=world.luz(dia,min);noche=1-sat((p.angle+6)/13);dirty=true;aviso();return p},
+    elegir(n=-1){uniformes.elegida.value=n>32767?n-65536:n;aviso()},
+    luz(dia,min){calma.parar();Object.assign(fecha,{dia,min});const p=world.luz(dia,min);noche=1-sat((p.angle+6)/13);dirty=true;aviso();return p},
     marcas:marks,
+    // Más realismo: se nota al parar la cámara; en movimiento la ciudad va igual de ligera.
+    realismo(on,tope){realista=on;if(tope)calma.tope=tope;calma.parar();if(!on)calma.liberar();dirty=true;aviso()},get tomas(){return calma.tomas},
     evidencia(on){uniformes.evidencia.value=+on;aviso()},
     refrescar(){dirty=true;aviso()},
     tranvia(s){if(hoy){hoy.update(s);dirty=true;aviso()}},

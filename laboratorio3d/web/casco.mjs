@@ -2,6 +2,8 @@
 // cambia un número en la GPU, sin rehacer geometría ni descargar nada.
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
 import {T,anotar,arboles,escenario,leer,malla,mallas,materia,movil,sombraVida,uniformes} from './nucleo.mjs'
+import {color} from './color.mjs'
+import {campoDe,piel,vestir} from './piel.mjs'
 import {aAtlas,matriz} from './marco.mjs'
 import {ground,preparar} from './epocas.mjs'
 import {situar,medir,SUELO} from './santamaria.mjs'
@@ -13,6 +15,7 @@ const suave=t=>t*t*(3-2*t)
 
 export async function casco(canvas,{base,paseo,lineas,fotos,cambio}){
   const world=escenario(canvas,{soles:2,fov:36}),{renderer,scene,camera}=world
+  piel.pelicula.value=1
   const [grid,relief,datos]=await Promise.all([leer(paseo,'assets/h.bin').then(b=>new Uint16Array(b)),leer(base,'relieve.bin').then(relieve),leer(base,'casco.json','json')])
   const FECHAS=datos.singulares // [empieza, termina]. La torre de San Vicente se separa por posición.
   preparar({grid,relief,catastro:{},streetBlocks:{},G:{B:[],R:[]}})
@@ -24,8 +27,8 @@ export async function casco(canvas,{base,paseo,lineas,fotos,cambio}){
   })
   worker.terminate()
 
-  const vista={foto:{value:null},fotoCentro:{value:null},marcoCentro:{value:new T.Vector4(.28,.33,.4,.4)},fotoK:{value:0},fotoGris:{value:0}}
-  const vacia=new T.DataTexture(new Uint8Array([150,150,130,255]),1,1);vacia.needsUpdate=true;vista.foto.value=vista.fotoCentro.value=vacia
+  const vista={foto:{value:null},fotoCentro:{value:null},marcoCentro:{value:new T.Vector4(.28,.33,.4,.4)},fotoK:{value:0},tinte:{value:null},tinteK:{value:0},nivel:{value:new T.Matrix3()}}
+  const vacia=new T.DataTexture(new Uint8Array([150,150,130,255]),1,1);vacia.needsUpdate=true;vista.foto.value=vista.fotoCentro.value=vista.tinte.value=vacia
   {
     // Del encuadre métrico a la fotografía, que está en el del atlas.
     const m=new T.Matrix4().fromArray(matriz).elements
@@ -34,7 +37,11 @@ export async function casco(canvas,{base,paseo,lineas,fotos,cambio}){
   const suelo=new T.BufferGeometry()
   suelo.setAttribute('position',new T.BufferAttribute(data.suelo.pos,3));suelo.setAttribute('color',new T.BufferAttribute(data.suelo.colores,4,true))
   suelo.setAttribute('urbe',new T.BufferAttribute(data.suelo.urbe,1));suelo.setIndex(new T.BufferAttribute(data.suelo.index,1));suelo.computeVertexNormals()
-  const terreno=new T.Mesh(suelo,materia({terreno:true,foto:vista}));terreno.receiveShadow=true;scene.add(terreno)
+  // El campo de alrededor es el del vuelo de 1956, con el monte y el pasto que quedaban en cada siglo.
+  const nada=new T.DataTexture(new Uint8Array(4),1,1);nada.needsUpdate=true
+  const monte=new T.DataTexture(new Uint8Array(2),1,1,T.RGFormat);monte.needsUpdate=true
+  const lejano={value:new T.Vector3(0,0,3000)},campoSuelo={trazaC:{value:nada},trazaL:{value:nada},sombraC:{value:nada},monte:{value:monte},marcoC:lejano,marcoL:lejano,siglo_:{value:new T.Vector4(0,0,0,0)}}
+  const terreno=new T.Mesh(suelo,materia({terreno:true,foto:vista,campo:campoSuelo}));terreno.receiveShadow=true;scene.add(terreno)
 
   const comun=materia({vida:true}),sombra=sombraVida(),lotes={}
   const poner=(name,lote,mat=comun,depth=sombra)=>{const m=malla(lote,mat);m.customDepthMaterial=depth;m.name=name;scene.add(m);return lotes[name]=m}
@@ -84,6 +91,7 @@ export async function casco(canvas,{base,paseo,lineas,fotos,cambio}){
   let frame=0,force=true,quieto=0,ultimo=0,w=0,h=0
   function pintar(f){if(f)force=true;if(!frame)frame=requestAnimationFrame(dibujar)}
   controls.addEventListener('change',()=>pintar());controls.addEventListener('start',()=>{s.vuelo=null})
+  vestir(renderer,base,movil,()=>pintar(true))
   const centro=new T.Vector3(),pista=document.createElement('i')
   function lado(anio,sol,rapido){
     uniformes.anio.value=anio
@@ -91,8 +99,11 @@ export async function casco(canvas,{base,paseo,lineas,fotos,cambio}){
     campo.visible=anio<1890;plantado.visible=anio>=1890
     const v=VUELOS.findLast(([y])=>anio>=y-1.5),im=v&&imagen(v[1])
     vista.fotoK.value=im?Math.min(1,(anio-v[0]+1.5)/3+ +(v[0]>1932))*.86:0
-    if(im){vista.foto.value=im[0];vista.fotoCentro.value=im[1];vista.fotoGris.value=+(v[0]<1990)}
+    if(im){vista.foto.value=im[0];vista.fotoCentro.value=im[1];const c=color(v[1],base,()=>pintar(true));for(const k in c)vista[k].value=c[k].value}
     const d=camera.position.distanceTo(controls.target)
+    campoDe(anio<1965?0:anio<2008?13:14,renderer,base,movil,()=>pintar(true));campoSuelo.siglo_.value.z=+(anio>=1965)
+    {const k=Math.max(0,Math.min(1,(anio-900)/900)),m=[Math.round(255*(.42-.36*k)),Math.round(255*(.62-.40*k))];if(m[0]!==monte.image.data[0]){monte.image.data.set(m);monte.needsUpdate=true}}
+    piel.bruma.value.set(d*1.1,1/(d*1.5+8000),0);piel.solDir.value.copy(world.direction)
     world.sombra(centro,Math.max(70,d*.85),{sol,forzar:force||s['ano'+sol]!==anio,margen:rapido?.3:.08})
     s['ano'+sol]=anio
   }
