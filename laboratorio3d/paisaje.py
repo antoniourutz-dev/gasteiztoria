@@ -42,7 +42,7 @@ def tono(a):
     lab = cv2.cvtColor(np.clip(a / 255, 0, 1).astype(np.float32), cv2.COLOR_RGB2LAB)
     L, A, B = lab[..., 0], lab[..., 1], lab[..., 2]
     verde = np.clip(-A / 22, 0, 1)
-    lab[..., 0] = np.where(L > 70, 70 + (L - 70) * .55, L) - 5
+    lab[..., 0] = np.where(L > 62, 62 + (L - 62) * .42, L) - 4
     lab[..., 1] = A * (1 - .30 * verde) + 1.2
     lab[..., 2] = B * (1 - .20 * verde) * .92
     return np.clip(cv2.cvtColor(lab, cv2.COLOR_LAB2RGB), 0, 1)

@@ -423,10 +423,12 @@ function landscape(){
   }
   let x,z,p;
   const especies=[0,0,0,1,1,2,0,6];
+  // En las aldeas, el claro: ninguna copa grande encima de las cabañas.
+  const claro=(x,z)=>era>1||[0,1,2,3,4,5,6,7].every(k=>despejado(x+cos(k*.785)*13,z+sin(k*.785)*13)&&despejado(x+cos(k*.785)*7,z+sin(k*.785)*7));
   for(const [r0,r1,paso] of [[0,620,9.5],[620,1300,14],[1300,2700,24]])for(let j=-ceil(r1/paso);j<=r1/paso;j++)for(let i=-ceil(r1/paso);i<=r1/paso;i++){
    x=(i+r()*.9)*paso-14;z=(j+r()*.9)*paso-20;p=r();const d=hypot(x+14,z+20);if(d<r0||d>=r1)continue;
    const q=lee(x,z)+(onda(x*.021,z*.021,77)-.5)*.36;
-   if(q>.47+p*.22&&despejado(x,z))tree(x,z,range(8,17)*(paso>20?1.25:1),false,pick(especies));
+   if(q>.47+p*.22&&despejado(x,z)&&claro(x,z))tree(x,z,range(8,17)*(paso>20?1.25:1),false,pick(especies));
    else if(p<(era<4?.035:.016)&&despejado(x,z))tree(x,z,range(3,11),false,pick([0,6,6,5]))
   }
   // Ribera: alisos y sauces, y chopos cuando se plantaron.
