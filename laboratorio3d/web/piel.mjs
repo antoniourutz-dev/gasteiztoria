@@ -41,7 +41,7 @@ export function vestir(renderer,base,movil,aviso){
     }
     const poner=(n,t)=>{piel[n].value.dispose();piel[n].value=t;aviso()}
     await Promise.all([
-      imagen('arboles').then(i=>poner('arbolColor',lisa(i))),imagen('arboles-t').then(i=>poner('arbolCorte',lisa(i))),imagen('arboles-n').then(i=>poner('arbolNormal',lisa(i))),
+      imagen('arboles'+s).then(i=>poner('arbolColor',lisa(i))),imagen('arboles-t'+s).then(i=>poner('arbolCorte',lisa(i))),imagen('arboles-n'+s).then(i=>poner('arbolNormal',lisa(i))),
       capas('color').then(t=>poner('pielColor',t)),...(movil?[]:[capas('relieve').then(t=>poner('pielRelieve',t))])])
   })().catch(e=>console.error(e))
 }

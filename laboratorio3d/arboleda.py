@@ -168,6 +168,9 @@ im = im8((color * 2.2) ** (1 / 2.2))
 im.save(D / 'arboles.webp', quality=82, method=6)
 im8(alfa).convert('RGB').save(D / 'arboles-t.webp', quality=86, method=6)
 im8(norma * .5 + .5).resize((color.shape[1] // 2, color.shape[0] // 2), Image.BOX).save(D / 'arboles-n.webp', quality=80, method=6)
+for n in ('arboles', 'arboles-t', 'arboles-n'):  # A la mitad, para el móvil.
+    f = Image.open(D / f'{n}.webp').convert('RGB')
+    f.resize((f.width // 2, f.height // 2), Image.BOX).save(D / f'{n}-m.webp', quality=84, method=6)
 for f in sorted(D.glob('arboles*')):
     print(f.name, f.stat().st_size)
 fondo = np.array([.36, .40, .20])
