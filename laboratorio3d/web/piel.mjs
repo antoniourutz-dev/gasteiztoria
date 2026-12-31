@@ -3,17 +3,20 @@
 import * as T from 'three'
 export const CAPA={teja:0,muro:1,sillar:2,cal:3,madera:4,paja:5,adoquin:6,tierra:7,prado:8,rastrojo:9,barro:10,ladrillo:11},CAPAS=12
 const pico=(r,g,b)=>{const t=new T.DataTexture(new Uint8Array([r,g,b,255]),1,1);t.needsUpdate=true;return t}
-const pila=(datos,n)=>{const t=new T.DataArrayTexture(datos,n,n,CAPAS);t.wrapS=t.wrapT=T.RepeatWrapping;t.minFilter=T.LinearMipmapLinearFilter;t.magFilter=T.LinearFilter;t.generateMipmaps=true;t.anisotropy=4;t.needsUpdate=true;return t}
+const pila=(datos,n)=>{const t=new T.DataArrayTexture(datos,n,n,CAPAS);t.wrapS=t.wrapT=T.RepeatWrapping;t.minFilter=T.LinearMipmapLinearFilter;t.magFilter=T.LinearFilter;t.generateMipmaps=true;t.needsUpdate=true;return t}
 const plana=(r,g,b)=>{const a=new Uint8Array(CAPAS*4);for(let i=0;i<CAPAS*4;i+=4)a.set([r,g,b,255],i);return pila(a,1)}
+const azaroso=()=>{let s=1;const t=new T.Data3DTexture(Uint8Array.from({length:64**3},()=>(s=Math.imul(s,1103515245)+12345>>>0)>>>16),64,64,64);t.format=T.RedFormat;t.wrapS=t.wrapT=t.wrapR=T.RepeatWrapping;t.minFilter=t.magFilter=T.LinearFilter;t.unpackAlignment=1;t.needsUpdate=true;return t}
 export const piel={
+  ruido:{value:azaroso()},
   pielColor:{value:plana(128,128,128)},pielRelieve:{value:plana(128,128,128)},
   paisaje:{value:pico(128,128,84)},vega:{value:pico(128,128,84)},
   arbolColor:{value:pico(120,150,80)},arbolCorte:{value:pico(0,0,0)},arbolNormal:{value:pico(128,160,0)},
   // Revelado de película, bruma (inicio, densidad, altura) y color del aire hacia el sol y a la contra.
-  pelicula:{value:0},exposicion:{value:1},bruma:{value:new T.Vector3(1e6,1e-6,0)},aire:{value:new T.Color()},aireSol:{value:new T.Color()},solDir:{value:new T.Vector3(0,1,0)}
+  // Al moverse la vista, `prisa` pide los materiales con el detalle que tendrían algo más lejos.
+  pelicula:{value:0},prisa:{value:0},exposicion:{value:1},bruma:{value:new T.Vector3(1e6,1e-6,0)},aire:{value:new T.Color()},aireSol:{value:new T.Color()},solDir:{value:new T.Vector3(0,1,0)}
 }
 const traer=async(base,n)=>{const r=await fetch(base+'piel/'+n+'.webp');if(!r.ok)throw Error(n+' '+r.status);return createImageBitmap(await r.blob(),{colorSpaceConversion:'none',premultiplyAlpha:'none'})}
-const lamina=(renderer,im,k={})=>{const t=new T.Texture(im);t.flipY=false;t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());t.onUpdate=()=>{im.close?.();t.onUpdate=null};Object.assign(t,k);t.needsUpdate=true;return t}
+const lamina=(renderer,im,k={})=>{const t=new T.Texture(im);t.flipY=false;t.anisotropy=Math.min(2,renderer.capabilities.getMaxAnisotropy());t.onUpdate=()=>{im.close?.();t.onUpdate=null};Object.assign(t,k);t.needsUpdate=true;return t}
 // El campo de cada época: el de antes de la concentración parcelaria, el de 1991 o el de hoy. Se piden al llegar a ellas.
 const campos=new Map(),liso=piel.paisaje.value
 export function campoDe(n,renderer,base,movil,aviso){
@@ -45,7 +48,7 @@ export function vestir(renderer,base,movil,aviso){
 
 // Aire y revelado, comunes a todo lo que se dibuja.
 export const AIRE_PARS=`
-uniform float pelicula, exposicion; uniform vec3 bruma, aire, aireSol, solDir;
+uniform float pelicula, exposicion, prisa; uniform vec3 bruma, aire, aireSol, solDir;
 vec3 revelar(vec3 c){
   c*=exposicion;
   vec3 a=c*(2.51*c+.03),b=c*(2.43*c+.59)+.14;return clamp(a/b,0.,1.);
@@ -60,6 +63,9 @@ vec3 conAire(vec3 c,vec3 p){
   return mix(c,mix(aire,aireSol,hacia),k);
 }
 `
+// Al moverse la vista, la sombra se lee en cuatro puntos en vez de en dieciséis.
+export const conPrisa=s=>s.replace('#include <shadowmap_pars_fragment>',T.ShaderChunk.shadowmap_pars_fragment.replace('uv -= f * texelSize;',`uv -= f * texelSize;
+if(prisa>.1)shadow=mix(mix(texture2DCompare(shadowMap,uv,shadowCoord.z),texture2DCompare(shadowMap,uv+vec2(dx,0.),shadowCoord.z),f.x),mix(texture2DCompare(shadowMap,uv+vec2(0.,dy),shadowCoord.z),texture2DCompare(shadowMap,uv+texelSize,shadowCoord.z),f.x),f.y);else`))
 // El aire y el revelado se aplican en luz lineal, antes de pasar a los valores de la pantalla. La niebla antigua, después.
 export const REVELADO='if(pelicula>.5)gl_FragColor.rgb=revelar(conAire(gl_FragColor.rgb,vMundo));'
 export const NIEBLA=`
@@ -71,14 +77,18 @@ if(pelicula<.5)gl_FragColor.rgb=mix(gl_FragColor.rgb,fogColor,smoothstep(fogNear
 // Lectura de una capa. `q` va en metros sobre los ejes T y B de la cara; `k`, repeticiones por metro.
 export const PIEL_PARS=`
 uniform highp sampler2DArray pielColor, pielRelieve;
-vec3 ejeT=vec3(1.,0.,0.), ejeB=vec3(0.,0.,1.); vec2 bulto=vec2(0.); float surco=1.;
+vec3 ejeT=vec3(1.,0.,0.), ejeB=vec3(0.,0.,1.); vec2 bulto=vec2(0.); float surco=1., grueso=0., paso_=0.;
+// grueso: los metros que abarca cada punto de la pantalla: de lejos la foto del material ya no se distingue y no se lee.
 vec3 capa(float i,vec2 q,vec2 gx,vec2 gy,float k,float fuerza){
-  vec3 c=textureGrad(pielColor,vec3(q*k,i),gx*k,gy*k).rgb;
+  bulto=vec2(0.);surco=1.;
+  float w=smoothstep(1.4,.8,grueso);if(w<.01)return vec3(1.);
+  // Una sola lectura al nivel de detalle medio de los dos sentidos: en un material sin dibujo basta, y es lo que menos cuesta.
+  float lod=paso_+log2(k*float(textureSize(pielColor,0).x));vec3 c=textureLod(pielColor,vec3(q*k,i),lod).rgb;
   #ifndef LIGERO
-  vec3 n=textureGrad(pielRelieve,vec3(q*k,i),gx*k,gy*k).rgb;
-  bulto=(n.xy*2.-1.)*fuerza;surco=mix(1.,.62+.76*n.z,min(1.,fuerza));
+  fuerza*=smoothstep(.36,.18,grueso);
+  if(fuerza>.01){vec3 n=textureLod(pielRelieve,vec3(q*k,i),lod).rgb;bulto=(n.xy*2.-1.)*fuerza;surco=mix(1.,.62+.76*n.z,min(1.,fuerza));}
   #endif
-  return 4.*c*c;
+  return mix(vec3(1.),4.*c*c,w);
 }
 float gris(vec3 c){return dot(c,vec3(.3,.59,.11));}
 `
@@ -91,8 +101,11 @@ export const CAMPO=`
 {
   vec2 p=vMundo.xz,m=(aMetro*vec3(p,1.)).xy,gx=dx.xz,gy=dy.xz;
   vec2 q=(m-vec2(-2048.,-2304.))/4096.,o=smoothstep(vec2(0.),vec2(.05),q)*smoothstep(vec2(0.),vec2(.05),1.-q);
-  vec3 c=texture2D(paisaje,(m-vec2(-16384.,-9216.))/vec2(24576.,20480.)).rgb;
-  c=siglo_.z>.5?pow(c,vec3(2.2)):pow(mix(c,texture2D(vega,q).rgb,o.x*o.y),vec3(2.4));c=mix(vec3(gris(c)),c,.96);
+  // Solo se lee lo que se va a ver: el campo lejano o el de cerca, y el recuadro de la traza que toca.
+  mat2 aM=mat2(aMetro);vec2 mx=aM*gx,my=aM*gy;float ve_=siglo_.z>.5?0.:o.x*o.y;vec3 c=vec3(0.);
+  if(ve_<.99)c=textureGrad(paisaje,(m-vec2(-16384.,-9216.))/vec2(24576.,20480.),mx/vec2(24576.,20480.),my/vec2(24576.,20480.)).rgb;
+  if(ve_>.01)c=mix(c,textureGrad(vega,q,mx/4096.,my/4096.).rgb,ve_);
+  c=siglo_.z>.5?pow(c,vec3(2.2)):pow(c,vec3(2.4));c=mix(vec3(gris(c)),c,.96);
   // Lo que cada época tenía de monte y de pasto: las suertes de labor se fueron abriendo.
   vec2 s=texture2D(monte,p/12000.+.5).rg;
   float n1=grano(vec3(p*.021,3.)),n2=grano(vec3(p*.09,5.)),n3=grano(vec3(p*.41,8.));
@@ -106,9 +119,10 @@ export const CAMPO=`
   float cerca=smoothstep(1.25,.25,fino);
   if(cerca>.01){
     vec2 r=vec2(p.x*.8+p.y*.6,p.y*.8-p.x*.6),rx=vec2(gx.x*.8+gx.y*.6,gx.y*.8-gx.x*.6),ry=vec2(gy.x*.8+gy.y*.6,gy.y*.8-gy.x*.6);
-    vec3 a=capa(8.,p,gx,gy,.135,1.);vec2 b0=bulto;a=a*.5+.5*capa(8.,r,rx,ry,.031,1.);b0=(b0+bulto)*.6;
-    vec3 b=capa(9.,p,gx,gy,.11,1.)*.5+.5*capa(9.,r,rx,ry,.027,1.);vec2 b1=bulto;
-    vec3 e=capa(10.,p,gx,gy,.12,1.);vec2 b2=bulto;
+    vec3 a=vec3(1.),b=a,e=a;vec2 b0=vec2(0.),b1=b0,b2=b0;float corta=.5*smoothstep(.55,.35,grueso);
+    if(verde>.03){a=capa(8.,r,rx,ry,.031,1.);b0=bulto*.6;if(corta>.01){a=mix(a,capa(8.,p,gx,gy,.135,1.),corta);b0+=bulto*.6;}}
+    if(verde<.97&&pardo<.97){b=capa(9.,r,rx,ry,.027,1.);b1=bulto;if(corta>.01)b=mix(b,capa(9.,p,gx,gy,.11,1.),corta);}
+    if(pardo>.03){e=capa(10.,p,gx,gy,.12,1.);b2=bulto;}
     vec3 d=mix(mix(b,a,verde),e*.7+.3,pardo);
     c*=mix(vec3(1.),d*mix(vec3(1.),vec3(1.05,1.,.9),verde),cerca*.9);bulto=mix(mix(b1,b0,verde),b2,pardo)*cerca*.8;
     // Surcos de la labor, en el sentido de cada suerte.
@@ -119,13 +133,15 @@ export const CAMPO=`
   // Traza de la época.
   vec2 u=(p-marcoC.xy)/(2.*marcoC.z)+.5,v=(p-marcoL.xy)/(2.*marcoL.z)+.5;u.y=1.-u.y;v.y=1.-v.y;
   vec2 b=abs(u-.5);float centro=1.-smoothstep(.47,.495,max(b.x,b.y));
-  vec4 t=mix(texture2D(trazaL,v),texture2D(trazaC,u),centro),ancha=mix(textureLod(trazaL,v,2.),textureLod(trazaC,u,3.5),centro);
+  vec4 t=vec4(0.),ancha=vec4(0.);
+  if(centro<.99){vec2 e=.5/marcoL.zz*vec2(1.,-1.);t=textureLod(trazaL,v,paso_+log2(e.x*float(textureSize(trazaL,0).x)));ancha=textureLod(trazaL,v,2.);}
+  if(centro>.01){vec2 e=.5/marcoC.zz*vec2(1.,-1.);t=mix(t,textureLod(trazaC,u,paso_+log2(e.x*float(textureSize(trazaC,0).x))),centro);ancha=mix(ancha,textureLod(trazaC,u,3.5),centro);}
   vec2 casas=centro>0.?vec2(textureLod(sombraC,u,1.).r,textureLod(sombraC,u,3.6).r)*centro:vec2(0.);
   // Tierra pisada junto a las casas y dentro de la cerca, con yerba donde no pasa nadie.
   float solar=max(t.g*.72,smoothstep(.03,.30,casas.y)*step(.5,siglo_.x+.5))+(n2-.5)*.55+(n3-.5)*.18;
   solar=smoothstep(.26,.62,solar)*step(.002,t.g+casas.y);
   vec3 tierra=mix(vec3(.236,.168,.098),vec3(.345,.262,.165),smoothstep(.2,.8,n1*.45+n3*.55));
-  vec3 finaT=vec3(1.);if(fino<1.2)finaT=mix(vec3(1.),capa(7.,p,gx,gy,.21,.7)*.6+.4*capa(10.,p,gx,gy,.09,.7),smoothstep(1.2,.25,fino));
+  vec3 finaT=vec3(1.);if(fino<1.2&&max(solar,t.r-.15)>.01){vec2 antes=bulto;finaT=mix(vec3(1.),grueso<.5?capa(7.,p,gx,gy,.21,.7)*.6+.4*capa(10.,p,gx,gy,.09,.7):capa(10.,p,gx,gy,.09,.7),smoothstep(1.2,.25,fino));bulto=mix(antes,bulto,max(solar,min(1.,t.r)));}
   tierra*=finaT;c=mix(c,tierra,solar*.93);
   // Huertas: bancales estrechos, cada uno con lo suyo.
   float huerta=smoothstep(.35,.65,t.b)*(1.-solar*.6);

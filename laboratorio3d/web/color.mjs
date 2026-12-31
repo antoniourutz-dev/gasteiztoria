@@ -14,7 +14,7 @@ vec3 colorear(vec3 f,vec2 m,float calma){
   return pow(c,vec3(1./2.2));
 }
 `
-const NIVEL={13:[.04,.13,.12,.89,.82,.70,.90,.65,.62]},ANIO={10:1932,11:1956,12:1977},hechos=new Map()
+const NIVEL={13:[.04,.13,.12,.89,.82,.70,.90,.65,.62]},ANIO={10:1932,11:1956,12:1977,13:1991},hechos=new Map()
 const vacio=new T.DataTexture(new Uint8Array([128,128,128,255]),1,1);vacio.needsUpdate=true
 // Un juego de uniformes por época. El tinte se pide la primera vez y se queda.
 export function color(n,base,aviso){

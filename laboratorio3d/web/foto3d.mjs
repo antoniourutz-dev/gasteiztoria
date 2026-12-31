@@ -8,7 +8,7 @@ import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js'
 import {unzlibSync} from 'fflate'
 import {aAtlas,matriz} from './marco.mjs'
 import {leer,movil,soltar,uniformes} from './nucleo.mjs'
-import {AIRE_PARS,NIEBLA,piel} from './piel.mjs'
+import {AIRE_PARS,NIEBLA,conPrisa,piel} from './piel.mjs'
 
 const {abs,hypot,max,min,tan,PI}=Math
 const ERROR={6:22,4:7.1,3:3.55,2:1.77,1:.89,0:.44}
@@ -22,7 +22,7 @@ function material(map){
   mat.onBeforeCompile=s=>{
     Object.assign(s.uniforms,piel,{lamparas:uniformes.lamparas})
     s.vertexShader='varying vec3 vMundo;\n'+s.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nvMundo=(modelMatrix*vec4(transformed,1.)).xyz;')
-    s.fragmentShader='varying vec3 vMundo; uniform float lamparas;\n'+AIRE_PARS+s.fragmentShader
+    s.fragmentShader='varying vec3 vMundo; uniform float lamparas;\n'+AIRE_PARS+conPrisa(s.fragmentShader)
       .replace('#include <opaque_fragment>',`
         // La foto ya trae su propia luz: el sol del reloj la modula sin borrarla.
         vec3 l=(reflectedLight.directDiffuse+reflectedLight.indirectDiffuse)/max(diffuseColor.rgb,vec3(.004));

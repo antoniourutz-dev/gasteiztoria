@@ -13,7 +13,7 @@ const hex=t=>t.split(' ').map(c=>[0,2,4].map(i=>parseInt(c.slice(i,i+2),16)))
 // Tonos de ambiente según el uso y la década. No son los colores reales de cada fachada.
 const VIEJA=hex('e6d6ba e2c29f d6b49b e9d8bd e6c6a9 dfc9ac d1b795'),LADRILLO=hex('d9b196 e4cbb0 d3ab8c e9d6bb dba98c eedfc6 cb9c80 e3cdb2')
 const CLARA=hex('f0e8d8 e8ddc9 dfc6ab f3eee2 e4e0d6 dccab4'),NAVE=hex('c9cbc6 d5d1c5 bfc4c4 cfc8ba'),OTRA=hex('d8c9b2 cdbda4 dcd3c2')
-const TEJA=hex('bc6749 ab523d c4694c ad604b b85741 b96f52'),PLANA=hex('c6c4be b9b6ae d0cdc6 aeaeab'),CHAPA=hex('cfd3d3 c3c6c4 d8d6cf c9b3a4')
+const TEJA=hex('bc6749 ab523d c4694c ad604b b85741 b96f52'),PLANA=hex('a8a297 9c968a b3aca0 98958e'),CHAPA=hex('b9bcba adafac c0bdb4 b89f8f')
 const PASO=3.1
 
 export function leerEntorno(buffer){
@@ -119,8 +119,8 @@ function cuerpo(out,e,i,pieza,piso,bajo,id){
   if(!nave&&(alero/plantas<2.5||alero/plantas>4.6))plantas=max(1,round(alero/PASO))
   const paso=alero/plantas,peak=piso+alto,eave=piso+alero
   const azar=(i*2654435761>>>8)%997
-  const tonos=nave?NAVE:uso!=='residential'&&uso?OTRA:year<1945?VIEJA:year<1985?LADRILLO:CLARA
-  const teja=!nave&&(rise&&(uso==='residential'||year<1945)||year&&year<1945),pared=tonos[azar%tonos.length],techo=(teja?TEJA:nave?CHAPA:PLANA)[azar%4]
+  const vieja=nave&&year&&year<1960&&rise,tonos=vieja?VIEJA:nave?NAVE:uso!=='residential'&&uso?OTRA:year<1945?VIEJA:year<1985?LADRILLO:CLARA
+  const teja=vieja||!nave&&(rise&&(uso==='residential'||year<1945)||year&&year<1945),pared=tonos[azar%tonos.length],techo=(teja?TEJA:nave&&rise?CHAPA:PLANA)[azar%4]
   const grado=e.modo[i]?2:e.plantas[i]?1:0,marcaMuro=grado<<4,marcaTecho=(teja?3:2)|min(1,grado)<<4
   const nx=cos(e.giro[pieza]/1e4),nz=sin(e.giro[pieza]/1e4)
   const pr=rings[0].map(([x,z])=>nx*x+nz*z),lo=min(...pr),hi=max(...pr),medio=(lo+hi)/2,half=max(.5,(hi-lo)/2)
@@ -171,12 +171,17 @@ function cuerpo(out,e,i,pieza,piso,bajo,id){
     }
   }
 }
+// Cementerios, el aeropuerto y otros recintos figuran en el catastro como un solo edificio sin medida: no son un volumen.
+export const recinto=(e,i)=>{
+  const k=e.primero[i],alto=e.altos[k]/10
+  return !e.modo[i]&&e.primero[i+1]===k+1&&alto<6&&abs(area(e.anillos[k][0]))/2>(alto<4?5000:18000)
+}
 // Zonas de más cercana a más lejana del centro. Las de las afueras son el doble de grandes: menos órdenes de dibujo.
 const AFUERAS=1800
 export function* zonas(e,suelo,fuera){
   const sets=new Map()
   for(let i=0;i<e.n;i++){
-    if(fuera(e.refs[i]))continue
+    if(fuera(e.refs[i])||recinto(e,i))continue
     const [x,z]=e.anillos[e.primero[i]][0][0],lejos=2*e.lado
     const L=hypot((floor(x/lejos)+.5)*lejos,(floor(z/lejos)+.5)*lejos)>AFUERAS?lejos:e.lado,k=L+'_'+floor(x/L)+'_'+floor(z/L)
     if(!sets.has(k))sets.set(k,[])

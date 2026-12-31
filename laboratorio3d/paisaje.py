@@ -55,6 +55,22 @@ def guardar(a, nombre, lados, q):
         print(nombre + sufijo, w, h, (S / f'{nombre}{sufijo}.webp').stat().st_size)
 
 
+def despejar(a, res):
+    """Quita las manchas oscuras de árboles y setos que trae la foto: cerca de la ciudad cada época planta los suyos."""
+    luz = a.mean(-1)
+    lleno = cv2.morphologyEx(cv2.GaussianBlur(luz, (0, 0), 1.2), cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (17, 17)))
+    lleno = cv2.GaussianBlur(np.maximum(lleno, cv2.GaussianBlur(luz, (0, 0), 26) * .9), (0, 0), 3)
+    h, w = luz.shape
+    y, x = np.mgrid[:h, :w].astype(np.float32) * res
+    borde = np.minimum.reduce([x, y, w * res - x, h * res - y])
+    k = np.clip((borde - 150) / 500, 0, 1) 
+    # Solo lo mucho más oscuro que su parcela; el surco y el grano del cultivo se quedan.
+    k = (k * np.clip((lleno * .74 - luz) / .07, 0, 1))[..., None]
+    campo = np.dstack([cv2.GaussianBlur(c, (0, 0), 9) for c in cv2.split(a)])
+    campo = campo * (lleno * .86 / np.maximum(campo.mean(-1), .04))[..., None]
+    return a * (1 - k) + campo * k
+
+
 gen = np.asarray(Image.open(D / 'suelo.webp').convert('RGB'), np.float32)
 gen = pegar(gen, 8, X0, Z0, 40, -340, 340, 520, -1500, 700, 120)
 guardar(tono(gen), 'paisaje', {'': (2048, 1707), '-m': (1024, 853)}, 72)
@@ -71,7 +87,7 @@ via = np.interp(x, [-2000, -900, 200, 1500, 2500], [330, 430, 545, 545, 470]) + 
 k = np.clip(1.5 - np.abs(y - via) / 58, 0, 1)[..., None]
 mos = mos * (1 - k) + np.roll(mos, (-440, -120), (0, 1)) * k
 a, b = (VX + 4096) // 2, (VZ + 5120) // 2
-guardar(tono(mos[b:b + VL // 2, a:a + VL // 2]), 'vega', {'': (2048, 2048), '-m': (1024, 1024)}, 74)
+guardar(np.clip(despejar(tono(mos[b:b + VL // 2, a:a + VL // 2]), 2), 0, 1), 'vega', {'': (2048, 2048), '-m': (1024, 1024)}, 74)
 
 mapa = json.loads((D / 'mapa.json').read_text())
 raw = (D / 'arboles.bin').read_bytes()

@@ -25,7 +25,11 @@ N, R = 6000, 3000                      # una casilla por metro, ±3 km desde el 
 EPOCAS = {10: 1932, 11: 1956, 12: 1977, 13: 1991}
 # Cuánto cuenta cada vuelo en cada época: el de su año y los vecinos.
 PESOS = {10: {'174': 1., '0': .3}, 11: {'181': .6, '1': .45, '0': .1}, 12: {'3': 1., '104': .25}, 13: {'8': 1., '3': .25}}
+# Un tejado que solo aparece en un vuelo suele ser un engaño de la foto: se pide que algún vecino lo confirme.
+APOYO = {10: ('0', '1', '181'), 11: ('0', '104', '174'), 12: ('104', '181', '8'), 13: ('3', '104')}
 UMBRAL, MENOR, TOPE = .5, 26, 11000
+# La plaza de toros, redonda: centro medido en los siete vuelos y dos anillos, el de los palcos y el del tendido.
+TOROS = (556., 533.), ((47., 38., 11., 'publicServices'), (38., 27., 5.5, 'ancillary'))
 
 
 def en_pie():
@@ -180,16 +184,24 @@ def main():
     P, V, H, libre = {}, {}, {}, {}
     for e, w in PESOS.items():
         P[e] = 1 / (1 + np.exp(-sum(k * logit(prob[v]) for v, k in w.items()) / sum(w.values())))
+        P[e] *= .3 + .7 * np.max([cv2.blur(prob[v], (3, 3)) for v in APOYO[e]], 0)
         H[e] = sum(k * alto[v] for v, k in w.items()) / sum(w.values())
+        # Un campo del tono de un tejado engaña al que reconoce, pero no al que calcula la altura.
+        P[e] *= .25 + .75 * np.clip((cv2.GaussianBlur(H[e], (0, 0), 3) - .9) / 1.1, 0, 1)
         pie = (year > 0) & (year <= EPOCAS[e])
         ok = pie & (high > 2.5) & (P[e] > .6)
         # La altura que da el cálculo se corrige con la de los edificios que siguen en pie.
         q = [np.percentile(H[e][ok], k) for k in range(5, 100, 5)], [np.percentile(high[ok], k) for k in range(5, 100, 5)]
-        H[e] = np.interp(H[e], *q)
+        # Los que siguen en pie son los más altos de su tiempo: la corrección no puede pasar de un cuarto de lo calculado.
+        H[e] = np.minimum(np.interp(H[e], *q), H[e] * 1.25 + .6)
         print(EPOCAS[e], 'reconoce', f'{(P[e][pie & (high > 2.5)] > .5).mean():.2f}', 'altura, error mediano', f'{np.median(abs(H[e][ok] - high[ok])):.1f} m', flush=True)
         cerca = cv2.dilate(pie.astype('u1'), np.ones((3, 3), 'u1')) > 0
         libre[e] = ~cerca
-    arbolado({e: sum(k * half(f'p{v}-arb.npy').astype('f4') / 255 for v, k in w.items()) / sum(w.values()) for e, w in PESOS.items()},
+    def copas(v):
+        photo = half(f'v{v}.npy')
+        return follaje(photo if photo.ndim == 2 else cv2.cvtColor(photo, cv2.COLOR_BGR2GRAY), half(f'p{v}-arb.npy').astype('f4') / 255, prob[v])
+    copa = {v: copas(v) for v in vuelos}
+    arbolado({e: sum(k * copa[v] for v, k in w.items()) / sum(w.values()) for e, w in PESOS.items()},
              {e: sum(k * alto[v] for v, k in w.items()) / sum(w.values()) for e, w in PESOS.items()}, P, libre)
     rects, rng = [], np.random.default_rng(7)
     tomado = {e: np.zeros((N, N), bool) for e in EPOCAS}
@@ -235,6 +247,22 @@ def main():
     escribir(rects)
 
 
+def follaje(gray, arb, roof):
+    """Copas: las que reconoce el cálculo y lo oscuro y rugoso. Las sombras y los campos oscuros son lisos."""
+    f, w = gray.astype('f4') / 255, (601, 601)
+    m = cv2.blur(f, w, borderType=cv2.BORDER_REFLECT)
+    f = (f - m) / (np.sqrt(np.maximum(cv2.blur(f * f, w, borderType=cv2.BORDER_REFLECT) - m * m, 0)) + .03)
+    soft = lambda a, k: cv2.GaussianBlur(a, (0, 0), k)
+    tone, grain = soft(f, 2.2), soft(f, .7) - soft(f, 3.5)
+    grain = np.sqrt(np.maximum(soft(grain * grain, 4.5), 0))
+    near = lambda n: soft(cv2.dilate((roof > .5).astype('f4'), np.ones((n, n))), 2)
+    k = np.clip((-.62 - tone) / .45, 0, 1) * np.clip((grain - .13) / .10, 0, 1) * np.clip(1.15 - near(9), 0, 1)
+    # Bosque cerrado: tan oscuro que no se le ve el grano; lejos de las casas, para no tomar su sombra.
+    k = np.maximum(k, np.clip((-1.5 - tone) / .4, 0, 1) * np.clip(1 - near(29), 0, 1))
+    k = cv2.morphologyEx(k, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5)))
+    return np.maximum(np.minimum(arb * 1.35, 1), k)
+
+
 def arbolado(arb, alto, edificio, libre):
     """Una copa por cada máximo de la mancha de arbolado, con el radio que cabe en ella."""
     rng, xz, rh, count = np.random.default_rng(3), [], [], {}
@@ -273,10 +301,16 @@ def arbolado(arb, alto, edificio, libre):
 
 def escribir(rects):
     rows, extra = [], []
+    giro = np.arange(32) / 32 * 2 * math.pi
+    for r1, r0, h, use in TOROS[1]:
+        rings = [np.round((np.array(TOROS[0]) + r * np.stack([np.cos(k), np.sin(k)], 1)) * 10).astype(int) for r, k in ((r1, giro), (r0, giro[::-1]))]
+        rows.append((math.floor(TOROS[0][0] / LADO), math.floor(TOROS[0][1] / LADO), '', EPOCAS[10], 2, USOS.index(use), -32768, 0, [(round(h * 10), 0, 0, rings)]))
+        extra.append((10, 13))
+    rects = [r for r in rects if np.hypot(*(r[0].mean(0) - TOROS[0])) > TOROS[1][0][0]]
     for q, a, b, hs, nave in sorted(rects, key=lambda r: tuple(np.floor(r[0].mean(0) / LADO)) + tuple(r[0][0])):
         u, v = q[1] - q[0], q[3] - q[0]     # `u` lleva la cumbrera
         w = np.hypot(*v)
-        hs = min(max(hs, 2.8), 26.)
+        hs = min(max(hs, 2.8), 26., 2.5 + 1.15 * w, 2 + .045 * w * np.hypot(*u))   # sin torres donde hay casetas
         rise = min(w / 2 * (.28 if nave else .42), hs * .45, 4.2)
         n, c = v / w, q.mean(0)
         area = np.hypot(*u) * w
@@ -284,6 +318,8 @@ def escribir(rects):
         rows.append((math.floor(c[0] / LADO), math.floor(c[1] / LADO), '', EPOCAS[a], 1 if nave else min(9, max(1, round((hs - 1.2) / 3.1))), USOS.index(use), -32768, 0,
                      [(round((hs + rise * .5) * 10), round(rise * 10), round(math.atan2(n[1], n[0]) * 1e4), [np.round(q * 10).astype(int)])]))
         extra.append((a, b))
+    order = sorted(range(len(rows)), key=lambda i: rows[i][:2])
+    rows, extra = [rows[i] for i in order], [extra[i] for i in order]
     raw = empaquetar(rows, bytes(e[0] for e in extra) + bytes(e[1] for e in extra), refs=False)
     (HERE / 'perdidos.bin').write_bytes(raw)
     print(len(rows), 'edificios,', len(raw), 'bytes', {k: sum(e == k for e in extra) for k in sorted(set(extra))})

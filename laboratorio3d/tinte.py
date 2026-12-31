@@ -13,8 +13,26 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 VUELOS = {1932: ('174', {'174': 1}), 1956: ('1', {'1': .5, '181': .5}), 1977: ('3', {'3': 1}), 1991: ('8', {'8': 1})}
 M = 1500                                # ±3 km a 4 m por píxel
-# Tono de referencia de cada superficie, en Lab: tejado, copa de árbol. Lo demás sale del cálculo.
-TEJA, COPA = (10., 15.), (-11., 17.)
+# Tono de referencia de cada superficie, en Lab: tejado y copa de árbol. El suelo va de la hierba, oscura, al rastrojo y el camino, claros.
+TEJA, COPA = (13., 19.), (-11., 19.)
+SUELO_L, SUELO_A, SUELO_B = (20, 38, 52, 64, 76, 90), (-9., -9.5, -6., 1.5, 3.5, 1.5), (14., 21., 24., 23., 19., 9.)
+
+
+def colorear(ab, light, roof, tree):
+    """El cálculo se queda corto de color por prudencia: se amplía lo que distingue y se acerca al tono de cada superficie."""
+    soft = cv2.GaussianBlur(light, (0, 0), 2.5)
+    ground = np.dstack([np.interp(soft, SUELO_L, SUELO_A), np.interp(soft, SUELO_L, SUELO_B)])
+    # Entre casas manda la calle: tierra pisada o pavimento, menos verde cuanto más clara.
+    urbe = np.clip(cv2.GaussianBlur(roof, (0, 0), 11) * 2.4 - .25, 0, 1) * np.interp(soft, (30, 50), (.35, .85))
+    ground = ground + (np.array((1.8, 9.)) - ground) * urbe[..., None]
+    media = cv2.GaussianBlur(ab.astype('f4'), (0, 0), 90)
+    own = (ab - media) * 1.5
+    out = ground + own
+    for w, tone, k in ((roof, TEJA, .9), (tree, COPA, .85)):
+        w = (np.clip(w * 1.5 - .3, 0, 1) * k)[..., None]
+        tone = np.array(tone) * (np.clip((104 - soft) / 40, .45, 1)[..., None] if tone is TEJA else 1)
+        out = out * (1 - w) + (tone + own * .5) * w
+    return cv2.GaussianBlur(out.astype('f4'), (0, 0), .8)
 
 
 def main():
@@ -28,14 +46,11 @@ def main():
             lab = np.array(load(v, 'lab')).astype('f4')
             ab = ab + low(lab[..., :2] * 25) * k / total
             light = light + low(lab[..., 2] * 25 + 55) * k / total
-            roof = roof + low(load(v, 'ed')) / 255 * k / total
+            # Un tejado tiene altura: así no se toma por ciudad un campo claro.
+            high = np.clip((cv2.GaussianBlur(low(load(v, 'alto')) / 4, (0, 0), 1.5) - .9) / 1.1, 0, 1)
+            roof = roof + low(load(v, 'ed')) / 255 * high * k / total
             tree = tree + low(load(v, 'arb')) / 255 * k / total
-        # El cálculo se queda corto de color por prudencia: se le devuelve el recorrido de la ortofoto de 2012.
-        ab = ab * 1.45 + (0, 1.5)
-        for w, tone, k in ((roof, TEJA, .45), (tree, COPA, .6)):
-            w = (np.clip(w * 1.25 - .15, 0, 1) * k)[..., None]
-            ab = ab * (1 - w) + np.array(tone) * w
-        ab = cv2.GaussianBlur(ab.astype('f4'), (0, 0), .8)
+        ab = colorear(ab, light, roof, tree)
         photo = np.load(folder / f'v{own}.npy', mmap_mode='r')
         if photo.ndim == 3:
             photo = np.asarray(photo).astype('f4').mean(-1)

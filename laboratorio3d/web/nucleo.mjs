@@ -7,7 +7,7 @@ import {solar} from './sol.mjs'
 import {movil} from './equipo.mjs'
 import {normales} from './suelo.mjs'
 import {COLOREAR} from './color.mjs'
-import {AIRE_PARS,CAMPO,CAMPO_PARS,CASA_PARS,NIEBLA,PIEL_PARS,REVELADO,piel} from './piel.mjs'
+import {AIRE_PARS,CAMPO,CAMPO_PARS,CASA_PARS,NIEBLA,PIEL_PARS,REVELADO,conPrisa,piel} from './piel.mjs'
 import {arboles as plantar} from './arbolado.mjs'
 
 export {T}
@@ -66,9 +66,9 @@ vec3 siglo(float y){
 varying float vUrbe;
 #endif
 float azar(vec3 p){p=fract(p*.3183099+vec3(.11,.17,.13));p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
-float grano(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
- return mix(mix(mix(azar(i),azar(i+vec3(1,0,0)),f.x),mix(azar(i+vec3(0,1,0)),azar(i+vec3(1,1,0)),f.x),f.y),
- mix(mix(azar(i+vec3(0,0,1)),azar(i+vec3(1,0,1)),f.x),mix(azar(i+vec3(0,1,1)),azar(i+vec3(1,1,1)),f.x),f.y),f.z);}
+// Ruido suave de lectura única: la textura guarda 64³ valores al azar y la tarjeta los mezcla.
+uniform highp sampler3D ruido;
+float grano(vec3 p){vec3 i=floor(p),f=p-i;return textureLod(ruido,(i+f*f*(3.-2.*f)+.5)/64.,0.).r;}
 float tipo, hueco=0., luzHueco=0.;
 #ifdef FACHADA
 varying vec3 vMuro; varying float vCasa;
@@ -96,7 +96,7 @@ if(anio<1940.){
 }
 #endif
 dx=dFdx(vMundo);dy=dFdy(vMundo);
-float fino=max(length(dx),length(dy));
+float fino=max(length(dx),length(dy));grueso=max(fino,prisa);paso_=max(.5*log2(max(length(cross(dx,dy)),1e-7)),log2(max(fino,1e-4))-1.6);
 if(tipo==9.||tipo==3.||tipo==10.){
   tono=cubierta(tono,vMundo,dx,dy,fino);
 }else if(tipo==8.){
@@ -281,7 +281,7 @@ function parche(mat,{lineal=false,fachada=false,piezas=false,vida=false,sombra=f
     if(sombra){
       s.fragmentShader='varying vec3 vMundo; varying float vPieza;\n#ifdef VIDA\nvarying float vTope; varying float vObra; varying float vVidrio;\n#endif\nuniform vec4 plano;\n'+
         s.fragmentShader.replace('#include <clipping_planes_fragment>',corta+'\n#ifdef VIDA\nif(vVidrio>.5)discard;\n#endif')
-    }else s.fragmentShader=(FRAGMENT+s.fragmentShader)
+    }else s.fragmentShader=conPrisa(FRAGMENT+s.fragmentShader)
       .replace('#include <clipping_planes_fragment>','#include <clipping_planes_fragment>\n'+corta)
       .replace('#include <color_fragment>',COLOR)
       .replace('#include <normal_fragment_maps>',`

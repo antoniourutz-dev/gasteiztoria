@@ -14,7 +14,7 @@ export function trazas(renderer,movil){
   return {
     // `mallas`: lo levantado en la época. `sello` cambia cuando llega algo más que dibujar.
     pintar(sol,geo,marco,scene,mallas,sello){
-      const l=lados[sol]??={cerca:nueva(N,{anisotropy:4}),lejos:nueva(N,{anisotropy:4}),sombra:nueva(1024),geo:null,sello:''}
+      const l=lados[sol]??={cerca:nueva(N),lejos:nueva(N),sombra:nueva(1024),geo:null,sello:''}
       if(l.geo===geo&&l.sello===sello)return l
       const antes=renderer.getRenderTarget(),color=new T.Color(),alfa=renderer.getClearAlpha(),tijera=renderer.getScissorTest(),sombra=renderer.shadowMap.enabled
       renderer.getClearColor(color);renderer.setScissorTest(false);renderer.setClearColor(0,0);renderer.shadowMap.enabled=false

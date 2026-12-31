@@ -110,7 +110,7 @@ export async function ciudad(canvas,{base,paseo,G,fotos,capas,aviso}){
     const monte=new T.DataTexture(data.monte,256,256,T.RGFormat);monte.minFilter=monte.magFilter=T.LinearFilter;monte.needsUpdate=true
     const campo={trazaC:{value:nada},trazaL:{value:nada},sombraC:{value:nada},monte:{value:monte},marcoC:{value:new T.Vector3(...data.marco)},marcoL:{value:LARGO},siglo_:{value:new T.Vector4(data.n<11?1:.5,data.n<4?0:data.n<6?.35:data.n<7?.7:1,+(data.n>11),0)}}
     const trazo=new T.BufferGeometry();trazo.setAttribute('position',new T.BufferAttribute(new Float32Array(data.traza.planta.length/2*3),3));trazo.setAttribute('planta',new T.BufferAttribute(data.traza.planta,2));trazo.setAttribute('clase',new T.BufferAttribute(data.traza.clase,4,true))
-    const floor=new T.Mesh(g,materia({foto:vista,campo}));floor.receiveShadow=true
+    const floor=new T.Mesh(g,materia({foto:vista,campo}));floor.receiveShadow=true;floor.renderOrder=1 // después de las casas: lo que tapan no se calcula
     const flats=malla(data.flats,materia({velo,extra:{transparent:true,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-6}}))
     flats.castShadow=false;soltar(g.attributes.color,...Object.values(flats.geometry.attributes))
     const solids=malla(data.solids,solido),trees=arboles(data.trees)
@@ -376,7 +376,7 @@ export async function ciudad(canvas,{base,paseo,G,fotos,capas,aviso}){
     const dpr=cam.vuelo?Math.min(devicePixelRatio,2,Math.sqrt(cam.vuelo.pixeles/(w*h))):high||rapido>quieto*.88?quieto:rapido
     if(renderer.getPixelRatio()!==dpr)renderer.setPixelRatio(dpr)
     renderer.getSize(size);if(size.x!==w||size.y!==h)renderer.setSize(w,h,false)
-    const d=encuadrar(cam,w,h),shown={};o3d.h=h
+    const d=encuadrar(cam,w,h),shown={};o3d.h=h;piel.prisa.value=high||cam.vuelo?0:.56
     nave.ver(cam.vuelo,camera)
     renderer.info.autoReset=false;renderer.info.reset()
     if(split){

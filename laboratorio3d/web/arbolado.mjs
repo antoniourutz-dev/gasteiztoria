@@ -1,6 +1,6 @@
 // Un árbol es un cuadrado que mira a la cámara y elige su foto según desde dónde se ve (arboleda.py).
 import * as T from 'three'
-import {AIRE_PARS,NIEBLA,REVELADO,piel} from './piel.mjs'
+import {AIRE_PARS,NIEBLA,REVELADO,conPrisa,piel} from './piel.mjs'
 // Quejigo, haya, encina, chopo, aliso, frutal, mata y castaño. Radio de la copa respecto a la altura.
 export const ESPECIE={quejigo:0,haya:1,encina:2,chopo:3,aliso:4,frutal:5,mata:6,castano:7}
 const RADIO=[.47,.36,.45,.115,.30,.47,.54,.45]
@@ -51,7 +51,7 @@ function follaje(otono,suave){
       // La copa no se da sombra a sí misma por el plano en que está dibujada: se consulta desde su lado soleado.
       .replace('#include <worldpos_vertex>','#include <worldpos_vertex>\n#ifdef USE_SHADOWMAP\nworldPosition.xyz+=solDir*sitio.w*.16;\n#endif')
     s.fragmentShader=LEER+`uniform sampler2D arbolColor,arbolNormal; uniform float otono; varying vec3 vDer,vArr,vVe,vMundo; varying vec2 vSuerte; varying float vAlto; vec3 hojaN; float bulto_;
-`+AIRE_PARS+s.fragmentShader
+`+AIRE_PARS+conPrisa(s.fragmentShader)
       .replace('#include <color_fragment>',`
         float corte=recorte_();${suave?'corte=clamp((corte-.42)/max(fwidth(corte),.08)+.5,0.,1.);if(corte<.12)discard;':'if(corte<.40)discard;'}
         vec3 k=mix(texture2D(arbolColor,vHoja).rgb,texture2D(arbolColor,vHoja2).rgb,vPaso);k=pow(k,vec3(2.2))*.44;k=mix(vec3(gris_(k)),k,.84)*vec3(1.04,.97,.96);
@@ -81,7 +81,7 @@ function sombra(){
   mat.onBeforeCompile=s=>{
     Object.assign(s.uniforms,piel)
     s.vertexShader='#define SOMBRA\n'+VERTICE+s.vertexShader.replace('#include <begin_vertex>','vec3 transformed;'+PONER)
-    s.fragmentShader=LEER+s.fragmentShader.replace('#include <clipping_planes_fragment>','if(recorte_()<.45)discard;')
+    s.fragmentShader=LEER+s.fragmentShader.replace('#include <clipping_planes_fragment>','if(texture2D(arbolCorte,vPaso>.5?vHoja2:vHoja).g<.36)discard;')
   }
   mat.customProgramCacheKey=()=>'arbolado-sombra'
   return mat
@@ -97,6 +97,6 @@ export function arboles(rows,otono,suave=false){
     sitio.set([x,y,z,h],i*4);porte.set([e,a,r?Math.min(2.2,Math.max(.5,r/(h*RADIO[e]))):.88+.24*(a*7%1)],i*3)
   }
   const g=cuadro();g.setAttribute('sitio',new T.InstancedBufferAttribute(sitio,4));g.setAttribute('porte',new T.InstancedBufferAttribute(porte,3));g.instanceCount=n
-  const m=new T.Mesh(g,follaje(otono,suave));m.renderOrder=1;m.customDepthMaterial=sombra();m.castShadow=m.receiveShadow=true;m.frustumCulled=false;m.userData.total=n
+  const m=new T.Mesh(g,follaje(otono,suave));m.renderOrder=2;m.customDepthMaterial=sombra();m.castShadow=m.receiveShadow=true;m.frustumCulled=false;m.userData.total=n
   return m
 }

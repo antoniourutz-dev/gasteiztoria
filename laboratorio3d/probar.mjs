@@ -34,7 +34,7 @@ for(const d of ['2026-03-29','2026-10-25']){
 }
 // Resto de la ciudad: censo legible, sin repetir el levantamiento, y zonas ordenadas por año.
 {
-  const {leerEntorno,zonas,PRIMERA}=await import('./web/entorno.mjs')
+  const {leerEntorno,recinto,zonas,PRIMERA}=await import('./web/entorno.mjs')
   const e=leerEntorno(file(new URL('./entorno.bin',import.meta.url))),centro=new Set(data.edificios.map(([ref])=>ref))
   assert(e.n>21000&&PRIMERA+e.n<32768&&new Set(e.refs).size>e.n*.95&&!e.refs.some(k=>centro.has(k)))
   const medidas=e.modo.filter(Boolean).length,nueva=e.refs.filter(k=>k==='59590747000001').length
@@ -49,8 +49,23 @@ for(const d of ['2026-03-29','2026-10-25']){
     const ids=new Set();for(let i=3;i<z.muro.length;i+=4)ids.add(z.muro[i])
     casas+=ids.size
   }
-  assert.equal(casas,e.n-1);assert(niveles[2]<niveles[0]*.55,'detalle lejano')
+  const recintos=e.refs.filter((_,i)=>recinto(e,i)).length;assert(recintos>5&&recintos<15);assert.equal(casas,e.n-1-recintos);assert(niveles[2]<niveles[0]*.55,'detalle lejano')
   console.log(e.n,'edificios fuera del centro,',medidas,'con altura medida,',niveles.join(' / '),'triángulos, de cerca a lejos')
+}
+// Edificios desaparecidos: cada uno, en las épocas en que se ve, y ninguno hoy.
+{
+  const {EPOCAS,leerEntorno,NIVELES,perdidas}=await import('./web/entorno.mjs'),e=leerEntorno(file(new URL('./perdidos.bin',import.meta.url)))
+  assert(e.n>1000&&e.desde.length===e.n&&e.desde.every((d,i)=>EPOCAS.includes(d)&&EPOCAS.includes(e.hasta[i])&&d<=e.hasta[i]))
+  assert(e.altos.every(h=>h>=20&&h<400)&&e.anillos.every(([r,patio])=>r.length===(patio?32:4)&&r.every(p=>p.every(v=>Math.abs(v)<3100))))
+  const vistos=EPOCAS.map(()=>new Set()),PRIMERA=32000
+  for(const z of perdidas(e,()=>0,PRIMERA)){
+    assert(z.tramos.length===EPOCAS.length*NIVELES.length&&z.index.every(i=>i<z.pos.length/4))
+    EPOCAS.forEach((n,k)=>{const [a,m]=z.tramos[k*NIVELES.length];for(let i=a;i<a+m;i++)vistos[k].add((z.muro[z.index[i]*4+3]&65535)-PRIMERA)})
+  }
+  EPOCAS.forEach((n,k)=>assert.deepEqual([...vistos[k]].sort((a,b)=>a-b),[...e.desde.keys()].filter(i=>e.desde[i]<=n&&n<=e.hasta[i])))
+  const b=inflateSync(file(new URL('./arbolado.bin',import.meta.url))),h=b.readUInt32LE(0),{n}=JSON.parse(b.subarray(4,4+h)),arboles=Object.values(n).reduce((a,b)=>a+b)
+  assert.deepEqual(Object.keys(n).map(Number),EPOCAS);assert.equal(b.length,4+h+arboles*6)
+  console.log(e.n,'edificios desaparecidos,',vistos.map(s=>s.size).join(' / '),'en 1932, 1956, 1977 y 1991, y',Object.values(n).join(' / '),'árboles')
 }
 // Terreno: los dos detalles cubren lo mismo, sin grietas ni caras vueltas.
 {
