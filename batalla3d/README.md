@@ -6,6 +6,8 @@ Documental de la batalla del 21 de junio de 1813 sobre el terreno real, en caste
 - `pagina.html`, `fuentes.html`, `estilo.css`: la página. `{{castellano|euskera}}` guarda los dos idiomas juntos.
 - `web/`: el motor. `ordenes.mjs` es el orden de batalla: dónde está cada unidad, en qué formación y si combate.
 - `datos/`: relieve, suelo, árboles y ciudad ya preparados. En `datos/figuras`, soldados, caballos, cañones, cielos y materiales; en `datos/sonido`, los sonidos.
+- `datos/personajes`: malla, ropa y rostro de los ocho personajes con nombre; se descargan cuando el relato los necesita. `datos/retratos`: sus retratos para «Quién es quién».
+- `web/montaje.mjs`: qué se ve con cada frase (tomas, cámaras, quién sale y su rótulo). `web/quien.mjs`: nombres, papeles, biografías y lo que se juega en cada capítulo, en los dos idiomas.
 - `figuras/`: cómo se hicieron las figuras, los árboles, los cielos y los sonidos (Python y Blender). No hace falta para publicar.
 - `scripts/build_batalla.py` publica las dos páginas; `scripts/test_batalla.py` las comprueba.
 
@@ -58,3 +60,9 @@ Las aperturas ilustradas de cada capítulo están en `datos/actos/<id del capít
 Si el dispositivo no admite WebGL 2 o se interrumpe el contexto gráfico, la versión ilustrada conserva la línea de tiempo, los capítulos y los subtítulos. Al añadir o cambiar un plano hay que revisar su fotograma en `datos/planos/<id del plano>.webp`. Se captura el lienzo 3D sin rótulos ni interfaz a 1280 × 720, con la cámara ya en movimiento y el terreno cargado. La exploración libre necesita WebGL 2.
 
 Tras instalar las dependencias de `laboratorio3d` con `npm ci`, ejecutar desde la raíz `python3 scripts/test_batalla.py`. Todo el material ajeno de figuras y sonido es CC0 (MakeHuman, Quaternius, Poly Haven y OpenGameArt). Se verifican también las imágenes publicadas y que los subtítulos reproduzcan todo el texto de cada idioma en el orden previsto.
+
+## Personajes
+
+`figuras/personajes.py <id> <carpeta>` modela y viste, `personajes_texturas.py` pinta, `personajes_exportar.py` escribe `datos/personajes` y `retratos.py` hace el retrato. Los rasgos están en `rostros.py` y la ropa, en la tabla `ROPA` de `personajes.py`. Las capas de ropa están a milímetros: a varios kilómetros del origen, la posición en 32 bits las cruza, y por eso se dibujan respecto a la cámara.
+
+El texto en euskera va frase a frase con la voz en castellano: `palabrasEu` dice cuántas palabras corresponden a cada una. Si cambia una frase, hay que cambiar también esa cuenta.

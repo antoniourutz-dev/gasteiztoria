@@ -26,15 +26,15 @@ export async function arboles(world,base,avance){
   })
   const g=new T.InstancedBufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute([-.5,0,0,.5,0,0,.5,1,0,-.5,1,0],3));g.setIndex([0,1,2,0,2,3])
   const a=new T.InstancedBufferAttribute(new Float32Array(datos.length),4);a.setUsage(T.DynamicDrawUsage);g.setAttribute('iA',a);g.instanceCount=0
-  const m=new T.Mesh(g,material({side:T.DoubleSide,alphaToCoverage:!ligero,uniforms:{uC:{value:color},uN:{value:normal}},vertex:GLSL.alt+GLSL.azar+`in vec4 iA;uniform vec3 uCam;uniform float uReloj;out vec2 vU;out vec3 vP;flat out mat3 vB;flat out vec2 vK;
+  const m=new T.Mesh(g,material({side:T.DoubleSide,alphaToCoverage:!ligero,uniforms:{uC:{value:color},uN:{value:normal}},vertex:GLSL.alt+GLSL.azar+`in vec4 iA;uniform vec3 uCam;uniform vec4 uClaro;uniform float uReloj;out vec2 vU;out vec3 vP;flat out mat3 vB;flat out vec2 vK;
 void main(){float y=alt(iA.xy),R=iA.z*1.1;vec3 o=vec3(iA.x,y+iA.z*.5,iA.y),v=uCam-o;float d=length(v);v/=d;
-  float el=asin(clamp(v.y,-1.,1.));int i=el<.32?int(fract(iA.w*31.7)*4.):el<.92?4:5;float e=floor(iA.w);
+  float el=asin(clamp(v.y,-1.,1.));int i=el<.32?int(fract(iA.w*31.7)*4.):el<.92?4:5;float e=floor(iA.w),an=1.;if(e==2.){e=0.;an=.5;} // el chopo: copa estrecha y tupida desde abajo
   vec3 der=normalize(vec3(v.z,0.,-v.x)+1e-5),arr=normalize(cross(v,der));if(i<4)arr=vec3(0.,1.,0.);
   float gira=fract(iA.w)>.5?-1.:1.;
   vU=(vec2(float(i),e)+vec2(position.x*gira+.5,1.-position.y)*.98+.01)/vec2(${VISTAS}.,${ESPECIES}.);
-  vP=o+der*(position.x*R+(i<4?position.y*position.y*sin(uReloj*1.3+iA.x)*.02*R:0.))+arr*(position.y-.5)*R;
+  vP=o+der*(position.x*R*an+(i<4?position.y*position.y*sin(uReloj*1.3+iA.x)*.02*R:0.))+arr*(position.y-.5)*R;
   vec3 zz=normalize(vec3(v.x,0.,v.z));vB=mat3(der*gira,vec3(0.,1.,0.),zz);vK=vec2(.8+.4*fract(iA.w*7.3),smoothstep(300.,1500.,d));
-  gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);if(d<R*.7)gl_Position=vec4(2.,2.,2.,1.);}`,
+  gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);if(d<R*.7||distance(iA.xy,uClaro.xy)<uClaro.z+R*.5)gl_Position=vec4(2.,2.,2.,1.);}`,
     fragment:GLSL.luz+`uniform sampler2D uC,uN;in vec2 vU;in vec3 vP;flat in mat3 vB;flat in vec2 vK;void main(){
   vec4 c=texture(uC,vU);vec2 t=vec2(textureSize(uC,0)),dx=dFdx(vU)*t,dy=dFdy(vU)*t;float lod=clamp(.5*log2(max(dot(dx,dx),dot(dy,dy))),0.,7.);
   float a=c.a*(1.+lod*.28);a=clamp((a-.45)/max(fwidth(a),.1)+.5,0.,1.);if(a<.35)discard;
@@ -42,7 +42,7 @@ void main(){float y=alt(iA.xy),R=iA.z*1.1;vec3 o=vec3(iA.x,y+iA.z*.5,iA.y),v=uCa
   // El árbol se cubre a sí mismo: la luz entra por la copa y se pierde hacia dentro.
   float oc=m.z*m.z*1.25+.12,s=sombraTerreno(vP.xz)*smoothstep(.10,.62,m.z+.25*dot(n,uSol));vec3 k=lineal(c.rgb)*vK.x*1.02;float hoja=smoothstep(-.02,.05,c.g-c.r*.97);
   k*=mix(vec3(1.),vec3(.86,1.,.80),hoja);k=mix(k,vec3(dot(k,vec3(.3,.6,.1)))*vec3(.92,1.,.78),.55*(1.-smoothstep(.08,.45,uSol.y)));float tras=pow(max(dot(normalize(vP-uCam),uSol),0.),3.);
-  k=k*(uLuz*mix(.42,1.,smoothstep(.06,.42,uSol.y))*clamp(dot(n,uSol)*.75+.25,0.,1.)*s+mix(uSuelo*.8,uCielo,.5+.5*n.y)*1.5*oc)+k*vec3(1.05,1.1,.55)*uLuz*hoja*(.04+.22*tras)*oc;
+  k=k*(uLuz*mix(.42,1.,smoothstep(.06,.42,uSol.y))*clamp(dot(n,uSol)*.75+.25,0.,1.)*s+mix(uSuelo*.8,uCielo,.5+.5*n.y)*1.5*oc)+k*vec3(1.02,1.,.52)*uLuz*hoja*(.03+.12*tras)*oc;
   salida=vec4(revelar(aire(k,vP)),${ligero?'1.':'a'});}`}))
   m.castShadow=true;m.frustumCulled=false;scene.add(m)
   const tronco=new T.Frustum(),pm=new T.Matrix4(),esf=new T.Sphere()
@@ -81,7 +81,7 @@ export async function mieses(world,general,base,avance){
   const capa=(L,PASO,ancho,desde,hasta)=>{
     const g=new T.InstancedBufferGeometry(),p=[],uv=[],ix=[];[0,1.05,2.1].forEach((a,i)=>{const u=Math.cos(a)*ancho,w=Math.sin(a)*ancho;p.push(-u,0,-w,u,0,w,u,1,w,-u,1,-w);uv.push(0,0,1,0,1,1,0,1);ix.push(...[0,1,2,0,2,3].map(v=>v+i*4))})
     g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(ix);g.instanceCount=L*L
-    const m=new T.Mesh(g,material({side:T.DoubleSide,alphaToCoverage:!ligero,uniforms:{uMapa:{value:general},uTex:{value:t},uPisado:world.pisado},vertex:GLSL.alt+GLSL.azar+`uniform sampler2D uMapa,uPisado;uniform vec3 uCam;uniform float uReloj;out vec2 vU;out vec3 vP,vC;out vec2 vK;
+    const m=new T.Mesh(g,material({side:T.DoubleSide,alphaToCoverage:!ligero,uniforms:{uMapa:{value:general},uTex:{value:t},uPisado:world.pisado},vertex:GLSL.alt+GLSL.azar+`uniform sampler2D uMapa,uPisado;uniform vec3 uCam;uniform vec4 uClaro;uniform float uReloj;out vec2 vU;out vec3 vP,vC;out vec2 vK;
 vec3 lineal2(vec3 c){return c*c*(c*.305306+.682171)+c*.012523;}
 void main(){float n=float(gl_InstanceID);vec2 c=vec2(mod(n,${L}.),floor(n/${L}.))-${L/2}.;vec2 k=floor(uCam.xz/${PASO})+c;vec2 q=(k+vec2(azar2(k),azar2(k+77.3)))*${PASO};
   float d=distance(q,uCam.xz),R=${(L*PASO/2).toFixed(1)};gl_Position=vec4(2.,2.,2.,1.);float y=alt(q);if(d>R||d<${desde.toFixed(1)}*azar2(k+3.7)||uCam.y-y>70.)return;
@@ -89,6 +89,7 @@ void main(){float n=float(gl_InstanceID);vec2 c=vec2(mod(n,${L}.),floor(n/${L}.)
   float pi=textureLod(uPisado,(q-ORI)/vec2(24576.,20480.),0.).r;
   if(se<.14||pi>.2+.5*azar2(k+9.1))return;float az=azar2(k+31.7);bool trigo=oro>.5;
   float h=(trigo?.92+.16*az:.62+.40*az)*(1.-smoothstep(R*.72,R,d))*(1.-.6*smoothstep(.0,.6,pi));if(!trigo&&az<.10)return;
+  if(uClaro.w>0.)h*=mix(.22,1.,smoothstep(uClaro.w*.6,uClaro.w*1.5,distance(q,uClaro.xy)+azar2(k+4.4)*.8));
   float a=az*6.28,ca=cos(a),sa=sin(a);vec3 b=vec3(position.x*ca-position.z*sa,position.y*h,position.x*sa+position.z*ca);
   vec2 tumba=(vec2(azar2(k+5.1),azar2(k+6.3))-.5)*.34*h;b.xz+=tumba*position.y*position.y;
   float w=(sin(uReloj*1.7+q.x*.11+q.y*.07)+.5*sin(uReloj*3.1+q.x*.31))*.075*position.y*position.y*h;b.xz+=vec2(w,w*.5);
@@ -103,6 +104,8 @@ void main(){float n=float(gl_InstanceID);vec2 c=vec2(mod(n,${L}.),floor(n/${L}.)
   float a=t.a*(1.+lod*.42);a=clamp((a-.42)/max(fwidth(a),.08)+.5,0.,1.);if(a<.3)discard;
   float s=sombraTerreno(vP.xz)*sombraLocal(vP),mu=max(dot(normalize(vP-uCam),uSol),0.);
   vec3 c=lineal(t.rgb)*vC*mix(.30,1.,smoothstep(.0,.75,vK.x));
+  // Hierba de junio: las puntas y algunas matas ya amarillean.
+  if(vK.y<.5){float lu=dot(c,vec3(.3,.6,.1)),seco=clamp(.16+.5*smoothstep(.45,1.,vK.x)*fract(sin(dot(floor(vP.xz*1.7),vec2(12.9,78.2)))*43758.5)+.35*(sin(vP.x*.07+2.*sin(vP.z*.045))*.5),0.,.62);c=mix(c,lu*vec3(1.42,1.02,.42),seco);c=mix(vec3(lu),c,.90);}
   c=iluminar(c,normalize(vec3(.35*sin(vP.x*6.),1.,.35*cos(vP.z*5.))),s)+c*uLuz*s*(.10+.55*pow(mu,4.))*vK.x;
   salida=vec4(revelar(aire(c,vP)),a);}`}))
     m.frustumCulled=false;scene.add(m)

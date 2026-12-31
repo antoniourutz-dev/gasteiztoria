@@ -135,8 +135,10 @@ export function orientacion(world,base,S,peli,eu,quieta,andar,pedir){
     // Los mapas locutados forman parte del relato incluso si se apagan los rótulos.
     const visible=mostrar&&!document.body.classList.contains('apertura')&&s>=p.intro
     carta.hidden=!esCarta
-    local.hidden=!visible||!e.recuadro
-    trazos.hidden=!visible||ilustrado||!e.suelo.length
+    // En un primer plano manda el rostro.
+    const toma=peli.toma(p,s)
+    local.hidden=!visible||!e.recuadro||!!toma.primer
+    trazos.hidden=!visible||ilustrado||!e.suelo.length||toma!==p.tomas[0]&&!toma.trazos||!!toma.primer
     document.body.classList.toggle('en-carta',esCarta)
     instante=s-(p.textos[0]?.a||0)
     const paso=[p.id,e.indice,local.hidden,innerWidth,innerHeight,quieta?0:Math.floor(s*24)].join('/')

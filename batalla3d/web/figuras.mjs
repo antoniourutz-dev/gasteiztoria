@@ -160,7 +160,12 @@ void vestir(out vec3 c,out float brillo,out float metal){
       vec3 t=texture(uPelo,vMapa).rgb;t*=t;float l=dot(t,vec3(.5,.4,.1))/.055,a=vAzar.x;
       vec3 capa=a<.34?vec3(.115,.045,.019):a<.58?vec3(.040,.017,.010):a<.80?vec3(.17,.066,.024):a<.93?vec3(.014,.011,.010):vec3(.30,.28,.25);
       if(vQue.x>=${NOMBRES.length-2}&&a<.42)capa=c;
-      float extremo=smoothstep(.62,.22,vCuerpo.y)*step(a,.93);c=capa*mix(1.,.32,extremo)*(.35+.65*min(l,3.));if(l>5.)c=mix(c,vec3(.42,.37,.30),.8);brillo=.38;
+      float extremo=smoothstep(.62,.22,vCuerpo.y)*step(a,.93);c=capa*mix(1.,.32,extremo)*(.35+.65*min(l,3.));if(l>5.)c=mix(c,vec3(.42,.37,.30),.8);brillo=.36;
+      // Pelo a lo largo del cuerpo, manchas suaves del músculo y polvo del camino en patas y vientre.
+      vec3 q=vCuerpo.xyz;vec2 mecha=vec2(q.z*26.+q.x*9.,q.y*210.+q.x*70.+q.z*22.);float cerca=1.-smoothstep(.2,1.2,max(fwidth(mecha.x),fwidth(mecha.y)));
+      if(cerca>0.){float h=suave2(mecha)*.65+suave2(mecha*2.3)*.35;c*=1.+(h-.5)*.62*cerca;brillo*=1.+(h-.5)*.8*cerca;}
+      c*=.80+.40*suave2(q.zy*vec2(7.,8.)+vAzar.zw*30.);
+      float barro=clamp(smoothstep(.95,.15,q.y)*(.30+.75*suave2(q.zy*vec2(23.,17.)+q.x*11.)),0.,1.)*(.35+.4*vAzar.w);c=mix(c,vec3(.105,.074,.043),barro);brillo*=1.-barro;
     }else if(s==18){c=mix(c,vec3(.24,.22,.19),step(.93,vAzar.x));c*=.72+.56*rz(floor(vMapa*vec2(46.,1.)+vCuerpo.z*6.));brillo=.30;}
     else if(s==19){c=mix(c,tinte(2),step(.6,vMapa.x));c*=.9+.2*rz(floor(vCuerpo.xz*90.));}
     else brillo=.3;

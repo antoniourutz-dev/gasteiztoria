@@ -50,6 +50,18 @@ progress::-webkit-progress-bar{background:transparent}progress::-webkit-progress
 #rotulo-capitulo small{display:block;color:var(--oro);font-size:17px}
 #rotulo-capitulo strong{display:block;font:500 clamp(36px,5.6vw,76px)/1 var(--gt-serif);letter-spacing:-.02em;text-wrap:balance}
 
+#rotulo-capitulo p{margin:14px 0 0;font:450 clamp(19px,2.1vw,28px)/1.25 var(--gt-serif)}
+/* Quién aparece en pantalla */
+#firma{--lado:var(--oro);position:fixed;left:max(24px,6vw);bottom:calc(max(26px,env(safe-area-inset-bottom)) + 206px);max-width:min(440px,calc(100vw - 48px));padding:3px 0 5px 16px;border-left:4px solid var(--lado);text-shadow:0 1px 3px rgba(0,0,0,.85),0 0 22px rgba(0,0,0,.7);opacity:0;transform:translateX(-14px);transition:opacity .35s,transform .5s cubic-bezier(.2,.8,.2,1),bottom .4s;pointer-events:none}
+#firma::before{content:"";position:absolute;inset:-46px -110px -46px -90px;z-index:-1;background:radial-gradient(closest-side,rgba(9,15,14,.62),rgba(9,15,14,.34) 55%,transparent);pointer-events:none}
+#firma.ver{opacity:1;transform:none}
+#firma.aliado{--lado:#d8523f}#firma.imperial{--lado:#6f94ea}
+#firma strong{display:block;font:500 clamp(27px,2.7vw,40px)/1.08 var(--gt-serif);letter-spacing:-.01em}
+#firma span{display:block;margin-top:3px;font-size:clamp(16px,1.25vw,19px);line-height:1.3}
+.anda:not(.despierto)[data-modo=documental] #firma{bottom:calc(max(44px,7vh) + 92px)}
+body:not([data-modo=documental]) #firma,.apertura #firma{display:none}
+@media(prefers-reduced-motion:reduce){#firma{transition:none;transform:none}}
+
 /* Mandos */
 #mandos,#mandos-libre,#mandos-dentro{position:fixed;inset:auto 0 0;padding:10px max(24px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left));transition:opacity .4s,transform .4s}
 #mandos,#mandos-libre,#mandos-dentro,[data-modo=portada] #rotulo-capitulo{visibility:hidden}
@@ -115,6 +127,15 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border:0;border-radiu
 #lista-capitulos button:hover{background:rgba(246,241,228,.12)}
 #lista-capitulos i{color:var(--oro);font:500 18px/1 var(--gt-serif)}#lista-capitulos b{font-weight:500}#lista-capitulos span{font-size:14px;opacity:.8;font-variant-numeric:tabular-nums}
 #lista-capitulos [aria-current]{background:rgba(231,202,135,.2)}
+#lista-capitulos small{grid-column:2/4;font-size:14.5px;line-height:1.35;opacity:.86}
+#lista-quien h3{margin:22px 0 10px;color:var(--oro)}
+#lista-quien ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px 24px;margin:0;padding:0;list-style:none}
+#lista-quien li{--lado:var(--oro);display:grid;grid-template-columns:116px 1fr;gap:14px;align-items:start}
+#lista-quien .aliado{--lado:#d8523f}#lista-quien .imperial{--lado:#6f94ea}
+#lista-quien img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:6px;background:#26332f;border-bottom:4px solid var(--lado)}
+#lista-quien h4{margin:0;font:500 21px/1.15 var(--gt-serif)}#lista-quien h4 small{font:400 14px/1 var(--gt-sans);opacity:.8;white-space:nowrap}
+#lista-quien p{margin:4px 0 0;font-size:15px;line-height:1.42}#lista-quien .papel-de{font-weight:600}#lista-quien .luego{opacity:.82}
+#lista-quien button{min-height:44px;margin:6px 0 0;padding:0;border:0;background:none;color:var(--oro);text-decoration:underline;text-underline-offset:4px;font-size:15px;cursor:pointer}
 #lista-ejercitos{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:8px 28px}
 #lista-ejercitos ul{margin:0 -8px;padding:0;list-style:none}
 #lista-ejercitos .aliados h3{color:#f0a08f}#lista-ejercitos .franceses h3{color:#a9c0f5}
@@ -166,7 +187,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border:0;border-radiu
 #portada .fecha,#rotulo-capitulo small{color:#f3d9a1;font:650 clamp(12px,1vw,15px)/1.45 var(--gt-sans);letter-spacing:.15em;text-transform:uppercase}
 #portada .fecha{margin-bottom:26px}
 #portada .entrada{font-size:clamp(16px,1.32vw,20px);line-height:1.55;max-width:29em;margin:19px 0 30px;text-wrap:pretty}
-#portada .botones{gap:10px}
+#portada .botones{gap:10px;width:max-content;max-width:min(900px,89vw)}#portada .botones button{padding-inline:20px}
 #portada .botones button{min-height:54px;padding-inline:22px;background:#10181891;border-color:#fff8e472;font-size:16px}
 #portada .botones .principal{display:flex;align-items:center;justify-content:center;gap:10px;background:#efd49c;border-color:#efd49c}
 #portada .principal svg{width:21px;height:21px;fill:currentColor}

@@ -166,4 +166,46 @@ def monta(R,M,t,modo):
     Rm,mu=mano('D',Pa,Ra[:,1],de);extremidad(R,P,'brazoD','anteD','manoD',mu,po,Rm);return matrices(R,P,Ra,Pa)
 for n,c,m in(('jinete','quieto','q'),('jinetePaso','paso','p'),('jineteGalope','galope','g')):
     K=CB[c];k=len(K);guarda(n,[monta(base('Idle_Loop',i*70/k)[0],K[i],i/k,m) for i in range(k)],int(CB['fps'][list(CB['orden']).index(c)]),1)
+# ---- Gestos de los personajes
+def catalejo(R,P,Ra,Pa):return matrices(R,P,Ra,Pa)
+def manda(R,M,t,gesto):
+    monta(R,M,t,'q');an=2*math.pi*t;q=lambda x,y,z:M[0][:,:3]@np.array([x,y,z])+M[0][:,3];p=q(0,ASI,-.03)
+    R['cabeza']=rot([0,1,0],.10*math.sin(an)+.05*math.sin(2*an+1))@rot([1,0,0],.02*math.sin(an+.5))@R['cabeza'];P=fk(R,p)
+    # monta() dobla brazos y piernas sobre R; aquí se rehacen con el tronco ya puesto.
+    for s,l in(('I',1),('D',-1)):extremidad(R,P,'muslo'+s,'pierna'+s,'pie'+s,q(l*.36,.775,.06),(l*.62,.15,1));R['pie'+s]=rot([0,1,0],l*.28)@rot([1,0,0],-.16)@A['pie'+s]
+    if gesto=='catalejo':
+        ojo=P[ix['cabeza']]+R['cabeza']@(np.array([-.031,1.640,.145])-O[ix['cabeza']]);d=u([-.05+.05*math.sin(an),-.03+.008*math.sin(2*an),1]);Ra,Pa=armaM(ojo+d*.012,d,(0,1,0))
+        Rm,mu=mano('D',Pa+Ra@[0,.12,0],Ra[:,1],(.35,.75,.2));extremidad(R,P,'brazoD','anteD','manoD',mu,(-1,-.75,.1),Rm)
+        Rm,mu=mano('I',Pa+Ra@[0,.30,0],Ra[:,1],(-.45,.80,.1));extremidad(R,P,'brazoI','anteI','manoI',mu,(1,-.8,.1),Rm);return matrices(R,P,Ra,Pa)
+    Rm,mu=mano('I',q(.03,1.62,.27),(.1,1,.1),(-.55,-.1,1));extremidad(R,P,'brazoI','anteI','manoI',mu,(1,-1,-.4),Rm)
+    if gesto=='senala':
+        k=.5-.5*math.cos(an);k=k*k*(3-2*k);h=P[ix['brazoD']];d=u([-.30+.25*k,-.10+.10*k,1]);c=(1-k)*(p+[-.20,.16,.26])+k*(h+d*.46);e=u((1-k)*np.array([.1,.45,.9])+k*d);Ra,Pa=armaM(c,e,(0,1,-.2));Rm,mu=mano('D',Pa+Ra@[0,.04,0],Ra[:,1],(.5,.45,.5));extremidad(R,P,'brazoD','anteD','manoD',mu,(-1,-.8,-.4),Rm);return matrices(R,P,Ra,Pa)
+    Rm,mu=mano('D',p+[-.185,.100,.235],(1,.10,.35),(.35,-.55,.8));extremidad(R,P,'brazoD','anteD','manoD',mu,(-1,-.15,-.5),Rm);return matrices(R,P,oculta=True)
+K=CB['quieto'];k=len(K);n2=k*3
+for g in('mando','catalejo','senala'):guarda(g,[manda(base('Idle_Loop',(i*70/k)%70)[0],K[i%k],i/n2,g) for i in range(0,n2)],int(CB['fps'][list(CB['orden']).index('quieto')]),1)
+def mandoAnda(R,M,t,modo):
+    """Mando sin sable en la mano: al paso con la mano en el muslo; al galope, con las dos en las riendas."""
+    monta(R,M,t,modo);P=np.zeros((20,3));an=2*math.pi*t;q=lambda x,y,z:M[0][:,:3]@np.array([x,y,z])+M[0][:,3];p=q(0,ASI,-.03);P=fk(R,p)
+    for s,l in(('I',1),('D',-1)):extremidad(R,P,'muslo'+s,'pierna'+s,'pie'+s,q(l*.36,.775,.06 if modo!='g' else .10),(l*.62,.15,1));R['pie'+s]=rot([0,1,0],l*.28)@rot([1,0,0],-.16)@A['pie'+s]
+    Rm,mu=mano('I',q(.03,1.62,.27),(.1,1,.1),(-.55,-.1,1));extremidad(R,P,'brazoI','anteI','manoI',mu,(1,-1,-.4),Rm)
+    if modo=='g':Rm,mu=mano('D',q(-.10,1.60+.02*math.sin(an),.24),(-.1,1,.1),(.45,-.2,1));po=(-1,-1,-.5)
+    else:Rm,mu=mano('D',p+[-.185,.100,.235],(1,.10,.35),(.35,-.55,.8));po=(-1,-.15,-.5)
+    extremidad(R,P,'brazoD','anteD','manoD',mu,po,Rm);return matrices(R,P,oculta=True)
+for n,c,m in(('mandoPaso','paso','p'),('mandoGalope','galope','g')):
+    K=CB[c];k=len(K);guarda(n,[mandoAnda(base('Idle_Loop',i*70/k)[0],K[i],i/k,m) for i in range(k)],int(CB['fps'][list(CB['orden']).index(c)]),1)
+def guia(R,P,t):
+    # Al frente de los suyos, sable en alto
+    gira(R,P,-.18,.05,.06);Ra,Pa=armaM(P[ix['brazoD']]+[-.10+.02*math.sin(t*2*math.pi),.10+.03*math.sin(t*4*math.pi),.42],(.12,.80,.62),(0,.7,-.7));Rm,mu=mano('D',Pa,Ra[:,1],(.1,.55,.5));extremidad(R,P,'brazoD','anteD','manoD',mu,(-1,-.7,-.2),Rm);return matrices(R,P,Ra,Pa)
+guarda('guia',ciclo('Walk_Loop',24,guia),24,1)
+def arenga(R,P,t):
+    # De pie entre los suyos: alza el sable, lo agita y se vuelve a un lado y a otro
+    an=2*math.pi*t;k=.5-.5*math.cos(an);gira(R,P,-.16+.22*math.sin(an),.10*math.sin(an+.6),.04);R['cabeza']=rot([1,0,0],-.10)@R['cabeza'];P[:]=fk(R,P[0])
+    Ra,Pa=armaM(P[ix['brazoD']]+[-.14+.03*math.sin(2*an),.16+.10*k,.34],(.05-.25*k,.92,.38-.25*k),(0,.4,-.9));Rm,mu=mano('D',Pa,Ra[:,1],(.1,.55,.5));extremidad(R,P,'brazoD','anteD','manoD',mu,(-1,-.7,-.2),Rm);return matrices(R,P,Ra,Pa)
+guarda('arenga',ciclo('Idle_Loop',72,arenga,0,70),15,1)
+def cuenta(R,P,t):
+    # Explica el camino: señala, baja el brazo y vuelve a señalar
+    an=2*math.pi*t;k=.5-.5*math.cos(2*an);k=k*k*(3-2*k);h=P[ix['brazoD']].copy();gira(R,P,-.10-.10*k,.05*math.sin(an),.05);R['cabeza']=rot([1,0,0],-.16+.05*math.sin(3*an))@R['cabeza'];P[:]=fk(R,P[0]);h=P[ix['brazoD']]
+    c=(1-k)*(h+[-.02,-.30,.26])+k*(h+[-.34,.02+.03*math.sin(4*an),.38]);d=u(c-h);Rm,mu=mano('D',c,(1-k)*np.array([.2,.9,.3])+k*np.array([.55,.75,-.2]),d);extremidad(R,P,'brazoD','anteD','manoD',mu,(-.6,-1,-.5),Rm)
+    c=P[ix['brazoI']]+[-.10,-.36,.24];Rm,mu=mano('I',c,(-1,.15,.1),(-.3,.3,1));extremidad(R,P,'brazoI','anteI','manoI',mu,(1,-.8,-.5),Rm);return matrices(R,P,oculta=True)
+guarda('cuenta',ciclo('Idle_Loop',72,cuenta,0,70),15,1)
 np.savez('/tmp/fig/clips.npz',**{k:v[0].astype('f') for k,v in clips.items()},orden=np.array(list(clips)),fps=np.array([v[1] for v in clips.values()]),bucle=np.array([v[2] for v in clips.values()]),O=O)

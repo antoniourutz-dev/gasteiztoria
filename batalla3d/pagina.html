@@ -49,12 +49,13 @@
 <main id="portada">
   <p class="fecha"><span id="formato">{{Documental 3D|3Dko dokumentala}}</span> · {{21 de junio de 1813|1813ko ekainaren 21a}}</p>
   <h1>{{La batalla <em>de Vitoria</em>|Gasteizko <em>gudua</em>}}</h1>
-  <p class="entrada">{{Uno es el rey de España. El otro, un vecino de Trespuentes. Los dos se llaman José. Al amanecer, un puente sobre el Zadorra está a punto de cambiar la suerte de ambos.|Egunsentian milaka gurdi daude Gasteizko ateetan. Ilunabarrean, Jose erregeak zaldiz egingo du ihes. Zer gertatu da bitartean Zadorrako zubietan?}}</p>
+  <p class="entrada">{{Uno es el rey de España. El otro, un vecino de Trespuentes. Los dos se llaman José. Al amanecer, un puente sobre el Zadorra está a punto de cambiar la suerte de ambos.|Bata Espainiako erregea da. Bestea, Trespondeko herritar bat. Biek Jose dute izena. Egunsentian, Zadorraren gaineko zubi bat bien zoria aldatzear dago.}}</p>
   <div class="botones">
     <button type="button" class="principal" data-ver disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3.8v16.4L20 12z"/></svg>{{Ver el documental|Ikusi dokumentala}}</button>
     <button type="button" class="necesita-3d" data-dentro disabled>{{Vivir la batalla|Bizi gudua barrutik}}</button>
     <button type="button" data-libre disabled>{{Explorar en 3D|Esploratu 3Dn}}</button>
     <button type="button" data-panel="capitulos" aria-expanded="false" disabled>{{Capítulos|Kapituluak}}</button>
+    <button type="button" data-panel="quien" aria-expanded="false" disabled>{{Quién es quién|Nor da nor}}</button>
   </div>
   <p class="ficha-tecnica"><span id="duracion"></span> · {{10 capítulos · Narración y subtítulos|10 kapitulu · Azpitituluak}}</p>
   <p id="aviso" hidden>{{Versión con fotogramas del modelo. La exploración en 3D necesita WebGL.|Ereduaren fotogramen bidezko bertsioa. 3Dn esploratzeko WebGL behar da.}}</p>
@@ -63,6 +64,7 @@
 
 <small id="credito" hidden>{{Recreación artística|Irudikapen artistikoa}}</small>
 <div id="rotulo-capitulo" aria-hidden="true"></div>
+<div id="firma" aria-live="off" data-id=""><strong></strong><span></span></div>
 <p id="subtitulo" aria-live="off"><span></span></p>
 
 <p id="aviso-voz" role="status" hidden>{{Voz no disponible en este plano. Continúa con subtítulos.|Plano honetan ez dago ahotsik. Azpitituluekin jarraituko dugu.}}</p>
@@ -75,12 +77,12 @@
     <button id="ver-mapa" type="button" aria-haspopup="dialog" aria-controls="atlas" aria-keyshortcuts="m" title="{{Mapa de la batalla (M)|Guduaren mapa (M)}}">{{Mapa|Mapa}}</button>
     <button type="button" id="mudo" aria-pressed="true" title="{{Silenciar la voz|Isildu ahotsa}}" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h4l6-5v18l-6-5H3z"/><path class="ondas" d="M16 8q4 4 0 8m3-11q7 7 0 14"/><path class="aspa" d="m16 9 6 6m0-6-6 6"/></svg>{{Voz|Ahotsa}}</button>
     <button type="button" data-panel="capitulos" aria-expanded="false">{{Capítulos|Kapituluak}}</button>
+    <button type="button" data-panel="quien" aria-expanded="false">{{Quién es quién|Nor da nor}}</button>
     <button type="button" data-libre class="destaca">{{Explorar aquí|Esploratu hemen}}</button>
     <button type="button" class="destaca necesita-3d" data-dentro>{{En primera persona|Lehen pertsonan}}</button>
     <button type="button" class="sonido necesita-3d" aria-pressed="true">{{Ambiente|Soinua}}</button>
     <button type="button" id="velocidad" class="corto" aria-label="{{Velocidad|Abiadura}}">1×</button>
     <button type="button" data-panel="ajustes" aria-expanded="false">{{Ajustes|Ezarpenak}}</button>
-    <button type="button" data-panel="fuentes" aria-expanded="false">{{Fuentes|Iturriak}}</button>
     <button type="button" id="completa" class="icono" aria-label="{{Pantalla completa|Pantaila osoa}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
   </div>
 </section>
@@ -131,6 +133,12 @@
     <div id="lista-mapas"></div>
   </details>
   <ol id="lista-capitulos"></ol>
+</section>
+<section class="panel ancho" id="panel-quien" aria-labelledby="t-quien" hidden>
+  <button type="button" class="cerrar" aria-label="{{Cerrar|Itxi}}">×</button>
+  <h2 id="t-quien">{{Quién es quién|Nor da nor}}</h2>
+  <p>{{Ocho personas para seguir la batalla. Los rostros son recreaciones en 3D, no retratos de la época.|Gudua jarraitzeko zortzi pertsona. Aurpegiak 3Dko birsorkuntzak dira, ez garaiko erretratuak.}}</p>
+  <div id="lista-quien"></div>
 </section>
 <section class="panel" id="panel-puestos" aria-labelledby="t-puestos" hidden>
   <button type="button" class="cerrar" aria-label="{{Cerrar|Itxi}}">×</button>
